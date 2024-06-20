@@ -1,10 +1,12 @@
+import { EmojiHappy } from "iconsax-react";
+
 type Props = {
   title: string;
   description: string;
   href: string;
 };
 
-export default function ExternalLink({description, href, title}: Props) {
+export default function ExternalLink({ description, href, title }: Props) {
   return (
     <a
       className="inline-block rounded-md border border-gray-700 p-8 transition-colors hover:border-gray-400"
@@ -16,6 +18,7 @@ export default function ExternalLink({description, href, title}: Props) {
         {title} <span className="ml-2 inline-block">→</span>
       </p>
       <p className="mt-2 max-w-[250px] text-gray-400">{description}</p>
+      <EmojiHappy />
     </a>
   );
 }
