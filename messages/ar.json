@@ -5,17 +5,17 @@
   },
   "IndexPage": {
     "description": "هذا مثال أساسي يوضح استخدام <code>next-intl</code> مع جهاز توجيه التطبيقات Next.js. حاول تغيير اللغة في الزاوية اليمنى العليا وشاهد كيف يتغير المحتوى.",
-    "title": "next-intl مثال"
+    "title": "موقع التجارة الإلكترونية"
   },
   "LocaleLayout": {
-    "title": "next-intl مثال"
+    "title": "موقع التجارة الإلكترونية"
   },
   "LocaleSwitcher": {
     "label": "تغيير اللغة",
-    "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {🇺🇸 Arabic} other {Unknown}}"
+    "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
   },
   "Manifest": {
-    "name": "next-intl مثال"
+    "name": "موقع التجارة الإلكترونية"
   },
   "Navigation": {
     "home": "بيت",

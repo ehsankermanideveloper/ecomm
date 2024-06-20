@@ -17,10 +17,10 @@ const config: PlaywrightTestConfig = {
     //   name: 'Firefox',
     //   use: { ...devices['Desktop Firefox'] },
     // },
-    // {
-    //   name: 'WebKit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+    {
+      name: 'WebKit',
+      use: { ...devices['Desktop Safari'] },
+    },
   ],
   fullyParallel: true,
   webServer: {

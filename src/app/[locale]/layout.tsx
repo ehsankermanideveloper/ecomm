@@ -6,16 +6,16 @@ import {
     getTranslations,
     unstable_setRequestLocale,
 } from "next-intl/server";
-import { ReactNode } from "react";
+import { Children } from "@/_types";
+import AppProviders from "@/appProviders";
 import Navigation from "@/components/Navigation";
 import { locales } from "@/config";
 
 const inter = Inter({ subsets: ["latin"] });
 
 type Props = {
-    children: ReactNode;
     params: { locale: string };
-};
+} & Children;
 
 export function generateStaticParams() {
     return locales.map((locale) => ({ locale }));
@@ -46,8 +46,10 @@ export default async function LocaleLayout({
         <html className="h-full" lang={locale}>
             <body className={clsx(inter.className, "flex h-full flex-col")}>
                 <NextIntlClientProvider messages={messages}>
-                    <Navigation />
-                    {children}
+                    <AppProviders>
+                        <Navigation />
+                        {children}
+                    </AppProviders>
                 </NextIntlClientProvider>
             </body>
         </html>

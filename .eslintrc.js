@@ -16,6 +16,18 @@ module.exports = {
       files: ['*.spec.tsx'],
       rules: {
         'import/no-extraneous-dependencies': 'off',
+        'no-restricted-imports': [
+          'error',
+          {
+            name: 'next/link',
+            message: 'Please import from `@/navigation` instead.'
+          },
+          {
+            name: 'next/navigation',
+            importNames: ['redirect', 'permanentRedirect', 'useRouter', 'usePathname'],
+            message: 'Please import from `@/navigation` instead.'
+          }
+        ]
       },
     },
   ],

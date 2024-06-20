@@ -5,18 +5,17 @@
   },
   "IndexPage": {
     "description": "Dies ist ein Beispiel, das die Verwendung von <code>next-intl</code> mit dem Next.js App Router demonstriert. Bei Ändern der Sprache rechts oben ändert sich der Inhalt dieser Seite.",
-    "title": "next-intl Beispiel"
+    "title": "Ecomm Beispiel"
   },
   "LocaleLayout": {
-    "title": "next-intl Beispiel"
+    "title": "Ecomm Beispiel"
   },
   "LocaleSwitcher": {
     "label": "Sprache ändern",
-    "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {🇺🇸 Arabic} other {Unknown}}"
+    "locale":"{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
   },
   "Manifest": {
-    "description": "",
-    "name": ""
+    "name": "Ecomm Beispiel"
   },
   "Navigation": {
     "home": "Start",
