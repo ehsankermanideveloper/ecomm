@@ -13,7 +13,7 @@ it('handles i18n routing', async ({page}) => {
     .selectOption({value: 'en'});
 
   await expect(page).toHaveURL('/en');
-  page.getByRole('heading', {name: 'next-intl example'});
+  page.getByRole('heading', {name: 'Ecomm Website'});
 });
 
 it('handles not found pages', async ({page}) => {
@@ -43,18 +43,18 @@ it('sets caching headers', async ({request}) => {
 
 it('can be used to configure metadata', async ({page}) => {
   await page.goto('/en');
-  await expect(page).toHaveTitle('next-intl example');
+  await expect(page).toHaveTitle('Ecomm Website');
 
   await page.goto('/de');
-  await expect(page).toHaveTitle('next-intl Beispiel');
+  await expect(page).toHaveTitle('Ecomm Beispiel');
 });
 
 it('can be used to localize the page', async ({page}) => {
   await page.goto('/en');
-  page.getByRole('heading', {name: 'next-intl example'});
+  page.getByRole('heading', {name: 'Ecomm Website'});
 
   await page.goto('/de');
-  page.getByRole('heading', {name: 'next-intl Beispiel'});
+  page.getByRole('heading', {name: 'Ecomm Beispiel'});
 });
 
 it('sets a cookie', async ({page}) => {
@@ -95,7 +95,7 @@ it('sets a cookie', async ({page}) => {
 it('serves a robots.txt', async ({page}) => {
   const response = await page.goto('/robots.txt');
   const body = await response?.body();
-  expect(body?.toString()).toEqual('User-Agent: *\nAllow: *\n');
+  expect(body?.toString()).toEqual(`User-Agent: * Allow: *`)
 });
 
 it('serves a sitemap.xml', async ({page}) => {
@@ -123,7 +123,7 @@ it('provides a manifest', async ({page}) => {
   const response = await page.goto('/manifest.webmanifest');
   const body = await response!.json();
   expect(body).toEqual({
-    name: 'next-intl example',
+    name: 'Ecomm Website',
     start_url: '/',
     theme_color: '#101E33'
   });
