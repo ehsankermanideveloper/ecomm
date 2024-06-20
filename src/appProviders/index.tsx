@@ -1,8 +1,8 @@
 "use client";
-import { Children } from "@/_types/Children";
-import React from "react";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import React from "react";
+import { Children } from "@/_types";
 
 export default function AppProviders(props: Children) {
     const queryClient = new QueryClient();
