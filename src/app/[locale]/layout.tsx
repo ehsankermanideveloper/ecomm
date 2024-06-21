@@ -52,10 +52,7 @@ export default async function LocaleLayout({
             <body className={clsx(inter.className, 'flex h-full flex-col')}>
                 <NextIntlClientProvider messages={messages}>
                     <MainLayout>
-                        <AppProviders>
-                            <Navigation />
-                            {children}
-                        </AppProviders>
+                        <AppProviders>{children}</AppProviders>
                     </MainLayout>
                 </NextIntlClientProvider>
             </body>

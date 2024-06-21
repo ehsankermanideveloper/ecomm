@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react'
 import Header from '../header'
 import { cn } from '@/lib/utils'
+import Footer from '../footer'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -9,10 +10,15 @@ interface MainLayoutProps {
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     return (
-        <div className={cn('h-full w-full', className)}>
+        <div
+            className={cn(
+                'flex h-full w-full flex-col justify-between',
+                className
+            )}
+        >
             <Header />
-            <div>{children}</div>
-            footer
+            <div className="h-full">{children}</div>
+            <Footer />
         </div>
     )
 }

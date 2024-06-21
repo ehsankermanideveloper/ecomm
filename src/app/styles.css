@@ -73,6 +73,6 @@
     }
     body {
         font-family: 'DM Sans', sans-serif;
-        @apply bg-background text-foreground;
+        @apply bg-white text-foreground;
     }
 }
