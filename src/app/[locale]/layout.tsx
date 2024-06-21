@@ -44,7 +44,11 @@ export default async function LocaleLayout({
     const messages = await getMessages()
 
     return (
-        <html className="h-full" lang={locale}>
+        <html
+            className="h-full"
+            lang={locale}
+            dir={locale === 'ar' ? 'rtl' : 'ltr'}
+        >
             <body className={clsx(inter.className, 'flex h-full flex-col')}>
                 <NextIntlClientProvider messages={messages}>
                     <MainLayout>
