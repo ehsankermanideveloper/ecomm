@@ -1,5 +1,4 @@
 {
-  "extends": "eslint-config-molindo/tsconfig.json",
   "compilerOptions": {
     "target": "es5",
     "lib": [
@@ -23,8 +22,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*","./public/*"]
-    }
+      "@/*": [
+        "./src/*",
+        "./public/*"
+      ]
+    },
+    "strict": false
   },
   "include": [
     "next-env.d.ts",
