@@ -10,7 +10,7 @@ const intlMiddleware = createMiddleware({
     pathnames,
 })
 
-const isProtectedRoute = createRouteMatcher(['/dashboard(.*)', '/forum(.*)'])
+const isProtectedRoute = createRouteMatcher(['/:locale/dashboard(.*)'])
 
 export default clerkMiddleware(async (auth, req) => {
     if (isProtectedRoute(req)) auth().protect()
