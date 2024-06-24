@@ -77,7 +77,7 @@
     }
 }
 
-#landing-slider-top-navigation .swiper-button-disabled {
+.swiper-button-disabled {
     @apply pointer-events-none opacity-30;
 }
 

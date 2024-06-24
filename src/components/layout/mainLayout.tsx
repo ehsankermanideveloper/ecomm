@@ -12,12 +12,12 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     return (
         <div
             className={cn(
-                'flex h-full w-full flex-col justify-between',
+                'flex min-h-screen w-full flex-col justify-between',
                 className
             )}
         >
             <Header />
-            <div className="h-full">{children}</div>
+            {children}
             <Footer />
         </div>
     )

@@ -1,6 +1,10 @@
 import { useTranslations } from 'next-intl'
 import { unstable_setRequestLocale } from 'next-intl/server'
 import SliderLanding from '@/components/slider.landing'
+import BannersTop from '@/components/banners.top'
+import PageLayout from '@/components/PageLayout'
+import CarouselCategories from '@/components/carousel.categories'
+import CarouselSparingSaving from '@/components/carousel.sparing.saving'
 
 type Props = {
     params: { locale: string }
@@ -15,6 +19,9 @@ export default function IndexPage({ params: { locale } }: Props) {
     return (
         <>
             <SliderLanding />
+            <BannersTop />
+            <CarouselCategories />
+            <CarouselSparingSaving />
         </>
     )
 }

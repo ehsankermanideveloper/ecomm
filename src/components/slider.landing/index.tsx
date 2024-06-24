@@ -3,7 +3,6 @@ import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 import WidthPrimary from '@/components/width.primary'
-import Image from 'next/image'
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 
 import 'swiper/css/effect-fade'
@@ -78,7 +77,7 @@ export default function SliderLanding() {
 
                 <div
                     id="landing-slider-top-pagination"
-                    className="absolute bottom-5 start-10 z-10"
+                    className="absolute bottom-5 start-5 z-10 lg:start-10"
                 >
                     <div className="pagination-slider" />
                 </div>

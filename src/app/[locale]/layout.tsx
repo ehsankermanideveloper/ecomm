@@ -8,7 +8,6 @@ import {
 } from 'next-intl/server'
 import { Children } from '@/_types'
 import AppProviders from '@/appProviders'
-import Navigation from '@/components/Navigation'
 import { locales } from '@/config'
 import MainLayout from '@/components/layout/mainLayout'
 
@@ -49,7 +48,7 @@ export default async function LocaleLayout({
             lang={locale}
             dir={locale === 'ar' ? 'rtl' : 'ltr'}
         >
-            <body className={clsx(inter.className, 'flex h-full flex-col')}>
+            <body className={clsx('flex h-full flex-col')}>
                 <NextIntlClientProvider messages={messages}>
                     <MainLayout>
                         <AppProviders>{children}</AppProviders>
