@@ -1,12 +1,19 @@
-import type { FC } from 'react';
-import CopyRight from './copyRight';
+import type { FC } from 'react'
+import CopyRight from './copyRight'
+import DownloadSection from './downloadSection'
+import FeedbackSection from './feedbackSection'
+import FooterLinks from './FooterLinks'
 
 interface indexProps {}
 
 const Footer: FC<indexProps> = ({}) => {
-        return (<div>
-
-            <CopyRight/>
-        </div>);
+    return (
+        <div>
+            <FeedbackSection />
+            <FooterLinks />
+            <DownloadSection />
+            <CopyRight />
+        </div>
+    )
 }
-export default Footer;
+export default Footer

@@ -1,5 +1,7 @@
 import { Avatar } from '@/components/avatar'
 import Footer from '@/components/footer'
+import Logo from '@/components/logo/logo'
+import LogoWithText from '@/components/logo/logoWithText'
 import { MegaMenu } from '@/components/megaMenu'
 import type { FC } from 'react'
 
@@ -63,6 +65,11 @@ const page: FC<pageProps> = ({}) => {
             <div className="w-full">
                 <h1>footer</h1>
                 <Footer />
+            </div>
+            ---------------------------------------------------------------------------------------
+            <div>
+                <Logo />
+                <LogoWithText />
             </div>
         </div>
     )
