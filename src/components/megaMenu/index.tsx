@@ -398,15 +398,8 @@ const data = {
 }
 
 export function MegaMenu() {
-    const [openMenu, setOpenMenu] = useState(false)
-
-    const handleOpenMenu = (status: boolean) => {
-        setTimeout(() => {
-            setOpenMenu(status)
-        }, 100)
-    }
     return (
-        <div className="w-full bg-[#F5F5F5] py-2">
+        <div className="z-20 w-full bg-[#F5F5F5] py-2">
             <div className="m-auto flex max-w-[1320px] flex-row items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList>
@@ -415,8 +408,7 @@ export function MegaMenu() {
                                 {' '}
                                 <HambergerMenu className="h-6 w-6" /> Category
                             </NavigationMenuTrigger>
-
-                            <NavigationMenuContent>
+                            <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                                 <ShowCategory {...data} />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
