@@ -6,6 +6,7 @@ import WidthPrimary from '../width.primary'
 import data from './data'
 import Link from 'next/link'
 import { Star1, TruckFast } from 'iconsax-react'
+import BadgeHot from '../ui/Badge.hot'
 
 export default function CarouselSparingSaving() {
     return (
@@ -87,9 +88,7 @@ export default function CarouselSparingSaving() {
                                     {item.shipping}
                                 </div>
                                 {item.discount && (
-                                    <div className="flex h-6 w-10 items-center justify-center rounded-lg bg-[#F02D3A] text-xs font-bold text-white">
-                                        {item.discount}%
-                                    </div>
+                                    <BadgeHot>{item.discount}%</BadgeHot>
                                 )}
                             </div>
                         </div>
