@@ -16,7 +16,7 @@ const ShowSubCategory: FC<SubCategoryItem> = ({ children, id, name, url }) => {
             </li>
 
             {children?.map((item) => (
-                <li>
+                <li key={item?.id}>
                     <ShowSubCategoryItems {...item} />
                 </li>
             ))}
