@@ -6,6 +6,7 @@ type Props = {
     image: string
     url: string
     title: string
+    'title-width'?: string
 }
 export default function Banner(props: Props) {
     return (
@@ -13,7 +14,10 @@ export default function Banner(props: Props) {
             <img src={props.image} alt={props.title} />
 
             <div className="absolute start-5 top-5 z-10 text-black lg:start-10">
-                <p className="text-sm font-black lg:text-[2rem] lg:leading-tight">
+                <p
+                    className={`text-sm font-black lg:text-[2rem] lg:leading-tight`}
+                    style={{ maxWidth: props['title-width'] ?? 'auto' }}
+                >
                     {props.title}
                 </p>
                 <Link

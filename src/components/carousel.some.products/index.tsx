@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { Star1, TruckFast } from 'iconsax-react'
 import BadgeHot from '../ui/Badge.hot'
 import ButtonShop from '../ui/button.shop'
+import Banner from '../banner'
 
 export default function CarouselSomeProducts() {
     return (
@@ -112,18 +113,12 @@ export default function CarouselSomeProducts() {
             </div>
 
             <div className="relative order-1 lg:order-2 lg:mt-16">
-                <img
-                    src="/images/landing/banner-3.png"
-                    alt=""
-                    className="overflow-hidden rounded-[1.25rem]"
+                <Banner
+                    image="/images/landing/banner-3.png"
+                    title="Explore world of technology"
+                    title-width="12ch"
+                    url=""
                 />
-
-                <div className="absolute inset-8">
-                    <p className="max-w-[12ch] text-4xl font-black leading-tight text-black">
-                        Explore world of technology
-                    </p>
-                    <ButtonShop url="#" />
-                </div>
             </div>
         </WidthPrimary>
     )
