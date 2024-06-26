@@ -16,7 +16,7 @@ import { HambergerMenu, Location } from 'iconsax-react'
 
 export function MegaMenu() {
     return (
-        <div className="w-full bg-[#F5F5F5]">
+        <div className="w-full bg-[#F5F5F5] py-4">
             <div className="m-auto flex max-w-[1320px] flex-row items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList>
