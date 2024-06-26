@@ -6,6 +6,7 @@ import PageLayout from '@/components/PageLayout'
 import CarouselCategories from '@/components/carousel.categories'
 import CarouselSparingSaving from '@/components/carousel.sparing.saving'
 import CarouselSomeProducts from '@/components/carousel.some.products'
+import CarouselTrendingProducts from '@/components/carousel.trending.products'
 
 type Props = {
     params: { locale: string }
@@ -24,6 +25,7 @@ export default function IndexPage({ params: { locale } }: Props) {
             <CarouselCategories />
             <CarouselSparingSaving />
             <CarouselSomeProducts />
+            <CarouselTrendingProducts />
         </>
     )
 }

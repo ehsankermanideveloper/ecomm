@@ -11,8 +11,8 @@ import ButtonShop from '../ui/button.shop'
 
 export default function CarouselSomeProducts() {
     return (
-        <WidthPrimary>
-            <div className="grid grid-cols-2 gap-5">
+        <WidthPrimary className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="order-2 lg:order-1">
                 <Carousel
                     title="Some Products"
                     nextEl="some-products-nextEl"
@@ -27,10 +27,10 @@ export default function CarouselSomeProducts() {
                         },
                     }}
                 >
-                    {data.map((item, index) => (
-                        <SwiperSlide key={`spargin-saving-${index}`}>
+                    {data.map((item) => (
+                        <SwiperSlide key={`spargin-saving-${item.id}`}>
                             <Link
-                                href={'#'}
+                                href={`/product/${item.id}`}
                                 className="relative h-[18.875rem] w-[19.375rem] overflow-hidden rounded-2xl"
                             >
                                 <img src={item.image} alt="" />
@@ -40,7 +40,9 @@ export default function CarouselSomeProducts() {
                                         <div
                                             key={color}
                                             className="mt-0.5 aspect-square w-2.5 rounded-full lg:w-3"
-                                            style={{ backgroundColor: color }}
+                                            style={{
+                                                backgroundColor: color,
+                                            }}
                                         />
                                     ))}
                                     +
@@ -59,9 +61,11 @@ export default function CarouselSomeProducts() {
                                         </p>
 
                                         {item.discount && (
-                                            <BadgeHot>
-                                                {item.discount}% off
-                                            </BadgeHot>
+                                            <div className="hidden lg:block">
+                                                <BadgeHot>
+                                                    {item.discount}% off
+                                                </BadgeHot>
+                                            </div>
                                         )}
                                     </div>
                                 )}
@@ -93,24 +97,32 @@ export default function CarouselSomeProducts() {
                                         <TruckFast size={18} />
                                         {item.shipping}
                                     </div>
+                                    {item.discount && (
+                                        <div className="lg:hidden">
+                                            <BadgeHot>
+                                                {item.discount}% off
+                                            </BadgeHot>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </SwiperSlide>
                     ))}
                 </Carousel>
-                <div className="relative mt-16">
-                    <img
-                        src="/images/landing/banner-3.png"
-                        alt=""
-                        className="overflow-hidden rounded-[1.25rem]"
-                    />
+            </div>
 
-                    <div className="absolute inset-8">
-                        <p className="max-w-[12ch] text-4xl font-black leading-tight text-black">
-                            Explore world of technology
-                        </p>
-                        <ButtonShop url="#" />
-                    </div>
+            <div className="relative order-1 lg:order-2 lg:mt-16">
+                <img
+                    src="/images/landing/banner-3.png"
+                    alt=""
+                    className="overflow-hidden rounded-[1.25rem]"
+                />
+
+                <div className="absolute inset-8">
+                    <p className="max-w-[12ch] text-4xl font-black leading-tight text-black">
+                        Explore world of technology
+                    </p>
+                    <ButtonShop url="#" />
                 </div>
             </div>
         </WidthPrimary>

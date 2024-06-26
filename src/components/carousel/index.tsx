@@ -3,7 +3,7 @@ import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import Link from 'next/link'
 import React from 'react'
 import { Navigation } from 'swiper/modules'
-import { Swiper, SwiperProps } from 'swiper/react'
+import { Swiper } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
 
 type Props = Children & {

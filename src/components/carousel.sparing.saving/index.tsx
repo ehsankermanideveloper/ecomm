@@ -10,7 +10,7 @@ import BadgeHot from '../ui/Badge.hot'
 
 export default function CarouselSparingSaving() {
     return (
-        <WidthPrimary>
+        <WidthPrimary className="mt-10 lg:mt-20">
             <Carousel
                 url="#"
                 title="Sparing Savign"
@@ -29,10 +29,10 @@ export default function CarouselSparingSaving() {
                     },
                 }}
             >
-                {data.map((item, index) => (
-                    <SwiperSlide key={`spargin-saving-${index}`}>
+                {data.map((item) => (
+                    <SwiperSlide key={`spargin-saving-${item.id}`}>
                         <Link
-                            href={'#'}
+                            href={`/product/${item.id}`}
                             className="relative h-[18.875rem] w-[19.375rem] overflow-hidden rounded-2xl"
                         >
                             <img src={item.image} alt="" />
