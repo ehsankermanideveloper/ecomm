@@ -22,7 +22,7 @@ export default [
         fromPrice: 1565,
         toPrice: 1565,
         currency: '$',
-        favorite: true,
+        favorite: false,
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
@@ -35,7 +35,7 @@ export default [
         discount: 35,
         price: 1299,
         currency: '$',
-        favorite: true,
+        favorite: false,
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
