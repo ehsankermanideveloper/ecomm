@@ -33,6 +33,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                     <li className="text-base font-bold text-[#fff]">{name}</li>
                     {children?.map((category) => (
                         <li
+                            key={category?.id}
                             className={cn(
                                 'rounded-l-[8px] py-2 pl-4 text-sm font-normal text-[#f3f3f3]',
                                 isSelected(category?.id) &&
@@ -46,7 +47,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                 </ul>
                 <ul className="flex w-fit flex-col flex-wrap gap-4 pl-6 pt-8">
                     {showCategorySelected?.children.map((subCategory) => (
-                        <li>
+                        <li key={subCategory?.id}>
                             <ShowSubCategory {...subCategory} />
                         </li>
                     ))}
