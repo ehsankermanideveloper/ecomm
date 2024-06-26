@@ -2,7 +2,6 @@
 
 import * as React from 'react'
 import Link from 'next/link'
-
 import { cn } from '@/lib/utils'
 import {
     NavigationMenu,
@@ -20,7 +19,7 @@ export function MegaMenu() {
         <div className="w-full bg-[#F5F5F5] py-4">
             <div className="m-auto flex max-w-[1320px] flex-row items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
-                    <NavigationMenuList >
+                    <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
                             <Link href="/docs" legacyBehavior passHref>
                                 <NavigationMenuLink

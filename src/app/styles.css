@@ -76,3 +76,16 @@
         @apply bg-white text-foreground;
     }
 }
+
+.swiper-button-disabled {
+    @apply pointer-events-none opacity-30;
+}
+
+#landing-slider-top-pagination .swiper-pagination-bullet {
+    @apply h-2 w-2 rounded-xl bg-[#BDBDBD] duration-200 lg:h-3 lg:w-3;
+}
+
+#landing-slider-top-pagination
+    .swiper-pagination-bullet.swiper-pagination-bullet-active {
+    @apply w-6 bg-white lg:w-7;
+}
