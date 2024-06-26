@@ -36,8 +36,8 @@ export default function CarouselCategories() {
                     nextEl: '#carousel-cats-nextEl',
                 }}
             >
-                {data.map((item) => (
-                    <SwiperSlide key={`carousel-category-${item}`}>
+                {data.map((item, index) => (
+                    <SwiperSlide key={`carousel-category-${index}`}>
                         <Link
                             href={`/categories/${item.id}`}
                             className="flex flex-col items-center gap-4"

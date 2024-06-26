@@ -44,14 +44,14 @@ export default function Carousel(props: Props) {
             {/* navigation buttons */}
             <div className="absolute top-1/2 z-10 hidden w-full -translate-y-1/2 items-center justify-between lg:flex">
                 <button
-                    id={props.prevEl}
+                    id={props?.prevEl}
                     type="button"
                     className="-ms-6 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-[#292D32] shadow-xl"
                 >
                     <ArrowLeft2 />
                 </button>
                 <button
-                    id={props.nextEl}
+                    id={props?.nextEl}
                     type="button"
                     className="-me-6 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-[#292D32] shadow-xl"
                 >

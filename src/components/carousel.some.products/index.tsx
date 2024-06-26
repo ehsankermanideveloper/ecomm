@@ -28,8 +28,8 @@ export default function CarouselSomeProducts() {
                         },
                     }}
                 >
-                    {data.map((item) => (
-                        <SwiperSlide key={`spargin-saving-${item.id}`}>
+                    {data.map((item, index) => (
+                        <SwiperSlide key={`spargin-saving-${index}`}>
                             <Link
                                 href={`/product/${item.id}`}
                                 className="relative h-[18.875rem] w-[19.375rem] overflow-hidden rounded-2xl"
