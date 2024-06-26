@@ -29,8 +29,8 @@ export default function CarouselTrendingProducts() {
                     },
                 }}
             >
-                {data.map((item) => (
-                    <SwiperSlide key={`trending-card-${item.id}`}>
+                {data.map((item, index) => (
+                    <SwiperSlide key={`trending-card-${index}`}>
                         <Link
                             href={`/product/${item.id}`}
                             className="flex flex-col overflow-hidden rounded-[1.25rem] border-2 border-[#F5F5F7]"
