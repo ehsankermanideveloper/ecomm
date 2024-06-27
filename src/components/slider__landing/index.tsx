@@ -1,0 +1,45 @@
+'use client'
+import React from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation, Pagination, EffectFade } from 'swiper/modules'
+import WidthPrimary from '@/components/width.primary'
+
+import 'swiper/css/effect-fade'
+import data from './data'
+import Slide from './slide'
+import CarouselPagination from '../carousel/Pagination'
+import CarouselNavigationButton from '../carousel/NavigationButton'
+
+export default function SliderLanding() {
+    return (
+        <WidthPrimary className="relative mt-5">
+            <Swiper
+                modules={[Navigation, Pagination, EffectFade]}
+                effect="fade"
+                slidesPerView={1}
+                navigation={{
+                    nextEl: '#slider-nextID',
+                    prevEl: '#slider-prevID',
+                }}
+                pagination={{
+                    el: '#pagination-slider',
+                    clickable: true,
+                }}
+            >
+                {data.map((item, index) => (
+                    <SwiperSlide key={`landing-slider-${index}`}>
+                        <Slide {...item} key={`landing-slider-${index}`} />
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+
+            <CarouselNavigationButton
+                prevID="slider-prevID"
+                nextID="slider-nextID"
+                className="bottom-0 end-16 top-auto w-auto gap-3"
+            />
+
+            <CarouselPagination paginateID="pagination-slider" style={1} />
+        </WidthPrimary>
+    )
+}

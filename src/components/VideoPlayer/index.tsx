@@ -1,0 +1,51 @@
+'use client'
+import React, { useRef, useState } from 'react'
+
+const VideoPlayer = ({ src, poster }) => {
+    const videoRef = useRef(null)
+    const [play, setPlay] = useState(false)
+
+    const handleMouseEnter = () => {
+        setPlay(true)
+        videoRef.current.play()
+    }
+
+    const handleMouseLeave = () => {
+        setPlay(false)
+        videoRef.current.pause()
+    }
+
+    const handleWaiting = () => {
+        setPlay(true)
+    }
+
+    const handlePlaying = () => {
+        setPlay(true)
+    }
+
+    return (
+        <div
+            className="relative w-full"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+        >
+            {!play && (
+                <div className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/50 text-white">
+                    <img src="/images/icons/video.svg" alt="video.svg" />
+                </div>
+            )}
+            <video
+                ref={videoRef}
+                poster={poster}
+                src={src}
+                width="360"
+                onWaiting={handleWaiting}
+                onPlaying={handlePlaying}
+                onCanPlay={() => setPlay(false)}
+                className="cursor-pointer"
+            />
+        </div>
+    )
+}
+
+export default VideoPlayer
