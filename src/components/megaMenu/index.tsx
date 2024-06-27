@@ -1,8 +1,5 @@
 'use client'
 
-import * as React from 'react'
-import Link from 'next/link'
-import { cn } from '@/lib/utils'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -12,9 +9,11 @@ import {
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
+import { cn } from '@/lib/utils'
 import { HambergerMenu, Location } from 'iconsax-react'
+import Link from 'next/link'
+import * as React from 'react'
 import ShowCategory from './ShowCategory'
-import { useState } from 'react'
 
 const homeGardenTools = [
     {
