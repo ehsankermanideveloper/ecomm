@@ -7,7 +7,7 @@ import {
     NavigationMenuItem,
     NavigationMenuList,
     NavigationMenuTrigger,
-} from '../ui/navigation-menu'
+} from '../ui/navigation-right-menu'
 import { Button } from '../ui/button'
 import { Add, Minus, Trash } from 'iconsax-react'
 
@@ -112,7 +112,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     ]
 
     return (
-        <div className="z-30">
+        <div className="z-30 relative">
             <NavigationMenu className="bg-transparent">
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
@@ -125,7 +125,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                 </span>
                             </span>
                         </NavigationMenuTrigger>
-                        <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
+                        <NavigationMenuContent    >
                             <div className="w-[430px]">
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
                                     Cart (3)

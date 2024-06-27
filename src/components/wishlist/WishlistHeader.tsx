@@ -1,14 +1,14 @@
+import { Heart } from 'iconsax-react'
+import Image from 'next/image'
 import type { FC } from 'react'
+import { Button } from '../ui/button'
 import {
     NavigationMenu,
     NavigationMenuContent,
     NavigationMenuItem,
     NavigationMenuList,
     NavigationMenuTrigger,
-} from '../ui/navigation-menu'
-import { Heart, ProfileCircle } from 'iconsax-react'
-import Image from 'next/image'
-import { Button } from '../ui/button'
+} from '../ui/navigation-right-menu'
 
 interface WishlistHeaderProps {}
 

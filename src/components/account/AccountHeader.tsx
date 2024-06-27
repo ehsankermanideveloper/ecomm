@@ -1,24 +1,22 @@
 import {
-    Medal,
-    ProfileCircle,
-    User,
-    Notification,
-    Messages2,
-    ClipboardText,
     Bag2,
+    ClipboardText,
     MagicStar,
+    Medal,
+    Messages2,
+    Notification,
+    ProfileCircle
 } from 'iconsax-react'
 import Link from 'next/link'
 import type { FC } from 'react'
+import { Badge } from '../ui/badge'
 import {
     NavigationMenu,
     NavigationMenuContent,
     NavigationMenuItem,
     NavigationMenuList,
     NavigationMenuTrigger,
-} from '../ui/navigation-menu'
-import { Badge } from '../ui/badge'
-import { Avatar } from '../avatar'
+} from '../ui/navigation-right-menu'
 
 interface AccountHeaderProps {}
 
