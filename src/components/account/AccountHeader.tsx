@@ -1,0 +1,185 @@
+import {
+    Medal,
+    ProfileCircle,
+    User,
+    Notification,
+    Messages2,
+    ClipboardText,
+    Bag2,
+    MagicStar,
+} from 'iconsax-react'
+import Link from 'next/link'
+import type { FC } from 'react'
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '../ui/navigation-menu'
+import { Badge } from '../ui/badge'
+import { Avatar } from '../avatar'
+
+interface AccountHeaderProps {}
+
+const AccountHeader: FC<AccountHeaderProps> = ({}) => {
+    return (
+        <div className="z-30">
+            <NavigationMenu className="bg-transparent">
+                <NavigationMenuList>
+                    <NavigationMenuItem className="bg-transparent">
+                        <NavigationMenuTrigger className="flex flex-row bg-transparent pl-0 items-start">
+                            <ProfileCircle size="24" color="#070707" />
+                            <span className="flex flex-col items-start gap-2 text-sm font-normal">
+                                Sign in
+                                <span className="text-base font-semibold">
+                                    Account
+                                </span>
+                            </span>
+                        </NavigationMenuTrigger>
+                        <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
+                            <div className="flex w-full flex-row items-center justify-between px-[16px] py-[9px]">
+                                <div className="flex flex-row items-center justify-start gap-1">
+                                    <span className="flex h-10 w-10 flex-row items-center justify-center bg-[#c4def9] rounded-full">
+                                        <svg
+                                        className='w-6 h-6'
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="16"
+                                            height="16"
+                                            viewBox="0 0 16 16"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M13.3332 14C13.3332 13.0696 13.3332 12.6044 13.2183 12.2259C12.9598 11.3736 12.2929 10.7067 11.4406 10.4482C11.0621 10.3333 10.5969 10.3333 9.6665 10.3333H6.33317C5.4028 10.3333 4.93761 10.3333 4.55908 10.4482C3.70681 10.7067 3.03986 11.3736 2.78133 12.2259C2.6665 12.6044 2.6665 13.0696 2.6665 14M10.9998 5C10.9998 6.65685 9.65669 8 7.99984 8C6.34298 8 4.99984 6.65685 4.99984 5C4.99984 3.34315 6.34298 2 7.99984 2C9.65669 2 10.9998 3.34315 10.9998 5Z"
+                                                stroke="#070707"
+                                                stroke-width="1.5"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </span>
+
+                                    <span className='text-sm font-semibold text-[#070707] -tracking-[0.42px]'>Olivia@untitledui.com</span>
+                                </div>
+                            </div>
+                            <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                            <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                        <svg
+                                        className='w-4 h-4'
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="16"
+                                            height="16"
+                                            viewBox="0 0 16 16"
+                                            fill="none"
+                                        >
+                                            <path
+                                                d="M13.3332 14C13.3332 13.0696 13.3332 12.6044 13.2183 12.2259C12.9598 11.3736 12.2929 10.7067 11.4406 10.4482C11.0621 10.3333 10.5969 10.3333 9.6665 10.3333H6.33317C5.4028 10.3333 4.93761 10.3333 4.55908 10.4482C3.70681 10.7067 3.03986 11.3736 2.78133 12.2259C2.6665 12.6044 2.6665 13.0696 2.6665 14M10.9998 5C10.9998 6.65685 9.65669 8 7.99984 8C6.34298 8 4.99984 6.65685 4.99984 5C4.99984 3.34315 6.34298 2 7.99984 2C9.65669 2 10.9998 3.34315 10.9998 5Z"
+                                                stroke="#070707"
+                                                stroke-width="1.5"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                            <span className="text-sm font-medium text-[#070707]">
+                                                Profile
+                                            </span>
+                                        </div>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <Medal className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>E-Comme Club</span>
+                                        </div>
+                                        <span className="text-xs font-normal text-[#070707]">
+                                            2 Point
+                                        </span>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <MagicStar className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>E-Comme Plus</span>
+                                        </div>
+                                        <span className="text-xs font-semibold text-[#3570DB]">
+                                            Buy
+                                        </span>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <Bag2 className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>Orders</span>
+                                        </div>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <ClipboardText className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>Lists</span>
+                                        </div>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <Messages2 className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>Reviews</span>
+                                        </div>
+                                    </li>
+                                </Link>
+                                <Link href={'#'}>
+                                    <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <div className="flex flex-row items-center justify-start gap-1">
+                                            <Notification className="h-4 w-4 font-normal text-[#070707]" />
+
+                                            <span>Messages</span>
+                                        </div>
+                                        <Badge className="flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
+                                            2
+                                        </Badge>
+                                    </li>
+                                </Link>
+                            </ul>
+                            <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                            <div className="flex w-full flex-row items-center justify-between px-[16px] py-[9px]">
+                                <div className="flex flex-row items-center justify-start gap-1">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 16 16"
+                                        fill="none"
+                                    >
+                                        <path
+                                            d="M10.6667 11.3333L14 8M14 8L10.6667 4.66667M14 8H6M6 2H5.2C4.0799 2 3.51984 2 3.09202 2.21799C2.7157 2.40973 2.40973 2.71569 2.21799 3.09202C2 3.51984 2 4.07989 2 5.2V10.8C2 11.9201 2 12.4802 2.21799 12.908C2.40973 13.2843 2.71569 13.5903 3.09202 13.782C3.51984 14 4.0799 14 5.2 14H6"
+                                            stroke="#070707"
+                                            stroke-width="1.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                        />
+                                    </svg>
+
+                                    <span>Log out</span>
+                                </div>
+                            </div>
+                        </NavigationMenuContent>
+                    </NavigationMenuItem>
+                </NavigationMenuList>
+            </NavigationMenu>
+        </div>
+    )
+}
+export default AccountHeader
