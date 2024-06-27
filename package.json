@@ -19,6 +19,7 @@
         "@clerk/nextjs": "^5.1.6",
         "@radix-ui/react-avatar": "^1.1.0",
         "@radix-ui/react-checkbox": "^1.1.0",
+        "@radix-ui/react-dropdown-menu": "^2.1.1",
         "@radix-ui/react-navigation-menu": "^1.2.0",
         "@radix-ui/react-slot": "^1.1.0",
         "@reduxjs/toolkit": "^2.2.5",
@@ -77,10 +78,5 @@
         "tailwindcss": "^3.4.4",
         "typescript": "^5.4.5"
     },
-    "packageManager": "yarn@1.22.22",
-    "eslintConfig": {
-        "extends": [
-            "plugin:storybook/recommended"
-        ]
-    }
+    "packageManager": "yarn@1.22.22"
 }

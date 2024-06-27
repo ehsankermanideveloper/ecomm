@@ -1,0 +1,17 @@
+import Link from 'next/link'
+import type { FC } from 'react'
+
+export type MenuItem = {
+    name: string
+    url: string
+    id: string
+}
+
+const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, url }) => {
+    return (
+        <Link href={'#'} className="text-sm font-light text-[#46474a] lin">
+            {name}
+        </Link>
+    )
+}
+export default ShowSubCategoryItems
