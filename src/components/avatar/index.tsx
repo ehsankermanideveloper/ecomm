@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { ReactNode } from 'react'
 
 type AvatarProps = {
-    src: string | ReactNode
+    src: string
     alt: string
     fallback?: string
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
