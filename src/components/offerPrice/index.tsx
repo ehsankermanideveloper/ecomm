@@ -5,7 +5,7 @@ type Props = {
     price: number
     discount: number
     currency: string
-    className: string
+    className?: string
 }
 
 export default function OfferPrice(props: Props) {

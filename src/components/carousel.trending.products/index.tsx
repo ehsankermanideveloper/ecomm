@@ -3,7 +3,7 @@ import React from 'react'
 import WidthPrimary from '../width.primary'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
-import BadgeHot from '../ui/Badge.hot'
+import BadgeOffer from '../ui/Badge.offer'
 import Link from 'next/link'
 import data from './data'
 import OfferPrice from '../offerPrice'
@@ -19,8 +19,8 @@ export default function CarouselTrendingProducts() {
                 responsive={{
                     breakpoints: {
                         320: {
-                            spaceBetween: 20,
-                            slidesPerView: 2.4,
+                            spaceBetween: 10,
+                            slidesPerView: 2.1,
                         },
                         1000: {
                             spaceBetween: 20,
@@ -66,7 +66,7 @@ export default function CarouselTrendingProducts() {
                                             currency={item.currency}
                                             className="me-auto hidden lg:block"
                                         />
-                                        <BadgeHot>{item.discount}%</BadgeHot>
+                                        <BadgeOffer discount={item.discount} />
                                     </div>
 
                                     <OfferPrice
