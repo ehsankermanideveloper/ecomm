@@ -68,7 +68,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
 
     return (
         <ul
-            className="fixed bottom-0 z-50 flex h-24 w-full flex-row items-start justify-around bg-[#fff] px-1 pt-4 text-[#797979]"
+            className="fixed bottom-0 z-50 flex h-24 w-full flex-row-reverse items-start justify-around bg-[#fff] px-1 pt-4 text-[#797979]"
             style={{
                 boxShadow: '0 -4px 4px 0 rgba(208,208,208, 0.25)',
             }}
