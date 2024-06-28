@@ -13,16 +13,8 @@ export default function CarouselCategories() {
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
                 responsive={{
-                    360: {
-                        slidesPerView: 4.5,
-                        spaceBetween: 20,
-                    },
-                    600: {
-                        slidesPerView: 5.5,
-                        spaceBetween: 20,
-                    },
-                    768: {
-                        slidesPerView: 6.5,
+                    320: {
+                        slidesPerView: 3.5,
                         spaceBetween: 20,
                     },
                     1000: {

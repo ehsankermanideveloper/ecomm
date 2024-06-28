@@ -2,7 +2,7 @@ import { Children } from '@/_types'
 import React from 'react'
 import { Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
-import { SwiperOptions } from 'swiper/types'
+import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import Title from './Title'
 import CarouselNavigationButton from './NavigationButton'
 
@@ -12,10 +12,11 @@ type Props = Children & {
     nextID: string
     prevID: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
+    onSlideChange?: (e: SwiperType) => void
 }
 
 export default function Carousel(props: Props) {
-    const { title, url, nextID, prevID, responsive } = props
+    const { title, url, nextID, prevID, responsive, onSlideChange } = props
 
     return (
         <div className="relative">
@@ -28,6 +29,7 @@ export default function Carousel(props: Props) {
                     nextEl: `#${nextID}`,
                     prevEl: `#${prevID}`,
                 }}
+                onSlideChange={onSlideChange}
             >
                 {props.children}
             </Swiper>

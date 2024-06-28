@@ -3,6 +3,8 @@ import Link from 'next/link'
 import React from 'react'
 import BadgeOffer from '../ui/Badge.offer'
 import OfferPrice from '../offerPrice'
+import Favorite from '../favorite'
+import ColorBullets from '../color__bullets'
 
 type Props = {
     id: string
@@ -36,32 +38,17 @@ export default function Card({
     toPrice,
 }: Props) {
     return (
-        <>
+        <div className="relative">
+            <Favorite {...{ favorite }} />
+
             <Link
                 href={`/product/${id}`}
-                className="relative overflow-hidden rounded-2xl"
+                className="relative overflow-hidden rounded-2xl block"
             >
                 <img src={image} alt="" className="aspect-square w-full" />
 
-                <div className="absolute start-2 top-2 flex flex-col items-center lg:start-4 lg:top-4">
-                    {colors.map((color) => (
-                        <div
-                            key={color}
-                            className="mt-0.5 aspect-square w-2.5 rounded-full lg:w-3"
-                            style={{ backgroundColor: color }}
-                        />
-                    ))}
-                    +
-                </div>
 
-                {/* favorite */}
-                <div className="absolute end-2 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white shadow-lg">
-                    <Heart
-                        size={24}
-                        color={favorite ? '#F02D3A' : '#292D32'}
-                        variant={favorite ? 'Bold' : 'Outline'}
-                    />
-                </div>
+                <ColorBullets colors={colors} />
 
                 {discount && (
                     <div className="absolute bottom-4 end-4">
@@ -110,6 +97,6 @@ export default function Card({
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     )
 }

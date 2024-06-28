@@ -6,13 +6,14 @@ export default function BannersBottom() {
     return (
         <WidthPrimary className="mt-10">
             <div
-                className="relative flex h-60 items-center justify-end overflow-hidden rounded-[1.25rem] bg-cover bg-center lg:h-96"
+                className="relative flex h-60 items-center justify-end overflow-hidden rounded-[1.25rem] bg-cover bg-no-repeat bg-center lg:h-96"
                 style={{
                     backgroundImage: `url(/images/landing/banner-9.png)`,
-                    backgroundPositionX: 'left',
+                    backgroundPositionX: '30%',
+                    backgroundPositionY:'center'
                 }}
             >
-                <div className="relative flex flex-col items-center justify-center gap-4 p-5 lg:flex-row">
+                <div className="relative flex flex-col items-center justify-center gap-4 lg:p-5 lg:flex-row">
                     <div className="flex w-48 flex-col gap-3 lg:w-[26.25rem] lg:gap-5">
                         <p className="text-base font-black leading-tight text-black lg:text-[2rem]">
                             Revitalize Your Routine: MegaSkincare Sale

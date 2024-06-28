@@ -10,7 +10,7 @@ export default function WidthPrimary(props: Props) {
     return (
         <div
             className={cn(
-                'mx-auto w-full max-w-[82rem] px-5 xl:px-0',
+                'mx-auto w-full max-w-[82rem] px-3 xl:px-0',
                 props.className
             )}
         >

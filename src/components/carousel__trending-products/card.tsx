@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import React, { Suspense } from 'react'
+import React from 'react'
 import OfferPrice from '../offerPrice'
 import BadgeOffer from '../ui/Badge.offer'
 import VideoPlayer from '../VideoPlayer'
@@ -11,6 +11,7 @@ type Props = {
     currency: string
     price: number
     discount: number
+    activeSlide: boolean
 }
 
 export default function Card({
@@ -20,13 +21,18 @@ export default function Card({
     currency,
     price,
     discount,
+    activeSlide,
 }: Props) {
     return (
         <Link
             href={`/product/${id}`}
             className="flex flex-col overflow-hidden rounded-[1.25rem] border-2 border-[#F5F5F7]"
         >
-            <VideoPlayer src={video} poster={gallery[0]} />
+            <VideoPlayer
+                src={video}
+                poster={gallery[0]}
+                activeSlide={activeSlide}
+            />
 
             <div className="flex items-start gap-3 rounded-b-[1.25rem] bg-white p-3">
                 <img src={gallery[1]} alt="" className="h-auto w-14" />
