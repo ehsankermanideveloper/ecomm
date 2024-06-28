@@ -31,14 +31,16 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             url: '#',
         },
         {
-            icon: <Heart variant={selected === 'Favorite' ? 'Bold' : 'Outline'} />,
+            icon: (
+                <Heart variant={selected === 'Favorite' ? 'Bold' : 'Outline'} />
+            ),
             title: 'Favorite',
             url: '#',
         },
         {
             icon: (
                 <ShoppingCartIcon
-                variant={selected === 'Cart' ? 'Bold' : 'Outline'}
+                    variant={selected === 'Cart' ? 'Bold' : 'Outline'}
                     className={cn(
                         'text-[#797979]',
                         selected === 'Cart' && 'text-[#4A8CE7]'
@@ -49,7 +51,11 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             url: '#',
         },
         {
-            icon: <SearchStatus variant={selected === 'Category' ? 'Bold' : 'Outline'} />,
+            icon: (
+                <SearchStatus
+                    variant={selected === 'Category' ? 'Bold' : 'Outline'}
+                />
+            ),
             title: 'Category',
             url: '#',
         },
@@ -63,7 +69,11 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     return (
         <ul className="fixed bottom-0 z-50 flex h-24 w-full flex-row-reverse items-start justify-around bg-[#fff] px-1 pt-4 text-[#797979]">
             {items.map((item) => (
-                <Link href={item.url} onClick={() => setSelected(item.title)}>
+                <Link
+                    key={item.title}
+                    href={item.url}
+                    onClick={() => setSelected(item.title)}
+                >
                     <li
                         className={cn(
                             'flex flex-col items-center justify-center gap-4',

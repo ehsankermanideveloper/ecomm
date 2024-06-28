@@ -7,7 +7,7 @@ interface UserInfoProps {}
 
 const UserInfo: FC<UserInfoProps> = ({}) => {
     return (
-        <ul className="my-auto flex h-11 flex-row justify-center gap-6">
+        <ul className="my-auto flex h-11 flex-row justify-center gap-6 min-w-fit">
             <li className="flex flex-row">
                 <AccountHeader />
             </li>
