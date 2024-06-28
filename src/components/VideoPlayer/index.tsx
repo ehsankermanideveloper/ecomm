@@ -30,7 +30,7 @@ const VideoPlayer = ({ src, poster }) => {
             onMouseLeave={handleMouseLeave}
         >
             {!play && (
-                <div className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-black/50 text-white">
+                <div className="pointer-events-none absolute inset-0 z-0 flex cursor-pointer items-center justify-center bg-black/50 text-white">
                     <img src="/images/icons/video.svg" alt="video.svg" />
                 </div>
             )}
