@@ -3,7 +3,6 @@ import React, { Suspense } from 'react'
 import OfferPrice from '../offerPrice'
 import BadgeOffer from '../ui/Badge.offer'
 import VideoPlayer from '../VideoPlayer'
-import ReactPlayer from 'react-player'
 
 type Props = {
     id: string
