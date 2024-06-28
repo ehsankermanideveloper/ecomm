@@ -6,33 +6,33 @@ import OfferPrice from '../offerPrice'
 
 type Props = {
     id: string
-    title: string
     image: string
+    colors: string[]
+    favorite: boolean
     discount?: number
-    currency?: string
-    shipping?: string
     price?: number
-    colors?: string[]
-    retes?: number
-    reviews?: number
-    favorite?: boolean
     fromPrice?: number
     toPrice?: number
+    reviews: number
+    currency: string
+    title: string
+    rates?: number
+    shipping: string
 }
 
-export default function ProductCard1({
-    id,
+export default function Card({
     colors,
     currency,
     discount,
+    favorite,
+    id,
     image,
     price,
+    rates,
+    reviews,
     shipping,
     title,
-    favorite,
     fromPrice,
-    retes,
-    reviews,
     toPrice,
 }: Props) {
     return (
@@ -62,6 +62,12 @@ export default function ProductCard1({
                         variant={favorite ? 'Bold' : 'Outline'}
                     />
                 </div>
+
+                {discount && (
+                    <div className="absolute bottom-4 end-4">
+                        <BadgeOffer discount={discount} />
+                    </div>
+                )}
             </Link>
 
             <div className="flex flex-col gap-2.5 py-4">
@@ -93,7 +99,7 @@ export default function ProductCard1({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{retes}</span>{' '}
+                    <span className="text-black">{rates}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
                 </div>
 
@@ -102,7 +108,6 @@ export default function ProductCard1({
                         <TruckFast size={18} />
                         {shipping}
                     </div>
-                    {discount && <BadgeOffer discount={discount} />}
                 </div>
             </div>
         </>

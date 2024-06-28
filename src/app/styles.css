@@ -69,7 +69,7 @@
 
 @layer base {
     * {
-        @apply border-border;
+        @apply select-none border-border;
     }
     body {
         font-family: 'DM Sans', sans-serif;
@@ -78,14 +78,13 @@
 }
 
 .swiper-button-disabled {
-    @apply pointer-events-none opacity-30;
+    @apply pointer-events-none select-none opacity-30;
 }
 
-#landing-slider-top-pagination .swiper-pagination-bullet {
+.pagination-style-1 .swiper-pagination-bullet {
     @apply h-2 w-2 rounded-xl bg-[#BDBDBD] duration-200 lg:h-3 lg:w-3;
 }
 
-#landing-slider-top-pagination
-    .swiper-pagination-bullet.swiper-pagination-bullet-active {
+.pagination-style-1 .swiper-pagination-bullet.swiper-pagination-bullet-active {
     @apply w-6 bg-white lg:w-7;
 }

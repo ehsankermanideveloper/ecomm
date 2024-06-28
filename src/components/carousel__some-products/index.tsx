@@ -3,12 +3,9 @@ import React from 'react'
 import WidthPrimary from '../width.primary'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
-import data from '../carousel.sparing.saving/data'
-import Link from 'next/link'
-import { Star1, TruckFast } from 'iconsax-react'
-import BadgeOffer from '../ui/Badge.offer'
+import data from '../carousel__sparing-saving/data'
 import Banner from '../banner'
-import ProductCard1 from '../product.card.1'
+import Card from './card'
 
 export default function CarouselSomeProducts() {
     return (
@@ -16,21 +13,19 @@ export default function CarouselSomeProducts() {
             <div className="order-2 lg:order-1">
                 <Carousel
                     title="Some Products"
-                    nextEl="some-products-nextEl"
-                    prevEl="some-products-prevEl"
+                    nextID="some-products-nextEl"
+                    prevID="some-products-prevEl"
                     url="#"
                     responsive={{
-                        breakpoints: {
-                            320: {
-                                slidesPerView: 2,
-                                spaceBetween: 20,
-                            },
+                        320: {
+                            slidesPerView: 2,
+                            spaceBetween: 20,
                         },
                     }}
                 >
                     {data.map((item, index) => (
                         <SwiperSlide key={`spargin-saving-${index}`}>
-                            <ProductCard1 {...item} />
+                            <Card {...item} />
                         </SwiperSlide>
                     ))}
                 </Carousel>
