@@ -18,14 +18,14 @@ export default function CarouselNavigationButton(props: Props) {
             <button
                 type="button"
                 id={props.prevID}
-                className="-m-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
+                className="flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
             >
                 <ArrowLeft2 />
             </button>
             <button
                 type="button"
                 id={props.nextID}
-                className="-m-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
+                className="flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
             >
                 <ArrowRight2 />
             </button>
