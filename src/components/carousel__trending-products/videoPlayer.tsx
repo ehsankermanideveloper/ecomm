@@ -46,8 +46,9 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
                 onPlaying={handlePlay}
                 onEnded={handlePause}
                 onCanPlay={() => setPlay(false)}
-                className="cursor-pointer"
+                className="cursor-pointer transition-none"
                 muted
+                playsInline
                 controls={false}
             />
         </div>
