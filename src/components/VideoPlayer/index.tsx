@@ -1,7 +1,7 @@
 'use client'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
-const VideoPlayer = ({ src, poster }) => {
+const VideoPlayer = ({ src, poster, activeSlide }) => {
     const videoRef = useRef(null)
     const [play, setPlay] = useState(false)
 
@@ -23,11 +23,26 @@ const VideoPlayer = ({ src, poster }) => {
         setPlay(true)
     }
 
+    useEffect(() => {
+        if (activeSlide) {
+            videoRef.current.play()
+            setPlay(true)
+        } else {
+            videoRef.current.pause()
+            setPlay(false)
+        }
+    }, [activeSlide])
+
     return (
         <div
+            onContextMenu={(e) => {
+                e.preventDefault()
+            }}
             className="relative w-full"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
+            onTouchStart={handleMouseEnter}
+            onTouchEnd={handleMouseLeave}
         >
             {!play && (
                 <div className="pointer-events-none absolute inset-0 z-0 flex cursor-pointer items-center justify-center bg-black/50 text-white">

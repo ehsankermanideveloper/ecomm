@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import WidthPrimary from '../width.primary'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
@@ -7,6 +7,7 @@ import data from './data'
 import Card from './card'
 
 export default function CarouselTrendingProducts() {
+    const [activeSlide, setActiveSlide] = useState<number>(0)
     return (
         <WidthPrimary className="mt-10">
             <Carousel
@@ -16,18 +17,22 @@ export default function CarouselTrendingProducts() {
                 prevID="trending-products-prevID"
                 responsive={{
                     320: {
-                        spaceBetween: 10,
-                        slidesPerView: 2.1,
+                        slidesPerView: 1.5,
+                        spaceBetween: 12,
                     },
-                    1000: {
-                        spaceBetween: 20,
+                    1024: {
                         slidesPerView: 4,
+                        spaceBetween: 20,
                     },
+                }}
+                onSlideChange={(e) => {
+                    setActiveSlide(e.activeIndex)
+                    console.log(e.activeIndex)
                 }}
             >
                 {data.map((item, index) => (
                     <SwiperSlide key={`trending-card-${index}`}>
-                        <Card {...item} />
+                        <Card {...item} activeSlide={activeSlide === index} />
                     </SwiperSlide>
                 ))}
             </Carousel>

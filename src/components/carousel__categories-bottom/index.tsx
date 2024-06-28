@@ -14,8 +14,8 @@ export default function CarouselCategoriesBottom() {
                 prevID="cats-bottom-prevID"
                 responsive={{
                     320: {
-                        slidesPerView: 2.1,
-                        spaceBetween: 16,
+                        slidesPerView: 1.8,
+                        spaceBetween: 12,
                     },
                     1000: {
                         slidesPerView: 4.1,

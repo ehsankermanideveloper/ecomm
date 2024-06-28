@@ -18,6 +18,10 @@ export default function CarouselSomeProducts() {
                     url="#"
                     responsive={{
                         320: {
+                            slidesPerView: 1.8,
+                            spaceBetween: 12,
+                        },
+                        1024: {
                             slidesPerView: 2,
                             spaceBetween: 20,
                         },
@@ -35,7 +39,7 @@ export default function CarouselSomeProducts() {
                 <Banner
                     image="/images/landing/banner-3.png"
                     title="Explore world of technology"
-                    title-width="12ch"
+                    classTitle='w-[12ch] text-xl'
                     url=""
                 />
             </div>
