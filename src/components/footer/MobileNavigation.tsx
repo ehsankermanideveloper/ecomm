@@ -74,7 +74,11 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             }}
         >
             {items.map((item) => (
-                <Link href={item.url} onClick={() => setSelected(item.title)}>
+                <Link
+                    key={item.title}
+                    href={item.url}
+                    onClick={() => setSelected(item.title)}
+                >
                     <li
                         className={cn(
                             'flex flex-col items-center justify-center gap-4',

@@ -6,7 +6,7 @@ interface LogoWithTextProps {}
 
 const LogoWithText: FC<LogoWithTextProps> = () => {
     return (
-        <div className="flex flex-row gap-2">
+        <div className="flex  flex-row gap-2 min-w-fit">
             <Image src={Logo} alt="" width={64} height={64} />
             <div className="flex flex-col">
                 <span className="text-[32px] font-light -tracking-[0.96px]">
