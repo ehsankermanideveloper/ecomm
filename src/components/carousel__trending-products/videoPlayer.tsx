@@ -5,32 +5,20 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
     const videoRef = useRef(null)
     const [play, setPlay] = useState(false)
 
-    const handleMouseEnter = () => {
+    const handlePlay = () => {
         setPlay(true)
         videoRef.current.play()
     }
 
-    const handleMouseLeave = () => {
+    const handlePause = () => {
         setPlay(false)
         videoRef.current.pause()
     }
 
-    const handleWaiting = () => {
-        setPlay(true)
-    }
-
-    const handlePlaying = () => {
-        setPlay(true)
-    }
 
     useEffect(() => {
-        if (activeSlide) {
-            videoRef.current.play()
-            setPlay(true)
-        } else {
-            videoRef.current.pause()
-            setPlay(false)
-        }
+        if (activeSlide) handlePlay()
+        else handlePause()
     }, [activeSlide])
 
     return (
@@ -38,11 +26,11 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
             onContextMenu={(e) => {
                 e.preventDefault()
             }}
-            className="relative w-full"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            onTouchStart={handleMouseEnter}
-            onTouchEnd={handleMouseLeave}
+            className="relative w-full aspect-[360/640]"
+            onMouseEnter={handlePlay}
+            onMouseLeave={handlePause}
+            onTouchStart={handlePlay}
+            onTouchEnd={handlePause}
         >
             {!play && (
                 <div className="pointer-events-none absolute inset-0 z-0 flex cursor-pointer items-center justify-center bg-black/50 text-white">
@@ -54,11 +42,13 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
                 // poster={poster}
                 src={src}
                 width="360"
-                onWaiting={handleWaiting}
-                onPlaying={handlePlaying}
+                onWaiting={handlePause}
+                onPlaying={handlePlay}
+                onEnded={handlePause}
                 onCanPlay={() => setPlay(false)}
                 className="cursor-pointer"
                 muted
+                controls={false}
             />
         </div>
     )

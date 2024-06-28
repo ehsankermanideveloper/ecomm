@@ -2,7 +2,7 @@ import Link from 'next/link'
 import React from 'react'
 import OfferPrice from '../offerPrice'
 import BadgeOffer from '../ui/Badge.offer'
-import VideoPlayer from '../VideoPlayer'
+import VideoPlayer from './videoPlayer'
 
 type Props = {
     id: string
