@@ -36,13 +36,14 @@ const VideoPlayer = ({ src, poster }) => {
             )}
             <video
                 ref={videoRef}
-                poster={poster}
+                // poster={poster}
                 src={src}
                 width="360"
                 onWaiting={handleWaiting}
                 onPlaying={handlePlaying}
                 onCanPlay={() => setPlay(false)}
                 className="cursor-pointer"
+                muted
             />
         </div>
     )
