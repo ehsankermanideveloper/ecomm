@@ -73,10 +73,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                 ))}
                 <li className="flex flex-col items-start justify-start gap-6">
                     <LogoWithText />
-                    <Button
-                        variant="ghost"
-                        className="rounded-[8px] border border-[#A6A6A6] px-4 py-3"
-                    >
+                    <div className="rounded-[8px] border border-[#A6A6A6] px-4 py-3">
                         <NavigationMenu>
                             <NavigationMenuItem>
                                 <NavigationMenuTrigger className="bg-transparent pr-0">
@@ -93,7 +90,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 </NavigationMenuContent>
                             </NavigationMenuItem>
                         </NavigationMenu>
-                    </Button>
+                    </div>
                 </li>
             </ul>
         </div>
