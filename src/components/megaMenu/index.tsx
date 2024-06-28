@@ -1,5 +1,8 @@
 'use client'
 
+import * as React from 'react'
+import Link from 'next/link'
+import { HambergerMenu, Location } from 'iconsax-react'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -10,12 +13,18 @@ import {
     navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
 import { cn } from '@/lib/utils'
-import { HambergerMenu, Location } from 'iconsax-react'
-import Link from 'next/link'
-import * as React from 'react'
 import ShowCategory from './ShowCategory'
 import SelectLanguage from '../selectLanguage'
 
+// Types
+interface Category {
+    id: string
+    name: string
+    url: string
+    children: Category[]
+}
+
+// Static data
 const homeGardenTools = [
     {
         id: 'home-garden-tools',
@@ -397,6 +406,39 @@ const data = {
     ],
 }
 
+// ListItem Component
+interface ListItemProps extends React.ComponentPropsWithoutRef<'a'> {
+    title: string
+    children?: React.ReactNode
+}
+
+const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
+    ({ className, title, children, ...props }, ref) => {
+        return (
+            <li>
+                <NavigationMenuLink asChild>
+                    <a
+                        ref={ref}
+                        className={cn(
+                            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+                            className
+                        )}
+                        {...props}
+                    >
+                        <div className="text-sm font-medium leading-none">
+                            {title}
+                        </div>
+                        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                            {children}
+                        </p>
+                    </a>
+                </NavigationMenuLink>
+            </li>
+        )
+    }
+)
+ListItem.displayName = 'ListItem'
+
 export function MegaMenu() {
     return (
         <div className="z-20 w-full bg-[#F5F5F5] py-2">
@@ -405,109 +447,37 @@ export function MegaMenu() {
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
                             <NavigationMenuTrigger className="bg-transparent pl-0">
-                                {' '}
                                 <HambergerMenu className="h-6 w-6" /> Category
                             </NavigationMenuTrigger>
                             <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                                 <ShowCategory {...data} />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Best Selling
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Home
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Fashion
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Baby
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Technology
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
+                        {['Best Selling', 'Home', 'Fashion', 'Baby', 'Technology'].map((item) => (
+                            <NavigationMenuItem key={item}>
+                                <Link href="/docs" legacyBehavior passHref>
+                                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
+                                        {item}
+                                    </NavigationMenuLink>
+                                </Link>
+                            </NavigationMenuItem>
+                        ))}
                     </NavigationMenuList>
                 </NavigationMenu>
                 <NavigationMenu>
                     <NavigationMenuList>
-                        <NavigationMenuItem className="bg-transparent">
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Sell
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
+                        {['Sell', 'Gift Cards'].map((item) => (
+                            <NavigationMenuItem key={item}>
+                                <Link href="/docs" legacyBehavior passHref>
+                                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
+                                        {item}
+                                    </NavigationMenuLink>
+                                </Link>
+                            </NavigationMenuItem>
+                        ))}
                         <NavigationMenuItem>
                             <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    Gift Cards
-                                </NavigationMenuLink>
-                            </Link>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
+                                <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
                                     <Location className="h-6 w-6" />
                                     USA, United Sta...
                                 </NavigationMenuLink>
@@ -522,31 +492,3 @@ export function MegaMenu() {
         </div>
     )
 }
-
-const ListItem = React.forwardRef<
-    React.ElementRef<'a'>,
-    React.ComponentPropsWithoutRef<'a'>
->(({ className, title, children, ...props }, ref) => {
-    return (
-        <li>
-            <NavigationMenuLink asChild>
-                <a
-                    ref={ref}
-                    className={cn(
-                        'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-                        className
-                    )}
-                    {...props}
-                >
-                    <div className="text-sm font-medium leading-none">
-                        {title}
-                    </div>
-                    <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                        {children}
-                    </p>
-                </a>
-            </NavigationMenuLink>
-        </li>
-    )
-})
-ListItem.displayName = 'ListItem'
