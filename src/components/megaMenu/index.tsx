@@ -14,6 +14,7 @@ import { HambergerMenu, Location } from 'iconsax-react'
 import Link from 'next/link'
 import * as React from 'react'
 import ShowCategory from './ShowCategory'
+import SelectLanguage from '../selectLanguage'
 
 const homeGardenTools = [
     {
@@ -513,18 +514,7 @@ export function MegaMenu() {
                             </Link>
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <NavigationMenuTrigger className="bg-transparent pr-0">
-                                <img src="https://flagsapi.com/US/flat/24.png" />
-                                English
-                            </NavigationMenuTrigger>
-                            <NavigationMenuContent>
-                                <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                                    <li className="flex flex-row items-center justify-start">
-                                        <img src="https://flagsapi.com/IR/flat/24.png" />
-                                        Persian
-                                    </li>
-                                </ul>
-                            </NavigationMenuContent>
+                            <SelectLanguage />
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>

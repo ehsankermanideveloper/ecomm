@@ -8,6 +8,7 @@ import {
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
 import { Button } from '../ui/button'
+import SelectLanguage from '../selectLanguage'
 
 interface FooterLinksProps {}
 
@@ -74,22 +75,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                 <li className="flex flex-col items-start justify-start gap-6">
                     <LogoWithText />
                     <div className="rounded-[8px] border border-[#A6A6A6] px-4 py-3">
-                        <NavigationMenu>
-                            <NavigationMenuItem>
-                                <NavigationMenuTrigger className="bg-transparent pr-0">
-                                    <img src="https://flagsapi.com/EN/flat/24.png" />
-                                    English
-                                </NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                    <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                                        <li className="flex flex-row items-center justify-start">
-                                            <img src="https://flagsapi.com/IR/flat/24.png" />
-                                            Persian
-                                        </li>
-                                    </ul>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
-                        </NavigationMenu>
+                        <SelectLanguage />
                     </div>
                 </li>
             </ul>
