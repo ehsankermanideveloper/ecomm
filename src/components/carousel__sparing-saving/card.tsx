@@ -20,6 +20,7 @@ type Props = {
     favorite?: boolean
     fromPrice?: number
     toPrice?: number
+    locale: string | string[]
 }
 
 export default function Card({
@@ -36,14 +37,15 @@ export default function Card({
     retes,
     reviews,
     toPrice,
+    locale,
 }: Props) {
     return (
         <div className="relative">
             <Favorite {...{ favorite }} />
 
             <Link
-                href={`/product/${id}`}
-                className="relative overflow-hidden rounded-2xl block"
+                href={`/${locale}/product/${id}/${title}`}
+                className="relative block overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />
 

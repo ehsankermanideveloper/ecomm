@@ -1,9 +1,12 @@
 'use client'
 import React, { useEffect, useRef, useState } from 'react'
+import { useMediaQuery } from 'usehooks-ts'
 
 const VideoPlayer = ({ src, poster, activeSlide }) => {
     const videoRef = useRef(null)
     const [play, setPlay] = useState(false)
+
+    const screen = useMediaQuery(`(min-width: 1024px)`)
 
     const handlePlay = () => {
         setPlay(true)
@@ -17,9 +20,11 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
     }
 
     useEffect(() => {
-        if (activeSlide) handlePlay()
+        console.log(screen)
+
+        if (activeSlide && !screen) handlePlay()
         else handlePause()
-    }, [activeSlide])
+    }, [activeSlide, screen])
 
     return (
         <div

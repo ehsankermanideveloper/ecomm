@@ -6,8 +6,10 @@ import { SwiperSlide } from 'swiper/react'
 import data from '../carousel__sparing-saving/data'
 import Banner from '../banner'
 import Card from './card'
+import { useParams } from 'next/navigation'
 
 export default function CarouselSomeProducts() {
+    const { locale } = useParams()
     return (
         <WidthPrimary className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div className="order-2 lg:order-1">
@@ -29,7 +31,7 @@ export default function CarouselSomeProducts() {
                 >
                     {data.map((item, index) => (
                         <SwiperSlide key={`spargin-saving-${index}`}>
-                            <Card {...item} />
+                            <Card {...item} locale={locale} />
                         </SwiperSlide>
                     ))}
                 </Carousel>
@@ -38,8 +40,8 @@ export default function CarouselSomeProducts() {
             <div className="relative order-1 lg:order-2 lg:mt-16">
                 <Banner
                     image="/images/landing/banner-3.png"
-                    title="Explore world of technology"
-                    classTitle='w-[12ch] text-xl'
+                    title-content="Explore world of technology"
+                    classTitle="w-[12ch] text-xl"
                     url=""
                 />
             </div>

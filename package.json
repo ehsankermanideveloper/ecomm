@@ -41,7 +41,8 @@
         "redux-persist": "^6.0.0",
         "swiper": "^11.1.4",
         "tailwind-merge": "^2.3.0",
-        "tailwindcss-animate": "^1.0.7"
+        "tailwindcss-animate": "^1.0.7",
+        "usehooks-ts": "^3.1.0"
     },
     "devDependencies": {
         "@jest/globals": "^29.7.0",

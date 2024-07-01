@@ -1,39 +1,51 @@
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { ReactNode } from 'react'
 
 type Props = {
     image: string
     url: string
-    title: string
+    'title-content': ReactNode
+    'btn-content'?: ReactNode
     classTitle?: string
-    'url-text'?: string
     className?: string
     classImage?: string
+    classBtn?: string
+    classContent?: string
 }
 export default function Banner(props: Props) {
     return (
         <div className={cn('relative block', props.className)}>
             <img
                 src={props.image}
-                alt={props.title}
+                alt=""
                 className={cn('w-full', props.classImage)}
             />
 
-            <div className="absolute start-5 top-5 z-10 text-black lg:start-10">
+            <div
+                className={cn(
+                    'absolute inset-5 z-10 flex flex-col text-black lg:inset-x-10',
+                    props.classContent
+                )}
+            >
                 <div
-                    className={cn(`text-sm font-black lg:text-[2rem] lg:leading-tight`,props.classTitle)}
-
+                    className={cn(
+                        `text-lg font-black lg:text-[2rem] lg:leading-tight`,
+                        props.classTitle
+                    )}
                 >
-                    {props.title}
+                    {props['title-content']}
                 </div>
 
                 <Link
                     href={props.url}
-                    className="text-[0.5rem] font-medium underline lg:text-base"
+                    className={cn(
+                        'text-xs font-medium underline lg:text-base',
+                        props.classBtn
+                    )}
                 >
-                    {props['url-text'] ?? 'Shop Now'}
+                    {props['btn-content'] ?? 'Shop Now'}
                 </Link>
             </div>
         </div>

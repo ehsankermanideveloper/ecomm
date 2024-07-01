@@ -4,8 +4,11 @@ import { combineReducers } from 'redux'
 
 import { persistReducer } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
+import themeSlice from './themeSlice'
 
-const rootReducer = combineReducers({})
+const rootReducer = combineReducers({
+    themeSlice,
+})
 
 const persistedRootReducer = persistReducer(
     {

@@ -6,26 +6,30 @@ import VideoPlayer from './videoPlayer'
 
 type Props = {
     id: string
+    title: string
     gallery: string[]
     video: string
     currency: string
     price: number
     discount: number
     activeSlide: boolean
+    locale: string | string[]
 }
 
 export default function Card({
     id,
+    title,
     gallery,
     video,
     currency,
     price,
     discount,
     activeSlide,
+    locale,
 }: Props) {
     return (
         <Link
-            href={`/product/${id}`}
+            href={`/${locale}/product/${id}/${title}`}
             className="flex flex-col overflow-hidden rounded-[1.25rem] border-2 border-[#F5F5F7]"
         >
             <VideoPlayer

@@ -20,6 +20,7 @@ type Props = {
     title: string
     rates?: number
     shipping: string
+    locale: string | string[]
 }
 
 export default function Card({
@@ -36,17 +37,17 @@ export default function Card({
     title,
     fromPrice,
     toPrice,
+    locale,
 }: Props) {
     return (
         <div className="relative">
             <Favorite {...{ favorite }} />
 
             <Link
-                href={`/product/${id}`}
-                className="relative overflow-hidden rounded-2xl block"
+                href={`/${locale}/product/${id}/${title}`}
+                className="relative block overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />
-
 
                 <ColorBullets colors={colors} />
 

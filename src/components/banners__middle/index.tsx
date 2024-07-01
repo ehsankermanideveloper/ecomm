@@ -4,43 +4,46 @@ import Banner from '../banner'
 
 export default function BannersMiddle() {
     return (
-        <WidthPrimary className="mt-10 flex flex-wrap gap-3 lg:gap-5">
+        <WidthPrimary className="mt-10 grid columns-12 gap-3 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
             <Banner
-                title="Renew your space"
+                title-content="Renew your space"
                 image="/images/landing/banner-4.png"
                 url="#"
-                classTitle='text-xl'
+                classTitle="text-xl"
+                className="col-span-12 lg:col-span-6 lg:row-span-2"
             />
 
-            <div className="grid grid-cols-2 gap-3 lg:gap-5">
-                <Banner
-                    title="All About Kitchen"
-                    image="/images/landing/banner-5.png"
-                    url="#"
-                    className="order-4 col-span-2 lg:order-1"
-                />
-                <Banner
-                    title=""
-                    image="/images/landing/banner-6.png"
-                    url="#"
-                    url-text=""
-                    className="order-2"
-                />
-                <Banner
-                    title=""
-                    image="/images/landing/banner-7.png"
-                    url="#"
-                    url-text=""
-                    className="order-3"
-                />
-            </div>
+            <Banner
+                title-content="All About Kitchen"
+                image="/images/landing/banner-5.png"
+                url="#"
+                className="col-span-12 row-span-1 lg:col-span-4"
+            />
+            <Banner
+                title-content="Buy from E-comme + for getting more Sale and stuff"
+                classTitle="lg:text-base"
+                image="/images/landing/banner-6.png"
+                classBtn="lg:text-xs"
+                url="#"
+                classContent="w-[13ch] text-white lg:inset-x-6"
+                className="col-span-6 row-span-1 lg:col-span-2"
+            />
+            <Banner
+                title-content="Kids Love it"
+                classTitle="lg:text-base"
+                classBtn="lg:text-xs"
+                classContent="lg:inset-x-6"
+                image="/images/landing/banner-7.png"
+                url="#"
+                className="col-span-6 row-span-1 lg:col-span-2"
+            />
 
             <Banner
-                title="Take care of your skin"
+                title-content="Take care of your skin"
                 image="/images/landing/banner-8.png"
                 url="#"
-                title-width="10ch"
-                className="aspect-square w-full overflow-hidden rounded-xl lg:aspect-auto lg:w-auto"
+                className="col-span-12 row-span-2 aspect-square overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
+                classContent="text-end lg:text-start"
                 classImage="-mt-40 w-full lg:mt-0"
             />
         </WidthPrimary>

@@ -5,8 +5,10 @@ import { SwiperSlide } from 'swiper/react'
 import WidthPrimary from '../width.primary'
 import data from './data'
 import Card from './card'
+import { useParams } from 'next/navigation'
 
 export default function CarouselSkinCareProducts() {
+    const { locale } = useParams()
     return (
         <WidthPrimary className="mt-10 lg:mt-20">
             <Carousel
@@ -27,7 +29,7 @@ export default function CarouselSkinCareProducts() {
             >
                 {data.map((item, index) => (
                     <SwiperSlide key={`spargin-saving-${index}`}>
-                        <Card {...item} />
+                        <Card {...item} locale={locale} />
                     </SwiperSlide>
                 ))}
             </Carousel>
