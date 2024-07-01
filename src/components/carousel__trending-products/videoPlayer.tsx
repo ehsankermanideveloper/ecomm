@@ -7,6 +7,7 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
 
     const handlePlay = () => {
         setPlay(true)
+        videoRef.current.loop = true
         videoRef.current.play()
     }
 
@@ -14,7 +15,6 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
         setPlay(false)
         videoRef.current.pause()
     }
-
 
     useEffect(() => {
         if (activeSlide) handlePlay()
@@ -26,7 +26,7 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
             onContextMenu={(e) => {
                 e.preventDefault()
             }}
-            className="relative w-full aspect-[360/640]"
+            className="relative aspect-[360/640] w-full"
             onMouseEnter={handlePlay}
             onMouseLeave={handlePause}
             onTouchStart={handlePlay}
@@ -42,10 +42,10 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
                 // poster={poster}
                 src={src}
                 width="360"
-                onWaiting={handlePause}
-                onPlaying={handlePlay}
-                onEnded={handlePause}
-                onCanPlay={() => setPlay(false)}
+                // onWaiting={handlePause}
+                // onPlaying={handlePlay}
+                // onEnded={handlePause}
+                // onCanPlay={() => setPlay(false)}
                 className="cursor-pointer transition-none"
                 muted
                 playsInline

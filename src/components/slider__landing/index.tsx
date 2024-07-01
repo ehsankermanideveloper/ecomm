@@ -36,7 +36,7 @@ export default function SliderLanding() {
             <CarouselNavigationButton
                 prevID="slider-prevID"
                 nextID="slider-nextID"
-                className="bottom-0 end-16 top-auto w-auto gap-3"
+                className="bottom-10 end-16 top-auto w-auto gap-3"
             />
 
             <CarouselPagination paginateID="pagination-slider" style={1} />
