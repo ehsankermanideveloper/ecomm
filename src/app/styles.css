@@ -88,3 +88,7 @@
 .pagination-style-1 .swiper-pagination-bullet.swiper-pagination-bullet-active {
     @apply w-6 bg-white lg:w-7;
 }
+
+#product-slider img.swiper-pagination-bullet {
+    @apply relative block aspect-square h-32 w-32 rounded-2xl border border-[#CDCFD2] opacity-100;
+}

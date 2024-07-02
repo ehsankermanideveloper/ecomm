@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import WidthPrimary from '../width.primary'
+import WidthPrimary from '../width__primary'
 import { SwiperSlide } from 'swiper/react'
 import data from './data'
 import Carousel from '../carousel'

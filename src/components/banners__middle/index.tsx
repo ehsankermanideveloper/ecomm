@@ -1,5 +1,5 @@
 import React from 'react'
-import WidthPrimary from '../width.primary'
+import WidthPrimary from '../width__primary'
 import Banner from '../banner'
 
 export default function BannersMiddle() {

@@ -2,7 +2,7 @@
 import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, EffectFade } from 'swiper/modules'
-import WidthPrimary from '@/components/width.primary'
+import WidthPrimary from '@/components/width__primary'
 
 import 'swiper/css/effect-fade'
 import data from './data'

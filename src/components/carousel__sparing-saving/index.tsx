@@ -2,7 +2,7 @@
 import React from 'react'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
-import WidthPrimary from '../width.primary'
+import WidthPrimary from '../width__primary'
 import data from './data'
 import Card from './card'
 import { useParams } from 'next/navigation'

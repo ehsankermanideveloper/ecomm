@@ -1,6 +1,6 @@
 import React from 'react'
 import Banner from '../banner'
-import WidthPrimary from '../width.primary'
+import WidthPrimary from '../width__primary'
 
 export default function BannersTop() {
     return (
