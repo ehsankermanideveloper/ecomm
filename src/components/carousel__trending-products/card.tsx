@@ -13,7 +13,7 @@ type Props = {
     price: number
     discount: number
     activeSlide: boolean
-    locale: string | string[]
+    locale?: string | string[]
 }
 
 export default function Card({
