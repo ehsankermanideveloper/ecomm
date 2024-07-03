@@ -16,6 +16,7 @@ import CustomerRatings from '@/components/product/customerRatings'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CompareReviews from '@/components/compare__reviews'
 import AllReviews from '@/components/product/allReviews'
+import Breadcrumb from '@/components/breadcrumb'
 
 const dataSpecification = [
     { name: 'length', value: 'short' },
@@ -43,8 +44,20 @@ const dataSpecification = [
 export default function Product(props) {
     const { params } = props
     const locale = getLocale()
+
+    const breadcrumbData = [
+        { title: 'Sub page', url: '/category/saving-3/kkkk' },
+        { title: 'Sub page', url: '/product/saving-3/kkkk' },
+    ]
+
     return (
         <>
+            <div className="m-auto w-full max-w-[1312px] py-10 text-center">
+                <Breadcrumb data={breadcrumbData} />
+                {params.slug.map((item) => (
+                    <p key={item}>{decodeURI(item)}</p>
+                ))}
+            </div>
             {/* information */}
             <WidthPrimary className="mt-10 flex gap-5">
                 <WidthProduct>
