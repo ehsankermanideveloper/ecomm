@@ -1,6 +1,6 @@
 import { Heart } from 'iconsax-react'
 import Image from 'next/image'
-import type { FC } from 'react'
+import { Fragment, type FC } from 'react'
 import { Button } from '../ui/button'
 import {
     NavigationMenu,
@@ -15,6 +15,8 @@ interface WishlistHeaderProps {}
 const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
     const data = [
         {
+
+            id: 'MacBook-pro-2222',
             name: 'MacBook Pro',
             subName: '16-inch (M2)',
             seller: { name: 'Mosiso', id: 'Mosiso' },
@@ -62,6 +64,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
             count: 1,
         },
         {
+            id: 'MacBook-pro-2223',
             name: 'MacBook Pro',
             subName: '16-inch (M2)',
             seller: { name: 'Mosiso', id: 'Mosiso' },
@@ -132,9 +135,9 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
                                     {data.map((product, index) => (
-                                        <>
+                                        <Fragment key={product?.id}>
                                             {index > 0 && (
-                                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                                <div  className="h-[1px] w-full bg-[#e7e7e7]" />
                                             )}
                                             <div className="flex w-full flex-row justify-start gap-2 p-4">
                                                 <Image
@@ -176,7 +179,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
                                                     <div>
                                                         {product.properties.map(
                                                             (item) => (
-                                                                <div className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]">
+                                                                <div key={item.id} className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]">
                                                                     {item.key}:
                                                                     <span className="text-sm font-medium text-[#070707]">
                                                                         {
@@ -189,7 +192,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
                                                     </div>
                                                 </section>
                                             </div>
-                                        </>
+                                        </Fragment>
                                     ))}
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />

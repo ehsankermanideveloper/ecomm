@@ -10,7 +10,7 @@ import data from './data'
 export default function TopTechBrands() {
     return (
         <WidthPrimary className="relative">
-  <div className='text-[#000] text-[32px] font-bold w-full text-start'>TopTechBrands</div>
+  <div className='text-[#000] text-2xl lg:text-[32px] font-bold w-full text-start'>TopTechBrands</div>
 
             <Carousel
                 nextID="carousel-cats-nextID"

@@ -75,7 +75,7 @@ export default function Card({
                     </div>
                 )}
 
-                <p className="text-xs font-medium text-[#666465] lg:text-lg">
+                <p className="text-xs flex flex-row flex-wrap text-start  font-medium text-[#666465] lg:text-lg line-clamp-2 max-w-[80%]">
                     {title}
                 </p>
 

@@ -10,7 +10,7 @@ import data from './data'
 export default function index() {
     return (
         <WidthPrimary className="relative flex flex-col gap-8">
-  <div className='text-[#000] text-[32px] font-bold w-full text-start'>Shop by Price</div>
+  <div className='text-[#000] text-2xl  lg:text-[32px] font-bold w-full text-start'>Shop by Price</div>
 
             <Carousel
                 nextID="carousel-cats-nextID"
@@ -18,7 +18,7 @@ export default function index() {
                 responsive={{
                     320: {
                         slidesPerView: 3.5,
-                        spaceBetween: 20,
+                        spaceBetween: 10,
                     },
                     1000: {
                         slidesPerView: 7.5,

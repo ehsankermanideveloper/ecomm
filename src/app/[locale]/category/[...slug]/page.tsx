@@ -3,7 +3,9 @@ import CapsOffToTheGrads, {
     data1,
     data2,
 } from '@/components/categoryWidgets/CapsOffToTheGrads'
-import ProductCarousel,{carouselData} from '@/components/categoryWidgets/productCarousel'
+import ProductCarousel, {
+    carouselData,
+} from '@/components/categoryWidgets/productCarousel'
 
 import CarouselCategories from '@/components/categoryWidgets/carousel__categories'
 import NewTrending from '@/components/categoryWidgets/new&Trending'
@@ -23,19 +25,21 @@ export default function Category(props) {
     ]
 
     return (
-        <div className="m-auto flex w-full px-6  max-w-[1312px] flex-col gap-9 py-10 text-center">
-           
-            <Breadcrumb data={breadcrumbData} />
+        <div className="mx-auto flex w-full max-w-[1312px] flex-col gap-9 px-6 pb-24 text-center">
+            <Breadcrumb className="hidden lg:flex mt-5" data={breadcrumbData} />
             <TopBanner />
             <CarouselCategories />
             <NewTrending />
-            <CapsOffToTheGrads title='Caps off to the grads' data={data1} />
+            <CapsOffToTheGrads title="Caps off to the grads" data={data1} />
             <ShopByPrice />
-            <ProductCarousel title='Apple deals' products={carouselData} />
+            <ProductCarousel title="Apple deals" products={carouselData} />
             <ProductInfo />
             <TopTechBrands />
-            <CapsOffToTheGrads title='Explore more' data={data2} />
-            <ProductCarousel title="Shop new arrivals"products={carouselData} />
+            <CapsOffToTheGrads title="Explore more" data={data2} />
+            <ProductCarousel
+                title="Shop new arrivals"
+                products={carouselData}
+            />
 
             {/* {params.slug.map((item) => (
                 <p key={item}>{decodeURI(item)}</p>
