@@ -76,6 +76,14 @@
         @apply bg-white text-foreground;
     }
 }
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 2; /* Number of lines to show */
+    line-clamp: 2; /* Number of lines to show (standard property for future) */
+}
 
 .swiper-button-disabled {
     @apply pointer-events-none select-none opacity-30;
