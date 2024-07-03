@@ -52,12 +52,9 @@ export default function Product(props) {
 
     return (
         <>
-            <div className="m-auto w-full max-w-[1312px] py-10 text-center">
+            <WidthPrimary className="pt-10 text-center">
                 <Breadcrumb data={breadcrumbData} />
-                {params.slug.map((item) => (
-                    <p key={item}>{decodeURI(item)}</p>
-                ))}
-            </div>
+            </WidthPrimary>
             {/* information */}
             <WidthPrimary className="mt-10 flex gap-5">
                 <WidthProduct>
