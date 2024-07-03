@@ -9,9 +9,13 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion'
-import CardSeller from '../../../../components/product/cardSeller'
-import { ArrowDown, ArrowDown2 } from 'iconsax-react'
 import Sellers from '@/components/product/sellers'
+import CarouselSimilarProducts from '@/components/carousel__similar-products'
+import CarouselTrendingProducts from '@/components/carousel__trending-products'
+import CustomerRatings from '@/components/product/customerRatings'
+import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
+import CompareReviews from '@/components/compare__reviews'
+import AllReviews from '@/components/product/allReviews'
 
 const dataSpecification = [
     { name: 'length', value: 'short' },
@@ -41,6 +45,7 @@ export default function Product(props) {
     const locale = getLocale()
     return (
         <>
+            {/* information */}
             <WidthPrimary className="mt-10 flex gap-5">
                 <WidthProduct>
                     <SliderProduct />
@@ -94,6 +99,30 @@ export default function Product(props) {
 
                     <Sellers />
                 </WidthProduct>
+                <div className="flex-1 border"></div>
+            </WidthPrimary>
+
+            {/* suggestion */}
+            <WidthPrimary>
+                <CarouselSimilarProducts />
+                <CarouselTrendingProducts />
+            </WidthPrimary>
+
+            {/* reviews */}
+            <WidthPrimary className="mt-10 flex gap-5">
+                <WidthProduct>
+                    <CustomerRatings />
+                    <hr className="mt-10 border-t-2" />
+
+                    <div className="mt-10">
+                        <CarouselProductCustomerImages />
+
+                        <CompareReviews />
+
+                        <AllReviews />
+                    </div>
+                </WidthProduct>
+
                 <div className="flex-1 border"></div>
             </WidthPrimary>
         </>

@@ -8,6 +8,7 @@ import CarouselNavigationButton from './NavigationButton'
 
 type Props = Children & {
     title?: string
+    subTitle?: string
     url?: string
     nextID: string
     prevID: string
@@ -16,11 +17,12 @@ type Props = Children & {
 }
 
 export default function Carousel(props: Props) {
-    const { title, url, nextID, prevID, responsive, onSlideChange } = props
+    const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
+        props
 
     return (
         <div className="relative">
-            {title && url && <Title {...{ title, url }} />}
+            {title && <Title {...{ title, url, subTitle }} />}
 
             <Swiper
                 modules={[Navigation]}

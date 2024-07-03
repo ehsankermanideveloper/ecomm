@@ -1,0 +1,60 @@
+import React from 'react'
+import CardProductReview from '../card__product-review'
+
+export default function CompareReviews() {
+    return (
+        <div className="mt-10 flex items-start gap-5">
+            <div>
+                <div className="mb-5">
+                    <p className="text-xl font-bold text-black">
+                        Most helpful positive review
+                    </p>
+                    <p className="text-[#595D62]">
+                        12 customers found this helpful
+                    </p>
+                </div>
+                <CardProductReview
+                    name="Darcy"
+                    rate={4}
+                    title="Great material, Come the next Day, Good Price"
+                    description="Not usually an E-comme clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT"
+                    image="/images/product/product-5.png"
+                    reply={{
+                        name: 'jessica simpson',
+                        description:
+                            'Hello. This is Lea from Straight Talk Wireless. Thank you for the feedback and the perfect rating. Have a great day!',
+                    }}
+                />
+            </div>
+
+            <div className="self-center">
+                <div className="flex aspect-square w-[5.4375rem] items-center justify-center rounded-full border border-[#CDCFD2] bg-[#F5F5F7] text-2xl font-bold">
+                    VS
+                </div>
+            </div>
+
+            <div>
+                <div className="mb-5">
+                    <p className="text-xl font-bold text-black">
+                        Most helpful negative review
+                    </p>
+                    <p className="text-[#595D62]">
+                        12 customers found this helpful
+                    </p>
+                </div>
+                <CardProductReview
+                    rate={1}
+                    name="Lisa"
+                    title="Poor material, Late to receive"
+                    description="I ordered these and Time and True straight leg jeans are what was delivered……I am an amputee with a prosthetic leg and must have a wide leg. Very disappointed.I ordered these and Time and True straight leg jeans are what was delivered……"
+                    image="/images/product/product-3.png"
+                    reply={{
+                        name: 'jessica simpson',
+                        description:
+                            'I ordered these and Time and True straight leg jeans are what was delivered……I am an amputee with a prosthetic leg and must have a wide leg. Very disappointed.I ordered these and Time and True straight leg jeans are what was delivered……I am an amputee with a prosthetic leg and must have a wide leg. Very disappointed.',
+                    }}
+                />
+            </div>
+        </div>
+    )
+}

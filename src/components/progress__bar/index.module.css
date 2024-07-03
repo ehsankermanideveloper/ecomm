@@ -1,0 +1,9 @@
+.animation {
+    animation-name: animate;
+    animation-duration: 1.5s;
+}
+
+@keyframes animate {
+    from {width: 0;}
+    to {width: 100;}
+}
