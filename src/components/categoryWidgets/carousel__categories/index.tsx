@@ -7,7 +7,7 @@ import data from './data'
 
 export default function CarouselCategories() {
     return (
-        <WidthPrimary className="relative">
+        <WidthPrimary className="relative flex flex-col gap-2 lg:gap-11">
             <div className="w-full text-start text-2xl font-bold text-[#000] lg:text-[32px]">
                 Shop by Category
             </div>
