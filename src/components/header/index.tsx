@@ -1,12 +1,16 @@
+'use client'
+import { usePathname } from 'next/navigation'
 import type { FC } from 'react'
-import { MegaMenu } from '../megaMenu'
-import HeadUp from './HeadUp'
 import MobileMenu from '../MobileMenu'
 import SearchInput from '../SearchInput'
+import { MegaMenu } from '../megaMenu'
+import HeadUp from './HeadUp'
 
 interface indexProps {}
 
 const Header: FC<indexProps> = ({}) => {
+    const path = usePathname()
+
     return (
         <>
             <div className="hidden w-full flex-col lg:flex">
@@ -17,7 +21,7 @@ const Header: FC<indexProps> = ({}) => {
                 <div className="w-full px-4 pt-2">
                     <SearchInput className="m-auto" />
                 </div>
-                <MobileMenu />
+                {path.split('/').length <= 2 && <MobileMenu />}
             </div>
         </>
     )

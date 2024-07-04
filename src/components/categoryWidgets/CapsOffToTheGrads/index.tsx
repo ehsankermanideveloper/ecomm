@@ -32,16 +32,16 @@ export const data2 = [
 
 interface indexProps {
     data: CartProps[]
-    title:string
+    title: string
 }
 
-const index: FC<indexProps> = ({ data,title }) => {
+const index: FC<indexProps> = ({ data, title }) => {
     return (
         <div className="flex flex-col justify-start gap-8">
-            <span className="text-start text-[32px] font-bold text-[#000]">
-               {title}
+            <span className="text-start hidden lg:flex text-[32px] font-bold text-[#000]">
+                {title}
             </span>
-            <div className="flex flex-row gap-5 p-4">
+            <div className="flex flex-col gap-5 p-0 lg:px-4 lg:flex-row">
                 {data.map((item) => (
                     <Cart {...item} />
                 ))}

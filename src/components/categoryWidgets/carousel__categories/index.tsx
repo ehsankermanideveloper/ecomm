@@ -8,7 +8,7 @@ import data from './data'
 export default function CarouselCategories() {
     return (
         <WidthPrimary className="relative">
-            <div className="w-full text-start text-[32px] font-bold text-[#000]">
+            <div className="w-full text-start text-2xl font-bold text-[#000] lg:text-[32px]">
                 Shop by Category
             </div>
 

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import type { FC } from 'react'
+import { Fragment, type FC } from 'react'
 import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
 import {
     NavigationMenu,
@@ -16,6 +16,7 @@ interface CartHeaderProps {}
 const CartHeader: FC<CartHeaderProps> = ({}) => {
     const data = [
         {
+            id: 'MacBookPro-2222',
             name: 'MacBook Pro',
             subName: '16-inch (M2)',
             seller: { name: 'Mosiso', id: 'Mosiso' },
@@ -63,6 +64,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
             count: 1,
         },
         {
+            id: 'MacBookPro-2223',
             name: 'MacBook Pro',
             subName: '16-inch (M2)',
             seller: { name: 'Mosiso', id: 'Mosiso' },
@@ -112,7 +114,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     ]
 
     return (
-        <div className="z-30 relative">
+        <div className="relative z-30">
             <NavigationMenu className="bg-transparent">
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
@@ -125,7 +127,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                 </span>
                             </span>
                         </NavigationMenuTrigger>
-                        <NavigationMenuContent    >
+                        <NavigationMenuContent>
                             <div className="w-[430px]">
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
                                     Cart (3)
@@ -133,7 +135,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
                                     {data.map((product, index) => (
-                                        <>
+                                        <Fragment key={product.id}>
                                             {index > 0 && (
                                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                             )}
@@ -177,7 +179,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                     <div>
                                                         {product.properties.map(
                                                             (item) => (
-                                                                <div className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]">
+                                                                <div key={item?.id} className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]">
                                                                     {item.key}:
                                                                     <span className="text-sm font-medium text-[#070707]">
                                                                         {
@@ -224,7 +226,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                     </div>
                                                 </section>
                                             </div>
-                                        </>
+                                        </Fragment>
                                     ))}
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />

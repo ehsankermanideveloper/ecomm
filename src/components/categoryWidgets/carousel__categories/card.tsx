@@ -14,7 +14,7 @@ export default function Card({ id, image, title }: Props) {
             href={`/categories/${id}`}
             className="flex flex-col items-center gap-4"
         >
-            <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#FFEDEE] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
+            <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
                 <Image
                     src={image}
                     alt={title}

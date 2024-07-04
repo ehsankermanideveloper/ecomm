@@ -6,17 +6,17 @@ interface TopBannerProps {}
 
 const TopBanner: FC<TopBannerProps> = ({}) => {
     return (
-        <div className="flex flex-row gap-6 justify-between">
+        <div className="grid grid-cols-12 grid-rows-12 justify-between gap-2 lg:grid-rows-3 lg:gap-6">
             <Image
-            className='rounded-xl'
+                className="col-span-3 row-span-3 hidden w-full max-w-[310px] rounded-xl lg:inline-block"
                 src={'/images/category/image1.png'}
                 alt=""
                 width={310}
                 height={370}
             />
-            <section className="flex flex-col w-full justify-center gap-4 items-center text-lg font-normal text-[#000] bg-[#cddbf6] rounded-xl">
+            <section className="col-span-12 row-span-6 flex w-full flex-col items-center justify-center gap-4 rounded-xl bg-[#cddbf6] text-sm font-normal text-[#000] lg:col-span-6 lg:row-span-3 lg:text-lg">
                 <span className="">Free Assembly summer drop</span>
-                <span className="text-[32px] font-bold">
+                <span className="text-2xl font-bold lg:text-[32px]">
                     Free-spirited everydays
                 </span>
                 <span className="text-[#595d62]">
@@ -27,8 +27,16 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
                 </Link>
             </section>
             <Image
+                className="col-span-6 row-span-6 w-full max-w-[310px] rounded-xl lg:hidden"
+                src={'/images/category/image1.png'}
+                alt=""
+                width={310}
+                height={370}
+            />
+
+            <Image
                 src={'/images/category/image2.png'}
-                className='rounded-xl'
+                className="col-span-6 row-span-6 w-full max-w-[310px] rounded-xl lg:col-span-3  lg:row-span-3 "
                 alt=""
                 width={310}
                 height={370}

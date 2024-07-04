@@ -8,7 +8,7 @@ import data from './data'
 export default function index() {
     return (
         <WidthPrimary className="relative flex flex-col gap-8">
-            <div className="w-full text-start text-[32px] font-bold text-[#000]">
+            <div className="w-full text-start text-2xl font-bold text-[#000] lg:text-[32px]">
                 Shop by Price
             </div>
 
@@ -18,7 +18,7 @@ export default function index() {
                 responsive={{
                     320: {
                         slidesPerView: 3.5,
-                        spaceBetween: 20,
+                        spaceBetween: 10,
                     },
                     1000: {
                         slidesPerView: 7.5,

@@ -11,7 +11,7 @@ export interface CartProps {
 
 const Cart: FC<CartProps> = ({ description, image, title, url }) => {
     return (
-        <div className='flex flex-col justify-start items-start w-full gap-0'>
+        <div className="flex w-full flex-col items-start justify-start gap-2 lg:gap-0">
             <Image
                 alt={title}
                 src={image}
@@ -19,10 +19,14 @@ const Cart: FC<CartProps> = ({ description, image, title, url }) => {
                 height={314}
                 className="h-full w-full rounded-xl"
             />
-            <span className='text-[#3a3335] font-bold text-2xl mt-3 '>{title}</span>
-            <span className='text-[#595d62] text-lg font-normal mt-2'>{description}</span>
+            <span className="lg:mt-3 text-base font-bold text-[#3a3335] lg:text-2xl">
+                {title}
+            </span>
+            <span className="lg:mt-2 text-xs font-normal text-[#595d62] lg:text-lg">
+                {description}
+            </span>
             <Link
-                className="text-base font-medium text-[#000] underline mt-4"
+                className="lg:mt-4 text-[8px] font-medium text-[#000] underline lg:text-base"
                 href={url}
             >
                 Shop Now
