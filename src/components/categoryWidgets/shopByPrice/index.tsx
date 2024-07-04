@@ -1,16 +1,16 @@
 'use client'
 import Carousel from '@/components/carousel'
-import WidthPrimary from '@/components/width.primary'
+import WidthPrimary from '@/components/width__primary'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
 import data from './data'
 
-
-
 export default function index() {
     return (
         <WidthPrimary className="relative flex flex-col gap-8">
-  <div className='text-[#000] text-[32px] font-bold w-full text-start'>Shop by Price</div>
+            <div className="w-full text-start text-[32px] font-bold text-[#000]">
+                Shop by Price
+            </div>
 
             <Carousel
                 nextID="carousel-cats-nextID"

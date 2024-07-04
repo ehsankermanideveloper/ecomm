@@ -4,10 +4,9 @@ import React from 'react'
 import { SwiperSlide } from 'swiper/react'
 import Card, { CardProps } from './card'
 import { useParams } from 'next/navigation'
-import WidthPrimary from '@/components/width.primary'
+import WidthPrimary from '@/components/width__primary'
 import Carousel from '@/components/carousel'
 export { data1 as carouselData } from './data'
-
 
 export type ProductCarouselProps = {
     products: CardProps[]
