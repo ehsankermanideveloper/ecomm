@@ -12,21 +12,14 @@ import CompareReviews from '@/components/compare__reviews'
 import AllReviews from '@/components/product/allReviews'
 import Breadcrumb from '@/components/breadcrumb'
 import AboutProduct from '@/components/product/aboutProduct'
+import InformationsProduct from '@/components/product/informationsProduct'
 
 export default function Product(props) {
     const { params } = props
     const locale = getLocale()
 
-    const breadcrumbData = [
-        { title: 'Sub page', url: '/category/saving-3/kkkk' },
-        { title: 'Sub page', url: '/product/saving-3/kkkk' },
-    ]
-
     return (
         <>
-            <WidthPrimary className="pt-10 text-center">
-                <Breadcrumb data={breadcrumbData} />
-            </WidthPrimary>
             {/* information */}
             <WidthPrimary className="mt-10 flex gap-5">
                 <WidthProduct>
@@ -36,7 +29,9 @@ export default function Product(props) {
 
                     <Sellers />
                 </WidthProduct>
-                <div className="sticky top-0 flex-1 border"></div>
+                <div className="relative flex-1">
+                    <InformationsProduct />
+                </div>
             </WidthPrimary>
 
             {/* suggestion */}

@@ -1,0 +1,35 @@
+import React from 'react'
+import Favorite from '../favorite'
+import ShareButton from './shareButton'
+import ReviewCount from './reviewCount'
+import Link from 'next/link'
+import FeatureInfoIsProduct from './featureInfo-isProduct'
+import FeatureInfoIsNotProduct from './featureInfo-isNotProduct'
+
+export default function FeatureInfo() {
+    return (
+        <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
+            <Favorite className="end-4" />
+
+            <ShareButton className="end-4 top-16" />
+
+            <ReviewCount rate={4.9} number={109} />
+
+            <div className="flex flex-col gap-2">
+                <Link
+                    href={'#'}
+                    className="text-lg font-normal text-black underline underline-offset-4"
+                >
+                    Jessica Simpson
+                </Link>
+
+                <h1 className="w-[26.875rem] text-2xl font-bold text-black">
+                    Jessica Simpson Women's and Women's Plus Open Back Maxi Cami
+                    Dress
+                </h1>
+            </div>
+
+            {true ? <FeatureInfoIsProduct /> : <FeatureInfoIsNotProduct />}
+        </div>
+    )
+}

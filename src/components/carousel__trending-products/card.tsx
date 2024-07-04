@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
-import OfferPrice from '../offerPrice'
+import PriceOffer from '../price__offer'
 import BadgeOffer from '../ui/Badge.offer'
 import VideoPlayer from './videoPlayer'
 
@@ -47,7 +47,7 @@ export default function Card({
                             NOW {currency}
                             {price}
                         </span>
-                        <OfferPrice
+                        <PriceOffer
                             price={price}
                             discount={discount}
                             currency={currency}
@@ -56,7 +56,7 @@ export default function Card({
                         <BadgeOffer discount={discount} />
                     </div>
 
-                    <OfferPrice
+                    <PriceOffer
                         price={price}
                         discount={discount}
                         currency={currency}

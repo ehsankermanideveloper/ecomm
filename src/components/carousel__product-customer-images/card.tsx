@@ -1,11 +1,3 @@
-import { Heart, Star1, TruckFast } from 'iconsax-react'
-import Link from 'next/link'
-import React from 'react'
-import BadgeOffer from '../ui/Badge.offer'
-import OfferPrice from '../offerPrice'
-import Favorite from '../favorite'
-import ColorBullets from '../color__bullets'
-
 type Props = {
     id: string
     title: string
