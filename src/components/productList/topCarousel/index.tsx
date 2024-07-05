@@ -1,0 +1,39 @@
+'use client'
+import Carousel from '@/components/carousel'
+import WidthPrimary from '@/components/width__primary'
+import { SwiperSlide } from 'swiper/react'
+import Card, { CardProps } from './card'
+import { cn } from '@/lib/utils'
+export * from './data'
+
+export type TopCarouselProps = {
+    items: CardProps[]
+    className?: string
+}
+
+export default function TopCarousel({ items, className }: TopCarouselProps) {
+    return (
+        <WidthPrimary className={cn('relative', className)}>
+            <Carousel
+                nextID="carousel-cats-nextID"
+                prevID="carousel-cats-prevID"
+                responsive={{
+                    320: {
+                        slidesPerView: 3.5,
+                        spaceBetween: 20,
+                    },
+                    1000: {
+                        slidesPerView: 7.5,
+                        spaceBetween: 32,
+                    },
+                }}
+            >
+                {items.map((item, index) => (
+                    <SwiperSlide key={`carousel-category-${index}`}>
+                        <Card {...item} />
+                    </SwiperSlide>
+                ))}
+            </Carousel>
+        </WidthPrimary>
+    )
+}

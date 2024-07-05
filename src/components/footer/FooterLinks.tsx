@@ -57,7 +57,7 @@ const data = [
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
     return (
         <div className="bg-[#f7f7f7] py-10">
-            <ul className="m-auto flex w-full max-w-[1320px] flex-row justify-between">
+            <ul className="m-auto flex w-full max-w-[1440px] flex-row justify-between">
                 {data.map((item) => (
                     <li>
                         {Object.keys(item).map((category) => (

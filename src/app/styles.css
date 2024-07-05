@@ -100,3 +100,31 @@
 #product-slider img.swiper-pagination-bullet {
     @apply relative block aspect-square h-32 w-32 rounded-2xl border border-[#CDCFD2] opacity-100;
 }
+
+/* price-range-slider */
+#price-range-slider {
+    background: #e0e0e0;
+    height: 4px;
+}
+
+#price-range-slider .range-slider__range {
+    background: #3570db;
+    transition: height 0.3s;
+    height: 4px;
+}
+
+#price-range-slider .range-slider__thumb {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    width: 12px;
+    height: 12px;
+    transition: transform 0.3s;
+}
+
+#price-range-slider .range-slider__thumb[data-active] {
+    transform: translate(-50%, -50%) scale(1.25);
+}
+
+#price-range-slider .range-slider__range[data-active] {
+    height: 16px;
+}

@@ -1,0 +1,91 @@
+'use client'
+import type { FC } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Slider from 'react-range-slider-input'
+import 'react-range-slider-input/dist/style.css'
+
+type Range = {
+    from: number
+    to: number
+}
+
+interface RangeSliderProps {
+    min?: number
+    max?: number
+    from?: number
+    to?: number
+    onchange?: (value: Range) => void
+    prefix?: string
+    suffix?: string
+}
+
+const RangeSlider: FC<RangeSliderProps> = ({
+    from,
+    to,
+    max = 100,
+    min = 0,
+    onchange = () => {},
+    prefix = '',
+    suffix = '',
+}) => {
+    const [value, setValue] = useState([min, max])
+    const price1 = useRef<HTMLSpanElement>(null)
+    const price2 = useRef<HTMLSpanElement>(null)
+    const sliderRef = useRef<HTMLDivElement>(null)
+
+    useEffect(() => {
+        setValue([from ?? min, to ?? max])
+    }, [from, to, min, max])
+
+    useEffect(() => {
+        onchange({ from: value[0], to: value[1] })
+    }, [value, onchange])
+
+    useEffect(() => {
+        const updatePosition = () => {
+            if (sliderRef.current && price1.current && price2.current) {
+                const sliderWidth = sliderRef.current.clientWidth
+                const left1 = ((value[0] - min) / (max - min)) * sliderWidth
+                const left2 = ((value[1] - min) / (max - min)) * sliderWidth
+
+                price1.current.style.left = `${left1}px`
+                price2.current.style.left = `${left2}px`
+            }
+        }
+
+        updatePosition()
+        window.addEventListener('resize', updatePosition)
+
+        return () => {
+            window.removeEventListener('resize', updatePosition)
+        }
+    }, [value, min, max])
+
+    return (
+        <div className="relative w-full text-sm font-normal text-[#000] pb-5">
+            <div ref={sliderRef}>
+                <Slider
+                    id="price-range-slider"
+                    min={min}
+                    max={max}
+                    value={value}
+                    onInput={setValue}
+                />
+            </div>
+            <span
+                ref={price1}
+                className="absolute top-3 z-10 -translate-x-1/2 transform text-black"
+            >
+                {`${prefix}${value[0]}${suffix}`}
+            </span>
+            <span
+                ref={price2}
+                className="absolute top-3 z-10 -translate-x-1/2 transform text-black"
+            >
+                {`${prefix}${value[1]}${suffix}`}
+            </span>
+        </div>
+    )
+}
+
+export default RangeSlider

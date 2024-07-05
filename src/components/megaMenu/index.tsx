@@ -442,7 +442,7 @@ ListItem.displayName = 'ListItem'
 export function MegaMenu() {
     return (
         <div className="z-20 w-full bg-[#F5F5F5] py-2">
-            <div className="m-auto flex max-w-[1320px] flex-row items-center justify-between text-base">
+            <div className="m-auto flex max-w-[1440px] flex-row items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">

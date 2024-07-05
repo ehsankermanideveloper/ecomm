@@ -9,7 +9,10 @@ export type MenuItem = {
 
 const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, url }) => {
     return (
-        <Link href={'#'} className="text-sm font-light text-[#46474a] lin">
+        <Link
+            href={`/search/${name}`}
+            className="lin text-sm font-light text-[#46474a]"
+        >
             {name}
         </Link>
     )
