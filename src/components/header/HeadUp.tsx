@@ -7,7 +7,7 @@ interface HeadUpProps {}
 
 const HeadUp: FC<HeadUpProps> = ({}) => {
     return (
-        <div className="m-auto flex max-w-[1320px] gap-2 flex-row w-full justify-between py-8">
+        <div className="m-auto flex max-w-[1440px] gap-2 flex-row w-full justify-between py-8">
             <LogoWithText />
             <SearchInput/>
             <UserInfo/>

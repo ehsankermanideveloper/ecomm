@@ -11,7 +11,7 @@ import CarouselCategories from '@/components/categoryWidgets/carousel__categorie
 import NewTrending from '@/components/categoryWidgets/new&Trending'
 import ProductInfo from '@/components/categoryWidgets/productInfo'
 import ShopByPrice from '@/components/categoryWidgets/shopByPrice'
-import TopBanner from '@/components/categoryWidgets/topBaner'
+import TopBanner from '@/components/categoryWidgets/topBanner'
 import TopTechBrands from '@/components/categoryWidgets/topTechBrands'
 import { getLocale } from 'next-intl/server'
 
@@ -25,7 +25,7 @@ export default function Category(props) {
     ]
 
     return (
-        <div className="mx-auto flex w-full max-w-[1312px] flex-col gap-9 px-6 pb-24 text-center">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-9 px-6 pb-24 text-center">
             <Breadcrumb className="hidden lg:flex mt-5" data={breadcrumbData} />
             <TopBanner />
             <CarouselCategories />
@@ -41,10 +41,7 @@ export default function Category(props) {
                 products={carouselData}
             />
 
-            {/* {params.slug.map((item) => (
-                <p key={item}>{decodeURI(item)}</p>
-            ))}
-            <p>{locale}</p> */}
+           
         </div>
     )
 }

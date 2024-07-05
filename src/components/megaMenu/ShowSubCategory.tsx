@@ -10,15 +10,17 @@ export type SubCategoryItem = {
 
 const ShowSubCategory: FC<SubCategoryItem> = ({ children, id, name, url }) => {
     return (
-        <ul className="flex flex-col gap-3">
-            <li className="text-base font-semibold text-[#000]">
-                <Link href={'#'}>{name}</Link>
+        <ul key={name} className="flex flex-col gap-3">
+            <li key={name} className="text-base font-semibold text-[#000]">
+                <Link href={`/search/${name}`}>{name}</Link>
             </li>
 
             {children?.map((item) => (
-                <li key={item?.id}>
-                    <ShowSubCategoryItems {...item} />
-                </li>
+                
+                    <li key={item?.id}>
+                        <ShowSubCategoryItems {...item} />
+                    </li>
+                
             ))}
         </ul>
     )
