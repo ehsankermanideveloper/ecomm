@@ -1,6 +1,10 @@
-import React from 'react'
+'use client'
+import React, { useRef, useState } from 'react'
 import Price from './price'
 import Link from 'next/link'
+import { TickCircle } from 'iconsax-react'
+import { useOnClickOutside } from 'usehooks-ts'
+import ButtonAddToCart from '../button__addToCart'
 
 export default function FeatureInfoIsProduct() {
     return (
@@ -23,12 +27,7 @@ export default function FeatureInfoIsProduct() {
                 </p>
             </div>
 
-            <button
-                type="button"
-                className="flex h-12 w-60 items-center justify-center rounded-xl bg-[#3570DB] text-lg font-semibold text-white"
-            >
-                Add to cart
-            </button>
+            <ButtonAddToCart />
         </>
     )
 }

@@ -8,6 +8,7 @@ import FeatureGroupSize from './featureGroupSize'
 import FeatureColors from './featureColors'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import Link from 'next/link'
+import Banner from '../banner'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -45,7 +46,7 @@ const dataColors = {
     title: 'Clothing Size Group',
 
     data: [
-        { name: 'pink', image: '', color: 'green', status: true },
+        { name: 'green', image: '', color: 'green', status: true },
         { name: 'red', image: '', color: 'red', status: false },
         { name: 'blue', image: '', color: 'blue', status: true },
     ],
@@ -87,6 +88,12 @@ export default function InformationsProduct() {
                     </Link>
                 </div>
             </div>
+
+            <Banner
+                image="/images/product/banner.png"
+                url="#"
+                title-content="Choose your style"
+            />
         </div>
     )
 }
