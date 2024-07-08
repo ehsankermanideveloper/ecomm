@@ -2,11 +2,15 @@
 import React, { useState } from 'react'
 import data from './data'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
-import ModalProductSlider from './modal'
+import ContainerModal from '../container__modal'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import CarouselNavigationButton from '../carousel/NavigationButton'
+import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 
 export default function SliderProduct() {
     const [slide, setSlide] = useState(0)
     const [slideMore, setSlideMore] = useState(false)
+
     return (
         <>
             <div className="flex items-center gap-5">
@@ -75,9 +79,52 @@ export default function SliderProduct() {
                 </div>
             </div>
 
-            {slideMore && (
-                <ModalProductSlider data={data} closeFn={setSlideMore} />
-            )}
+            <ContainerModal
+                title={
+                    <p className="text-xl font-bold text-[#212121]">
+                        Product Gallery
+                    </p>
+                }
+                status={slideMore}
+                setStatus={setSlideMore}
+                className="max-w-max"
+            >
+                <div className="relative m-8 mb-0 h-[30rem] w-[36.5rem] overflow-hidden rounded-2xl">
+                    <Swiper
+                        modules={[Navigation, EffectFade, Pagination]}
+                        effect="fade"
+                        slidesPerView={1}
+                        navigation={{
+                            nextEl: '#modal-product-slide-nextID',
+                            prevEl: '#modal-product-slide-prevID',
+                        }}
+                        pagination={{
+                            el: '#product-gallery',
+                            renderBullet(index, className) {
+                                return `<img src="${data[index]}" class="swiper-pagination-bullet" style="border:1px solid #CDCFD2;display:inline-block;border-radius:1rem;width:6.5rem;height:6.5rem;" alt="" />`
+                            },
+                            clickable: true,
+                        }}
+                    >
+                        {data.map((item, index) => (
+                            <SwiperSlide key={`modal-product-slide-${index}`}>
+                                <img src={item} alt="" className="w-full" />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+
+                    <CarouselNavigationButton
+                        nextID="modal-product-slide-nextID"
+                        prevID="modal-product-slide-prevID"
+                        className="end-10 start-10 z-20 w-auto"
+                    />
+                </div>
+
+                <div
+                    id="product-gallery"
+                    className="relative m-8 mt-5 flex items-center gap-4"
+                />
+            </ContainerModal>
         </>
     )
 }
