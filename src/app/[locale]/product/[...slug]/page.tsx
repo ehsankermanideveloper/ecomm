@@ -49,9 +49,8 @@ export default function Product(props) {
 
                     <Sellers />
                 </WidthProduct>
-                <div className="relative flex-1">
-                    <InformationsProduct />
-                </div>
+
+                <InformationsProduct />
             </WidthPrimary>
 
             {/* suggestion */}
@@ -67,7 +66,7 @@ export default function Product(props) {
 
                     <hr className="mt-10 border-t-2" />
 
-                    <div className="mt-10">
+                    <div className="flex flex-col gap-10">
                         <CarouselProductCustomerImages />
 
                         <CompareReviews />
@@ -138,15 +137,6 @@ export default function Product(props) {
                 modalName="customer-images"
                 component={<ModalCustomerImages />}
                 className="max-w-2xl"
-            />
-            <Modal
-                modalName="share-social"
-                component={<ModalShareLinkSocial />}
-            />
-            <Modal
-                modalName="write-review"
-                className="max-w-xl"
-                component={<ModalWriteReview />}
             />
         </>
     )
