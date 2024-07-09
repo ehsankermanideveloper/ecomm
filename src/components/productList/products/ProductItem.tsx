@@ -3,11 +3,12 @@ import { Product } from '..'
 import Favorite from '@/components/favorite'
 import Link from 'next/link'
 import ColorBullets from '@/components/color__bullets'
-import OfferPrice from '@/components/offerPrice'
+
 import { Star1, TruckFast } from 'iconsax-react'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
+import PriceOffer from '@/components/price__offer'
 
 interface ProductItemProps {
     product: Product
@@ -38,7 +39,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         toPrice,
     } = product
     return (
-        <div className={cn('grid grid-cols-12 gap-4 ', className)}>
+        <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
                 href={`/${locale}/product/${id}/${title}`}
                 className={cn(
@@ -70,8 +71,8 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                             NOW {currency}
                             {price}
                         </p>
-                        <OfferPrice
-                            price={price}
+                        <PriceOffer
+                            price={String(price)}
                             currency={currency}
                             discount={discount}
                         />

@@ -2,7 +2,7 @@ import { Heart, Star1, TruckFast } from 'iconsax-react'
 import Link from 'next/link'
 import React from 'react'
 import BadgeOffer from '../ui/Badge.offer'
-import OfferPrice from '../offerPrice'
+import PriceOffer from '../price__offer'
 import Favorite from '../favorite'
 import ColorBullets from '../color__bullets'
 
@@ -60,7 +60,7 @@ export default function Card({
                             NOW {currency}
                             {price}
                         </p>
-                        <OfferPrice
+                        <PriceOffer
                             price={price}
                             currency={currency}
                             discount={discount}

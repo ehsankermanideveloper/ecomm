@@ -1,10 +1,9 @@
 import ColorBullets from '@/components/color__bullets'
 import Favorite from '@/components/favorite'
-import OfferPrice from '@/components/offerPrice'
+import PriceOffer from '@/components/price__offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Star1, TruckFast } from 'iconsax-react'
 import Link from 'next/link'
-
 
 export type CardProps = {
     id: string
@@ -59,7 +58,7 @@ export default function Card({
                             NOW {currency}
                             {price}
                         </p>
-                        <OfferPrice
+                        <PriceOffer
                             price={price}
                             currency={currency}
                             discount={discount}
@@ -75,7 +74,7 @@ export default function Card({
                     </div>
                 )}
 
-                <p className="text-xs flex flex-row flex-wrap text-start  font-medium text-[#666465] lg:text-lg line-clamp-2 max-w-[80%]">
+                <p className="line-clamp-2 flex max-w-[80%] flex-row flex-wrap text-start text-xs font-medium text-[#666465] lg:text-lg">
                     {title}
                 </p>
 
