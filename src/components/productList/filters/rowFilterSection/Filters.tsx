@@ -155,7 +155,7 @@ const Filters: FC<FiltersProps> = ({}) => {
             >
                 <ShowFilterItem
                     data={fulfillmentData as FilterItem}
-                    className="px-5"
+                    
                 />
             </ShowFilterContent>
         </div>
