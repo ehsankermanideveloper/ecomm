@@ -8,31 +8,44 @@ import {
     DrawerFooter,
     DrawerTrigger,
 } from '@/components/ui/drawer'
-import { Add, ArrowDown2, FilterSearch } from 'iconsax-react'
-import FilterSidebar from '.'
-import { FilterItem } from './types'
 import { cn } from '@/lib/utils'
+import { Add, ArrowDown2 } from 'iconsax-react'
+import { ReactNode } from 'react'
 
-interface FilterSidebarProps {
-    filters: FilterItem[]
+export interface MobileFilterLayoutProps {
+    title: ReactNode
     className?: string
+    children: ReactNode
+    text: string
+    icon?: ReactNode
+    Arrow?: boolean
 }
 
-export function MobileFilterLayout({ filters, className }: FilterSidebarProps) {
+export function MobileFilterLayout({
+    className,
+    title,
+    children,
+    text,
+    Arrow = false,
+    icon,
+}: MobileFilterLayoutProps) {
     return (
         <Drawer>
             <DrawerTrigger asChild className={cn(className)}>
-                <Button variant="outline">
-                    <FilterSearch />
-                    Filters(2)
-                    <ArrowDown2 />
+                <Button
+                    variant="outline"
+                    className="flex w-fit flex-row items-center justify-between rounded-[32px] bg-[#DEEBFB] px-2 py-1 text-[12px] font-normal"
+                >
+                    {icon && icon}
+                    {text}
+                    {Arrow && <ArrowDown2 className="ms-2" />}
                 </Button>
             </DrawerTrigger>
             <DrawerContent>
                 <div className="mx-auto w-full max-w-sm">
                     <div className="flex w-full flex-row items-center justify-between">
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
-                            Sort and Filters
+                            {title}
                             <span className="cursor-pointer text-base font-medium text-[#DF5D54] underline">
                                 Clear all
                             </span>
@@ -45,7 +58,8 @@ export function MobileFilterLayout({ filters, className }: FilterSidebarProps) {
                         </DrawerClose>
                     </div>
                     <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
-                    <FilterSidebar filters={filters} />
+                    {children}
+
                     <DrawerFooter>
                         <DrawerClose asChild>
                             <Button className="w-full rounded-[12px] bg-[#3570DB]">

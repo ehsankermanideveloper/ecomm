@@ -1,8 +1,10 @@
 import type { FC } from 'react'
-import FilterSidebar from './filtersSidebar'
+import FilterSidebar from './filters'
 import Products from './products'
-import { FilterItem } from './filtersSidebar/types'
-import { MobileFilterLayout } from './filtersSidebar/mobileFilterLayout'
+import { FilterItem } from './filters/types'
+import { MobileFilterLayout } from './filters/mobileFilterLayout'
+import RowFilterSection from './filters/rowFilterSection'
+import { ArrowDown2 } from 'iconsax-react'
 
 export * from './data'
 
@@ -36,11 +38,20 @@ const ProductsList: FC<ProductsListProps> = ({
     title,
 }) => {
     return (
-        <div className="grid grid-cols-12 gap-6">
-            <MobileFilterLayout
-                className="col-span-12 flex flex-row justify-start lg:hidden"
-                filters={filters}
-            />
+        <div className=" grid w-full grid-cols-12 gap-6">
+            <div className=" col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                <MobileFilterLayout
+                    text="Filters(2)"
+                    className="flex flex-row justify-start lg:hidden"
+                    title="Sort and Filters"
+                    Arrow={true}
+                    icon={<ArrowDown2 className="ms-2" />}
+                >
+                    <FilterSidebar filters={filters} />
+                </MobileFilterLayout>
+                <RowFilterSection  />
+            </div>
+
             <FilterSidebar
                 className="col-span-3 hidden lg:flex"
                 filters={filters}

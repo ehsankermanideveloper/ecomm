@@ -415,7 +415,7 @@ interface ListItemProps extends React.ComponentPropsWithoutRef<'a'> {
 const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
     ({ className, title, children, ...props }, ref) => {
         return (
-            <li>
+            <li key={title}>
                 <NavigationMenuLink asChild>
                     <a
                         ref={ref}
@@ -453,10 +453,21 @@ export function MegaMenu() {
                                 <ShowCategory {...data} />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
-                        {['Best Selling', 'Home', 'Fashion', 'Baby', 'Technology'].map((item) => (
+                        {[
+                            'Best Selling',
+                            'Home',
+                            'Fashion',
+                            'Baby',
+                            'Technology',
+                        ].map((item) => (
                             <NavigationMenuItem key={item}>
                                 <Link href="/docs" legacyBehavior passHref>
-                                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
+                                    <NavigationMenuLink
+                                        className={cn(
+                                            navigationMenuTriggerStyle(),
+                                            'bg-transparent'
+                                        )}
+                                    >
                                         {item}
                                     </NavigationMenuLink>
                                 </Link>
@@ -469,7 +480,12 @@ export function MegaMenu() {
                         {['Sell', 'Gift Cards'].map((item) => (
                             <NavigationMenuItem key={item}>
                                 <Link href="/docs" legacyBehavior passHref>
-                                    <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
+                                    <NavigationMenuLink
+                                        className={cn(
+                                            navigationMenuTriggerStyle(),
+                                            'bg-transparent'
+                                        )}
+                                    >
                                         {item}
                                     </NavigationMenuLink>
                                 </Link>
@@ -477,7 +493,12 @@ export function MegaMenu() {
                         ))}
                         <NavigationMenuItem>
                             <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), 'bg-transparent')}>
+                                <NavigationMenuLink
+                                    className={cn(
+                                        navigationMenuTriggerStyle(),
+                                        'bg-transparent'
+                                    )}
+                                >
                                     <Location className="h-6 w-6" />
                                     USA, United Sta...
                                 </NavigationMenuLink>

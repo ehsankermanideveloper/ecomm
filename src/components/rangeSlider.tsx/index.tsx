@@ -1,4 +1,5 @@
 'use client'
+import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import Slider from 'react-range-slider-input'
@@ -17,6 +18,7 @@ interface RangeSliderProps {
     onchange?: (value: Range) => void
     prefix?: string
     suffix?: string
+    className?: string
 }
 
 const RangeSlider: FC<RangeSliderProps> = ({
@@ -27,6 +29,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
     onchange = () => {},
     prefix = '',
     suffix = '',
+    className,
 }) => {
     const [value, setValue] = useState([min, max])
     const price1 = useRef<HTMLSpanElement>(null)
@@ -62,7 +65,12 @@ const RangeSlider: FC<RangeSliderProps> = ({
     }, [value, min, max])
 
     return (
-        <div className="relative w-full text-sm font-normal text-[#000] pb-5">
+        <div
+            className={cn(
+                'relative h-full w-full pb-5 text-sm font-normal text-[#000]',
+                className
+            )}
+        >
             <div ref={sliderRef}>
                 <Slider
                     id="price-range-slider"

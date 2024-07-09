@@ -128,3 +128,7 @@
 #price-range-slider .range-slider__range[data-active] {
     height: 16px;
 }
+
+#fulfillmentSpeed-range-slider .range-slider__thumb {
+    display: none;
+}

@@ -10,6 +10,7 @@ import RealNumber from './RealNumber'
 import Select from './Select'
 import TextFilter from './Text'
 import PriceRangSlider from './priceRangSlider'
+import FulfillmentSlider from './FulfillmentSlider'
 
 interface ShowFilterItemProps {
     data: FilterItem
@@ -28,8 +29,10 @@ const ShowFilterItem: FC<ShowFilterItemProps> = ({ data, className }) => {
             return <Color data={data} className={className} />
         case 'image':
             return <TextFilter data={data} className={className} />
-        case 'intNumber':
-            return <PriceRangSlider data={data} className={className} />
+            case 'intNumber':
+                return <PriceRangSlider data={data} className={className} />
+                case 'customRange':
+            return <FulfillmentSlider data={data} className={className} />
         case 'list':
             return <Checkbox data={data} className={className} />
         case 'radio':

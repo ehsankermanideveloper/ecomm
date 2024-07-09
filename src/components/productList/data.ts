@@ -1,5 +1,5 @@
 import { ProductsListProps } from '.'
-import { FilterItem } from './filtersSidebar/types'
+import { FilterItem } from './filters/types'
 
 export const filters: FilterItem[] = [
     {
@@ -350,6 +350,39 @@ export const filters: FilterItem[] = [
         name: 'seller-sender',
         fieldName: 'seller-sender',
         type: 'checkbox',
+        affectPrice: false,
+        categoryId: '',
+        options: [
+            {
+                id: 'b1165e4b-b639-402d-8d0d-42d97a5a72c0',
+                createdAt: '2024-07-03T03:07:26.208Z',
+                updatedAt: '2024-07-03T03:07:26.208Z',
+                deletedAt: null,
+                name: 'Yes',
+                value: 'true',
+                fieldId: '21c1d0a4-abc9-4cd4-99cf-43b04c75b688',
+                priority: 0,
+                extra: {},
+            },
+            {
+                id: 'caefa40e-6d75-4503-b06b-ae1e22760bba',
+                createdAt: '2024-07-03T03:07:26.400Z',
+                updatedAt: '2024-07-03T03:07:26.400Z',
+                deletedAt: null,
+                name: 'No',
+                value: 'false',
+                fieldId: '21c1d0a4-abc9-4cd4-99cf-43b04c75b688',
+                priority: 1,
+                extra: {},
+            },
+        ],
+    },
+    {
+        id: '21c1d0a4-abc9-4cd4-99cf-43b04c75b688',
+        createdAt: '2024-07-03T03:07:25.915Z',
+        name: 'fulfillmentSpeed',
+        fieldName: 'seller-sender',
+        type: 'customRange',
         affectPrice: false,
         categoryId: '',
         options: [
