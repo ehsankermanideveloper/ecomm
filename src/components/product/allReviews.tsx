@@ -57,7 +57,7 @@ export default function AllReviews() {
     const [more, setMore] = useState(4)
 
     return (
-        <div className="mt-10">
+        <div>
             <p className="text-2xl font-bold text-black">FrequentMentions</p>
 
             <div className="mt-5 flex items-center gap-2">
