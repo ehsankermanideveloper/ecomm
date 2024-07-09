@@ -33,8 +33,8 @@ const ShowFilterContent: FC<
                 <NavigationMenu >
                     <NavigationMenuList>
                         <NavigationMenuItem>
-                            <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0">
-                                <span className="relative flex w-fit flex-row items-center justify-between rounded-[32px] bg-[#DEEBFB] px-2 py-1 text-[12px] font-normal">
+                            <NavigationMenuTrigger className="flex flex-row items-start bg-transparent p-0">
+                                <span className="relative flex w-fit flex-row gap-1 items-center justify-between rounded-[32px] bg-[#DEEBFB] px-2 py-1 text-[12px] font-normal">
                                     {icon && icon}
                                     {text}
                                     {Arrow && <ArrowDown2 className="ms-2" />}

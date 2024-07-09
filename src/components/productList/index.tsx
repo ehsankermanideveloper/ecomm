@@ -1,10 +1,10 @@
+import { FilterSearch } from 'iconsax-react'
 import type { FC } from 'react'
 import FilterSidebar from './filters'
-import Products from './products'
-import { FilterItem } from './filters/types'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
-import { ArrowDown2 } from 'iconsax-react'
+import { FilterItem } from './filters/types'
+import Products from './products'
 
 export * from './data'
 
@@ -45,7 +45,7 @@ const ProductsList: FC<ProductsListProps> = ({
                     className="flex flex-row justify-start lg:hidden"
                     title="Sort and Filters"
                     Arrow={true}
-                    icon={<ArrowDown2 className="ms-2" />}
+                    icon={<FilterSearch className="ms-2" />}
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>
@@ -57,7 +57,7 @@ const ProductsList: FC<ProductsListProps> = ({
                 filters={filters}
             />
             <Products
-                className="col-span-12 px-4 lg:col-span-9 lg:px-0"
+                className="col-span-12 px-4 lg:col-span-9 lg:px-0 pb-20 "
                 items={products}
                 description={description}
                 title={title}
