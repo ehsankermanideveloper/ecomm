@@ -1,9 +1,16 @@
+'use client'
 import React from 'react'
 import ProgressBar from '../progress__bar'
 import ReviewCount from './reviewCount'
-import ButtonWriteReview from '../button__write-review'
+import ButtonModal from '../button__modal'
+import { useRouter } from '@/navigation'
 
 export default function CustomerRatings() {
+    const router = useRouter()
+    const handleViewAll = () => {
+        router.push('/reviews/1232424 ')
+    }
+
     return (
         <>
             <h3 className="mb-10 text-[2rem] font-bold leading-tight text-black">
@@ -23,8 +30,17 @@ export default function CustomerRatings() {
                     />
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
-                        <ButtonWriteReview />
-                        <button className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#CDCFD2] text-[#3E5D66]">
+                        <ButtonModal
+                            activeModal="write-review"
+                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                        >
+                            Write a review
+                        </ButtonModal>
+
+                        <button
+                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#CDCFD2] text-[#3E5D66]"
+                            onClick={handleViewAll}
+                        >
                             View all reviews
                         </button>
                     </div>

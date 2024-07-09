@@ -1,5 +1,6 @@
 import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
 import React from 'react'
+import ButtonAddToCart from '../button__addToCart'
 
 export default function CardSeller() {
     return (
@@ -34,13 +35,7 @@ export default function CardSeller() {
                     </div>
                 </div>
                 <div className="ms-auto w-48 text-lg font-bold">$36.00</div>
-                <button
-                    type="button"
-                    className="flex h-10 w-48 items-center justify-center rounded-lg bg-[#3570DB] font-semibold text-white"
-                    style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
-                >
-                    Add to cart
-                </button>
+                <ButtonAddToCart className="h-10 w-48" />
             </div>
 
             <div className="flex items-center">
