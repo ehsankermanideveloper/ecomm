@@ -58,8 +58,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     return (
         <div className="bg-[#f7f7f7] py-10">
             <ul className="m-auto flex w-full max-w-[1440px] flex-row justify-between">
-                {data.map((item) => (
-                    <li>
+                {data.map((item, index) => (
+                    <li key={index}>
                         {Object.keys(item).map((category) => (
                             <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                                 <span className="text-base font-bold text-[#000]">

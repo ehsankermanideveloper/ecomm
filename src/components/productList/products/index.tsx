@@ -30,6 +30,7 @@ const Products: FC<ProductsProps> = ({
                     title={title}
                     productCount={items.length}
                 />
+
                 <ChangeProductDirectionItem onChange={setDirection} />
             </div>
 
