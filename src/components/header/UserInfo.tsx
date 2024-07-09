@@ -1,8 +1,7 @@
 import type { FC } from 'react'
 import AccountHeader from '../account/AccountHeader'
-import CartHeader from '../cart/CartHeader'
 import WishlistHeader from '../wishlist/WishlistHeader'
-
+import CartHeader from '@/components/checkout/cart/CartHeader'
 interface UserInfoProps {}
 
 const UserInfo: FC<UserInfoProps> = ({}) => {

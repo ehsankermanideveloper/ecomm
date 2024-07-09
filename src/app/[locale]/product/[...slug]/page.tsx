@@ -104,7 +104,7 @@ export default function Product(props) {
                             <Profile2User size="24" />
                             <span>
                                 Members with Plus status get free online
-                                Shiping.
+                                Shipping.
                             </span>
                         </div>
 
