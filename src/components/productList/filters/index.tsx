@@ -13,7 +13,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
     const isFirst = (index: number) => (index === 0 ? true : false)
     return (
         <ul
-            className={cn('flex w-[310px] flex-col rounded-2xl p-6', className)}
+            className={cn('flex w-full flex-col rounded-2xl p-6', className)}
         >
             {filters.map((filter, index) => (
                 <Fragment key={filter.id}>

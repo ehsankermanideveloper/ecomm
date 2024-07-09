@@ -1,8 +1,10 @@
+import { FilterSearch } from 'iconsax-react'
 import type { FC } from 'react'
-import FilterSidebar from './filtersSidebar'
+import FilterSidebar from './filters'
+import { MobileFilterLayout } from './filters/mobileFilterLayout'
+import RowFilterSection from './filters/rowFilterSection'
+import { FilterItem } from './filters/types'
 import Products from './products'
-import { FilterItem } from './filtersSidebar/types'
-import { MobileFilterLayout } from './filtersSidebar/mobileFilterLayout'
 
 export * from './data'
 
@@ -36,17 +38,26 @@ const ProductsList: FC<ProductsListProps> = ({
     title,
 }) => {
     return (
-        <div className="grid grid-cols-12 gap-6">
-            <MobileFilterLayout
-                className="col-span-12 flex flex-row justify-start lg:hidden"
-                filters={filters}
-            />
+        <div className=" grid w-full grid-cols-12 gap-6">
+            <div className=" col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                <MobileFilterLayout
+                    text="Filters(2)"
+                    className="flex flex-row justify-start lg:hidden"
+                    title="Sort and Filters"
+                    Arrow={true}
+                    icon={<FilterSearch className="ms-2" />}
+                >
+                    <FilterSidebar filters={filters} />
+                </MobileFilterLayout>
+                <RowFilterSection  />
+            </div>
+
             <FilterSidebar
                 className="col-span-3 hidden lg:flex"
                 filters={filters}
             />
             <Products
-                className="col-span-12 px-4 lg:col-span-9 lg:px-0"
+                className="col-span-12 px-4 lg:col-span-9 lg:px-0 pb-20 "
                 items={products}
                 description={description}
                 title={title}
