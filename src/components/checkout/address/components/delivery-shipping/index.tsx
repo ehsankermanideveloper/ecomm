@@ -1,0 +1,118 @@
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { cn } from '@/lib/utils'
+import type { FC } from 'react'
+
+interface DeliveryShippingProps {
+    className?: string
+}
+
+const deliveryMethods = [
+    {
+        id: 'Standard-Delivery',
+        title: 'Standard Delivery',
+        description: 'Start Shipping after 4 Day',
+        price: '$4.99',
+        status: true,
+    },
+    {
+        id: 'E-Comme Fastest Delivery',
+        title: 'E-Comme Fastest Delivery',
+        description: 'Start Shipping Tomorrow',
+        price: '$10.99',
+        status: true,
+    },
+    {
+        id: 'Free Delivery',
+        title: 'Free Delivery',
+        description: 'Receive by Wednesday, July 15',
+        price: 'Free',
+        status: true,
+    },
+    {
+        id: 'Delivery-as-Gift',
+        title: 'Delivery as Gift',
+        description: 'Start shipping after 3 Day',
+        price: '10.99',
+        status: false,
+    },
+    {
+        id: 'Chose your Shipping Time',
+        title: 'Chose your Shipping Time',
+        description: 'Start shipping after 3 Day',
+        price: '$7.99',
+        status: true,
+        times: [
+            {
+                dayOfWeek: 'Monday',
+                dayOfDate: '12',
+                description: 'Time at 9 until 22',
+            },
+            {
+                dayOfWeek: 'Tuesday',
+                dayOfDate: '13',
+                description: 'Time at 9 until 22',
+            },
+            {
+                dayOfWeek: 'Wednesday',
+                dayOfDate: '14',
+                description: 'Time at 9 until 22',
+            },
+            {
+                dayOfWeek: 'Thursday',
+                dayOfDate: '15',
+                description: 'Time at 9 until 22',
+            },
+        ],
+    },
+]
+
+const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
+    return (
+        <RadioGroup
+            defaultValue="comfortable"
+            className="flex flex-col justify-start gap-3"
+        >
+            {deliveryMethods.map((deliveryMethod) => (
+                <div
+                    className={cn(
+                        'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
+                        !deliveryMethod.status && 'text-[#ACC6CD]'
+                    )}
+                >
+                    <RadioGroupItem
+                        disabled={!deliveryMethod.status}
+                        value={deliveryMethod.id}
+                        id={deliveryMethod.id}
+                    />
+                    <div className="flex flex-col justify-start gap-1">
+                        <span
+                            className={cn(
+                                'flex flex-row justify-start gap-2 text-sm font-medium',
+                                deliveryMethod.status && 'text-[#3E5D66]'
+                            )}
+                        >
+                            {deliveryMethod.title}{' '}
+                            <span
+                                className={cn(
+                                    'font-normal',
+                                    deliveryMethod.status && 'text-[#4b737e]'
+                                )}
+                            >
+                                {deliveryMethod.price}
+                            </span>
+                        </span>
+                        <span
+                            className={cn(
+                                'text-sm font-normal',
+                                deliveryMethod.status && 'text-[#4B737E]'
+                            )}
+                        >
+                            {deliveryMethod.description}
+                        </span>
+                    </div>
+                </div>
+            ))}
+        </RadioGroup>
+    )
+}
+export default DeliveryShipping

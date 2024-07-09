@@ -1,12 +1,14 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 import type { FC } from 'react'
 
 interface OrderSummaryProps {
     className?: string
+    url: string
 }
 
-const OrderSummary: FC<OrderSummaryProps> = ({ className }) => {
+const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
     const Field = ({ name, value }: { name: string; value: string }) => (
         <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]">
             {name}
@@ -37,9 +39,13 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className }) => {
                 <Field name="Shipping And Handing" value="Free" />
                 <Total value="$2,500.60" />
             </section>
-            <Button className="h-fit w-full rounded-[12px] bg-[#3570DB] px-7 py-4 text-lg font-semibold text-[#fff]">
-                Continue to Checkout
-            </Button>
+
+            <Link href={url} className="hidden w-full lg:inline-block">
+                <Button className="float-right h-fit w-full rounded-[12px] bg-[#3570DB] px-7 py-4 text-lg font-semibold text-[#fff]">
+                    <span className="hidden lg:inline">Continue to</span>
+                    Checkout
+                </Button>
+            </Link>
         </div>
     )
 }

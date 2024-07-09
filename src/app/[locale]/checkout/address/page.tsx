@@ -1,0 +1,15 @@
+import AddressPage from '@/components/checkout/address'
+import OrderSummary from '@/components/checkout/cart/OrderSummary'
+import PageTitle from '@/components/checkout/pageTitle'
+
+export default function Address() {
+    return (
+        <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 pb-20">
+            <PageTitle title="Address" />
+            <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
+                <AddressPage className="w-full" />
+                <OrderSummary url='#' className="relative mx-auto max-w-[430px] lg:sticky lg:top-0" />
+            </div>
+        </div>
+    )
+}
