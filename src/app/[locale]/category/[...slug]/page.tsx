@@ -26,7 +26,7 @@ export default function Category(props) {
 
     return (
         <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-9 px-6 pb-24 text-center">
-            <Breadcrumb className="hidden lg:flex mt-5" data={breadcrumbData} />
+            <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <CarouselCategories />
             <NewTrending />
@@ -40,8 +40,6 @@ export default function Category(props) {
                 title="Shop new arrivals"
                 products={carouselData}
             />
-
-           
         </div>
     )
 }

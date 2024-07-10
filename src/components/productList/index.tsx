@@ -38,8 +38,8 @@ const ProductsList: FC<ProductsListProps> = ({
     title,
 }) => {
     return (
-        <div className=" grid w-full grid-cols-12 gap-6">
-            <div className=" col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+        <div className="grid w-full grid-cols-12 gap-6">
+            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                 <MobileFilterLayout
                     text="Filters(2)"
                     className="flex flex-row justify-start lg:hidden"
@@ -49,7 +49,7 @@ const ProductsList: FC<ProductsListProps> = ({
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>
-                <RowFilterSection  />
+                <RowFilterSection />
             </div>
 
             <FilterSidebar
@@ -57,7 +57,7 @@ const ProductsList: FC<ProductsListProps> = ({
                 filters={filters}
             />
             <Products
-                className="col-span-12 px-4 lg:col-span-9 lg:px-0 pb-20 "
+                className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                 items={products}
                 description={description}
                 title={title}

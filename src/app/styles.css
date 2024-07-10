@@ -98,6 +98,10 @@
     background: #ccc;
 }
 
+.scroll-0::-webkit-scrollbar {
+    @apply h-0 w-0;
+}
+
 .line-clamp-2 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -162,4 +166,8 @@
 
 #fulfillmentSpeed-range-slider .range-slider__thumb {
     display: none;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
 }
