@@ -1,10 +1,6 @@
 'use client'
-import React, { FormEvent, useState } from 'react'
-import FormInput from '../form__input'
-import FormInputPoints from '../form__input-points'
-import FormTextArea from '../form__textarea'
-import FormUploadImage from '../form__upload-image'
-import FormCheckBox from '../form__checkbox'
+import { FormEvent, useState } from 'react'
+import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../form'
 import Price from '../product/price'
 
 export default function ModalWriteReview() {
@@ -57,26 +53,20 @@ export default function ModalWriteReview() {
                     onSubmit={submitForm}
                     className="mt-5 flex flex-col gap-4"
                 >
-                    <FormInput label="Comment Title" />
+                    <Input label="Comment Title" />
 
-                    <FormInputPoints
-                        label="Positive Points"
-                        data={setPositive}
-                    />
-                    <FormInputPoints
-                        label="Negative Points"
-                        data={setNagative}
-                    />
-                    <FormTextArea
+                    <InputPoints label="Positive Points" data={setPositive} />
+                    <InputPoints label="Negative Points" data={setNagative} />
+                    <TextArea
                         label="Comment text"
                         placeholder="Enter a description..."
                     />
-                    <FormUploadImage
+                    <UploadImage
                         label="Upload image (Optional)"
                         handleFile={setUploadImage}
                     />
 
-                    <FormCheckBox label="Post a comment anonymously" />
+                    <CheckBox label="Post a comment anonymously" />
 
                     <button
                         type="submit"

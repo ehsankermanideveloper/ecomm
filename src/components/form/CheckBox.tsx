@@ -8,7 +8,7 @@ type Props = {
     onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
-export default function FormCheckBox({ label, onChange, className }: Props) {
+export function CheckBox({ label, onChange, className }: Props) {
     const [checked, setChecked] = useState(false)
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
