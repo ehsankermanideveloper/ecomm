@@ -1,13 +1,13 @@
 'use client'
 import React, { Dispatch, SetStateAction, useRef, useState } from 'react'
-import FormInput from '../form__input'
 import { Trash } from 'iconsax-react'
+import { Input } from './Input'
 
 type Props = {
     label: string
     data?: Dispatch<SetStateAction<string[]>>
 }
-export default function FormInputPoints({ label }: Props) {
+export function InputPoints({ label }: Props) {
     const [value, setValue] = useState<string>()
     const [points, setPoints] = useState<string[]>([])
 
@@ -27,7 +27,7 @@ export default function FormInputPoints({ label }: Props) {
     return (
         <div className="relative">
             <div className="relative">
-                <FormInput
+                <Input
                     label={label}
                     value={value}
                     onChange={(e) => {

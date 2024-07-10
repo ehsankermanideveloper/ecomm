@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import { SwiperSlide } from 'swiper/react'
 import data from './data'
 import Carousel from '../carousel'
@@ -8,7 +8,7 @@ import Card from './card'
 
 export default function CarouselCategories() {
     return (
-        <WidthPrimary className="relative mt-10 lg:mt-20">
+        <ContainerPrimary className="relative mt-10 lg:mt-20">
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
@@ -29,6 +29,6 @@ export default function CarouselCategories() {
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

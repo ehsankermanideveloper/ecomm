@@ -1,25 +1,28 @@
-import React from 'react'
-import { getLocale } from 'next-intl/server'
-import WidthPrimary from '@/components/width__primary'
-import WidthProduct from '@/components/width__product'
-import SliderProduct from '@/components/slider__product'
-import Sellers from '@/components/product/sellers'
+import ButtonModal from '@/components/button__modal'
+import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
-import CustomerRatings from '@/components/product/customerRatings'
-import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CompareReviews from '@/components/compare__reviews'
-import AllReviews from '@/components/product/allReviews'
-import Breadcrumb from '@/components/breadcrumb'
+import Modal from '@/components/modal'
+import ModalAddToCart from '@/components/modal__addTocart'
+import ModalCustomerImages from '@/components/modal__customer-images'
+import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
+import ModalWriteReview from '@/components/modal__writeReview'
 import AboutProduct from '@/components/product/aboutProduct'
-import InformationsProduct from '@/components/product/informationsProduct'
-import FeatureInfo from '@/components/product/featureInfo'
+import AllReviews from '@/components/product/allReviews'
+import CustomerRatings from '@/components/product/customerRatings'
 import FeatureColors from '@/components/product/featureColors'
-import { Profile2User, ShieldTick } from 'iconsax-react'
-import Link from 'next/link'
-import ReviewCount from '@/components/product/reviewCount'
-import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
 import FeatureInfoIsNotProduct from '@/components/product/featureInfo-isNotProduct'
+import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
+import InformationsProduct from '@/components/product/informationsProduct'
+import ReviewCount from '@/components/product/reviewCount'
+import Sellers from '@/components/product/sellers'
+import SliderProduct from '@/components/slider__product'
+import ContainerPrimary from '@/components/container__primary'
+import ContainerProduct from '@/components/container__product'
+import { Profile2User, ShieldTick } from 'iconsax-react'
+import { getLocale } from 'next-intl/server'
+import Link from 'next/link'
 
 const dataColors = {
     title: 'Clothing Size Group',
@@ -38,39 +41,39 @@ export default function Product(props) {
     return (
         <>
             {/* information */}
-            <WidthPrimary className="mt-10 flex gap-5">
-                <WidthProduct>
+            <ContainerPrimary className="mt-10 flex gap-5">
+                <ContainerProduct>
                     <SliderProduct />
 
                     <AboutProduct />
 
                     <Sellers />
-                </WidthProduct>
-                <div className="relative flex-1">
-                    <InformationsProduct />
-                </div>
-            </WidthPrimary>
+                </ContainerProduct>
+
+                <InformationsProduct />
+            </ContainerPrimary>
 
             {/* suggestion */}
-            <WidthPrimary>
+            <ContainerPrimary>
                 <CarouselSimilarProducts />
                 <CarouselTrendingProducts />
-            </WidthPrimary>
+            </ContainerPrimary>
 
             {/* reviews */}
-            <WidthPrimary className="mt-10 flex gap-5">
-                <WidthProduct>
+            <ContainerPrimary className="mt-10 flex gap-5">
+                <ContainerProduct>
                     <CustomerRatings />
+
                     <hr className="mt-10 border-t-2" />
 
-                    <div className="mt-10">
+                    <div className="flex flex-col gap-10">
                         <CarouselProductCustomerImages />
 
                         <CompareReviews />
 
                         <AllReviews />
                     </div>
-                </WidthProduct>
+                </ContainerProduct>
 
                 <div className="relative flex-1 px-5">
                     <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
@@ -120,13 +123,21 @@ export default function Product(props) {
                         </div>
                     </div>
                 </div>
-            </WidthPrimary>
+            </ContainerPrimary>
 
-            <WidthPrimary>
+            <ContainerPrimary>
                 <CarouselSimilarProducts />
                 <CarouselSimilarProducts />
                 <div className="py-10" />
-            </WidthPrimary>
+            </ContainerPrimary>
+
+            {/* modals */}
+            <Modal modalName="addToCart" component={<ModalAddToCart />} />
+            <Modal
+                modalName="customer-images"
+                component={<ModalCustomerImages />}
+                className="max-w-2xl"
+            />
         </>
     )
 }

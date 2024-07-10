@@ -1,6 +1,6 @@
 'use client'
 import Carousel from '@/components/carousel'
-import WidthPrimary from '@/components/width__primary'
+import ContainerPrimary from '@/components/container__primary'
 import { SwiperSlide } from 'swiper/react'
 import Card, { CardProps } from './card'
 import { cn } from '@/lib/utils'
@@ -13,7 +13,7 @@ export type TopCarouselProps = {
 
 export default function TopCarousel({ items, className }: TopCarouselProps) {
     return (
-        <WidthPrimary className={cn('relative', className)}>
+        <ContainerPrimary className={cn('relative', className)}>
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
@@ -34,6 +34,6 @@ export default function TopCarousel({ items, className }: TopCarouselProps) {
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

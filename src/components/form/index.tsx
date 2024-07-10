@@ -1,0 +1,5 @@
+export * from './CheckBox'
+export * from './Input'
+export * from './InputPoints'
+export * from './TextArea'
+export * from './UploadImage'

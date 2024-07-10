@@ -1,10 +1,10 @@
 import React from 'react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import Banner from '../banner'
 
 export default function BannersMiddle() {
     return (
-        <WidthPrimary className="mt-10 grid columns-12 gap-3 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
+        <ContainerPrimary className="mt-10 grid columns-12 gap-3 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
             <Banner
                 title-content="Renew your space"
                 image="/images/landing/banner-4.png"
@@ -46,6 +46,6 @@ export default function BannersMiddle() {
                 classContent="text-end lg:text-start"
                 classImage="-mt-40 w-full lg:mt-0"
             />
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

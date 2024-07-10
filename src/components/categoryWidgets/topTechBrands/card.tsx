@@ -11,11 +11,15 @@ type Props = {
 export default function Card({ id, image, title }: Props) {
     return (
         <Link
-            href={`/categories/${id}`}
+            href={`/category/${id}`}
             className="flex flex-col items-center gap-4"
         >
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
-                <img src={image} alt={title}  className='max-w-[75px] lg:max-w-[100px]'/>
+                <img
+                    src={image}
+                    alt={title}
+                    className="max-w-[75px] lg:max-w-[100px]"
+                />
             </div>
             <p className="w-[10ch] text-center text-sm font-medium text-black lg:text-xl">
                 {title}

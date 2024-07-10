@@ -2,18 +2,18 @@
 import React from 'react'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import data from './data'
 import Card from './card'
 import { useParams } from 'next/navigation'
+import ButtonModal from '../button__modal'
 
 export default function CarouselProductCustomerImages() {
     const { locale } = useParams()
     return (
-        <WidthPrimary className="mt-10 lg:mt-20">
+        <ContainerPrimary className="relative mt-10 lg:mt-20">
             <Carousel
                 title="Customer images"
-                url="#"
                 nextID="product-customer-images-nextID"
                 prevID="product-customer-images-prevID"
                 responsive={{
@@ -33,6 +33,12 @@ export default function CarouselProductCustomerImages() {
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+            <ButtonModal
+                activeModal="customer-images"
+                className="absolute end-0 top-2 font-medium underline underline-offset-2 lg:text-2xl"
+            >
+                View All
+            </ButtonModal>
+        </ContainerPrimary>
     )
 }

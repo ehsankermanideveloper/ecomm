@@ -13,7 +13,7 @@ type Props = {
     label: string
 } & InputHTMLAttributes<HTMLInputElement>
 
-export default function FormUploadImage({ handleFile, label, ...rest }: Props) {
+export function UploadImage({ handleFile, label, ...rest }: Props) {
     const ref = useRef(null)
 
     const id = label.split(' ').join('-').toLocaleLowerCase()

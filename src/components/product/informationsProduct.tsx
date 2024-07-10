@@ -54,7 +54,7 @@ const dataColors = {
 
 export default function InformationsProduct() {
     return (
-        <div className="flex flex-col gap-3">
+        <div className="relative flex flex-1 flex-col gap-3">
             <div className="rounded-xl bg-[#F0F7FE] px-4 py-2">
                 <Breadcrumb data={breadcrumbData} />
             </div>

@@ -10,7 +10,7 @@ type Props = {
 export default function Card({ id, gallery, title }: Props) {
     return (
         <Link
-            href={`/categories/${id}`}
+            href={`/category/${id}`}
             className="flex flex-col items-center rounded-[1.25rem] bg-[#EDEDED] p-2 lg:p-4"
         >
             <div className="relative grid grid-cols-2 gap-0.5 bg-white">

@@ -1,10 +1,10 @@
 import React from 'react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import ButtonShop from '../ui/button.shop'
 
 export default function BannersBottom() {
     return (
-        <WidthPrimary className="mt-10">
+        <ContainerPrimary className="mt-10">
             <div
                 className="relative flex h-60 items-center justify-end overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
@@ -31,6 +31,6 @@ export default function BannersBottom() {
                     </div>
                 </div>
             </div>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

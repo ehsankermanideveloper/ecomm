@@ -4,7 +4,7 @@ import React from 'react'
 import { SwiperSlide } from 'swiper/react'
 import Card, { CardProps } from './card'
 import { useParams } from 'next/navigation'
-import WidthPrimary from '@/components/width__primary'
+import ContainerPrimary from '@/components/container__primary'
 import Carousel from '@/components/carousel'
 export { data1 as carouselData } from './data'
 
@@ -19,7 +19,7 @@ export default function ProductsCarousel({
 }: ProductCarouselProps) {
     const { locale } = useParams()
     return (
-        <WidthPrimary className="mt-10 lg:mt-20">
+        <ContainerPrimary className="mt-10 lg:mt-20">
             <Carousel
                 url="#"
                 title={title}
@@ -42,6 +42,6 @@ export default function ProductsCarousel({
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

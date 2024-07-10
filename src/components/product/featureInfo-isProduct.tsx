@@ -1,10 +1,7 @@
 'use client'
-import React, { useRef, useState } from 'react'
-import Price from './price'
 import Link from 'next/link'
-import { TickCircle } from 'iconsax-react'
-import { useOnClickOutside } from 'usehooks-ts'
 import ButtonAddToCart from '../button__addToCart'
+import Price from './price'
 
 export default function FeatureInfoIsProduct() {
     return (
