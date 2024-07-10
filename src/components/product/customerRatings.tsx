@@ -3,7 +3,7 @@ import React from 'react'
 import ProgressBar from '../progress__bar'
 import ReviewCount from './reviewCount'
 import ButtonModal from '../button__modal'
-import { useRouter } from '@/navigation'
+import { useRouter } from 'next/navigation'
 
 export default function CustomerRatings() {
     const router = useRouter()
