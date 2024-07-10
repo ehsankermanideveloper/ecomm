@@ -22,8 +22,7 @@ export default function IndexPage({ params: { locale } }: Props) {
     const t = useTranslations('IndexPage')
 
     return (
-        <> 
-      
+        <>
             <SliderLanding />
             <BannersTop />
             <CarouselCategories />
@@ -37,7 +36,6 @@ export default function IndexPage({ params: { locale } }: Props) {
             <CarouselSomeProducts />
             <CarouselSparingSaving />
             <div className="py-20 lg:py-10" />
-          
         </>
     )
 }

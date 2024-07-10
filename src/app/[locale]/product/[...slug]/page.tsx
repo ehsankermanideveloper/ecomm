@@ -1,25 +1,23 @@
-import ButtonModal from '@/components/button__modal'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
 import CompareReviews from '@/components/compare__reviews'
+import ContainerPrimary from '@/components/container__primary'
+import ContainerProduct from '@/components/container__product'
 import Modal from '@/components/modal'
 import ModalAddToCart from '@/components/modal__addTocart'
 import ModalCustomerImages from '@/components/modal__customer-images'
-import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
-import ModalWriteReview from '@/components/modal__writeReview'
 import AboutProduct from '@/components/product/aboutProduct'
 import AllReviews from '@/components/product/allReviews'
 import CustomerRatings from '@/components/product/customerRatings'
 import FeatureColors from '@/components/product/featureColors'
+import FeatureCompareProducts from '@/components/product/featureCompareProducts'
 import FeatureInfoIsNotProduct from '@/components/product/featureInfo-isNotProduct'
 import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
 import InformationsProduct from '@/components/product/informationsProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
-import ContainerPrimary from '@/components/container__primary'
-import ContainerProduct from '@/components/container__product'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { getLocale } from 'next-intl/server'
 import Link from 'next/link'
@@ -48,6 +46,8 @@ export default function Product(props) {
                     <AboutProduct />
 
                     <Sellers />
+
+                    <FeatureCompareProducts />
                 </ContainerProduct>
 
                 <InformationsProduct />
