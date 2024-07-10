@@ -1,6 +1,8 @@
+'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
+import SelectTimes from '../selectTimes'
 
 interface DeliveryShippingProps {
     className?: string
@@ -41,42 +43,25 @@ const deliveryMethods = [
         description: 'Start shipping after 3 Day',
         price: '$7.99',
         status: true,
-        times: [
-            {
-                dayOfWeek: 'Monday',
-                dayOfDate: '12',
-                description: 'Time at 9 until 22',
-            },
-            {
-                dayOfWeek: 'Tuesday',
-                dayOfDate: '13',
-                description: 'Time at 9 until 22',
-            },
-            {
-                dayOfWeek: 'Wednesday',
-                dayOfDate: '14',
-                description: 'Time at 9 until 22',
-            },
-            {
-                dayOfWeek: 'Thursday',
-                dayOfDate: '15',
-                description: 'Time at 9 until 22',
-            },
-        ],
     },
 ]
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
+    const [selected, setSelected] = useState<string>('')
     return (
         <RadioGroup
             defaultValue="comfortable"
             className="flex flex-col justify-start gap-3"
+            onValueChange={setSelected}
         >
             {deliveryMethods.map((deliveryMethod) => (
                 <div
+                    key={deliveryMethod.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
-                        !deliveryMethod.status && 'text-[#ACC6CD]'
+                        !deliveryMethod.status && 'text-[#ACC6CD]',
+                        selected === deliveryMethod.id &&
+                            'border-[2px] border-[#3570DB]'
                     )}
                 >
                     <RadioGroupItem
@@ -88,14 +73,18 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         <span
                             className={cn(
                                 'flex flex-row justify-start gap-2 text-sm font-medium',
-                                deliveryMethod.status && 'text-[#3E5D66]'
+                                deliveryMethod.status && 'text-[#3E5D66]',
+                                selected === deliveryMethod.id &&
+                                    'text-[#2A4BA3]'
                             )}
                         >
                             {deliveryMethod.title}{' '}
                             <span
                                 className={cn(
                                     'font-normal',
-                                    deliveryMethod.status && 'text-[#4b737e]'
+                                    deliveryMethod.status && 'text-[#4b737e]',
+                                    selected === deliveryMethod.id &&
+                                        'text-[#2B59C3]'
                                 )}
                             >
                                 {deliveryMethod.price}
@@ -104,7 +93,9 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         <span
                             className={cn(
                                 'text-sm font-normal',
-                                deliveryMethod.status && 'text-[#4B737E]'
+                                deliveryMethod.status && 'text-[#4B737E]',
+                                selected === deliveryMethod.id &&
+                                    'text-[#2B59C3]'
                             )}
                         >
                             {deliveryMethod.description}
@@ -112,7 +103,11 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                     </div>
                 </div>
             ))}
+            <SelectTimes />
         </RadioGroup>
     )
 }
 export default DeliveryShipping
+function ueState(): [any, any] {
+    throw new Error('Function not implemented.')
+}
