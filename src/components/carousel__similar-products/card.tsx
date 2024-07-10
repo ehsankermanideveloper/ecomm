@@ -5,6 +5,7 @@ import BadgeOffer from '../ui/Badge.offer'
 import PriceOffer from '../price__offer'
 import Favorite from '../favorite'
 import ColorBullets from '../color__bullets'
+import { cn } from '@/lib/utils'
 
 type Props = {
     id: string
@@ -21,6 +22,7 @@ type Props = {
     fromPrice?: number
     toPrice?: number
     locale: string | string[]
+    className?: string
 }
 
 export default function Card({
@@ -38,14 +40,15 @@ export default function Card({
     reviews,
     toPrice,
     locale,
+    className,
 }: Props) {
     return (
-        <div className="relative">
+        <div className={cn('relative h-full', className)}>
             <Favorite {...{ favorite }} />
 
             <Link
                 href={`/${locale}/product/${id}/${title}`}
-                className="relative block overflow-hidden rounded-2xl"
+                className="relative flex-1 overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />
 
@@ -75,11 +78,11 @@ export default function Card({
                     </div>
                 )}
 
-                <p className="text-xs font-medium text-[#666465] lg:text-lg">
+                <p className="mb-auto text-xs font-medium text-[#666465] lg:text-lg">
                     {title}
                 </p>
 
-                <div className="flex items-center gap-1.5 text-xs font-bold">
+                <div className="mt-auto flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
                     <span className="text-black">{retes}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
