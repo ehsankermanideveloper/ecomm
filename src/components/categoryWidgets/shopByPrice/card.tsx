@@ -13,7 +13,7 @@ type Props = {
 export default function Card({ id, image, discount, name, price }: Props) {
     return (
         <Link
-            href={`/categories/${id}`}
+            href={`/category/${id}`}
             className="relative flex flex-col items-center gap-4"
         >
             <div className="absolute -end-1 z-10 flex flex-col items-start justify-start rounded-[10px] bg-[#f02d3a] px-2 py-1 text-[#fff]">

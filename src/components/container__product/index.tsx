@@ -6,11 +6,11 @@ type Props = {
     className?: string
 } & Children
 
-export default function WidthPrimary(props: Props) {
+export default function ContainerProduct(props: Props) {
     return (
         <div
             className={cn(
-                'mx-auto w-full max-w-[82rem] px-3 xl:px-0',
+                'mx-auto w-full max-w-[47.125rem] px-3 xl:px-0',
                 props.className
             )}
         >

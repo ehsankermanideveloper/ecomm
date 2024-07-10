@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
 import data from './data'
@@ -9,7 +9,7 @@ import Card from './card'
 export default function CarouselTrendingProducts() {
     const [activeSlide, setActiveSlide] = useState<number>(0)
     return (
-        <WidthPrimary className="mt-10">
+        <ContainerPrimary className="mt-10">
             <Carousel
                 title="Trending Products"
                 url="#"
@@ -36,6 +36,6 @@ export default function CarouselTrendingProducts() {
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

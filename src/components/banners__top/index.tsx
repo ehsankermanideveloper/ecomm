@@ -1,10 +1,10 @@
 import React from 'react'
 import Banner from '../banner'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 
 export default function BannersTop() {
     return (
-        <WidthPrimary className="mt-5 flex items-start gap-3 lg:gap-5">
+        <ContainerPrimary className="mt-5 flex items-start gap-3 lg:gap-5">
             <Banner
                 image="/images/landing/banner-2.png"
                 title-content="Kids Care Products"
@@ -17,6 +17,6 @@ export default function BannersTop() {
                 url="#"
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto"
             />
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

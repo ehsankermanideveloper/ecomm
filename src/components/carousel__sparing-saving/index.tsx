@@ -2,7 +2,7 @@
 import React from 'react'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import data from './data'
 import Card from './card'
 import { useParams } from 'next/navigation'
@@ -10,7 +10,7 @@ import { useParams } from 'next/navigation'
 export default function CarouselSparingSaving() {
     const { locale } = useParams()
     return (
-        <WidthPrimary className="mt-10 lg:mt-20">
+        <ContainerPrimary className="mt-10 lg:mt-20">
             <Carousel
                 url="#"
                 title="Best Seller Of Month"
@@ -33,6 +33,6 @@ export default function CarouselSparingSaving() {
                     </SwiperSlide>
                 ))}
             </Carousel>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

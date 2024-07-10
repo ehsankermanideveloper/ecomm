@@ -2,7 +2,7 @@
 import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, EffectFade } from 'swiper/modules'
-import WidthPrimary from '@/components/width__primary'
+import ContainerPrimary from '@/components/container__primary'
 
 import 'swiper/css/effect-fade'
 import data from './data'
@@ -12,7 +12,7 @@ import CarouselNavigationButton from '../carousel/NavigationButton'
 
 export default function SliderLanding() {
     return (
-        <WidthPrimary className="relative mt-5">
+        <ContainerPrimary className="relative mt-5">
             <Swiper
                 modules={[Navigation, Pagination, EffectFade]}
                 effect="fade"
@@ -40,6 +40,6 @@ export default function SliderLanding() {
             />
 
             <CarouselPagination paginateID="pagination-slider" style={1} />
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

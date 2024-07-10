@@ -10,7 +10,7 @@ import ModalProductGallery from '@/components/modal__product-gallery'
 import CustomerRatings from '@/components/product/customerRatings'
 import ReviewCount from '@/components/product/reviewCount'
 import ProgressBar from '@/components/progress__bar'
-import WidthPrimary from '@/components/width__primary'
+import ContainerPrimary from '@/components/container__primary'
 import React from 'react'
 
 const data = Array.from({ length: 9 })
@@ -111,7 +111,7 @@ const dataAllReviews = [
 export default function ProductReviews() {
     return (
         <>
-            <WidthPrimary>
+            <ContainerPrimary>
                 <div className="my-5">
                     <Breadcrumb data={breadcrumbData} />
                 </div>
@@ -158,9 +158,9 @@ export default function ProductReviews() {
                 </div>
 
                 <hr className="my-10" />
-            </WidthPrimary>
+            </ContainerPrimary>
 
-            <WidthPrimary>
+            <ContainerPrimary>
                 <div className="mb-4 flex items-center justify-between text-2xl">
                     <p className="font-bold">Customer images</p>
                     <ButtonModal
@@ -207,9 +207,9 @@ export default function ProductReviews() {
                         className="max-w-xl"
                     />
                 </div>
-            </WidthPrimary>
+            </ContainerPrimary>
 
-            <WidthPrimary className="my-10">
+            <ContainerPrimary className="my-10">
                 <p className="text-2xl font-bold text-black">
                     FrequentMentions
                 </p>
@@ -236,7 +236,7 @@ export default function ProductReviews() {
                         />
                     ))}
                 </div>
-            </WidthPrimary>
+            </ContainerPrimary>
         </>
     )
 }

@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import WidthPrimary from '../width__primary'
+import ContainerPrimary from '../container__primary'
 import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
 import data from '../carousel__sparing-saving/data'
@@ -11,7 +11,7 @@ import { useParams } from 'next/navigation'
 export default function CarouselSomeProducts() {
     const { locale } = useParams()
     return (
-        <WidthPrimary className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <ContainerPrimary className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div className="order-2 lg:order-1">
                 <Carousel
                     title="Some Products"
@@ -45,6 +45,6 @@ export default function CarouselSomeProducts() {
                     url=""
                 />
             </div>
-        </WidthPrimary>
+        </ContainerPrimary>
     )
 }

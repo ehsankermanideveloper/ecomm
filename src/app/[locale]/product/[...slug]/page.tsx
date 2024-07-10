@@ -18,8 +18,8 @@ import InformationsProduct from '@/components/product/informationsProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
-import WidthPrimary from '@/components/width__primary'
-import WidthProduct from '@/components/width__product'
+import ContainerPrimary from '@/components/container__primary'
+import ContainerProduct from '@/components/container__product'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { getLocale } from 'next-intl/server'
 import Link from 'next/link'
@@ -41,27 +41,27 @@ export default function Product(props) {
     return (
         <>
             {/* information */}
-            <WidthPrimary className="mt-10 flex gap-5">
-                <WidthProduct>
+            <ContainerPrimary className="mt-10 flex gap-5">
+                <ContainerProduct>
                     <SliderProduct />
 
                     <AboutProduct />
 
                     <Sellers />
-                </WidthProduct>
+                </ContainerProduct>
 
                 <InformationsProduct />
-            </WidthPrimary>
+            </ContainerPrimary>
 
             {/* suggestion */}
-            <WidthPrimary>
+            <ContainerPrimary>
                 <CarouselSimilarProducts />
                 <CarouselTrendingProducts />
-            </WidthPrimary>
+            </ContainerPrimary>
 
             {/* reviews */}
-            <WidthPrimary className="mt-10 flex gap-5">
-                <WidthProduct>
+            <ContainerPrimary className="mt-10 flex gap-5">
+                <ContainerProduct>
                     <CustomerRatings />
 
                     <hr className="mt-10 border-t-2" />
@@ -73,7 +73,7 @@ export default function Product(props) {
 
                         <AllReviews />
                     </div>
-                </WidthProduct>
+                </ContainerProduct>
 
                 <div className="relative flex-1 px-5">
                     <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
@@ -123,13 +123,13 @@ export default function Product(props) {
                         </div>
                     </div>
                 </div>
-            </WidthPrimary>
+            </ContainerPrimary>
 
-            <WidthPrimary>
+            <ContainerPrimary>
                 <CarouselSimilarProducts />
                 <CarouselSimilarProducts />
                 <div className="py-10" />
-            </WidthPrimary>
+            </ContainerPrimary>
 
             {/* modals */}
             <Modal modalName="addToCart" component={<ModalAddToCart />} />
