@@ -32,6 +32,10 @@ const config = {
             },
         },
         extend: {
+            boxShadow: {
+                xs:'0px 1px 2px 0px rgba(16, 24, 40, 0.05)',
+                sm: '0px 4px 40px 0px rgba(0, 0, 0, 0.10)',
+            },
             colors: {
                 slate: {
                     850: 'hsl(222deg 47% 16%)',

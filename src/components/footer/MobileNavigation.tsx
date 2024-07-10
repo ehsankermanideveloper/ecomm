@@ -48,7 +48,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                 />
             ),
             title: 'Cart',
-            url: '#',
+            url: '/cart',
         },
         {
             icon: (
@@ -57,12 +57,12 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                 />
             ),
             title: 'Category',
-            url: '#',
+            url: '/category/test',
         },
         {
             icon: <Home variant={selected === 'Home' ? 'Bold' : 'Outline'} />,
             title: 'Home',
-            url: '#',
+            url: '/',
         },
     ]
 

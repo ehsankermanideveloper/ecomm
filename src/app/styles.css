@@ -111,6 +111,15 @@
     line-clamp: 2; /* Number of lines to show (standard property for future) */
 }
 
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1; /* Number of lines to show */
+    line-clamp: 1; /* Number of lines to show (standard property for future) */
+}
+
 .swiper-button-disabled {
     @apply pointer-events-none select-none opacity-30;
 }
