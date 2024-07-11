@@ -1,16 +1,15 @@
 'use client'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { RadioGroup } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
 import { useState, type FC } from 'react'
 import { Affirm, Bitcoin, CreditCard, Klarna, PayPal } from '../svg/card'
-import Image from 'next/image'
 
 interface SelectCardProps {
     className?: string
 }
 
 const SelectCard: FC<SelectCardProps> = ({}) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>('123133')
 
     const cardsData = [
         { id: '123133', name: 'CreditCard', pic: CreditCard, status: true },
@@ -22,8 +21,8 @@ const SelectCard: FC<SelectCardProps> = ({}) => {
 
     return (
         <RadioGroup
-            defaultValue="comfortable"
-            className="flex flex-row justify-start gap-3 overflow-y-auto"
+            value={selected}
+            className="scroll-0 flex flex-row justify-start gap-3 overflow-y-auto"
             onValueChange={setSelected}
         >
             {cardsData.map((card) => (

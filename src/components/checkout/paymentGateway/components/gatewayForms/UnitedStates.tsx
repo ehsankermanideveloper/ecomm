@@ -2,6 +2,16 @@ import { InputWithActionButton } from '@/components/form/InputWithActionButton'
 import { Button } from '@/components/ui/button'
 import type { FC } from 'react'
 import { CardIcon } from '../svg/card'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { FormLabel } from '@/components/ui/form'
 
 interface UnitedStatesProps {
     className?: string
@@ -56,12 +66,29 @@ const UnitedStates: FC<UnitedStatesProps> = ({ className }) => {
                 placeholder="MM/YY"
                 button={<ActionButton />}
             />
+
             <InputWithActionButton
                 label="CVC"
                 className="col-span-6"
                 placeholder="CVC"
                 button={<ActionButton />}
             />
+            <section className="col-span-12">
+                <label className="text-sm font-medium text-[#3E5D66]">
+                    Country
+                </label>
+                <Select defaultValue="USA">
+                    <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                        <SelectValue placeholder="country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectItem value="USA">United States</SelectItem>
+                            <SelectItem value="TU">Türkiye</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+            </section>
             <InputWithActionButton
                 label="Address"
                 className="col-span-12"
@@ -73,6 +100,47 @@ const UnitedStates: FC<UnitedStatesProps> = ({ className }) => {
                 placeholder="Address"
                 value={'Apt or Floor etc'}
             />
+            <section className="col-span-6">
+                <label className="text-sm font-medium text-[#3E5D66]">
+                    City
+                </label>
+                <Select>
+                    <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                        <SelectValue
+                            className="text-[#070707]"
+                            placeholder="City"
+                        />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectItem value="apple">Apple</SelectItem>
+                            <SelectItem value="banana">Banana</SelectItem>
+                            <SelectItem value="blueberry">Blueberry</SelectItem>
+                            <SelectItem value="grapes">Grapes</SelectItem>
+                            <SelectItem value="pineapple">Pineapple</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+            </section>
+            <section className="col-span-6">
+                <label className="text-sm font-medium text-[#3E5D66]">
+                    Province
+                </label>
+                <Select>
+                    <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                        <SelectValue placeholder="Province" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectItem value="apple">Apple</SelectItem>
+                            <SelectItem value="banana">Banana</SelectItem>
+                            <SelectItem value="blueberry">Blueberry</SelectItem>
+                            <SelectItem value="grapes">Grapes</SelectItem>
+                            <SelectItem value="pineapple">Pineapple</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+            </section>
         </div>
     )
 }

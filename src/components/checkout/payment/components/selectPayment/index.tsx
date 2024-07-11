@@ -6,7 +6,7 @@ import { useState, type FC } from 'react'
 interface SelectPaymentProps {}
 
 const SelectPayment: FC<SelectPaymentProps> = ({}) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>('6868782')
     const paymentList = [
         {
             id: '123111',
@@ -37,7 +37,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
 
     return (
         <RadioGroup
-            defaultValue="comfortable"
+            value={selected}
             className="flex flex-col justify-start gap-3"
             onValueChange={setSelected}
         >
