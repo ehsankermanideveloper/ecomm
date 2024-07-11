@@ -1,9 +1,9 @@
 'use client'
-import React from 'react'
-import data from '../carousel__similar-products/data'
-import Card from '../carousel__similar-products/card'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import useLargeScreen from '@/hooks/useLargeScreen'
 import { Scrollbar } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import Card from '../carousel__similar-products/card'
+import data from '../carousel__similar-products/data'
 
 const dataCompare = [
     {
@@ -85,6 +85,7 @@ const dataCompare = [
 ]
 
 export default function FeatureCompareProducts() {
+    const largeScreen = useLargeScreen()
     const height = `${4 * 4.5}rem`
     return (
         <div className="mt-10">

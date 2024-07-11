@@ -5,8 +5,11 @@ import ButtonModal from '../button__modal'
 import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
 import data from './data'
+import useLargeScreen from '@/hooks/useLargeScreen'
 
 export default function SliderProduct() {
+    const largeScreen = useLargeScreen()
+
     const [slide, setSlide] = useState(0)
     const [slideMore, setSlideMore] = useState(false)
 
@@ -52,8 +55,11 @@ export default function SliderProduct() {
                         type="button"
                         className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black shadow"
                     >
-                        <ProfileAdd size="24" variant="Bold" />
-                        <span className="text-xl font-semibold">
+                        <ProfileAdd
+                            size={largeScreen ? 24 : 16}
+                            variant="Bold"
+                        />
+                        <span className="text-xs font-semibold lg:text-xl">
                             Change Model
                         </span>
                     </button>

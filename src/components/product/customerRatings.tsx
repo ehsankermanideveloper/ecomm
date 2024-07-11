@@ -1,24 +1,28 @@
 'use client'
 import React from 'react'
-import ProgressBar from '../progress__bar'
 import ReviewCount from './reviewCount'
 import ButtonModal from '../button__modal'
 import { useRouter } from 'next/navigation'
+import ProgressbarProductRating from '../progressbar__product-rating'
+import useLargeScreen from '@/hooks/useLargeScreen'
 
 export default function CustomerRatings() {
     const router = useRouter()
+
+    const largeScreen = useLargeScreen()
+
     const handleViewAll = () => {
         router.push('/reviews/1232424 ')
     }
 
     return (
         <>
-            <h3 className="mb-10 text-[2rem] font-bold leading-tight text-black">
+            <h3 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
                 Customer Ratings & Reviews
             </h3>
             <div className="flex items-center justify-between">
-                <div className="flex flex-col gap-5">
-                    <p className="text-[4rem] font-bold leading-tight">
+                <div className="flex w-full flex-col gap-5">
+                    <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
                         4.9 out of 5
                     </p>
 
@@ -29,10 +33,12 @@ export default function CustomerRatings() {
                         sizeStar="24"
                     />
 
+                    {!largeScreen && <ProgressbarProductRating />}
+
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                         <ButtonModal
                             activeModal="write-review"
-                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white lg:ms-0"
                         >
                             Write a review
                         </ButtonModal>
@@ -46,13 +52,7 @@ export default function CustomerRatings() {
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                    <ProgressBar title="5 star" percent={50} />
-                    <ProgressBar title="4 star" percent={30} />
-                    <ProgressBar title="3 star" percent={90} />
-                    <ProgressBar title="2 star" percent={20} />
-                    <ProgressBar title="1 star" percent={70} />
-                </div>
+                {largeScreen && <ProgressbarProductRating />}
             </div>
         </>
     )

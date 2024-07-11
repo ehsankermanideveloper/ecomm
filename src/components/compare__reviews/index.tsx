@@ -3,7 +3,7 @@ import CardProductReview from '../card__product-review'
 
 export default function CompareReviews() {
     return (
-        <div className="flex items-start justify-center gap-5">
+        <div className="hidden items-start justify-center gap-5 lg:flex">
             <div className="max-w-sm">
                 <div className="mb-5">
                     <p className="text-xl font-bold text-black">
