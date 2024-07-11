@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 import BadgeOffer from '../ui/Badge.offer'
 import PriceOffer from '../price__offer'
-import Favorite from '../favorite'
+import Favorite from '../button__favorite'
 import ColorBullets from '../color__bullets'
 import { cn } from '@/lib/utils'
 

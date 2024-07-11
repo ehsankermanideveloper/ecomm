@@ -1,3 +1,4 @@
+'use client'
 import { type FC } from 'react'
 import CopyRight from './copyRight'
 
@@ -5,11 +6,15 @@ import DownloadSection from './downloadSection'
 import FeedbackSection from './feedbackSection'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
+import useLargeScreen from '@/hooks/useLargeScreen'
+import { usePathname } from '@/navigation'
 
 interface indexProps {}
 
 const Footer: FC<indexProps> = ({}) => {
-   
+    const pathname = usePathname()
+    const largeScreen = useLargeScreen()
+
     return (
         <>
             <div className="mt-auto hidden lg:block">
@@ -18,8 +23,10 @@ const Footer: FC<indexProps> = ({}) => {
                 <DownloadSection />
                 <CopyRight />
             </div>
-            <div className="flex w-full lg:hidden relative">
-                <MobileNavigation />
+            <div className="relative flex w-full lg:hidden">
+                {!largeScreen && pathname.includes('/product') ? null : (
+                    <MobileNavigation />
+                )}
             </div>
         </>
     )

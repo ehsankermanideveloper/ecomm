@@ -1,5 +1,5 @@
 import React from 'react'
-import Favorite from '../favorite'
+import Favorite from '../button__favorite'
 import ReviewCount from './reviewCount'
 import Link from 'next/link'
 import FeatureInfoIsProduct from './featureInfo-isProduct'

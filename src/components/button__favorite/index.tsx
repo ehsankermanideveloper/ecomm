@@ -7,7 +7,11 @@ type Props = {
     favorite?: boolean
     className?: string
 } & ButtonHTMLAttributes<HTMLButtonElement>
-export default function Favorite({ favorite, className, ...rest }: Props) {
+export default function ButtonFavorite({
+    favorite,
+    className,
+    ...rest
+}: Props) {
     const [status, setStatus] = useState(favorite)
 
     const handle = () => {

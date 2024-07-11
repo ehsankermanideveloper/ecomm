@@ -86,6 +86,7 @@ export default function SliderProduct() {
 
             <Modal
                 modalName="product-gallery"
+                closeBack
                 className="max-w-2xl"
                 component={<ModalProductGallery />}
             />
