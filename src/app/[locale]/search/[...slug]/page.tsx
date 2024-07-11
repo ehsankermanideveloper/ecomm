@@ -1,4 +1,5 @@
 import Breadcrumb from '@/components/breadcrumb'
+import Header from '@/components/header'
 import ProductsList, { products } from '@/components/productList'
 import TopBanner from '@/components/productList/topBanner'
 import TopCarousel, {
@@ -22,6 +23,7 @@ const ProductListPage: FC<CategoryPageProps> = ({
 
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
+              <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <TopCarousel className="hidden lg:inline" items={topCarouselData} />

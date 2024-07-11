@@ -16,7 +16,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-            <Header />
+            <Header lg />
             {children}
             <Footer />
         </div>

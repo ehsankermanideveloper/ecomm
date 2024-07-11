@@ -5,23 +5,37 @@ import MobileMenu from '../MobileMenu'
 import SearchInput from '../SearchInput'
 import { MegaMenu } from '../megaMenu'
 import HeadUp from './HeadUp'
+import { cn } from '@/lib/utils'
 
-interface indexProps {}
+interface indexProps {
+    mobile?: boolean
+    lg?: boolean
+    mobileMenu?: boolean
+}
 
-const Header: FC<indexProps> = ({}) => {
+const Header: FC<indexProps> = ({
+    mobile = false,
+    lg = false,
+    mobileMenu = false,
+}) => {
     const path = usePathname()
 
     return (
         <>
-            <div className="hidden w-full flex-col lg:flex">
+            <div className={cn('hidden w-full flex-col', lg && 'lg:flex')}>
                 <HeadUp />
                 <MegaMenu />
             </div>
-            <div className="flex w-full flex-col gap-4 py-4 lg:hidden">
+            <div
+                className={cn(
+                    'hidden w-full flex-col gap-4 py-4',
+                    mobile && 'flex lg:hidden'
+                )}
+            >
                 <div className="w-full px-4 pt-2">
                     <SearchInput className="m-auto" />
                 </div>
-                {path.split('/').length <= 2 && <MobileMenu />}
+                {mobileMenu && <MobileMenu />}
             </div>
         </>
     )

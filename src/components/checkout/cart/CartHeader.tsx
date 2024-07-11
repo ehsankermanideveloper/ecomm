@@ -6,7 +6,14 @@ import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import { Add, Minus, Trash } from 'iconsax-react'
 import { cartData } from './data'
 import { Button } from '@/components/ui/button'
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-right-menu'
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '@/components/ui/navigation-right-menu'
+import Link from 'next/link'
 
 interface CartHeaderProps {}
 
@@ -140,9 +147,11 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             $2,517.60
                                         </span>
                                     </div>
-                                    <Button className="w-[160px] rounded-[12px] border-[#3570db] bg-[#3570db] px-3 py-5 text-base font-semibold text-[#fff]">
-                                        Checkout
-                                    </Button>
+                                    <Link href={'/cart'}>
+                                        <Button className="w-[160px] rounded-[12px] border-[#3570db] bg-[#3570db] px-3 py-5 text-base font-semibold text-[#fff]">
+                                            Checkout
+                                        </Button>
+                                    </Link>
                                 </div>
                             </div>
                         </NavigationMenuContent>

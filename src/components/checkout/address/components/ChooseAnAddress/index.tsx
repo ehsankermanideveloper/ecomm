@@ -7,7 +7,7 @@ import { useState, type FC } from 'react'
 interface ChooseAnAddressProps {}
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>('121234')
     const addresses = [
         {
             id: '121234',
@@ -40,7 +40,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
             <PageTitle title="Choose an Address" />
 
             <RadioGroup
-                defaultValue="comfortable"
+                value={'121234'}
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => setSelected(e)}
             >

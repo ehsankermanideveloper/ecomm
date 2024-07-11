@@ -38,7 +38,7 @@ const deliveryMethods = [
         status: false,
     },
     {
-        id: 'Chose your Shipping Time',
+        id: 'Chose-your-Shipping-Time',
         title: 'Chose your Shipping Time',
         description: 'Start shipping after 3 Day',
         price: '$7.99',
@@ -47,10 +47,10 @@ const deliveryMethods = [
 ]
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>('Chose-your-Shipping-Time')
     return (
         <RadioGroup
-            defaultValue="comfortable"
+            value={selected}
             className="flex flex-col justify-start gap-3"
             onValueChange={setSelected}
         >

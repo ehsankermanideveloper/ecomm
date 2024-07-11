@@ -14,6 +14,7 @@ import ShopByPrice from '@/components/categoryWidgets/shopByPrice'
 import TopBanner from '@/components/categoryWidgets/topBanner'
 import TopTechBrands from '@/components/categoryWidgets/topTechBrands'
 import { getLocale } from 'next-intl/server'
+import Header from '@/components/header'
 
 export default function Category(props) {
     const { params } = props
@@ -25,7 +26,8 @@ export default function Category(props) {
     ]
 
     return (
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-9 px-6 pb-24 text-center">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 pb-24 text-center">
+            <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <CarouselCategories />

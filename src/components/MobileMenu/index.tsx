@@ -3,11 +3,11 @@ import type { FC } from 'react'
 
 interface indexProps {}
 const data = [
-    { name: 'Best Selling', id: 'Best-Selling', url: '#' },
-    { name: 'Fashion', id: 'Fashion', url: '#' },
-    { name: 'Baby', id: 'Baby', url: '#' },
-    { name: 'Technology', id: 'Technology', url: '#' },
-    { name: 'Decors', id: 'Decors', url: '#' },
+    { name: 'Best Selling', id: 'Best-Selling', url: '/category/cat-1' },
+    { name: 'Fashion', id: 'Fashion', url: '/category/cat-1' },
+    { name: 'Baby', id: 'Baby', url: '/category/cat-1' },
+    { name: 'Technology', id: 'Technology', url: '/category/cat-1' },
+    { name: 'Decors', id: 'Decors', url: '/category/cat-1' },
 ]
 
 const MobileMenu: FC<indexProps> = ({}) => {
