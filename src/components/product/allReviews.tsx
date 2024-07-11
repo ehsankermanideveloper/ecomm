@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import CardProductReview from '../card__product-review'
 import ButtonShowMoreLess from '../button__show-more-less'
+import useLargeScreen from '@/hooks/useLargeScreen'
 
 const dataTags = [
     { name: 'price', review: 20 },

@@ -43,6 +43,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
         >
             {paymentList.map((payment) => (
                 <div
+                onClick={() => setSelected(payment.id)}
                     key={payment.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',

@@ -1,13 +1,14 @@
 'use client'
-import React, { useState } from 'react'
-import CardSeller from './cardSeller'
-import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
+import useLargeScreen from '@/hooks/useLargeScreen'
+import { useState } from 'react'
 import ButtonShowMoreLess from '../button__show-more-less'
+import CardSeller from './cardSeller'
 
 const dataSellers = [1, 1, 1, 1]
 
 export default function Sellers() {
     const [previewSellers, setPreviewSellers] = useState(3)
+    const largeScreen = useLargeScreen()
 
     return (
         <>

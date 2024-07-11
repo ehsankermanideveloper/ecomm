@@ -119,7 +119,7 @@ const Filters: FC<FiltersProps> = ({}) => {
         ],
     }
     return (
-        <div className="relative z-40 flex flex-row items-center justify-start gap-2">
+        <div className="relative z-20 flex flex-row items-center justify-start gap-2">
             <ShowFilterContent
                 text="Brand"
                 title="Brands"

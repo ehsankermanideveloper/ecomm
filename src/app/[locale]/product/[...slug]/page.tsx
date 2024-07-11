@@ -1,10 +1,11 @@
+'use client'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
 import CompareReviews from '@/components/compare__reviews'
 import ContainerPrimary from '@/components/container__primary'
 import ContainerProduct from '@/components/container__product'
-import Header from '@/components/header'
+import HeaderProductMobile from '@/components/header__product-mobile'
 import Modal from '@/components/modal'
 import ModalAddToCart from '@/components/modal__addTocart'
 import ModalCustomerImages from '@/components/modal__customer-images'
@@ -19,8 +20,8 @@ import InformationsProduct from '@/components/product/informationsProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
+import useLargeScreen from '@/hooks/useLargeScreen'
 import { Profile2User, ShieldTick } from 'iconsax-react'
-import { getLocale } from 'next-intl/server'
 import Link from 'next/link'
 
 const dataColors = {
@@ -33,51 +34,55 @@ const dataColors = {
     ],
 }
 
-export default function Product(props) {
-    const { params } = props
-    const locale = getLocale()
-
+export default function Product() {
+    const largeScreen = useLargeScreen()
     return (
         <>
-        <Header mobile/>
+            {/* header */}
+            {!largeScreen && <HeaderProductMobile />}
             {/* information */}
-            <ContainerPrimary className="mt-10 flex gap-5">
-                <ContainerProduct>
-                    <SliderProduct />
+            {largeScreen && (
+                <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
+                    <ContainerProduct>
+                        <SliderProduct />
 
-                    <AboutProduct />
+                        <AboutProduct />
 
-                    <Sellers />
+                        <Sellers />
 
-                    <FeatureCompareProducts />
-                </ContainerProduct>
+                        <FeatureCompareProducts />
+                    </ContainerProduct>
 
-                <InformationsProduct />
-            </ContainerPrimary>
+                    <InformationsProduct />
+                </ContainerPrimary>
+            )}
 
             {/* suggestion */}
-            <ContainerPrimary>
-                <CarouselSimilarProducts />
-                <CarouselTrendingProducts />
-            </ContainerPrimary>
+            {largeScreen && (
+                <ContainerPrimary>
+                    <CarouselSimilarProducts />
+
+                    <CarouselTrendingProducts />
+                </ContainerPrimary>
+            )}
 
             {/* reviews */}
             <ContainerPrimary className="mt-10 flex gap-5">
                 <ContainerProduct>
                     <CustomerRatings />
 
-                    <hr className="mt-10 border-t-2" />
+                    <hr className="mt-10 hidden border-t-2 lg:block" />
 
                     <div className="flex flex-col gap-10">
                         <CarouselProductCustomerImages />
 
                         <CompareReviews />
 
-                        <AllReviews />
+                        {largeScreen && <AllReviews />}
                     </div>
                 </ContainerProduct>
 
-                <div className="relative flex-1 px-5">
+                <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                             <ReviewCount rate={4.9} number={109} />

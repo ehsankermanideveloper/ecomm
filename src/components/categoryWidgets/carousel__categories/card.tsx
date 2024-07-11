@@ -6,14 +6,12 @@ type Props = {
     id: string
     image: string
     title: string
+    url: string
 }
 
-export default function Card({ id, image, title }: Props) {
+export default function Card({ id, image, title, url }: Props) {
     return (
-        <Link
-            href={`/category/${id}`}
-            className="flex flex-col items-center gap-4"
-        >
+        <Link href={url} className="flex flex-col items-center gap-4">
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
                 <Image
                     src={image}

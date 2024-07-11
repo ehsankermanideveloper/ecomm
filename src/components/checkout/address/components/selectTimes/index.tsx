@@ -48,8 +48,9 @@ const SelectTimes: FC<SelectTimesProps> = ({}) => {
             {times.map((time) => (
                 <div
                     key={time.id}
+                    onClick={() => setSelected(time.id)}
                     className={cn(
-                        'flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4',
+                        'flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4 ',
                         selected === time.id && 'bg-[#E6F4FF]'
                     )}
                 >
@@ -62,7 +63,7 @@ const SelectTimes: FC<SelectTimesProps> = ({}) => {
                     <span className="text-2xl font-bold text-[#3840ff]">
                         {time.dayOfDate}
                     </span>
-                    <span className="text-base font-medium text-[#787878]">
+                    <span className="text-sm font-medium text-[#787878]">
                         {time.description}
                     </span>
                 </div>
