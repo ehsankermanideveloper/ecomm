@@ -2,16 +2,11 @@ import Image from 'next/image'
 import { Fragment, type FC } from 'react'
 
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuList,
-    NavigationMenuTrigger,
-} from '@/components/ui/navigation-menu'
+
 import { Add, Minus, Trash } from 'iconsax-react'
 import { cartData } from './data'
 import { Button } from '@/components/ui/button'
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from '@/components/ui/navigation-right-menu'
 
 interface CartHeaderProps {}
 
