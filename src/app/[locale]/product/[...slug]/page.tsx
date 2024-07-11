@@ -4,6 +4,7 @@ import CarouselTrendingProducts from '@/components/carousel__trending-products'
 import CompareReviews from '@/components/compare__reviews'
 import ContainerPrimary from '@/components/container__primary'
 import ContainerProduct from '@/components/container__product'
+import Header from '@/components/header'
 import Modal from '@/components/modal'
 import ModalAddToCart from '@/components/modal__addTocart'
 import ModalCustomerImages from '@/components/modal__customer-images'
@@ -38,6 +39,7 @@ export default function Product(props) {
 
     return (
         <>
+        <Header mobile/>
             {/* information */}
             <ContainerPrimary className="mt-10 flex gap-5">
                 <ContainerProduct>

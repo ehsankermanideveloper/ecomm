@@ -7,7 +7,7 @@ type CartProps = {}
 export default function Cart(props: CartProps) {
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 pb-20 px-5">
-            <PageTitle title="Shipping Cart" />
+            <PageTitle title="Shipping Cart (2)" />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <CartPage className="w-full" />
                 <OrderSummary

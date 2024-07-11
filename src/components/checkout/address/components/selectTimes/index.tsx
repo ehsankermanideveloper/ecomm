@@ -37,12 +37,12 @@ const times = [
 ]
 
 const SelectTimes: FC<SelectTimesProps> = ({}) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>('123456781')
 
     return (
         <RadioGroup
-            defaultValue="comfortable"
-            className="flex flex-row justify-start gap-3 overflow-y-auto rounded-2xl border-[1px] border-[#D3E0E4] py-6 px-4"
+            value={selected}
+            className="flex flex-row justify-start gap-3 overflow-y-auto rounded-2xl border-[1px] border-[#D3E0E4] py-6 px-4 scroll-0"
             onValueChange={setSelected}
         >
             {times.map((time) => (

@@ -7,6 +7,7 @@ import CarouselSkinCareProducts from '@/components/carousel__skincare-products'
 import CarouselSomeProducts from '@/components/carousel__some-products'
 import CarouselSparingSaving from '@/components/carousel__sparing-saving'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
+import Header from '@/components/header'
 import SliderLanding from '@/components/slider__landing'
 import { useTranslations } from 'next-intl'
 import { unstable_setRequestLocale } from 'next-intl/server'
@@ -23,6 +24,7 @@ export default function IndexPage({ params: { locale } }: Props) {
 
     return (
         <>
+            <Header mobile mobileMenu  />
             <SliderLanding />
             <BannersTop />
             <CarouselCategories />

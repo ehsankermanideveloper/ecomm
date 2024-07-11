@@ -1,45 +1,91 @@
+'use client'
 import React from 'react'
-import {
-    Table,
-    TableBody,
-    TableCaption,
-    TableCell,
-    TableFooter,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table'
 import data from '../carousel__similar-products/data'
 import Card from '../carousel__similar-products/card'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Scrollbar } from 'swiper/modules'
 
-const invoices = [
+const dataCompare = [
     {
-        invoice: 'Screen size',
-        paymentStatus: 'Paid',
-        totalAmount: '$250.00',
-        paymentMethod: 'Credit Card',
+        id: 'saving-1',
+        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        image: '/images/landing/saving-1.png',
+        retes: 4.9,
+        reviews: 107,
+        shipping: 'Free Shipping',
+        discount: 35,
+        price: 1299,
+        currency: '$',
+        favorite: true,
+        colors: ['#FFD78A', '#292D32', '#D9D9D9'],
+        compare: [
+            '6.1 in',
+            ['12 / 48 MP', 'f.1.9 / f.2.2'],
+            '12 MP / f2.2',
+            '64 GB',
+        ],
     },
     {
-        invoice: `Rear-Facing Camera`,
-        paymentStatus: 'Pending',
-        totalAmount: '$150.00',
-        paymentMethod: 'PayPal',
+        id: 'saving-2',
+        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
+        image: '/images/landing/saving-2.png',
+        retes: 4.9,
+        reviews: 107,
+        shipping: 'Free Shipping',
+        fromPrice: 1565,
+        toPrice: 1565,
+        currency: '$',
+        favorite: false,
+        colors: ['#FFD78A', '#292D32', '#D9D9D9'],
+        compare: [
+            '6.1 in',
+            ['12 / 48 MP', 'f.1.9 / f.2.2'],
+            '12 MP / f2.2',
+            '64 GB',
+        ],
     },
     {
-        invoice: 'Front-Facing Camera',
-        paymentStatus: 'Unpaid',
-        totalAmount: '$350.00',
-        paymentMethod: 'Bank Transfer',
+        id: 'saving-3',
+        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        image: '/images/landing/saving-3.png',
+        retes: 4.9,
+        reviews: 107,
+        shipping: 'Free Shipping',
+        discount: 35,
+        price: 1299,
+        currency: '$',
+        favorite: false,
+        colors: ['#FFD78A', '#292D32', '#D9D9D9'],
+        compare: [
+            '6.1 in',
+            ['12 / 48 MP', 'f.1.9 / f.2.2'],
+            '12 MP / f2.2',
+            '64 GB',
+        ],
     },
     {
-        invoice: 'Memory Capacity',
-        paymentStatus: 'Paid',
-        totalAmount: '$450.00',
-        paymentMethod: 'Credit Card',
+        id: 'saving-4',
+        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
+        image: '/images/landing/saving-4.png',
+        retes: 4.9,
+        reviews: 107,
+        shipping: 'Free Shipping',
+        fromPrice: 1565,
+        toPrice: 1565,
+        currency: '$',
+        favorite: true,
+        colors: ['#FFD78A', '#292D32', '#D9D9D9'],
+        compare: [
+            '6.1 in',
+            ['12 / 48 MP', 'f.1.9 / f.2.2'],
+            '12 MP / f2.2',
+            '64 GB',
+        ],
     },
 ]
 
 export default function FeatureCompareProducts() {
+    const height = `${4 * 4.5}rem`
     return (
         <div className="mt-10">
             <h3 className="text-[2rem] font-bold leading-[2.5] text-black">
@@ -51,38 +97,82 @@ export default function FeatureCompareProducts() {
                     boxShadow: '0px 4px 40px 0px #0000001A',
                 }}
             >
-                <Table className="">
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>
-                                <div className="w-32"></div>
-                            </TableHead>
-                            {Array.from({ length: 4 }).map((item, index) => (
-                                <TableHead
-                                    key={`compare-product-${index}`}
-                                    className="h-full"
-                                >
-                                    <Card
-                                        {...data[index]}
-                                        locale="en"
-                                        className="w-52"
-                                    />
-                                </TableHead>
-                            ))}
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody className="overflow-hidden rounded-2xl">
-                        {invoices.map((invoice) => (
-                            <TableRow key={invoice.invoice}>
-                                <TableCell>{invoice.invoice}</TableCell>
-                                <TableCell>{invoice.paymentStatus}</TableCell>
-                                <TableCell>{invoice.paymentMethod}</TableCell>
-                                <TableCell>{invoice.paymentMethod}</TableCell>
-                                <TableCell>{invoice.paymentMethod}</TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
+                <div className="w-full overflow-x-auto">
+                    <div className="grid grid-cols-5">
+                        <div className="col-span-1 flex items-end">
+                            <div
+                                className="w-full overflow-hidden rounded-s-2xl border-b-2 border-s-2 border-t-2"
+                                style={{ height }}
+                            >
+                                {[
+                                    'Screen size',
+                                    'Rear-Facing Camera',
+                                    'Front-Facing Camera',
+                                    'Memory Capacity',
+                                ].map((item, index) => (
+                                    <div
+                                        key={`product-compare-feature-${index}`}
+                                        className={`flex h-[4.5rem] items-center px-3 text-sm font-medium text-black ${index % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                    >
+                                        {item}
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="relative col-span-4 flex">
+                            <Swiper
+                                scrollbar={{
+                                    hide: false,
+                                }}
+                                slidesPerView={2.75}
+                                spaceBetween={0}
+                                modules={[Scrollbar]}
+                            >
+                                {dataCompare.map((item: any, index) => (
+                                    <SwiperSlide
+                                        key={`product-compare-item-${index}`}
+                                    >
+                                        <div className="flex h-full flex-col">
+                                            <Card
+                                                {...data[index]}
+                                                locale={'en'}
+                                                className="h-auto w-52 px-2.5"
+                                            />
+
+                                            <div
+                                                className={`mt-auto flex w-full flex-col overflow-hidden border-b-2 border-t-2 ${index == 3 ? 'rounded-e-2xl border-e-2' : ''} `}
+                                                style={{ height }}
+                                            >
+                                                {item.compare.map((i, j) =>
+                                                    Array.isArray(i) ? (
+                                                        <div
+                                                            key={`product-compare-feature-${j}`}
+                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                                        >
+                                                            {i.map((k) => (
+                                                                <p key={k}>
+                                                                    {k}
+                                                                </p>
+                                                            ))}
+                                                        </div>
+                                                    ) : (
+                                                        <div
+                                                            key={`product-compare-feature-${j}`}
+                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                                        >
+                                                            {i}
+                                                        </div>
+                                                    )
+                                                )}
+                                            </div>
+                                        </div>
+                                    </SwiperSlide>
+                                ))}
+                            </Swiper>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     )
