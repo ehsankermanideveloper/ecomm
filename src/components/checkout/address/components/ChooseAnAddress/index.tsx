@@ -46,6 +46,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
             >
                 {addresses.map((address) => (
                     <div
+                        onClick={() => setSelected(address.id)}
                         key={address.id}
                         className={cn(
                             'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',

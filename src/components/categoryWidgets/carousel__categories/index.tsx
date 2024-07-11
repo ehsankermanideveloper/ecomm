@@ -27,7 +27,7 @@ export default function CarouselCategories() {
                 }}
             >
                 {data.map((item, index) => (
-                    <SwiperSlide key={`carousel-category-${index}`}>
+                    <SwiperSlide key={`id`}>
                         <Card {...item} />
                     </SwiperSlide>
                 ))}

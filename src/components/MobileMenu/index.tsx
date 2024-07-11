@@ -12,7 +12,7 @@ const data = [
 
 const MobileMenu: FC<indexProps> = ({}) => {
     return (
-        <ul className="flex h-12 w-full flex-row items-center justify-start gap-4 overflow-auto bg-[#f0f7fe] px-4 text-sm font-normal text-[#070707]">
+        <ul className="flex h-12 w-full flex-row items-center justify-start gap-4 overflow-auto bg-[#f0f7fe] px-4 text-sm font-normal text-[#070707] scroll-0">
             <Link href={'#'}>
                 <li className="font-bold">Services</li>
             </Link>

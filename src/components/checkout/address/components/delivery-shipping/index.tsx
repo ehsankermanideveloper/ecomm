@@ -56,6 +56,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
         >
             {deliveryMethods.map((deliveryMethod) => (
                 <div
+                onClick={() => setSelected(deliveryMethod.id)}
                     key={deliveryMethod.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
