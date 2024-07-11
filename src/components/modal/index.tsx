@@ -2,17 +2,23 @@
 import useHashUrl from '@/hooks/useHashUrl'
 import useUrl from '@/hooks/useUrl'
 import { cn } from '@/lib/utils'
-import { Add } from 'iconsax-react'
+import { Add, ArrowLeft } from 'iconsax-react'
 import { ReactNode, useRef } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 
 type Props = {
     modalName: string
     className?: string
+    closeBack?: boolean
     component: ReactNode
 }
 
-export default function Modal({ modalName, component, className }: Props) {
+export default function Modal({
+    modalName,
+    component,
+    className,
+    closeBack,
+}: Props) {
     const ref = useRef(null)
 
     const hashUrl = useHashUrl()
@@ -26,19 +32,35 @@ export default function Modal({ modalName, component, className }: Props) {
 
     return (
         hashUrl === `#${modalName}` && (
-            <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/40">
+            <div className="animate__animated animate__slideInUP fixed inset-0 z-[100] flex items-end bg-black/40 lg:items-center lg:justify-center">
                 <div
                     ref={ref}
                     className={cn(
-                        'relative min-h-40 w-full max-w-sm overflow-hidden rounded-2xl bg-white',
+                        'animate__animated animate__slideInUp relative min-h-40 w-full max-w-sm overflow-hidden rounded-2xl bg-white delay-0',
                         className
                     )}
                 >
                     <button
-                        className="absolute end-4 top-3.5 z-10 ms-auto rotate-45 text-2xl"
+                        className={cn(
+                            'absolute z-10',
+                            closeBack
+                                ? 'start-4 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white'
+                                : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
+                        )}
+                        style={
+                            closeBack
+                                ? {
+                                      boxShadow: '0px 4px 24px 0px #0000001A',
+                                  }
+                                : {}
+                        }
                         onClick={handleClose}
                     >
-                        <Add size={20} variant="Outline" />
+                        {closeBack ? (
+                            <ArrowLeft size={20} />
+                        ) : (
+                            <Add size={20} variant="Outline" />
+                        )}
                     </button>
 
                     {component}

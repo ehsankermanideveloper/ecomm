@@ -11,8 +11,6 @@ type Props = {
     }
     data: {
         name: string
-        price: string
-        currecy: string
         status: boolean
     }[]
 }
@@ -31,13 +29,14 @@ export default function FeatureSize({ title, data, guide }: Props) {
                 {guide && (
                     <Link
                         href={guide.url}
-                        className="underline underline-offset-4"
+                        className="ms-auto underline underline-offset-4 lg:ms-0"
                     >
                         {guide.name}
                     </Link>
                 )}
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
+
+            <div className="scroll-0 flex gap-3 overflow-x-auto py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                 {data.map((item, index) => (
                     <button
                         key={`product-size-${index}`}
@@ -45,7 +44,7 @@ export default function FeatureSize({ title, data, guide }: Props) {
                         onClick={() => setSize(index)}
                         style={{
                             boxShadow: item.status
-                                ? '0px 4px 40px 0px #0000001A'
+                                ? '0px 4px 30px 0px #0000001A'
                                 : 'none',
                         }}
                     >

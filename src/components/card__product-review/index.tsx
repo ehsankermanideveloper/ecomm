@@ -26,10 +26,7 @@ export default function CardProductReview({
     reply,
 }: Props) {
     return (
-        <div
-            className="flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5"
-            style={{ boxShadow: '0px 4px 40px 0px #0000001A' }}
-        >
+        <div className="shadow-[0px 4px 40px 0px #0000001A] flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
             <div className="flex items-center gap-3">
                 <div className="flex">
                     {Array.from({ length: 5 }).map((_, index) => (

@@ -26,6 +26,7 @@ export default function AppProviders(props: Children) {
                         />
                         <Modal
                             modalName="write-review"
+                            closeBack
                             className="max-w-xl"
                             component={<ModalWriteReview />}
                         />

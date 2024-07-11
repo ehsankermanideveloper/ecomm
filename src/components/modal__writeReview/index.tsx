@@ -17,9 +17,9 @@ export default function ModalWriteReview() {
         }
     }
     return (
-        <>
-            <div className="border-b border-[#ddd] px-4 py-2">
-                <p className="text-2xl font-bold text-[#212121]">
+        <div className="relative h-dvh overflow-y-auto lg:h-auto">
+            <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
+                <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                     Write a review
                 </p>
             </div>
@@ -76,6 +76,6 @@ export default function ModalWriteReview() {
                     </button>
                 </form>
             </div>
-        </>
+        </div>
     )
 }

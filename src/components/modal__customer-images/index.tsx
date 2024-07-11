@@ -1,18 +1,20 @@
+'use client'
+
 import React from 'react'
 
 const data = Array.from({ length: 13 })
 
 export default function ModalCustomerImages() {
     return (
-        <>
-            <div className="border-b border-[#ddd] px-4 py-2">
-                <p className="text-2xl font-bold text-[#212121]">
+        <div className="relative h-dvh overflow-y-auto lg:h-auto">
+            <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
+                <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                     Customer images
                 </p>
             </div>
 
-            <div className="max-h-[35rem] overflow-y-auto">
-                <div className="grid w-full grid-cols-4 gap-3 overflow-y-auto p-4">
+            <div className="overflow-y-auto lg:max-h-[35rem]">
+                <div className="grid w-full grid-cols-3 gap-3 overflow-y-auto p-4 lg:grid-cols-4">
                     {data.map((item, index) => (
                         <div
                             key={`customer-image-item-${index}`}
@@ -27,6 +29,7 @@ export default function ModalCustomerImages() {
                     ))}
                 </div>
             </div>
-        </>
+            <div />
+        </div>
     )
 }

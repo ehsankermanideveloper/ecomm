@@ -7,14 +7,14 @@ import data from '@/components/slider__product/data'
 
 export default function ModalProductGallery() {
     return (
-        <>
-            <div className="border-b border-[#ddd] px-4 py-2">
-                <p className="text-xl font-bold text-[#212121]">
+        <div className="relative flex h-dvh flex-col lg:h-auto">
+            <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
+                <p className="text-center text-xl font-bold text-[#212121] lg:text-start">
                     Product Gallery
                 </p>
             </div>
 
-            <div className="relative mx-6 mt-5 aspect-square flex-1 overflow-hidden rounded-2xl">
+            <div className="relative mx-6 mt-auto aspect-square overflow-hidden rounded-2xl lg:mt-5 lg:flex-1">
                 <Swiper
                     modules={[Navigation, EffectFade, Pagination]}
                     effect="fade"
@@ -45,7 +45,7 @@ export default function ModalProductGallery() {
                 />
             </div>
 
-            <div className="mx-6 mt-4 flex-1 overflow-x-auto">
+            <div className="scroll-0 mb-auto mt-4 w-full overflow-x-auto px-4 lg:mx-6 lg:p-0">
                 <div
                     id="product-gallery"
                     className="mb-6 flex"
@@ -63,6 +63,6 @@ export default function ModalProductGallery() {
                     --swiper-pagination-bullet-inactive-opacity: 0.4;
                 }
             `}</style>
-        </>
+        </div>
     )
 }

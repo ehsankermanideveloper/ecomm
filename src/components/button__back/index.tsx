@@ -1,25 +1,32 @@
 'use client'
+import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 
 type Props = {
     route?: string
+    className?: string
 }
 
-export default function ButtonBack({ route }: Props) {
+export default function ButtonBack({ route, className }: Props) {
     const router = useRouter()
+
     const handleBack = () => {
-        router.push(route ?? '/')
+        if (route) router.push(route ?? '/')
+        else router.back()
     }
     return (
         <button
             type="button"
             onClick={handleBack}
+            className={cn(
+                'flex aspect-square w-12 items-center justify-center rounded-full bg-white',
+                className
+            )}
             style={{
                 boxShadow: '0px 4px 24px 0px #0000001A',
             }}
-            className="flex aspect-square w-12 items-center justify-center rounded-full"
         >
             <ArrowLeft size={24} />
         </button>

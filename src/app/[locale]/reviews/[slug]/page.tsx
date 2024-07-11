@@ -163,6 +163,7 @@ export default function ProductReviews() {
             <ContainerPrimary>
                 <div className="mb-4 flex items-center justify-between text-2xl">
                     <p className="font-bold">Customer images</p>
+
                     <ButtonModal
                         activeModal="customer-images"
                         className="font-medium underline underline-offset-2"
@@ -203,6 +204,7 @@ export default function ProductReviews() {
 
                     <Modal
                         modalName="product-gallery"
+                        closeBack
                         component={<ModalProductGallery />}
                         className="max-w-xl"
                     />

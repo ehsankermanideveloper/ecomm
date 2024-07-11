@@ -5,6 +5,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../ui/accordion'
+import { InfoCircle } from 'iconsax-react'
 
 const dataSpecification = [
     { name: 'length', value: 'short' },
@@ -32,7 +33,7 @@ const dataSpecification = [
 export default function AboutProduct() {
     return (
         <>
-            <p className="mt-10 border-b pb-5 text-[2rem] font-bold leading-tight text-black">
+            <p className="border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
                 About This item
             </p>
 
@@ -42,7 +43,7 @@ export default function AboutProduct() {
                 className="w-full"
             >
                 <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-lg font-bold text-black">
+                    <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         Description
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
@@ -58,7 +59,7 @@ export default function AboutProduct() {
                 </AccordionItem>
 
                 <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-lg font-bold text-black">
+                    <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         Specification
                     </AccordionTrigger>
                     <AccordionContent>
@@ -78,6 +79,11 @@ export default function AboutProduct() {
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
+
+            <div className="mt-4 flex items-center gap-1 lg:hidden">
+                <InfoCircle size={18} />
+                <span>Report This item</span>
+            </div>
         </>
     )
 }

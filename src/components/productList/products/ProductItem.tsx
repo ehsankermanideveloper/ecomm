@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import { Product } from '..'
-import Favorite from '@/components/favorite'
+import Favorite from '@/components/button__favorite'
 import Link from 'next/link'
 import ColorBullets from '@/components/color__bullets'
 
