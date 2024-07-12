@@ -15,6 +15,14 @@ import React from 'react'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import ButtonBack from '@/components/button__back'
 import ProgressbarProductRating from '@/components/progressbar__product-rating'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
 
 const data = Array.from({ length: 9 })
 
@@ -238,7 +246,7 @@ export default function ProductReviews() {
                     {data.length > countCustomerImages && (
                         <ButtonModal
                             activeModal="product-gallery"
-                            className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white lg:end-1.5"
+                            className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
                         >
                             +{data.length - countCustomerImages}
                         </ButtonModal>
@@ -270,9 +278,55 @@ export default function ProductReviews() {
                     ))}
                 </div>
 
-                <hr className="my-5 border-0 border-[#CDCFD2] lg:my-10 lg:border-t-2" />
+                <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-center">
+                    <p className="text-xl font-bold text-black">351 Reviews</p>
 
-                <div className="mt-10 columns-1 gap-5 space-y-5 lg:columns-3">
+                    <div className="ms-auto flex gap-5 lg:gap-10">
+                        <section className="flex items-center gap-2">
+                            <label className="text-nowrap text-sm font-medium text-[#3E5D66]">
+                                Filter by:
+                            </label>
+                            <Select defaultValue="all-stars">
+                                <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                                    <SelectValue placeholder="All Stars" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        <SelectItem value="all-stars">
+                                            All Stars
+                                        </SelectItem>
+                                        <SelectItem value="TU">
+                                            Türkiye
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </section>
+
+                        <section className="flex items-center gap-2">
+                            <label className="text-nowrap text-sm font-medium text-[#3E5D66]">
+                                Sort by:
+                            </label>
+                            <Select defaultValue="most-relevant">
+                                <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                                    <SelectValue placeholder="Most Relevant" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        <SelectItem value="most-relevant">
+                                            Most Relevant
+                                        </SelectItem>
+                                        <SelectItem value="TU">
+                                            Türkiye
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </section>
+                    </div>
+                </div>
+
+                <div className="mt-5 columns-1 gap-5 space-y-5 lg:columns-3">
                     {dataAllReviews.map((item, index) => (
                         <CardProductReview
                             key={`product-all-review-${index}`}
