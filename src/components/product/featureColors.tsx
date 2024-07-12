@@ -28,6 +28,7 @@ export default function FeatureColors({ title, data }: Props) {
             <div className="mt-5 flex flex-wrap gap-3">
                 {data.map((item, index) => (
                     <button
+                    aria-label={item.name}
                         key={`product-size-${index}`}
                         className={`rounded-lg border-2 p-4 ${item.status ? 'border-white bg-white' : 'pointer-events-none border-[#CDCFD2] bg-[#F5F5F7] text-[#CDCFD2] opacity-40'}`}
                         onClick={() => setSize(index)}
