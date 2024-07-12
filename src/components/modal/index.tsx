@@ -36,7 +36,7 @@ export default function Modal({
                 <div
                     ref={ref}
                     className={cn(
-                        'animate__animated animate__slideInUp relative min-h-40 w-full max-w-sm overflow-hidden rounded-2xl bg-white delay-0',
+                        'animate__animated animate__slideInUp relative min-h-40 w-full overflow-hidden rounded-2xl bg-white delay-0 lg:max-w-sm',
                         className
                     )}
                 >

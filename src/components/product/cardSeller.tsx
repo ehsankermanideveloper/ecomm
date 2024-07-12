@@ -1,8 +1,12 @@
+'use client'
 import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
 import React from 'react'
 import ButtonAddToCart from '../button__addToCart'
+import useLargeScreen from '@/hooks/useLargeScreen'
 
 export default function CardSeller() {
+    const largeScreen = useLargeScreen()
+
     return (
         <div
             className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6"
@@ -34,8 +38,14 @@ export default function CardSeller() {
                         </div>
                     </div>
                 </div>
-                <div className="ms-auto w-48 text-lg font-bold">$36.00</div>
-                <ButtonAddToCart className="h-10 w-48" />
+                {largeScreen && (
+                    <>
+                        <div className="ms-auto w-48 text-lg font-bold">
+                            $36.00
+                        </div>
+                        <ButtonAddToCart className="h-10 w-48" />
+                    </>
+                )}
             </div>
 
             <div className="flex items-center">
@@ -101,6 +111,13 @@ export default function CardSeller() {
                     <span>Send seller</span>
                 </div>
             </div>
+
+            {!largeScreen && (
+                <div className="flex items-center justify-between border-t pt-5">
+                    <div className="w-48 text-lg font-bold">$36.00</div>
+                    <ButtonAddToCart className="h-10 w-48" />
+                </div>
+            )}
         </div>
     )
 }

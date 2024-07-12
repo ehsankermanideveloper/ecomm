@@ -3,7 +3,7 @@ import CardProductReview from '../card__product-review'
 
 export default function CompareReviews() {
     return (
-        <div className="hidden items-start justify-center gap-5 lg:flex">
+        <div className="flex flex-col items-start justify-center gap-5 lg:flex-row">
             <div className="max-w-sm">
                 <div className="mb-5">
                     <p className="text-xl font-bold text-black">
@@ -27,7 +27,7 @@ export default function CompareReviews() {
                 />
             </div>
 
-            <div className="self-center">
+            <div className="hidden self-center lg:block">
                 <div className="flex aspect-square w-[5.4375rem] items-center justify-center rounded-full border border-[#CDCFD2] bg-[#F5F5F7] text-2xl font-bold">
                     VS
                 </div>

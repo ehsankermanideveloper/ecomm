@@ -27,7 +27,7 @@ export default function ModalAddToCart() {
                 <span>$2.198,00</span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 px-4 py-2">
+            <div className="grid grid-cols-2 gap-4 px-4 py-4">
                 <button className="flex items-center justify-center rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold">
                     View cart
                 </button>

@@ -12,13 +12,8 @@ type Props = {
 
 export default function Price({ price, discount, currency, className }: Props) {
     return (
-        <div className="flex items-center gap-2">
-            <span
-                className={cn(
-                    'text-[2rem] font-bold leading-tight text-black',
-                    className
-                )}
-            >
+        <div className={cn('flex items-center gap-2', className)}>
+            <span className="font-bold text-black">
                 {currency}
                 {price}
             </span>
