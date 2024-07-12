@@ -22,13 +22,13 @@ const Header: FC<indexProps> = ({
 
     return (
         <>
-            <div className={cn('hidden w-full flex-col', lg && 'lg:flex')}>
+            <div className={cn('hidden w-full flex-col bg-white', lg && 'lg:flex')}>
                 <HeadUp />
                 <MegaMenu />
             </div>
             <div
                 className={cn(
-                    'hidden w-full flex-col gap-4 py-4',
+                    'hidden w-full flex-col gap-4 py-4 bg-white',
                     mobile && 'flex lg:hidden'
                 )}
             >

@@ -1,0 +1,84 @@
+import type { FC } from 'react'
+import { FormType } from '.'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { CloseCircle, Edit, Eye, TickCircle } from 'iconsax-react'
+import { InputWithActionButton } from '../form/InputWithActionButton'
+import { Button } from '../ui/button'
+
+interface ChangePasswordFormProps {
+    setDisplayForm: (value: FormType) => void
+}
+interface IFormInput {
+    password: string
+}
+
+const ChangePasswordForm: FC<ChangePasswordFormProps> = ({
+    setDisplayForm,
+}) => {
+    const { register, handleSubmit } = useForm<IFormInput>()
+    const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
+
+    return (
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-start justify-center gap-4"
+        >
+            <span className="text-3xl font-bold">Change Password</span>
+
+            <InputWithActionButton
+                placeholder="Enter your password"
+                type="password"
+                button={<Eye className="cursor-pointer" />}
+                label="Create a new Password"
+                {...register('password')}
+            />
+            <section>
+                <span className="flex flex-row gap-1 text-sm font-normal text-[#3E5D66]">
+                    <CloseCircle
+                        variant="Bold"
+                        className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                        size={16}
+                    />
+                    8-100 characters
+                </span>
+                <span className="flex flex-row gap-1 text-sm font-normal text-[#3E5D66]">
+                    <CloseCircle
+                        variant="Bold"
+                        className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                        size={16}
+                    />
+                    Upper & lowercase letters
+                </span>
+                <span className="flex flex-row gap-1 text-sm font-normal text-[#3E5D66]">
+                    <TickCircle
+                        variant="Bold"
+                        className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                        size={16}
+                    />
+                    At least one number or special character
+                </span>
+            </section>
+
+            <InputWithActionButton
+                placeholder="Enter your password"
+                type="password"
+                button={<Eye className="cursor-pointer" />}
+                label="Repeat the new Password"
+                {...register('password')}
+            />
+            <Button
+                onClick={() => setDisplayForm(FormType.welcome)}
+                className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+            >
+                Change Password
+            </Button>
+            <span
+                className="mx-auto cursor-pointer text-[#3570DB]"
+                onClick={() => setDisplayForm(FormType.getVerificationCode)}
+            >
+                Sign in with OTP Code
+            </span>
+        </form>
+    )
+}
+export default ChangePasswordForm
