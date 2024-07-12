@@ -40,7 +40,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
             <PageTitle title="Choose an Address" />
 
             <RadioGroup
-                value={'121234'}
+                value={selected}
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => setSelected(e)}
             >
