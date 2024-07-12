@@ -46,9 +46,9 @@ const GetOTPForgetPassword: FC<GetOTPForgetPasswordProps> = ({
                     onChange={setOtp}
                     numInputs={6}
                     renderSeparator={<span className="w-2"></span>}
+                    inputType="number"
                     renderInput={(props) => (
                         <input
-                            type="number"
                             {...props}
                             className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
                                 otp?.length === 6

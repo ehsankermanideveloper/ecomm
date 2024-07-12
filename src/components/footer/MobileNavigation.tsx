@@ -1,18 +1,14 @@
 'use client'
+import { cn } from '@/lib/utils'
 import {
     Heart,
     Home,
-    Home2,
-    Home3,
-    HomeHashtag,
-    HomeTrendUp,
     ProfileCircle,
-    SearchStatus,
+    SearchStatus
 } from 'iconsax-react'
 import Link from 'next/link'
 import { useState, type FC } from 'react'
 import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
-import { cn } from '@/lib/utils'
 
 interface MobileNavigationProps {}
 
@@ -28,7 +24,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                 />
             ),
             title: 'Account',
-            url: '#',
+            url: 'auth',
         },
         {
             icon: (
