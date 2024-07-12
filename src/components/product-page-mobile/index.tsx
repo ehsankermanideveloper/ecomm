@@ -18,6 +18,11 @@ import Modal from '../modal'
 import ModalCustomerImages from '../modal__customer-images'
 import { Link } from '@/navigation'
 import CardProductReview from '../card__product-review'
+import FeatureProtection from '../product/featureProtection'
+import Sellers from '../product/sellers'
+import CarouselProductCompareMobile from '../carousel__product-compare-mobile'
+import Price from '../product/price'
+import ModalAddToCart from '../modal__addTocart'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -145,13 +150,10 @@ export default function ProductPageMobile() {
                 </h1>
 
                 <p className="font-normal">Price when purchased Online !</p>
-            </ContainerPrimary>
 
-            <ContainerPrimary className="mt-8">
-                <hr className="border-t-2" />
-            </ContainerPrimary>
+                <hr className="mt-5 border-t-2" />
 
-            <ContainerPrimary className="p-0">
+                {/* features */}
                 <FeatureGroupSize
                     title="Clothing Size Group"
                     data={[
@@ -192,7 +194,12 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             <hr className="border-t-8" />
+            <ContainerPrimary className="px-4 py-5">
+                <FeatureProtection />
+            </ContainerPrimary>
+            <hr className="border-t-8" />
 
+            {/* members shiping */}
             <ContainerPrimary className="bg-white">
                 <div className="mt-5 flex items-start gap-2 text-black">
                     <Profile2User size="24" />
@@ -217,7 +224,12 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             <hr className="border-t-8" />
+            <ContainerPrimary className="pb-10">
+                <Sellers />
+            </ContainerPrimary>
+            <hr className="border-t-8" />
 
+            {/* banner */}
             <ContainerPrimary className="py-4">
                 <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
                     <img src="/images/icons/logo-1.svg" alt="" />
@@ -232,6 +244,10 @@ export default function ProductPageMobile() {
                 </div>
             </ContainerPrimary>
 
+            <hr className="border-t-8" />
+            <ContainerPrimary className="py-5">
+                <CarouselProductCompareMobile />
+            </ContainerPrimary>
             <hr className="border-t-8" />
 
             {/* product similer */}
@@ -335,7 +351,29 @@ export default function ProductPageMobile() {
                 <CarouselSimilarProducts />
             </ContainerPrimary>
 
-            <div className="mt-auto py-16"></div>
+            <div className="mt-auto py-16">
+                <div
+                    className="fixed bottom-0 end-0 start-0 z-30 flex items-center justify-between bg-white p-3"
+                    style={{ boxShadow: '0px -4px 4px 0px #D0D0D036' }}
+                >
+                    <Price
+                        currency="$"
+                        price="36.00"
+                        discount={30}
+                        className="max-w-32 flex-wrap"
+                    />
+
+                    <ButtonModal
+                        activeModal="addToCart"
+                        className="flex h-12 w-48 items-center justify-center rounded-lg bg-[#3570DB] font-semibold text-white"
+                    >
+                        Add to cart
+                    </ButtonModal>
+                </div>
+            </div>
+
+            {/* modals */}
+            <Modal modalName="addToCart" component={<ModalAddToCart />} />
         </>
     )
 }

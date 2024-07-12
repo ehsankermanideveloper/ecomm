@@ -80,6 +80,8 @@
 ::-webkit-scrollbar {
     width: 5px;
     height: 7px;
+
+    @apply h-0 w-0 lg:h-2 lg:w-1.5;
 }
 
 /* Track */

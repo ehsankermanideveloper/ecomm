@@ -12,6 +12,17 @@ import ReviewCount from '@/components/product/reviewCount'
 import ProgressBar from '@/components/progress__bar'
 import ContainerPrimary from '@/components/container__primary'
 import React from 'react'
+import useLargeScreen from '@/hooks/useLargeScreen'
+import ButtonBack from '@/components/button__back'
+import ProgressbarProductRating from '@/components/progressbar__product-rating'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
 
 const data = Array.from({ length: 9 })
 
@@ -109,47 +120,85 @@ const dataAllReviews = [
 ]
 
 export default function ProductReviews() {
+    const largeScreen = useLargeScreen()
+
+    const countCustomerImages = largeScreen ? 8 : 4
     return (
         <>
             <ContainerPrimary>
-                <div className="my-5">
-                    <Breadcrumb data={breadcrumbData} />
-                </div>
-                <div className="flex gap-20">
+                {largeScreen && (
+                    <div className="my-5">
+                        <Breadcrumb data={breadcrumbData} />
+                    </div>
+                )}
+
+                {!largeScreen && (
+                    <div className="relative flex h-20 items-center justify-center text-center text-xl font-semibold">
+                        <ButtonBack route="/" className="absolute start-4" />
+                        <h3>Customer reviews</h3>
+                    </div>
+                )}
+
+                {/* number reviews */}
+                <div className="flex flex-col gap-8 lg:flex-row lg:gap-20">
                     {/* Product statistics */}
-                    <div>
-                        <h3 className="mb-5 text-2xl font-bold text-black">
-                            Customer Ratings & Reviews
-                        </h3>
-                        <div className="flex items-center justify-between">
-                            <div className="flex flex-col gap-5">
-                                <p className="text-[4rem] font-bold leading-tight">
-                                    4.9 out of 5
-                                </p>
+                    <div className="w-full">
+                        {largeScreen && (
+                            <h3 className="mb-5 text-2xl font-bold text-black">
+                                Customer Ratings & Reviews
+                            </h3>
+                        )}
 
-                                <ReviewCount
-                                    rate={4.9}
-                                    number={109}
-                                    className="text-lg"
-                                    sizeStar="24"
-                                />
+                        <div className="flex w-full items-center justify-between">
+                            <div className="flex w-full flex-col gap-5">
+                                {largeScreen ? (
+                                    <>
+                                        <p className="text-2xl font-bold lg:text-[4rem] lg:leading-tight">
+                                            4.9 out of 5
+                                        </p>
 
-                                <div className="flex flex-col gap-2">
-                                    <ProgressBar title="5 star" percent={50} />
-                                    <ProgressBar title="4 star" percent={30} />
-                                    <ProgressBar title="3 star" percent={90} />
-                                    <ProgressBar title="2 star" percent={20} />
-                                    <ProgressBar title="1 star" percent={70} />
-                                </div>
+                                        <ReviewCount
+                                            rate={4.9}
+                                            number={109}
+                                            className="text-lg"
+                                            sizeStar="24"
+                                        />
+                                    </>
+                                ) : (
+                                    <div className="flex w-full items-center justify-between">
+                                        <div>
+                                            <p className="text-2xl font-bold lg:text-[4rem] lg:leading-tight">
+                                                4.9 out of 5
+                                            </p>
 
-                                <div className="mt-5 flex gap-5 text-sm font-semibold">
-                                    <ButtonModal
-                                        activeModal="write-review"
-                                        className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
-                                    >
-                                        Write a review
-                                    </ButtonModal>
-                                </div>
+                                            <ReviewCount
+                                                rate={4.9}
+                                                number={109}
+                                                className="text-lg"
+                                                sizeStar="24"
+                                            />
+                                        </div>
+                                        <ButtonModal
+                                            activeModal="write-review"
+                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                                        >
+                                            Write a review
+                                        </ButtonModal>
+                                    </div>
+                                )}
+
+                                <ProgressbarProductRating />
+
+                                {largeScreen && (
+                                    <div className="mt-5 flex gap-5 text-sm font-semibold">
+                                        <ButtonModal
+                                            activeModal="write-review"
+                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                                        >
+                                            Write a review
+                                        </ButtonModal>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -157,11 +206,11 @@ export default function ProductReviews() {
                     <CompareReviews />
                 </div>
 
-                <hr className="my-10" />
+                <hr className="lg:border-1 my-5 border-0 lg:my-10" />
             </ContainerPrimary>
 
             <ContainerPrimary>
-                <div className="mb-4 flex items-center justify-between text-2xl">
+                <div className="mb-4 flex items-center justify-between text-lg lg:text-2xl">
                     <p className="font-bold">Customer images</p>
 
                     <ButtonModal
@@ -177,13 +226,14 @@ export default function ProductReviews() {
                         className="max-w-2xl"
                     />
                 </div>
-                <div className="relative grid grid-cols-8 gap-4">
+
+                <div className="relative grid w-full grid-cols-4 gap-2.5 lg:grid-cols-8 lg:gap-4">
                     {data.map(
                         (item, index) =>
-                            index < 8 && (
+                            index < countCustomerImages && (
                                 <div
                                     key={`product-customer-image-${index}`}
-                                    className="relative aspect-square w-36 overflow-hidden rounded-2xl border"
+                                    className="relative aspect-square w-full overflow-hidden rounded-2xl border"
                                 >
                                     <img
                                         src={'/images/product/phone-1.png'}
@@ -193,12 +243,12 @@ export default function ProductReviews() {
                                 </div>
                             )
                     )}
-                    {data.length > 8 && (
+                    {data.length > countCustomerImages && (
                         <ButtonModal
                             activeModal="product-gallery"
-                            className="absolute end-1.5 top-0 z-10 flex aspect-square h-full w-36 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
+                            className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
                         >
-                            +{data.length - 8}
+                            +{data.length - countCustomerImages}
                         </ButtonModal>
                     )}
 
@@ -211,26 +261,72 @@ export default function ProductReviews() {
                 </div>
             </ContainerPrimary>
 
-            <ContainerPrimary className="my-10">
-                <p className="text-2xl font-bold text-black">
+            <ContainerPrimary className="my-10 pb-10 lg:p-0">
+                <p className="text-xl font-bold text-black lg:text-2xl">
                     FrequentMentions
                 </p>
 
-                <div className="mt-5 flex items-center gap-2">
+                <div className="mt-2 flex items-center gap-2 overflow-x-auto lg:mt-5">
                     {dataTags.map((item, index) => (
                         <button
                             type="button"
                             key={`product-review-tag-${index}`}
-                            className="rounded-lg border border-[#CDCFD2] bg-white px-3 py-2 text-sm capitalize"
+                            className="text-nowrap rounded-lg border border-[#CDCFD2] bg-white px-3 py-2 text-sm capitalize"
                         >
                             {item.name} ({item.review})
                         </button>
                     ))}
                 </div>
 
-                <hr className="mt-10 border-t-2 border-[#CDCFD2]" />
+                <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-center">
+                    <p className="text-xl font-bold text-black">351 Reviews</p>
 
-                <div className="mt-10 columns-3 gap-5 space-y-5">
+                    <div className="ms-auto flex gap-5 lg:gap-10">
+                        <section className="flex items-center gap-2">
+                            <label className="text-nowrap text-sm font-medium text-[#3E5D66]">
+                                Filter by:
+                            </label>
+                            <Select defaultValue="all-stars">
+                                <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                                    <SelectValue placeholder="All Stars" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        <SelectItem value="all-stars">
+                                            All Stars
+                                        </SelectItem>
+                                        <SelectItem value="TU">
+                                            Türkiye
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </section>
+
+                        <section className="flex items-center gap-2">
+                            <label className="text-nowrap text-sm font-medium text-[#3E5D66]">
+                                Sort by:
+                            </label>
+                            <Select defaultValue="most-relevant">
+                                <SelectTrigger className="w-full rounded-lg border border-[#ACC6CD] px-3">
+                                    <SelectValue placeholder="Most Relevant" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectGroup>
+                                        <SelectItem value="most-relevant">
+                                            Most Relevant
+                                        </SelectItem>
+                                        <SelectItem value="TU">
+                                            Türkiye
+                                        </SelectItem>
+                                    </SelectGroup>
+                                </SelectContent>
+                            </Select>
+                        </section>
+                    </div>
+                </div>
+
+                <div className="mt-5 columns-1 gap-5 space-y-5 lg:columns-3">
                     {dataAllReviews.map((item, index) => (
                         <CardProductReview
                             key={`product-all-review-${index}`}

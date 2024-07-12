@@ -10,16 +10,17 @@ const dataPlan = [
 export default function FeatureProtection() {
     return (
         <div
-            className="m-6 flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4"
+            className="flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 lg:m-6"
             style={{
                 boxShadow: '0px 4px 40px 0px #0000001A',
             }}
         >
             <div>
-                <Shield />
+                <Shield size={32} />
             </div>
-            <div className="flex flex-col gap-6">
-                <div className="flex items-center text-lg text-black">
+
+            <div className="flex flex-col gap-3 lg:gap-6">
+                <div className="flex items-center text-black lg:text-lg">
                     <p className="font-bold">Add Protection plan</p>
 
                     <Link
@@ -30,7 +31,7 @@ export default function FeatureProtection() {
                     </Link>
                 </div>
 
-                <p className="text-base font-normal text-black">
+                <p className="text-xs font-normal text-black lg:text-base">
                     (Only one option can be selected at the same time)
                 </p>
 
