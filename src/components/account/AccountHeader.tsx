@@ -5,7 +5,7 @@ import {
     Medal,
     Messages2,
     Notification,
-    ProfileCircle
+    ProfileCircle,
 } from 'iconsax-react'
 import Link from 'next/link'
 import type { FC } from 'react'
@@ -26,21 +26,23 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             <NavigationMenu className="bg-transparent">
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
-                        <NavigationMenuTrigger className="flex flex-row bg-transparent pl-0 items-start">
-                            <ProfileCircle size="24" color="#070707" />
-                            <span className="flex flex-col items-start gap-2 text-sm font-normal">
-                                Sign in
-                                <span className="text-base font-semibold">
-                                    Account
+                        <Link href={'/auth'}>
+                            <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0">
+                                <ProfileCircle size="24" color="#070707" />
+                                <span className="flex flex-col items-start gap-2 text-sm font-normal">
+                                    Sign in
+                                    <span className="text-base font-semibold">
+                                        Account
+                                    </span>
                                 </span>
-                            </span>
-                        </NavigationMenuTrigger>
+                            </NavigationMenuTrigger>
+                        </Link>
                         <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                             <div className="flex w-full flex-row items-center justify-between px-[16px] py-[9px]">
                                 <div className="flex flex-row items-center justify-start gap-1">
-                                    <span className="flex h-10 w-10 flex-row items-center justify-center bg-[#c4def9] rounded-full">
+                                    <span className="flex h-10 w-10 flex-row items-center justify-center rounded-full bg-[#c4def9]">
                                         <svg
-                                        className='w-6 h-6'
+                                            className="h-6 w-6"
                                             xmlns="http://www.w3.org/2000/svg"
                                             width="16"
                                             height="16"
@@ -57,7 +59,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </svg>
                                     </span>
 
-                                    <span className='text-sm font-semibold text-[#070707] -tracking-[0.42px]'>Olivia@untitledui.com</span>
+                                    <span className="text-sm font-semibold -tracking-[0.42px] text-[#070707]">
+                                        Olivia@untitledui.com
+                                    </span>
                                 </div>
                             </div>
                             <div className="h-[1px] w-full bg-[#e7e7e7]" />
@@ -65,22 +69,22 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 <Link href={'#'}>
                                     <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
                                         <div className="flex flex-row items-center justify-start gap-1">
-                                        <svg
-                                        className='w-4 h-4'
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            width="16"
-                                            height="16"
-                                            viewBox="0 0 16 16"
-                                            fill="none"
-                                        >
-                                            <path
-                                                d="M13.3332 14C13.3332 13.0696 13.3332 12.6044 13.2183 12.2259C12.9598 11.3736 12.2929 10.7067 11.4406 10.4482C11.0621 10.3333 10.5969 10.3333 9.6665 10.3333H6.33317C5.4028 10.3333 4.93761 10.3333 4.55908 10.4482C3.70681 10.7067 3.03986 11.3736 2.78133 12.2259C2.6665 12.6044 2.6665 13.0696 2.6665 14M10.9998 5C10.9998 6.65685 9.65669 8 7.99984 8C6.34298 8 4.99984 6.65685 4.99984 5C4.99984 3.34315 6.34298 2 7.99984 2C9.65669 2 10.9998 3.34315 10.9998 5Z"
-                                                stroke="#070707"
-                                                strokeWidth="1.5"
-                                                strokeLinecap="round"
-                                                strokeLinejoin="round"
-                                            />
-                                        </svg>
+                                            <svg
+                                                className="h-4 w-4"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 16 16"
+                                                fill="none"
+                                            >
+                                                <path
+                                                    d="M13.3332 14C13.3332 13.0696 13.3332 12.6044 13.2183 12.2259C12.9598 11.3736 12.2929 10.7067 11.4406 10.4482C11.0621 10.3333 10.5969 10.3333 9.6665 10.3333H6.33317C5.4028 10.3333 4.93761 10.3333 4.55908 10.4482C3.70681 10.7067 3.03986 11.3736 2.78133 12.2259C2.6665 12.6044 2.6665 13.0696 2.6665 14M10.9998 5C10.9998 6.65685 9.65669 8 7.99984 8C6.34298 8 4.99984 6.65685 4.99984 5C4.99984 3.34315 6.34298 2 7.99984 2C9.65669 2 10.9998 3.34315 10.9998 5Z"
+                                                    stroke="#070707"
+                                                    strokeWidth="1.5"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
                                             <span className="text-sm font-medium text-[#070707]">
                                                 Profile
                                             </span>
