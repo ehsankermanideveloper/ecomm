@@ -23,11 +23,12 @@ const Footer: FC<indexProps> = ({}) => {
                 <DownloadSection />
                 <CopyRight />
             </div>
-            <div className="relative flex w-full lg:hidden">
-                {!largeScreen && pathname.includes('/product') ? null : (
+            {(!largeScreen && pathname.includes('/product')) ||
+            pathname.includes('/reviews') ? null : (
+                <div className="relative flex w-full lg:hidden">
                     <MobileNavigation />
-                )}
-            </div>
+                </div>
+            )}
         </>
     )
 }
