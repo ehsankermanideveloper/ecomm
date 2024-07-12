@@ -61,12 +61,12 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                 {data.map((item, index) => (
                     <li key={index}>
                         {Object.keys(item).map((category) => (
-                            <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                            <ul key={category} className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                                 <span className="text-base font-bold text-[#000]">
                                     {Object.keys(item)}
                                 </span>
                                 {item[category].map((link) => (
-                                    <li>{link}</li>
+                                    <li key={link}>{link}</li>
                                 ))}
                             </ul>
                         ))}

@@ -1,8 +1,10 @@
+'use client'
 import type { FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
+import { cn } from '@/lib/utils'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -23,7 +25,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4"
+            className={cn("flex flex-col items-start justify-center gap-4", className)}
         >
             <span className="text-3xl font-bold">Sign in | Sign up</span>
             <span className="text-lg font-normal text-[#4B737E]">

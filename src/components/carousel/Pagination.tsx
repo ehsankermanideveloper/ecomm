@@ -5,7 +5,7 @@ import React from 'react'
 type Props = {
     paginateID: string
     className?: string
-    style: 1 | 2
+    style?: 1 | 2
 }
 
 export default function CarouselPagination(props: Props) {

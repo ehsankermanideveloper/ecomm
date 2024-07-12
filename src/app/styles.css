@@ -102,6 +102,18 @@
     @apply h-0 w-0;
 }
 
+/* Remove Arrows/Spinners from Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Remove Arrows/Spinners from Firefox */
+input[type='number'] {
+    -moz-appearance: textfield;
+}
+
 .line-clamp-2 {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -128,9 +140,18 @@
     @apply h-2 w-2 rounded-xl bg-[#BDBDBD] duration-200 lg:h-3 lg:w-3;
 }
 
-.pagination-style-1 .swiper-pagination-bullet.swiper-pagination-bullet-active {
-    @apply w-6 bg-white lg:w-7;
+.pagination-style-1 .swiper-pagination-bullet-active {
+    @apply !w-6;
 }
+
+.pagination-style-2 .swiper-pagination-bullet {
+    @apply h-2 w-2 rounded-xl bg-[#9CC9F4] duration-200 lg:h-3 lg:w-3;
+}
+
+.pagination-style-2 .swiper-pagination-bullet-active {
+    @apply !w-6 bg-[#0079CE] ;
+}
+
 
 #product-slider img.swiper-pagination-bullet {
     @apply relative block aspect-square h-32 w-32 rounded-2xl border border-[#CDCFD2] opacity-100;
