@@ -16,7 +16,7 @@ type Props = {
 }
 export default function Banner(props: Props) {
     return (
-        <div className={cn('relative block', props.className)}>
+        <div className={cn('relative block flex-grow', props.className)}>
             <img
                 src={props.image}
                 alt=""

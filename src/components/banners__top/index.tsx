@@ -4,7 +4,7 @@ import ContainerPrimary from '../container__primary'
 
 export default function BannersTop() {
     return (
-        <ContainerPrimary className="mt-5 w-full bg-slate-400 flex items-start gap-3 lg:gap-5">
+        <ContainerPrimary className="mt-5 flex w-full items-start gap-3 lg:gap-5">
             <Banner
                 image="/images/landing/banner-2.png"
                 title-content="Kids Care Products"
