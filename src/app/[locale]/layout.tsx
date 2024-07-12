@@ -10,6 +10,7 @@ import { Children } from '@/_types'
 import AppProviders from '@/appProviders'
 import { locales } from '@/config'
 import MainLayout from '@/components/layout/mainLayout'
+import { Metadata } from 'next'
 
 const inter = Inter({ subsets: ['latin'] })
 
