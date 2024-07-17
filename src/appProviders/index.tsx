@@ -27,7 +27,7 @@ export default function AppProviders(props: Children) {
                         <Modal
                             modalName="write-review"
                             closeBack
-                            className="max-w-xl"
+                            className="lg:max-w-xl"
                             component={<ModalWriteReview />}
                         />
                         <ReactQueryDevtools initialIsOpen={false} />

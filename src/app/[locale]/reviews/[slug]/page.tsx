@@ -256,7 +256,7 @@ export default function ProductReviews() {
                         modalName="product-gallery"
                         closeBack
                         component={<ModalProductGallery />}
-                        className="max-w-xl"
+                        className="lg:max-w-xl"
                     />
                 </div>
             </ContainerPrimary>

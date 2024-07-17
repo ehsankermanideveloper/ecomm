@@ -33,7 +33,7 @@ const dataSpecification = [
 export default function AboutProduct() {
     return (
         <>
-            <p className="border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
+            <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
                 About This item
             </p>
 

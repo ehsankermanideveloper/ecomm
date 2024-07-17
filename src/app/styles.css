@@ -78,10 +78,7 @@
 }
 /* width */
 ::-webkit-scrollbar {
-    width: 5px;
-    height: 7px;
-
-    @apply h-0 w-0 lg:h-2 lg:w-1.5;
+    @apply h-2 w-1.5;
 }
 
 /* Track */
@@ -151,9 +148,8 @@ input[type='number'] {
 }
 
 .pagination-style-2 .swiper-pagination-bullet-active {
-    @apply !w-6 bg-[#0079CE] ;
+    @apply !w-6 bg-[#0079CE];
 }
-
 
 #product-slider img.swiper-pagination-bullet {
     @apply relative block aspect-square h-32 w-32 rounded-2xl border border-[#CDCFD2] opacity-100;
