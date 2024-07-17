@@ -37,6 +37,7 @@ const Header: FC<indexProps> = ({
                 </div>
                 {mobileMenu && <MobileMenu />}
             </div>
+
         </>
     )
 }

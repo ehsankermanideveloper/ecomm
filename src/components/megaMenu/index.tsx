@@ -1,8 +1,5 @@
 'use client'
 
-import * as React from 'react'
-import Link from 'next/link'
-import { HambergerMenu, Location } from 'iconsax-react'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -13,8 +10,12 @@ import {
     navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
 import { cn } from '@/lib/utils'
-import ShowCategory from './ShowCategory'
+import { HambergerMenu } from 'iconsax-react'
+import Link from 'next/link'
+import * as React from 'react'
 import SelectLanguage from '../selectLanguage'
+import ShowCategory from './ShowCategory'
+import ShowLocation from './ShowLocation'
 
 // Types
 interface Category {
@@ -492,18 +493,9 @@ export function MegaMenu() {
                             </NavigationMenuItem>
                         ))}
                         <NavigationMenuItem>
-                            <Link href="/docs" legacyBehavior passHref>
-                                <NavigationMenuLink
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                >
-                                    <Location className="h-6 w-6" />
-                                    USA, United Sta...
-                                </NavigationMenuLink>
-                            </Link>
+                            <ShowLocation />
                         </NavigationMenuItem>
+
                         <NavigationMenuItem>
                             <SelectLanguage />
                         </NavigationMenuItem>
