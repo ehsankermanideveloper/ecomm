@@ -19,6 +19,7 @@ import InformationsProduct from '@/components/product/informationsProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
+import useLargeScreen from '@/hooks/useLargeScreen'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import Link from 'next/link'
 
@@ -33,6 +34,7 @@ const dataColors = {
 }
 
 export default function ProductPage() {
+    const largeScreen = useLargeScreen()
     return (
         <>
             {/* information */}

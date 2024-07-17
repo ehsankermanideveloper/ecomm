@@ -98,7 +98,7 @@
 }
 
 .scroll-0::-webkit-scrollbar {
-    @apply h-0 w-0;
+    @apply h-0 w-0 lg:h-2 lg:w-1.5;
 }
 
 /* Remove Arrows/Spinners from Chrome, Safari, Edge, Opera */
