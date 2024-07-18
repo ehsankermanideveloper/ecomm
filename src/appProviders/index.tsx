@@ -9,9 +9,11 @@ import { ClerkProvider } from '@clerk/nextjs'
 import Modal from '@/components/modal'
 import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
 import ModalWriteReview from '@/components/modal__writeReview'
+import useLargeScreen from '@/hooks/useLargeScreen'
 
 export default function AppProviders(props: Children) {
     const queryClient = new QueryClient()
+    const largeScreen = useLargeScreen()
 
     return (
         <ClerkProvider>
@@ -27,7 +29,7 @@ export default function AppProviders(props: Children) {
                         <Modal
                             modalName="write-review"
                             closeBack
-                            className="max-w-xl"
+                            className="lg:max-w-xl"
                             component={<ModalWriteReview />}
                         />
                         <ReactQueryDevtools initialIsOpen={false} />

@@ -21,7 +21,7 @@ export default function CustomerRatings() {
                 Customer Ratings & Reviews
             </h3>
             <div className="flex items-center justify-between">
-                <div className="flex w-full flex-col gap-5">
+                <div className="flex w-full flex-col gap-5 lg:w-auto">
                     <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
                         4.9 out of 5
                     </p>

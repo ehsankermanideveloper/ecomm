@@ -49,7 +49,7 @@ export default function Modal2({
                 <DialogTrigger asChild>{trigger}</DialogTrigger>
                 <DialogContent
                     className={cn(
-                        'flex h-full flex-col justify-start !rounded-2xl',
+                        'flex h-[70vh] w-[70vw] !max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl',
                         className
                     )}
                 >
@@ -69,7 +69,7 @@ export default function Modal2({
             <DrawerTrigger asChild>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(
-                    'flex justify-start overflow-y-auto rounded-none bg-white h-[100vh]',
+                    'w-[100vw] !max-w-[100vw] left-0 flex h-[100vh] justify-start overflow-y-auto rounded-none bg-white',
                     className
                 )}
             >

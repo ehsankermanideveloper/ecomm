@@ -1,5 +1,6 @@
 'use client'
 import useHashUrl from '@/hooks/useHashUrl'
+import useLargeScreen from '@/hooks/useLargeScreen'
 import useUrl from '@/hooks/useUrl'
 import { cn } from '@/lib/utils'
 import { Add, ArrowLeft } from 'iconsax-react'
@@ -20,6 +21,7 @@ export default function Modal({
     closeBack,
 }: Props) {
     const ref = useRef(null)
+    const largeScreen = useLargeScreen()
 
     const hashUrl = useHashUrl()
     const url = useUrl()
@@ -43,22 +45,29 @@ export default function Modal({
                 >
                     <button
                         className={cn(
-                            'absolute z-10',
-                            closeBack
-                                ? 'start-4 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white'
-                                : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
+                            `absolute z-10 ${
+                                closeBack
+                                    ? !largeScreen
+                                        ? 'start-4 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white'
+                                        : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
+                                    : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
+                            }`
                         )}
                         style={
                             closeBack
                                 ? {
                                       boxShadow: '0px 4px 24px 0px #0000001A',
                                   }
-                                : {}
+                                : null
                         }
                         onClick={handleClose}
                     >
                         {closeBack ? (
-                            <ArrowLeft size={20} />
+                            !largeScreen ? (
+                                <ArrowLeft size={20} />
+                            ) : (
+                                <Add size={20} variant="Outline" />
+                            )
                         ) : (
                             <Add size={20} variant="Outline" />
                         )}

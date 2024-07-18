@@ -20,7 +20,7 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
     return (
         <div
             className={cn(
-                'flex flex-row items-center justify-between pt-6',
+                'flex flex-row items-center justify-between pt-6 lg:hidden',
                 className
             )}
         >
@@ -30,7 +30,7 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
                 </Button>
             </Link>
             <span className="text-xl font-semibold text-[#000]">{title}</span>
-            <div className='w-6'/>
+            <div className="w-6" />
         </div>
     )
 }

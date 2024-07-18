@@ -45,7 +45,7 @@ export default function ModalProductGallery() {
                 />
             </div>
 
-            <div className="scroll-0 mb-auto mt-4 w-full overflow-x-auto px-4 lg:mx-6 lg:p-0">
+            <div className="scroll-0 mb-auto mt-4 grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
                 <div
                     id="product-gallery"
                     className="mb-6 flex"

@@ -1,8 +1,6 @@
-import Modal from '@/components/modal'
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import PageTitle from '../pageTitle'
-import AddressDetails from './components/AddressDetails'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
 import ShippingDetails from './components/ShippingDetails'
