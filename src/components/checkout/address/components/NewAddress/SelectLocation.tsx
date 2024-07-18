@@ -1,8 +1,9 @@
 import type { FC } from 'react'
-import MapContainer from './map'
+
 
 import SearchBox from './SearchBox'
 import { Button } from '@/components/ui/button'
+import SelectLocationMap from '@/components/map/SelectLocationMap'
 
 interface SelectLocationProps {}
 
@@ -11,7 +12,7 @@ const SelectLocation: FC<SelectLocationProps> = ({}) => {
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
                 <SearchBox className="absolute z-10 ms-[5%] mt-[30px] w-[90%]" />
-                <MapContainer />
+                <SelectLocationMap />
             </div>
 
             <div className="hidden flex-row w-full items-center justify-between lg:flex">
