@@ -6,7 +6,7 @@ import HeaderWithBackBtn from '@/components/header/HeaderWithBackBtn'
 export default function Address() {
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 pb-20 px-5">
-            <HeaderWithBackBtn urlLink='/cart' title='Delivery and Shipping'/>
+            <HeaderWithBackBtn  urlLink='/cart' title='Delivery and Shipping'/>
             <PageTitle title="Address" />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <AddressPage className="w-full" />
