@@ -1,5 +1,5 @@
 'use client'
-import mapboxgl from '!mapbox-gl'
+import mapboxgl from 'mapbox-gl'
 import React, { useEffect, useRef, useState } from 'react'
 import { ViewStateChangeEvent } from 'react-map-gl'
 
