@@ -3,8 +3,11 @@ import mapboxgl from 'mapbox-gl'
 import React, { useEffect, useRef, useState } from 'react'
 import { ViewStateChangeEvent } from 'react-map-gl'
 
-import 'mapbox-gl/dist/mapbox-gl.css'
+import useLocation from '@/hooks/useLocation'
 import { cn } from '@/lib/utils'
+import 'mapbox-gl/dist/mapbox-gl.css'
+import { Button } from '../ui/button'
+import { RecordCircle } from 'iconsax-react'
 
 interface Props {
     initialViewPort?: {
@@ -28,6 +31,25 @@ const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
     const [zoom, setZoom] = useState<number>(9)
     const mapContainer = useRef(null)
     const mapRef = useRef(null)
+
+    const {
+        error: getLocationError,
+        location: userLocation,
+        refetch: refetchUserLocation,
+    } = useLocation()
+
+    useEffect(() => {
+        if (getLocationError === null)
+            setMarker({
+                latitude: userLocation.latitude,
+                longitude: userLocation.longitude,
+            })
+        else
+            setMarker({
+                latitude: 36.25279,
+                longitude: 59.495423,
+            })
+    }, [getLocationError, userLocation])
 
     useEffect(() => {
         if (mapRef.current) {
@@ -54,7 +76,6 @@ const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
             }
         }
     }, [zoom, marker])
-    
 
     mapboxgl.accessToken =
         'pk.eyJ1IjoiZHJ0YWxlYiIsImEiOiJjbHZhb21mNmgwMDk2MmtvMzNzcTNiNWl6In0.U74BtLQtTZ_rjTUL4eBKjw'
@@ -87,6 +108,13 @@ const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
 
     return (
         <div className={cn('relative h-full w-full', className)}>
+            <Button
+            variant='ghost'
+                className="absolute z-50 bottom-10 end-5"
+                onClick={() => refetchUserLocation()}
+            >
+               <RecordCircle/>
+            </Button>
             <div ref={mapContainer} className="absolute h-full w-full" />
         </div>
     )
