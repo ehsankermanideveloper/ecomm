@@ -8,6 +8,6 @@ deploy:
   only:
     - dev
   script:
-    - npm i -g @liara/cli@6
+    - yarn -g @liara/cli@6
     - export http_proxy=http://proxy.liara.ir:6666
     - liara deploy --app saeedkhalilabadi --api-token $TOKEN --no-app-logs --port=3000
