@@ -110,7 +110,7 @@ const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
         <div className={cn('relative h-full w-full', className)}>
             <Button
             variant='ghost'
-                className="absolute z-50 bottom-10 end-5"
+                className="absolute z-50 bottom-32 lg:bottom-10 end-2 lg:end-5"
                 onClick={() => refetchUserLocation()}
             >
                <RecordCircle/>
