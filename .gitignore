@@ -1,8 +1,5 @@
 /node_modules
 /.next/
-yarn.lock
-package.lock.json
-/yarn.lock
 .DS_Store
 tsconfig.tsbuildinfo
 /test-results/
