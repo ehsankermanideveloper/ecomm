@@ -119,7 +119,12 @@ const dataAllReviews = [
 
 const data = Array.from({ length: 9 })
 
-export default function ProductPageMobile() {
+type Props = {
+    id: string
+    slug: string
+}
+
+export default function ProductPageMobile({ id, slug }: Props) {
     return (
         <>
             <HeaderProductMobile />

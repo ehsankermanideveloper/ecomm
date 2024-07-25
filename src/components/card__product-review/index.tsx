@@ -1,8 +1,9 @@
 import React from 'react'
 import Star from '../icons/star'
-import { InfoCircle } from 'iconsax-react'
+import { Dislike, InfoCircle, Like1, More } from 'iconsax-react'
 import Link from 'next/link'
 import ReadMore from '../readMore'
+import ButtonLikeReview from '../button__like-review'
 
 type Props = {
     name?: string
@@ -26,7 +27,12 @@ export default function CardProductReview({
     reply,
 }: Props) {
     return (
-        <div className="shadow-[0px 4px 40px 0px #0000001A] flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
+        <div className="shadow-[0px 4px 40px 0px #0000001A] relative flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
+            {/* option button */}
+            <button className="absolute end-4 top-5">
+                <More size="24" variant="Outline" className="rotate-90" />
+            </button>
+
             <div className="flex items-center gap-3">
                 <div className="flex">
                     {Array.from({ length: 5 }).map((_, index) => (
@@ -69,6 +75,11 @@ export default function CardProductReview({
                     />
                 </div>
             )}
+
+            <div className="flex items-center">
+                <ButtonLikeReview mode="like" />
+                <ButtonLikeReview mode="dislike" />
+            </div>
         </div>
     )
 }

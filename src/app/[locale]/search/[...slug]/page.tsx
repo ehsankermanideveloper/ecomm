@@ -14,8 +14,6 @@ interface CategoryPageProps {
 const ProductListPage: FC<CategoryPageProps> = ({
     params,
 }: CategoryPageProps) => {
-    console.log({ params })
-
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
@@ -23,7 +21,7 @@ const ProductListPage: FC<CategoryPageProps> = ({
 
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
-              <Header mobile />
+            <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <TopCarousel className="hidden lg:inline" items={topCarouselData} />

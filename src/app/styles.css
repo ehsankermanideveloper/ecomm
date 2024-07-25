@@ -69,36 +69,43 @@
 
 @layer base {
     * {
-        @apply select-none border-border;
+        @apply select-none;
     }
     body {
         font-family: 'DM Sans', sans-serif;
         @apply bg-white text-foreground;
     }
-}
-/* width */
-::-webkit-scrollbar {
-    @apply h-2 w-1.5;
+
+    /* width */
+    ::-webkit-scrollbar {
+        @apply h-2 w-1.5;
+    }
+
+    /* Track */
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+
+    /* Handle */
+    ::-webkit-scrollbar-thumb {
+        background: #ddd;
+        border-radius: 5px;
+    }
+
+    /* Handle on hover */
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ccc;
+    }
 }
 
-/* Track */
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
+@layer components {
+    .scroll-0::-webkit-scrollbar {
+        @apply h-0 w-0;
+    }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-    background: #ddd;
-    border-radius: 5px;
-}
-
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-    background: #ccc;
-}
-
-.scroll-0::-webkit-scrollbar {
-    @apply h-0 w-0 lg:h-2 lg:w-1.5;
+    .scroll-lg::-webkit-scrollbar {
+        @apply h-2 w-1.5;
+    }
 }
 
 /* Remove Arrows/Spinners from Chrome, Safari, Edge, Opera */

@@ -14,7 +14,6 @@ interface ShowCategoryProps {
 const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
     const [showCategorySelected, setShowCategorySelected] =
         useState<SubCategoryItem>(null)
-    useEffect(() => {}, [])
 
     const handelSelectCategory = (category) => {
         setTimeout(() => {
@@ -41,7 +40,9 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            <Link href={`/category/${category?.id}`}>{category.name}</Link>
+                            <Link href={`/category/${category?.id}`}>
+                                {category.name}
+                            </Link>
                         </li>
                     ))}
                 </ul>

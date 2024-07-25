@@ -20,8 +20,6 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
     }
 
     useEffect(() => {
-        console.log(screen)
-
         if (activeSlide && !screen) handlePlay()
         else handlePause()
     }, [activeSlide, screen])
