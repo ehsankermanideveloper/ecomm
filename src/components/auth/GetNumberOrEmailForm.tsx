@@ -1,31 +1,68 @@
 'use client'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
 import { cn } from '@/lib/utils'
+import { useMutation } from '@tanstack/react-query'
+import { checkUser } from '@/queries/auth'
+import useQueryParams from '@/hooks/useQueryParama'
 
 interface GetNumberOrEmailFormProps {
     className?: string
-    setDisplayForm: (value: FormType) => void
 }
 
 interface IFormInput {
-    userName: string
+    emailOrPhoneNumber: string
 }
 
-const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({
-    setDisplayForm,
-    className,
-}) => {
-    const { register, handleSubmit } = useForm<IFormInput>()
-    const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
+const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
+    const { register, getValues, handleSubmit } = useForm<IFormInput>()
+    const { setParam } = useQueryParams()
+
+    const { data, error, isSuccess, isPending, mutate } = useMutation({
+        mutationFn: ({
+            emailOrPhoneNumber,
+        }: {
+            emailOrPhoneNumber: string
+        }) => {
+            return checkUser({ emailOrPhoneNumber })
+        },
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+    }
+
+    useEffect(() => {
+        if (isSuccess && data.success) {
+            data.result.available === false
+                ? setParam([
+                      { name: 'form', value: FormType.captchaCode },
+                      {
+                          name: 'emailOrPhoneNumber',
+                          value: getValues('emailOrPhoneNumber'),
+                      },
+                      { name: 'type', value: "SIGNUP" },
+                  ])
+                : setParam([
+                      {
+                          name: 'emailOrPhoneNumber',
+                          value: getValues('emailOrPhoneNumber'),
+                      },
+                      { name: 'form', value: FormType.enterPassword },
+                  ])
+        }
+    }, [isSuccess, data, error, isPending])
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className={cn("flex flex-col items-start justify-center gap-4", className)}
+            className={cn(
+                'flex flex-col items-start justify-center gap-4',
+                className
+            )}
         >
             <span className="text-3xl font-bold">Sign in | Sign up</span>
             <span className="text-lg font-normal text-[#4B737E]">
@@ -34,10 +71,10 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({
             <InputWithActionButton
                 placeholder="saeedkhalilabadi@gmail.com"
                 label="Email or Phone number"
-                {...register('userName')}
+                {...register('emailOrPhoneNumber')}
             />
             <Button
-                onClick={() => setDisplayForm(FormType.getVerificationCode)}
+                type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Sign

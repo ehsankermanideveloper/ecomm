@@ -5,19 +5,20 @@ import React, { Suspense } from 'react'
 import { Children } from '@/_types'
 import store from '@/redux/store'
 import { Provider } from 'react-redux'
-import { ClerkProvider } from '@clerk/nextjs'
+
 import Modal from '@/components/modal'
 import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
 import ModalWriteReview from '@/components/modal__writeReview'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import { AuthProvider } from '@/context/AuthContext'
 
 export default function AppProviders(props: Children) {
     const queryClient = new QueryClient()
     const largeScreen = useLargeScreen()
 
     return (
-        <ClerkProvider>
-            <Suspense>
+        <Suspense>
+            <AuthProvider>
                 <Provider store={store}>
                     <QueryClientProvider client={queryClient}>
                         {props.children}
@@ -35,7 +36,7 @@ export default function AppProviders(props: Children) {
                         <ReactQueryDevtools initialIsOpen={false} />
                     </QueryClientProvider>
                 </Provider>
-            </Suspense>
-        </ClerkProvider>
+            </AuthProvider>
+        </Suspense>
     )
 }

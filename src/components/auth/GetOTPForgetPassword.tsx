@@ -4,19 +4,18 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
+import useQueryParams from '@/hooks/useQueryParama'
 
-interface GetOTPForgetPasswordProps {
-    setDisplayForm: (value: FormType) => void
-}
+interface GetOTPForgetPasswordProps {}
 interface IFormInput {
     code: string
 }
-const GetOTPForgetPassword: FC<GetOTPForgetPasswordProps> = ({
-    setDisplayForm,
-}) => {
+const GetOTPForgetPassword: FC<GetOTPForgetPasswordProps> = ({}) => {
     const [otp, setOtp] = useState<string | null>()
     const [error, setError] = useState<boolean>(false)
     const { register, handleSubmit } = useForm<IFormInput>()
+    const { param, setParam } = useQueryParams()
+
     const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
 
     return (
@@ -31,7 +30,9 @@ const GetOTPForgetPassword: FC<GetOTPForgetPasswordProps> = ({
             </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-[#3570DB] underline"
-                onClick={() => setDisplayForm(FormType.getUserName)}
+                onClick={() =>
+                    setParam([{ name: 'form', value: FormType.getUserName }])
+                }
             >
                 <Edit size="24" variant="Outline" />
                 Change email or phone number
@@ -74,7 +75,9 @@ const GetOTPForgetPassword: FC<GetOTPForgetPasswordProps> = ({
             </div>
 
             <Button
-                onClick={() => setDisplayForm(FormType.changePassword)}
+                onClick={() =>
+                    setParam([{ name: 'form', value: FormType.changePassword }])
+                }
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Verify

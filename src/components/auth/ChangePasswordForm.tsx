@@ -1,21 +1,19 @@
+import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import type { FC } from 'react'
-import { FormType } from '.'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { CloseCircle, Edit, Eye, TickCircle } from 'iconsax-react'
+import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
+import useQueryParams from '@/hooks/useQueryParama'
 
-interface ChangePasswordFormProps {
-    setDisplayForm: (value: FormType) => void
-}
+interface ChangePasswordFormProps {}
 interface IFormInput {
     password: string
 }
 
-const ChangePasswordForm: FC<ChangePasswordFormProps> = ({
-    setDisplayForm,
-}) => {
+const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const { register, handleSubmit } = useForm<IFormInput>()
+    const { param, setParam } = useQueryParams()
     const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
 
     return (
@@ -67,14 +65,21 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({
                 {...register('password')}
             />
             <Button
-                onClick={() => setDisplayForm(FormType.welcome)}
+                onClick={() =>
+                    setParam([{ name: 'form', value: FormType.welcome }])
+                }
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Change Password
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={() => setDisplayForm(FormType.getVerificationCode)}
+                onClick={() =>
+                    setParam([{
+                        name: 'form',
+                        value: FormType.getVerificationCode,
+                    }])
+                }
             >
                 Sign in with OTP Code
             </span>
