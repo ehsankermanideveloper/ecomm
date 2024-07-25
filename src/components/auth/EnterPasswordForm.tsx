@@ -1,10 +1,13 @@
-import { type FC } from 'react'
+import { useContext, useEffect, type FC } from 'react'
 import { FormType } from '.'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
 import { Edit, Eye } from 'iconsax-react'
 import useQueryParams from '@/hooks/useQueryParama'
+import { useMutation } from '@tanstack/react-query'
+import { loginByPassword } from '@/queries/auth'
+import { AuthContext } from '@/context/AuthContext'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
@@ -12,8 +15,27 @@ interface IFormInput {
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     const { register, handleSubmit } = useForm<IFormInput>()
-    const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
     const { param, setParam } = useQueryParams()
+    const { login } = useContext(AuthContext)
+
+    const { data, isError, isSuccess, mutate,isPending } = useMutation({
+        mutationFn: loginByPassword,
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = (data) =>
+        mutate({
+            emailOrPhoneNumber: param('emailOrPhoneNumber'),
+            password: data.password,
+        })
+
+    useEffect(() => {
+        console.log({ data, isError, isSuccess })
+
+        if (isSuccess && data?.result?.token) {
+            login(data?.result?.token)
+            setParam([{ name: 'form', value: FormType.welcome }])
+        }
+    }, [data, isError, isSuccess])
 
     return (
         <form
@@ -52,9 +74,8 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                 Forget password ?
             </span>
             <Button
-                onClick={() =>
-                    setParam([{ name: 'form', value: FormType.welcome }])
-                }
+             disabled={isPending}
+                type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Sign
@@ -64,7 +85,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                 onClick={() =>
                     setParam([
                         { name: 'form', value: FormType.captchaCode },
-                        { name: 'type', value: "SIGNIN" },
+                        { name: 'type', value: 'SIGNIN' },
                     ])
                 }
             >

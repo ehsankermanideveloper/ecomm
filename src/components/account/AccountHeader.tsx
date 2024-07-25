@@ -7,7 +7,7 @@ import {
     Notification,
     ProfileCircle,
 } from 'iconsax-react'
-import Link from 'next/link'
+
 import type { FC } from 'react'
 import { Badge } from '../ui/badge'
 import {
@@ -17,6 +17,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
+import { Link } from '@/navigation'
 
 interface AccountHeaderProps {}
 

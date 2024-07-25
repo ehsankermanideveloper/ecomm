@@ -1,10 +1,12 @@
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
 import useQueryParams from '@/hooks/useQueryParama'
+import { useMutation } from '@tanstack/react-query'
+import { changePassword } from '@/queries/auth'
 
 interface ChangePasswordFormProps {}
 interface IFormInput {
@@ -14,8 +16,24 @@ interface IFormInput {
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const { register, handleSubmit } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
-    const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
 
+    const token = param('token')
+
+    const { data, isError, isSuccess, mutate, isPending } = useMutation({
+        mutationFn: changePassword,
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        mutate({
+            password: data.password,
+            token,
+        })
+    }
+    useEffect(() => {
+        if (isSuccess) setParam([{ name: 'form', value: FormType.getUserName }])
+
+        console.log(data)
+    }, [isSuccess, data, isError])
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -65,9 +83,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 {...register('password')}
             />
             <Button
-                onClick={() =>
-                    setParam([{ name: 'form', value: FormType.welcome }])
-                }
+                disabled={isPending}
+                type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Change Password
@@ -75,10 +92,12 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>
-                    setParam([{
-                        name: 'form',
-                        value: FormType.getVerificationCode,
-                    }])
+                    setParam([
+                        {
+                            name: 'form',
+                            value: FormType.getVerificationCode,
+                        },
+                    ])
                 }
             >
                 Sign in with OTP Code

@@ -19,12 +19,13 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     const [otp, setOtp] = useState<string | null>()
     const { param, setParam } = useQueryParams()
+    const type = param('type')
 
     const [error, setError] = useState<boolean>(false)
     const { register, handleSubmit, setValue } = useForm<IFormInput>()
     const { login } = useContext(AuthContext)
 
-    const { mutate, isError, isSuccess, data } = useMutation({
+    const { mutate, isError, isSuccess, data ,isPending} = useMutation({
         mutationFn: verifyOTP,
     })
 
@@ -32,7 +33,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
         mutate({
             code: data.code,
             emailOrPhoneNumber: param('emailOrPhoneNumber'),
-            type: param('type'),
+            type,
         })
     }
 
@@ -41,19 +42,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     }, [otp])
 
     useEffect(() => {
-        if (isSuccess && data?.result?.token) login(data?.result?.token)
-        else console.log({ data, isError, isSuccess })
+        if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
+            login(data?.result?.token)
+        else if (
+            isSuccess &&
+            data?.result?.token &&
+            type === typeOfAction.FORGOTPASSWORD
+        ) {
+            setParam([
+                { name: 'form', value: FormType.changePassword },
+                { name: 'token', value: data.result.token },
+            ])
+        } else console.log({ data, isError, isSuccess })
 
-        // {
-        //     "success": true,
-        //     "result": {
-        //         "token": {
-        //             "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYmU1ZTg0ZS0yNzVmLTQ1MGItOTlmMy0xYWZhYTQ5MjczMmMiLCJpYXQiOjE3MjE4OTE4MTMsImV4cCI6MTcyMjE5MTgxM30.d36Xy8LcgFHo2GRYhUOApcnKrkehK7riug2Y7i0wPaM",
-        //             "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiYmU1ZTg0ZS0yNzVmLTQ1MGItOTlmMy0xYWZhYTQ5MjczMmMiLCJpYXQiOjE3MjE4OTE4MTMsImV4cCI6MTcyMjQ5NjYxM30.jJ6rbpTo0XO27TPkGS0TOViJMesAtvacwm22A99edwc"
-        //         },
-        //         "verified": true
-        //     }
-        // }
     }, [isSuccess, isError, data])
 
     return (
@@ -64,7 +65,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             <span className="text-3xl font-bold">Enter verification code</span>
             <span className="text-lg font-normal text-[#4B737E]">
                 Please enter the 6-digital verification code we sent to{' '}
-                <strong className="text-black">olivia@untitledui.com</strong>
+                <strong className="text-black">{param("emailOrPhoneNumber")}</strong>
             </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-[#3570DB] underline"
@@ -112,6 +113,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                 />
             </div>
             <Button
+                disabled={isPending}
+
                 type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >

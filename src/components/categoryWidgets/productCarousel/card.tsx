@@ -3,7 +3,7 @@ import Favorite from '@/components/button__favorite'
 import PriceOffer from '@/components/price__offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Star1, TruckFast } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 export type CardProps = {
     id: string

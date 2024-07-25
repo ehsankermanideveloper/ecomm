@@ -18,7 +18,12 @@ interface IFormInput {
 }
 
 const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
-    const { register, getValues, handleSubmit } = useForm<IFormInput>()
+    const {
+        register,
+        getValues,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<IFormInput>()
     const { setParam } = useQueryParams()
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
@@ -44,7 +49,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                           name: 'emailOrPhoneNumber',
                           value: getValues('emailOrPhoneNumber'),
                       },
-                      { name: 'type', value: "SIGNUP" },
+                      { name: 'type', value: 'SIGNUP' },
                   ])
                 : setParam([
                       {
@@ -55,6 +60,16 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                   ])
         }
     }, [isSuccess, data, error, isPending])
+    
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
+
+    const validateInput = (value: string) => {
+        if (!value) return 'Email or phone is required'
+        if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
+        return 'Invalid email or phone number'
+    }
 
     return (
         <form
@@ -71,9 +86,17 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             <InputWithActionButton
                 placeholder="saeedkhalilabadi@gmail.com"
                 label="Email or Phone number"
-                {...register('emailOrPhoneNumber')}
+                {...register('emailOrPhoneNumber', {
+                    validate: validateInput,
+                })}
             />
+            {errors.emailOrPhoneNumber && (
+                <span className="text-red-500">
+                    {errors.emailOrPhoneNumber.message}
+                </span>
+            )}
             <Button
+                disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >

@@ -1,6 +1,6 @@
 import React from 'react'
 import Shield from '../icons/shield'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 const dataPlan = [
     { year: 2, price: '95', currency: '$' },

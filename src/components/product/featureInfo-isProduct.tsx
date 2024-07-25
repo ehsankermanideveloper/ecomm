@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import ButtonAddToCart from '../button__addToCart'
 import Price from './price'
 

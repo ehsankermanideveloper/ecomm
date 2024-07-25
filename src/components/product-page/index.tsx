@@ -21,7 +21,7 @@ import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { Profile2User, ShieldTick } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 const dataColors = {
     title: 'Clothing Size Group',

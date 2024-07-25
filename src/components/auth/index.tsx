@@ -10,7 +10,7 @@ import EnterPasswordForm from './EnterPasswordForm'
 import ForgetPasswordGetUserNameForm from './ForgetPasswordGetUserNameForm'
 import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
-import GetOTPForgetPassword from './GetOTPForgetPassword'
+
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
 
 export enum FormType {
@@ -18,7 +18,6 @@ export enum FormType {
     getVerificationCode = 'getVerificationCode',
     enterPassword = 'enterPassword',
     getUserNameForgetPassword = 'getUserNameForgetPassword',
-    getOTPForgetPassword = 'getOTPForgetPassword',
     changePassword = 'changePassword',
     captchaCode = 'captchaCode',
     welcome = 'welcome',
@@ -47,11 +46,10 @@ const SignIn: FC<SignInProps> = ({}) => {
                 return <GetVerificationCodeForm />
             case FormType.changePassword:
                 return <ChangePasswordForm />
-            case FormType.getOTPForgetPassword:
-                return <GetOTPForgetPassword />
+
             case FormType.captchaCode:
                 return <CaptchaCode />
-            
+
             default:
                 return <GetNumberOrEmailForm />
         }

@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import type { FC } from 'react'
 
 interface indexProps {}

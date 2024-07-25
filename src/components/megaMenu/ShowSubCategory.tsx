@@ -1,6 +1,6 @@
 import type { FC } from 'react'
 import ShowSubCategoryItems, { MenuItem } from './ShowSubCategoryItems'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 export type SubCategoryItem = {
     name: string
     url: string
