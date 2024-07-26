@@ -1,24 +1,32 @@
-import { useContext, useEffect, type FC } from 'react'
-import { FormType } from '.'
+import useQueryParams from '@/hooks/useQueryParama'
+import { loginByPassword } from '@/queries/auth'
+import { login } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
+import { useMutation } from '@tanstack/react-query'
+import { Edit, Eye } from 'iconsax-react'
+import { useRouter } from 'next/navigation'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
-import { Edit, Eye } from 'iconsax-react'
-import useQueryParams from '@/hooks/useQueryParama'
-import { useMutation } from '@tanstack/react-query'
-import { loginByPassword } from '@/queries/auth'
-import { AuthContext } from '@/context/AuthContext'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
     password: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
-    const { register, handleSubmit } = useForm<IFormInput>()
+    const {
+        register,
+        handleSubmit,
+        setError,
+        formState: { errors },
+    } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
-    const { login } = useContext(AuthContext)
+    const dispatch = useAppDispatch()
+    const router = useRouter()
 
-    const { data, isError, isSuccess, mutate,isPending } = useMutation({
+    const { data, isError, isSuccess, mutate, isPending, error } = useMutation({
         mutationFn: loginByPassword,
     })
 
@@ -29,13 +37,19 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         })
 
     useEffect(() => {
-        console.log({ data, isError, isSuccess })
-
         if (isSuccess && data?.result?.token) {
-            login(data?.result?.token)
-            setParam([{ name: 'form', value: FormType.welcome }])
+            dispatch(login(data?.result?.token)).then(() => {
+                router.push('/en')
+            })
         }
-    }, [data, isError, isSuccess])
+        if (isError && error?.message) {
+            console.log({ error })
+            setError('password', {
+                type: 'pattern',
+                message: error.message,
+            })
+        }
+    }, [data, isError, isSuccess, error])
 
     return (
         <form
@@ -53,13 +67,22 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                 Change email or phone number
             </span>
 
-            <InputWithActionButton
-                placeholder="Enter your password"
-                type="password"
-                button={<Eye className="cursor-pointer" />}
-                label="Password"
-                {...register('password')}
-            />
+            <div className="flex w-full flex-col">
+                <InputWithActionButton
+                    placeholder="Enter your password"
+                    type="password"
+                    button={<Eye className="cursor-pointer" />}
+                    label="Password"
+                    {...register('password', {
+                        required: 'Password is required',
+                    })}
+                />
+                {errors.password && (
+                    <span className="text-red-500">
+                        {errors.password.message}
+                    </span>
+                )}
+            </div>
             <span
                 className="cursor-pointer text-[#3570DB]"
                 onClick={() =>
@@ -71,10 +94,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                     ])
                 }
             >
-                Forget password ?
+                Forget password?
             </span>
             <Button
-             disabled={isPending}
+                disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >

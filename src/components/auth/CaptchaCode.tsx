@@ -24,20 +24,31 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
     const [captcha, setCaptcha] = useState<ReactNode>()
     const { param, setParam, clear } = useQueryParams()
 
-    const [error, setError] = useState<boolean>(false)
-    const { register, handleSubmit } = useForm<IFormInput>()
+    const {
+        register,
+        handleSubmit,
+        setError,
+        formState: { errors },
+    } = useForm<IFormInput>()
 
     const sendOTPCode = useMutation({
         mutationFn: (data: IFormInput) =>
-            sendOTP(data).then((data) => {
-                setParam([
-                    { name: 'form', value: FormType.getVerificationCode },
-                    {
-                        name: 'emailOrPhoneNumber',
-                        value: param('emailOrPhoneNumber'),
-                    },
-                ])
-            }),
+            sendOTP(data)
+                .then((data) => {
+                    setParam([
+                        { name: 'form', value: FormType.getVerificationCode },
+                        {
+                            name: 'emailOrPhoneNumber',
+                            value: param('emailOrPhoneNumber'),
+                        },
+                    ])
+                })
+                .catch((err) => {
+                    setError('captchaCode', {
+                        type: 'manual',
+                        message: err.message,
+                    })
+                }),
     })
 
     useEffect(() => {
@@ -62,16 +73,21 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <input value={uid} type="number" {...register('captchaKey')} />
-            <span className="text-3xl font-bold">Enter verification code</span>
+            <span className="text-3xl font-bold">Enter captcha code</span>
 
             {captcha}
-            <InputWithActionButton
-                placeholder="----"
-                label="Enter Captcha Code"
-                {...register('captchaCode')}
-            />
-
+            <div className="flex w-full flex-col">
+                <InputWithActionButton
+                    placeholder="----"
+                    label="Enter Captcha Code"
+                    {...register('captchaCode')}
+                />
+                {errors.captchaCode && (
+                    <span className="text-red-500">
+                        {errors.captchaCode.message}
+                    </span>
+                )}
+            </div>
             <Button
                 disabled={sendOTPCode.isPending}
                 type="submit"

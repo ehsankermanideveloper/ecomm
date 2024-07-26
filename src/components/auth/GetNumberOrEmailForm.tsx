@@ -60,7 +60,6 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                   ])
         }
     }, [isSuccess, data, error, isPending])
-    
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
@@ -68,7 +67,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const validateInput = (value: string) => {
         if (!value) return 'Email or phone is required'
         if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
-        return 'Invalid email or phone number'
+        return 'Please enter a valid email address.'
     }
 
     return (
@@ -83,18 +82,20 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             <span className="text-lg font-normal text-[#4B737E]">
                 Enter your email or phone number to log in or register
             </span>
-            <InputWithActionButton
-                placeholder="saeedkhalilabadi@gmail.com"
-                label="Email or Phone number"
-                {...register('emailOrPhoneNumber', {
-                    validate: validateInput,
-                })}
-            />
-            {errors.emailOrPhoneNumber && (
-                <span className="text-red-500">
-                    {errors.emailOrPhoneNumber.message}
-                </span>
-            )}
+            <div className="flex w-full flex-col">
+                <InputWithActionButton
+                    placeholder="saeedkhalilabadi@gmail.com"
+                    label="Email or Phone number"
+                    {...register('emailOrPhoneNumber', {
+                        validate: validateInput,
+                    })}
+                />
+                {errors.emailOrPhoneNumber && (
+                    <span className="text-red-500">
+                        {errors.emailOrPhoneNumber.message}
+                    </span>
+                )}
+            </div>
             <Button
                 disabled={isPending}
                 type="submit"

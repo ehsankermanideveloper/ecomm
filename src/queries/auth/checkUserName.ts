@@ -1,3 +1,4 @@
+
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 type Props = {
@@ -14,11 +15,17 @@ type DataType = {
 
 // check user exist
 export const checkUser = async ({ emailOrPhoneNumber, lang = 'en' }: Props) => {
-    return await fetch(`${apiUrl}/auth/check-user?lang=${lang}`, {
+    const response = await fetch(`${apiUrl}/auth/check-user?lang=${lang}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             emailOrPhoneNumber,
         }),
-    }).then((r) => r.json())
+    })
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData?.snackbar?.message || 'Login failed')
+    }
+
+    return response.json()
 }

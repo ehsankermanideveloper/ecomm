@@ -28,11 +28,11 @@ interface SignInProps {}
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
 
-    const { param, setParam } = useQueryParams()
+    const { param } = useQueryParams()
 
     useEffect(() => {
         if (param('form') === FormType.welcome) {
-            router.push('/welcome')
+            router.push('/en/welcome')
         }
     }, [param])
 
@@ -46,10 +46,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                 return <GetVerificationCodeForm />
             case FormType.changePassword:
                 return <ChangePasswordForm />
-
             case FormType.captchaCode:
                 return <CaptchaCode />
-
             default:
                 return <GetNumberOrEmailForm />
         }

@@ -1,3 +1,4 @@
+
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 type Props = {
@@ -5,9 +6,17 @@ type Props = {
     password: string
 }
 
-export const changePassword = async (data: Props) =>
-    await fetch(`${apiUrl}/auth/change-password?lang=en`, {
+export const changePassword = async (data: Props) => {
+    const response = await fetch(`${apiUrl}/auth/change-password?lang=en`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-    }).then((r) => r.json())
+    })
+
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData?.snackbar?.message || 'Login failed')
+    }
+
+    return response.json()
+}

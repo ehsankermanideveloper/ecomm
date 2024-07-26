@@ -1,16 +1,14 @@
 'use client'
-import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
-import React, { Suspense } from 'react'
 import { Children } from '@/_types'
-import store from '@/redux/store'
-import { Provider } from 'react-redux'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { Suspense } from 'react'
 
+import StoreProvider from '@/app/StorProvider'
 import Modal from '@/components/modal'
 import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
 import ModalWriteReview from '@/components/modal__writeReview'
 import useLargeScreen from '@/hooks/useLargeScreen'
-import { AuthProvider } from '@/context/AuthContext'
 
 export default function AppProviders(props: Children) {
     const queryClient = new QueryClient()
@@ -18,25 +16,23 @@ export default function AppProviders(props: Children) {
 
     return (
         <Suspense>
-            <AuthProvider>
-                <Provider store={store}>
-                    <QueryClientProvider client={queryClient}>
-                        {props.children}
+            <StoreProvider>
+                <QueryClientProvider client={queryClient}>
+                    {props.children}
 
-                        <Modal
-                            modalName="share-social"
-                            component={<ModalShareLinkSocial />}
-                        />
-                        <Modal
-                            modalName="write-review"
-                            closeBack
-                            className="lg:max-w-xl"
-                            component={<ModalWriteReview />}
-                        />
-                        <ReactQueryDevtools initialIsOpen={false} />
-                    </QueryClientProvider>
-                </Provider>
-            </AuthProvider>
+                    <Modal
+                        modalName="share-social"
+                        component={<ModalShareLinkSocial />}
+                    />
+                    <Modal
+                        modalName="write-review"
+                        closeBack
+                        className="lg:max-w-xl"
+                        component={<ModalWriteReview />}
+                    />
+                    <ReactQueryDevtools initialIsOpen={false} />
+                </QueryClientProvider>
+            </StoreProvider>
         </Suspense>
     )
 }

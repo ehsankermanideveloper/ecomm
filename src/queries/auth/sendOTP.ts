@@ -1,3 +1,4 @@
+
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 type Props = {
@@ -7,9 +8,16 @@ type Props = {
 }
 
 // send OTP code for user
-export const sendOTP = async (data: Props) =>
-    await fetch(`${apiUrl}/auth/send-code?lang=en`, {
+export const sendOTP = async (data: Props) => {
+    const response = await fetch(`${apiUrl}/auth/send-code?lang=en`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-    }).then((r) => r.json())
+    })
+    if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData?.snackbar?.message || 'Login failed')
+    }
+
+    return await response.json()
+}

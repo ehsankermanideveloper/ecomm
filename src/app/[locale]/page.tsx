@@ -22,9 +22,11 @@ export default function IndexPage({ params: { locale } }: Props) {
 
     const t = useTranslations('IndexPage')
 
+    console.log({ t })
+
     return (
         <>
-            <Header mobile mobileMenu  />
+            <Header mobile mobileMenu />
             <SliderLanding />
             <BannersTop />
             <CarouselCategories />
