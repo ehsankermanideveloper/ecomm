@@ -1,7 +1,7 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/navigation'
 import { useEffect, type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 import CaptchaCode from './CaptchaCode'
@@ -32,7 +32,7 @@ const SignIn: FC<SignInProps> = ({}) => {
 
     useEffect(() => {
         if (param('form') === FormType.welcome) {
-            router.push('/en/welcome')
+            router.push('/welcome')
         }
     }, [param])
 
