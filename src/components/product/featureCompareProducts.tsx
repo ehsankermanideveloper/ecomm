@@ -64,16 +64,16 @@ const dataCompare = [
         ],
     },
     {
-        id: 'saving-4',
-        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
-        image: '/images/landing/saving-4.png',
+        id: 'saving-3',
+        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        image: '/images/landing/saving-3.png',
         retes: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
-        fromPrice: 1565,
-        toPrice: 1565,
+        discount: 35,
+        price: 1299,
         currency: '$',
-        favorite: true,
+        favorite: false,
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
         compare: [
             '6.1 in',
@@ -92,15 +92,10 @@ export default function FeatureCompareProducts() {
             <h3 className="text-[2rem] font-bold leading-[2.5] text-black">
                 Compare with similar items
             </h3>
-            <div
-                className="rounded-[1.25rem] bg-white p-4"
-                style={{
-                    boxShadow: '0px 4px 40px 0px #0000001A',
-                }}
-            >
-                <div className="w-full overflow-x-auto">
+            <div className="shadow-lg-light rounded-[1.25rem] bg-white p-4">
+                <div className="lg:scroll-0 w-full overflow-x-auto">
                     <div className="grid grid-cols-5">
-                        <div className="col-span-1 flex items-end">
+                        <div className="relative col-span-1 flex items-end">
                             <div
                                 className="w-full overflow-hidden rounded-s-2xl border-b-2 border-s-2 border-t-2"
                                 style={{ height }}
@@ -113,7 +108,7 @@ export default function FeatureCompareProducts() {
                                 ].map((item, index) => (
                                     <div
                                         key={`product-compare-feature-${index}`}
-                                        className={`flex h-[4.5rem] items-center px-3 text-sm font-medium text-black ${index % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                        className={`flex h-[4.5rem] items-center px-3 text-sm font-medium text-black ${index % 2 != 0 ? 'bg-bg-2' : ''}`}
                                     >
                                         {item}
                                     </div>
@@ -125,8 +120,9 @@ export default function FeatureCompareProducts() {
                             <Swiper
                                 scrollbar={{
                                     hide: false,
+                                    el: '#scrollbar-campare-prodcut',
                                 }}
-                                slidesPerView={2.75}
+                                slidesPerView={3.2}
                                 spaceBetween={0}
                                 modules={[Scrollbar]}
                             >
@@ -138,7 +134,7 @@ export default function FeatureCompareProducts() {
                                             <Card
                                                 {...data[index]}
                                                 locale={'en'}
-                                                className="h-auto w-52 px-2.5"
+                                                className="h-auto px-2.5"
                                             />
 
                                             <div
@@ -149,7 +145,7 @@ export default function FeatureCompareProducts() {
                                                     Array.isArray(i) ? (
                                                         <div
                                                             key={`product-compare-feature-${j}`}
-                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
                                                         >
                                                             {i.map((k) => (
                                                                 <p key={k}>
@@ -160,7 +156,7 @@ export default function FeatureCompareProducts() {
                                                     ) : (
                                                         <div
                                                             key={`product-compare-feature-${j}`}
-                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-[#F9FAFB]' : ''}`}
+                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
                                                         >
                                                             {i}
                                                         </div>
@@ -171,6 +167,11 @@ export default function FeatureCompareProducts() {
                                     </SwiperSlide>
                                 ))}
                             </Swiper>
+
+                            <div
+                                id="scrollbar-campare-prodcut"
+                                className="absolute bottom-0 end-4 start-0 z-10 h-0.5 overflow-hidden rounded-full"
+                            />
                         </div>
                     </div>
                 </div>

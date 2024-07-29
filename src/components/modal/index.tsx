@@ -27,8 +27,7 @@ export default function Modal({
     const url = useUrl()
 
     const handleClose = () => {
-        console.log('hello')
-        // if (typeof window !== undefined) window.history.pushState(null, '', url)
+        if (typeof window !== undefined) window.history.pushState(null, '', url)
     }
 
     useOnClickOutside(ref, handleClose)

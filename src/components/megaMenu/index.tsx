@@ -16,6 +16,7 @@ import * as React from 'react'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
 import ShowLocation from './ShowLocation'
+import useMegaCategories from '@/queries/useMegaCategories'
 
 // Types
 interface Category {
@@ -443,6 +444,8 @@ const ListItem = React.forwardRef<HTMLAnchorElement, ListItemProps>(
 ListItem.displayName = 'ListItem'
 
 export function MegaMenu() {
+    const categoryData = useMegaCategories()
+
     return (
         <div className="z-[21] w-full bg-[#F5F5F5] py-2">
             <div className="m-auto flex max-w-[1440px] flex-row items-center justify-between text-base">
@@ -453,7 +456,10 @@ export function MegaMenu() {
                                 <HambergerMenu className="h-6 w-6" /> Category
                             </NavigationMenuTrigger>
                             <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
-                                <ShowCategory {...data} />
+                                <ShowCategory
+                                    {...data}
+                                    children={categoryData.result}
+                                />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
                         {[

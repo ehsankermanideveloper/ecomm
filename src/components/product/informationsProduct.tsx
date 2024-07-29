@@ -55,11 +55,11 @@ const dataColors = {
 export default function InformationsProduct() {
     return (
         <div className="relative flex flex-1 flex-col gap-3">
-            <div className="rounded-xl bg-[#F0F7FE] px-4 py-2">
+            <div className="bg-bg-3 rounded-xl px-4 py-2">
                 <Breadcrumb data={breadcrumbData} />
             </div>
 
-            <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
+            <div className="bg-bg-3 overflow-hidden rounded-xl py-3">
                 <FeatureInfo />
 
                 {false && <FeatureProtection />}
@@ -93,6 +93,8 @@ export default function InformationsProduct() {
                 image="/images/product/banner.png"
                 url="#"
                 title-content="Choose your style"
+                className="h-auto"
+                classImage="h-auto"
             />
         </div>
     )

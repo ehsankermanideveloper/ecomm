@@ -22,7 +22,7 @@ export default function ButtonFavorite({
         <button
             type="button"
             className={cn(
-                'absolute end-2 top-2 z-10 aspect-square w-9 lg:w-12',
+                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3me]',
                 className
             )}
             {...rest}
@@ -37,7 +37,7 @@ export default function ButtonFavorite({
                 <Heart
                     color={status ? '#F02D3A' : '#292D32'}
                     variant={status ? 'Bold' : 'Outline'}
-                    className="aspect-square w-5 lg:w-6"
+                    className="aspect-square w-[1em] lg:w-[1.2em]"
                 />
             </div>
         </button>

@@ -16,11 +16,11 @@ type Props = {
 }
 export default function Banner(props: Props) {
     return (
-        <div className={cn('relative block flex-grow', props.className)}>
+        <div className={cn('relative block h-full flex-grow', props.className)}>
             <img
                 src={props.image}
                 alt=""
-                className={cn('w-full', props.classImage)}
+                className={cn('h-full w-full', props.classImage)}
             />
 
             <div

@@ -23,7 +23,7 @@ export default function ReviewCount({
             )}
         >
             <Star color="#FFC700" size={sizeStar ?? 16} /> {rate}
-            <span className="text-[#847379]">({number} Reviews)</span>
+            <span className="text-font-dark">({number} Reviews)</span>
         </div>
     )
 }

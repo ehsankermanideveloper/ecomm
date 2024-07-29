@@ -8,10 +8,7 @@ export default function CardSeller() {
     const largeScreen = useLargeScreen()
 
     return (
-        <div
-            className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6"
-            style={{ boxShadow: '0px 4px 30px 0px #0000001A' }}
-        >
+        <div className="shadow-sm-light mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6">
             <div className="flex items-center">
                 <div className="flex w-80 gap-1">
                     <Shop size="24" color="#000" variant="Outline" />
@@ -21,17 +18,19 @@ export default function CardSeller() {
                         </p>
                         <div className="flex items-center gap-2 text-xs">
                             <div className="flex gap-0.5">
-                                <span className="text-[#52C96C]">100%</span>
-                                <span className="text-[#847379]">
+                                <span className="text-font-essential">
+                                    100%
+                                </span>
+                                <span className="text-font-dark">
                                     Satisfaction
                                 </span>
                             </div>
-                            <div className="h-4 border-s border-[#847379]" />
+                            <div className="border-border-dark h-4 border-s" />
                             <div className="flex gap-0.5">
-                                <span className="text-[#52C96C]">
+                                <span className="text-font-essential">
                                     Excellent
                                 </span>
-                                <span className="text-[#847379]">
+                                <span className="text-font-dark">
                                     Performance
                                 </span>
                             </div>
@@ -58,11 +57,11 @@ export default function CardSeller() {
                         breakage and corrosion insurance
                     </div>
                 </div>
-                <div className="ms-auto flex w-48 items-center gap-2 text-xs text-[#181818]">
+                <div className="text-font-dark2 ms-auto flex w-48 items-center gap-2 text-xs">
                     <TruckFast size="24" variant="Outline" />
                     <span>Send E-Comme</span>
                 </div>
-                <div className="flex w-48 items-center justify-center gap-1 text-xs text-[#181818]">
+                <div className="text-font-dark2 flex w-48 items-center justify-center gap-1 text-xs">
                     <svg
                         width="24"
                         height="24"

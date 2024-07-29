@@ -1,0 +1,239 @@
+{
+
+    "users": [
+        {
+            "firstName": "",
+            "lastName": "",
+            "password": "",
+            "birthDate": "",
+            "phone": "",
+            "email": "",
+            "verifiedEmail": false,
+            "status": 1 | 2
+        }
+    ],
+
+    "addresses": [
+        {
+            "userId": "",
+            "countryId": "",
+            "stateId": "",
+            "cityId": "",
+            "postalAddress": "",
+            "postalCode": "",
+            "location": { "latitude": 0, "longitude": 0 },
+            "isActive": true
+        }
+    ],
+
+    "brandCategory": [
+        {
+            "brandId": "",
+            "categoryId": ""
+        }
+    ],
+
+    "brands": [
+        {
+            "name": "",
+            "title": "",
+            "description": "",
+            "code": 0,
+            "status": 1 | SUSPENDED,
+            "authorId": ""
+        }
+    ],
+
+    "Business": [
+        {
+            "name": "",
+            "ownerId": "",
+            "status": 1 | SUSPENDED
+        }
+    ],
+
+    "categoreis": [
+        {
+            "name": "",
+            "slug": "",
+            "productTitlePattern": "",
+            "description": "",
+            "isActive": true,
+            "priority": 1,
+            "parentId": "",
+            "authorId": ""
+        }
+    ],
+
+    "cities": [
+        {
+            "name": "",
+            "stateId": "",
+            "tz": "",
+            "isActive": true
+        }
+    ],
+
+    "codes": [
+        {
+            "phone": "",
+            "email": "",
+            "verified": false,
+            "code": ""
+        }
+    ],
+
+    "countries": [
+        {
+            "name": "",
+            "phoneCode": "",
+            "isActive": true
+        }
+    ],
+
+    "fields": [
+        {
+            "name": "",
+            "fieldName": "",
+            "type": "select | buttonSelect | list | checkbox | color | text | intNumber | realNumber | image | radio",
+            "affectPrice": false,
+            "isActive": true,
+            "required": true,
+            "categoryId": ""
+        }
+    ],
+
+    "fieldOption": [
+        {
+            "name": "",
+            "value": "",
+            "fieldId": "",
+            "priority": 1,
+            "extra": {}
+        }
+    ],
+
+    "files": [
+        {
+            "mimeType": "",
+            "size": 100,
+            "link": "",
+            "storageType": "S3",
+            "storageKey": "",
+            "type": "IMAGE | VIDEO | PDF",
+            "authorId": "",
+            "isPublic": true,
+            "description": ""
+        }
+    ],
+
+    "permissions": [
+        {
+            "permission": ""
+        }
+    ],
+
+    "productGallery": [
+        {
+            "productId": "",
+            "fileId": "",
+            "priority": 0
+        }
+    ]
+
+    "productInstance": [
+        {
+            "productId": "",
+            "categoryId": "",
+            "brandId": "",
+            "storeId": "",
+            "title": "",
+            "name": "",
+            "slug": "",
+            "uniqueSlug": "",
+            "amount": "",
+            "price": "",
+            "priceUpdatedAt": "",
+            "keywords": "",
+            "instanceKey": "",
+            "description": {
+                "html": ""
+            },
+            "status": 1 | SUSPENDED
+        }
+    ],
+
+    "productInstanceField": [
+        {
+            "productId": "",
+            "productInstanceId": "",
+            "fieldId": "",
+            "optionId": "",
+            "value": "",
+            "type": "select | buttonSelect | list | checkbox | color | text | intNumber | realNumber | image | radio"
+        }
+    ]
+    
+    "products": [
+        {
+            "name": "",
+            "nameSearch": "",
+            "keywords": "",
+            "modelName": "",
+            "description": { "html": "" },
+            "countInstances": 0,
+            "categoryId": "",
+            "brandId": "",
+            "authorId": "",
+            "status": 1 | SUSPENDED
+        }
+    ],
+
+    "roles": [
+        {
+            "name": ""
+        }
+    ],
+
+    "rolePermission": [
+        {
+            "roleId": "",
+            "permissionId": ""
+        }
+    ],
+
+    "sessionEntity": [
+        {
+            "device": {},
+            "token": "",
+            "expiredTime": "",
+            "logedOut": false,
+            "userId": ""
+        }
+    ],
+
+    "states": [
+        {
+            "name": "",
+            "countryId": "",
+            "isActive": true,
+            "location": { "latitude": 0, "longitude": 0 },
+        }
+    ],
+
+    "stores": [
+        {
+            "name": "",
+            "ownerId": "",
+            "businessId": "",
+            "slug": "",
+            "description": { "html": "" },
+            "publicLinks": {
+                "website": "",
+                "instagram": "",
+                "whatapp": ""
+            },
+            "code": ""
+        }
+    ]
+}

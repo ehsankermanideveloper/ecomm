@@ -14,10 +14,7 @@ export default function FeatureInfo() {
 
             <ButtonModal
                 activeModal="share-social"
-                className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white lg:w-12"
-                style={{
-                    boxShadow: '0px 4px 24px 0px #0000001A',
-                }}
+                className="shadow-sm-light absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white lg:w-12"
             >
                 <Share className="aspect-square w-5 text-black lg:w-6" />
             </ButtonModal>

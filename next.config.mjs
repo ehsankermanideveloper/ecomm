@@ -11,6 +11,14 @@ const withPWAConfig = withPWA({
 })
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const nextConfig = {
+    images: {
+        remotePatterns: [
+            {
+                hostname: 'https://ecomm-api.liara.run',
+            },
+        ],
+    },
+}
 
 export default withNextIntl(withPWAConfig(nextConfig))

@@ -66,14 +66,14 @@ export default function AllReviews() {
                     <button
                         type="button"
                         key={`product-review-tag-${index}`}
-                        className="rounded-lg border border-[#CDCFD2] bg-white px-3 py-2 text-sm capitalize"
+                        className="border-border-primary rounded-lg border bg-white px-3 py-2 text-sm capitalize"
                     >
                         {item.name} ({item.review})
                     </button>
                 ))}
             </div>
 
-            <hr className="mt-10 border-t-2 border-[#CDCFD2]" />
+            <hr className="border-border-primary mt-10 border-t-2" />
 
             <div className="mt-10 columns-2 gap-5 space-y-5">
                 {dataAllReviews.map(

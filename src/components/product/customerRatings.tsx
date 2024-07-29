@@ -38,13 +38,13 @@ export default function CustomerRatings() {
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                         <ButtonModal
                             activeModal="write-review"
-                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white lg:ms-0"
+                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary bg-primary text-white lg:ms-0"
                         >
                             Write a review
                         </ButtonModal>
 
                         <button
-                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#CDCFD2] text-[#3E5D66]"
+                            className="border-border-primary text-font-gray flex h-10 w-32 items-center justify-center rounded-lg border"
                             onClick={handleViewAll}
                         >
                             View all reviews

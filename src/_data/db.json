@@ -1,0 +1,281 @@
+{
+    "addresses": [
+        {
+            "userId": "",
+            "countryId": "",
+            "stateId": "",
+            "cityId": "",
+            "postalAddress": "",
+            "postalCode": "",
+            "location": {
+                "latitude": 0,
+                "longitude": 0
+            },
+            "isActive": true
+        }
+    ],
+
+    "brandCategory": [
+        {
+            "brandId": "",
+            "categoryId": ""
+        }
+    ],
+
+    "brands": [
+        {
+            "id": "e463",
+            "name": "brand1",
+            "title": "Brand 1",
+            "description": "Best Brand all world!",
+            "code": 0,
+            "status": true,
+            "authorId": "4626"
+        }
+    ],
+
+    "business": [
+        {
+            "name": "",
+            "ownerId": "",
+            "status": false
+        }
+    ],
+
+    "categoreis": [
+        {
+            "name": "",
+            "slug": "",
+            "productTitlePattern": "",
+            "description": "",
+            "isActive": true,
+            "priority": 1,
+            "parentId": "",
+            "authorId": ""
+        }
+    ],
+
+    "cities": [
+        {
+            "name": "",
+            "stateId": "",
+            "tz": "",
+            "isActive": true
+        }
+    ],
+
+    "codes": [
+        {
+            "phone": "",
+            "email": "",
+            "verified": false,
+            "code": ""
+        }
+    ],
+
+    "countries": [
+        {
+            "name": "",
+            "phoneCode": "",
+            "isActive": true
+        }
+    ],
+
+    "fields": [
+        {
+            "name": "",
+            "fieldName": "",
+            "type": "",
+            "affectPrice": false,
+            "isActive": true,
+            "required": true,
+            "categoryId": ""
+        }
+    ],
+
+    "fieldOption": [
+        {
+            "name": "",
+            "value": "",
+            "fieldId": "",
+            "priority": 1,
+            "extra": {}
+        }
+    ],
+
+    "files": [
+        {
+            "mimeType": "",
+            "size": 100,
+            "link": "",
+            "storageType": "S3",
+            "storageKey": "",
+            "type": "IMAGE | VIDEO | PDF",
+            "authorId": "",
+            "isPublic": true,
+            "description": ""
+        }
+    ],
+
+    "permissions": [
+        {
+            "permission": ""
+        }
+    ],
+
+    "productGallery": [
+        {
+            "productId": "230b",
+            "fileId": "/images/product/product-1.png",
+            "priority": 0
+        },
+        {
+            "productId": "230b",
+            "fileId": "/images/product/product-2.png",
+            "priority": 1
+        },
+        {
+            "productId": "230b",
+            "fileId": "/images/product/product-3.png",
+            "priority": 2
+        },
+        {
+            "productId": "230b",
+            "fileId": "/images/product/product-4.png",
+            "priority": 3
+        },
+        {
+            "productId": "230b",
+            "fileId": "/images/product/product-5.png",
+            "priority": 4
+        }
+    ],
+
+    "productInstance": [
+        {
+            "productId": "",
+            "categoryId": "",
+            "brandId": "",
+            "storeId": "",
+            "title": "",
+            "name": "",
+            "slug": "",
+            "uniqueSlug": "",
+            "amount": "",
+            "price": "",
+            "priceUpdatedAt": "",
+            "keywords": "",
+            "instanceKey": "",
+            "description": {
+                "html": ""
+            },
+            "status": 1
+        }
+    ],
+
+    "productInstanceField": [
+        {
+            "productId": "",
+            "productInstanceId": "",
+            "fieldId": "",
+            "optionId": "",
+            "value": "",
+            "type": "select | buttonSelect | list | checkbox | color | text | intNumber | realNumber | image | radio"
+        }
+    ],
+
+    "products": [
+        {
+            "id": "230b",
+            "name": "Test",
+            "nameSearch": "test",
+            "keywords": "test",
+            "modelName": "model1",
+            "description": {
+                "html": "<p>test product.</p>"
+            },
+            "countInstances": 1,
+            "categoryId": "test",
+            "brandId": "e463",
+            "userId": "4626",
+            "status": true
+        },
+        {
+            "id": "1ae4",
+            "name": "Test2",
+            "nameSearch": "test2",
+            "keywords": "test2",
+            "modelName": "model2",
+            "description": {
+                "html": "<p>test2 product.</p>"
+            },
+            "countInstances": 1,
+            "categoryId": "test",
+            "brandId": "e463",
+            "userId": "4626",
+            "status": true
+        }
+    ],
+
+    "users": [
+        {
+            "id": "4626",
+            "firstName": "username1",
+            "lastName": "lastname1",
+            "password": "123456",
+            "birthDate": "",
+            "phone": "",
+            "email": "user1@gmail.com",
+            "verifiedEmail": true,
+            "status": true
+        }
+    ],
+
+    "roles": [
+        {
+            "name": ""
+        }
+    ],
+
+    "rolePermission": [
+        {
+            "roleId": "",
+            "permissionId": ""
+        }
+    ],
+
+    "sessionEntity": [
+        {
+            "device": {},
+            "token": "",
+            "expiredTime": "",
+            "logedOut": false,
+            "userId": ""
+        }
+    ],
+
+    "states": [
+        {
+            "name": "",
+            "countryId": "",
+            "isActive": true,
+            "location": ""
+        }
+    ],
+
+    "stores": [
+        {
+            "name": "",
+            "ownerId": "",
+            "businessId": "",
+            "slug": "",
+            "description": { "html": "" },
+            "publicLinks": {
+                "website": "",
+                "instagram": "",
+                "whatapp": ""
+            },
+            "code": ""
+        }
+    ]
+}

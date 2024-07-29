@@ -9,12 +9,7 @@ const dataPlan = [
 
 export default function FeatureProtection() {
     return (
-        <div
-            className="flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 lg:m-6"
-            style={{
-                boxShadow: '0px 4px 40px 0px #0000001A',
-            }}
-        >
+        <div className="shadow-lg-light flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 lg:m-6">
             <div>
                 <Shield size={32} />
             </div>

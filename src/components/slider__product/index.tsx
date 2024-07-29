@@ -6,8 +6,21 @@ import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
 import data from './data'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import Base64File from '../base64file'
 
-export default function SliderProduct() {
+type Props = {
+    galleries: {
+        id: string
+        priority: number
+        file: {
+            mimeType: 'image/jpeg'
+            link: string
+            type: 'IMAGE' | 'VIDEO'
+        }
+    }[]
+}
+
+export default function SliderProduct({ galleries }: Props) {
     const largeScreen = useLargeScreen()
 
     const [slide, setSlide] = useState(0)
@@ -18,20 +31,18 @@ export default function SliderProduct() {
             <div className="flex items-center gap-5">
                 {/* image pagination : show on desktop  */}
                 <div className="relative hidden flex-col gap-5 lg:flex">
-                    {data.map(
-                        (item, index) =>
+                    {galleries.map(
+                        ({ priority, file }, index) =>
                             index < 3 && (
                                 <button
                                     type="button"
                                     key={`product-mini-slide-${index}`}
                                     className="relative aspect-square w-32 overflow-hidden rounded-2xl border"
-                                    onClick={() => setSlide(index)}
+                                    onClick={() => {
+                                        setSlide(index)
+                                    }}
                                 >
-                                    <img
-                                        src={item}
-                                        alt=""
-                                        className="h-full w-full"
-                                    />
+                                    <Base64File {...file} />
                                 </button>
                             )
                     )}
@@ -40,7 +51,7 @@ export default function SliderProduct() {
                         activeModal="product-gallery"
                         className="relative aspect-square w-32 overflow-hidden rounded-2xl border"
                     >
-                        <img src={data[3]} alt="" className="h-full w-full" />
+                        <Base64File {...galleries[3].file} />
 
                         <div className="absolute inset-0 z-10 flex h-full w-full items-center justify-center bg-black/40 text-3xl font-bold text-white">
                             +{data.length - 4}
@@ -49,7 +60,7 @@ export default function SliderProduct() {
                 </div>
 
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
-                    <img src={data[slide]} alt="" className="h-full w-full" />
+                    <Base64File {...galleries[slide].file} />
 
                     <button
                         type="button"
@@ -63,6 +74,7 @@ export default function SliderProduct() {
                             Change Model
                         </span>
                     </button>
+
                     <button
                         type="button"
                         className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black shadow"
@@ -72,7 +84,7 @@ export default function SliderProduct() {
 
                     {/* bullet : show on mobile  */}
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
-                        {data.map((item, index) => (
+                        {galleries.map((item, index) => (
                             <button
                                 key={`product-bullet-${index}`}
                                 type="button"

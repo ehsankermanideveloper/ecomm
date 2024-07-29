@@ -1,4 +1,3 @@
-'use client'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
@@ -19,7 +18,7 @@ import InformationsProduct from '@/components/product/informationsProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
-import useLargeScreen from '@/hooks/useLargeScreen'
+import useGetProduct from '@/queries/useGetProduct'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { Link } from '@/navigation'
 
@@ -33,14 +32,22 @@ const dataColors = {
     ],
 }
 
-export default function ProductPage() {
-    const largeScreen = useLargeScreen()
+type Props = {
+    id: string
+    slug: string
+}
+
+export default function ProductPage({ id, slug }: Props) {
+    const { result, success } = useGetProduct(id, slug)
+
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    <SliderProduct />
+                    {result && (
+                        <SliderProduct galleries={result?.product?.galleries} />
+                    )}
 
                     <AboutProduct />
 

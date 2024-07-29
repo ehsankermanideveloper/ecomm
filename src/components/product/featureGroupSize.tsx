@@ -29,13 +29,8 @@ export default function FeatureGroupSize({ title, data }: Props) {
                 {data.map((item, index) => (
                     <button
                         key={`product-size-${index}`}
-                        className={`flex flex-col items-center rounded-lg border-2 px-10 py-2 ${item.status ? 'border-white bg-white' : 'pointer-events-none border-[#CDCFD2] text-[#CDCFD2]'}`}
+                        className={`flex flex-col items-center rounded-lg border-2 px-10 py-2 ${item.status ? 'shadow-lg-light border-white bg-white' : 'border-border-primary text-font-unSelect pointer-events-none'}`}
                         onClick={() => setSize(index)}
-                        style={{
-                            boxShadow: item.status
-                                ? '0px 4px 40px 0px #0000001A'
-                                : 'none',
-                        }}
                     >
                         {item.name}
                         <span>
