@@ -23,28 +23,26 @@ const Header: FC<indexProps> = ({
 
     return (
         <>
-            <StoreProvider>
-                <div
-                    className={cn(
-                        'hidden w-full flex-col bg-white',
-                        lg && 'lg:flex'
-                    )}
-                >
-                    <HeadUp />
-                    <MegaMenu />
+            <div
+                className={cn(
+                    'hidden w-full flex-col bg-white',
+                    lg && 'lg:flex'
+                )}
+            >
+                <HeadUp />
+                <MegaMenu />
+            </div>
+            <div
+                className={cn(
+                    'hidden w-full flex-col gap-4 bg-white py-4',
+                    mobile && 'flex lg:hidden'
+                )}
+            >
+                <div className="w-full px-4 pt-2">
+                    <SearchInput className="m-auto" />
                 </div>
-                <div
-                    className={cn(
-                        'hidden w-full flex-col gap-4 bg-white py-4',
-                        mobile && 'flex lg:hidden'
-                    )}
-                >
-                    <div className="w-full px-4 pt-2">
-                        <SearchInput className="m-auto" />
-                    </div>
-                    {mobileMenu && <MobileMenu />}
-                </div>
-            </StoreProvider>
+                {mobileMenu && <MobileMenu />}
+            </div>
         </>
     )
 }

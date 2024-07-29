@@ -26,7 +26,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     const type = param('type')
     const router = useRouter()
     const [timeLeft, setTimeLeft] = useState<number>(120)
-    const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+ 
 
     const {
         handleSubmit,
@@ -86,11 +86,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             setError('code', { message: error.message, type: 'manual' })
     }, [isSuccess, isError, data])
 
-    useEffect(() => {
-        if (inputRefs.current[0]) {
-            inputRefs.current[0].focus()
-        }
-    }, [])
+   
 
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
@@ -127,13 +123,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                 <OtpInput
                     value={otp}
                     onChange={setOtp}
+                    shouldAutoFocus
                     numInputs={6}
                     renderSeparator={<span className="w-2"></span>}
                     inputType="number"
                     renderInput={(props, index) => (
                         <input
                             {...props}
-                            ref={(el) => (inputRefs.current[index] = el)}
+                           
                             className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
                                 otp?.length === 6
                                     ? isError
