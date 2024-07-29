@@ -52,14 +52,17 @@ const dataColors = {
     ],
 }
 
-export default function InformationsProduct() {
+type Props = {
+    result?: any
+}
+export default function InformationsProduct({ result }: Props) {
     return (
         <div className="relative flex flex-1 flex-col gap-3">
-            <div className="bg-bg-3 rounded-xl px-4 py-2">
+            <div className="rounded-xl bg-bg-3 px-4 py-2">
                 <Breadcrumb data={breadcrumbData} />
             </div>
 
-            <div className="bg-bg-3 overflow-hidden rounded-xl py-3">
+            <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
                 <FeatureInfo />
 
                 {false && <FeatureProtection />}

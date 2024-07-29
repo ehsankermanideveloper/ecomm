@@ -1,6 +1,6 @@
 'use client'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ButtonModal from '../button__modal'
 import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
@@ -24,7 +24,21 @@ export default function SliderProduct({ galleries }: Props) {
     const largeScreen = useLargeScreen()
 
     const [slide, setSlide] = useState(0)
-    const [slideMore, setSlideMore] = useState(false)
+
+    const [arrayData, setArrayData] = useState([])
+
+    useEffect(() => {
+        galleries.forEach((item) => {
+            fetch(item.file.link)
+                .then((r) => r.text())
+                .then((res) => {
+                    setArrayData((v) => [...v, res])
+                })
+                .catch((error) => {
+                    console.error('Error fetching the image:', error)
+                })
+        })
+    }, [arrayData.length <= galleries.length])
 
     return (
         <>
@@ -59,9 +73,11 @@ export default function SliderProduct({ galleries }: Props) {
                     </ButtonModal>
                 </div>
 
+                {/* SLIDE IMAGE */}
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
                     <Base64File {...galleries[slide].file} />
 
+                    {/* change model button */}
                     <button
                         type="button"
                         className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black shadow"
@@ -75,6 +91,7 @@ export default function SliderProduct({ galleries }: Props) {
                         </span>
                     </button>
 
+                    {/* 3D button */}
                     <button
                         type="button"
                         className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black shadow"
@@ -100,7 +117,12 @@ export default function SliderProduct({ galleries }: Props) {
                 modalName="product-gallery"
                 closeBack
                 className="lg:max-w-2xl"
-                component={<ModalProductGallery />}
+                component={
+                    <ModalProductGallery
+                        galleries={galleries}
+                        data={arrayData}
+                    />
+                }
             />
         </>
     )

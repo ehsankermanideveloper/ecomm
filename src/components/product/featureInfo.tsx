@@ -7,14 +7,18 @@ import FeatureInfoIsNotProduct from './featureInfo-isNotProduct'
 import { Share } from 'iconsax-react'
 import ButtonModal from '../button__modal'
 
-export default function FeatureInfo() {
+type Props = {
+    instance?: any
+}
+
+export default function FeatureInfo({ instance }: Props) {
     return (
         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
             <Favorite className="end-4" />
 
             <ButtonModal
                 activeModal="share-social"
-                className="shadow-sm-light absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white lg:w-12"
+                className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"
             >
                 <Share className="aspect-square w-5 text-black lg:w-6" />
             </ButtonModal>

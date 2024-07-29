@@ -1,4 +1,3 @@
-import React from 'react'
 import {
     Accordion,
     AccordionContent,
@@ -30,7 +29,11 @@ const dataSpecification = [
     { name: 'Material', value: 'Jersey' },
 ]
 
-export default function AboutProduct() {
+type Props = {
+    result?: any
+}
+
+export default function AboutProduct({ result }: Props) {
     return (
         <>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
@@ -47,14 +50,11 @@ export default function AboutProduct() {
                         Description
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
-                        <p>New Arrival</p>
-                        <p>
-                            Loose-fit romper in textured jersey. Collar, buttons
-                            at front, and patch chest pockets. Gently dropped
-                            shoulders, elbow-length sleeves, and an elasticized
-                            seam at waist with removable tie belt.
-                        </p>
-                        <p>Article number:1236278001</p>
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: result?.product?.description?.html,
+                            }}
+                        />
                     </AccordionContent>
                 </AccordionItem>
 
@@ -64,17 +64,21 @@ export default function AboutProduct() {
                     </AccordionTrigger>
                     <AccordionContent>
                         <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                            {dataSpecification.map((item, index) => (
-                                <li
-                                    className="capitalize"
-                                    key={`specification-item-${index}`}
-                                >
-                                    <span className="font-semibold">
-                                        {item.name}:
-                                    </span>
-                                    <span>{item.value}</span>
-                                </li>
-                            ))}
+                            {result?.suggestedInstance?.fieldsValue.map(
+                                (item: any, index: number) => (
+                                    <li
+                                        className="capitalize"
+                                        key={`specification-item-${index}`}
+                                    >
+                                        <span className="font-semibold">
+                                            {item.field.name}:
+                                        </span>
+                                        <span className="ms-1">
+                                            {item.value}
+                                        </span>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </AccordionContent>
                 </AccordionItem>

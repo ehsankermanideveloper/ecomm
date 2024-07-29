@@ -1,7 +1,7 @@
 export default [
     {
-        id: 'skincare-1',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-1.png',
         rates: 4.9,
         reviews: 107,
@@ -13,8 +13,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'skincare-2',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-2.png',
         rates: 4.9,
         reviews: 107,
@@ -26,8 +26,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'skincare-3',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-3.png',
         rates: 4.9,
         reviews: 107,
@@ -39,8 +39,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'skincare-4',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-4.png',
         rates: 4.9,
         reviews: 107,
@@ -52,8 +52,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'skincare-5',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-2.png',
         rates: 4.9,
         reviews: 107,
@@ -65,8 +65,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'skincare-6',
-        title: 'Berand Skin care for better and smooth skin and ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-1.png',
         rates: 4.9,
         reviews: 107,

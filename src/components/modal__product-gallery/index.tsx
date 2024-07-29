@@ -1,11 +1,23 @@
 'use client'
-import React from 'react'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import Base64File from '../base64file'
 import CarouselNavigationButton from '../carousel/NavigationButton'
-import data from '@/components/slider__product/data'
 
-export default function ModalProductGallery() {
+type Props = {
+    data?: string[]
+    galleries?: {
+        id: string
+        priority: number
+        file: {
+            mimeType: 'image/jpeg'
+            link: string
+            type: 'IMAGE' | 'VIDEO'
+        }
+    }[]
+}
+
+export default function ModalProductGallery({ galleries, data }: Props) {
     return (
         <div className="relative flex h-dvh flex-col lg:h-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
@@ -25,15 +37,20 @@ export default function ModalProductGallery() {
                     }}
                     pagination={{
                         el: '#product-gallery',
-                        renderBullet(index, className) {
-                            return `<div class="swiper-pagination-bullet" style="border:1px solid #CDCFD2; background-image:url(${data[index]}); background-size:cover; background-position:center center; background-repeat: no-repeat;"></div>`
+                        renderBullet: (index, className) => {
+                            let url = ''
+                            const mimeType = galleries[index].file.mimeType
+
+                            url = `data:${mimeType};base64,${data[index]}`
+
+                            return `<div class="swiper-pagination-bullet" style="border:1px solid #CDCFD2; background-image:url(${url}); background-size:cover; background-position:center center; background-repeat: no-repeat;"></div>`
                         },
                         clickable: true,
                     }}
                 >
-                    {data.map((item, index) => (
+                    {galleries.map(({ priority, file }, index) => (
                         <SwiperSlide key={`modal-product-slide-${index}`}>
-                            <img src={item} alt="" className="h-full w-full" />
+                            <Base64File {...file} />
                         </SwiperSlide>
                     ))}
                 </Swiper>
@@ -50,7 +67,7 @@ export default function ModalProductGallery() {
                     id="product-gallery"
                     className="mb-6 flex"
                     style={{
-                        width: data.length * 112,
+                        width: galleries.length * 112,
                     }}
                 />
             </div>

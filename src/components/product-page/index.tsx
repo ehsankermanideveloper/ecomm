@@ -49,14 +49,14 @@ export default function ProductPage({ id, slug }: Props) {
                         <SliderProduct galleries={result?.product?.galleries} />
                     )}
 
-                    <AboutProduct />
+                    <AboutProduct result={result} />
 
                     <Sellers />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct />
+                <InformationsProduct result={result} />
             </ContainerPrimary>
 
             {/* suggestion */}
