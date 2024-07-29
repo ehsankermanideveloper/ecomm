@@ -1,4 +1,4 @@
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import { changePassword } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
@@ -91,6 +91,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             </div>
 
             <InputWithActionButton
+                autoFocus
                 placeholder="Enter your password"
                 type="password"
                 button={<Eye className="cursor-pointer" />}

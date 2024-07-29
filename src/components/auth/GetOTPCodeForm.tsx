@@ -1,11 +1,11 @@
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import { typeOfAction, verifyOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, useState, useRef, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
@@ -26,6 +26,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     const type = param('type')
     const router = useRouter()
     const [timeLeft, setTimeLeft] = useState<number>(120)
+    const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
     const {
         handleSubmit,
@@ -85,6 +86,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             setError('code', { message: error.message, type: 'manual' })
     }, [isSuccess, isError, data])
 
+    useEffect(() => {
+        if (inputRefs.current[0]) {
+            inputRefs.current[0].focus()
+        }
+    }, [])
+
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
         const seconds = time % 60
@@ -98,7 +105,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
         >
             <span className="text-3xl font-bold">Enter verification code</span>
             <span className="text-lg font-normal text-[#4B737E]">
-                Please enter the 6-digital verification code we sent to{' '}
+                Please enter the 6-digit verification code we sent to{' '}
                 <strong className="text-black">
                     {param('emailOrPhoneNumber')}
                 </strong>
@@ -123,9 +130,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                     numInputs={6}
                     renderSeparator={<span className="w-2"></span>}
                     inputType="number"
-                    renderInput={(props) => (
+                    renderInput={(props, index) => (
                         <input
                             {...props}
+                            ref={(el) => (inputRefs.current[index] = el)}
                             className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
                                 otp?.length === 6
                                     ? isError

@@ -14,7 +14,6 @@ interface CategoryPageProps {
 const ProductListPage: FC<CategoryPageProps> = ({
     params,
 }: CategoryPageProps) => {
-    console.log({ params })
 
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },

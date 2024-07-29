@@ -7,7 +7,6 @@ type CartProps = {
 }
 
 export default function Cart(props: CartProps) {
-    console.log(props)
     const { locale } = props?.params
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-20">

@@ -1,5 +1,5 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'

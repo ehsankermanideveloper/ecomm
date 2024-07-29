@@ -21,10 +21,7 @@ import {
 import { Link } from '@/navigation'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import {
-    login,
     logout,
-    setUser,
-    refreshToken,
     selectAuth,
     getUser,
 } from '@/redux/auth/authSlice'
@@ -33,14 +30,10 @@ interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
-    const { user, status, error, accessToken } = useAppSelector(selectAuth)
+    const { user } = useAppSelector(selectAuth)
     const handleLogout = () => {
         dispatch(logout())
     }
-
-    useEffect(() => {
-        console.log({ user, accessToken })
-    }, [user])
 
     useEffect(() => {
         dispatch(getUser())

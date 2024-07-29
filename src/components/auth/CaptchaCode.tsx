@@ -7,7 +7,7 @@ import { Button } from '../ui/button'
 import { v4 as uuidv4 } from 'uuid'
 import Captcha from '../captcha'
 import { InputWithActionButton } from '../form/InputWithActionButton'
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import { useMutation } from '@tanstack/react-query'
 import { sendOTP } from '@/queries/auth'
 
@@ -78,6 +78,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    autoFocus
                     placeholder="----"
                     label="Enter Captcha Code"
                     {...register('captchaCode')}

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, type FC } from 'react'
+import { useEffect, useRef, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/InputWithActionButton'
@@ -7,7 +7,7 @@ import { Button } from '../ui/button'
 import { cn } from '@/lib/utils'
 import { useMutation } from '@tanstack/react-query'
 import { checkUser } from '@/queries/auth'
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -86,6 +86,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 <InputWithActionButton
                     placeholder="saeedkhalilabadi@gmail.com"
                     label="Email or Phone number"
+                    autoFocus
                     {...register('emailOrPhoneNumber', {
                         validate: validateInput,
                     })}

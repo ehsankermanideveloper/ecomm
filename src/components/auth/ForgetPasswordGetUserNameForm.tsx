@@ -3,7 +3,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
 import { FormType } from '.'
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import { useMutation } from '@tanstack/react-query'
 import { checkUser, typeOfAction } from '@/queries/auth'
 
@@ -72,6 +72,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    autoFocus
                     placeholder="saeedkhalilabadi@gmail.com"
                     label="Email or Phone number"
                     {...register('emailOrPhoneNumber', {

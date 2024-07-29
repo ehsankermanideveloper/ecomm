@@ -1,4 +1,4 @@
-import useQueryParams from '@/hooks/useQueryParama'
+import useQueryParams from '@/hooks/useQueryParams'
 import { loginByPassword } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
@@ -69,6 +69,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
 
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    autoFocus
                     placeholder="Enter your password"
                     type="password"
                     button={<Eye className="cursor-pointer" />}
