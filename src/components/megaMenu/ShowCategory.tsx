@@ -1,6 +1,6 @@
 import { useEffect, useState, type FC } from 'react'
 import ShowSubCategory, { SubCategoryItem } from './ShowSubCategory'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
 import CategoryContent from './CategoryContent'
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import Star from '../icons/star'
 import { InfoCircle } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import ReadMore from '../readMore'
 
 type Props = {

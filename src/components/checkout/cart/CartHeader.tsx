@@ -13,7 +13,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '@/components/ui/navigation-right-menu'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 interface CartHeaderProps {}
 

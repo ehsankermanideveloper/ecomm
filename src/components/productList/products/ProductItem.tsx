@@ -1,7 +1,7 @@
 import type { FC } from 'react'
 import { Product } from '..'
 import Favorite from '@/components/button__favorite'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
 
 import { Star1, TruckFast } from 'iconsax-react'

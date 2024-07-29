@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import { Copy } from 'iconsax-react'
 import React from 'react'
 

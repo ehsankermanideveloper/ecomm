@@ -1,5 +1,5 @@
 import { Location } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import type { FC } from 'react'
 import Modal from '../modal'
 import SelectLocation from '../selectLocation'
