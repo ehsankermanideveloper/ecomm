@@ -7,7 +7,7 @@ import FeatureSize from './featureSize'
 import FeatureGroupSize from './featureGroupSize'
 import FeatureColors from './featureColors'
 import { Profile2User, ShieldTick } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import Banner from '../banner'
 
 const breadcrumbData = [

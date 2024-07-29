@@ -1,23 +1,65 @@
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/InputWithActionButton'
 import { Button } from '../ui/button'
 import { FormType } from '.'
+import useQueryParams from '@/hooks/useQueryParams'
+import { useMutation } from '@tanstack/react-query'
+import { checkUser, typeOfAction } from '@/queries/auth'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
-    setDisplayForm: (value: FormType) => void
 }
 interface IFormInput {
-    userName: string
+    emailOrPhoneNumber: string
 }
 
 const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
-    setDisplayForm,
     className,
 }) => {
-    const { register, handleSubmit } = useForm<IFormInput>()
-    const onSubmit: SubmitHandler<IFormInput> = (data) => console.log(data)
+    const {
+        register,
+        handleSubmit,
+        getValues,
+        setError,
+        formState: { errors },
+    } = useForm<IFormInput>()
+    const { param, setParam } = useQueryParams()
+
+    const { data, error, isSuccess, isPending, mutate } = useMutation({
+        mutationFn: checkUser,
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+    }
+
+    useEffect(() => {
+        if (isSuccess && data?.result?.available === true) {
+            setParam([
+                {
+                    name: 'emailOrPhoneNumber',
+                    value: getValues('emailOrPhoneNumber'),
+                },
+                { name: 'form', value: FormType.captchaCode },
+                { name: 'type', value: typeOfAction.FORGOTPASSWORD },
+            ])
+        }
+        if (isSuccess && data?.result?.available === false) {
+            setError('emailOrPhoneNumber', {
+                message: 'this email phoneNumber not exist',
+            })
+        }
+    }, [isSuccess, data, error, isPending])
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
+
+    const validateInput = (value: string) => {
+        if (!value) return 'Email or phone is required'
+        if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
+        return 'Please enter a valid email address.'
+    }
 
     return (
         <form
@@ -28,13 +70,24 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             <span className="text-lg font-normal text-[#4B737E]">
                 Enter your mobile number or email to change the password
             </span>
-            <InputWithActionButton
-                placeholder="saeedkhalilabadi@gmail.com"
-                label="Email or Phone number"
-                {...register('userName')}
-            />
+            <div className="flex w-full flex-col">
+                <InputWithActionButton
+                    autoFocus
+                    placeholder="saeedkhalilabadi@gmail.com"
+                    label="Email or Phone number"
+                    {...register('emailOrPhoneNumber', {
+                        validate: validateInput,
+                    })}
+                />
+                {errors.emailOrPhoneNumber && (
+                    <span className="text-red-500">
+                        {errors.emailOrPhoneNumber.message}
+                    </span>
+                )}
+            </div>
             <Button
-                onClick={() => setDisplayForm(FormType.getOTPForgetPassword)}
+                disabled={isPending}
+                type="submit"
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Confirm

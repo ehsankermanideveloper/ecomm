@@ -6,7 +6,7 @@ import {
     ProfileCircle,
     SearchStatus
 } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import { useState, type FC } from 'react'
 import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
 
