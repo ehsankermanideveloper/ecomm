@@ -6,34 +6,25 @@ import {
 } from '../ui/accordion'
 import { InfoCircle } from 'iconsax-react'
 
-const dataSpecification = [
-    { name: 'length', value: 'short' },
-    {
-        name: 'Product code',
-        value: 'IQ4497',
-    },
-    {
-        name: 'Sleeve Length',
-        value: 'Short sleeve',
-    },
-    {
-        name: 'Concept',
-        value: 'EVERYDAY FASHION',
-    },
-    { name: 'Fit', value: 'Loose fit' },
-    {
-        name: 'Description',
-        value: 'Black, Solid-color',
-    },
-    { name: 'Imported', value: 'Yes' },
-    { name: 'Material', value: 'Jersey' },
-]
-
-type Props = {
-    result?: any
+interface Specification {
+    id: string
+    fieldId: string
+    optionId: string
+    value: string
+    type: string
+    field: {
+        name: string
+        fieldName: string
+        affectPrice: boolean
+    }
 }
 
-export default function AboutProduct({ result }: Props) {
+type Props = {
+    description?: string
+    specification?: Specification[]
+}
+
+export default function AboutProduct({ description, specification }: Props) {
     return (
         <>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
@@ -52,7 +43,7 @@ export default function AboutProduct({ result }: Props) {
                     <AccordionContent className="text-black">
                         <div
                             dangerouslySetInnerHTML={{
-                                __html: result?.product?.description?.html,
+                                __html: description,
                             }}
                         />
                     </AccordionContent>
@@ -64,21 +55,17 @@ export default function AboutProduct({ result }: Props) {
                     </AccordionTrigger>
                     <AccordionContent>
                         <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                            {result?.suggestedInstance?.fieldsValue.map(
-                                (item: any, index: number) => (
-                                    <li
-                                        className="capitalize"
-                                        key={`specification-item-${index}`}
-                                    >
-                                        <span className="font-semibold">
-                                            {item.field.name}:
-                                        </span>
-                                        <span className="ms-1">
-                                            {item.value}
-                                        </span>
-                                    </li>
-                                )
-                            )}
+                            {specification?.map((item: any, index: number) => (
+                                <li
+                                    className="capitalize"
+                                    key={`specification-item-${index}`}
+                                >
+                                    <span className="font-semibold">
+                                        {item.field.name}:
+                                    </span>
+                                    <span className="ms-1">{item.value}</span>
+                                </li>
+                            ))}
                         </ul>
                     </AccordionContent>
                 </AccordionItem>

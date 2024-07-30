@@ -40,16 +40,18 @@ type Props = {
 export default function ProductPage({ id, slug }: Props) {
     const { result, success } = useGetProduct(id, slug)
 
+    const galleries = result?.product?.galleries
+    const description = result?.product?.description?.html
+    const specification = result?.suggestedInstance?.fieldsValue
+
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    {result && (
-                        <SliderProduct galleries={result?.product?.galleries} />
-                    )}
+                    {galleries && <SliderProduct galleries={galleries} />}
 
-                    <AboutProduct result={result} />
+                    <AboutProduct {...{ description, specification }} />
 
                     <Sellers />
 

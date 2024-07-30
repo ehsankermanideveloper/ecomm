@@ -1,11 +1,10 @@
 'use client'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import Base64File from '../base64file'
 import CarouselNavigationButton from '../carousel/NavigationButton'
+import Image from '../image'
 
 type Props = {
-    data?: string[]
     galleries?: {
         id: string
         priority: number
@@ -17,7 +16,7 @@ type Props = {
     }[]
 }
 
-export default function ModalProductGallery({ galleries, data }: Props) {
+export default function ModalProductGallery({ galleries }: Props) {
     return (
         <div className="relative flex h-dvh flex-col lg:h-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
@@ -38,10 +37,7 @@ export default function ModalProductGallery({ galleries, data }: Props) {
                     pagination={{
                         el: '#product-gallery',
                         renderBullet: (index, className) => {
-                            let url = ''
-                            const mimeType = galleries[index].file.mimeType
-
-                            url = `data:${mimeType};base64,${data[index]}`
+                            let url = galleries[index].file.link
 
                             return `<div class="swiper-pagination-bullet" style="border:1px solid #CDCFD2; background-image:url(${url}); background-size:cover; background-position:center center; background-repeat: no-repeat;"></div>`
                         },
@@ -50,7 +46,13 @@ export default function ModalProductGallery({ galleries, data }: Props) {
                 >
                     {galleries.map(({ priority, file }, index) => (
                         <SwiperSlide key={`modal-product-slide-${index}`}>
-                            <Base64File {...file} />
+                            <Image
+                                src={file.link}
+                                alt=""
+                                width={605}
+                                height={605}
+                                className="h-full w-full"
+                            />
                         </SwiperSlide>
                     ))}
                 </Swiper>
