@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware'
-import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server'
+
 import { NextRequest, NextResponse } from 'next/server'
 import { localePrefix, defaultLocale, locales, pathnames } from './config'
 
@@ -10,13 +10,7 @@ const intlMiddleware = createMiddleware({
     pathnames,
 })
 
-const isProtectedRoute = createRouteMatcher(['/:locale/dashboard(.*)'])
-
-export default clerkMiddleware(async (auth, req) => {
-    if (isProtectedRoute(req)) auth().protect()
-
-    return intlMiddleware(req)
-})
+export default intlMiddleware
 
 export const config = {
     matcher: [
@@ -25,10 +19,6 @@ export const config = {
 
         // Set a cookie to remember the previous locale for
         // all requests that have a locale prefix
-        `/(de|en|ar)/:path*`,
-
-        // Enable redirects that add missing locales
-        // (e.g. `/pathnames` -> `/en/pathnames`)
-        '/((?!_next|_vercel|.*\\..*).*)',
+        '/(de|en|ar)/:path*',
     ],
 }

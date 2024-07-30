@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { cn } from '@/lib/utils'
 import { HambergerMenu } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import * as React from 'react'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
@@ -407,6 +407,8 @@ const data = {
         },
     ],
 }
+
+
 
 // ListItem Component
 interface ListItemProps extends React.ComponentPropsWithoutRef<'a'> {

@@ -1,14 +1,16 @@
 'use client'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState, type FC } from 'react'
+import useQueryParams from '@/hooks/useQueryParams'
+import Image from 'next/image'
+import { useRouter } from '@/navigation'
+import { useEffect, type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
+import CaptchaCode from './CaptchaCode'
 import ChangePasswordForm from './ChangePasswordForm'
 import EnterPasswordForm from './EnterPasswordForm'
 import ForgetPasswordGetUserNameForm from './ForgetPasswordGetUserNameForm'
 import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
-import GetOTPForgetPassword from './GetOTPForgetPassword'
-import Image from 'next/image'
+
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
 
 export enum FormType {
@@ -16,8 +18,8 @@ export enum FormType {
     getVerificationCode = 'getVerificationCode',
     enterPassword = 'enterPassword',
     getUserNameForgetPassword = 'getUserNameForgetPassword',
-    getOTPForgetPassword = 'getOTPForgetPassword',
     changePassword = 'changePassword',
+    captchaCode = 'captchaCode',
     welcome = 'welcome',
 }
 
@@ -25,55 +27,29 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const [displayForm, setDisplayForm] = useState<FormType>(
-        FormType.getUserName
-    )
-    const [shouldNavigate, setShouldNavigate] = useState<boolean>(false)
+
+    const { param } = useQueryParams()
 
     useEffect(() => {
-        if (displayForm === FormType.welcome) {
+        if (param('form') === FormType.welcome) {
             router.push('/welcome')
         }
-    }, [displayForm, router])
+    }, [param])
 
     const ShowForm = () => {
-        switch (displayForm) {
+        switch (param('form') as FormType) {
             case FormType.enterPassword:
-                return (
-                    <EnterPasswordForm
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
+                return <EnterPasswordForm />
             case FormType.getUserNameForgetPassword:
-                return (
-                    <ForgetPasswordGetUserNameForm
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
+                return <ForgetPasswordGetUserNameForm />
             case FormType.getVerificationCode:
-                return (
-                    <GetVerificationCodeForm
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
+                return <GetVerificationCodeForm />
             case FormType.changePassword:
-                return (
-                    <ChangePasswordForm
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
-            case FormType.getOTPForgetPassword:
-                return (
-                    <GetOTPForgetPassword
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
+                return <ChangePasswordForm />
+            case FormType.captchaCode:
+                return <CaptchaCode />
             default:
-                return (
-                    <GetNumberOrEmailForm
-                        setDisplayForm={(value) => setDisplayForm(value)}
-                    />
-                )
+                return <GetNumberOrEmailForm />
         }
     }
 
@@ -94,19 +70,18 @@ const SignIn: FC<SignInProps> = ({}) => {
                     <strong className="mx-1 text-[#000]">Privacy policy</strong>
                 </p>
             </div>
-            <div className="hidden relative h-full w-full grid-cols-3 grid-rows-3 divide-x-[1px] divide-y-[1px] divide-[#C0DAFD] lg:grid p-4">
-               <div className='absolute z-[100] max-w-[600px] w-fit h-fit start-5 bottom-0'>
+            <div className="relative hidden h-full w-full grid-cols-3 grid-rows-3 divide-x-[1px] divide-y-[1px] divide-[#C0DAFD] p-4 lg:grid">
+                <div className="absolute bottom-0 start-5 z-[100] h-fit w-fit max-w-[600px]">
+                    <TextSwiper />
+                </div>
 
-                <TextSwiper/>
-               </div>
-                
                 <div className="p-4">
                     <Image
                         alt=""
                         src={'/images/auth/1.svg'}
                         width={200}
                         height={200}
-                        className="h-full w-full animate-spin1"
+                        className="animate-spin1 h-full w-full"
                     />
                 </div>
                 <div className="p-10"></div>
@@ -118,7 +93,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                         src={'/images/auth/2.svg'}
                         width={200}
                         height={200}
-                        className="h-full w-full "
+                        className="h-full w-full"
                     />
                 </div>
                 <div className="p-10">

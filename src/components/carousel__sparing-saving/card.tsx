@@ -1,5 +1,5 @@
 import { Heart, Star1, TruckFast } from 'iconsax-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import React from 'react'
 import BadgeOffer from '../ui/Badge.offer'
 import PriceOffer from '../price__offer'

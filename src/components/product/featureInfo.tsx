@@ -1,7 +1,7 @@
 import React from 'react'
 import Favorite from '../button__favorite'
 import ReviewCount from './reviewCount'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import FeatureInfoIsProduct from './featureInfo-isProduct'
 import FeatureInfoIsNotProduct from './featureInfo-isNotProduct'
 import { Share } from 'iconsax-react'

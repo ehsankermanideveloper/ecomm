@@ -1,9 +1,8 @@
-import React from 'react'
-import Star from '../icons/star'
-import { Dislike, InfoCircle, Like1, More } from 'iconsax-react'
-import Link from 'next/link'
-import ReadMore from '../readMore'
+import { Link } from '@/navigation'
+import { InfoCircle, More } from 'iconsax-react'
 import ButtonLikeReview from '../button__like-review'
+import Star from '../icons/star'
+import ReadMore from '../readMore'
 
 type Props = {
     name?: string

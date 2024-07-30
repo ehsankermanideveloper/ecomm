@@ -20,11 +20,9 @@ export default function IndexPage({ params: { locale } }: Props) {
     // Enable static rendering
     unstable_setRequestLocale(locale)
 
-    const t = useTranslations('IndexPage')
-
     return (
         <>
-            <Header mobile mobileMenu  />
+            <Header mobile mobileMenu />
             <SliderLanding />
             <BannersTop />
             <CarouselCategories />
