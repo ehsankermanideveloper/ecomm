@@ -25,6 +25,8 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
         return id === showCategorySelected?.id
     }
 
+    console.log({children})
+
     return (
         <div className="m-auto flex h-[calc(100vh-100px)] w-[1440px] flex-row justify-between overflow-hidden overflow-x-auto rounded-2xl bg-white">
             <div className="flex flex-row justify-start">
@@ -40,7 +42,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            <Link href={`/category/${category?.id}`}>
+                            <Link href={`/category/${category?.slug}`}>
                                 {category.name}
                             </Link>
                         </li>

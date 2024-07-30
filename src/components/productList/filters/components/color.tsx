@@ -1,12 +1,13 @@
 import type { FC } from 'react'
-import { FilterItem } from '../types'
+import { Attribute, FilterItem } from '../types'
 
 interface colorProps {
-    data: FilterItem
+    data: Attribute
     className?: string
 }
 
 const color: FC<colorProps> = ({ data, className }) => {
-    return <>h</>
+    console.log(data)
+    return <></>
 }
 export default color

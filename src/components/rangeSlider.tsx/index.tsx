@@ -71,7 +71,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
                 className
             )}
         >
-            <div ref={sliderRef}>
+            <div ref={sliderRef} className="w-full">
                 <Slider
                     id="price-range-slider"
                     min={min}

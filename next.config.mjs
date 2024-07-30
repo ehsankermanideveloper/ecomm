@@ -15,7 +15,7 @@ const nextConfig = {
     images: {
         remotePatterns: [
             {
-                hostname: 'https://ecomm-api.liara.run',
+                hostname: 'ecomm-api.liara.run',
             },
         ],
     },

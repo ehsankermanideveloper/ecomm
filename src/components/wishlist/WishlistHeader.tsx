@@ -118,7 +118,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
             <NavigationMenu className="bg-transparent">
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
-                        <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0">
+                        <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0 gap-2">
                             <Heart size="24" color="#070707" />
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Recorder

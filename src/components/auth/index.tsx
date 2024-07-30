@@ -12,6 +12,8 @@ import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -27,8 +29,12 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-
+    const { user } = useAppSelector(selectAuth)
     const { param } = useQueryParams()
+
+    useEffect(() => {
+        if (user) router.push('/')
+    }, [user])
 
     useEffect(() => {
         if (param('form') === FormType.welcome) {
