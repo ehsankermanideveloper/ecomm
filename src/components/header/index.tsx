@@ -6,7 +6,6 @@ import SearchInput from '../SearchInput'
 import { MegaMenu } from '../megaMenu'
 import HeadUp from './HeadUp'
 import { cn } from '@/lib/utils'
-import StoreProvider from '@/app/StorProvider'
 
 interface indexProps {
     mobile?: boolean

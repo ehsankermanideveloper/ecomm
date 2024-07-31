@@ -1,4 +1,5 @@
 import '@/app/styles.css'
+import AppProviders from '@/appProviders'
 import type { Preview } from '@storybook/react'
 
 const preview: Preview = {
@@ -10,6 +11,7 @@ const preview: Preview = {
             },
         },
     },
+    decorators: [(Story) => <AppProviders>{Story()}</AppProviders>],
 }
 
 export default preview

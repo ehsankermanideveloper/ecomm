@@ -1,24 +1,18 @@
 'use client'
+import './index.css'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '../carousel/NavigationButton'
 import Image from '../image'
+import { Galleries } from './types'
 
 type Props = {
-    galleries?: {
-        id: string
-        priority: number
-        file: {
-            mimeType: 'image/jpeg'
-            link: string
-            type: 'IMAGE' | 'VIDEO'
-        }
-    }[]
+    galleries?: Galleries
 }
 
 export default function ModalProductGallery({ galleries }: Props) {
     return (
-        <div className="relative flex h-dvh flex-col lg:h-auto">
+        <div className="relative flex h-dvh flex-col rounded-2xl shadow-lg-dark lg:h-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-xl font-bold text-[#212121] lg:text-start">
                     Product Gallery
@@ -39,7 +33,7 @@ export default function ModalProductGallery({ galleries }: Props) {
                         renderBullet: (index, className) => {
                             let url = galleries[index].file.link
 
-                            return `<div class="swiper-pagination-bullet" style="border:1px solid #CDCFD2; background-image:url(${url}); background-size:cover; background-position:center center; background-repeat: no-repeat;"></div>`
+                            return `<div class="swiper-pagination-bullet" style="background-image:url(${url})"></div>`
                         },
                         clickable: true,
                     }}
@@ -64,7 +58,7 @@ export default function ModalProductGallery({ galleries }: Props) {
                 />
             </div>
 
-            <div className="scroll-0 mb-auto mt-4 grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
+            <div className="scroll-0 relative mb-auto mt-4 flex-grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
                 <div
                     id="product-gallery"
                     className="mb-6 flex"
@@ -73,15 +67,6 @@ export default function ModalProductGallery({ galleries }: Props) {
                     }}
                 />
             </div>
-
-            <style jsx>{`
-                #product-gallery {
-                    --swiper-pagination-bullet-width: 104px;
-                    --swiper-pagination-bullet-height: 104px;
-                    --swiper-pagination-bullet-border-radius: 1rem;
-                    --swiper-pagination-bullet-inactive-opacity: 0.4;
-                }
-            `}</style>
         </div>
     )
 }

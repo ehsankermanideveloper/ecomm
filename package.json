@@ -8,11 +8,11 @@
         "format": "prettier src",
         "test": "yarn run test:playwright && yarn run test:jest",
         "test:playwright": "playwright test",
+        "test:storybook": "test-storybook --url http://localhost:9009",
         "test:jest": "jest",
         "build": "next build",
         "start": "next start",
         "storybook": "storybook dev -p 6006",
-        "build-storybook": "storybook build",
         "chromatic": "npx chromatic --project-token=chpt_756caf62f5b715b",
         "deploy:liara": "liara deploy --app=\"$LIARA_APP_NAME\" --api-token=\"$LIARA_API_KEY\""
     },

@@ -413,7 +413,7 @@ export const filters: FilterItem[] = [
 ]
 
 export const products: ProductsListProps = {
-    title: "Apple Deal",
+    title: 'Apple Deal',
     filters: filters,
     description: 'Price when purchased online',
     products: [
