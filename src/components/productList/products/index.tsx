@@ -37,7 +37,7 @@ const Products: FC<ProductsProps> = ({
             <div className={cn('grid w-full grid-cols-12 gap-6')}>
                 {items.map((item) => (
                     <ProductItem
-                        key={item.id}
+                        key={item.slug}
                         className={cn(
                             direction == 'horizontal'
                                 ? 'col-span-6 lg:col-span-4'

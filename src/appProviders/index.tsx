@@ -24,7 +24,6 @@ export default function AppProviders(props: Children) {
         <Provider store={store}>
             <QueryClientProvider client={queryClient}>
                 {props.children}
-
                 <Modal
                     modalName="share-social"
                     component={<ModalShareLinkSocial />}

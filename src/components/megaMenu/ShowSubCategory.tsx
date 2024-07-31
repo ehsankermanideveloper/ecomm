@@ -3,16 +3,16 @@ import ShowSubCategoryItems, { MenuItem } from './ShowSubCategoryItems'
 import { Link } from '@/navigation'
 export type SubCategoryItem = {
     name: string
-    url: string
+    slug: string
     id: string
     children: [] | MenuItem[]
 }
 
-const ShowSubCategory: FC<SubCategoryItem> = ({ children, id, name, url }) => {
+const ShowSubCategory: FC<SubCategoryItem> = ({ children, id, name, slug }) => {
     return (
         <ul key={name} className="flex flex-col gap-3">
             <li key={name} className="text-base font-semibold text-[#000]">
-                <Link href={`/search/${name}`}>{name}</Link>
+                <Link href={`/search/${slug}`}>{name}</Link>
             </li>
 
             {children?.map((item) => (

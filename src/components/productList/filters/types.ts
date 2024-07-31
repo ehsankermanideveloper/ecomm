@@ -1,33 +1,53 @@
 type Option = {
     id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: string | null
     name: string
     value: string
-    fieldId: string
-    priority: number
-    extra: {}
+    extra?: {}
+}
+
+export enum FilterType {
+    select = 'select',
+    buttonSelect = 'buttonSelect',
+    list = 'list',
+    checkbox = 'checkbox',
+    color = 'color',
+    text = 'text',
+    intNumber = 'intNumber',
+    realNumber = 'realNumber',
+    image = 'image',
+    radio = 'radio',
+    customRange = 'customRange',
 }
 
 export type FilterItem = {
     id: string
     name: string
-    type:
-        | 'select'
-        | 'buttonSelect'
-        | 'list'
-        | 'checkbox'
-        | 'color'
-        | 'text'
-        | 'intNumber'
-        | 'realNumber'
-        | 'image'
-        | 'radio'
-        | 'customRange'
+    type: FilterType
     affectPrice: boolean
     fieldName: string
     categoryId: string
     options: Option[]
     createdAt: string
+}
+
+export type Attribute = {
+    id: string
+    name: string
+    fieldName: string
+    type: FilterType
+    options: Option[]
+}
+export type Brand = {
+    id: string
+    name: string
+    title: string
+    description: string
+    code: string
+}
+export type PriceRange = { max: number; min: number }
+
+export type Filters = {
+    attributes: Attribute[]
+    brands: Brand[]
+    priceRange: PriceRange
 }

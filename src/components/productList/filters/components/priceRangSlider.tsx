@@ -1,16 +1,24 @@
 import RangeSlider from '@/components/rangeSlider.tsx'
 
 import type { FC } from 'react'
-import { FilterItem } from '../types'
+import { PriceRange } from '../types'
 
 interface PriceRangSliderProps {
-    data: FilterItem
+    data: PriceRange
     className?: string
 }
-const PriceRangSlider: FC<PriceRangSliderProps> = ({ data, className }) => {
-    const min = data?.options?.filter((item) => item.name === 'Min')[0]?.value
-    const max = data?.options?.filter((item) => item.name === 'Max')[0]?.value
 
-    return <RangeSlider className={className}  prefix="$" min={Number(min)} max={Number(max)} />
+const PriceRangSlider: FC<PriceRangSliderProps> = ({ data, className }) => {
+    const min = data?.min
+    const max = data?.max
+
+    return (
+        <RangeSlider
+            className={className}
+            prefix="$"
+            min={Number(min)}
+            max={Number(max)}
+        />
+    )
 }
 export default PriceRangSlider

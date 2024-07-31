@@ -1,9 +1,9 @@
 import type { FC } from 'react'
-import { FilterItem } from '../types'
+import { Attribute, FilterItem } from '../types'
 import { cn } from '@/lib/utils'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
 interface CheckboxProps {
-    data: FilterItem
+    data: Attribute
     className?: string
 }
 

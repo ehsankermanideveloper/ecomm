@@ -1,19 +1,16 @@
-import RangeSlider from '@/components/rangeSlider.tsx'
 import type { FC } from 'react'
-import { FilterItem } from '../types'
+import { Attribute, Brand } from '../types'
 import Checkbox from './Checkbox'
 import Color from './color'
-import IntNumber from './IntNumber'
-import List from './List'
+import FulfillmentSlider from './FulfillmentSlider'
+import PriceRangSlider from './priceRangSlider'
 import Radio from './Radio'
 import RealNumber from './RealNumber'
 import Select from './Select'
 import TextFilter from './Text'
-import PriceRangSlider from './priceRangSlider'
-import FulfillmentSlider from './FulfillmentSlider'
 
 interface ShowFilterItemProps {
-    data: FilterItem
+    data: Attribute
     className?: string
 }
 
@@ -21,7 +18,7 @@ const ShowFilterItem: FC<ShowFilterItemProps> = ({ data, className }) => {
     switch (data.type) {
         case 'buttonSelect':
             return <Color data={data} className={className} />
-        case 'checkbox':
+        case 'select':
             return <Checkbox data={data} className={className} />
         case 'text':
             return <TextFilter data={data} className={className} />
@@ -29,9 +26,8 @@ const ShowFilterItem: FC<ShowFilterItemProps> = ({ data, className }) => {
             return <Color data={data} className={className} />
         case 'image':
             return <TextFilter data={data} className={className} />
-            case 'intNumber':
-                return <PriceRangSlider data={data} className={className} />
-                case 'customRange':
+
+        case 'customRange':
             return <FulfillmentSlider data={data} className={className} />
         case 'list':
             return <Checkbox data={data} className={className} />

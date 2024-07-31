@@ -3,32 +3,34 @@ import type { FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
-import { FilterItem } from './filters/types'
+import { FilterItem, Filters } from './filters/types'
 import Products from './products'
 
 export * from './data'
 
 export type Product = {
-    id: string
     title: string
-    image: string
-    rate: number
-    reviews: number
-    shipping: string
-    discount?: number
-    price?: number
-    fromPrice?: number
-    toPrice?: number
-    currency: string
-    favorite: boolean
-    colors: string[]
+    productId: string
+    slug: string
+    instanceCount: string
+    colorOptions: string[]
+    gallery: [
+        {
+            url: string
+            fileId: string
+        },
+    ]
+    price: {
+        min: number
+        max: number
+    }
 }
 
 export interface ProductsListProps {
     title: string
     description: string
     products: Product[]
-    filters: FilterItem[]
+    filters: Filters
 }
 
 const ProductsList: FC<ProductsListProps> = ({
@@ -37,6 +39,7 @@ const ProductsList: FC<ProductsListProps> = ({
     products,
     title,
 }) => {
+    console.log({ filters, products })
     return (
         <div className="grid w-full grid-cols-12 gap-6">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
