@@ -3,30 +3,16 @@ import {
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
-} from '../ui/accordion'
+} from '../../ui/accordion'
 import { InfoCircle } from 'iconsax-react'
+import { type AboutProduct } from './type'
 
-interface Specification {
-    id: string
-    fieldId: string
-    optionId: string
-    value: string
-    type: string
-    field: {
-        name: string
-        fieldName: string
-        affectPrice: boolean
-    }
-}
-
-type Props = {
-    description?: string
-    specification?: Specification[]
-}
-
-export default function AboutProduct({ description, specification }: Props) {
+export default function AboutProduct({
+    description,
+    specification,
+}: AboutProduct) {
     return (
-        <>
+        <div>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
                 About This item
             </p>
@@ -37,7 +23,10 @@ export default function AboutProduct({ description, specification }: Props) {
                 className="w-full"
             >
                 <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
+                    <AccordionTrigger
+                        className="text-xs font-bold text-black lg:text-lg"
+                        aria-label="Description"
+                    >
                         Description
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
@@ -53,7 +42,7 @@ export default function AboutProduct({ description, specification }: Props) {
                     <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         Specification
                     </AccordionTrigger>
-                    <AccordionContent>
+                    <AccordionContent aria-label="Specification">
                         <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
                             {specification?.map((item: any, index: number) => (
                                 <li
@@ -75,6 +64,6 @@ export default function AboutProduct({ description, specification }: Props) {
                 <InfoCircle size={18} />
                 <span>Report This item</span>
             </div>
-        </>
+        </div>
     )
 }

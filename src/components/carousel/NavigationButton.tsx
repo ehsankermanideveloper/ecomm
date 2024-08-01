@@ -19,11 +19,13 @@ export default function CarouselNavigationButton(props: Props) {
                 type="button"
                 id={props.prevID}
                 className="-mb-5 -ms-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
+                aria-label="preview slide"
             >
                 <ArrowLeft2 />
             </button>
             <button
                 type="button"
+                aria-label="next slide"
                 id={props.nextID}
                 className="-mb-5 -me-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
             >

@@ -1,11 +1,11 @@
 'use client'
+import useLargeScreen from '@/hooks/useLargeScreen'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import ButtonModal from '../button__modal'
+import Image from '../image'
 import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
-import useLargeScreen from '@/hooks/useLargeScreen'
-import Image from '../image'
 
 type Props = {
     galleries: {
@@ -28,7 +28,7 @@ export default function SliderProduct({ galleries }: Props) {
 
     return (
         <>
-            <div className="flex items-center gap-5">
+            <div className="flex items-start gap-5">
                 {/* image pagination : show on desktop  */}
                 <div className="relative hidden flex-col gap-5 lg:flex">
                     {galleries?.map(
@@ -52,13 +52,14 @@ export default function SliderProduct({ galleries }: Props) {
                                 </button>
                             )
                     )}
-
-                    <ButtonModal
-                        activeModal="product-gallery"
-                        className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
-                    >
-                        +{galleries?.length - 4}
-                    </ButtonModal>
+                    {galleries.length > previewCountImage && (
+                        <ButtonModal
+                            activeModal="product-gallery"
+                            className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
+                        >
+                            +{galleries?.length - 4}
+                        </ButtonModal>
+                    )}
                 </div>
 
                 {/* SLIDE IMAGE */}

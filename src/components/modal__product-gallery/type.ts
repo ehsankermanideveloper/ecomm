@@ -6,4 +6,4 @@ export type Galleries = {
         link: string
         type: 'IMAGE' | 'VIDEO'
     }
-}[]
+}

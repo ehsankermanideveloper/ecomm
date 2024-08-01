@@ -13,8 +13,21 @@ import { Provider } from 'react-redux'
 import Modal from '@/components/modal'
 import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
 import ModalWriteReview from '@/components/modal__writeReview'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
 export default function AppProviders(props: Children) {
+    const pathname = window.location.origin
+
+    const [devtool, setDevtool] = useState(false)
+
+    useEffect(() => {
+        if (typeof window !== undefined) {
+            window.location.origin === process.env.NEXT_PUBLIC_SITE_URL &&
+                setDevtool(true)
+        }
+    }, [devtool])
+
     const queryClient = new QueryClient({
         defaultOptions: {
             queries: {
@@ -39,7 +52,7 @@ export default function AppProviders(props: Children) {
                     className="lg:max-w-xl"
                     component={<ModalWriteReview />}
                 />
-                <ReactQueryDevtools initialIsOpen={false} />
+                {devtool && <ReactQueryDevtools initialIsOpen={false} />}
             </QueryClientProvider>
         </Provider>
     )

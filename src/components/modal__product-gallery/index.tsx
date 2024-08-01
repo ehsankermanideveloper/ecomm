@@ -4,10 +4,10 @@ import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '../carousel/NavigationButton'
 import Image from '../image'
-import { Galleries } from './types'
+import { Galleries } from './type'
 
 type Props = {
-    galleries?: Galleries
+    galleries?: Galleries[]
 }
 
 export default function ModalProductGallery({ galleries }: Props) {

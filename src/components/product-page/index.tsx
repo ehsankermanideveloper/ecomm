@@ -21,6 +21,7 @@ import SliderProduct from '@/components/slider__product'
 import useGetProduct from '@/queries/useGetProduct'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { Link } from '@/navigation'
+import { default as sellers } from '../product/sellers/data'
 
 const dataColors = {
     title: 'Clothing Size Group',
@@ -53,7 +54,7 @@ export default function ProductPage({ id, slug }: Props) {
 
                     <AboutProduct {...{ description, specification }} />
 
-                    <Sellers />
+                    <Sellers sellers={sellers} />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
