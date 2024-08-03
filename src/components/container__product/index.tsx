@@ -7,14 +7,16 @@ type Props = {
 } & Children
 
 export default function ContainerProduct(props: Props) {
+    const { children, className } = props
+
     return (
         <div
             className={cn(
                 'mx-auto w-full max-w-[47.125rem] px-3 xl:px-0',
-                props.className
+                className
             )}
         >
-            {props.children}
+            {children}
         </div>
     )
 }

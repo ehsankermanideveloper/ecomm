@@ -11,20 +11,22 @@ const meta = {
 
     tags: ['autodocs'],
 
-    decorators: [(Story) => <ContainerProduct>{Story()}</ContainerProduct>],
+    decorators: [
+        (Story) => (
+            <ContainerProduct>
+                <Story />
+            </ContainerProduct>
+        ),
+    ],
 } satisfies Meta<typeof CardSeller>
 
 export default meta
 
-type Story = StoryObj<typeof CardSeller>
+type Story = StoryObj<typeof meta>
 
 export const Component: Story = {
     args: {
-        name: data.name,
-        satisfaction: data.satisfaction,
-        quality: data.quality,
-        currency: data.currency,
-        price: data.price,
+        ...data,
     },
 
     play: async ({ canvasElement }) => {
@@ -39,7 +41,7 @@ export const Component: Story = {
     parameters: {
         design: {
             type: 'figma',
-            link: 'https://www.figma.com/design/wr9WscSa524IwbPq8HnEH3/E-comm-Clients-(Dev)?node-id=6-7552&t=GLlQCmMdx6BR4REi-11',
+            url: 'https://www.figma.com/design/wr9WscSa524IwbPq8HnEH3/E-comm-Clients-(Dev)?node-id=6-7552&t=GLlQCmMdx6BR4REi-11',
         },
     },
 }

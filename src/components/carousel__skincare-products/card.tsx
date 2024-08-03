@@ -44,7 +44,7 @@ export default function Card({
             <Favorite {...{ favorite }} />
 
             <Link
-                href={`/${locale}/product/${id}/${title}`}
+                href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />

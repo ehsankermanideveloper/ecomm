@@ -10,7 +10,13 @@ const meta = {
 
     tags: ['autodocs'],
 
-    decorators: [(Story) => <ContainerProduct>{Story()}</ContainerProduct>],
+    decorators: [
+        (Story) => (
+            <ContainerProduct>
+                <Story />
+            </ContainerProduct>
+        ),
+    ],
 } satisfies Meta<typeof Sellers>
 
 export default meta
@@ -25,7 +31,7 @@ export const Component: Story = {
     parameters: {
         design: {
             type: 'figma',
-            link: 'https://www.figma.com/design/wr9WscSa524IwbPq8HnEH3/E-comm-Clients-(Dev)?node-id=6-7552&t=GLlQCmMdx6BR4REi-11',
+            url: 'https://www.figma.com/design/wr9WscSa524IwbPq8HnEH3/E-comm-Clients-(Dev)?node-id=6-7552&t=GLlQCmMdx6BR4REi-11',
         },
     },
 }

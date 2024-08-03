@@ -21,6 +21,7 @@ export default function ButtonFavorite({
     return (
         <button
             type="button"
+            aria-label="favorite"
             className={cn(
                 'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3me]',
                 className

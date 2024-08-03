@@ -1,18 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react'
-import ModalProductGallery from '.'
-import { galleries } from './data'
 import { expect, userEvent, within } from '@storybook/test'
+import ModalProductGallery from '.'
+import ContainerProduct from '../container__product'
+import { galleries } from './data'
 
 const meta = {
-    title: 'Modal/ProductGallery',
+    title: 'Modal/Product gallery',
     component: ModalProductGallery,
-    parameters: {
-        layout: 'centered',
-    },
 
     tags: ['autodocs'],
 
-    decorators: [(Story) => <div className="max-w-[30vw]">{Story()}</div>],
+    decorators: [
+        (Story) => (
+            <ContainerProduct>
+                <Story />
+            </ContainerProduct>
+        ),
+    ],
 } satisfies Meta<typeof ModalProductGallery>
 
 export default meta
@@ -30,6 +34,7 @@ export const Component: Story = {
             url: 'https://www.figma.com/design/wr9WscSa524IwbPq8HnEH3/E-comm-Clients-(Dev)?node-id=28-120847&t=z1aBPzSw9e2BP2ET-4',
         },
     },
+
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement)
         const nextBtn = canvas.getByRole('button', {

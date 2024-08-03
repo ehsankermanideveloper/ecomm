@@ -12,7 +12,13 @@ const meta = {
 
     tags: ['autodocs'],
 
-    decorators: [(Story) => <ContainerProduct>{Story()}</ContainerProduct>],
+    decorators: [
+        (Story) => (
+            <ContainerProduct>
+                <Story />
+            </ContainerProduct>
+        ),
+    ],
 } satisfies Meta<Component>
 
 export default meta
