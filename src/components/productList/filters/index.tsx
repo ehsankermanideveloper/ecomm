@@ -1,48 +1,77 @@
+'use client'
 import { cn } from '@/lib/utils'
 import { Fragment, type FC } from 'react'
-import ShowFilterItem from './components/showFilterItem'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
-import { Filters } from './types'
 import PriceRangSlider from './components/priceRangSlider'
+import ShowFilterItem from './components/showFilterItem'
+import { Filters, PriceRange } from './types'
+import useFilterQuery from '@/hooks/useFilterQuery'
 
 interface FilterSidebarProps {
     filters: Filters
     className?: string
 }
 const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
-    console.log({ filters })
     const isFirst = (index: number) => (index === 0 ? true : false)
+    const {
+        setPriceFilter,
+        filters: { price },
+    } = useFilterQuery()
+    const priceRange = filters?.priceRange
+    const brands = filters?.brands
+    const onchange = (price: PriceRange) => {
+        setPriceFilter(price)
+    }
     return (
         <ul className={cn('flex w-full flex-col rounded-2xl p-6', className)}>
-            {filters.priceRange && (
+            {priceRange && (
                 <li key={'filter'} className="w-full">
-                    <CollapsibleLayoutItem name="Price">
+                    <CollapsibleLayoutItem name="Price" open>
                         <PriceRangSlider
-                            data={{ max: 1000, min: 100 }}
+                            from={price?.min}
+                            to={price?.max}
+                            onChange={onchange}
+                            {...priceRange}
                             className={className}
                         />
                     </CollapsibleLayoutItem>
                 </li>
             )}
             <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
-            {/* {filters.brands && <Checkbox data={data} className={className} />} */}
+            {/* {brands && (
+                <li key={'filter'} className="w-full">
+                    <CollapsibleLayoutItem name="Brand">
+                        {brands.map((item) => (
+                           
+                        ))}
+                    </CollapsibleLayoutItem>
+                </li>
+            )} */}
+
             <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
-            {filters?.attributes.map((attribute, index) => (
-                <Fragment key={attribute?.id}>
-                    {!isFirst(index) && (
-                        <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
-                    )}
-                    <li key={attribute?.id} className="">
-                        <CollapsibleLayoutItem name={attribute.name}>
-                            <ShowFilterItem
-                                data={attribute}
-                                key={attribute?.id}
-                            />
-                        </CollapsibleLayoutItem>
-                    </li>
-                </Fragment>
-            ))}
+            {filters?.attributes &&
+                filters?.attributes?.map((attribute, index) => (
+                    <Fragment key={attribute?.id}>
+                        {!isFirst(index) && (
+                            <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
+                        )}
+                        <li key={attribute?.id} className="">
+                            <CollapsibleLayoutItem
+                                fieldName={attribute.fieldName}
+                                name={attribute.name}
+                            >
+                                <ShowFilterItem
+                                    fieldName={attribute.fieldName}
+                                    data={attribute}
+                                    key={attribute?.id}
+                                />
+                            </CollapsibleLayoutItem>
+                        </li>
+                    </Fragment>
+                ))}
         </ul>
     )
 }
 export default FilterSidebar
+
+att: [{ f: 'color-option', t: 'color', v: '#ffffff' }]

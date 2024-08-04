@@ -31,13 +31,14 @@ const RangeSlider: FC<RangeSliderProps> = ({
     suffix = '',
     className,
 }) => {
-    const [value, setValue] = useState([min, max])
+    const [value, setValue] = useState([from ?? min, to ?? max])
     const price1 = useRef<HTMLSpanElement>(null)
     const price2 = useRef<HTMLSpanElement>(null)
     const sliderRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         setValue([from ?? min, to ?? max])
+        console.log(from, to)
     }, [from, to, min, max])
 
     useEffect(() => {

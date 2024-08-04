@@ -1,5 +1,5 @@
 import type { FC } from 'react'
-import { FilterItem } from '../types'
+import { FilterItem,Brand } from '../types'
 import { cn } from '@/lib/utils'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
 interface CheckboxProps {

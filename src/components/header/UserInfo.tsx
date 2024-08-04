@@ -1,8 +1,8 @@
 'use client'
-import { useContext, type FC } from 'react'
+import CartHeader from '@/components/checkout/cart/CartHeader'
+import { type FC } from 'react'
 import AccountHeader from '../account/AccountHeader'
 import WishlistHeader from '../wishlist/WishlistHeader'
-import CartHeader from '@/components/checkout/cart/CartHeader'
 
 interface UserInfoProps {}
 

@@ -1,12 +1,12 @@
+'use client'
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { useProductList } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
-import { FilterItem, Filters } from './filters/types'
 import Products from './products'
-
-export * from './data'
 
 export type Product = {
     title: string
@@ -29,17 +29,22 @@ export type Product = {
 export interface ProductsListProps {
     title: string
     description: string
-    products: Product[]
-    filters: Filters
+
+    slug: string
 }
 
-const ProductsList: FC<ProductsListProps> = ({
-    description,
-    filters,
-    products,
-    title,
-}) => {
-    console.log({ filters, products })
+const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
+    const { filters: availableFilters, query } = useFilterQuery()
+
+    const { data, refetch } = useProductList({ query, slug })
+
+    useEffect(() => {
+        refetch()
+    }, [availableFilters])
+
+    const products = data?.result?.products ?? []
+    const filters = data?.result?.filters ?? null
+
     return (
         <div className="grid w-full grid-cols-12 gap-6">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
