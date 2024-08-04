@@ -3,7 +3,7 @@ import { Link } from '@/navigation'
 import ButtonAddToCart from '../button__addToCart'
 import Price from './price'
 
-export default function FeatureInfoIsProduct() {
+export default function FeatureInfoIsProduct(data: any) {
     return (
         <>
             <div className="w-[26.875rem]">

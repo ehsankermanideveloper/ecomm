@@ -1,14 +1,17 @@
 'use client'
-import React, { useEffect } from 'react'
+import { Link } from '@/navigation'
+import { Profile2User, Share, ShieldTick } from 'iconsax-react'
+import Banner from '../banner'
 import Breadcrumb from '../breadcrumb'
-import FeatureInfo from './featureInfo'
+import ButtonFavorite from '../button__favorite'
+import ButtonModal from '../button__modal'
+import FeatureColors from './featureColors'
+import FeatureGroupSize from './featureGroupSize'
+import FeatureInfoIsNotProduct from './featureInfo-isNotProduct'
+import FeatureInfoIsProduct from './featureInfo-isProduct'
 import FeatureProtection from './featureProtection'
 import FeatureSize from './featureSize'
-import FeatureGroupSize from './featureGroupSize'
-import FeatureColors from './featureColors'
-import { Profile2User, ShieldTick } from 'iconsax-react'
-import { Link } from '@/navigation'
-import Banner from '../banner'
+import ReviewCount from './reviewCount'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -56,6 +59,9 @@ type Props = {
     result?: any
 }
 export default function InformationsProduct({ result }: Props) {
+    const product = result?.product
+    const suggestedInstance = result?.suggestedInstance
+
     return (
         <div className="relative flex flex-1 flex-col gap-3">
             <div className="rounded-xl bg-bg-3 px-4 py-2">
@@ -63,7 +69,42 @@ export default function InformationsProduct({ result }: Props) {
             </div>
 
             <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
-                <FeatureInfo />
+                <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
+                    <ButtonFavorite
+                        favorite={false}
+                        className="end-4"
+                        productId={result?.product.id}
+                        productSlug={result?.suggestedInstance.slug}
+                    />
+
+                    <ButtonModal
+                        activeModal="share-social"
+                        className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"
+                    >
+                        <Share className="aspect-square w-5 text-black lg:w-6" />
+                    </ButtonModal>
+
+                    <ReviewCount rate={4.9} number={109} />
+
+                    <div className="flex flex-col gap-2">
+                        <Link
+                            href={suggestedInstance?.store.slug}
+                            className="text-lg font-normal text-black underline underline-offset-4"
+                        >
+                            {suggestedInstance?.store.name}
+                        </Link>
+
+                        <h1 className="w-[26.875rem] text-2xl font-bold text-black">
+                            {suggestedInstance?.title}
+                        </h1>
+                    </div>
+
+                    {true ? (
+                        <FeatureInfoIsProduct />
+                    ) : (
+                        <FeatureInfoIsNotProduct />
+                    )}
+                </div>
 
                 {false && <FeatureProtection />}
 

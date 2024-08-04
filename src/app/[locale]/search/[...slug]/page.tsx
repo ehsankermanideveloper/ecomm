@@ -28,8 +28,6 @@ export default async function ProductListPage({ params }: CategoryPageProps) {
     const sort = data?.result?.sort ?? []
     const sortOptions = data?.result?.sortOptions ?? []
 
-    console.log({ data: data.result, filters, products })
-
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
             <Header mobile />

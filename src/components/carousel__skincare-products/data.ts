@@ -2,6 +2,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-1.png',
         rates: 4.9,
         reviews: 107,
@@ -15,6 +16,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-2.png',
         rates: 4.9,
         reviews: 107,
@@ -28,6 +30,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-3.png',
         rates: 4.9,
         reviews: 107,
@@ -41,6 +44,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-4.png',
         rates: 4.9,
         reviews: 107,
@@ -54,6 +58,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-2.png',
         rates: 4.9,
         reviews: 107,
@@ -67,6 +72,7 @@ export default [
     {
         id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
+        slug: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/skincare-1.png',
         rates: 4.9,
         reviews: 107,

@@ -43,7 +43,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
             })
         }
         if (isError && error?.message) {
-            console.log({ error })
             setError('password', {
                 type: 'pattern',
                 message: error.message,

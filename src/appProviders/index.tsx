@@ -32,7 +32,7 @@ export default function AppProviders({ children }: Props) {
             queries: {
                 refetchOnWindowFocus: true,
                 // refetchInterval: 5000,
-                staleTime: 60000,
+                // staleTime: 60000,
             },
         },
     })

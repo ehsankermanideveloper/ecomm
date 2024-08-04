@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 type Props = {
     price: string
-    discount: number
+    discount?: number
     currency: string
     className?: string
 }

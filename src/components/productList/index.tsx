@@ -39,7 +39,6 @@ const ProductsList: FC<ProductsListProps> = ({
     products,
     title,
 }) => {
-    console.log({ filters, products })
     return (
         <div className="grid w-full grid-cols-12 gap-6">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">

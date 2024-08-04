@@ -33,7 +33,6 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         title,
     } = product
 
-    console.log({ product })
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
