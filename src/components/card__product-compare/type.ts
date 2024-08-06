@@ -7,7 +7,7 @@ export type CardProductCompare = {
     shipping?: string
     price?: number
     colors?: string[]
-    retes?: number
+    rates?: number
     reviews?: number
     favorite?: boolean
     fromPrice?: number

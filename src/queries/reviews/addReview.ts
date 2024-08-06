@@ -47,7 +47,7 @@ type Return =
       }
 
 export default async function (params: Params): Promise<Return> {
-    const { accessToken } = getSession()
+    const { accessToken } =await getSession()
 
     return await api('/reviews', {
         method: 'POST',

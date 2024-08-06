@@ -1,14 +1,15 @@
 'use client'
 import CartHeader from '@/components/checkout/cart/CartHeader'
-import useGetWishlists from '@/queries/wishlists/useGetWishlists'
-import { type FC } from 'react'
+import getWishlistData from '@/queries/wishlists/useGetWishlists'
+import { useQuery } from '@tanstack/react-query'
 import AccountHeader from '../account/AccountHeader'
 import WishlistHeader from '../wishlist/WishlistHeader'
 
-interface UserInfoProps {}
-
-const UserInfo: FC<UserInfoProps> = ({}) => {
-    const wishlist = useGetWishlists()
+export default async function UserInfo({}) {
+    const { data: wishlist } = useQuery({
+        queryFn: () => getWishlistData(),
+        queryKey: ['wishlistData'],
+    })
 
     return (
         <ul className="my-auto flex h-11 min-w-fit flex-row justify-center gap-6">
@@ -24,4 +25,3 @@ const UserInfo: FC<UserInfoProps> = ({}) => {
         </ul>
     )
 }
-export default UserInfo

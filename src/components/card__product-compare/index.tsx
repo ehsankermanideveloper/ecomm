@@ -19,7 +19,7 @@ export default function CardProductCompare(props: CardProductCompare) {
         title,
         favorite,
         fromPrice,
-        retes,
+        rates,
         reviews,
         toPrice,
         className,
@@ -66,7 +66,7 @@ export default function CardProductCompare(props: CardProductCompare) {
 
                 <div className="mt-auto flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{retes}</span>{' '}
+                    <span className="text-black">{rates}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
                 </div>
 

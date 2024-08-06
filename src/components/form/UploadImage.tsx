@@ -19,7 +19,7 @@ type Props = {
 } & InputHTMLAttributes<HTMLInputElement>
 
 const addData = async (formData: FormData) => {
-    const { accessToken } = getSession()
+    const { accessToken } =await getSession()
     return await api('/storages/upload-file', {
         method: 'POST',
         headers: {

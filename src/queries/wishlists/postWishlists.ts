@@ -11,7 +11,7 @@ type Data =
       }
 
 export default async function postWishlists(route?: string, data?: Data) {
-    const { accessToken } = getSession()
+    const { accessToken } =await getSession()
 
     const url = route ? `${apiUrl}/wishlists/${route}` : `${apiUrl}/wishlists`
 
