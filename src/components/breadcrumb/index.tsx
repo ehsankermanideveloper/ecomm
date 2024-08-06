@@ -1,24 +1,15 @@
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import type { FC } from 'react'
+import { type Breadcrumb } from './type'
 
-type BreadcrumbItemType = {
-    title: string
-    url: string
-}
-
-interface BreadcrumbProps {
-    data: BreadcrumbItemType[]
-    className?: string
-}
-
-const Breadcrumb: FC<BreadcrumbProps> = ({ data, className }) => {
+const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
     const isLast = (index: number) => (data.length === index + 1 ? true : false)
 
     return (
         <div
             className={cn(
-                'flex flex-row justify-start items-center gap-2 text-sm font-normal text-[#4b737e]',
+                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-[#4b737e]',
                 className
             )}
         >

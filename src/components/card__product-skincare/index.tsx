@@ -8,6 +8,7 @@ import ColorBullets from '../color__bullets'
 
 type Props = {
     id: string
+    slug: string
     image: string
     colors: string[]
     favorite: boolean
@@ -20,31 +21,32 @@ type Props = {
     title: string
     rates?: number
     shipping: string
-    locale: string | string[]
 }
 
-export default function Card({
-    colors,
-    currency,
-    discount,
-    favorite,
-    id,
-    image,
-    price,
-    rates,
-    reviews,
-    shipping,
-    title,
-    fromPrice,
-    toPrice,
-    locale,
-}: Props) {
+export default function CardProductSkincare(props: Props) {
+    const {
+        colors,
+        currency,
+        discount,
+        favorite,
+        id,
+        image,
+        price,
+        rates,
+        reviews,
+        shipping,
+        title,
+        fromPrice,
+        toPrice,
+        slug,
+    } = props
+
     return (
         <div className="relative">
-            <Favorite {...{ favorite }} />
+            <Favorite {...{ favorite, productId: id, productSlug: slug }} />
 
             <Link
-                href={`/${locale}/product/${id}/${title}`}
+                href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />

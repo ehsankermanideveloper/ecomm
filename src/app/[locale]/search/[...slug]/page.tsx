@@ -5,7 +5,6 @@ import TopBanner from '@/components/productList/topBanner'
 import TopCarousel, {
     topCarouselData,
 } from '@/components/productList/topCarousel'
-import { getProductList } from '@/queries/productList/getProductList'
 
 export const revalidate = 3600
 
@@ -19,19 +18,11 @@ export default async function ProductListPage({
     searchParams,
 }: CategoryPageProps) {
     const slug = params.slug[0]
-    // const query = searchParams.query || ''
-
-    // const data = await getProductList({ query, slug })
 
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
-
-    // const filters = (await data?.result?.filters) ?? []
-    // const products = (await data?.result?.products) ?? []
-    // const sort = data?.result?.sort ?? []
-    // const sortOptions = data?.result?.sortOptions ?? []
 
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">

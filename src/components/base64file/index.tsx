@@ -1,4 +1,5 @@
 'use client'
+import useBase64Data from '@/hooks/useBase64Data'
 import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
 
@@ -9,42 +10,19 @@ type Props = {
 }
 
 export default function Base64File({ mimeType, link, type }: Props) {
-    const [data, setData] = useState('')
+    const data = useBase64Data(link)
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch(link)
-                const data = await response.text()
+    if (type == 'IMAGE')
+        return (
+            <Image
+                src={`data:${mimeType};base64,${data}`}
+                alt=""
+                width={200}
+                height={200}
+                className="h-full w-full"
+            />
+        )
 
-                setData(data)
-            } catch (error) {
-                console.error('Error fetching the image:', error)
-            }
-        }
-
-        fetchData()
-    }, [])
-
-    return (
-        <>
-            {type === 'IMAGE' && (
-                <>
-                    <Image
-                        src={`data:${mimeType};base64,${data}`}
-                        alt=""
-                        width={200}
-                        height={200}
-                        className="h-full w-full"
-                    />
-                </>
-            )}
-
-            {type === 'VIDEO' && (
-                <>
-                    <video src=""></video>
-                </>
-            )}
-        </>
-    )
+    if (type == 'VIDEO')
+        return <video src={`data:${mimeType};base64,${data}`}></video>
 }

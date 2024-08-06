@@ -17,8 +17,6 @@ type Props = {
 export default function FeatureColors({ title, data }: Props) {
     const [size, setSize] = useState(data.findIndex((v) => v.status == true))
 
-  
-
     return (
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
@@ -32,18 +30,18 @@ export default function FeatureColors({ title, data }: Props) {
                     <button
                         aria-label={item.name}
                         key={`product-size-${index}`}
-                        className={`shadow-lg-light rounded-lg border-2 p-4 ${item.status ? 'border-white bg-white' : 'border-border-primary text-font-unSelect bg-bg-1 pointer-events-none opacity-40'}`}
+                        className={`rounded-lg border-2 p-4 shadow-lg-light ${item.status ? 'border-white bg-white' : 'pointer-events-none border-border-primary bg-bg-1 text-font-unSelect opacity-40'}`}
                         onClick={() => setSize(index)}
                     >
                         {item?.image ? (
                             <img
                                 src={item.image}
                                 alt=""
-                                className="shadow-lg-light aspect-square w-12 overflow-hidden rounded-full"
+                                className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"
                             />
                         ) : (
                             <div
-                                className={`shadow-lg-light aspect-square w-12 overflow-hidden rounded-full`}
+                                className={`aspect-square w-12 overflow-hidden rounded-full shadow-lg-light`}
                                 style={{
                                     backgroundColor: item.color,
                                 }}
