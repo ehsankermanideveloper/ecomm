@@ -1,8 +1,7 @@
 import Header from '@/components/header'
 import LogoWithText from '@/components/logo/logoWithText'
 import { Button } from '@/components/ui/button'
-import { Link } from '@/navigation'
-
+import Link from 'next/link'
 
 export default function Welcome(props) {
     const { locale } = props?.params
@@ -20,7 +19,7 @@ export default function Welcome(props) {
                         You are a member of E-comme and millions of different
                         products are available to you
                     </p>
-                    <Link href={`/`}>
+                    <Link href={`/${locale}`}>
                         <Button className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                             Back to E-Comme
                         </Button>
