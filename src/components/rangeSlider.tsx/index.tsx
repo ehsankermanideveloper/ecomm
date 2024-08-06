@@ -38,7 +38,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
 
     useEffect(() => {
         setValue([from ?? min, to ?? max])
-        console.log(from, to)
+       
     }, [from, to, min, max])
 
     useEffect(() => {

@@ -1,6 +1,7 @@
 import CartPage from '@/components/checkout/cart/cartPage'
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PageTitle from '@/components/checkout/pageTitle'
+import { Suspense } from 'react'
 
 type CartProps = {
     params: { locale: string }

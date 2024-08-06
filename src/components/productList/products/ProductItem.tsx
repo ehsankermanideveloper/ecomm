@@ -33,11 +33,10 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         title,
     } = product
 
-    console.log({ product })
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
-                href={`/${locale}/product/${slug}/${title}`}
+                href={`/product/${slug}/${title}`}
                 className={cn(
                     'relative block overflow-hidden rounded-2xl',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'

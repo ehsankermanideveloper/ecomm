@@ -1,7 +1,7 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { useState, type FC } from 'react'
-import { ProductsListProps } from '..'
+import { Product, ProductsListProps } from '..'
 import ChangeProductDirectionItem, {
     ProductDirection,
 } from './ChangeProductDirectionItem'
@@ -9,7 +9,7 @@ import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
 
 export interface ProductsProps {
-    items: ProductsListProps['products']
+    items: Product[]
     description: string
     title: string
     className?: string

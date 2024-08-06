@@ -30,7 +30,9 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
             }
 
             timeoutRef.current = setTimeout(() => {
-                onChange(price)
+                if (price.max !== to || price.min !== from) {
+                    onChange(price)
+                }
             }, 1000)
         },
         [onChange]

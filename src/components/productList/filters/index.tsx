@@ -1,11 +1,12 @@
 'use client'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { Fragment, type FC } from 'react'
+import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
 import { Filters, PriceRange } from './types'
-import useFilterQuery from '@/hooks/useFilterQuery'
 
 interface FilterSidebarProps {
     filters: Filters
@@ -13,15 +14,14 @@ interface FilterSidebarProps {
 }
 const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
     const isFirst = (index: number) => (index === 0 ? true : false)
-    const {
-        setPriceFilter,
-        filters: { price },
-    } = useFilterQuery()
+    const { setPriceFilter, filters: selectedFilters } = useFilterQuery()
+    const { price } = selectedFilters
     const priceRange = filters?.priceRange
     const brands = filters?.brands
     const onchange = (price: PriceRange) => {
         setPriceFilter(price)
     }
+
     return (
         <ul className={cn('flex w-full flex-col rounded-2xl p-6', className)}>
             {priceRange && (
@@ -38,15 +38,13 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                 </li>
             )}
             <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
-            {/* {brands && (
+            {brands && (
                 <li key={'filter'} className="w-full">
                     <CollapsibleLayoutItem name="Brand">
-                        {brands.map((item) => (
-                           
-                        ))}
+                        <BrandFilters brands={brands}  />
                     </CollapsibleLayoutItem>
                 </li>
-            )} */}
+            )}
 
             <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
             {filters?.attributes &&

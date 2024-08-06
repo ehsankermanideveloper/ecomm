@@ -71,7 +71,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             type === typeOfAction.SIGNIN
         )
             dispatch(login(data?.result?.token)).then(() => {
-                router.push('/en')
+                router.push('/')
             })
         else if (
             isSuccess &&

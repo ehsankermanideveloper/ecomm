@@ -17,7 +17,7 @@ type Props = {
 export default function FeatureColors({ title, data }: Props) {
     const [size, setSize] = useState(data.findIndex((v) => v.status == true))
 
-    console.log(data)
+  
 
     return (
         <div className="mt-6 px-4">

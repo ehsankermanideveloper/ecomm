@@ -34,13 +34,13 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
-    const { filters: availableFilters, query } = useFilterQuery()
+    const { query } = useFilterQuery()
 
     const { data, refetch } = useProductList({ query, slug })
 
     useEffect(() => {
         refetch()
-    }, [availableFilters])
+    }, [query])
 
     const products = data?.result?.products ?? []
     const filters = data?.result?.filters ?? null

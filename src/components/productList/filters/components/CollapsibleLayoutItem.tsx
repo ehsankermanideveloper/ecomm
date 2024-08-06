@@ -22,9 +22,9 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
     const [open, setOpen] = useState<boolean>(false)
 
     useEffect(() => {
-        console.log({ filters }, fieldName)
+        
         if (
-            filters.attributes.filter((item) => item.f === fieldName).length >
+            filters?.attributes.filter((item) => item.f === fieldName).length >
                 0 ||
             openState
         )

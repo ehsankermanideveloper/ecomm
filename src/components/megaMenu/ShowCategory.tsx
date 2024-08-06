@@ -25,7 +25,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
         return id === showCategorySelected?.id
     }
 
-    console.log({children})
+  
 
     return (
         <div className="m-auto flex h-[calc(100vh-100px)] w-[1440px] flex-row justify-between overflow-hidden overflow-x-auto rounded-2xl bg-white">

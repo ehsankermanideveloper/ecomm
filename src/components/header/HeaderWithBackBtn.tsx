@@ -1,8 +1,8 @@
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
-import Link from 'next/link'
 import type { FC } from 'react'
 import { Button } from '../ui/button'
+import { Link } from '@/navigation'
 
 interface HeaderWithBackBtnProps {
     className?: string

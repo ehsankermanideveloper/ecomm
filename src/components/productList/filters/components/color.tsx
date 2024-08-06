@@ -7,7 +7,7 @@ interface colorProps {
 }
 
 const color: FC<colorProps> = ({ data, className }) => {
-    console.log(data)
+    
     return <></>
 }
 export default color
