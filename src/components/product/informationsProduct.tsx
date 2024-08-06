@@ -88,7 +88,7 @@ export default function InformationsProduct({ result }: Props) {
 
                     <div className="flex flex-col gap-2">
                         <Link
-                            href={suggestedInstance?.store.slug}
+                            href={suggestedInstance?.store?.slug ?? ''}
                             className="text-lg font-normal text-black underline underline-offset-4"
                         >
                             {suggestedInstance?.store.name}
@@ -100,7 +100,7 @@ export default function InformationsProduct({ result }: Props) {
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct />
+                        <FeatureInfoIsProduct {...suggestedInstance} />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}

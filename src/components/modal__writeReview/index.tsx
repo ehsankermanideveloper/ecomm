@@ -2,11 +2,23 @@
 import { FormEvent, useState } from 'react'
 import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../form'
 import Price from '../product/price'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import addReview from '@/queries/reviews/addReview'
 
 export default function ModalWriteReview() {
     const [positive, setPositive] = useState<string[]>([])
     const [nagaitve, setNagative] = useState<string[]>([])
-    const [uploadImage, setUploadImage] = useState<File>()
+    const [filesID, setFilesID] = useState<string[]>()
+
+    const queryClient = useQueryClient()
+
+    const addReviewMutation = useMutation({
+        mutationKey: ['Add review'],
+        mutationFn: addReview,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
+        },
+    })
 
     const submitForm = (e: FormEvent) => {
         e.preventDefault()
@@ -15,9 +27,25 @@ export default function ModalWriteReview() {
             email: { value: string }
             password: { value: string }
         }
+
+        addReviewMutation.mutate({
+            title: 'string',
+            content: 'string',
+            rating: 0,
+            positivePoints: ['string'],
+            negativePoints: ['string'],
+            tags: ['string'],
+            isAnonymous: true,
+            gallery: [
+                {
+                    fileId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+                },
+            ],
+            productInstanceId: '3fa85f64-5717-4562-b3fc-2c963f66afa6',
+        })
     }
     return (
-        <div className="relative h-dvh overflow-y-auto lg:h-auto">
+        <div className="relative h-dvh overflow-y-auto lg:h-[85vh] lg:overflow-y-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                     Write a review
@@ -63,7 +91,7 @@ export default function ModalWriteReview() {
                     />
                     <UploadImage
                         label="Upload image (Optional)"
-                        handleFile={setUploadImage}
+                        filesID={setFilesID}
                     />
 
                     <CheckBox label="Post a comment anonymously" />

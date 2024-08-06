@@ -3,11 +3,11 @@ import { Link } from '@/navigation'
 import ButtonAddToCart from '../button__addToCart'
 import Price from './price'
 
-export default function FeatureInfoIsProduct(data: any) {
+export default function FeatureInfoIsProduct({ price, currency }: any) {
     return (
         <>
             <div className="w-[26.875rem]">
-                <Price price={'40.00'} discount={10} currency="$" />
+                <Price price={price} currency={currency ?? '$'} />
 
                 <div className="mt-2 font-bold text-black">
                     As low as $27/mo <span className="font-normal">with</span>{' '}
