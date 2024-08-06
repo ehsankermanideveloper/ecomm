@@ -38,7 +38,7 @@ export default function Modal({
                 <div
                     ref={ref}
                     className={cn(
-                        'animate__animated animate__slideInUp relative min-h-40 w-full overflow-hidden rounded-2xl bg-white delay-0 lg:max-w-sm',
+                        'animate__animated animate__slideInUp relative min-h-40 w-full overflow-hidden rounded-2xl bg-white delay-0 lg:max-h-[85vh] lg:max-w-sm',
                         className
                     )}
                 >
@@ -47,18 +47,11 @@ export default function Modal({
                             `absolute z-10 ${
                                 closeBack
                                     ? !largeScreen
-                                        ? 'start-4 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white'
+                                        ? 'start-4 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-white shadow-xs-dark'
                                         : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
                                     : 'end-4 top-3.5 ms-auto rotate-45 text-2xl'
                             }`
                         )}
-                        style={
-                            closeBack
-                                ? {
-                                      boxShadow: '0px 4px 24px 0px #0000001A',
-                                  }
-                                : null
-                        }
                         onClick={handleClose}
                     >
                         {closeBack ? (

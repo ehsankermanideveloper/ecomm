@@ -39,11 +39,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(() => {
-                router.push('/en')
+                router.push('/')
             })
         }
         if (isError && error?.message) {
-            console.log({ error })
             setError('password', {
                 type: 'pattern',
                 message: error.message,

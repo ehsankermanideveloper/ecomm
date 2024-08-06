@@ -1,38 +1,18 @@
-import React from 'react'
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
-} from '../ui/accordion'
+} from '../../ui/accordion'
 import { InfoCircle } from 'iconsax-react'
+import { type AboutProduct } from './type'
 
-const dataSpecification = [
-    { name: 'length', value: 'short' },
-    {
-        name: 'Product code',
-        value: 'IQ4497',
-    },
-    {
-        name: 'Sleeve Length',
-        value: 'Short sleeve',
-    },
-    {
-        name: 'Concept',
-        value: 'EVERYDAY FASHION',
-    },
-    { name: 'Fit', value: 'Loose fit' },
-    {
-        name: 'Description',
-        value: 'Black, Solid-color',
-    },
-    { name: 'Imported', value: 'Yes' },
-    { name: 'Material', value: 'Jersey' },
-]
-
-export default function AboutProduct() {
+export default function AboutProduct({
+    description,
+    specification,
+}: AboutProduct) {
     return (
-        <>
+        <div>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
                 About This item
             </p>
@@ -43,18 +23,18 @@ export default function AboutProduct() {
                 className="w-full"
             >
                 <AccordionItem value="item-1">
-                    <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
+                    <AccordionTrigger
+                        className="text-xs font-bold text-black lg:text-lg"
+                        aria-label="Description"
+                    >
                         Description
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
-                        <p>New Arrival</p>
-                        <p>
-                            Loose-fit romper in textured jersey. Collar, buttons
-                            at front, and patch chest pockets. Gently dropped
-                            shoulders, elbow-length sleeves, and an elasticized
-                            seam at waist with removable tie belt.
-                        </p>
-                        <p>Article number:1236278001</p>
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: description,
+                            }}
+                        />
                     </AccordionContent>
                 </AccordionItem>
 
@@ -62,17 +42,17 @@ export default function AboutProduct() {
                     <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         Specification
                     </AccordionTrigger>
-                    <AccordionContent>
+                    <AccordionContent aria-label="Specification">
                         <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                            {dataSpecification.map((item, index) => (
+                            {specification?.map((item: any, index: number) => (
                                 <li
                                     className="capitalize"
                                     key={`specification-item-${index}`}
                                 >
                                     <span className="font-semibold">
-                                        {item.name}:
+                                        {item.field.name}:
                                     </span>
-                                    <span>{item.value}</span>
+                                    <span className="ms-1">{item.value}</span>
                                 </li>
                             ))}
                         </ul>
@@ -84,6 +64,6 @@ export default function AboutProduct() {
                 <InfoCircle size={18} />
                 <span>Report This item</span>
             </div>
-        </>
+        </div>
     )
 }

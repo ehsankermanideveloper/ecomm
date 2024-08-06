@@ -23,6 +23,8 @@ import Sellers from '../product/sellers'
 import CarouselProductCompareMobile from '../carousel__product-compare-mobile'
 import Price from '../product/price'
 import ModalAddToCart from '../modal__addTocart'
+import { result } from 'lodash'
+import useGetProduct from '@/queries/useGetProduct'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -125,6 +127,7 @@ type Props = {
 }
 
 export default function ProductPageMobile({ id, slug }: Props) {
+    const { result, success } = useGetProduct(id, slug)
     return (
         <>
             <HeaderProductMobile />
@@ -264,7 +267,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
 
             <ContainerPrimary className="p-5">
                 <div className="rounded-2xl p-5 shadow-xl">
-                    <AboutProduct />
+                    <AboutProduct description='' specification={[]} />
                 </div>
             </ContainerPrimary>
 

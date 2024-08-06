@@ -1,13 +1,18 @@
 'use client'
-import React from 'react'
+import './index.css'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '../carousel/NavigationButton'
-import data from '@/components/slider__product/data'
+import Image from '../image'
+import { Galleries } from './type'
 
-export default function ModalProductGallery() {
+type Props = {
+    galleries?: Galleries[]
+}
+
+export default function ModalProductGallery({ galleries }: Props) {
     return (
-        <div className="relative flex h-dvh flex-col lg:h-auto">
+        <div className="relative flex h-dvh flex-col rounded-2xl shadow-lg-dark lg:h-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-xl font-bold text-[#212121] lg:text-start">
                     Product Gallery
@@ -25,15 +30,23 @@ export default function ModalProductGallery() {
                     }}
                     pagination={{
                         el: '#product-gallery',
-                        renderBullet(index, className) {
-                            return `<div class="swiper-pagination-bullet" style="border:1px solid #CDCFD2; background-image:url(${data[index]}); background-size:cover; background-position:center center; background-repeat: no-repeat;"></div>`
+                        renderBullet: (index, className) => {
+                            let url = galleries[index].file.link
+
+                            return `<div class="swiper-pagination-bullet" style="background-image:url(${url})"></div>`
                         },
                         clickable: true,
                     }}
                 >
-                    {data.map((item, index) => (
+                    {galleries.map(({ priority, file }, index) => (
                         <SwiperSlide key={`modal-product-slide-${index}`}>
-                            <img src={item} alt="" className="h-full w-full" />
+                            <Image
+                                src={file.link}
+                                alt=""
+                                width={605}
+                                height={605}
+                                className="h-full w-full"
+                            />
                         </SwiperSlide>
                     ))}
                 </Swiper>
@@ -45,24 +58,15 @@ export default function ModalProductGallery() {
                 />
             </div>
 
-            <div className="scroll-0 mb-auto mt-4 grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
+            <div className="scroll-0 relative mb-auto mt-4 flex-grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
                 <div
                     id="product-gallery"
                     className="mb-6 flex"
                     style={{
-                        width: data.length * 112,
+                        width: galleries.length * 112,
                     }}
                 />
             </div>
-
-            <style jsx>{`
-                #product-gallery {
-                    --swiper-pagination-bullet-width: 104px;
-                    --swiper-pagination-bullet-height: 104px;
-                    --swiper-pagination-bullet-border-radius: 1rem;
-                    --swiper-pagination-bullet-inactive-opacity: 0.4;
-                }
-            `}</style>
         </div>
     )
 }

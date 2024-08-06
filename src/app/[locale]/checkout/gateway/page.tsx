@@ -7,7 +7,7 @@ export default function Gateway(props) {
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-20">
             <HeaderWithBackBtn
-                urlLink={`/${locale}/checkout/payment`}
+                urlLink={`/checkout/payment`}
                 title="Payment Gateway"
             />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">

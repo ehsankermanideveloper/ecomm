@@ -1,31 +1,53 @@
 'use client'
-import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
-import { ReactNode, useState, type FC } from 'react'
-import { FilterItem } from '../types'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
+import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
+import { ReactNode, useEffect, useState, type FC } from 'react'
 
 interface CollapsibleLayoutItemProps {
-    item: FilterItem
+    name?: string
+    open?: boolean
+    fieldName?: string
     children: ReactNode
 }
 
 const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
-    item,
-    children,
+    name = '',
+    children = '',
+    fieldName = '',
+    open: openState,
 }) => {
+    const { filters } = useFilterQuery()
+
     const [open, setOpen] = useState<boolean>(false)
+
+    useEffect(() => {
+        
+        if (
+            filters?.attributes.filter((item) => item.f === fieldName).length >
+                0 ||
+            openState
+        )
+            setOpen(true)
+    }, [filters])
 
     const handelClick = () => setOpen(!open)
     return (
-        <div className={cn("flex flex-col gap-6 text-[#292D32] transition delay-150 duration-1000 ")}>
+        <div
+            className={cn(
+                'flex w-full flex-col gap-6 text-[#292D32] transition delay-150 duration-1000'
+            )}
+        >
             <span
-                className="flex cursor-pointer flex-row justify-between items-center"
+                className="flex cursor-pointer flex-row items-center justify-between"
                 onClick={handelClick}
             >
-                {item?.name}
+                {name}
                 {open ? <ArrowUp2 size={16} /> : <ArrowDown2 size={16} />}
             </span>
-            {open && children}
+            <div className={cn('hidden w-full', open && 'flex')}>
+                {children}
+            </div>
         </div>
     )
 }

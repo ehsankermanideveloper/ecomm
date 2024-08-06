@@ -24,39 +24,34 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     direction = 'horizontal',
 }) => {
     const {
-        colors,
-        favorite,
-        id,
-        image,
-        title,
-        discount,
-        currency,
+        colorOptions,
+        gallery,
+        instanceCount,
         price,
-        rate,
-        reviews,
-        shipping,
-        fromPrice,
-        toPrice,
+        productId,
+        slug,
+        title,
     } = product
+
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
-                href={`/${locale}/product/${id}/${title}`}
+                href={`/product/${slug}/${title}`}
                 className={cn(
                     'relative block overflow-hidden rounded-2xl',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
-                <Favorite {...{ favorite }} />
+                {/* <Favorite {...{ favorite }} /> */}
                 <Image
-                    src={image}
+                    src={gallery[0]?.url ?? ''}
                     width={230}
                     height={230}
                     alt=""
                     className="aspect-square h-full w-full"
                 />
 
-                <ColorBullets colors={colors} />
+                <ColorBullets colors={colorOptions} />
             </Link>
 
             <div
@@ -65,25 +60,25 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
-                {discount && (
+                {'discount' && (
                     <div className="flex items-start gap-2">
                         <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
-                            NOW {currency}
-                            {price}
+                            NOW {'$'}
+                            {20}
                         </p>
                         <PriceOffer
                             price={String(price)}
-                            currency={currency}
-                            discount={discount}
+                            currency={'$'}
+                            discount={20}
                         />
                     </div>
                 )}
 
-                {fromPrice && toPrice && (
+                {price && (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        From {currency}
-                        {fromPrice} - {currency}
-                        {toPrice}
+                        From {'$'}
+                        {price.min} - {'$'}
+                        {price.max}
                     </div>
                 )}
 
@@ -93,16 +88,16 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{rate}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-black">{'rate'}</span>{' '}
+                    {/* <span className="text-[#847379]">({reviews} Reviews)</span> */}
                 </div>
 
                 <div className="flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size={18} />
-                        {shipping}
+                        {'shipping'}
                     </div>
-                    {discount && <BadgeOffer discount={discount} />}
+                    {'discount' && <BadgeOffer discount={20} />}
                 </div>
             </div>
         </div>

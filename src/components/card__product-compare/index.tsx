@@ -1,63 +1,42 @@
-import { Heart, Star1, TruckFast } from 'iconsax-react'
+import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import React from 'react'
-import BadgeOffer from '../ui/Badge.offer'
-import PriceOffer from '../price__offer'
+import { Star1, TruckFast } from 'iconsax-react'
 import Favorite from '../button__favorite'
 import ColorBullets from '../color__bullets'
+import PriceOffer from '../price__offer'
+import BadgeOffer from '../ui/Badge.offer'
+import { type CardProductCompare } from './type'
 
-type Props = {
-    id: string
-    image: string
-    colors: string[]
-    favorite: boolean
-    discount?: number
-    price?: number
-    fromPrice?: number
-    toPrice?: number
-    reviews: number
-    currency: string
-    title: string
-    rates?: number
-    shipping: string
-    locale: string | string[]
-}
+export default function CardProductCompare(props: CardProductCompare) {
+    const {
+        id,
+        colors,
+        currency,
+        discount,
+        image,
+        price,
+        shipping,
+        title,
+        favorite,
+        fromPrice,
+        rates,
+        reviews,
+        toPrice,
+        className,
+    } = props
 
-export default function Card({
-    colors,
-    currency,
-    discount,
-    favorite,
-    id,
-    image,
-    price,
-    rates,
-    reviews,
-    shipping,
-    title,
-    fromPrice,
-    toPrice,
-    locale,
-}: Props) {
     return (
-        <div className="relative">
+        <div className={cn('relative h-full', className)}>
             <Favorite {...{ favorite }} />
 
             <Link
-                href={`/${locale}/product/${id}/${title}`}
-                className="relative block overflow-hidden rounded-2xl"
+                href={`/product/${id}/${title}`}
+                className="relative flex-1 overflow-hidden rounded-2xl"
             >
                 <img src={image} alt="" className="aspect-square w-full" />
 
                 <ColorBullets colors={colors} />
-
-                {discount && (
-                    <div className="absolute bottom-4 end-4">
-                        <BadgeOffer discount={discount} />
-                    </div>
-                )}
             </Link>
-
             <div className="flex flex-col gap-2.5 py-4">
                 {discount && (
                     <div className="flex items-start gap-2">
@@ -81,11 +60,11 @@ export default function Card({
                     </div>
                 )}
 
-                <p className="text-xs font-medium text-[#666465] lg:text-lg">
+                <p className="mb-auto text-xs font-medium text-[#666465] lg:text-lg">
                     {title}
                 </p>
 
-                <div className="flex items-center gap-1.5 text-xs font-bold">
+                <div className="mt-auto flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
                     <span className="text-black">{rates}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
@@ -96,6 +75,7 @@ export default function Card({
                         <TruckFast size={18} />
                         {shipping}
                     </div>
+                    {discount && <BadgeOffer discount={discount} />}
                 </div>
             </div>
         </div>

@@ -21,6 +21,7 @@ import SliderProduct from '@/components/slider__product'
 import useGetProduct from '@/queries/useGetProduct'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { Link } from '@/navigation'
+import { default as sellers } from '../product/sellers/data'
 
 const dataColors = {
     title: 'Clothing Size Group',
@@ -40,23 +41,25 @@ type Props = {
 export default function ProductPage({ id, slug }: Props) {
     const { result, success } = useGetProduct(id, slug)
 
+    const galleries = result?.product?.galleries
+    const description = result?.product?.description?.html
+    const specification = result?.suggestedInstance?.fieldsValue
+
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    {result && (
-                        <SliderProduct galleries={result?.product?.galleries} />
-                    )}
+                    {galleries && <SliderProduct galleries={galleries} />}
 
-                    <AboutProduct />
+                    <AboutProduct {...{ description, specification }} />
 
-                    <Sellers />
+                    <Sellers sellers={sellers} />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct />
+                <InformationsProduct result={result} />
             </ContainerPrimary>
 
             {/* suggestion */}

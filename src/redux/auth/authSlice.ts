@@ -36,7 +36,7 @@ export const login = createAsyncThunk(
 
 export const getUser = createAsyncThunk('auth/getUser', async (_, { dispatch }) => {
     const token = getSession();
-    const response = await getUserDataInit({ accessToken: token.accessToken });
+    const response = await getUserDataInit({ accessToken: (await token).accessToken });
     if (response.success && response?.result) {
         dispatch(setUser(response?.result));
     }
@@ -45,13 +45,13 @@ export const getUser = createAsyncThunk('auth/getUser', async (_, { dispatch }) 
 
 export const logout = createAsyncThunk('auth/logout', async (_, { dispatch }) => {
     const token = getSession();
-    await logoutUser({ refreshToken: token.refreshToken });
+    await logoutUser({ refreshToken: (await token).refreshToken });
     clearSession();
     dispatch(clearAuth());
 });
 
 export const refreshToken = createAsyncThunk('auth/refreshToken', async (_, { dispatch }) => {
-    const { refreshToken } = getSession();
+    const { refreshToken } =await getSession();
     if (!refreshToken) {
         dispatch(logout());
         throw new Error('No refresh token available');

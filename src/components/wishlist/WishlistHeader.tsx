@@ -9,116 +9,19 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
+import { WishlistHeaderProps } from './type'
 
-interface WishlistHeaderProps {}
-
-const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
-    const data = [
-        {
-
-            id: 'MacBook-pro-2222',
-            name: 'MacBook Pro',
-            subName: '16-inch (M2)',
-            seller: { name: 'Mosiso', id: 'Mosiso' },
-            pic: '/images/landing/saving-2.png',
-            properties: [
-                {
-                    id: 'Color',
-                    key: 'Color',
-                    value: 'Space Gray',
-                },
-                {
-                    id: 'CPU',
-                    key: 'CPU',
-                    value: '8-Core',
-                },
-                {
-                    id: 'Storage',
-                    key: 'Storage',
-                    value: '512GB SSD',
-                },
-                {
-                    id: 'Memory',
-                    key: 'Memory',
-                    value: '8GB unified memory',
-                },
-            ],
-            price: {
-                final_price: {
-                    __typename: 'Money',
-                    currency: '$',
-                    value: '1,199.00',
-                },
-                regular_price: {
-                    __typename: 'Money',
-                    currency: '$',
-                    value: '1,399',
-                },
-                discount: {
-                    __typename: 'ProductDiscount',
-                    amount_off: 100000,
-                    percent_off: 66.67,
-                },
-                fixed_product_taxes: [],
-            },
-            count: 1,
-        },
-        {
-            id: 'MacBook-pro-2223',
-            name: 'MacBook Pro',
-            subName: '16-inch (M2)',
-            seller: { name: 'Mosiso', id: 'Mosiso' },
-            pic: '/images/landing/saving-3.png',
-            properties: [
-                {
-                    id: 'Color',
-                    key: 'Color',
-                    value: 'Space Gray',
-                },
-                {
-                    id: 'CPU',
-                    key: 'CPU',
-                    value: '8-Core',
-                },
-                {
-                    id: 'Storage',
-                    key: 'Storage',
-                    value: '512GB SSD',
-                },
-                {
-                    id: 'Memory',
-                    key: 'Memory',
-                    value: '8GB unified memory',
-                },
-            ],
-            price: {
-                final_price: {
-                    __typename: 'Money',
-                    currency: '$',
-                    value: '1,199.00',
-                },
-                regular_price: {
-                    __typename: 'Money',
-                    currency: '$',
-                    value: '1,399',
-                },
-                discount: {
-                    __typename: 'ProductDiscount',
-                    amount_off: 100000,
-                    percent_off: 66.67,
-                },
-                fixed_product_taxes: [],
-            },
-            count: 1,
-        },
-    ]
-
+const WishlistHeader: FC<WishlistHeaderProps> = ({
+    success,
+    result,
+    pagination,
+}) => {
     return (
         <div className="z-30">
             <NavigationMenu className="bg-transparent">
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
-                        <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0">
+                        <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
                             <Heart size="24" color="#070707" />
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Recorder
@@ -127,17 +30,18 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
                                 </span>
                             </span>
                         </NavigationMenuTrigger>
+
                         <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                             <div className="w-[430px]">
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
-                                    Favorites (2)
+                                    Favorites ({result?.length})
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
-                                    {data.map((product, index) => (
+                                    {result?.map((product, index) => (
                                         <Fragment key={product?.id}>
                                             {index > 0 && (
-                                                <div  className="h-[1px] w-full bg-[#e7e7e7]" />
+                                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                             )}
                                             <div className="flex w-full flex-row justify-start gap-2 p-4">
                                                 <Image
@@ -179,7 +83,12 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({}) => {
                                                     <div>
                                                         {product.properties.map(
                                                             (item) => (
-                                                                <div key={item.id} className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]">
+                                                                <div
+                                                                    key={
+                                                                        item.id
+                                                                    }
+                                                                    className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]"
+                                                                >
                                                                     {item.key}:
                                                                     <span className="text-sm font-medium text-[#070707]">
                                                                         {

@@ -15,6 +15,7 @@ export default function ButtonAddToCart({ className }: Props) {
                 className
             )}
             style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
+            aria-label="add to cart"
         >
             Add to cart
         </ButtonModal>

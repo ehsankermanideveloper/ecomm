@@ -1,7 +1,7 @@
 import { ProductsListProps } from '.'
 import { FilterItem } from './filters/types'
 
-export const filters: FilterItem[] = [
+export const filters = [
     {
         id: 'd09dddb7-4722-408f-a180-dd629be78a55',
         createdAt: '2024-07-03T05:39:16.371Z',
@@ -412,8 +412,8 @@ export const filters: FilterItem[] = [
     },
 ]
 
-export const products: ProductsListProps = {
-    title: "Apple Deal",
+export const products  = {
+    title: 'Apple Deal',
     filters: filters,
     description: 'Price when purchased online',
     products: [

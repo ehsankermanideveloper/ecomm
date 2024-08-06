@@ -27,7 +27,7 @@ export default function CarouselTrendingProducts() {
                 }}
                 onSlideChange={(e) => {
                     setActiveSlide(e.activeIndex)
-                    console.log(e.activeIndex)
+                   
                 }}
             >
                 {data.map((item, index) => (

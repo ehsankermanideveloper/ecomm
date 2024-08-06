@@ -1,7 +1,7 @@
 export default [
     {
-        id: 'saving-1',
-        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-1.png',
         retes: 4.9,
         reviews: 107,
@@ -13,8 +13,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'saving-2',
-        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-2.png',
         retes: 4.9,
         reviews: 107,
@@ -26,8 +26,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'saving-3',
-        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-3.png',
         retes: 4.9,
         reviews: 107,
@@ -39,8 +39,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'saving-4',
-        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-4.png',
         retes: 4.9,
         reviews: 107,
@@ -52,8 +52,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'saving-5',
-        title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-2.png',
         retes: 4.9,
         reviews: 107,
@@ -65,8 +65,8 @@ export default [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
     {
-        id: 'saving-6',
-        title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
+        id: 'b10f9fe0-989b-4c3e-aef9-3314ec3e84b2',
+        title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
         image: '/images/landing/saving-1.png',
         retes: 4.9,
         reviews: 107,

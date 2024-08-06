@@ -40,7 +40,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            <Link href={`/category/${category?.id}`}>
+                            <Link href={`/category/${category?.slug}`}>
                                 {category.name}
                             </Link>
                         </li>

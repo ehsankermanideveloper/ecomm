@@ -3,14 +3,14 @@ import type { FC } from 'react'
 
 export type MenuItem = {
     name: string
-    url: string
+    slug: string
     id: string
 }
 
-const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, url }) => {
+const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, slug }) => {
     return (
         <Link
-            href={`/search/${name}`}
+            href={`/search/${slug}`}
             className="lin text-sm font-light text-[#46474a]"
         >
             {name}

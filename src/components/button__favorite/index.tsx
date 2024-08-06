@@ -1,26 +1,41 @@
 'use client'
 import { cn } from '@/lib/utils'
+import postWishlists from '@/queries/wishlists/postWishlists'
+import removeWishlist from '@/queries/wishlists/removeWishlists'
 import { Heart } from 'iconsax-react'
-import React, { ButtonHTMLAttributes, useState } from 'react'
+import { ButtonHTMLAttributes, useState } from 'react'
 
 type Props = {
     favorite?: boolean
+    productId?: string
+    productSlug?: string
     className?: string
 } & ButtonHTMLAttributes<HTMLButtonElement>
-export default function ButtonFavorite({
-    favorite,
-    className,
-    ...rest
-}: Props) {
+
+export default function ButtonFavorite(props: Props) {
+    const { favorite, productId, productSlug, className, ...rest } = props
+
     const [status, setStatus] = useState(favorite)
 
-    const handle = () => {
-        setStatus(!status)
+    const handle = async () => {
+        if (status) {
+            const res = await postWishlists('/items', {
+                type: 'favorite',
+                additionalValue: productSlug,
+                productId,
+            })
+
+            if (res.success) setStatus(true)
+        } else {
+            const res = await removeWishlist(productId)
+            if (res.success) setStatus(false)
+        }
     }
 
     return (
         <button
             type="button"
+            aria-label="favorite"
             className={cn(
                 'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3me]',
                 className
