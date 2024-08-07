@@ -22,10 +22,12 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
         setPriceFilter(price)
     }
 
+    console.log(priceRange)
+
     return (
         <ul className={cn('flex w-full flex-col rounded-2xl p-6', className)}>
             {priceRange && (
-                <li key={'filter'} className="w-full">
+                <li key={'price'} className="w-full">
                     <CollapsibleLayoutItem name="Price" open>
                         <PriceRangSlider
                             from={price?.min}
@@ -40,8 +42,11 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
             <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
             {brands && (
                 <li key={'filter'} className="w-full">
-                    <CollapsibleLayoutItem name="Brand">
-                        <BrandFilters brands={brands}  />
+                    <CollapsibleLayoutItem
+                        name="Brand"
+                        open={selectedFilters.brands.length > 0}
+                    >
+                        <BrandFilters brands={brands} />
                     </CollapsibleLayoutItem>
                 </li>
             )}
@@ -55,7 +60,11 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                         )}
                         <li key={attribute?.id} className="">
                             <CollapsibleLayoutItem
-                                fieldName={attribute.fieldName}
+                                open={
+                                    selectedFilters.attributes.filter(
+                                        (item) => item.f === attribute.fieldName
+                                    ).length > 0
+                                }
                                 name={attribute.name}
                             >
                                 <ShowFilterItem
@@ -71,5 +80,3 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
     )
 }
 export default FilterSidebar
-
-att: [{ f: 'color-option', t: 'color', v: '#ffffff' }]

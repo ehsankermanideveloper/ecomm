@@ -11,7 +11,8 @@ interface BrandFiltersProps {
 }
 
 const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
-    const { setBrandFilter } = useFilterQuery()
+    const { setBrandFilter, clearBrandFilter, isSelectedBrand } =
+        useFilterQuery()
 
     const handleOnChange = ({
         status,
@@ -21,7 +22,7 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
         status: boolean
     }) => {
         if (status) setBrandFilter(value)
-        else return
+        else clearBrandFilter(value)
     }
 
     return (
@@ -33,7 +34,7 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
                 >
                     <span className="flex flex-row items-center justify-start gap-2">
                         <CheckboxInput
-                            checked={value}
+                            checked={isSelectedBrand(brand.value)}
                             className=""
                             onCheckedChange={(e) =>
                                 handleOnChange({

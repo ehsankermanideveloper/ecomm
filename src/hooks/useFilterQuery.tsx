@@ -1,5 +1,5 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 
 interface AttributeProps {
     f: string
@@ -14,7 +14,7 @@ type PriceProps = {
 type Filters = {
     attributes: AttributeProps[]
     price: PriceProps | null
-    brand: string[]
+    brands: string[] | null
 }
 
 function attributesToQuery(attributes: AttributeProps[]) {
@@ -24,12 +24,41 @@ function attributesToQuery(attributes: AttributeProps[]) {
         })
         .join('&')
 }
+
 function brandToQuery(brands: string[]) {
+    if (!brands) return ''
     return brands
         .map((value, index) => {
-            return `brand[${index}]=${value}`
+            return `brands[${index}]=${value}`
         })
         .join('&')
+}
+
+function usePriceFromUrl() {
+    const searchParams = useSearchParams()
+
+    // Use useMemo to parse the price only when searchParams change
+    const price: PriceProps | null = useMemo(() => {
+        const minPrice = searchParams.get('price[min]')
+        const maxPrice = searchParams.get('price[max]')
+
+        // Ensure both min and max price exist and are valid numbers
+        if (minPrice && maxPrice) {
+            const min = parseFloat(minPrice)
+            const max = parseFloat(maxPrice)
+
+            if (!isNaN(min) && !isNaN(max)) {
+                return { min, max }
+            }
+        }
+        return null // Return null if price parameters are invalid or missing
+    }, [searchParams])
+
+    return price
+}
+
+function priceToQuery(price: PriceProps) {
+    return price ? 'price[min]=' + price?.min + '&price[max]=' + price.max : ''
 }
 
 const parseAttributesFromQuery = (
@@ -59,45 +88,59 @@ const parseAttributesFromQuery = (
 
 const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] => {
     const brands: string[] = []
+
     const keys = Array.from(searchParams.keys()).filter((key) =>
         key.startsWith('brands')
     )
 
     keys.forEach((key) => {
         const match = key.match(/brands\[(\d+)\]/)
+
         if (match) {
             const index = parseInt(match[1], 10)
             brands[index] = searchParams.get(key) || ''
         }
     })
-
-    return brands
+    return brands.filter((brand) => brand !== undefined)
 }
 
 export default function useFilterQuery() {
     const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
-    const priceParam = searchParams.get('price')
-    const brandParam = searchParams.get('brand')
-
     const attributes = parseAttributesFromQuery(searchParams)
     const brands = parseBrandsFromQuery(searchParams)
-    const param = useMemo(
-        () => (key: string) => searchParams.get(key),
-        [searchParams]
-    )
+    const price = usePriceFromUrl()
+    const param = (key: string) => searchParams.get(key)
 
     const filters: Filters = useMemo(() => {
-        const getFilters = () => {
-            return {
-                price: priceParam ? JSON.parse(priceParam) : null,
-                attributes: attributes,
-                brand: brandParam ? JSON.parse(brandParam) : [],
-            }
+        return {
+            price: price ? price : null,
+            attributes,
+            brands,
         }
-        return getFilters()
-    }, [priceParam, attributes])
+    }, [price, attributes, brands])
+    const constructQueryString = ({
+        newAttributes,
+        newPrice,
+        newBrands,
+    }: {
+        newBrands?: string[]
+        newPrice?: PriceProps
+        newAttributes?: AttributeProps[]
+    }) => {
+        const query = [
+            priceToQuery(newPrice ?? price),
+            attributesToQuery(newAttributes ?? attributes),
+            brandToQuery(newBrands ?? brands),
+        ]
+            .filter(Boolean)
+            .join('&')
+
+        console.log(query)
+
+        return query
+    }
 
     const setFiltersOnUrl = ({
         attributes,
@@ -108,19 +151,17 @@ export default function useFilterQuery() {
         price?: PriceProps
         attributes?: AttributeProps[]
     }) => {
-        var query = ''
-        if (price) {
-            query = `${price ? 'price[min]=' + price?.min + '&price[max]=' + price.max + '&' : ''}${attributesToQuery(filters.attributes)}`
-        } else if (brands) {
-            query = `${filters.price ? 'price[min]=' + filters?.price?.min + '&price[max]=' + filters?.price.max + '&' : ''}${attributesToQuery(filters.attributes)}${brandToQuery(brands)}`
-        } else if (attributes) {
-            query = `${filters.price ? 'price[min]=' + filters?.price?.min + '&price[max]=' + filters?.price.max + '&' : ''}${attributesToQuery(attributes)}`
-        } else query = ''
-        router.push(`${pathname}${query.length > 0 ? '?' + query : ''}`)
+        const query = constructQueryString({
+            newAttributes: attributes,
+            newPrice: price,
+            newBrands: brands,
+        })
+
+        router.push(`${pathname}?${query}`)
     }
 
     const clearAttributeFilter = (attribute: AttributeProps) => {
-        const newAttributes = filters.attributes.filter(
+        const newAttributes = attributes.filter(
             (item) => item.f !== attribute.f || item.v !== attribute.v
         )
         setFiltersOnUrl({ attributes: newAttributes })
@@ -129,33 +170,48 @@ export default function useFilterQuery() {
     const setPriceFilter = (price: PriceProps) => {
         setFiltersOnUrl({ price })
     }
+
     const setBrandFilter = (brand: string) => {
-        setFiltersOnUrl({ brands: [...brands, brand] })
+        setFiltersOnUrl({
+            brands: [...brands, brand],
+            attributes: attributes,
+            price: price,
+        })
+    }
+    const clearBrandFilter = (brand: string) => {
+        const newBrands = brands.filter((thisBrand) => thisBrand !== brand)
+
+        setFiltersOnUrl({
+            brands: newBrands,
+            attributes: attributes,
+            price: price,
+        })
     }
 
     const addAttributeFilter = (newAttribute: AttributeProps) => {
         setFiltersOnUrl({
-            attributes: [...filters.attributes, newAttribute],
+            attributes: [...attributes, newAttribute],
         })
     }
 
-    const isSelectedAttribute = useCallback(
-        (props: AttributeProps) => {
-            if (!filters.attributes) return false
-            const attribute: AttributeProps[] = filters.attributes.filter(
-                (item: AttributeProps) =>
-                    item.f === props.f && item.v === props.v
-            )
-            if (attribute && attribute.length > 0) return true
-            return false
-        },
-        [filters.attributes]
-    )
-
     const query = useMemo(() => {
-        const queryParams = `${filters.price ? 'price[min]=' + filters?.price?.min + '&price[max]=' + filters?.price.max + '&' : ''}${attributesToQuery(filters?.attributes)}`
+        const queryParams = constructQueryString({
+            newAttributes: attributes,
+            newBrands: brands,
+            newPrice: price,
+        })
         return queryParams
-    }, [priceParam, attributes])
+    }, [attributes, brands, price])
+
+    const isSelectedAttribute = (props: AttributeProps) => {
+        return attributes.some(
+            (item) => item.f === props.f && item.v === props.v
+        )
+    }
+
+    const isSelectedBrand = (value: string) => {
+        return brands.includes(value)
+    }
 
     const clear = () => {
         setFiltersOnUrl({
@@ -167,12 +223,14 @@ export default function useFilterQuery() {
     return {
         param,
         setBrandFilter,
+        clearBrandFilter,
         addAttributeFilter,
         clearAttributeFilter,
         setPriceFilter,
         clear,
         filters,
         isSelectedAttribute,
+        isSelectedBrand,
         query,
     }
 }

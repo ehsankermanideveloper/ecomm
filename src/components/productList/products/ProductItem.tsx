@@ -24,6 +24,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     direction = 'horizontal',
 }) => {
     const {
+        review,
         colorOptions,
         gallery,
         instanceCount,
@@ -88,8 +89,10 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{'rate'}</span>{' '}
-                    {/* <span className="text-[#847379]">({reviews} Reviews)</span> */}
+                    <span className="text-black">{review.avg}</span>{' '}
+                    <span className="text-[#847379]">
+                        ({review.count} Reviews)
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

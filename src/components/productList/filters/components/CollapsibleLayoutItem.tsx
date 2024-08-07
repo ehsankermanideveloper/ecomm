@@ -14,22 +14,9 @@ interface CollapsibleLayoutItemProps {
 const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
     name = '',
     children = '',
-    fieldName = '',
     open: openState,
 }) => {
-    const { filters } = useFilterQuery()
-
-    const [open, setOpen] = useState<boolean>(false)
-
-    useEffect(() => {
-        
-        if (
-            filters?.attributes.filter((item) => item.f === fieldName).length >
-                0 ||
-            openState
-        )
-            setOpen(true)
-    }, [filters])
+    const [open, setOpen] = useState<boolean>(openState)
 
     const handelClick = () => setOpen(!open)
     return (
