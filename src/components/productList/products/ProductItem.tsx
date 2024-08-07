@@ -1,14 +1,13 @@
+import ColorBullets from '@/components/color__bullets'
+import { Link } from '@/navigation'
 import type { FC } from 'react'
 import { Product } from '..'
-import Favorite from '@/components/button__favorite'
-import { Link } from '@/navigation'
-import ColorBullets from '@/components/color__bullets'
 
-import { Star1, TruckFast } from 'iconsax-react'
+import PriceOffer from '@/components/price__offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { cn } from '@/lib/utils'
+import { Star1, TruckFast } from 'iconsax-react'
 import Image from 'next/image'
-import PriceOffer from '@/components/price__offer'
 
 interface ProductItemProps {
     product: Product
@@ -37,7 +36,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
-                href={`/product/${slug}/${title}`}
+                href={`/product/${productId}/${slug}`}
                 className={cn(
                     'relative block overflow-hidden rounded-2xl',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
