@@ -1,0 +1,31 @@
+'use client'
+import React, { useEffect, useState } from 'react'
+import { type Rating } from './type'
+import Star from '../icons/star'
+
+export default function Rating({ range = 5, onChange, ...rest }: Rating) {
+    const [count, setCount] = useState(0)
+
+    useEffect(() => {
+        if (count > 0) onChange(count)
+    }, [count])
+
+    return (
+        <div className="flex" {...rest}>
+            {Array.from({ length: range }).map((_, index) => (
+                <button
+                    type="button"
+                    onClick={() => {
+                        setCount(index + 1)
+                    }}
+                >
+                    <Star
+                        type={count >= index + 1 ? 'solid' : 'outline'}
+                        color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
+                        size={32}
+                    />
+                </button>
+            ))}
+        </div>
+    )
+}

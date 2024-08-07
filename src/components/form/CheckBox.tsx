@@ -5,10 +5,11 @@ import Check from '../icons/check'
 type Props = {
     label?: string
     className?: string
+    name?: string
     onChange?: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
-export function CheckBox({ label, onChange, className }: Props) {
+export function CheckBox({ label, onChange, className, name }: Props) {
     const [checked, setChecked] = useState(false)
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -23,6 +24,7 @@ export function CheckBox({ label, onChange, className }: Props) {
                 className="appearance-none forced-colors:appearance-auto"
                 checked={checked}
                 onChange={handleChange}
+                name={name}
             />
 
             <div

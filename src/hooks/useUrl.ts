@@ -4,5 +4,8 @@ export default function useUrl() {
     const pathname = usePathname()
     const search = useSearchParams()
 
-    return search ? `${pathname}?${search}` : pathname
+    const params = new URLSearchParams(search.toString())
+    params.delete('productInstanceId')
+
+    return search ? `${pathname}?${params}` : pathname
 }

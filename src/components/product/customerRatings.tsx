@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import ProgressbarProductRating from '../progressbar__product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
 
-export default function CustomerRatings() {
+export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
 
     const largeScreen = useLargeScreen()
@@ -37,14 +37,15 @@ export default function CustomerRatings() {
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                         <ButtonModal
-                            activeModal="write-review"
+                            activeModal={`write-review`}
+                            query={`?productInstanceId=${productInstanceId}`}
                             className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary bg-primary text-white lg:ms-0"
                         >
                             Write a review
                         </ButtonModal>
 
                         <button
-                            className="border-border-primary text-font-gray flex h-10 w-32 items-center justify-center rounded-lg border"
+                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
                             onClick={handleViewAll}
                         >
                             View all reviews

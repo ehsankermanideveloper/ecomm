@@ -1,0 +1,126 @@
+'use client'
+import Image from '@/components/image'
+import addFile from '@/queries/uploadFile/addFile'
+import deleteFile from '@/queries/uploadFile/deleteFile'
+import { useMutation } from '@tanstack/react-query'
+import { ExportCurve } from 'iconsax-react'
+import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import { FileType, type UploadImage } from './type'
+
+export function UploadImage({ filesID, label, ...rest }: UploadImage) {
+    const id = label.split(' ').join('-').toLocaleLowerCase()
+
+    const inputRef = useRef(null)
+
+    const [images, setImages] = useState<FileType[]>([])
+
+    // add image
+    const addFileMutation = useMutation({
+        mutationKey: ['add-image-file'],
+        mutationFn: addFile,
+        onSuccess: (res) => {
+            if (res.success)
+                setImages((img) => [
+                    ...img,
+                    { link: res.result.link, id: res.result.id },
+                ])
+            else {
+                console.log(res)
+            }
+        },
+    })
+
+    // delete image
+    const deleteFileMutation = useMutation({
+        mutationKey: ['delete-image-file'],
+        mutationFn: deleteFile,
+        onSuccess: (res) => {
+            if (res.success) {
+                console.log(res)
+            } else {
+                alert('This action not work, Please not try!')
+            }
+        },
+    })
+
+    const uploadHandle = () => inputRef.current.click()
+
+    const deleteHandle = (imageId: string) => {
+        deleteFileMutation.mutateAsync(imageId)
+    }
+
+    const changeHandle = (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files
+
+        if (file && file.length > 0) {
+            const formData = new FormData()
+
+            formData.append('file', file[0])
+            formData.append('description', file[0].name)
+            formData.append('isPublic', 'true')
+            formData.append('storagePath', 'markets')
+
+            addFileMutation.mutateAsync(formData)
+        }
+    }
+
+    useEffect(() => {
+        filesID(images)
+    }, [images])
+
+    return (
+        <div className="relative flex flex-col gap-1.5">
+            <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
+                {label}
+            </label>
+
+            <button
+                type="button"
+                className="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-[#ACC6CD] font-normal text-[#5F8D98]"
+                onClick={uploadHandle}
+            >
+                <ExportCurve variant="Outline" size={32} />
+                <p>Upload image (JPG, PNG)</p>
+            </button>
+
+            {/* hidden element */}
+            <input
+                id={id}
+                ref={inputRef}
+                type="file"
+                className="hidden"
+                onChange={changeHandle}
+                accept="image/*"
+                style={{
+                    boxShadow: '0px 1px 2px 0px #1018280D',
+                }}
+                {...rest}
+            />
+
+            {images && (
+                <div className="flex flex-wrap gap-1.5">
+                    {images.map((image) => (
+                        <div
+                            key={image.id}
+                            className="relative aspect-square w-14 rounded-lg border border-border-primary"
+                        >
+                            <button
+                                className="absolute end-1 top-0.5 flex h-4 w-4 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border-primary bg-white"
+                                onClick={() => deleteHandle(image.id)}
+                            >
+                                -
+                            </button>
+                            <Image
+                                src={image.link}
+                                alt=""
+                                width={300}
+                                height={300}
+                                className="h-full w-full rounded-lg"
+                            />
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}
