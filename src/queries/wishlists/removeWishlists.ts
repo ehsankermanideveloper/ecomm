@@ -3,7 +3,7 @@ import { getSession } from '@/utils/session'
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 export default async function removeWishlist(productId: string) {
-    const { accessToken } = getSession()
+    const { accessToken } =await getSession()
 
     const url = `${apiUrl}/wishlists/items/${productId}`
 

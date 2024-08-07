@@ -1,11 +1,11 @@
 'use client'
+import { cn } from '@/lib/utils'
 import { usePathname } from 'next/navigation'
 import type { FC } from 'react'
 import MobileMenu from '../MobileMenu'
 import SearchInput from '../SearchInput'
 import { MegaMenu } from '../megaMenu'
 import HeadUp from './HeadUp'
-import { cn } from '@/lib/utils'
 
 interface indexProps {
     mobile?: boolean

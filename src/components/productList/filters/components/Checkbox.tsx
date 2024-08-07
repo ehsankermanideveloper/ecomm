@@ -1,19 +1,51 @@
+'use client'
 import type { FC } from 'react'
-import { Attribute, FilterItem } from '../types'
+import { Attribute } from '../types'
 import { cn } from '@/lib/utils'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
+import useFilterQuery from '@/hooks/useFilterQuery'
 interface CheckboxProps {
+    value?: boolean
     data: Attribute
     className?: string
+    fieldName: string
+    onChange?: (value: boolean) => void
 }
 
-const Checkbox: FC<CheckboxProps> = ({ data, className }) => {
+const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
+    const { addAttributeFilter, clearAttributeFilter, isSelectedAttribute } =
+        useFilterQuery()
+    const handleOnChange = ({
+        status,
+        value,
+    }: {
+        status: boolean
+        value: string
+    }) => {
+        if (status) addAttributeFilter({ f: fieldName, v: value })
+        else clearAttributeFilter({ f: fieldName, v: value })
+    }
     return (
         <ul className={cn('flex flex-col gap-6', className)}>
             {data.options.map((option) => (
-                <li className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]">
+                <li
+                    key={option.id}
+                    className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]"
+                >
                     <span className="flex flex-row items-center justify-start gap-2">
-                        <CheckboxInput className="" />
+                        <CheckboxInput
+                            checked={isSelectedAttribute({
+                                f: fieldName,
+                                v: option.value,
+                            })}
+                            className=""
+                            onCheckedChange={(e) =>
+                                handleOnChange({
+                                    status: e ? true : false,
+                                    value: option.value,
+                                })
+                            }
+                        />
                         {option.name}
                     </span>
                     <span>120</span>

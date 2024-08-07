@@ -1,8 +1,9 @@
+import { cn } from '@/lib/utils'
+import { ArrowLeft } from 'iconsax-react'
 import type { FC } from 'react'
 import { Button } from '../ui/button'
-import { ArrowLeft } from 'iconsax-react'
-import { cn } from '@/lib/utils'
 import Link from 'next/link'
+
 
 interface HeaderWithBackBtnProps {
     className?: string
@@ -24,11 +25,11 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
                 className
             )}
         >
-            <Link href={urlLink ?? ''}>
+             <Link href={urlLink}>
                 <Button variant="ghost" onClick={onClickBack}>
                     <ArrowLeft size={24} />
                 </Button>
-            </Link>
+            </Link> 
             <span className="text-xl font-semibold text-[#000]">{title}</span>
             <div className="w-6" />
         </div>

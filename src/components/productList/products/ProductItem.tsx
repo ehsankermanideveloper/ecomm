@@ -24,6 +24,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     direction = 'horizontal',
 }) => {
     const {
+        review,
         colorOptions,
         gallery,
         instanceCount,
@@ -36,7 +37,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
-                href={`/${locale}/product/${slug}/${title}`}
+                href={`/product/${slug}/${title}`}
                 className={cn(
                     'relative block overflow-hidden rounded-2xl',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
@@ -88,8 +89,10 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{'rate'}</span>{' '}
-                    {/* <span className="text-[#847379]">({reviews} Reviews)</span> */}
+                    <span className="text-black">{review.avg}</span>{' '}
+                    <span className="text-[#847379]">
+                        ({review.count} Reviews)
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

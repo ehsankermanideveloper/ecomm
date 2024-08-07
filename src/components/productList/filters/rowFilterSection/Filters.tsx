@@ -1,7 +1,7 @@
 import { Clock, DollarCircle, Shop, Tag } from 'iconsax-react'
 import type { FC } from 'react'
 import ShowFilterItem from '../components/showFilterItem'
-import { FilterItem } from '../types'
+import { FilterItem, FilterType } from '../types'
 import ShowFilterContent from './ShowFilterContent'
 
 interface FiltersProps {}
@@ -12,42 +12,31 @@ const Filters: FC<FiltersProps> = ({}) => {
         createdAt: '2024-07-03T05:39:16.371Z',
         name: 'brand',
         fieldName: 'brand-name',
-        type: 'list',
+        type: FilterType.list,
         affectPrice: false,
         categoryId: '',
 
         options: [
             {
                 id: 'f795c877-4c7a-4e1b-9ed3-5fb2c5e5c8a7',
-                createdAt: '2024-07-03T05:39:16.895Z',
-                updatedAt: '2024-07-03T05:39:16.895Z',
-                deletedAt: null,
                 name: 'LENOVO',
                 value: 'LENOVO',
-                fieldId: 'd09dddb7-4722-408f-a180-dd629be78a55',
-                priority: 0,
                 extra: {},
             },
             {
                 id: '1f6abc71-ad5a-413f-a4c7-0f91c75cde94',
-                createdAt: '2024-07-03T05:39:16.670Z',
-                updatedAt: '2024-07-03T05:39:16.670Z',
-                deletedAt: null,
+
                 name: 'Macbook',
                 value: 'MACBOOK',
-                fieldId: 'd09dddb7-4722-408f-a180-dd629be78a55',
-                priority: 0,
+
                 extra: {},
             },
             {
                 id: 'f4a86bd4-7c22-4ca9-b389-f69772274f9d',
-                createdAt: '2024-07-03T05:39:16.874Z',
-                updatedAt: '2024-07-03T05:39:16.874Z',
-                deletedAt: null,
+
                 name: 'ASUS',
                 value: 'ASUS',
-                fieldId: 'd09dddb7-4722-408f-a180-dd629be78a55',
-                priority: 0,
+
                 extra: {},
             },
         ],
@@ -126,7 +115,7 @@ const Filters: FC<FiltersProps> = ({}) => {
                 Arrow
                 icon={<Tag size={16} />}
             >
-                <ShowFilterItem data={brandFilterData} />
+                <ShowFilterItem fieldName="" data={brandFilterData} />
             </ShowFilterContent>
 
             <ShowFilterContent
@@ -134,7 +123,7 @@ const Filters: FC<FiltersProps> = ({}) => {
                 title="In-Store"
                 icon={<Shop size={16} />}
             >
-                <ShowFilterItem data={brandFilterData} />
+                <ShowFilterItem fieldName="" data={brandFilterData} />
             </ShowFilterContent>
             <ShowFilterContent
                 text="Price"
@@ -143,6 +132,7 @@ const Filters: FC<FiltersProps> = ({}) => {
                 Arrow
             >
                 <ShowFilterItem
+                    fieldName=""
                     className="min-w-80"
                     data={priceFilterData as FilterItem}
                 />
@@ -154,8 +144,8 @@ const Filters: FC<FiltersProps> = ({}) => {
                 Arrow
             >
                 <ShowFilterItem
+                    fieldName=""
                     data={fulfillmentData as FilterItem}
-                    
                 />
             </ShowFilterContent>
         </div>

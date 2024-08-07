@@ -1,12 +1,12 @@
+'use client'
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { useGetProductList } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
-import { FilterItem, Filters } from './filters/types'
 import Products from './products'
-
-export * from './data'
 
 export type Product = {
     title: string
@@ -14,12 +14,14 @@ export type Product = {
     slug: string
     instanceCount: string
     colorOptions: string[]
-    gallery: [
-        {
-            url: string
-            fileId: string
-        },
-    ]
+    gallery: {
+        url: string
+        fileId: string
+    }[]
+    review: {
+        avg: number
+        count: number
+    }
     price: {
         min: number
         max: number
@@ -29,16 +31,21 @@ export type Product = {
 export interface ProductsListProps {
     title: string
     description: string
-    products: Product[]
-    filters: Filters
+    slug: string
 }
 
-const ProductsList: FC<ProductsListProps> = ({
-    description,
-    filters,
-    products,
-    title,
-}) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
+    const { query } = useFilterQuery()
+
+    const { data, refetch, fetchNextPage } = useGetProductList({ query, slug })
+
+    useEffect(() => {
+        refetch()
+    }, [query])
+
+    const filters = data?.pages[0].result.filters
+    const total = data?.pages[0]?.pagination?.total ?? 0
+
     return (
         <div className="grid w-full grid-cols-12 gap-6">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
@@ -59,10 +66,12 @@ const ProductsList: FC<ProductsListProps> = ({
                 filters={filters}
             />
             <Products
+                productCount={total}
                 className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                items={products}
+                items={data?.pages}
                 description={description}
                 title={title}
+                fetchNextPage={fetchNextPage}
             />
         </div>
     )

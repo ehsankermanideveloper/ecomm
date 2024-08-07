@@ -77,12 +77,12 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                 >
                     <li
                         className={cn(
-                            'flex flex-col items-center justify-center gap-4',
+                            'flex flex-col items-center justify-center gap-2',
                             selected === item.title && 'text-[#4A8CE7]'
                         )}
                     >
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span className='text-sm'>{item.title}</span>
                     </li>
                 </Link>
             ))}

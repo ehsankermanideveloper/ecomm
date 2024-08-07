@@ -13,6 +13,7 @@ import 'swiper/css/scrollbar'
 import Modal from '@/components/modal'
 import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
 import ModalWriteReview from '@/components/modal__writeReview'
+import { Suspense } from 'react'
 import { useEffect, useState } from 'react'
 
 type Props = Children
@@ -38,21 +39,23 @@ export default function AppProviders({ children }: Props) {
     })
 
     return (
-        <Provider store={store}>
-            <QueryClientProvider client={queryClient}>
-                {children}
-                <Modal
-                    modalName="share-social"
-                    component={<ModalShareLinkSocial />}
-                />
-                <Modal
-                    modalName="write-review"
-                    closeBack
-                    className="lg:max-w-xl"
-                    component={<ModalWriteReview />}
-                />
-                {devtool && <ReactQueryDevtools initialIsOpen={false} />}
-            </QueryClientProvider>
-        </Provider>
+        <Suspense>
+            <Provider store={store}>
+                <QueryClientProvider client={queryClient}>
+                    {children}
+                    <Modal
+                        modalName="share-social"
+                        component={<ModalShareLinkSocial />}
+                    />
+                    <Modal
+                        modalName="write-review"
+                        closeBack
+                        className="lg:max-w-xl"
+                        component={<ModalWriteReview />}
+                    />
+                    <ReactQueryDevtools initialIsOpen={false} />
+                </QueryClientProvider>
+            </Provider>
+        </Suspense>
     )
 }

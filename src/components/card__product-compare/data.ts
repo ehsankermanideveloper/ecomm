@@ -12,10 +12,5 @@ export default {
     currency: '$',
     favorite: true,
     colors: ['#FFD78A', '#292D32', '#D9D9D9'],
-    compare: [
-        '6.1 in',
-        ['12 / 48 MP', 'f.1.9 / f.2.2'],
-        '12 MP / f2.2',
-        '64 GB',
-    ],
+    
 } satisfies CardProductCompare

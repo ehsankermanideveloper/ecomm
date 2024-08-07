@@ -408,8 +408,6 @@ const data = {
     ],
 }
 
-
-
 // ListItem Component
 interface ListItemProps extends React.ComponentPropsWithoutRef<'a'> {
     title: string
@@ -458,7 +456,7 @@ export function MegaMenu() {
                             <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                                 <ShowCategory
                                     {...data}
-                                    children={categoryData.result}
+                                    children={categoryData?.result}
                                 />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
@@ -470,7 +468,7 @@ export function MegaMenu() {
                             'Technology',
                         ].map((item) => (
                             <NavigationMenuItem key={item}>
-                                <Link href="/docs" legacyBehavior passHref>
+                                <Link href="/" legacyBehavior passHref>
                                     <NavigationMenuLink
                                         className={cn(
                                             navigationMenuTriggerStyle(),
@@ -488,7 +486,7 @@ export function MegaMenu() {
                     <NavigationMenuList>
                         {['Sell', 'Gift Cards'].map((item) => (
                             <NavigationMenuItem key={item}>
-                                <Link href="/docs" legacyBehavior passHref>
+                                <Link href="/" legacyBehavior passHref>
                                     <NavigationMenuLink
                                         className={cn(
                                             navigationMenuTriggerStyle(),

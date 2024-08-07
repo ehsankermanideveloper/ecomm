@@ -1,42 +1,36 @@
 import type { FC } from 'react'
-import { Attribute, Brand } from '../types'
+import { Attribute } from '../types'
 import Checkbox from './Checkbox'
 import Color from './color'
-import FulfillmentSlider from './FulfillmentSlider'
-import PriceRangSlider from './priceRangSlider'
-import Radio from './Radio'
-import RealNumber from './RealNumber'
-import Select from './Select'
-import TextFilter from './Text'
 
 interface ShowFilterItemProps {
+    value?: boolean
     data: Attribute
     className?: string
+    fieldName: string
+    onChange?: (value: boolean) => void
 }
 
-const ShowFilterItem: FC<ShowFilterItemProps> = ({ data, className }) => {
-    switch (data.type) {
+const ShowFilterItem: FC<ShowFilterItemProps> = (props) => {
+    switch (props.data.type) {
         case 'buttonSelect':
-            return <Color data={data} className={className} />
+            return <Color {...props} />
         case 'select':
-            return <Checkbox data={data} className={className} />
-        case 'text':
-            return <TextFilter data={data} className={className} />
-        case 'color':
-            return <Color data={data} className={className} />
-        case 'image':
-            return <TextFilter data={data} className={className} />
+            return <Checkbox {...props} />
 
-        case 'customRange':
-            return <FulfillmentSlider data={data} className={className} />
+        case 'color':
+            return <Color {...props} />
+
+        // case 'customRange':
+        //     return <FulfillmentSlider {...props} />
         case 'list':
-            return <Checkbox data={data} className={className} />
-        case 'radio':
-            return <Radio data={data} className={className} />
-        case 'realNumber':
-            return <RealNumber data={data} className={className} />
-        case 'select':
-            return <Select data={data} className={className} />
+            return <Checkbox {...props} />
+        // case 'radio':
+        //     return <Radio {...props} />
+        // case 'realNumber':
+        //     return <RealNumber {...props} />
+        // case 'select':
+        //     return <Select {...props} />
 
         default:
             return <></>

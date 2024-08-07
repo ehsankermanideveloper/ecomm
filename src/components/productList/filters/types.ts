@@ -42,7 +42,7 @@ export type Brand = {
     name: string
     title: string
     description: string
-    code: string
+    value: string
 }
 export type PriceRange = { max: number; min: number }
 
