@@ -408,8 +408,6 @@ const data = {
     ],
 }
 
-
-
 // ListItem Component
 interface ListItemProps extends React.ComponentPropsWithoutRef<'a'> {
     title: string
@@ -458,7 +456,7 @@ export function MegaMenu() {
                             <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
                                 <ShowCategory
                                     {...data}
-                                    children={categoryData.result}
+                                    children={categoryData?.result}
                                 />
                             </NavigationMenuContent>
                         </NavigationMenuItem>

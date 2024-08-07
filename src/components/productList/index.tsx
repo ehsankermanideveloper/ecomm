@@ -1,6 +1,6 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import { useProductList } from '@/queries/productList/getProductList'
+import { useGetProductList } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
 import { useEffect, type FC } from 'react'
 import FilterSidebar from './filters'
@@ -14,12 +14,14 @@ export type Product = {
     slug: string
     instanceCount: string
     colorOptions: string[]
-    gallery: [
-        {
-            url: string
-            fileId: string
-        },
-    ]
+    gallery: {
+        url: string
+        fileId: string
+    }[]
+    review: {
+        avg: number
+        count: number
+    }
     price: {
         min: number
         max: number
@@ -29,21 +31,20 @@ export type Product = {
 export interface ProductsListProps {
     title: string
     description: string
-
     slug: string
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     const { query } = useFilterQuery()
 
-    const { data, refetch } = useProductList({ query, slug })
+    const { data, refetch, fetchNextPage } = useGetProductList({ query, slug })
 
     useEffect(() => {
         refetch()
     }, [query])
 
-    const products = data?.result?.products ?? []
-    const filters = data?.result?.filters ?? null
+    const filters = data?.pages[0].result.filters
+    const total = data?.pages[0]?.pagination?.total ?? 0
 
     return (
         <div className="grid w-full grid-cols-12 gap-6">
@@ -65,10 +66,12 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 filters={filters}
             />
             <Products
+                productCount={total}
                 className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                items={products}
+                items={data?.pages}
                 description={description}
                 title={title}
+                fetchNextPage={fetchNextPage}
             />
         </div>
     )
