@@ -1,19 +1,16 @@
-import React, { TextareaHTMLAttributes } from 'react'
+import { type Input } from './type'
 
-type Props = {
-    label: string
-} & TextareaHTMLAttributes<HTMLTextAreaElement>
-
-export function TextArea({ label, ...rest }: Props) {
+export function Input({ label, ...rest }: Input) {
     const id = label.split(' ').join('-').toLocaleLowerCase()
+
     return (
         <div className="relative flex flex-col gap-1.5">
             <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
                 {label}
             </label>
-            <textarea
+            <input
                 id={id}
-                className="h-24 w-full resize-none rounded-lg border border-[#ACC6CD] p-4 font-normal text-[#5F8D98] placeholder:text-[#5F8D98] focus-within:outline-none"
+                className="h-10 w-full rounded-lg border border-[#ACC6CD] px-4 font-normal text-[#5F8D98] focus-within:outline-none"
                 style={{
                     boxShadow: '0px 1px 2px 0px #1018280D',
                 }}

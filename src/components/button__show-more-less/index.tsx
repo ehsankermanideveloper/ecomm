@@ -1,19 +1,12 @@
 'use client'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
-import React, { Dispatch, SetStateAction, useState } from 'react'
+import { useState } from 'react'
+import { type ButtonShowMoreLess } from './type'
 
-type Props = {
-    setter: Dispatch<SetStateAction<number>>
-    moreCount: number
-    lessCount: number
-}
+export default function ButtonShowMoreLess(props: ButtonShowMoreLess) {
+    const { setter, moreCount, lessCount } = props
 
-export default function ButtonShowMoreLess({
-    setter,
-    moreCount,
-    lessCount,
-}: Props) {
     const largeScreen = useLargeScreen()
     const [showMore, setShowMore] = useState(true)
 

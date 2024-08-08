@@ -4,12 +4,12 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import { cn } from '@/lib/utils'
 import { ProfileAdd } from 'iconsax-react'
 import React from 'react'
+import { type ButtonChangeModel } from './type'
 
-type Props = {
-    className?: string
-}
-
-export default function ButtonChangeModel({ className }: Props) {
+export default function ButtonChangeModel({
+    className,
+    ...rest
+}: ButtonChangeModel) {
     const largeScreen = useLargeScreen()
     return (
         <button
@@ -21,6 +21,7 @@ export default function ButtonChangeModel({ className }: Props) {
             style={{
                 boxShadow: '0px 4px 24px 0px #0000001A',
             }}
+            {...rest}
         >
             <ProfileAdd size={largeScreen ? 24 : 14} variant="Bold" />
             <span>Change Model</span>

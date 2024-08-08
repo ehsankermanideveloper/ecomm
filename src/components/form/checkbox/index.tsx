@@ -1,15 +1,9 @@
 'use client'
+import Check from '@/components/icons/check'
 import { ChangeEvent, useState } from 'react'
-import Check from '../icons/check'
+import { Checkbox } from './type'
 
-type Props = {
-    label?: string
-    className?: string
-    name?: string
-    onChange?: (e: ChangeEvent<HTMLInputElement>) => void
-}
-
-export function CheckBox({ label, onChange, className, name }: Props) {
+export function CheckBox({ label, onChange, className, name }: Checkbox) {
     const [checked, setChecked] = useState(false)
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {

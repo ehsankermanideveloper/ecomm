@@ -1,13 +1,10 @@
 'use client'
+import { Input } from '@/components/form/input'
 import { Trash } from 'iconsax-react'
-import { Dispatch, SetStateAction, useEffect, useState } from 'react'
-import { Input } from './Input'
+import { useEffect, useState } from 'react'
+import { type InputPoints } from './type'
 
-type Props = {
-    label: string
-    data?: Dispatch<SetStateAction<string[]>>
-}
-export function InputPoints({ label, data }: Props) {
+export function InputPoints({ label, data }: InputPoints) {
     const [value, setValue] = useState<string>()
     const [points, setPoints] = useState<string[]>([])
 

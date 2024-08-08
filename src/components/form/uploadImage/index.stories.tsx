@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from '@storybook/react'
-import { UploadImage } from '.'
+import { UploadImage } from './index'
 import data from './data'
 
 const meta = {
@@ -18,10 +18,10 @@ const meta = {
     ],
 } satisfies Meta<typeof UploadImage>
 
-export default meta
-
 type Story = StoryObj<typeof meta>
 
 export const Component: Story = {
     args: { ...data },
 }
+
+export default meta

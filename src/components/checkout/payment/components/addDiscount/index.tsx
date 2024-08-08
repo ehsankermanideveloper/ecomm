@@ -1,5 +1,5 @@
 import PageTitle from '@/components/checkout/pageTitle'
-import { InputWithActionButton } from '@/components/form/InputWithActionButton'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 
 import type { FC } from 'react'
