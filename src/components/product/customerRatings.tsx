@@ -32,11 +32,11 @@ export default function CustomerRatings({ productInstanceId }: any) {
             <div className="flex items-center justify-between">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
-                        {data?.result.avg.toFixed(1)} out of 5
+                        {data?.result.avg?.toFixed(1)} out of 5
                     </p>
 
                     <ReviewCount
-                        rate={data?.result.avg.toFixed(1)}
+                        rate={data?.result.avg?.toFixed(1)}
                         number={data?.result.total ?? 0}
                         className="text-lg"
                         sizeStar="24"

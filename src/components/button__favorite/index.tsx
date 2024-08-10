@@ -2,14 +2,22 @@
 import { cn } from '@/lib/utils'
 import addFavorite from '@/queries/wishlists/addFavorite'
 import deleteFavorite from '@/queries/wishlists/deleteFavorite'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 import { type ButtonFavorite } from './type'
 import getFavorite from '@/queries/wishlists/getFavorite'
 
 export default function ButtonFavorite(props: ButtonFavorite) {
-    const { productInstanceId, className, ...rest } = props
+    const {
+        productInstanceId,
+        productInstanceSlug,
+        productId,
+        className,
+        ...rest
+    } = props
+
+    const queryClient = useQueryClient()
 
     const [status, setStatus] = useState(false)
 
@@ -20,39 +28,47 @@ export default function ButtonFavorite(props: ButtonFavorite) {
 
     useEffect(() => {
         if (dataFav?.success) {
-            setStatus(
-                dataFav?.result.filter(
-                    (v: any) => v.productInstance.id === productInstanceId
-                )
-                    ? true
-                    : false
+            const favoriteItem = dataFav?.result.find(
+                (v: any) => v.productInstance.id === productInstanceId
             )
+            setStatus(!!favoriteItem)
         }
-    }, [dataFav])
+    }, [dataFav, productInstanceId])
 
     const addFav = useMutation({
-        mutationKey: ['add-favorite'],
+        mutationKey: ['add-favorite', productInstanceId],
         mutationFn: addFavorite,
         onSuccess: (res) => {
-            console.log(res)
-            if (res.success) setStatus(true)
+            if (res.success) {
+                setStatus(true)
+                queryClient.refetchQueries({
+                    queryKey: ['get-favorite'],
+                    type: 'active',
+                })
+            }
         },
     })
 
     const deleteFav = useMutation({
-        mutationKey: ['delete-favorite'],
-        mutationFn: deleteFavorite,
+        mutationKey: ['delete-favorite', productInstanceId],
+        mutationFn: () => deleteFavorite(productId /* , productInstanceSlug */),
         onSuccess: (res) => {
-            console.log(res)
-            if (res.success) setStatus(false)
+            if (res.success) {
+                setStatus(false)
+                queryClient.refetchQueries({
+                    queryKey: ['get-favorite'],
+                    type: 'active',
+                })
+            }
         },
     })
 
-    const handle = async () => {
+    const handle = (event) => {
+        event.preventDefault()
         if (status) {
-            deleteFav.mutateAsync(productInstanceId)
+            deleteFav.mutate()
         } else {
-            addFav.mutateAsync(productInstanceId)
+            addFav.mutate(productInstanceId)
         }
     }
 
@@ -60,8 +76,9 @@ export default function ButtonFavorite(props: ButtonFavorite) {
         <button
             type="button"
             aria-label="favorite"
+            aria-pressed={status}
             className={cn(
-                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3me]',
+                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
                 className
             )}
             {...rest}
