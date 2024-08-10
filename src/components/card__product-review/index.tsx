@@ -3,28 +3,24 @@ import { InfoCircle, More } from 'iconsax-react'
 import ButtonLikeReview from '../button__like-review'
 import Star from '../icons/star'
 import ReadMore from '../readMore'
+import Image from '../image'
+import { type CardProductReview } from './type'
 
-type Props = {
-    name?: string
-    title?: string
-    description?: string
-    image?: string
-    rate?: number
-    reply?: {
-        name?: string
-        url?: string
-        description?: string
-    }
-}
+export default function CardProductReview(props: CardProductReview) {
+    const {
+        id,
+        title,
+        content,
+        rating,
+        negativePoints,
+        positivePoints,
+        tags,
+        isVerifiedPurchase,
+        user,
+        galleries,
+        reply,
+    } = props
 
-export default function CardProductReview({
-    name,
-    title,
-    description,
-    image,
-    rate,
-    reply,
-}: Props) {
     return (
         <div className="shadow-[0px 4px 40px 0px #0000001A] relative flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
             {/* option button */}
@@ -37,7 +33,7 @@ export default function CardProductReview({
                     {Array.from({ length: 5 }).map((_, index) => (
                         <Star
                             key={`review-rate-${index}`}
-                            color={index < rate ? '#000' : '#CDCFD2'}
+                            color={index < Number(rating) ? '#000' : '#CDCFD2'}
                         />
                     ))}
                 </div>
@@ -52,25 +48,37 @@ export default function CardProductReview({
 
             {title && <h4 className="font-semibold text-black">{title}</h4>}
 
-            <p className="text-xs text-[#595D62]">{description}</p>
+            <p className="text-xs text-[#595D62]">{content}</p>
 
-            {image && (
-                <div className="h-20 w-[5.3125rem] overflow-hidden rounded-lg border border-[#CDCFD2]">
-                    <img src={image} alt="" className="h-full w-full" />
-                </div>
-            )}
+            {galleries &&
+                galleries?.map((image) => (
+                    <div
+                        key={image.id}
+                        className="h-20 w-[5.3125rem] overflow-hidden rounded-lg border border-[#CDCFD2]"
+                    >
+                        <Image
+                            width={300}
+                            height={300}
+                            src={image.file.link}
+                            alt=""
+                            className="h-full w-full"
+                        />
+                    </div>
+                ))}
 
-            <p className="text-xs font-semibold text-[#A0A0A0]">{name}</p>
+            <p className="text-xs font-semibold text-[#A0A0A0]">
+                {user?.firstName}
+            </p>
 
-            {reply && (
+            {false && (
                 <div className="flex flex-col gap-2 border-s-2 border-[#CDCFD2] px-2 text-xs text-[#595D62]">
                     <Link href={'#'} className="underline underline-offset-2">
                         Jessica Simpson
                     </Link>
                     <ReadMore
-                        text={reply.description}
+                        text={reply?.description}
                         amountOfWords={21}
-                        id={`review-username-${reply.name}`}
+                        id={`review-username-${reply?.name}`}
                     />
                 </div>
             )}

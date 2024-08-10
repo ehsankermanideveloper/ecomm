@@ -2,14 +2,10 @@
 
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { cn } from '@/lib/utils'
-import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
-import React from 'react'
+import { I3DCubeScan } from 'iconsax-react'
+import { type Button3dImage } from './type'
 
-type Props = {
-    className?: string
-}
-
-export default function Button3dImage({ className }: Props) {
+export default function Button3dImage({ className }: Button3dImage) {
     const largeScreen = useLargeScreen()
     return (
         <button

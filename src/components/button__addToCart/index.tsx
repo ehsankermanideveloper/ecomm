@@ -1,12 +1,9 @@
 import React from 'react'
 import ButtonModal from '../button__modal'
 import { cn } from '@/lib/utils'
+import { type ButtonAddToCart } from './type'
 
-type Props = {
-    className?: string
-}
-
-export default function ButtonAddToCart({ className }: Props) {
+export default function ButtonAddToCart({ className }: ButtonAddToCart) {
     return (
         <ButtonModal
             activeModal="addToCart"

@@ -1,13 +1,9 @@
 'use client'
 import { Dislike, Like1 } from 'iconsax-react'
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { type ButtonLikeReview } from './type'
 
-type Props = {
-    mode: 'like' | 'dislike'
-    setter?: Dispatch<SetStateAction<number>>
-}
-
-export default function ButtonLikeReview({ setter, mode }: Props) {
+export default function ButtonLikeReview({ setter, mode }: ButtonLikeReview) {
     const [count, setCount] = useState(0)
     const [animate, setAnimate] = useState(false)
 

@@ -1,13 +1,10 @@
 'use client'
-import React, { Dispatch, SetStateAction, useRef, useState } from 'react'
+import { Input } from '@/components/form/input'
 import { Trash } from 'iconsax-react'
-import { Input } from './Input'
+import { useEffect, useState } from 'react'
+import { type InputPoints } from './type'
 
-type Props = {
-    label: string
-    data?: Dispatch<SetStateAction<string[]>>
-}
-export function InputPoints({ label }: Props) {
+export function InputPoints({ label, data }: InputPoints) {
     const [value, setValue] = useState<string>()
     const [points, setPoints] = useState<string[]>([])
 
@@ -15,7 +12,7 @@ export function InputPoints({ label }: Props) {
 
     const handleAdd = () => {
         if (value) {
-            setPoints((v) => (value ? [...v, value] : []))
+            setPoints((v) => [...v, value])
             setValue('')
         }
     }
@@ -23,6 +20,10 @@ export function InputPoints({ label }: Props) {
     const handleRemove = (index: number) => {
         setPoints(points.filter((_, i) => i != index))
     }
+
+    useEffect(() => {
+        if (points.length) data(points)
+    }, [points])
 
     return (
         <div className="relative">
@@ -43,6 +44,7 @@ export function InputPoints({ label }: Props) {
                     +
                 </button>
             </div>
+
             {points?.map((item, index) => (
                 <div
                     key={`${id}-${index}`}

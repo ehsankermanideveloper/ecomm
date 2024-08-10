@@ -1,6 +1,6 @@
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { InputWithActionButton } from '../form/InputWithActionButton'
+import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import { FormType } from '.'
 import useQueryParams from '@/hooks/useQueryParams'

@@ -1,4 +1,4 @@
-import { InputWithActionButton } from '@/components/form/InputWithActionButton'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import type { FC } from 'react'
 import { CardIcon } from '../svg/card'

@@ -44,6 +44,7 @@ export default function ProductPage({ id, slug }: Props) {
     const galleries = result?.product?.galleries
     const description = result?.product?.description?.html
     const specification = result?.suggestedInstance?.fieldsValue
+    const productInstanceId = result?.suggestedInstance?.id
 
     return (
         <>
@@ -72,7 +73,7 @@ export default function ProductPage({ id, slug }: Props) {
             {/* reviews */}
             <ContainerPrimary className="mt-10 flex gap-5">
                 <ContainerProduct>
-                    <CustomerRatings />
+                    <CustomerRatings productInstanceId={productInstanceId} />
 
                     <hr className="mt-10 hidden border-t-2 lg:block" />
 

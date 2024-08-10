@@ -1,5 +1,5 @@
 import PageTitle from '@/components/checkout/pageTitle'
-import { InputWithActionButton } from '@/components/form/InputWithActionButton'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 
 import type { FC } from 'react'
@@ -8,11 +8,11 @@ interface AddGiftCardProps {}
 
 const AddGiftCard: FC<AddGiftCardProps> = ({}) => {
     return (
-        <div className='w-full'>
+        <div className="w-full">
             <PageTitle title="Add Gift Card" />
             <section className="flex w-full flex-row items-center justify-start gap-6">
                 <InputWithActionButton
-                className='w-full'
+                    className="w-full"
                     button={
                         <Button variant="ghost">
                             <svg
