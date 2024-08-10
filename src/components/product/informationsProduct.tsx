@@ -12,6 +12,9 @@ import FeatureInfoIsProduct from './featureInfo-isProduct'
 import FeatureProtection from './featureProtection'
 import FeatureSize from './featureSize'
 import ReviewCount from './reviewCount'
+import { useQuery } from '@tanstack/react-query'
+import getFavorite from '@/queries/wishlists/getFavorite'
+import { useEffect, useState } from 'react'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -71,10 +74,8 @@ export default function InformationsProduct({ result }: Props) {
             <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
                 <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                     <ButtonFavorite
-                        favorite={false}
                         className="end-4"
-                        productId={result?.product.id}
-                        productSlug={result?.suggestedInstance.slug}
+                        productInstanceId={result?.suggestedInstance.id}
                     />
 
                     <ButtonModal

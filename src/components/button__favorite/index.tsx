@@ -1,34 +1,58 @@
 'use client'
 import { cn } from '@/lib/utils'
-import postWishlists from '@/queries/wishlists/postWishlists'
-import removeWishlist from '@/queries/wishlists/removeWishlists'
+import addFavorite from '@/queries/wishlists/addFavorite'
+import deleteFavorite from '@/queries/wishlists/deleteFavorite'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Heart } from 'iconsax-react'
-import { ButtonHTMLAttributes, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { type ButtonFavorite } from './type'
+import getFavorite from '@/queries/wishlists/getFavorite'
 
-type Props = {
-    favorite?: boolean
-    productId?: string
-    productSlug?: string
-    className?: string
-} & ButtonHTMLAttributes<HTMLButtonElement>
+export default function ButtonFavorite(props: ButtonFavorite) {
+    const { productInstanceId, className, ...rest } = props
 
-export default function ButtonFavorite(props: Props) {
-    const { favorite, productId, productSlug, className, ...rest } = props
+    const [status, setStatus] = useState(false)
 
-    const [status, setStatus] = useState(favorite)
+    const { data: dataFav } = useQuery({
+        queryKey: ['get-favorite'],
+        queryFn: getFavorite,
+    })
+
+    useEffect(() => {
+        if (dataFav?.success) {
+            setStatus(
+                dataFav?.result.filter(
+                    (v: any) => v.productInstance.id === productInstanceId
+                )
+                    ? true
+                    : false
+            )
+        }
+    }, [dataFav])
+
+    const addFav = useMutation({
+        mutationKey: ['add-favorite'],
+        mutationFn: addFavorite,
+        onSuccess: (res) => {
+            console.log(res)
+            if (res.success) setStatus(true)
+        },
+    })
+
+    const deleteFav = useMutation({
+        mutationKey: ['delete-favorite'],
+        mutationFn: deleteFavorite,
+        onSuccess: (res) => {
+            console.log(res)
+            if (res.success) setStatus(false)
+        },
+    })
 
     const handle = async () => {
         if (status) {
-            const res = await postWishlists('/items', {
-                type: 'favorite',
-                additionalValue: productSlug,
-                productId,
-            })
-
-            if (res.success) setStatus(true)
+            deleteFav.mutateAsync(productInstanceId)
         } else {
-            const res = await removeWishlist(productId)
-            if (res.success) setStatus(false)
+            addFav.mutateAsync(productInstanceId)
         }
     }
 
