@@ -1,18 +1,27 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import ReviewCount from './reviewCount'
 import ButtonModal from '../button__modal'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/navigation'
 import ProgressbarProductRating from '../progressbar__product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import { useParams } from 'next/navigation'
+import { useQuery } from '@tanstack/react-query'
+import getReviewsRating from '@/queries/reviews/getReviewsRating'
 
 export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
+    const { slug } = useParams()
+
+    const { status, data } = useQuery({
+        queryKey: ['get-reviews-rating'],
+        queryFn: async () => await getReviewsRating(slug[1]),
+    })
 
     const largeScreen = useLargeScreen()
 
     const handleViewAll = () => {
-        router.push('/reviews/1232424 ')
+        router.push(`/reviews/${slug[1]}`)
     }
 
     return (
@@ -23,12 +32,12 @@ export default function CustomerRatings({ productInstanceId }: any) {
             <div className="flex items-center justify-between">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
-                        4.9 out of 5
+                        {data?.result.avg?.toFixed(1)} out of 5
                     </p>
 
                     <ReviewCount
-                        rate={4.9}
-                        number={109}
+                        rate={data?.result.avg?.toFixed(1)}
+                        number={data?.result.total ?? 0}
                         className="text-lg"
                         sizeStar="24"
                     />

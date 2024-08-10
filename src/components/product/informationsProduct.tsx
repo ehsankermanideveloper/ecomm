@@ -71,10 +71,10 @@ export default function InformationsProduct({ result }: Props) {
             <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
                 <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                     <ButtonFavorite
-                        favorite={false}
                         className="end-4"
-                        productId={result?.product.id}
-                        productSlug={result?.suggestedInstance.slug}
+                        productId={product?.id}
+                        productInstanceSlug={suggestedInstance?.slug}
+                        productInstanceId={suggestedInstance?.id}
                     />
 
                     <ButtonModal

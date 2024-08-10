@@ -38,71 +38,84 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
-                                    {result?.map((product, index) => (
-                                        <Fragment key={product?.id}>
-                                            {index > 0 && (
-                                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
-                                            )}
-                                            <div className="flex w-full flex-row justify-start gap-2 p-4">
-                                                <Image
-                                                    className="h-24 w-24"
-                                                    src={product.pic}
-                                                    alt=""
-                                                    width={94}
-                                                    height={94}
-                                                />
-                                                <section className="mt-4 flex w-full flex-col gap-2">
-                                                    <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707]">
-                                                        <span>
-                                                            {product.name}
-                                                            <span className="text-base font-light -tracking-[0.32px] text-[#101622]">
+                                    {result?.map(
+                                        (
+                                            { product, productInstance },
+                                            index
+                                        ) => (
+                                            <Fragment key={product?.id}>
+                                                {index > 0 && (
+                                                    <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                                )}
+
+                                                <div className="flex w-full flex-row justify-start gap-2 p-4">
+                                                    <Image
+                                                        className="h-24 w-24"
+                                                        src={
+                                                            product.galleries[0]
+                                                                .file.link
+                                                        }
+                                                        alt=""
+                                                        width={94}
+                                                        height={94}
+                                                    />
+                                                    <section className="mt-4 flex w-full flex-col gap-2">
+                                                        <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707]">
+                                                            <span>
+                                                                {product.name}
+                                                                <span className="ms-2 text-base font-light -tracking-[0.32px] text-[#101622]">
+                                                                    {
+                                                                        product.modelName
+                                                                    }
+                                                                </span>
+                                                            </span>
+                                                            <span>
+                                                                {/* @ts-ignore */}
+                                                                {`${productInstance?.currency ?? '$'}${productInstance.price}`}
+                                                            </span>
+                                                        </div>
+                                                        <div className="flex flex-row justify-between">
+                                                            <span className="text-[13px] font-normal text-[#c69b08] underline">
+                                                                Seller
+                                                            </span>
+                                                            <span className="text-xs font-medium text-[#888] line-through">
+                                                                {/* @ts-ignore */}
+                                                                {productInstance?.currency ??
+                                                                    '$'}
                                                                 {
-                                                                    product.subName
+                                                                    productInstance.price
                                                                 }
                                                             </span>
-                                                        </span>
-                                                        <span>
-                                                            {`${product.price.final_price.currency}${product.price.final_price.value}`}
-                                                        </span>
-                                                    </div>
-                                                    <div className="flex flex-row justify-between">
-                                                        <span className="text-[13px] font-normal text-[#c69b08] underline">
-                                                            {
-                                                                product.seller
-                                                                    .name
-                                                            }
-                                                        </span>
-                                                        <span className="text-xs font-medium text-[#888] line-through">
-                                                            {
-                                                                product.price
-                                                                    .regular_price
-                                                                    .value
-                                                            }
-                                                        </span>
-                                                    </div>
-                                                    <div>
-                                                        {product.properties.map(
-                                                            (item) => (
-                                                                <div
-                                                                    key={
-                                                                        item.id
-                                                                    }
-                                                                    className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]"
-                                                                >
-                                                                    {item.key}:
-                                                                    <span className="text-sm font-medium text-[#070707]">
-                                                                        {
-                                                                            item.value
+                                                        </div>
+                                                        <div>
+                                                            {productInstance.fieldsValue.map(
+                                                                (item) => (
+                                                                    <div
+                                                                        key={
+                                                                            item.id
                                                                         }
-                                                                    </span>
-                                                                </div>
-                                                            )
-                                                        )}
-                                                    </div>
-                                                </section>
-                                            </div>
-                                        </Fragment>
-                                    ))}
+                                                                        className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]"
+                                                                    >
+                                                                        {
+                                                                            item
+                                                                                .field
+                                                                                .name
+                                                                        }
+                                                                        :
+                                                                        <span className="text-sm font-medium text-[#070707]">
+                                                                            {
+                                                                                item.value
+                                                                            }
+                                                                        </span>
+                                                                    </div>
+                                                                )
+                                                            )}
+                                                        </div>
+                                                    </section>
+                                                </div>
+                                            </Fragment>
+                                        )
+                                    )}
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
 
