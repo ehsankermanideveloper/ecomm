@@ -1,3 +1,4 @@
+import fetchWithAuth from "../fetchWithAuth/fetchWithAuth"
 
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
@@ -15,7 +16,7 @@ type DataType = {
 
 // check user exist
 export const refreshTokenApi = async ({ token, lang = 'en' }: Props) => {
-    return await fetch(`${apiUrl}/auth/refresh?lang=${lang}`, {
+    return await fetchWithAuth(`${apiUrl}/auth/refresh?lang=${lang}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

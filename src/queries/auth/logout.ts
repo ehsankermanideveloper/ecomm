@@ -1,3 +1,5 @@
+import fetchWithAuth from "../fetchWithAuth/fetchWithAuth"
+
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 type Props = {
@@ -5,7 +7,7 @@ type Props = {
 }
 
 export const logoutUser = async (data: Props) => {
-    const response = await fetch(
+    const response = await fetchWithAuth(
         `${apiUrl}/auth/logout?token=${data.refreshToken}`,
         {
             method: 'GET',
