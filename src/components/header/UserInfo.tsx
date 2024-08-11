@@ -1,11 +1,10 @@
 'use client'
 import CartHeader from '@/components/checkout/cart/CartHeader'
-import getWishlistData from '@/queries/wishlists/useGetWishlists'
+import getFavorite from '@/queries/wishlists/getFavorite'
 import { useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import AccountHeader from '../account/AccountHeader'
 import WishlistHeader from '../wishlist/WishlistHeader'
-import getFavorite from '@/queries/wishlists/getFavorite'
-import { useEffect } from 'react'
 
 export default function UserInfo({}) {
     const { data: wishlist } = useQuery({

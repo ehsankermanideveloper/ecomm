@@ -32,18 +32,21 @@ const SignIn: FC<SignInProps> = ({}) => {
     const { user } = useAppSelector(selectAuth)
     const { param } = useQueryParams()
 
-    useEffect(() => {
-        if (user) router.push('/')
-    }, [user])
+    const backUrl = param('backUrl')
+    const formType = param('form')
 
     useEffect(() => {
-        if (param('form') === FormType.welcome) {
+        if (user) router.push(backUrl ?? '/')
+    }, [user, backUrl])
+
+    useEffect(() => {
+        if (formType === FormType.welcome) {
             router.push('/welcome')
         }
-    }, [param])
+    }, [formType])
 
     const ShowForm = () => {
-        switch (param('form') as FormType) {
+        switch (formType as FormType) {
             case FormType.enterPassword:
                 return <EnterPasswordForm />
             case FormType.getUserNameForgetPassword:
