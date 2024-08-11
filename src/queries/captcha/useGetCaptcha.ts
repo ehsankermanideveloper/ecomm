@@ -2,7 +2,6 @@
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 import { useEffect, useState } from 'react'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default function useGetCaptcha(uid: string) {
     const [data, setData] = useState('')
@@ -11,7 +10,7 @@ export default function useGetCaptcha(uid: string) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetchWithAuth(`${apiUrl}/captcha?lang=en`, {
+                const response = await fetch(`${apiUrl}/captcha?lang=en`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

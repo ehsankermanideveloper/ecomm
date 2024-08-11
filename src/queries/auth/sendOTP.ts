@@ -1,4 +1,3 @@
-import fetchWithAuth from "../fetchWithAuth/fetchWithAuth"
 
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
@@ -10,7 +9,7 @@ type Props = {
 
 // send OTP code for user
 export const sendOTP = async (data: Props) => {
-    const response = await fetchWithAuth(`${apiUrl}/auth/send-code?lang=en`, {
+    const response = await fetch(`${apiUrl}/auth/send-code?lang=en`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

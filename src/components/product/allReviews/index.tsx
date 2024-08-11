@@ -10,7 +10,7 @@ const dataTags = [
     { name: 'price', review: 20 },
     { name: 'material', review: 100 },
     { name: 'size', review: 3 },
-    { name: 'appearnce', review: 53 },
+    { name: 'appearance', review: 53 },
     { name: 'comfort', review: 15 },
     { name: 'fit', review: 15 },
 ]

@@ -1,16 +1,14 @@
 'use client'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
 const getWishlistData = async (route?: string) => {
-    const { accessToken } = await getSession()
-    const url = route ? `${apiUrl}/wishlists/${route}` : `${apiUrl}/wishlists`
-    return fetch(url, {
+    const url = route ? `/wishlists/${route}` : `${apiUrl}/wishlists`
+    return fetchWithAuth(url, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
     })
         .then((r) => r.json())
