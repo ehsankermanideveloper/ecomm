@@ -1,34 +1,74 @@
 'use client'
 import { cn } from '@/lib/utils'
-import postWishlists from '@/queries/wishlists/postWishlists'
-import removeWishlist from '@/queries/wishlists/removeWishlists'
+import addFavorite from '@/queries/wishlists/addFavorite'
+import deleteFavorite from '@/queries/wishlists/deleteFavorite'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'iconsax-react'
-import { ButtonHTMLAttributes, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { type ButtonFavorite } from './type'
+import getFavorite from '@/queries/wishlists/getFavorite'
 
-type Props = {
-    favorite?: boolean
-    productId?: string
-    productSlug?: string
-    className?: string
-} & ButtonHTMLAttributes<HTMLButtonElement>
+export default function ButtonFavorite(props: ButtonFavorite) {
+    const {
+        productInstanceId,
+        productInstanceSlug,
+        productId,
+        className,
+        ...rest
+    } = props
 
-export default function ButtonFavorite(props: Props) {
-    const { favorite, productId, productSlug, className, ...rest } = props
+    const queryClient = useQueryClient()
 
-    const [status, setStatus] = useState(favorite)
+    const [status, setStatus] = useState(false)
 
-    const handle = async () => {
+    const { data: dataFav } = useQuery({
+        queryKey: ['get-favorite'],
+        queryFn: getFavorite,
+    })
+
+    useEffect(() => {
+        if (dataFav?.success) {
+            const favoriteItem = dataFav?.result.find(
+                (v: any) => v.productInstance.id === productInstanceId
+            )
+            setStatus(!!favoriteItem)
+        }
+    }, [dataFav, productInstanceId])
+
+    const addFav = useMutation({
+        mutationKey: ['add-favorite', productInstanceId],
+        mutationFn: addFavorite,
+        onSuccess: (res) => {
+            if (res.success) {
+                setStatus(true)
+                queryClient.refetchQueries({
+                    queryKey: ['get-favorite'],
+                    type: 'active',
+                })
+            }
+        },
+    })
+
+    const deleteFav = useMutation({
+        mutationKey: ['delete-favorite', productInstanceId],
+        mutationFn: () => deleteFavorite(productId /* , productInstanceSlug */),
+        onSuccess: (res) => {
+            if (res.success) {
+                setStatus(false)
+                queryClient.refetchQueries({
+                    queryKey: ['get-favorite'],
+                    type: 'active',
+                })
+            }
+        },
+    })
+
+    const handle = (event) => {
+        event.preventDefault()
         if (status) {
-            const res = await postWishlists('/items', {
-                type: 'favorite',
-                additionalValue: productSlug,
-                productId,
-            })
-
-            if (res.success) setStatus(true)
+            deleteFav.mutate()
         } else {
-            const res = await removeWishlist(productId)
-            if (res.success) setStatus(false)
+            addFav.mutate(productInstanceId)
         }
     }
 
@@ -36,8 +76,9 @@ export default function ButtonFavorite(props: Props) {
         <button
             type="button"
             aria-label="favorite"
+            aria-pressed={status}
             className={cn(
-                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3me]',
+                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
                 className
             )}
             {...rest}

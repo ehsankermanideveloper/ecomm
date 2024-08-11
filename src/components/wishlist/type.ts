@@ -2,34 +2,41 @@ export type WishlistHeaderProps = {
     success: boolean
     result: {
         id: string
-        name: string
-        subName: string
-        seller: { name: string; id: string }
-        pic: string
-        properties: {
+        productInstance: {
             id: string
-            key: string
-            value: string
-        }[]
-        price: {
-            final_price: {
-                __typename: string
-                currency: string
+            title: string
+            slug: string
+            uniqueSlug: string
+            amount: number
+            price: number
+            fieldsValue: {
+                id: string
+                fieldId: string
+                optionId: string
                 value: string
-            }
-            regular_price: {
-                __typename: string
-                currency: string
-                value: string
-            }
-            discount: {
-                __typename: 'ProductDiscount'
-                amount_off: number
-                percent_off: number
-            }
-            fixed_product_taxes: []
+                type: 'select' | 'color'
+                field: {
+                    name: string
+                    fieldName: string
+                    affectPrice: true
+                }
+            }[]
         }
-        count: number
+
+        product: {
+            id: string
+            name: string
+            modelName: string
+            galleries: [
+                {
+                    id: string
+                    file: {
+                        mimeType: 'image/jpeg'
+                        link: string
+                    }
+                },
+            ]
+        }
     }[]
-    pagination: { total: number }
+    pagination: { total: number; currentPage: number }
 }

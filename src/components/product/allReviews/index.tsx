@@ -1,10 +1,11 @@
 'use client'
 import ButtonShowMoreLess from '@/components/button__show-more-less'
 import CardProductReview from '@/components/card__product-review'
-import { useState } from 'react'
+
 import getReviews from '@/queries/reviews/getReviews'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
+import { useState } from 'react'
 
 const dataTags = [
     { name: 'price', review: 20 },
@@ -23,8 +24,6 @@ export default function AllReviews() {
         queryKey: ['get-reviews'],
         queryFn: async () => await getReviews(slug[1]),
     })
-
-    if (status) console.log(data)
 
     return (
         <div>
