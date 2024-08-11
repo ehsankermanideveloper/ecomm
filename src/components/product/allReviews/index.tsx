@@ -1,16 +1,17 @@
 'use client'
-import React, { useState } from 'react'
-import CardProductReview from '@/components/card__product-review'
 import ButtonShowMoreLess from '@/components/button__show-more-less'
-import { useParams } from 'next/navigation'
-import { useQuery } from '@tanstack/react-query'
+import CardProductReview from '@/components/card__product-review'
+
 import getReviews from '@/queries/reviews/getReviews'
+import { useQuery } from '@tanstack/react-query'
+import { useParams } from 'next/navigation'
+import { useState } from 'react'
 
 const dataTags = [
     { name: 'price', review: 20 },
     { name: 'material', review: 100 },
     { name: 'size', review: 3 },
-    { name: 'appearnce', review: 53 },
+    { name: 'appearance', review: 53 },
     { name: 'comfort', review: 15 },
     { name: 'fit', review: 15 },
 ]
@@ -44,7 +45,7 @@ export default function AllReviews() {
 
             <div className="mt-10 columns-2 gap-5 space-y-5">
                 {status &&
-                    data?.result.map(
+                    data?.result?.map(
                         (item, index) =>
                             index < more && (
                                 <CardProductReview

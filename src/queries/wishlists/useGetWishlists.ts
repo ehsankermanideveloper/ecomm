@@ -1,14 +1,12 @@
 'use client'
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const getWishlistData = async (route?: string) => {
-    const { accessToken } = await getSession()
-    const url = route ? `/wishlists/${route}` : `/wishlists`
-    return await api(url, {
+    const url = `/wishlists${route?`/${route}`:""}`
+    return fetchWithAuth(url, {
+        method: 'GET',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
     })
 }
