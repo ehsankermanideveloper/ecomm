@@ -6,10 +6,12 @@ import { persistReducer } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import themeSlice from './themeSlice'
 import authReducer from './auth/authSlice'
+import cartReducer from './cart/cartSlice'
 
 const rootReducer = combineReducers({
     theme: themeSlice,
-    auth: authReducer, // Add the auth slice
+    auth: authReducer,
+    cart: cartReducer,
 })
 
 const persistConfig = {

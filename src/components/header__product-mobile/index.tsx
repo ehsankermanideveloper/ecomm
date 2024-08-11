@@ -8,7 +8,7 @@ export default function HeaderProductMobile() {
         <header className="flex items-center px-4 py-3">
             <ButtonBack route="/" />
 
-            <Favorite className="static ms-auto w-12 text-[#797979]" />
+            <Favorite place='page' className="static ms-auto w-12 text-[#797979]" />
 
             <button
                 className="relative ms-4 flex aspect-square w-12 items-center justify-center overflow-hidden rounded-full bg-white"

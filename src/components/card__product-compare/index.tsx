@@ -27,7 +27,7 @@ export default function CardProductCompare(props: CardProductCompare) {
 
     return (
         <div className={cn('relative h-full', className)}>
-            <Favorite {...{ favorite }} />
+            <Favorite place="card" {...{ favorite }} />
 
             <Link
                 href={`/product/${id}/${title}`}

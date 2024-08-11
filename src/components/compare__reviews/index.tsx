@@ -13,7 +13,7 @@ export default function CompareReviews() {
                         12 customers found this helpful
                     </p>
                 </div>
-                <CardProductReview
+                {/* <CardProductReview
                     name="Darcy"
                     rate={4}
                     title="Great material, Come the next Day, Good Price"
@@ -24,7 +24,7 @@ export default function CompareReviews() {
                         description:
                             'Hello. This is Lea from Straight Talk Wireless. Thank you for the feedback and the perfect rating. Have a great day!',
                     }}
-                />
+                /> */}
             </div>
 
             <div className="hidden self-center lg:block">
@@ -42,7 +42,7 @@ export default function CompareReviews() {
                         12 customers found this helpful
                     </p>
                 </div>
-                <CardProductReview
+                {/* <CardProductReview
                     rate={1}
                     name="Lisa"
                     title="Poor material, Late to receive"
@@ -53,7 +53,7 @@ export default function CompareReviews() {
                         description:
                             'I ordered these and Time and True straight leg jeans are what was delivered……I am an amputee with a prosthetic leg and must have a wide leg. Very disappointed.I ordered these and Time and True straight leg jeans are what was delivered……I am an amputee with a prosthetic leg and must have a wide leg. Very disappointed.',
                     }}
-                />
+                /> */}
             </div>
         </div>
     )
