@@ -1,9 +1,10 @@
 'use client'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import { useRouter } from '@/navigation'
+import search from '@/queries/search/search'
+import { useMutation } from '@tanstack/react-query'
+import { useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useQuery } from '@tanstack/react-query'
-import searchProduct from '@/queries/search/searchProduct'
 
 const Icon = () => (
     <svg
@@ -37,10 +38,27 @@ const Content: FC<ContentProps> = ({
     setSelectRecentSearch,
     className,
 }) => {
-    const {} = useQuery({
-        queryKey: ['search'],
-        queryFn: () => searchProduct(''),
+    const router = useRouter()
+    const [searchKey, setSearchKey] = useState<string>()
+
+    const [searchRes, setSearchRes] = useState<any>()
+
+    const searchMutation = useMutation({
+        mutationKey: ['search'],
+        mutationFn: search,
+        onSuccess: (res) => {
+            setSearchRes(res)
+            console.log(res)
+        },
+        onError: (err) => {
+            console.log(err)
+        },
     })
+
+    useEffect(() => {
+        if (searchKey) searchMutation.mutate(searchKey)
+    }, [searchKey])
+
     return (
         <div
             className={cn(
@@ -54,11 +72,18 @@ const Content: FC<ContentProps> = ({
                 placeholder="Search Any things at E-Comme online Store"
                 onFocus={() => setOpenSuggestions(true)}
                 onBlur={() => setOpenSuggestions(false)}
+                onChange={(e) => setSearchKey(e.currentTarget.value)}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                        router.push(`/search?q=${search}`)
+                    }
+                }}
             />
             {openSuggestions && (
                 <Suggestions
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
+                    search={searchRes}
                 />
             )}
         </div>

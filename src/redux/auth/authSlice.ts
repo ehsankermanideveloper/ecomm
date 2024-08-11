@@ -1,4 +1,3 @@
-// store/authSlice.ts
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
 import { getUserDataInit } from '@/queries/user/getuserData'

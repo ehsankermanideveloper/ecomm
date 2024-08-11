@@ -9,6 +9,11 @@ export type WishlistHeaderProps = {
             uniqueSlug: string
             amount: number
             price: number
+            store: {
+                id: string
+                name: string
+                code: string
+            }
             fieldsValue: {
                 id: string
                 fieldId: string

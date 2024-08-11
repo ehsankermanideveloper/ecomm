@@ -1,16 +1,21 @@
 import type { FC } from 'react'
 import { Button } from '../ui/button'
 import Image from 'next/image'
-
-interface SuggestionsProps {
-    setSelectRecentSearch: (value: string) => void
-    setSelectTrendingSearch: (value: string) => void
-}
+import { SuggestionsProps } from './type'
 
 const Suggestions: FC<SuggestionsProps> = ({
     setSelectRecentSearch,
     setSelectTrendingSearch,
+    search,
 }) => {
+    const result = search?.result
+
+    const histories = result?.histories
+    const autoComplete = result?.autoComplete
+    const categories = result?.categories
+
+    const removeHandle = () => {}
+
     return (
         <div className="absolute left-0 top-12 z-50 flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
             <section className="flex flex-col gap-3 ps-2">
@@ -39,16 +44,10 @@ const Suggestions: FC<SuggestionsProps> = ({
                     Recent searches
                 </span>
                 <ul className="flex flex-col gap-2">
-                    {[
-                        'mobile phones',
-                        'macbook',
-                        'kids care',
-                        'iphone 13',
-                        'bed sheets',
-                    ].map((item) => (
+                    {autoComplete?.map((item, index) => (
                         <li
-                            onClick={() => setSelectRecentSearch(item)}
-                            key={item}
+                            onClick={() => setSelectRecentSearch(item.keyword)}
+                            key={`item-${index}`}
                             className="flex flex-row items-center justify-between rounded-xl text-base font-normal"
                         >
                             <span className="flex cursor-pointer flex-row items-center gap-2">
@@ -59,9 +58,11 @@ const Suggestions: FC<SuggestionsProps> = ({
                                     className="h-[14px] w-[14px]"
                                     src={'/icons/time.svg'}
                                 />
-                                {item}
+                                {item.keyword}
                             </span>
-                            <Button variant="ghost">Remove</Button>
+                            <Button onClick={removeHandle} variant="ghost">
+                                Remove
+                            </Button>
                         </li>
                     ))}
                 </ul>

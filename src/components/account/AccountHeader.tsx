@@ -33,6 +33,11 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     const handleLogout = () => {
         dispatch(logout())
+
+        queryClient.removeQueries({
+            queryKey: ['get-favorite'],
+            type: 'active',
+        })
     }
 
     useEffect(() => {
