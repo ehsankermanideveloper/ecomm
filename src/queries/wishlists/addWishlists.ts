@@ -1,4 +1,5 @@
 import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
@@ -15,7 +16,7 @@ export default async function addWishlists(route?: string, data?: Data) {
 
     const url = route ? `${apiUrl}/wishlists/${route}` : `${apiUrl}/wishlists`
 
-    const res = await fetch(url, {
+    const res = await fetchWithAuth(url, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

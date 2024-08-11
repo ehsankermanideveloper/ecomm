@@ -1,3 +1,4 @@
+import fetchWithAuth from "../fetchWithAuth/fetchWithAuth"
 
 const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
 
@@ -6,7 +7,7 @@ type Props = {
 }
 
 export const getUserDataInit = async (data: Props) => {
-    const response = await fetch(`${apiUrl}/user/init?lang=en`, {
+    const response = await fetchWithAuth(`${apiUrl}/user/init?lang=en`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
