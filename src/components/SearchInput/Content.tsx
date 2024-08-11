@@ -1,6 +1,9 @@
+'use client'
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import Suggestions from './Suggestions'
+import { useQuery } from '@tanstack/react-query'
+import searchProduct from '@/queries/search/searchProduct'
 
 const Icon = () => (
     <svg
@@ -34,6 +37,10 @@ const Content: FC<ContentProps> = ({
     setSelectRecentSearch,
     className,
 }) => {
+    const {} = useQuery({
+        queryKey: ['search'],
+        queryFn: () => searchProduct(''),
+    })
     return (
         <div
             className={cn(

@@ -20,17 +20,17 @@ import {
 } from '../ui/navigation-right-menu'
 import { Link } from '@/navigation'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import {
-    logout,
-    selectAuth,
-    getUser,
-} from '@/redux/auth/authSlice'
+import { logout, selectAuth, getUser } from '@/redux/auth/authSlice'
+import { useQueryClient } from '@tanstack/react-query'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
     const { user } = useAppSelector(selectAuth)
+
+    const queryClient = useQueryClient()
+
     const handleLogout = () => {
         dispatch(logout())
     }
@@ -45,7 +45,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
-                            <NavigationMenuTrigger className="flex flex-row items-start bg-transparent pl-0 gap-2">
+                            <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
                                 <ProfileCircle size="24" color="#070707" />
                                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                     Account

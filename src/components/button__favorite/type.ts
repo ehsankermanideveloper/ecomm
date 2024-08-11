@@ -5,4 +5,5 @@ export type ButtonFavorite = {
     productInstanceSlug?: string
     productInstanceId?: string
     className?: string
+    place: 'page' | 'card'
 } & ButtonHTMLAttributes<HTMLButtonElement>
