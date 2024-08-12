@@ -1,17 +1,17 @@
 export type CardProductReview = {
-    id: string
-    title: string
-    content: string
-    rating: string
-    positivePoints: string[]
-    negativePoints: string[]
-    tags: string[]
-    isVerifiedPurchase: boolean
-    user: {
+    id?: string
+    title?: string
+    content?: string
+    rating?: string
+    positivePoints?: string[]
+    negativePoints?: string[]
+    tags?: string[]
+    isVerifiedPurchase?: boolean
+    user?: {
         firstName: string
         lastName: string
     }
-    galleries: {
+    galleries?: {
         id: string
         file: {
             mimeType: string

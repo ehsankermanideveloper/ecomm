@@ -40,7 +40,7 @@ export default function Card({
 }: CardProps) {
     return (
         <div className="relative">
-            <Favorite {...{ favorite }} />
+            <Favorite place="card" {...{ favorite }} />
 
             <Link
                 href={`/${locale}/product/${id}/${title}`}

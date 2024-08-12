@@ -42,7 +42,7 @@ export default function Card({
     return (
         <div className="relative block">
             {/* favorite */}
-            <Favorite {...{ favorite }} />
+            <Favorite place="card" {...{ favorite }} />
 
             <Link
                 href={`/${locale}/product/${id}/${title}`}
