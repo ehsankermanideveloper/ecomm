@@ -1,3 +1,4 @@
+// components/ButtonFavorite.tsx
 'use client'
 
 import { cn } from '@/lib/utils'
@@ -7,10 +8,12 @@ import getFavorite from '@/queries/wishlists/getFavorite'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'iconsax-react'
 import { useEffect, useState } from 'react'
-import { type ButtonFavorite } from './type'
-import { usePathname, useRouter } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
+
+import { usePathname, useRouter } from 'next/navigation'
+import { ButtonFavoriteProps } from './type'
 import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
+// Ensure the import is correct
 
 export default function ButtonFavorite({
     place,
@@ -19,12 +22,14 @@ export default function ButtonFavorite({
     productId,
     className,
     ...rest
-}: ButtonFavorite) {
+}: ButtonFavoriteProps) {
     const router = useRouter()
     const pathname = usePathname()
     const queryClient = useQueryClient()
     const { user } = useAppSelector(selectAuth)
     const [status, setStatus] = useState(false)
+
+    // Make sure you are getting the user from the state
 
     const { data: dataFav } = useQuery({
         queryKey: ['get-favorite'],
