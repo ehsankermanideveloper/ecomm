@@ -43,7 +43,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
         refetch()
     }, [query])
 
-    const filters = data?.pages[0].result.filters
+    const filters = data?.pages[0]?.result?.filters??null
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     return (

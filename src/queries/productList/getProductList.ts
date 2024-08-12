@@ -29,7 +29,7 @@ export const useGetProductList = ({ query, slug }) => {
         },
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
-            firstPage.pagination.currentPage - 1,
+            firstPage?.pagination?.currentPage - 1,
         getNextPageParam: (lastPage) =>
             lastPage?.pagination?.currentPage + 1 ?? null,
     })
