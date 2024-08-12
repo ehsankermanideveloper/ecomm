@@ -44,7 +44,7 @@ export default function Card({
 }: Props) {
     return (
         <div className={cn('relative h-full', className)}>
-            <Favorite place='card' {...{ favorite }} />
+            <Favorite place="card" {...{ favorite }} />
 
             <Link
                 href={`/product/${id}/${title}`}

@@ -43,7 +43,10 @@ export default function CardProductSkincare(props: Props) {
 
     return (
         <div className="relative">
-            <Favorite place='card' {...{ favorite, productId: id, productSlug: slug }} />
+            <Favorite
+                place="card"
+                {...{ favorite, productId: id, productSlug: slug }}
+            />
 
             <Link
                 href={`/product/${id}/${title}`}
