@@ -15,7 +15,7 @@ type Props = {
     shipping?: string
     price?: number
     colors?: string[]
-    retes?: number
+    rates?: number
     reviews?: number
     favorite?: boolean
     fromPrice?: number
@@ -34,7 +34,7 @@ export default function Card({
     title,
     favorite,
     fromPrice,
-    retes,
+    rates,
     reviews,
     toPrice,
     locale,
@@ -82,7 +82,7 @@ export default function Card({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{retes}</span>{' '}
+                    <span className="text-black">{rates}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
                 </div>
 
