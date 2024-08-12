@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes } from 'react'
 
-export type ButtonFavorite = {
+export type ButtonFavoriteProps = {
     productId?: string
     productInstanceSlug?: string
     productInstanceId?: string
