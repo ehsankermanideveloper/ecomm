@@ -39,6 +39,7 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const router = useRouter()
+
     const [searchKey, setSearchKey] = useState<string>()
 
     const [searchRes, setSearchRes] = useState<any>()
@@ -48,7 +49,6 @@ const Content: FC<ContentProps> = ({
         mutationFn: search,
         onSuccess: (res) => {
             setSearchRes(res)
-            console.log(res)
         },
         onError: (err) => {
             console.log(err)
@@ -74,9 +74,8 @@ const Content: FC<ContentProps> = ({
                 onBlur={() => setOpenSuggestions(false)}
                 onChange={(e) => setSearchKey(e.currentTarget.value)}
                 onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                        router.push(`/search?q=${search}`)
-                    }
+                    if (e.key === 'Enter' && searchKey)
+                        router.push(`/search?q=${searchKey}`)
                 }}
             />
             {openSuggestions && (

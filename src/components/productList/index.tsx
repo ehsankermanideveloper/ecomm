@@ -32,6 +32,7 @@ export interface ProductsListProps {
     title: string
     description: string
     slug: string
+    search?: string
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
@@ -43,7 +44,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
         refetch()
     }, [query])
 
-    const filters = data?.pages[0].result.filters
+    const filters = data?.pages[0].result?.filters
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     return (

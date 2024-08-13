@@ -2,6 +2,7 @@ import type { FC } from 'react'
 import { Button } from '../ui/button'
 import Image from 'next/image'
 import { SuggestionsProps } from './type'
+import deleteHistorySearch from '@/queries/search/deleteHistorySearch'
 
 const Suggestions: FC<SuggestionsProps> = ({
     setSelectRecentSearch,
@@ -14,7 +15,13 @@ const Suggestions: FC<SuggestionsProps> = ({
     const autoComplete = result?.autoComplete
     const categories = result?.categories
 
-    const removeHandle = () => {}
+    const removeHandle = (keyword: string) => {
+        ;async () => {
+            const res = await deleteHistorySearch(keyword)
+
+            console.log('delete search history === ', res)
+        }
+    }
 
     return (
         <div className="absolute left-0 top-12 z-50 flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
@@ -44,7 +51,7 @@ const Suggestions: FC<SuggestionsProps> = ({
                     Recent searches
                 </span>
                 <ul className="flex flex-col gap-2">
-                    {autoComplete?.map((item, index) => (
+                    {histories?.map((item, index) => (
                         <li
                             onClick={() => setSelectRecentSearch(item.keyword)}
                             key={`item-${index}`}
@@ -60,7 +67,10 @@ const Suggestions: FC<SuggestionsProps> = ({
                                 />
                                 {item.keyword}
                             </span>
-                            <Button onClick={removeHandle} variant="ghost">
+                            <Button
+                                onClick={() => removeHandle(item.keyword)}
+                                variant="ghost"
+                            >
                                 Remove
                             </Button>
                         </li>

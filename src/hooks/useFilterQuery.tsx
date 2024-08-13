@@ -113,6 +113,8 @@ export default function useFilterQuery() {
     const price = usePriceFromUrl()
     const param = (key: string) => searchParams.get(key)
 
+    const searchKey = searchParams.get('q')
+
     const filters: Filters = useMemo(() => {
         return {
             price: price ? price : null,
@@ -157,7 +159,9 @@ export default function useFilterQuery() {
             newBrands: brands,
         })
 
-        router.push(`${pathname}?${query}`)
+        router.push(
+            `${pathname}?${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
+        )
     }
 
     const clearAttributeFilter = (attribute: AttributeProps) => {
