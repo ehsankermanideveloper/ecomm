@@ -1,3 +1,4 @@
+'use client'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
@@ -14,24 +15,15 @@ import FeatureColors from '@/components/product/featureColors'
 import FeatureCompareProducts from '@/components/product/featureCompareProducts'
 import FeatureInfoIsNotProduct from '@/components/product/featureInfo-isNotProduct'
 import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
-import InformationsProduct from '@/components/product/informationsProduct'
+import InformationProduct from '@/components/product/informationProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
-import useGetProduct from '@/queries/useGetProduct'
-import { Profile2User, ShieldTick } from 'iconsax-react'
 import { Link } from '@/navigation'
+import productSlugId from '@/queries/product/productSlugId'
+import { useQuery } from '@tanstack/react-query'
+import { Profile2User, ShieldTick } from 'iconsax-react'
 import { default as sellers } from '../product/sellers/data'
-
-const dataColors = {
-    title: 'Clothing Size Group',
-
-    data: [
-        { name: 'green', image: '', color: 'green', status: true },
-        { name: 'red', image: '', color: 'red', status: false },
-        { name: 'blue', image: '', color: 'blue', status: true },
-    ],
-}
 
 type Props = {
     id: string
@@ -39,19 +31,27 @@ type Props = {
 }
 
 export default function ProductPage({ id, slug }: Props) {
-    const { result, success } = useGetProduct(id, slug)
+    const { data: product } = useQuery({
+        queryKey: ['product-id-slug', id, slug],
+        queryFn: async () => await productSlugId(id, slug),
+    })
 
-    const galleries = result?.product?.galleries
-    const description = result?.product?.description?.html
-    const specification = result?.suggestedInstance?.fieldsValue
-    const productInstanceId = result?.suggestedInstance?.id
+    const galleries = product?.result?.product?.galleries
+    const description = product?.result?.product?.description?.html
+    const specification = product?.result?.suggestedInstance?.fieldsValue
+    const productInstanceId = product?.result?.suggestedInstance?.id
+    const features = product?.result?.attributes
+
+    const colors = features?.filter(
+        (item) => item?.field.fieldName === 'color-options'
+    )[0]
 
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    {galleries && <SliderProduct galleries={galleries} />}
+                    <SliderProduct galleries={galleries} />
 
                     <AboutProduct {...{ description, specification }} />
 
@@ -60,7 +60,7 @@ export default function ProductPage({ id, slug }: Props) {
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct result={result} />
+                <InformationProduct {...product} />
             </ContainerPrimary>
 
             {/* suggestion */}
@@ -96,23 +96,27 @@ export default function ProductPage({ id, slug }: Props) {
                                     href={'#'}
                                     className="text-lg font-normal text-black underline underline-offset-4"
                                 >
-                                    Jessica Simpson
+                                    {
+                                        product?.result?.suggestedInstance
+                                            ?.store.name
+                                    }
                                 </Link>
 
                                 <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                                    Jessica Simpson Women's and Women's Plus
-                                    Open Back Maxi Cami Dress
+                                    {product?.result?.suggestedInstance?.title}
                                 </h1>
                             </div>
 
                             {true ? (
-                                <FeatureInfoIsProduct />
+                                <FeatureInfoIsProduct
+                                    {...product?.result?.suggestedInstance}
+                                />
                             ) : (
                                 <FeatureInfoIsNotProduct />
                             )}
                         </div>
 
-                        <FeatureColors {...dataColors} />
+                        <FeatureColors {...colors} />
 
                         <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
                             <Profile2User size="24" />

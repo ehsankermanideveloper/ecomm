@@ -1,16 +1,20 @@
 import type { FC } from 'react'
 import { Button } from '../ui/button'
 import Image from 'next/image'
+import { SearchAutocomplete } from './type'
 
 interface SuggestionsProps {
     setSelectRecentSearch: (value: string) => void
     setSelectTrendingSearch: (value: string) => void
+    searchData?: SearchAutocomplete
 }
 
 const Suggestions: FC<SuggestionsProps> = ({
     setSelectRecentSearch,
     setSelectTrendingSearch,
+    searchData,
 }) => {
+    const histories = searchData?.result.histories
     return (
         <div className="absolute left-0 top-12 z-50 flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
             <section className="flex flex-col gap-3 ps-2">
@@ -39,16 +43,10 @@ const Suggestions: FC<SuggestionsProps> = ({
                     Recent searches
                 </span>
                 <ul className="flex flex-col gap-2">
-                    {[
-                        'mobile phones',
-                        'macbook',
-                        'kids care',
-                        'iphone 13',
-                        'bed sheets',
-                    ].map((item) => (
+                    {histories?.map((item) => (
                         <li
-                            onClick={() => setSelectRecentSearch(item)}
-                            key={item}
+                            onClick={() => setSelectRecentSearch(item.keyword)}
+                            key={item.keyword}
                             className="flex flex-row items-center justify-between rounded-xl text-base font-normal"
                         >
                             <span className="flex cursor-pointer flex-row items-center gap-2">
@@ -59,7 +57,7 @@ const Suggestions: FC<SuggestionsProps> = ({
                                     className="h-[14px] w-[14px]"
                                     src={'/icons/time.svg'}
                                 />
-                                {item}
+                                {item.keyword}
                             </span>
                             <Button variant="ghost">Remove</Button>
                         </li>

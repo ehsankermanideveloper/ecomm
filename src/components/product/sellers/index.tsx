@@ -1,3 +1,4 @@
+'use client'
 import { useState } from 'react'
 import ButtonShowMoreLess from '../../button__show-more-less'
 import { type Sellers } from './type'

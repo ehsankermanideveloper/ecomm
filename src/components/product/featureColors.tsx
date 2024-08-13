@@ -1,52 +1,42 @@
 'use client'
 
-import { Link } from '@/navigation'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 type Props = {
-    title: string
-
-    data: {
+    fieldId: string
+    optionId: string[]
+    value: string[]
+    field: {
         name: string
-        image?: string
-        color?: string
-        status: boolean
-    }[]
+        fieldName: string
+    }
 }
 
-export default function FeatureColors({ title, data }: Props) {
-    const [size, setSize] = useState(data.findIndex((v) => v.status == true))
+export default function FeatureColors({ value, field }: Props) {
+    const [size, setSize] = useState(0)
 
     return (
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
-                <span className="font-bold">{title}:</span>
+                <span className="font-bold">{field?.name}:</span>
                 <span className="inline-block min-w-10 font-normal capitalize">
-                    {data[size].name}
+                    {value ? value[size] : ''}
                 </span>
             </div>
             <div className="mt-5 flex flex-wrap gap-3">
-                {data.map((item, index) => (
+                {value?.map((item, index) => (
                     <button
-                        aria-label={item.name}
+                        aria-label={item}
                         key={`product-size-${index}`}
-                        className={`rounded-lg border-2 p-4 shadow-lg-light ${item.status ? 'border-white bg-white' : 'pointer-events-none border-border-primary bg-bg-1 text-font-unSelect opacity-40'}`}
+                        className={`rounded-lg border-2 p-4 ${size === index ? 'border-white bg-white shadow-lg-light' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                         onClick={() => setSize(index)}
                     >
-                        {item?.image ? (
-                            <img
-                                src={item.image}
-                                alt=""
-                                className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"
-                            />
-                        ) : (
-                            <div
-                                className={`aspect-square w-12 overflow-hidden rounded-full shadow-lg-light`}
-                                style={{
-                                    backgroundColor: item.color,
-                                }}
-                            />
-                        )}
+                        <div
+                            className={`aspect-square w-12 overflow-hidden rounded-full shadow-lg-light`}
+                            style={{
+                                backgroundColor: item,
+                            }}
+                        />
                     </button>
                 ))}
             </div>

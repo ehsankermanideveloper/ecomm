@@ -1,9 +1,11 @@
 'use client'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 import { useQuery } from '@tanstack/react-query'
 import searchProduct from '@/queries/search/searchProduct'
+import search from '@/queries/search/search'
+import { useRouter } from '@/navigation'
 
 const Icon = () => (
     <svg
@@ -37,10 +39,15 @@ const Content: FC<ContentProps> = ({
     setSelectRecentSearch,
     className,
 }) => {
-    const {} = useQuery({
+    const router = useRouter()
+
+    const [searchKey, setSearchKey] = useState<string>()
+
+    const { data: searchData } = useQuery({
         queryKey: ['search'],
-        queryFn: () => searchProduct(''),
+        queryFn: () => search(searchKey),
     })
+
     return (
         <div
             className={cn(
@@ -54,11 +61,13 @@ const Content: FC<ContentProps> = ({
                 placeholder="Search Any things at E-Comme online Store"
                 onFocus={() => setOpenSuggestions(true)}
                 onBlur={() => setOpenSuggestions(false)}
+                onChange={(e) => setSearchKey(e.currentTarget.value)}
             />
             {openSuggestions && (
                 <Suggestions
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
+                    searchData={searchData}
                 />
             )}
         </div>

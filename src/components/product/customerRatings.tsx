@@ -13,7 +13,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
     const { slug } = useParams()
 
-    const { status, data } = useQuery({
+    const { data } = useQuery({
         queryKey: ['get-reviews-rating'],
         queryFn: async () => await getReviewsRating(slug[1]),
     })
@@ -32,7 +32,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
             <div className="flex items-center justify-between">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
-                        {data?.result.avg?.toFixed(1)} out of 5
+                        {data?.result.avg?.toFixed(1) ?? 0} out of 5
                     </p>
 
                     <ReviewCount
