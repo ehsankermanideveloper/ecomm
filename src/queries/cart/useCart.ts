@@ -1,94 +1,164 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useDispatch } from 'react-redux';
-import { setLoading, setError, addItem, deleteItem, clearCart, mergeCart } from '@/redux/cart/cart';
+import {
+    getCartData,
+    GetResponseCart,
+    setError,
+    setLoading,
+} from '@/redux/cart/cartSlice'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useDispatch } from 'react-redux'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { useAppDispatch } from '@/redux/store'
+import { useEffect } from 'react'
 
-// Define the type for cart items
 interface CartItem {
-  id: number;
-  name: string;
+    qty: number
+    productInstanceId: string
 }
 
-// Define API calls (replace with actual API calls)
-const addToCartAPI = async (item: CartItem): Promise<CartItem> => {
-  return new Promise((resolve) => setTimeout(() => resolve(item), 1000));
-};
+const addToCartAPI = async (item: CartItem) => {
+    const response = await fetchWithAuth('/cart/add', {
+        method: 'POST',
+        body: JSON.stringify(item),
+    })
+    return response.json()
+}
 
-const deleteFromCartAPI = async (itemId: number): Promise<number> => {
-  return new Promise((resolve) => setTimeout(() => resolve(itemId), 1000));
-};
+const deleteFromCartAPI = async (itemId: string): Promise<any> => {
+    const response = await fetchWithAuth(`/cart/item/${itemId}`, {
+        method: 'DELETE',
+    })
+    return response.json()
+}
+
+const updateCartItemQuantityAPI = async ({
+    itemId,
+    qty,
+}: {
+    itemId: string
+    qty: number
+}): Promise<any> => {
+    const response = await fetchWithAuth(`/cart/item/${itemId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({qty}),
+    })
+    return response.json()
+}
 
 const clearCartAPI = async (): Promise<void> => {
-  return new Promise((resolve) => setTimeout(() => resolve(), 1000));
-};
+    const response = await fetchWithAuth(`/cart/empty`, {
+        method: 'PUT',
+    })
+    return response.json()
+}
 
-const mergeCartAPI = async (items: CartItem[]): Promise<CartItem[]> => {
-  return new Promise((resolve) => setTimeout(() => resolve(items), 1000));
-};
+const mergeCartAPI = async (cartItems: CartItem[]): Promise<CartItem[]> => {
+    const response = await fetchWithAuth(`/cart/merge`, {
+        method: 'PUT',
+        body: JSON.stringify(cartItems),
+    })
+    return response.json()
+}
+
+export const getCartAPI = async (): Promise<GetResponseCart> => {
+    const response = await fetchWithAuth(`/cart/get`, {
+        method: 'GET',
+    })
+    return response.json()
+}
 
 export const useCartActions = () => {
-  const dispatch = useDispatch();
-  const queryClient = useQueryClient();
+    const dispatch = useDispatch()
+    const dispatchFunc = useAppDispatch()
 
-  const { mutate: addToCart } = useMutation(addToCartAPI, {
-    onMutate: () => {
-      dispatch(setLoading(true));
-    },
-    onSuccess: (data) => {
-      dispatch(addItem(data));
-      dispatch(setLoading(false));
-    },
-    onError: (error: any) => {
-      dispatch(setError(error.message));
-      dispatch(setLoading(false));
-    },
-  });
+    const { mutate: addToCart } = useMutation({
+        mutationFn: addToCartAPI,
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: (data) => {
+            dispatchFunc(getCartData())
 
-  const { mutate: deleteItemFromCart } = useMutation(deleteFromCartAPI, {
-    onMutate: () => {
-      dispatch(setLoading(true));
-    },
-    onSuccess: (data) => {
-      dispatch(deleteItem(data));
-      dispatch(setLoading(false));
-    },
-    onError: (error: any) => {
-      dispatch(setError(error.message));
-      dispatch(setLoading(false));
-    },
-  });
+            dispatch(setLoading(false))
+        },
+        onError: (error: any) => {
+            dispatch(setError(error.message))
+            dispatch(setLoading(false))
+        },
+    })
 
-  const { mutate: clearCart } = useMutation(clearCartAPI, {
-    onMutate: () => {
-      dispatch(setLoading(true));
-    },
-    onSuccess: () => {
-      dispatch(clearCart());
-      dispatch(setLoading(false));
-    },
-    onError: (error: any) => {
-      dispatch(setError(error.message));
-      dispatch(setLoading(false));
-    },
-  });
+    const { mutate: deleteItemFromCart } = useMutation({
+        mutationFn: deleteFromCartAPI,
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+        onError: (error: any) => {
+            dispatch(setError(error.message))
+            dispatch(setLoading(false))
+        },
+    })
+    const { mutate: updateCartItemQuantity } = useMutation({
+        mutationFn: updateCartItemQuantityAPI,
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+        onError: (error: any) => {
+            dispatch(setError(error.message))
+            dispatch(setLoading(false))
+        },
+    })
 
-  const { mutate: mergeCart } = useMutation(mergeCartAPI, {
-    onMutate: () => {
-      dispatch(setLoading(true));
-    },
-    onSuccess: (data) => {
-      dispatch(mergeCart(data));
-      dispatch(setLoading(false));
-    },
-    onError: (error: any) => {
-      dispatch(setError(error.message));
-      dispatch(setLoading(false));
-    },
-  });
+    const { mutate: clearCartItems } = useMutation({
+        mutationFn: clearCartAPI,
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+        onError: (error: any) => {
+            dispatch(setError(error.message))
+            dispatch(setLoading(false))
+        },
+    })
 
-  return {
-    addToCart,
-    deleteItemFromCart,
-    clearCart,
-    mergeCart,
-  };
-};
+    const { mutate: mergeCartItems } = useMutation({
+        mutationFn: mergeCartAPI,
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+        onError: (error: any) => {
+            dispatch(setError(error.message))
+            dispatch(setLoading(false))
+        },
+    })
+
+    const {
+        data: cart,
+        isLoading: isCartLoading,
+        isError: isCartError,
+    } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
+
+    return {
+        addToCart,
+        deleteItemFromCart,
+        clearCartItems,
+        mergeCartItems,
+        cart,
+        isCartLoading,
+        isCartError,
+        updateCartItemQuantity,
+    }
+}

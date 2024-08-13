@@ -12,6 +12,7 @@ async function fetchWithAuth(
     const state = store.getState()
     const accessToken = state.auth.accessToken
     const headers = new Headers(options.headers || {})
+    headers.set('Content-Type', 'application/json')
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
