@@ -1,17 +1,18 @@
-process.env.NEXT_PUBLIC_API_URL || 'https://ecomm-api.liara.run/api/v1'
+const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL || 'https://ecomm-api.liara.run/api/v1'
 
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import store from '@/redux/store'
-import { setSession } from '@/utils/session'
 
 async function fetchWithAuth(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
+    const apiUrl = baseUrl + url
     const state = store.getState()
     const accessToken = state.auth.accessToken
-    console.log({ accessToken })
     const headers = new Headers(options.headers || {})
+    headers.set('Content-Type', 'application/json')
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
@@ -22,7 +23,7 @@ async function fetchWithAuth(
         headers,
     }
 
-    let response = await fetch(url, optionsWithAuth)
+    let response = await fetch(apiUrl, optionsWithAuth)
 
     if (response.status === 401) {
         // Refresh token if the response is unauthorized
@@ -35,10 +36,10 @@ async function fetchWithAuth(
             // Retry the original request with the new token
             headers.set('Authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
-            response = await fetch(url, optionsWithAuth)
+            response = await fetch(apiUrl, optionsWithAuth)
         } else {
             // Handle failed token refresh by logging out
-             await store.dispatch(logout())
+            await store.dispatch(logout())
         }
     }
 

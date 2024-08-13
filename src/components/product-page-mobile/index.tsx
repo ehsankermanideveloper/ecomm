@@ -346,7 +346,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
 
                 <div className="scroll-0 flex w-full flex-nowrap gap-3 overflow-x-auto py-3">
                     {dataAllReviews.map((item, index) => (
-                        <CardProductReview
+                        <CardProductReview 
                             key={`card-review-${index}`}
                             {...item}
                         />

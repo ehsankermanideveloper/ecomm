@@ -57,8 +57,12 @@ const dataColors = {
 
 type Props = {
     result?: any
+    productInstanceId: string
 }
-export default function InformationsProduct({ result }: Props) {
+export default function InformationsProduct({
+    result,
+    productInstanceId,
+}: Props) {
     const product = result?.product
     const suggestedInstance = result?.suggestedInstance
 
@@ -101,7 +105,10 @@ export default function InformationsProduct({ result }: Props) {
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct {...suggestedInstance} />
+                        <FeatureInfoIsProduct
+                            productInstanceId={productInstanceId}
+                            {...suggestedInstance}
+                        />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}

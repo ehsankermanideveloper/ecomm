@@ -60,7 +60,7 @@ export default function ProductPage({ id, slug }: Props) {
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct result={result} />
+                <InformationsProduct result={result} productInstanceId={productInstanceId} />
             </ContainerPrimary>
 
             {/* suggestion */}
