@@ -1,10 +1,11 @@
+'use client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { selectCart } from '@/redux/cart/cartSlice'
 import Link from 'next/link'
 
-
-
 import type { FC } from 'react'
+import { useSelector } from 'react-redux'
 
 interface OrderSummaryProps {
     className?: string
@@ -12,7 +13,15 @@ interface OrderSummaryProps {
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
-    const Field = ({ name, value }: { name: string; value: string }) => (
+    const { cart, error, isLoading } = useSelector(selectCart)
+
+    const Field = ({
+        name,
+        value,
+    }: {
+        name: string
+        value: string | number
+    }) => (
         <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]">
             {name}
             <span className="font-medium text-[#000]">{value}</span>
@@ -22,7 +31,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
         value,
         className,
     }: {
-        value: string
+        value: number | string
         className?: string
     }) => (
         <span
@@ -37,8 +46,11 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
     )
     const ActionButton = ({ className }: { className?: string }) => (
         <Link href={url} className={cn('w-full', className)}>
-            <Button className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
-                <span className="hidden lg:inline">Continue to</span>
+            <Button
+                disabled={cart.cartItems.length === 0}
+                className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+            >
+                <span className="mx-1 hidden lg:inline">Continue to </span>
                 Checkout
             </Button>
         </Link>
@@ -55,11 +67,25 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
                     Order summary
                 </span>
                 <section className="flex w-full flex-col items-center justify-start gap-4">
-                    <Field name="Subtotal" value="$2,198.00" />
-                    <Field name="Discount" value="-$100.00" />
-                    <Field name="VAT(25%)" value="$419.60" />
-                    <Field name="Shipping And Handing" value="Free" />
-                    <Total value="$2,500.60" />
+                    <Field
+                        name="Subtotal"
+                        value={'$' + cart?.summary?.subTotal}
+                    />
+                    <Field
+                        name="Discount"
+                        value={`${cart?.summary?.discount > 0 ? '$' : ''}${cart?.summary?.discount}`}
+                    />
+                    <Field
+                        name={`VAT(${cart?.summary?.vatPercent}%)`}
+                        value={`${cart?.summary?.vat > 0 ? '$' : ''}${cart?.summary?.vat}`}
+                    />
+                    <Field
+                        name="Shipping And Handing"
+                        value={`${cart?.summary?.shipmentAndHandling > 0 ? '$' + cart?.summary?.shipmentAndHandling : 'Free'}`}
+                    />
+                    <Total
+                        value={`${cart?.summary?.total > 0 ? '$' + cart?.summary?.total : cart?.summary?.total}`}
+                    />
                 </section>
 
                 <ActionButton className="hidden lg:inline-block" />
