@@ -106,7 +106,7 @@ export default function ProductPage({ id, slug }: Props) {
                             </div>
 
                             {true ? (
-                                <FeatureInfoIsProduct />
+                                <FeatureInfoIsProduct currency='$' productInstanceId={productInstanceId} price={200000}  />
                             ) : (
                                 <FeatureInfoIsNotProduct />
                             )}
