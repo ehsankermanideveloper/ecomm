@@ -10,7 +10,7 @@ const dataCompare = [
         id: 'saving-1',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
         image: '/images/landing/saving-1.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -29,7 +29,7 @@ const dataCompare = [
         id: 'saving-2',
         title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB ... ',
         image: '/images/landing/saving-2.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         fromPrice: 1565,
@@ -48,7 +48,7 @@ const dataCompare = [
         id: 'saving-3',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
         image: '/images/landing/saving-3.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -67,7 +67,7 @@ const dataCompare = [
         id: 'saving-3',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with ...',
         image: '/images/landing/saving-3.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -85,14 +85,13 @@ const dataCompare = [
 ]
 
 export default function FeatureCompareProducts() {
-    const largeScreen = useLargeScreen()
     const height = `${4 * 4.5}rem`
     return (
         <div className="mt-10">
             <h3 className="text-[2rem] font-bold leading-[2.5] text-black">
                 Compare with similar items
             </h3>
-            <div className="shadow-lg-light rounded-[1.25rem] bg-white p-4">
+            <div className="rounded-[1.25rem] bg-white p-4 shadow-lg-light">
                 <div className="lg:scroll-0 w-full overflow-x-auto">
                     <div className="grid grid-cols-5">
                         <div className="relative col-span-1 flex items-end">

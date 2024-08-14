@@ -23,9 +23,14 @@ export type WishlistHeaderProps = {
                 field: {
                     name: string
                     fieldName: string
-                    affectPrice: true
+                    affectPrice: boolean
                 }
             }[]
+            store: {
+                id: string
+                name: string
+                code: string
+            }
         }
 
         product: {

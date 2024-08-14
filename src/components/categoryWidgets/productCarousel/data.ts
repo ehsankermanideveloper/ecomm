@@ -1,11 +1,11 @@
-import { CardProps } from "./card";
+import { CardProps } from './card'
 
-export const data1:CardProps[] = [
+export const data1: CardProps[] = [
     {
         id: 'saving-1',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with   asd ad asd  asd  as d as d  asd 512 GB asd ad asd  asd  as d as d  asd  asd',
         image: '/images/landing/saving-1.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -18,7 +18,7 @@ export const data1:CardProps[] = [
         id: 'saving-2',
         title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB   asd ad asd  asd  as d as d 512 GB asd ad asd  asd  as d as d  asd  asd',
         image: '/images/landing/saving-2.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         fromPrice: 1565,
@@ -31,7 +31,7 @@ export const data1:CardProps[] = [
         id: 'saving-3',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with   asd ad asd  asd  as d as d  asd 512 GB asd ad asd  asd  as d as d  asd  asd',
         image: '/images/landing/saving-3.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -44,7 +44,7 @@ export const data1:CardProps[] = [
         id: 'saving-4',
         title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB   asd ad asd  asd  as d as d  asd 512 GB asd ad asd  asd  as d as d  asd  asd ',
         image: '/images/landing/saving-4.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         fromPrice: 1565,
@@ -57,7 +57,7 @@ export const data1:CardProps[] = [
         id: 'saving-5',
         title: 'iPhone 15pro Max - 512 GB - titanium frame with   asd ad asd  asd  as d as d  asd 512 GB asd ad asd  asd  as d as d  asd  asd',
         image: '/images/landing/saving-2.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         discount: 35,
@@ -70,7 +70,7 @@ export const data1:CardProps[] = [
         id: 'saving-6',
         title: 'MacBook Pro m3 pro - 14 inch retina Display - 512 GB   asd ad asd  asd  as d as d  asd 512 GB asd ad asd  asd  as d as d  asd  asd ',
         image: '/images/landing/saving-1.png',
-        retes: 4.9,
+        rates: 4.9,
         reviews: 107,
         shipping: 'Free Shipping',
         fromPrice: 1565,
@@ -80,5 +80,3 @@ export const data1:CardProps[] = [
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
 ]
-
-

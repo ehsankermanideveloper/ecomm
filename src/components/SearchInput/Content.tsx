@@ -1,11 +1,20 @@
 'use client'
 import { cn } from '@/lib/utils'
+<<<<<<< HEAD
 import { useRouter } from '@/navigation'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 import { useMutation } from '@tanstack/react-query'
 import search from '@/queries/search/search'
+=======
+import { useState, type FC } from 'react'
+import Suggestions from './Suggestions'
+import { useQuery } from '@tanstack/react-query'
+import searchProduct from '@/queries/search/searchProduct'
+import search from '@/queries/search/search'
+import { useRouter } from '@/navigation'
+>>>>>>> 3b202c51fe2f2accf3778b1e6f79969062a38970
 
 const Icon = () => (
     <svg
@@ -40,6 +49,7 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const router = useRouter()
+<<<<<<< HEAD
     const searchParams = useSearchParams()
     const params = useParams()
     const q = searchParams.get('q')
@@ -50,6 +60,15 @@ const Content: FC<ContentProps> = ({
         setSearchKey(q)
         setOpenSuggestions(false)
     }, [params])
+=======
+
+    const [searchKey, setSearchKey] = useState<string>()
+
+    const { data: searchData } = useQuery({
+        queryKey: ['search'],
+        queryFn: () => search(searchKey),
+    })
+>>>>>>> 3b202c51fe2f2accf3778b1e6f79969062a38970
 
     return (
         <div
@@ -63,6 +82,7 @@ const Content: FC<ContentProps> = ({
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder="Search Any things at E-Comme online Store"
                 onFocus={() => setOpenSuggestions(true)}
+<<<<<<< HEAD
                 value={searchKey}
                 onChange={(e) => {
                     const value = e.currentTarget.value
@@ -74,13 +94,21 @@ const Content: FC<ContentProps> = ({
                         setOpenSuggestions(false)
                     }
                 }}
+=======
+                onBlur={() => setOpenSuggestions(false)}
+                onChange={(e) => setSearchKey(e.currentTarget.value)}
+>>>>>>> 3b202c51fe2f2accf3778b1e6f79969062a38970
             />
             {openSuggestions && (
                 <Suggestions
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
+<<<<<<< HEAD
                     searchKey={searchKey}
+=======
+                    searchData={searchData}
+>>>>>>> 3b202c51fe2f2accf3778b1e6f79969062a38970
                 />
             )}
         </div>

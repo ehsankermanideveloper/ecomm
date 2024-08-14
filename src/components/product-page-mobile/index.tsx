@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import HeaderProductMobile from '../header__product-mobile'
 import SliderProductMobile from '../slider__product-mobile'
@@ -25,6 +26,8 @@ import Price from '../product/price'
 import ModalAddToCart from '../modal__addTocart'
 import { result } from 'lodash'
 import useGetProduct from '@/queries/useGetProduct'
+import { useQuery } from '@tanstack/react-query'
+import api from '@/lib/api'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -127,7 +130,12 @@ type Props = {
 }
 
 export default function ProductPageMobile({ id, slug }: Props) {
-    const { result, success } = useGetProduct(id, slug)
+    const { data: product } = useQuery({
+        queryKey: ['get product by id', id],
+        queryFn: async () => {
+            return await api(`/market/product/${id}/${slug}`)
+        },
+    })
     return (
         <>
             <HeaderProductMobile />
@@ -162,7 +170,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
                 <hr className="mt-5 border-t-2" />
 
                 {/* features */}
-                <FeatureGroupSize
+                {/* <FeatureGroupSize
                     title="Clothing Size Group"
                     data={[
                         {
@@ -198,7 +206,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
                         { name: 'M', status: false },
                         { name: 'L', status: true },
                     ]}
-                />
+                /> */}
             </ContainerPrimary>
 
             <hr className="border-t-8" />
@@ -267,7 +275,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
 
             <ContainerPrimary className="p-5">
                 <div className="rounded-2xl p-5 shadow-xl">
-                    <AboutProduct description='' specification={[]} />
+                    <AboutProduct description="" specification={[]} />
                 </div>
             </ContainerPrimary>
 
@@ -299,7 +307,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
                     <p className="font-bold">Customer images</p>
                 </div>
                 <div className="relative grid grid-cols-4 gap-4">
-                    {data.map(
+                    {data?.map(
                         (item, index) =>
                             index < 4 && (
                                 <div
@@ -314,12 +322,12 @@ export default function ProductPageMobile({ id, slug }: Props) {
                                 </div>
                             )
                     )}
-                    {data.length > 4 && (
+                    {data?.length > 4 && (
                         <ButtonModal
                             activeModal="product-gallery"
                             className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
                         >
-                            +{data.length - 8}
+                            +{data?.length - 8}
                         </ButtonModal>
                     )}
 
