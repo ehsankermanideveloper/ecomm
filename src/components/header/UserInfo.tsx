@@ -12,9 +12,7 @@ export default function UserInfo({}) {
         queryFn: getFavorite,
     })
 
-    useEffect(() => {
-        console.log(wishlist)
-    }, [wishlist])
+   
     return (
         <ul className="my-auto flex h-11 min-w-fit flex-row justify-center gap-6">
             <li className="flex flex-row">
