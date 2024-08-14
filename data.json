@@ -106,6 +106,7 @@
                 "isInFavoriteWishlist": false
             }
         ],
+
         "product": {
             "id": "b10f9fe0-989b-4c3e-aef9-3314ec3e84b2",
             "createdAt": "2024-07-25T03:13:40.656Z",
@@ -189,6 +190,7 @@
                 "code": "1"
             }
         },
+
         "suggestedInstance": {
             "id": "1580730f-af53-4dd3-97fc-3facc2b701f0",
             "title": "Apple iPhone 13 CH dual-sim 512GB And 4GB Mobile Phone",
@@ -292,6 +294,7 @@
             ],
             "isInFavoriteWishlist": false
         },
+
         "attributes": [
             {
                 "fieldId": "ae9ff153-6812-49e2-9913-3b1926389b5a",

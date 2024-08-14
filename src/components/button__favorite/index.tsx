@@ -9,7 +9,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { ButtonFavoriteProps } from './type'
 import { useAppSelector } from '@/redux/store'
 import { selectAuth } from '@/redux/auth/authSlice'

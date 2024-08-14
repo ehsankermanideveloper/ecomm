@@ -1,6 +1,8 @@
 'use client'
+import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
+import { Fragment } from 'react'
 import Banner from '../banner'
 import Breadcrumb from '../breadcrumb'
 import ButtonFavorite from '../button__favorite'
@@ -12,18 +14,18 @@ import FeatureInfoIsProduct from './featureInfo-isProduct'
 import FeatureProtection from './featureProtection'
 import FeatureSize from './featureSize'
 import ReviewCount from './reviewCount'
-import { Fragment } from 'react'
-import { Product } from './type'
+import useReviewRating from '@/hooks/useReviewRating'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
     { title: 'Sub page', url: '/product/saving-3/kkkk' },
 ]
 
-export default function InformationProduct({ result, success }: Product) {
-    const product = result?.product
-    const suggestedInstance = result?.suggestedInstance
-    const features = result?.attributes
+export default function InformationProduct() {
+    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const dataReview = useReviewRating()
+
+    const sellerData = seller ?? suggestedInstance
 
     return (
         <div className="relative flex flex-1 flex-col gap-3">
@@ -37,8 +39,8 @@ export default function InformationProduct({ result, success }: Product) {
                         place="page"
                         className="end-4"
                         productId={product?.id}
-                        productInstanceSlug={suggestedInstance?.slug}
-                        productInstanceId={suggestedInstance?.id}
+                        productInstanceSlug={seller?.slug}
+                        productInstanceId={seller?.id}
                     />
 
                     <ButtonModal
@@ -48,29 +50,32 @@ export default function InformationProduct({ result, success }: Product) {
                         <Share className="aspect-square w-5 text-black lg:w-6" />
                     </ButtonModal>
 
-                    <ReviewCount rate={4.9} number={109} />
+                    <ReviewCount
+                        rate={dataReview?.result.avg}
+                        number={dataReview?.result.total}
+                    />
 
                     <div className="flex flex-col gap-2">
                         <Link
-                            href={suggestedInstance?.store.slug ?? ''}
+                            href={sellerData?.store.slug ?? ''}
                             className="text-lg font-normal text-black underline underline-offset-4"
                         >
-                            {suggestedInstance?.store.name}
+                            {sellerData?.store.name ?? ''}
                         </Link>
 
                         <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                            {suggestedInstance?.title}
+                            {seller?.title}
                         </h1>
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct {...suggestedInstance} />
+                        <FeatureInfoIsProduct {...sellerData} />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
 
-                {features?.map((item, index) => {
+                {attributes?.map((item, index) => {
                     return (
                         <Fragment key={index}>
                             {item?.field.fieldName === 'sizeGroup-options' && (

@@ -2,6 +2,7 @@
 
 import { Link } from '@/navigation'
 import React, { useState } from 'react'
+import { productCtx } from '../context'
 
 type Props = {
     fieldId: string
@@ -14,7 +15,8 @@ type Props = {
     guide?: any
 }
 
-export default function FeatureSize({ value, field, guide }: Props) {
+export default function FeatureSize({ value, field, guide, fieldId }: Props) {
+    const { setFeatureID } = productCtx()
     const [size, setSize] = useState(0)
 
     return (
@@ -39,12 +41,11 @@ export default function FeatureSize({ value, field, guide }: Props) {
                 {value?.map((item, index) => (
                     <button
                         key={`product-size-${index}`}
-<<<<<<< HEAD:src/components/product/featureSize/index.tsx
-                        className={`rounded-lg border-2 px-10 py-2 ${item.status ? 'border-white bg-white shadow-sm-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
-=======
                         className={`rounded-lg border-2 px-10 py-2 ${size === index ? 'border-white bg-white shadow-sm-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
->>>>>>> 3b202c51fe2f2accf3778b1e6f79969062a38970:src/components/product/featureSize.tsx
-                        onClick={() => setSize(index)}
+                        onClick={() => {
+                            setSize(index)
+                            setFeatureID(fieldId)
+                        }}
                     >
                         {item}
                     </button>

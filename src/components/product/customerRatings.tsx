@@ -1,27 +1,24 @@
 'use client'
-import React, { useState } from 'react'
-import ReviewCount from './reviewCount'
-import ButtonModal from '../button__modal'
-import { useRouter } from '@/navigation'
-import ProgressbarProductRating from '../progressbar__product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useReviewRating from '@/hooks/useReviewRating'
+import { useRouter } from '@/navigation'
 import { useParams } from 'next/navigation'
-import { useQuery } from '@tanstack/react-query'
-import getReviewsRating from '@/queries/reviews/getReviewsRating'
+import ButtonModal from '../button__modal'
+import ProgressbarProductRating from '../progressbar__product-rating'
+import ReviewCount from './reviewCount'
 
 export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
     const { slug } = useParams()
 
-    const { data } = useQuery({
-        queryKey: ['get-reviews-rating'],
-        queryFn: async () => await getReviewsRating(slug[1]),
-    })
+    const productInstanceSlug = slug[1]
+
+    const data = useReviewRating(productInstanceSlug)
 
     const largeScreen = useLargeScreen()
 
     const handleViewAll = () => {
-        router.push(`/reviews/${slug[1]}`)
+        router.push(`/reviews/${productInstanceSlug}`)
     }
 
     return (
@@ -36,13 +33,17 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     </p>
 
                     <ReviewCount
-                        rate={data?.result.avg?.toFixed(1)}
+                        rate={Number(data?.result.avg?.toFixed(1))}
                         number={data?.result.total ?? 0}
                         className="text-lg"
                         sizeStar="24"
                     />
 
-                    {!largeScreen && <ProgressbarProductRating />}
+                    {!largeScreen && (
+                        <ProgressbarProductRating
+                            productInstanceSlug={productInstanceSlug}
+                        />
+                    )}
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                         <ButtonModal
@@ -62,7 +63,11 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     </div>
                 </div>
 
-                {largeScreen && <ProgressbarProductRating />}
+                {largeScreen && (
+                    <ProgressbarProductRating
+                        productInstanceSlug={productInstanceSlug}
+                    />
+                )}
             </div>
         </>
     )

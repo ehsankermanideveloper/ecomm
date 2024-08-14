@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { productCtx } from './context'
 type Props = {
     fieldId: string
     optionId: string[]
@@ -15,7 +16,14 @@ type Props = {
     }
 }
 
-export default function FeatureGroupSize({ field, value }: Props) {
+export default function FeatureGroupSize({
+    field,
+    value,
+    fieldId,
+    optionId,
+}: Props) {
+    const { setFeatureID } = productCtx()
+
     const [size, setSize] = useState(0)
 
     return (
@@ -32,7 +40,10 @@ export default function FeatureGroupSize({ field, value }: Props) {
                     <button
                         key={`product-size-${index}`}
                         className={`flex flex-col items-center rounded-lg border-2 px-10 py-2 ${index === size ? 'border-white bg-white shadow-lg-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
-                        onClick={() => setSize(index)}
+                        onClick={() => {
+                            setSize(index)
+                            setFeatureID(fieldId)
+                        }}
                     >
                         {item.name}
                         <span>

@@ -19,31 +19,24 @@ import InformationProduct from '@/components/product/informationProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
+import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
-import productSlugId from '@/queries/product/productSlugId'
-import { useQuery } from '@tanstack/react-query'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { default as sellers } from '../product/sellers/data'
 
 type Props = {
-    id: string
-    slug: string
+    id?: string
+    slug?: string
 }
 
-export default function ProductPage({ id, slug }: Props) {
-    const { data: product } = useQuery({
-        queryKey: ['product-id-slug', id, slug],
-        queryFn: async () => await productSlugId(id, slug),
-    })
+export default function ProductPage({}: Props) {
+    const { product, seller, attributes } = useProductData()
 
-    const galleries = product?.result?.product?.galleries
-    const description = product?.result?.product?.description?.html
-    const specification = product?.result?.suggestedInstance?.fieldsValue
-    const productInstanceId = product?.result?.suggestedInstance?.id
-    const features = product?.result?.attributes
+    const galleries = product?.galleries
+    const productInstanceId = seller?.id
 
-    const colors = features?.filter(
-        (item) => item?.field.fieldName === 'color-options'
+    const colors = attributes?.filter(
+        (v) => v.field.fieldName === 'color-options'
     )[0]
 
     return (
@@ -53,14 +46,14 @@ export default function ProductPage({ id, slug }: Props) {
                 <ContainerProduct>
                     <SliderProduct galleries={galleries} />
 
-                    <AboutProduct {...{ description, specification }} />
+                    <AboutProduct />
 
                     <Sellers sellers={sellers} />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationProduct {...product} />
+                <InformationProduct />
             </ContainerPrimary>
 
             {/* suggestion */}
@@ -96,21 +89,16 @@ export default function ProductPage({ id, slug }: Props) {
                                     href={'#'}
                                     className="text-lg font-normal text-black underline underline-offset-4"
                                 >
-                                    {
-                                        product?.result?.suggestedInstance
-                                            ?.store.name
-                                    }
+                                    {seller?.store.name}
                                 </Link>
 
                                 <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                                    {product?.result?.suggestedInstance?.title}
+                                    {seller?.title}
                                 </h1>
                             </div>
 
                             {true ? (
-                                <FeatureInfoIsProduct
-                                    {...product?.result?.suggestedInstance}
-                                />
+                                <FeatureInfoIsProduct {...seller} />
                             ) : (
                                 <FeatureInfoIsNotProduct />
                             )}
