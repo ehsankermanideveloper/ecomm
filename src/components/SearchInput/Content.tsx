@@ -1,10 +1,11 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import search from '@/queries/search/search'
-import { useMutation } from '@tanstack/react-query'
+import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
+import { useMutation } from '@tanstack/react-query'
+import search from '@/queries/search/search'
 
 const Icon = () => (
     <svg
@@ -39,25 +40,16 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const router = useRouter()
+    const searchParams = useSearchParams()
+    const params = useParams()
+    const q = searchParams.get('q')
 
     const [searchKey, setSearchKey] = useState<string>()
 
-    const [searchRes, setSearchRes] = useState<any>()
-
-    const searchMutation = useMutation({
-        mutationKey: ['search'],
-        mutationFn: search,
-        onSuccess: (res) => {
-            setSearchRes(res)
-        },
-        onError: (err) => {
-            console.log(err)
-        },
-    })
-
     useEffect(() => {
-        if (searchKey) searchMutation.mutate(searchKey)
-    }, [searchKey])
+        setSearchKey(q)
+        setOpenSuggestions(false)
+    }, [params])
 
     return (
         <div
@@ -71,18 +63,24 @@ const Content: FC<ContentProps> = ({
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder="Search Any things at E-Comme online Store"
                 onFocus={() => setOpenSuggestions(true)}
-                onBlur={() => setOpenSuggestions(false)}
-                onChange={(e) => setSearchKey(e.currentTarget.value)}
+                value={searchKey}
+                onChange={(e) => {
+                    const value = e.currentTarget.value
+                    setSearchKey(value)
+                }}
                 onKeyDown={(e) => {
-                    if (e.key === 'Enter' && searchKey)
+                    if (e.key === 'Enter' && searchKey) {
                         router.push(`/search?q=${searchKey}`)
+                        setOpenSuggestions(false)
+                    }
                 }}
             />
             {openSuggestions && (
                 <Suggestions
+                    setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    search={searchRes}
+                    searchKey={searchKey}
                 />
             )}
         </div>

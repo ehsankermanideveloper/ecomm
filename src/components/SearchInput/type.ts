@@ -1,3 +1,5 @@
+import { Dispatch, ForwardedRef, Ref, SetStateAction } from 'react'
+
 export type Search = {
     success: true
     result: {
@@ -8,11 +10,13 @@ export type Search = {
             keyword: string
         }[]
         categories: []
+        trends: { keyword: string }[]
     }
 }
 
 export type SuggestionsProps = {
     setSelectRecentSearch: (value: string) => void
     setSelectTrendingSearch: (value: string) => void
-    search: Search
+    searchKey: string
+    setOpenSuggestions: Dispatch<SetStateAction<boolean>>
 }

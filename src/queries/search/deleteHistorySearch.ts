@@ -1,7 +1,15 @@
 import api from '@/lib/api'
+import { getSession } from '@/utils/session'
 
 export default async (keyword: string) => {
-    return await api(`/search/history?query=${keyword}`, {
+    const { accessToken } = await getSession()
+
+    const headers = {
+        Authorization: `Bearer ${accessToken}`,
+    }
+
+    return await api(`/search/history?keyword=${keyword}`, {
         method: 'DELETE',
+        headers,
     })
 }

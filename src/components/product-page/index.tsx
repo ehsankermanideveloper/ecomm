@@ -14,7 +14,7 @@ import FeatureColors from '@/components/product/featureColors'
 import FeatureCompareProducts from '@/components/product/featureCompareProducts'
 import FeatureInfoIsNotProduct from '@/components/product/featureInfo-isNotProduct'
 import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
-import InformationsProduct from '@/components/product/informationsProduct'
+import InformationProduct from '@/components/product/informationProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
@@ -60,7 +60,7 @@ export default function ProductPage({ id, slug }: Props) {
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct result={result} />
+                <InformationProduct result={result} />
             </ContainerPrimary>
 
             {/* suggestion */}

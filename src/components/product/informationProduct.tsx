@@ -58,7 +58,7 @@ const dataColors = {
 type Props = {
     result?: any
 }
-export default function InformationsProduct({ result }: Props) {
+export default function InformationProduct({ result }: Props) {
     const product = result?.product
     const suggestedInstance = result?.suggestedInstance
 

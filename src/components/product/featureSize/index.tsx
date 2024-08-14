@@ -40,7 +40,7 @@ export default function FeatureSize({ title, data, guide }: Props) {
                 {data.map((item, index) => (
                     <button
                         key={`product-size-${index}`}
-                        className={`rounded-lg border-2 px-10 py-2 ${item.status ? 'shadow-sm-light border-white bg-white' : 'border-border-primary text-font-unSelect pointer-events-none'}`}
+                        className={`rounded-lg border-2 px-10 py-2 ${item.status ? 'border-white bg-white shadow-sm-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
                         onClick={() => setSize(index)}
                     >
                         {item.name}
