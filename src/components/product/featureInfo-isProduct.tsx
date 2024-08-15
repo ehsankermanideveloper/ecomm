@@ -1,6 +1,6 @@
 'use client'
 import { Link } from '@/navigation'
-import ButtonAddToCart from '../button__addToCart'
+import ButtonAddToCart from '../buttons/addToCart'
 import Price from './price'
 import useProductData from '@/hooks/useProductData'
 

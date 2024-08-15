@@ -1,6 +1,6 @@
 'use client'
-import ButtonShowMoreLess from '@/components/button__show-more-less'
-import CardProductReview from '@/components/card__product-review'
+import ButtonShowMoreLess from '@/components/buttons/show-more-less'
+import CardProductReview from '@/components/cards/product-review'
 
 import getReviews from '@/queries/reviews/getReviews'
 import { useQuery } from '@tanstack/react-query'

@@ -1,6 +1,6 @@
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PaymentGateway from '@/components/checkout/paymentGateway'
-import HeaderWithBackBtn from '@/components/header/HeaderWithBackBtn'
+import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
 export default function Gateway(props) {
     const { locale } = props?.params

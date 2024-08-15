@@ -1,0 +1,171 @@
+'use client'
+import { FormEvent, useState } from 'react'
+import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../../form'
+import Price from '../../product/price'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import addReview from '@/queries/reviews/addReview'
+import { FileType } from '../../form/uploadImage/type'
+import Rating from '../../rating'
+import { useSearchParams } from 'next/navigation'
+import useUrl from '@/hooks/useUrl'
+
+export default function ModalWriteReview() {
+    const searchParams = useSearchParams()
+    const productInstanceId = searchParams.get('productInstanceId')
+
+    const url = useUrl()
+
+    const [positivePoints, setPositivePoints] = useState<string[]>([])
+    const [negativePoints, setNegativePoints] = useState<string[]>([])
+    const [filesID, setFilesID] = useState<FileType[]>()
+    const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
+    const [title, setTitle] = useState<string>('')
+    const [content, setContent] = useState<string>('')
+    const [rating, setRating] = useState(0)
+
+    const [error, setError] = useState<string>()
+
+    const queryClient = useQueryClient()
+
+    const addReviewMutation = useMutation({
+        mutationKey: ['add-review'],
+        mutationFn: addReview,
+        onSuccess: (res) => {
+            if (res.success) {
+                queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
+
+                if (typeof window !== undefined)
+                    window.history.pushState(null, '', url)
+            } else console.log(res)
+        },
+    })
+
+    const submitForm = (e: FormEvent) => {
+        e.preventDefault()
+
+        if (!title) {
+            setError('Please write a title for your review.')
+            return
+        }
+
+        // if (!positive?.length) {
+        //     setError('Please write the positive points of this product.')
+        //     return
+        // }
+        // if (!negative?.length) {
+        //     setError('Please write the negative points of this product.')
+        //     return
+        // }
+
+        if (!content) {
+            setError('Please write the content for your review.')
+            return
+        }
+
+        setError('') // Clear any existing error messages
+
+        addReviewMutation.mutate({
+            title,
+            content,
+            rating,
+            positivePoints,
+            negativePoints,
+            tags: [],
+            isAnonymous,
+            gallery: filesID.map((file) => ({ fileId: file.id })),
+            productInstanceId,
+        })
+    }
+
+    return (
+        <form onSubmit={submitForm} className="relative h-dvh lg:h-[85vh]">
+            <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
+                <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
+                    Write a review
+                </p>
+            </div>
+
+            <div className="h-[80vh] overflow-y-auto lg:pb-20">
+                <div className="flex items-center gap-4 border-b border-[#DDDDDD] p-4">
+                    <div className="aspect-square w-40 overflow-hidden rounded-2xl">
+                        <img src="/images/product/phone-1.png" />
+                    </div>
+
+                    <div className="flex flex-col">
+                        <p className="text-xl font-semibold text-black">
+                            Restored Apple iPhone 15 128GB - Green (Factory
+                            Unlocked) (Refurbished)
+                        </p>
+
+                        <Price
+                            currency="$"
+                            discount={35}
+                            price="685.99"
+                            className="text-xl"
+                        />
+                    </div>
+                </div>
+
+                <div className="px-4 py-5">
+                    <p className="font-xl text-xl font-semibold text-black">
+                        Describe your point of view
+                    </p>
+
+                    {error && <p className="text-error">{error}</p>}
+
+                    <div className="mt-5 flex flex-col gap-4">
+                        <Input
+                            label="Comment Title"
+                            name="title"
+                            value={title}
+                            onChange={(e) => setTitle(e.currentTarget.value)}
+                        />
+
+                        <InputPoints
+                            label="Positive Points"
+                            data={setPositivePoints}
+                        />
+                        <InputPoints
+                            label="Negative Points"
+                            data={setNegativePoints}
+                        />
+                        <TextArea
+                            label="Comment text"
+                            placeholder="Enter a description..."
+                            name="content"
+                            value={content}
+                            onChange={(e) => setContent(e.currentTarget.value)}
+                        />
+                        <UploadImage
+                            label="Upload image (Optional)"
+                            filesID={setFilesID}
+                        />
+
+                        <div className="flex items-center justify-between">
+                            <span className="text-xl font-medium">
+                                Rate it!
+                            </span>
+                            <Rating onChange={setRating} />
+                        </div>
+
+                        <CheckBox
+                            label="Post a comment anonymously"
+                            name="isAnonymous"
+                            onChange={(e) =>
+                                setIsAnonymous(e.currentTarget.checked)
+                            }
+                        />
+                    </div>
+                </div>
+            </div>
+            <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
+                <button
+                    type="submit"
+                    className="flex h-12 w-full items-center justify-center rounded-xl bg-[#3570DB] font-semibold text-white"
+                >
+                    Register a comment
+                </button>
+            </div>
+        </form>
+    )
+}

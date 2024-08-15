@@ -3,10 +3,10 @@ import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
 import { Fragment } from 'react'
-import Banner from '../banner'
+import Banner from '../banners/banner'
 import Breadcrumb from '../breadcrumb'
-import ButtonFavorite from '../button__favorite'
-import ButtonModal from '../button__modal'
+import ButtonFavorite from '../buttons/favorite'
+import ButtonModal from '../buttons/modal'
 import FeatureColors from './featureColors'
 import FeatureGroupSize from './featureGroupSize'
 import FeatureInfoIsNotProduct from './featureInfo-isNotProduct'
@@ -25,7 +25,8 @@ export default function InformationProduct() {
     const { product, seller, attributes, suggestedInstance } = useProductData()
     const dataReview = useReviewRating()
 
-    const slug = seller?.slug ?? suggestedInstance?.slug
+    const productInstanceSlug = seller?.slug ?? suggestedInstance?.slug
+    const productInstanceId = seller?.id ?? suggestedInstance?.id
     const name = seller?.name ?? suggestedInstance?.name
     const title = seller?.title ?? suggestedInstance?.title
 
@@ -41,8 +42,8 @@ export default function InformationProduct() {
                         place="page"
                         className="end-4"
                         productId={product?.id}
-                        productInstanceSlug={seller?.slug}
-                        productInstanceId={seller?.id}
+                        productInstanceSlug={productInstanceSlug}
+                        productInstanceId={productInstanceId}
                     />
 
                     <ButtonModal
@@ -59,7 +60,7 @@ export default function InformationProduct() {
 
                     <div className="flex flex-col gap-2">
                         <Link
-                            href={slug ?? ''}
+                            href={productInstanceSlug ?? ''}
                             className="text-lg font-normal text-black underline underline-offset-4"
                         >
                             {name ?? ''}

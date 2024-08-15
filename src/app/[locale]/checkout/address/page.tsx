@@ -1,7 +1,7 @@
 import AddressPage from '@/components/checkout/address'
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PageTitle from '@/components/checkout/pageTitle'
-import HeaderWithBackBtn from '@/components/header/HeaderWithBackBtn'
+import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
 export default function Address() {
     return (

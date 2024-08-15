@@ -2,12 +2,12 @@
 import React from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, EffectFade, Autoplay } from 'swiper/modules'
-import ContainerPrimary from '@/components/container__primary'
+import ContainerPrimary from '@/components/containers/primary'
 
 import 'swiper/css/effect-fade'
 
-import CarouselPagination from '../../carousel/Pagination'
-import CarouselNavigationButton from '../../carousel/NavigationButton'
+import CarouselPagination from '../../carousels/carousel/Pagination'
+import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
 
 export default function TextSwiper() {
     const data = [

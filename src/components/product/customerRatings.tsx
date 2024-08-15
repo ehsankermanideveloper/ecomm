@@ -3,7 +3,7 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import { useRouter } from '@/navigation'
 import { useParams } from 'next/navigation'
-import ButtonModal from '../button__modal'
+import ButtonModal from '../buttons/modal'
 import ProgressbarProductRating from '../progressbar__product-rating'
 import ReviewCount from './reviewCount'
 

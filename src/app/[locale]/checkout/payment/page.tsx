@@ -1,6 +1,6 @@
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PaymentPage from '@/components/checkout/payment'
-import HeaderWithBackBtn from '@/components/header/HeaderWithBackBtn'
+import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
 export default function payment(props) {
     const { locale } = props?.params

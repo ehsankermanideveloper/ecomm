@@ -1,9 +1,8 @@
 'use client'
-import useLargeScreen from '@/hooks/useLargeScreen'
 import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import Card from '../carousel__similar-products/card'
-import data from '../carousel__similar-products/data'
+import Card from '../carousels/similar-products/card'
+import data from './data'
 
 const dataCompare = [
     {
