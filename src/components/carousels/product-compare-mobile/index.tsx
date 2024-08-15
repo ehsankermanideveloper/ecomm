@@ -5,8 +5,8 @@ import { Link } from '@/navigation'
 import { I3DCubeScan } from 'iconsax-react'
 import { cn } from '@/lib/utils'
 import Carousel from '@/components/carousels/carousel'
-import Price from '@/components/product/price'
 import ButtonShowMoreLess from '@/components/buttons/show-more-less'
+import Price from '@/components/prices/price'
 
 const data = Array.from({ length: 4 })
 

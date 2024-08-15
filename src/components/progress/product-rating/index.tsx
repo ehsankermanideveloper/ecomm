@@ -1,7 +1,7 @@
 'use client'
 import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
-import ProgressBar from '../progress__bar'
+import ProgressBar from '../bar'
 
 type Props = {
     className?: string

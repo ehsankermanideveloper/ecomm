@@ -1,8 +1,8 @@
 'use client'
 import { Link } from '@/navigation'
-import ButtonAddToCart from '../buttons/addToCart'
-import Price from './price'
 import useProductData from '@/hooks/useProductData'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import Price from '@/components/prices/price'
 
 export default function FeatureInfoIsProduct() {
     const { seller, suggestedInstance } = useProductData()

@@ -9,7 +9,6 @@ import Modal from '@/components/modals/modal'
 import ModalCustomerImages from '@/components/modals/customer-images'
 import ModalProductGallery from '@/components/modals/product-gallery'
 import ReviewCount from '@/components/product/reviewCount'
-import ProgressbarProductRating from '@/components/progressbar__product-rating'
 import {
     Select,
     SelectContent,
@@ -24,6 +23,7 @@ import getReviews from '@/queries/reviews/getReviews'
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
+import ProgressbarProductRating from '@/components/progress/product-rating'
 
 const data = Array.from({ length: 9 })
 

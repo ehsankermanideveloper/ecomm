@@ -5,8 +5,8 @@ export default function FeatureInfoIsNotProduct() {
     return (
         <>
             <div className="w-[26.875rem]">
-                <div className="border-border-dark2 relative mb-10 mt-5 flex justify-center border-t">
-                    <div className="text-font-dark3 bg-bg-3 absolute -translate-y-1/2 px-2 text-center text-2xl font-bold">
+                <div className="relative mb-10 mt-5 flex justify-center border-t border-border-dark2">
+                    <div className="absolute -translate-y-1/2 bg-bg-3 px-2 text-center text-2xl font-bold text-font-dark3">
                         Unavailable
                     </div>
                 </div>

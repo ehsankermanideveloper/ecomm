@@ -1,6 +1,6 @@
 import ColorBullets from '@/components/color__bullets'
 import Favorite from '@/components/buttons/favorite'
-import PriceOffer from '@/components/price__offer'
+import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
