@@ -3,7 +3,17 @@ import { Link } from '@/navigation'
 import ButtonAddToCart from '../button__addToCart'
 import Price from './price'
 
-export default function FeatureInfoIsProduct({ price, currency }: any) {
+type FeatureInfoIsProductProps = {
+    productInstanceId: string
+    price: any
+    currency: string
+}
+
+export default function FeatureInfoIsProduct({
+    productInstanceId,
+    price,
+    currency,
+}: FeatureInfoIsProductProps) {
     return (
         <>
             <div className="w-[26.875rem]">
@@ -24,7 +34,7 @@ export default function FeatureInfoIsProduct({ price, currency }: any) {
                 </p>
             </div>
 
-            <ButtonAddToCart />
+            <ButtonAddToCart productInstanceId={productInstanceId}/>
         </>
     )
 }

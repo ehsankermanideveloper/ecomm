@@ -44,7 +44,7 @@ export default function CardSeller(props: Seller) {
                             {currency}
                             {price}
                         </div>
-                        <ButtonAddToCart className="h-10 w-48" />
+                        <ButtonAddToCart className="h-10 w-48" productInstanceId='' />
                     </>
                 )}
             </div>
@@ -75,7 +75,7 @@ export default function CardSeller(props: Seller) {
                         {currency}
                         {price}
                     </div>
-                    <ButtonAddToCart className="h-10 w-48" />
+                    <ButtonAddToCart className="h-10 w-48" productInstanceId='' />
                 </div>
             )}
         </div>
