@@ -72,6 +72,7 @@ export type SuggestedInstanceProps = {
     slug: string
     uniqueSlug: string
     price: number
+    currency?: string
     priceUpdatedAt: null
     store: {
         name: string

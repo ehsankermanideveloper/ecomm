@@ -1,28 +1,20 @@
 'use client'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useProductData from '@/hooks/useProductData'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
 import { useState } from 'react'
 import ButtonModal from '../button__modal'
 import Image from '../image'
 import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
-import { type SliderProduct } from './type'
-import { useQuery } from '@tanstack/react-query'
-import productSlugId from '@/queries/product/productSlugId'
-import { useParams } from 'next/navigation'
 
-export default function SliderProduct({}: SliderProduct) {
-    const { slug } = useParams()
-    const largeScreen = useLargeScreen()
-
-    const { data: product } = useQuery({
-        queryKey: ['product-id-slug', slug[0], slug[1]],
-        queryFn: async () => await productSlugId(slug[0], slug[1]),
-    })
-
-    const galleries = product?.result?.product?.galleries
+export default function SliderProduct() {
+    const { product } = useProductData()
 
     const previewCountImage = 4
+
+    const galleries = product?.galleries
+    const largeScreen = useLargeScreen()
 
     const [slide, setSlide] = useState(0)
 
@@ -117,7 +109,7 @@ export default function SliderProduct({}: SliderProduct) {
                 modalName="product-gallery"
                 closeBack
                 className="lg:max-w-2xl"
-                component={<ModalProductGallery galleries={galleries} />}
+                component={<ModalProductGallery />}
             />
         </>
     )

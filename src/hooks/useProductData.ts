@@ -33,7 +33,7 @@ export default function useProductData(): ReturnProps {
     const [suggestedInstance, setSuggestedInstance] = useState<any>()
 
     const { data } = useQuery({
-        queryKey: ['product-id-slug'],
+        queryKey: ['product-id-slug', productInstanceId, productInstanceSlug],
         queryFn: async () =>
             await productSlugId(productInstanceId, productInstanceSlug),
     })

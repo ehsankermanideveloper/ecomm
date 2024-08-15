@@ -23,6 +23,7 @@ import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import { default as sellers } from '../product/sellers/data'
+import useReviewRating from '@/hooks/useReviewRating'
 
 type Props = {
     id?: string
@@ -30,7 +31,12 @@ type Props = {
 }
 
 export default function ProductPage({}: Props) {
-    const { product, seller, attributes } = useProductData()
+    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const ratings = useReviewRating()
+    const total = ratings?.result.total
+    const avg = ratings?.result.avg?.toFixed(1)
+    const title = seller?.title ?? suggestedInstance?.title
+    const name = seller?.store?.name ?? suggestedInstance?.store.name
 
     const galleries = product?.galleries
     const productInstanceId = seller?.id
@@ -44,7 +50,7 @@ export default function ProductPage({}: Props) {
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    <SliderProduct galleries={galleries} />
+                    <SliderProduct />
 
                     <AboutProduct />
 
@@ -82,23 +88,23 @@ export default function ProductPage({}: Props) {
                 <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
-                            <ReviewCount rate={4.9} number={109} />
+                            <ReviewCount rate={Number(avg)} number={total} />
 
                             <div className="flex flex-col gap-2">
                                 <Link
                                     href={'#'}
                                     className="text-lg font-normal text-black underline underline-offset-4"
                                 >
-                                    {seller?.store.name}
+                                    {name}
                                 </Link>
 
                                 <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                                    {seller?.title}
+                                    {title}
                                 </h1>
                             </div>
 
                             {true ? (
-                                <FeatureInfoIsProduct {...seller} />
+                                <FeatureInfoIsProduct />
                             ) : (
                                 <FeatureInfoIsNotProduct />
                             )}

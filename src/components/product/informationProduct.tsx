@@ -25,7 +25,9 @@ export default function InformationProduct() {
     const { product, seller, attributes, suggestedInstance } = useProductData()
     const dataReview = useReviewRating()
 
-    const sellerData = seller ?? suggestedInstance
+    const slug = seller?.slug ?? suggestedInstance?.slug
+    const name = seller?.name ?? suggestedInstance?.name
+    const title = seller?.title ?? suggestedInstance?.title
 
     return (
         <div className="relative flex flex-1 flex-col gap-3">
@@ -57,19 +59,19 @@ export default function InformationProduct() {
 
                     <div className="flex flex-col gap-2">
                         <Link
-                            href={sellerData?.store.slug ?? ''}
+                            href={slug ?? ''}
                             className="text-lg font-normal text-black underline underline-offset-4"
                         >
-                            {sellerData?.store.name ?? ''}
+                            {name ?? ''}
                         </Link>
 
                         <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                            {seller?.title}
+                            {title}
                         </h1>
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct {...sellerData} />
+                        <FeatureInfoIsProduct />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}

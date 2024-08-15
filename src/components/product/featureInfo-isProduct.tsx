@@ -2,22 +2,17 @@
 import { Link } from '@/navigation'
 import ButtonAddToCart from '../button__addToCart'
 import Price from './price'
+import useProductData from '@/hooks/useProductData'
 
-type FeatureInfoIsProductProps = {
-    productInstanceId: string
-    price: any
-    currency: string
-}
-
-export default function FeatureInfoIsProduct({
-    productInstanceId,
-    price,
-    currency,
-}: FeatureInfoIsProductProps) {
+export default function FeatureInfoIsProduct() {
+    const { seller, suggestedInstance } = useProductData()
+    const price = seller?.price ?? suggestedInstance?.price
+    const id = seller?.id ?? suggestedInstance?.id
+    const currency = seller?.currency ?? suggestedInstance?.currency
     return (
         <>
             <div className="w-[26.875rem]">
-                <Price price={price} currency={currency ?? '$'} />
+                <Price price={String(price)} currency={currency ?? '$'} />
 
                 <div className="mt-2 font-bold text-black">
                     As low as $27/mo <span className="font-normal">with</span>{' '}
@@ -34,7 +29,7 @@ export default function FeatureInfoIsProduct({
                 </p>
             </div>
 
-            <ButtonAddToCart productInstanceId={productInstanceId}/>
+            <ButtonAddToCart productInstanceId={id} />
         </>
     )
 }

@@ -1,27 +1,15 @@
 'use client'
-import './index.css'
+import useProductData from '@/hooks/useProductData'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '../carousel/NavigationButton'
 import Image from '../image'
-import { Galleries } from './type'
-import { useQuery } from '@tanstack/react-query'
-import productSlugId from '@/queries/product/productSlugId'
-import { useParams } from 'next/navigation'
+import './index.css'
 
-type Props = {
-    galleries?: Galleries[]
-}
+export default function ModalProductGallery() {
+    const { product } = useProductData()
 
-export default function ModalProductGallery({}: Props) {
-    const { slug } = useParams()
-
-    const { data: product } = useQuery({
-        queryKey: ['product-id-slug', slug[0], slug[0]],
-        queryFn: async () => await productSlugId(slug[0], slug[0]),
-    })
-
-    const galleries = product?.result?.product?.galleries
+    const galleries = product?.galleries
 
     return (
         <div className="relative flex h-dvh flex-col rounded-2xl shadow-lg-dark lg:h-auto">
