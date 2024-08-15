@@ -1,13 +1,13 @@
 'use client'
 import { FormEvent, useState } from 'react'
 import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../../form'
-import Price from '../../product/price'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import addReview from '@/queries/reviews/addReview'
 import { FileType } from '../../form/uploadImage/type'
 import Rating from '../../rating'
 import { useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
+import Price from '@/components/prices/price'
 
 export default function ModalWriteReview() {
     const searchParams = useSearchParams()

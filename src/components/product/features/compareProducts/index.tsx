@@ -1,8 +1,8 @@
 'use client'
 import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import Card from '../carousels/similar-products/card'
-import data from './data'
+import Card from '@/components/carousels/similar-products/card'
+import data from '../../data'
 
 const dataCompare = [
     {

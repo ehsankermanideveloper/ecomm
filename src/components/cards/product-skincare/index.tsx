@@ -2,7 +2,7 @@ import { Heart, Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
 import React from 'react'
 import BadgeOffer from '../../ui/Badge.offer'
-import PriceOffer from '../../price__offer'
+import PriceOffer from '../../prices/offer'
 import Favorite from '../../buttons/favorite'
 import ColorBullets from '../../color__bullets'
 

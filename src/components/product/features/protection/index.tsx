@@ -1,6 +1,6 @@
 import React from 'react'
-import Shield from '../icons/shield'
 import { Link } from '@/navigation'
+import Shield from '@/components/icons/shield'
 
 const dataPlan = [
     { year: 2, price: '95', currency: '$' },
@@ -9,7 +9,7 @@ const dataPlan = [
 
 export default function FeatureProtection() {
     return (
-        <div className="shadow-lg-light flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 lg:m-6">
+        <div className="flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 shadow-lg-light lg:m-6">
             <div>
                 <Shield size={32} />
             </div>

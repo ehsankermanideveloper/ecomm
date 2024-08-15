@@ -4,7 +4,7 @@ import { Star1, TruckFast } from 'iconsax-react'
 import { type CardProductCompare } from './type'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
-import PriceOffer from '@/components/price__offer'
+import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 
 export default function CardProductCompare(props: CardProductCompare) {

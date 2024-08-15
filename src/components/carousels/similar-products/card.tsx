@@ -4,7 +4,7 @@ import React from 'react'
 import { cn } from '@/lib/utils'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
-import PriceOffer from '@/components/price__offer'
+import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 
 type Props = {

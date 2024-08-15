@@ -1,8 +1,7 @@
 'use client'
 
-import { Link } from '@/navigation'
-import React, { useState } from 'react'
-import { productCtx } from '../context'
+import { useState } from 'react'
+import { productCtx } from '../../context'
 
 type Props = {
     fieldId: string
@@ -12,10 +11,9 @@ type Props = {
         name: string
         fieldName: string
     }
-    guide?: any
 }
 
-export default function FeatureSize({ value, field, guide, fieldId }: Props) {
+export default function FeatureColors({ value, field, fieldId }: Props) {
     const { setFeatureID } = productCtx()
     const [size, setSize] = useState(0)
 
@@ -23,31 +21,27 @@ export default function FeatureSize({ value, field, guide, fieldId }: Props) {
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>
-                <span className="inline-block min-w-10 font-normal">
+                <span className="inline-block min-w-10 font-normal capitalize">
                     {value ? value[size] : ''}
                 </span>
-
-                {guide && (
-                    <Link
-                        href={guide.url}
-                        className="ms-auto underline underline-offset-4 lg:ms-0"
-                    >
-                        {guide.name}
-                    </Link>
-                )}
             </div>
-
-            <div className="scroll-0 flex gap-3 overflow-x-auto py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+            <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item, index) => (
                     <button
+                        aria-label={item}
                         key={`product-size-${index}`}
-                        className={`rounded-lg border-2 px-10 py-2 ${size === index ? 'border-white bg-white shadow-sm-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
+                        className={`rounded-lg border-2 p-4 ${size === index ? 'border-white bg-white shadow-lg-light' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                         onClick={() => {
                             setSize(index)
                             setFeatureID(fieldId)
                         }}
                     >
-                        {item}
+                        <div
+                            className={`aspect-square w-12 overflow-hidden rounded-full shadow-lg-light`}
+                            style={{
+                                backgroundColor: item,
+                            }}
+                        />
                     </button>
                 ))}
             </div>

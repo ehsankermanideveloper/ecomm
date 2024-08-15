@@ -1,6 +1,6 @@
 import React from 'react'
-import Star from '../icons/star'
 import { cn } from '@/lib/utils'
+import Star from '@/components/icons/star'
 
 type Props = {
     rate: number

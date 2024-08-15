@@ -1,5 +1,5 @@
-import ProductPage from '@/components/product-page'
-import ProductPageMobile from '@/components/product-page-mobile'
+import ProductPage from '@/components/product/pages/desktop'
+import ProductPageMobile from '@/components/product/pages/mobile'
 import ProductContext from '@/components/product/context'
 
 export default function Product({ params }) {

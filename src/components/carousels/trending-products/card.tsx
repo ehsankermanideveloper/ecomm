@@ -1,7 +1,7 @@
 import { Link } from '@/navigation'
 import React from 'react'
 import VideoPlayer from './videoPlayer'
-import PriceOffer from '@/components/price__offer'
+import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 
 type Props = {

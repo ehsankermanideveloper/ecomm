@@ -1,6 +1,6 @@
 import React from 'react'
-import BadgeOffer from '../ui/Badge.offer'
-import PriceOffer from '../price__offer'
+import BadgeOffer from '../../ui/Badge.offer'
+import PriceOffer from '../offer'
 import { cn } from '@/lib/utils'
 
 type Props = {
