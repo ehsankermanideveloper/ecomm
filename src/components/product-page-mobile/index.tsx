@@ -275,7 +275,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
 
             <ContainerPrimary className="p-5">
                 <div className="rounded-2xl p-5 shadow-xl">
-                    <AboutProduct description="" specification={[]} />
+                    <AboutProduct />
                 </div>
             </ContainerPrimary>
 
@@ -354,7 +354,7 @@ export default function ProductPageMobile({ id, slug }: Props) {
 
                 <div className="scroll-0 flex w-full flex-nowrap gap-3 overflow-x-auto py-3">
                     {dataAllReviews.map((item, index) => (
-                        <CardProductReview 
+                        <CardProductReview
                             key={`card-review-${index}`}
                             {...item}
                         />

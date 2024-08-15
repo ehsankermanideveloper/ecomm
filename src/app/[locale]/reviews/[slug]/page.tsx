@@ -19,6 +19,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useReviewRating from '@/hooks/useReviewRating'
 import getReviews from '@/queries/reviews/getReviews'
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
@@ -42,12 +43,9 @@ const dataTags = [
 
 export default function ProductReviews() {
     const { slug } = useParams()
-    const largeScreen = useLargeScreen()
 
-    const { data: rating } = useQuery({
-        queryKey: ['get-reviews-rating'],
-        queryFn: async () => await getReviewsRating(slug as string),
-    })
+    const rating = useReviewRating()
+    const largeScreen = useLargeScreen()
 
     const { data: dataAllReviews } = useQuery({
         queryKey: ['get-reviews'],
@@ -55,6 +53,8 @@ export default function ProductReviews() {
     })
 
     const countCustomerImages = largeScreen ? 8 : 4
+    const avg = rating?.result.avg.toFixed(1)
+    const total = rating?.result.total
     return (
         <>
             <ContainerPrimary>
@@ -91,8 +91,8 @@ export default function ProductReviews() {
                                         </p>
 
                                         <ReviewCount
-                                            rate={rating?.result.avg.toFixed(1)}
-                                            number={rating?.result.total}
+                                            rate={Number(avg)}
+                                            number={total}
                                             className="text-lg"
                                             sizeStar="24"
                                         />
@@ -105,10 +105,8 @@ export default function ProductReviews() {
                                             </p>
 
                                             <ReviewCount
-                                                rate={rating?.result.avg.toFixed(
-                                                    1
-                                                )}
-                                                number={rating?.result.total}
+                                                rate={Number(avg)}
+                                                number={total}
                                                 className="text-lg"
                                                 sizeStar="24"
                                             />
@@ -122,7 +120,9 @@ export default function ProductReviews() {
                                     </div>
                                 )}
 
-                                <ProgressbarProductRating />
+                                <ProgressbarProductRating
+                                    productInstanceSlug={String(slug)}
+                                />
 
                                 {largeScreen && (
                                     <div className="mt-5 flex gap-5 text-sm font-semibold">

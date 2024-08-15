@@ -26,11 +26,6 @@ export type WishlistHeaderProps = {
                     affectPrice: boolean
                 }
             }[]
-            store: {
-                id: string
-                name: string
-                code: string
-            }
         }
 
         product: {
