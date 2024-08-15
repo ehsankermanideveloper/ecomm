@@ -1,6 +1,8 @@
 'use client'
+import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
+import { Fragment } from 'react'
 import Banner from '../banner'
 import Breadcrumb from '../breadcrumb'
 import ButtonFavorite from '../button__favorite'
@@ -12,59 +14,20 @@ import FeatureInfoIsProduct from './featureInfo-isProduct'
 import FeatureProtection from './featureProtection'
 import FeatureSize from './featureSize'
 import ReviewCount from './reviewCount'
+import useReviewRating from '@/hooks/useReviewRating'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
     { title: 'Sub page', url: '/product/saving-3/kkkk' },
 ]
 
-const dataSize = {
-    title: 'Clothing Size Group',
-    guide: {
-        name: 'size guide',
-        url: '#',
-    },
-    data: [
-        { name: 'XS', price: '', currecy: '', status: true },
-        { name: 'S', price: '', currecy: '', status: false },
-        { name: 'M', price: '', currecy: '', status: true },
-        { name: 'L', price: '', currecy: '', status: false },
-        { name: 'XL', price: '', currecy: '', status: false },
-    ],
-}
+export default function InformationProduct() {
+    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const dataReview = useReviewRating()
 
-const dataGroupSize = {
-    title: 'Clothing Size Group',
-    guide: {
-        name: 'size guide',
-        url: '#',
-    },
-    data: [
-        { name: 'Women', price: '36.00', currecy: '$', status: true },
-        { name: `Women's plus`, price: '40.00', currecy: '$', status: false },
-    ],
-}
-
-const dataColors = {
-    title: 'Clothing Size Group',
-
-    data: [
-        { name: 'green', image: '', color: 'green', status: true },
-        { name: 'red', image: '', color: 'red', status: false },
-        { name: 'blue', image: '', color: 'blue', status: true },
-    ],
-}
-
-type Props = {
-    result?: any
-    productInstanceId: string
-}
-export default function InformationsProduct({
-    result,
-    productInstanceId,
-}: Props) {
-    const product = result?.product
-    const suggestedInstance = result?.suggestedInstance
+    const slug = seller?.slug ?? suggestedInstance?.slug
+    const name = seller?.name ?? suggestedInstance?.name
+    const title = seller?.title ?? suggestedInstance?.title
 
     return (
         <div className="relative flex flex-1 flex-col gap-3">
@@ -78,8 +41,8 @@ export default function InformationsProduct({
                         place="page"
                         className="end-4"
                         productId={product?.id}
-                        productInstanceSlug={suggestedInstance?.slug}
-                        productInstanceId={suggestedInstance?.id}
+                        productInstanceSlug={seller?.slug}
+                        productInstanceId={seller?.id}
                     />
 
                     <ButtonModal
@@ -89,43 +52,56 @@ export default function InformationsProduct({
                         <Share className="aspect-square w-5 text-black lg:w-6" />
                     </ButtonModal>
 
-                    <ReviewCount rate={4.9} number={109} />
+                    <ReviewCount
+                        rate={dataReview?.result.avg}
+                        number={dataReview?.result.total}
+                    />
 
                     <div className="flex flex-col gap-2">
                         <Link
-                            href={suggestedInstance?.store?.slug ?? ''}
+                            href={slug ?? ''}
                             className="text-lg font-normal text-black underline underline-offset-4"
                         >
-                            {suggestedInstance?.store.name}
+                            {name ?? ''}
                         </Link>
 
                         <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                            {suggestedInstance?.title}
+                            {title}
                         </h1>
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct
-                            productInstanceId={productInstanceId}
-                            {...suggestedInstance}
-                        />
+                        <FeatureInfoIsProduct />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
 
+                {attributes?.map((item, index) => {
+                    return (
+                        <Fragment key={index}>
+                            {item?.field.fieldName === 'sizeGroup-options' && (
+                                // @ts-ignore
+                                <FeatureGroupSize {...item} />
+                            )}
+
+                            {item?.field.fieldName === 'size-options' && (
+                                <FeatureSize {...item} />
+                            )}
+
+                            {item?.field.fieldName === 'color-options' && (
+                                <FeatureColors {...item} />
+                            )}
+                        </Fragment>
+                    )
+                })}
+
                 {false && <FeatureProtection />}
-
-                <FeatureGroupSize {...dataGroupSize} />
-
-                <FeatureSize {...dataSize} />
-
-                <FeatureColors {...dataColors} />
 
                 <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
                     <Profile2User size="24" />
                     <span>
-                        Members with Plus status get free online Shiping.
+                        Members with Plus status get free online Shipping.
                     </span>
                 </div>
 

@@ -1,16 +1,16 @@
 'use client'
-import './index.css'
+import useProductData from '@/hooks/useProductData'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '../carousel/NavigationButton'
 import Image from '../image'
-import { Galleries } from './type'
+import './index.css'
 
-type Props = {
-    galleries?: Galleries[]
-}
+export default function ModalProductGallery() {
+    const { product } = useProductData()
 
-export default function ModalProductGallery({ galleries }: Props) {
+    const galleries = product?.galleries
+
     return (
         <div className="relative flex h-dvh flex-col rounded-2xl shadow-lg-dark lg:h-auto">
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
@@ -31,14 +31,14 @@ export default function ModalProductGallery({ galleries }: Props) {
                     pagination={{
                         el: '#product-gallery',
                         renderBullet: (index, className) => {
-                            let url = galleries[index].file.link
+                            let url = galleries[index]?.file.link
 
                             return `<div class="swiper-pagination-bullet" style="background-image:url(${url})"></div>`
                         },
                         clickable: true,
                     }}
                 >
-                    {galleries.map(({ priority, file }, index) => (
+                    {galleries?.map(({ priority, file }, index) => (
                         <SwiperSlide key={`modal-product-slide-${index}`}>
                             <Image
                                 src={file.link}
@@ -63,7 +63,7 @@ export default function ModalProductGallery({ galleries }: Props) {
                     id="product-gallery"
                     className="mb-6 flex"
                     style={{
-                        width: galleries.length * 112,
+                        width: galleries?.length * 112,
                     }}
                 />
             </div>

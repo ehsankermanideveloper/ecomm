@@ -85,7 +85,6 @@ const dataCompare = [
 ]
 
 export default function FeatureCompareProducts() {
-    const largeScreen = useLargeScreen()
     const height = `${4 * 4.5}rem`
     return (
         <div className="mt-10">

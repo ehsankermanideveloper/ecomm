@@ -1,5 +1,6 @@
 'use client'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useProductData from '@/hooks/useProductData'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
 import { useState } from 'react'
 import ButtonModal from '../button__modal'
@@ -7,22 +8,13 @@ import Image from '../image'
 import Modal from '../modal'
 import ModalProductGallery from '../modal__product-gallery'
 
-type Props = {
-    galleries: {
-        id: string
-        priority: number
-        file: {
-            mimeType: 'image/jpeg'
-            link: string
-            type: 'IMAGE' | 'VIDEO'
-        }
-    }[]
-}
-
-export default function SliderProduct({ galleries }: Props) {
-    const largeScreen = useLargeScreen()
+export default function SliderProduct() {
+    const { product } = useProductData()
 
     const previewCountImage = 4
+
+    const galleries = product?.galleries
+    const largeScreen = useLargeScreen()
 
     const [slide, setSlide] = useState(0)
 
@@ -30,9 +22,9 @@ export default function SliderProduct({ galleries }: Props) {
         <>
             <div className="flex items-start gap-5">
                 {/* image pagination : show on desktop  */}
-                <div className="relative hidden flex-col gap-5 lg:flex">
+                <div className="relative hidden w-32 flex-col gap-5 lg:flex">
                     {galleries?.map(
-                        ({ priority, file }, index) =>
+                        ({ file }, index) =>
                             index < previewCountImage && (
                                 <button
                                     type="button"
@@ -43,7 +35,7 @@ export default function SliderProduct({ galleries }: Props) {
                                     }}
                                 >
                                     <Image
-                                        src={file.link}
+                                        src={file.link ?? 'https://example.com'}
                                         alt=""
                                         width={200}
                                         height={200}
@@ -52,7 +44,8 @@ export default function SliderProduct({ galleries }: Props) {
                                 </button>
                             )
                     )}
-                    {galleries.length > previewCountImage && (
+
+                    {galleries?.length > previewCountImage && (
                         <ButtonModal
                             activeModal="product-gallery"
                             className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
@@ -65,7 +58,11 @@ export default function SliderProduct({ galleries }: Props) {
                 {/* SLIDE IMAGE */}
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
                     <Image
-                        src={galleries[slide]?.file.link}
+                        src={
+                            galleries
+                                ? galleries[slide]?.file.link
+                                : 'https://example.com'
+                        }
                         alt=""
                         width={605}
                         height={605}
@@ -96,7 +93,7 @@ export default function SliderProduct({ galleries }: Props) {
 
                     {/* bullet : show on mobile  */}
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
-                        {galleries.map((item, index) => (
+                        {galleries?.map((item, index) => (
                             <button
                                 key={`product-bullet-${index}`}
                                 type="button"
@@ -112,7 +109,7 @@ export default function SliderProduct({ galleries }: Props) {
                 modalName="product-gallery"
                 closeBack
                 className="lg:max-w-2xl"
-                component={<ModalProductGallery galleries={galleries} />}
+                component={<ModalProductGallery />}
             />
         </>
     )

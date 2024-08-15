@@ -80,7 +80,11 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                                             </div>
                                                             <div className="flex flex-row justify-between">
                                                                 <span className="text-[13px] font-normal text-[#c69b08] underline">
-                                                                    Seller
+                                                                    {
+                                                                        productInstance
+                                                                            ?.store
+                                                                            .name
+                                                                    }
                                                                 </span>
                                                                 <span className="text-xs font-medium text-[#888] line-through">
                                                                     {/* @ts-ignore */}

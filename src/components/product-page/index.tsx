@@ -1,3 +1,4 @@
+'use client'
 import CarouselProductCustomerImages from '@/components/carousel__product-customer-images'
 import CarouselSimilarProducts from '@/components/carousel__similar-products'
 import CarouselTrendingProducts from '@/components/carousel__trending-products'
@@ -14,53 +15,51 @@ import FeatureColors from '@/components/product/featureColors'
 import FeatureCompareProducts from '@/components/product/featureCompareProducts'
 import FeatureInfoIsNotProduct from '@/components/product/featureInfo-isNotProduct'
 import FeatureInfoIsProduct from '@/components/product/featureInfo-isProduct'
-import InformationsProduct from '@/components/product/informationsProduct'
+import InformationProduct from '@/components/product/informationProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/slider__product'
-import useGetProduct from '@/queries/useGetProduct'
-import { Profile2User, ShieldTick } from 'iconsax-react'
+import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
+import { Profile2User, ShieldTick } from 'iconsax-react'
 import { default as sellers } from '../product/sellers/data'
-
-const dataColors = {
-    title: 'Clothing Size Group',
-
-    data: [
-        { name: 'green', image: '', color: 'green', status: true },
-        { name: 'red', image: '', color: 'red', status: false },
-        { name: 'blue', image: '', color: 'blue', status: true },
-    ],
-}
+import useReviewRating from '@/hooks/useReviewRating'
 
 type Props = {
-    id: string
-    slug: string
+    id?: string
+    slug?: string
 }
 
-export default function ProductPage({ id, slug }: Props) {
-    const { result, success } = useGetProduct(id, slug)
+export default function ProductPage({}: Props) {
+    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const ratings = useReviewRating()
+    const total = ratings?.result.total
+    const avg = ratings?.result.avg?.toFixed(1)
+    const title = seller?.title ?? suggestedInstance?.title
+    const name = seller?.store?.name ?? suggestedInstance?.store.name
 
-    const galleries = result?.product?.galleries
-    const description = result?.product?.description?.html
-    const specification = result?.suggestedInstance?.fieldsValue
-    const productInstanceId = result?.suggestedInstance?.id
+    const galleries = product?.galleries
+    const productInstanceId = seller?.id
+
+    const colors = attributes?.filter(
+        (v) => v.field.fieldName === 'color-options'
+    )[0]
 
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
-                    {galleries && <SliderProduct galleries={galleries} />}
+                    <SliderProduct />
 
-                    <AboutProduct {...{ description, specification }} />
+                    <AboutProduct />
 
                     <Sellers sellers={sellers} />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
 
-                <InformationsProduct result={result} productInstanceId={productInstanceId} />
+                <InformationProduct />
             </ContainerPrimary>
 
             {/* suggestion */}
@@ -89,30 +88,29 @@ export default function ProductPage({ id, slug }: Props) {
                 <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
-                            <ReviewCount rate={4.9} number={109} />
+                            <ReviewCount rate={Number(avg)} number={total} />
 
                             <div className="flex flex-col gap-2">
                                 <Link
                                     href={'#'}
                                     className="text-lg font-normal text-black underline underline-offset-4"
                                 >
-                                    Jessica Simpson
+                                    {name}
                                 </Link>
 
                                 <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                                    Jessica Simpson Women's and Women's Plus
-                                    Open Back Maxi Cami Dress
+                                    {title}
                                 </h1>
                             </div>
 
                             {true ? (
-                                <FeatureInfoIsProduct currency='$' productInstanceId={productInstanceId} price={200000}  />
+                                <FeatureInfoIsProduct />
                             ) : (
                                 <FeatureInfoIsNotProduct />
                             )}
                         </div>
 
-                        <FeatureColors {...dataColors} />
+                        <FeatureColors {...colors} />
 
                         <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
                             <Profile2User size="24" />
