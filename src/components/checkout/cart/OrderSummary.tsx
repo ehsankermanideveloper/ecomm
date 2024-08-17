@@ -1,8 +1,8 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
-import Link from 'next/link'
 
 import type { FC } from 'react'
 import { useSelector } from 'react-redux'
