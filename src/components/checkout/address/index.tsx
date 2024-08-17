@@ -1,3 +1,4 @@
+'use client'
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import PageTitle from '../pageTitle'

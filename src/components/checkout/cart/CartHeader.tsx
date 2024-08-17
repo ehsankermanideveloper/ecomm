@@ -1,3 +1,4 @@
+'use client'
 import Image from 'next/image'
 import { Fragment, useEffect, type FC } from 'react'
 

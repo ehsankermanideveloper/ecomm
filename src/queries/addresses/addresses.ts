@@ -9,6 +9,7 @@ export type Location = {
 }
 
 type AddressType = {
+    id: string
     userId: string
     countryId: string
     stateId: string
@@ -25,6 +26,11 @@ type Result = AddressType[]
 export type AddressListType = {
     result: Result
     pagination: { total: number; currentPage: number }
+    success: boolean
+}
+
+export type GetAddressWithLocationType = {
+    result: string
     success: boolean
 }
 
@@ -46,6 +52,15 @@ const addNewAddressApi = async (item: NewAddress) => {
     return response.json()
 }
 
+const getAddressWithLocationApi = async (
+    location: Location
+): Promise<GetAddressWithLocationType> => {
+    const response = await fetchWithAuth(
+        `/locations/maps?lat=${location?.latitude}&long=${location?.longitude}`
+    )
+    return response.json()
+}
+
 export const useAddresses = () => {
     const newAddress = useMutation({ mutationFn: addNewAddressApi })
     const countries = useQuery({
@@ -61,22 +76,31 @@ export const useAddresses = () => {
             fetchWithAuth(`locations/cities?stateId=${stateId}`),
     })
 
-    const getAddresses = () => {
-        return useInfiniteQuery({
-            queryKey: ['AddressList'],
-            queryFn: async ({ pageParam }): Promise<AddressListType> => {
-                const response = await fetchWithAuth(
-                    `/locations/addresses?size=${size}&offset=${pageParam}`
-                )
-                return await response.json()
-            },
-            initialPageParam: 0,
-            getPreviousPageParam: (firstPage) =>
-                firstPage?.pagination?.currentPage - 1,
-            getNextPageParam: (lastPage) =>
-                lastPage?.pagination?.currentPage + 1 ?? null,
-        })
-    }
+    const getAddressWithLocation = useMutation({
+        mutationFn: getAddressWithLocationApi,
+    })
 
-    return { newAddress, countries, states, cities, getAddresses }
+    const getAddresses = useInfiniteQuery({
+        queryKey: ['AddressList'],
+        queryFn: async ({ pageParam }): Promise<AddressListType> => {
+            const response = await fetchWithAuth(
+                `/locations/addresses?size=${size}&offset=${pageParam}`
+            )
+            return await response.json()
+        },
+        initialPageParam: 0,
+        getPreviousPageParam: (firstPage) =>
+            firstPage?.pagination?.currentPage - 1,
+        getNextPageParam: (lastPage) =>
+            lastPage?.pagination?.currentPage + 1 ?? null,
+    })
+
+    return {
+        newAddress,
+        countries,
+        states,
+        cities,
+        getAddresses,
+        getAddressWithLocation,
+    }
 }

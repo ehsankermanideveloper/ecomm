@@ -1,3 +1,4 @@
+'use client'
 import AddressPage from '@/components/checkout/address'
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PageTitle from '@/components/checkout/pageTitle'
