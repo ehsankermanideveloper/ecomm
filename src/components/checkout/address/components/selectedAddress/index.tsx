@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Add } from 'iconsax-react'
 import type { FC } from 'react'
 import ChooseAnAddress from '../ChooseAnAddress'
-import SelectLocation from '../NewAddress/SelectLocation'
+import NewAddress from '../NewAddress/NewAddress'
 
 interface SelectedAddressProps {}
 
@@ -63,7 +63,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         </Button>
                     }
                     modalName="New Address"
-                    component={<SelectLocation />}
+                    component={<NewAddress />}
                     className="max-w-2xl"
                 />
             </div>

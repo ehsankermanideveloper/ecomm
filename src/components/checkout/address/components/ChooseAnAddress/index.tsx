@@ -2,11 +2,16 @@
 import PageTitle from '@/components/checkout/pageTitle'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
+import { useAddresses } from '@/queries/addresses/addresses'
 import { useState, type FC } from 'react'
 
 interface ChooseAnAddressProps {}
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
+    const { getAddresses } = useAddresses()
+
+    const addresses1=getAddresses?.data?.pages?.[0]?.result
+
     const [selected, setSelected] = useState<string>('121234')
     const addresses = [
         {
@@ -44,7 +49,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({}) => {
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => setSelected(e)}
             >
-                {addresses.map((address) => (
+                {addresses&&addresses.map((address) => (
                     <div
                         onClick={() => setSelected(address.id)}
                         key={address.id}

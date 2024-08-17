@@ -2,12 +2,13 @@
 import mapboxgl from 'mapbox-gl'
 import React, { useEffect, useRef, useState } from 'react'
 import { ViewStateChangeEvent } from 'react-map-gl'
-
 import useLocation from '@/hooks/useLocation'
 import { cn } from '@/lib/utils'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import { Button } from '../ui/button'
+import { Location } from '@/queries/addresses/addresses'
 import { RecordCircle } from 'iconsax-react'
+
 
 interface Props {
     initialViewPort?: {
@@ -18,19 +19,24 @@ interface Props {
     initialMarkers?: any[]
     setCenterOnQueryParams?: boolean
     moveEndHandler?: (map: ViewStateChangeEvent | undefined) => void
+    onSelectLocation?: (location: Location) => void
     className?: string
 }
 
-type Location = {
-    latitude: number
-    longitude: number
-}
-const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
+const SelectLocationMap: React.FC<Props> = ({
+    initialViewPort,
+    className,
+    onSelectLocation,
+}) => {
     const [marker, setMarker] = useState<Location>()
     const lastMarkerRef = useRef<mapboxgl.Marker | null>(null)
     const [zoom, setZoom] = useState<number>(9)
     const mapContainer = useRef(null)
     const mapRef = useRef(null)
+
+    useEffect(() => {
+        onSelectLocation(marker)
+    }, [marker])
 
     const {
         error: getLocationError,
@@ -109,11 +115,11 @@ const SelectLocationMap: React.FC<Props> = ({ initialViewPort, className }) => {
     return (
         <div className={cn('relative h-full w-full', className)}>
             <Button
-            variant='ghost'
-                className="absolute z-50 bottom-32 lg:bottom-10 end-2 lg:end-5"
+                variant="ghost"
+                className="absolute bottom-32 end-2 z-50 lg:bottom-10 lg:end-5"
                 onClick={() => refetchUserLocation()}
             >
-               <RecordCircle/>
+                <RecordCircle />
             </Button>
             <div ref={mapContainer} className="absolute h-full w-full" />
         </div>
