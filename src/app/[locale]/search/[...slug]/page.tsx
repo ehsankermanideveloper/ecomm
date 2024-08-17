@@ -1,5 +1,5 @@
 import Breadcrumb from '@/components/breadcrumb'
-import Header from '@/components/header'
+import Header from '@/components/headers/header'
 import ProductsList from '@/components/productList'
 import TopBanner from '@/components/productList/topBanner'
 import TopCarousel, {

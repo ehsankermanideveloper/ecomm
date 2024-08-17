@@ -1,4 +1,4 @@
-import Header from '@/components/header'
+import Header from '@/components/headers/header'
 import LogoWithText from '@/components/logo/logoWithText'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'

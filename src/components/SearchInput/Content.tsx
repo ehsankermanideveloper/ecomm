@@ -1,9 +1,11 @@
 'use client'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import { useRouter } from '@/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
+import { useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useQuery } from '@tanstack/react-query'
-import searchProduct from '@/queries/search/searchProduct'
+import { useMutation } from '@tanstack/react-query'
+import search from '@/queries/search/search'
 
 const Icon = () => (
     <svg
@@ -37,10 +39,18 @@ const Content: FC<ContentProps> = ({
     setSelectRecentSearch,
     className,
 }) => {
-    const {} = useQuery({
-        queryKey: ['search'],
-        queryFn: () => searchProduct(''),
-    })
+    const router = useRouter()
+    const searchParams = useSearchParams()
+    const params = useParams()
+    const q = searchParams.get('q')
+
+    const [searchKey, setSearchKey] = useState<string>()
+
+    useEffect(() => {
+        setSearchKey(q)
+        setOpenSuggestions(false)
+    }, [params])
+
     return (
         <div
             className={cn(
@@ -53,12 +63,24 @@ const Content: FC<ContentProps> = ({
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder="Search Any things at E-Comme online Store"
                 onFocus={() => setOpenSuggestions(true)}
-                onBlur={() => setOpenSuggestions(false)}
+                value={searchKey}
+                onChange={(e) => {
+                    const value = e.currentTarget.value
+                    setSearchKey(value)
+                }}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' && searchKey) {
+                        router.push(`/search?q=${searchKey}`)
+                        setOpenSuggestions(false)
+                    }
+                }}
             />
             {openSuggestions && (
                 <Suggestions
+                    setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
+                    searchKey={searchKey}
                 />
             )}
         </div>

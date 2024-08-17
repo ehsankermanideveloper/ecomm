@@ -1,4 +1,4 @@
-import { Seller } from '@/components/card__sellers/type'
+import { Seller } from '@/components/cards/sellers/type'
 
 export default [
     {

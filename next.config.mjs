@@ -17,6 +17,9 @@ const nextConfig = {
             {
                 hostname: 'ecomm-api.liara.run',
             },
+            {
+                hostname: 'example.com',
+            },
         ],
     },
 }

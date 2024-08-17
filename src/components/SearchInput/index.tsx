@@ -1,12 +1,15 @@
-import { useState, type FC } from 'react'
+'use client'
+import { useEffect, useState, type FC } from 'react'
 import Content from './Content'
 import { cn } from '@/lib/utils'
+import { useRouter } from '@/navigation'
 
 interface indexProps {
     className?: string
 }
 
 const SearchInput: FC<indexProps> = ({ className }) => {
+    const router = useRouter()
     const [openSuggestions, setOpenSuggestions] = useState<boolean>(false)
     const [selectTrendingSearch, setSelectTrendingSearch] = useState('')
     const [selectRecentSearch, setSelectRecentSearch] = useState('')
@@ -24,6 +27,13 @@ const SearchInput: FC<indexProps> = ({ className }) => {
         setOpenSuggestions(false)
         setSelectRecentSearch(e)
     }
+
+    useEffect(() => {
+        if (selectRecentSearch) router.push(`/search?q=${selectRecentSearch}`)
+        if (selectTrendingSearch)
+            router.push(`/search?q=${selectTrendingSearch}`)
+    }, [selectRecentSearch, selectTrendingSearch])
+
     return (
         <>
             <Content

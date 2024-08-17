@@ -1,4 +1,4 @@
-import Modal2 from '@/components/modal2'
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { Add } from 'iconsax-react'
 import type { FC } from 'react'

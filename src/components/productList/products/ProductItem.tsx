@@ -3,7 +3,7 @@ import { Link } from '@/navigation'
 import type { FC } from 'react'
 import { Product } from '..'
 
-import PriceOffer from '@/components/price__offer'
+import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { cn } from '@/lib/utils'
 import { Star1, TruckFast } from 'iconsax-react'

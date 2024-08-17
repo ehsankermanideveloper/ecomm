@@ -1,3 +1,4 @@
+'use client'
 import {
     Accordion,
     AccordionContent,
@@ -6,11 +7,13 @@ import {
 } from '../../ui/accordion'
 import { InfoCircle } from 'iconsax-react'
 import { type AboutProduct } from './type'
+import useProductData from '@/hooks/useProductData'
 
-export default function AboutProduct({
-    description,
-    specification,
-}: AboutProduct) {
+export default function AboutProduct() {
+    const { seller, product, suggestedInstance } = useProductData()
+
+    const features = seller ?? suggestedInstance
+
     return (
         <div>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
@@ -32,7 +35,7 @@ export default function AboutProduct({
                     <AccordionContent className="text-black">
                         <div
                             dangerouslySetInnerHTML={{
-                                __html: description,
+                                __html: product?.description?.html,
                             }}
                         />
                     </AccordionContent>
@@ -44,17 +47,19 @@ export default function AboutProduct({
                     </AccordionTrigger>
                     <AccordionContent aria-label="Specification">
                         <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                            {specification?.map((item: any, index: number) => (
-                                <li
-                                    className="capitalize"
-                                    key={`specification-item-${index}`}
-                                >
-                                    <span className="font-semibold">
-                                        {item.field.name}:
-                                    </span>
-                                    <span className="ms-1">{item.value}</span>
-                                </li>
-                            ))}
+                            {features?.fieldsValue?.map(
+                                ({ id, value, field }) => (
+                                    <li
+                                        className="capitalize"
+                                        key={`specification-item-${id}`}
+                                    >
+                                        <span className="font-semibold">
+                                            {field.name}:
+                                        </span>
+                                        <span className="ms-1">{value}</span>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </AccordionContent>
                 </AccordionItem>

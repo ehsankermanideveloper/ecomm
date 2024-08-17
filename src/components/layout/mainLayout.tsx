@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react'
-import Header from '../header'
 import { cn } from '@/lib/utils'
 import Footer from '../footer'
+import Header from '../headers/header'
 
 interface MainLayoutProps {
     children: ReactNode

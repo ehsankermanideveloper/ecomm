@@ -1,0 +1,108 @@
+// components/ButtonFavorite.tsx
+'use client'
+
+import { cn } from '@/lib/utils'
+import addFavorite from '@/queries/wishlists/addFavorite'
+import deleteFavorite from '@/queries/wishlists/deleteFavorite'
+import getFavorite from '@/queries/wishlists/getFavorite'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Heart } from 'iconsax-react'
+import { useEffect, useState } from 'react'
+
+import { usePathname, useRouter } from '@/navigation'
+import { ButtonFavoriteProps } from './type'
+import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
+// Ensure the import is correct
+
+export default function ButtonFavorite({
+    place,
+    productInstanceId,
+    productInstanceSlug,
+    productId,
+    className,
+    ...rest
+}: ButtonFavoriteProps) {
+    const router = useRouter()
+    const pathname = usePathname()
+    const queryClient = useQueryClient()
+    const { user } = useAppSelector(selectAuth)
+    const [status, setStatus] = useState(false)
+
+    // Make sure you are getting the user from the state
+
+    const { data: dataFav } = useQuery({
+        queryKey: ['get-favorite'],
+        queryFn: getFavorite,
+    })
+
+    useEffect(() => {
+        const favoriteItem = dataFav?.result?.find(
+            (item: any) => item.productInstance.id === productInstanceId
+        )
+        setStatus(!!favoriteItem)
+    }, [dataFav, productInstanceId])
+
+    const handleMutationSuccess = (newStatus: boolean) => {
+        setStatus(newStatus)
+        queryClient.refetchQueries({
+            queryKey: ['get-favorite'],
+            type: 'active',
+        })
+    }
+
+    const addFav = useMutation({
+        mutationKey: ['add-favorite', productInstanceId],
+        mutationFn: addFavorite,
+        onSuccess: () => handleMutationSuccess(true),
+    })
+
+    const deleteFav = useMutation({
+        mutationKey: ['delete-favorite', productInstanceId],
+        mutationFn: () => deleteFavorite(productId, productInstanceSlug),
+        onSuccess: () => handleMutationSuccess(false),
+    })
+
+    const handleFavoriteClick = () => {
+        if (!user) {
+            router.push(`/auth?backUrl=${pathname}`)
+            return
+        }
+
+        if (status) {
+            deleteFav.mutate()
+        } else {
+            const mutationData =
+                place === 'page'
+                    ? { productInstanceId }
+                    : { productId, productInstanceSlug }
+
+            addFav.mutate(mutationData)
+        }
+    }
+
+    return (
+        <button
+            type="button"
+            aria-label="favorite"
+            aria-pressed={status}
+            className={cn(
+                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
+                className
+            )}
+            {...rest}
+        >
+            <div
+                className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
+                style={{ boxShadow: '0px 4px 24px 0px #0000001A' }}
+                onClick={handleFavoriteClick}
+            >
+                <Heart
+                    color={status ? '#F02D3A' : '#292D32'}
+                    variant={status ? 'Bold' : 'Outline'}
+                    className="aspect-square w-[1em] lg:w-[1.2em]"
+                />
+            </div>
+        </button>
+    )
+}

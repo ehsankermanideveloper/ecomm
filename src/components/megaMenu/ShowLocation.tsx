@@ -1,10 +1,10 @@
 import { Location } from 'iconsax-react'
 import { Link } from '@/navigation'
 import type { FC } from 'react'
-import Modal from '../modal'
+import Modal from '../modals/modal'
 import SelectLocation from '../selectLocation'
 import { Button } from '../ui/button'
-import Modal2 from '../modal2'
+import Modal2 from '../modals/modal2'
 
 interface ShowLocationProps {}
 

@@ -14,7 +14,7 @@ import ShopByPrice from '@/components/categoryWidgets/shopByPrice'
 import TopBanner from '@/components/categoryWidgets/topBanner'
 import TopTechBrands from '@/components/categoryWidgets/topTechBrands'
 import { getLocale } from 'next-intl/server'
-import Header from '@/components/header'
+import Header from '@/components/headers/header'
 
 export default function Category(props) {
     const { params } = props

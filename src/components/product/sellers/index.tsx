@@ -1,8 +1,9 @@
+'use client'
 import { useState } from 'react'
-import ButtonShowMoreLess from '../../button__show-more-less'
+import ButtonShowMoreLess from '../../buttons/show-more-less'
 import { type Sellers } from './type'
-import CardSeller from '@/components/card__sellers'
-import { Seller } from '@/components/card__sellers/type'
+import CardSeller from '@/components/cards/sellers'
+import { Seller } from '@/components/cards/sellers/type'
 
 type Props = {
     sellers?: Seller[]

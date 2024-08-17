@@ -10,9 +10,9 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 
-import Modal from '@/components/modal'
-import ModalShareLinkSocial from '@/components/modal__shareLinkSocial'
-import ModalWriteReview from '@/components/modal__writeReview'
+import Modal from '@/components/modals/modal'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
+import ModalWriteReview from '@/components/modals/writeReview'
 import { Suspense } from 'react'
 import { useEffect, useState } from 'react'
 

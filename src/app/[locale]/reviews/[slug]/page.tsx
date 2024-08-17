@@ -1,15 +1,14 @@
 'use client'
 import Breadcrumb from '@/components/breadcrumb'
-import ButtonBack from '@/components/button__back'
-import ButtonModal from '@/components/button__modal'
-import CardProductReview from '@/components/card__product-review'
-import CompareReviews from '@/components/compare__reviews'
-import ContainerPrimary from '@/components/container__primary'
-import Modal from '@/components/modal'
-import ModalCustomerImages from '@/components/modal__customer-images'
-import ModalProductGallery from '@/components/modal__product-gallery'
+import ButtonBack from '@/components/buttons/back'
+import ButtonModal from '@/components/buttons/modal'
+import CardProductReview from '@/components/cards/product-review'
+import CompareReviews from '@/components/compares/reviews'
+import ContainerPrimary from '@/components/containers/primary'
+import Modal from '@/components/modals/modal'
+import ModalCustomerImages from '@/components/modals/customer-images'
+import ModalProductGallery from '@/components/modals/product-gallery'
 import ReviewCount from '@/components/product/reviewCount'
-import ProgressbarProductRating from '@/components/progressbar__product-rating'
 import {
     Select,
     SelectContent,
@@ -19,10 +18,12 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useReviewRating from '@/hooks/useReviewRating'
 import getReviews from '@/queries/reviews/getReviews'
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
+import ProgressbarProductRating from '@/components/progress/product-rating'
 
 const data = Array.from({ length: 9 })
 
@@ -42,12 +43,9 @@ const dataTags = [
 
 export default function ProductReviews() {
     const { slug } = useParams()
-    const largeScreen = useLargeScreen()
 
-    const { data: rating } = useQuery({
-        queryKey: ['get-reviews-rating'],
-        queryFn: async () => await getReviewsRating(slug as string),
-    })
+    const rating = useReviewRating()
+    const largeScreen = useLargeScreen()
 
     const { data: dataAllReviews } = useQuery({
         queryKey: ['get-reviews'],
@@ -55,6 +53,8 @@ export default function ProductReviews() {
     })
 
     const countCustomerImages = largeScreen ? 8 : 4
+    const avg = rating?.result.avg.toFixed(1)
+    const total = rating?.result.total
     return (
         <>
             <ContainerPrimary>
@@ -91,8 +91,8 @@ export default function ProductReviews() {
                                         </p>
 
                                         <ReviewCount
-                                            rate={rating?.result.avg.toFixed(1)}
-                                            number={rating?.result.total}
+                                            rate={Number(avg)}
+                                            number={total}
                                             className="text-lg"
                                             sizeStar="24"
                                         />
@@ -105,10 +105,8 @@ export default function ProductReviews() {
                                             </p>
 
                                             <ReviewCount
-                                                rate={rating?.result.avg.toFixed(
-                                                    1
-                                                )}
-                                                number={rating?.result.total}
+                                                rate={Number(avg)}
+                                                number={total}
                                                 className="text-lg"
                                                 sizeStar="24"
                                             />
@@ -122,7 +120,9 @@ export default function ProductReviews() {
                                     </div>
                                 )}
 
-                                <ProgressbarProductRating />
+                                <ProgressbarProductRating
+                                    productInstanceSlug={String(slug)}
+                                />
 
                                 {largeScreen && (
                                     <div className="mt-5 flex gap-5 text-sm font-semibold">

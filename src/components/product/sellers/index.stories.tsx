@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react'
 import Sellers from '.'
-import ContainerProduct from '@/components/container__product'
+import ContainerProduct from '@/components/containers/product'
 import data from './data'
 
 const meta = {

@@ -1,6 +1,6 @@
 'use client'
-import Carousel from '@/components/carousel'
-import ContainerPrimary from '@/components/container__primary'
+import Carousel from '@/components/carousels/carousel'
+import ContainerPrimary from '@/components/containers/primary'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
 import data from './data'
