@@ -9,6 +9,7 @@ import { getCartData, selectCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch } from '@/redux/store'
 import { Add, Minus, Trash } from 'iconsax-react'
 import { useSelector } from 'react-redux'
+import { Link } from '@/navigation'
 
 interface CartPageProps {
     className?: string
@@ -58,15 +59,17 @@ const CartPage: FC<CartPageProps> = ({ className }) => {
                         />
                         <section className="col-span-8 mt-4 flex w-full flex-col gap-2">
                             <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707] lg:text-2xl">
+                                <Link href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}>
                                 <span>
                                     {product?.productInstance?.product?.name}
                                     <span className="text-base font-light -tracking-[0.32px] text-[#101622]">
                                         {
                                             product?.productInstance?.product
-                                                ?.modelName
+                                            ?.modelName
                                         }
                                     </span>
                                 </span>
+                                        </Link>
                                 <span>
                                     {`$${product?.productInstance.price}`}
                                 </span>
