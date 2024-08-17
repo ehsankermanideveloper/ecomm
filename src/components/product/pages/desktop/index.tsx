@@ -54,7 +54,7 @@ export default function ProductPage({}: Props) {
 
                     <AboutProduct />
 
-                    <Sellers sellers={sellers} />
+                    <Sellers />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>

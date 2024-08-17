@@ -4,6 +4,8 @@ import { Pagination } from 'swiper/modules'
 import CarouselPagination from '../../carousels/carousel/Pagination'
 import ButtonChangeModel from '../../buttons/change-model'
 import Button3dImage from '../../buttons/3d-image'
+import useProductData from '@/hooks/useProductData'
+import Image from '@/components/image'
 
 const data = [
     '/images/product/product-1.png',
@@ -13,6 +15,8 @@ const data = [
 ]
 
 export default function SliderProductMobile() {
+    const { product } = useProductData()
+    const galleries = product?.galleries
     return (
         <div className="relative">
             <Swiper
@@ -25,12 +29,18 @@ export default function SliderProductMobile() {
                     aspectRatio: 1.24375 / 1,
                 }}
             >
-                {data.map((item, index) => (
+                {galleries?.map((item, index) => (
                     <SwiperSlide
                         key={`slider-product-mobile-${index}`}
                         className="overflow-hidden rounded-2xl"
                     >
-                        <img src={item} className="w-full" />
+                        <Image
+                            src={item?.file?.link}
+                            width={600}
+                            height={600}
+                            className="w-full"
+                            alt={''}
+                        />
                     </SwiperSlide>
                 ))}
             </Swiper>

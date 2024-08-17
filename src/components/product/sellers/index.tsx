@@ -4,12 +4,10 @@ import ButtonShowMoreLess from '../../buttons/show-more-less'
 import { type Sellers } from './type'
 import CardSeller from '@/components/cards/sellers'
 import { Seller } from '@/components/cards/sellers/type'
+import useProductData from '@/hooks/useProductData'
 
-type Props = {
-    sellers?: Seller[]
-}
-
-export default function Sellers({ sellers }: Props) {
+export default function Sellers() {
+    const { instances } = useProductData()
     const [previewSellers, setPreviewSellers] = useState(3)
 
     return (
@@ -17,9 +15,10 @@ export default function Sellers({ sellers }: Props) {
             <p className="mt-10 text-lg font-bold text-black">
                 Sellers of this product
             </p>
-            {sellers?.map(
+            {instances?.map(
                 (item, index) =>
                     index < previewSellers && (
+                        // @ts-ignore
                         <CardSeller
                             key={`product-card-seller-${index}`}
                             {...item}
@@ -29,10 +28,10 @@ export default function Sellers({ sellers }: Props) {
 
             {/* more seller button */}
 
-            {sellers?.length > 3 && (
+            {instances?.length > 3 && (
                 <ButtonShowMoreLess
                     setter={setPreviewSellers}
-                    moreCount={sellers?.length}
+                    moreCount={instances?.length}
                     lessCount={3}
                 />
             )}

@@ -5,8 +5,9 @@ import ButtonAddToCart from '../../buttons/addToCart'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import SendSeller from '../../icons/sendSeller'
 import { Seller } from './type'
+import { InstancesProps } from '@/components/product/type'
 
-export default function CardSeller(props: Seller) {
+export default function CardSeller(props: Seller & InstancesProps) {
     const { name, price, quality, satisfaction, currency } = props
     const largeScreen = useLargeScreen()
 

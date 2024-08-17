@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react'
 
 type ReturnProps = {
     product: ProductProps
-    instances: InstancesProps
+    instances: InstancesProps[]
     seller: SuggestedInstanceProps
     attributes: AttributesProps[]
     suggestedInstance: SuggestedInstanceProps

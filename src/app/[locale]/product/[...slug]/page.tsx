@@ -2,14 +2,14 @@ import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import ProductContext from '@/components/product/context'
 
-export default function Product({ params }) {
+export default function Product() {
     return (
         <ProductContext>
             <div className="hidden lg:block">
-                <ProductPage id={params.slug[0]} slug={params.slug[1]} />
+                <ProductPage />
             </div>
             <div className="lg:hidden">
-                <ProductPageMobile id={params.slug[0]} slug={params.slug[1]} />
+                <ProductPageMobile />
             </div>
         </ProductContext>
     )

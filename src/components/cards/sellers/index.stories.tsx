@@ -25,6 +25,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Component: Story = {
+    // @ts-ignore
     args: {
         ...data,
     },
