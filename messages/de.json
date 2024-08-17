@@ -46,14 +46,5 @@
     "WellcomePage": {
         "title": "Welcome to",
         "description": "You are a member of E-comme and millions of different products are available to you"
-    },
-    "Gateway": {
-        "title": "Payment Gateway"
-    },
-    "Payment": {
-        "title": "Payment Method"
-    },
-    "Address": {
-        "title": "Delivery and Shipping"
     }
 }
