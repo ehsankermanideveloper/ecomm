@@ -60,7 +60,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
-                {'discount' && (
+                {false && (
                     <div className="flex items-start gap-2">
                         <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
                             NOW {'$'}
@@ -77,8 +77,8 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                 {price && (
                     <div className="text-lg font-bold text-black lg:text-2xl">
                         From {'$'}
-                        {price.min} - {'$'}
-                        {price.max}
+                        {price?.min} - {'$'}
+                        {price?.max}
                     </div>
                 )}
 
@@ -88,9 +88,9 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{review.avg}</span>{' '}
+                    <span className="text-black">{review?.avg}</span>{' '}
                     <span className="text-[#847379]">
-                        ({review.count} Reviews)
+                        ({review?.count} Reviews)
                     </span>
                 </div>
 
@@ -99,7 +99,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                         <TruckFast size={18} />
                         {'shipping'}
                     </div>
-                    {'discount' && <BadgeOffer discount={20} />}
+                    {false && <BadgeOffer discount={20} />}
                 </div>
             </div>
         </div>
