@@ -90,7 +90,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
-                                    <Link href={'#'}>
+                                    <Link href={'/dashboard'}>
                                         <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <svg

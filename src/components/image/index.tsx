@@ -1,6 +1,6 @@
-import Image from 'next/image'
+import Image, { ImageProps } from 'next/image'
 
-const shimmer = (w: number, h: number) => `
+const shimmer = (w: number | `${number}`, h: number | `${number}`) => `
 <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
     <linearGradient id="g">
@@ -19,7 +19,7 @@ const toBase64 = (str: string) =>
         ? Buffer.from(str).toString('base64')
         : window.btoa(str)
 
-export default function ({ src, alt, width, height, ...props }) {
+export default function ({ src, alt, width, height, ...props }: ImageProps) {
     return (
         <Image
             src={src}
