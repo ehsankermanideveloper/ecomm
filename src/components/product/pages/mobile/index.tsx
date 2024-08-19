@@ -125,7 +125,7 @@ export default function ProductPageMobile() {
         useProductData()
 
     const rating = useReviewRating()
-    const avg = rating?.result.avg.toFixed(1)
+    const avg = rating?.result?.avg?.toFixed(1)
     const total = rating?.result.total
 
     const instance = seller ?? suggestedInstance
