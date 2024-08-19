@@ -19,6 +19,8 @@ const NewAddress: FC<NewAddressProps> = ({}) => {
         setLocation({ ...location, address })
     }
 
+console.log(location)
+
     if (location) return <NewAddressForm postalAddress={location?.address} location={location} />
     return (
         <SelectLocation

@@ -57,17 +57,64 @@ type CartSummary = {
     total: number
 }
 
+export type AddressCart = {
+    city: {
+        id: string
+        tz: string
+        name: string
+        stateId: string
+        isActive: boolean
+        createdAt: string | null
+        deletedAt: string | null
+    }
+    name: string
+    type: string
+    phone: string
+    state: {
+        id: string
+        name: string
+        isActive: boolean
+        location: {}
+        countryId: string
+        createdAt: string
+        deletedAt: null
+    }
+    cityId: string
+    userId: string
+    country: {
+        id: string
+        name: string
+        isActive: boolean
+        createdAt: string
+        deletedAt: null
+        phoneCode: string
+    }
+    stateId: string
+    isActive: boolean
+    location: {
+        address: string
+        latitude: number
+        longitude: number
+    }
+    countryId: string
+    oneTimeUse: boolean
+    postalCode: string
+    postalAddress: string
+}
+
 interface CartData {
     id: string
     status: number
     userId: string
     invoiceId: null | string
     shipmentMethodId: null | string
-    address: null | string
+    address: null | AddressCart
     paymentMethodId: null | string
     scheduleDate: null | string
     cartItems: CartItem[]
     summary: CartSummary
+    availableShipmentMethods:[]
+    availablePaymentMethods:[]
 }
 
 // Define the structure of the response from the API
@@ -87,6 +134,8 @@ interface CartState {
 const initialState: CartState = {
     cart: {
         id: null,
+        availableShipmentMethods:[],
+        availablePaymentMethods:[],
         status: null,
         userId: null,
         invoiceId: null,
