@@ -8,11 +8,31 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { useDispatch } from 'react-redux'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { useAppDispatch } from '@/redux/store'
-import { useEffect } from 'react'
 
 interface CartItem {
     qty: number
     productInstanceId: string
+}
+
+export type PartialDataType = {
+    paymentMethodId?: string
+    shipmentMethodId?: string
+    addressId?: string
+    address?: {
+        countryId: string
+        cityId: string
+        stateId: string
+        postalAddress: string
+        name: string
+        phone: string
+        location: {
+            latitude: number
+            longitude: number
+        }
+        postalCode: string
+    }
+    saveAddress?: true
+    scheduleDate?: string
 }
 
 const addToCartAPI = async (item: CartItem) => {
@@ -39,7 +59,7 @@ const updateCartItemQuantityAPI = async ({
 }): Promise<any> => {
     const response = await fetchWithAuth(`/cart/item/${itemId}`, {
         method: 'PATCH',
-        body: JSON.stringify({qty}),
+        body: JSON.stringify({ qty }),
     })
     return response.json()
 }
@@ -66,6 +86,32 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
     return response.json()
 }
 
+export type GetDeliveryDate = {
+    success: boolean
+    result: {
+        timeStart: number
+        timeEnd: number
+        date: string
+        dayOfMonth: number
+        dayOfWeek: string
+    }[]
+}
+export const getDeliveryDateAPI = async (
+    shipmentMethodId: string
+): Promise<GetDeliveryDate> => {
+    const response = await fetchWithAuth(`/cart/delivery/${shipmentMethodId}`, {
+        method: 'GET',
+    })
+    return response.json()
+}
+
+const partialAddInfoAPI = async (data: PartialDataType) => {
+    const response = await fetchWithAuth('/cart/partial-add-info', {
+        method: 'POST',
+        body: JSON.stringify(data),
+    })
+    return await response.json()
+}
 export const useCartActions = () => {
     const dispatch = useDispatch()
     const dispatchFunc = useAppDispatch()
@@ -144,6 +190,29 @@ export const useCartActions = () => {
             dispatch(setLoading(false))
         },
     })
+    const { mutate: partialAddInfo } = useMutation({
+        mutationFn: async (data: PartialDataType) =>
+            await partialAddInfoAPI(data),
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+    })
+
+    const { mutate: getDeliveryDates, data: deliveryDates } = useMutation({
+        mutationFn: async (shipmentMethodId: string) =>
+            await getDeliveryDateAPI(shipmentMethodId),
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+    })
 
     const {
         data: cart,
@@ -160,5 +229,8 @@ export const useCartActions = () => {
         isCartLoading,
         isCartError,
         updateCartItemQuantity,
+        partialAddInfo,
+        deliveryDates,
+        getDeliveryDates,
     }
 }

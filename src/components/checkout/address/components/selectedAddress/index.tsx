@@ -4,10 +4,15 @@ import { Add } from 'iconsax-react'
 import type { FC } from 'react'
 import ChooseAnAddress from '../ChooseAnAddress'
 import NewAddress from '../NewAddress/NewAddress'
+import { useAddresses } from '@/queries/addresses/addresses'
+import { useSelector } from 'react-redux'
+import { selectCart } from '@/redux/cart/cartSlice'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
+    const { cart, error, isLoading } = useSelector(selectCart)
+
     return (
         <section className="flex flex-col items-start justify-start gap-1">
             <span className="text-sm font-medium text-[#a5a5a5]">
@@ -22,8 +27,8 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             className="flex h-fit w-full flex-row gap-2 rounded-xl border-[1px] border-[#ACC6CD] bg-[#fff] text-base font-normal text-[#070707] shadow-xs"
                         >
                             <span className="line-clamp-1 max-w-[70vw] lg:max-w-full">
-                                Dubai - United Arab Emirates - Sheikh Sabah
-                                Al-Ahmad Al-Jaber Al-Sabah Street 4C 
+                                {cart?.address?.postalAddress ??
+                                    'select address'}
                             </span>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +58,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             </svg>
                         </Button>
                     }
-                    component={<ChooseAnAddress />}
+                    component={ChooseAnAddress}
                 />
 
                 <Modal2
@@ -63,12 +68,12 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         </Button>
                     }
                     modalName="New Address"
-                    component={<NewAddress />}
+                    component={NewAddress}
                     className="max-w-2xl"
                 />
             </div>
-            <span className="mt-3 text-lg font-medium text-[#3e5f66]">
-                Mis. Maria Jacson
+            <span className="mt-1 text-lg font-medium text-[#3e5f66]">
+                {cart?.address?.name}
             </span>
         </section>
     )
