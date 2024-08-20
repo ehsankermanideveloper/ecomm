@@ -1,12 +1,13 @@
 'use client'
+import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
+import CardOrderShipping from '@/components/dashboard/order/shipping'
 import { Link } from '@/navigation'
 import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
 import { useState } from 'react'
 import CardOrderItem from '../product-order'
-import HeaderOrderCard from './header'
-import CardOrderShipping from './shipping'
+import { ResultOrder } from '@/queries/order/type'
 
-export default function CardOrder() {
+export default function CardOrder({ status, items }: ResultOrder) {
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const data = Array.from({ length: 4 })
@@ -14,15 +15,15 @@ export default function CardOrder() {
     const dataLength = data?.length
 
     return (
-        <div className="cursor-pointer rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
+        <div className="relative z-0 rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
             {/* header */}
-            <HeaderOrderCard />
+            <HeaderOrderCard type="Delivered" />
 
             <CardOrderShipping />
 
             {/* items */}
             <div className="border-b border-[#E7E7E7] py-4">
-                <div className="flex items-center justify-between text-[#252525]">
+                <div className="relative z-50 flex items-center justify-between text-[#252525]">
                     <span className="text-lg font-semibold">Item (8)</span>
 
                     <button
@@ -38,21 +39,22 @@ export default function CardOrder() {
                 </div>
 
                 {/* list product */}
-                <div
+                <Link
+                    href={`/dashboard/order/details/77777777`}
                     className={`relative flex w-full flex-col gap-3 overflow-hidden duration-200`}
                     style={{
                         maxHeight: showProduct ? 3 * 72 + 24 : 0,
                         marginTop: showProduct ? 12 : 0,
                     }}
                 >
-                    {data?.map((_, index) => (
+                    {items?.map((_, index) => (
                         <CardOrderItem key={`order-list-${index}`} />
                     ))}
 
-                    {showProduct && dataLength > 3 && (
+                    {showProduct && items?.length > 3 && (
                         <div className="absolute bottom-0 z-10 h-20 w-full bg-gradient-to-b from-white/20 to-white to-100%" />
                     )}
-                </div>
+                </Link>
             </div>
 
             {/* Download Receipt */}
