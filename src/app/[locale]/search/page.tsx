@@ -3,21 +3,13 @@ import Breadcrumb from '@/components/breadcrumb'
 import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import RowFilterSection from '@/components/productList/filters/rowFilterSection'
-import ChangeProductDirectionItem, {
-    ProductDirection,
-} from '@/components/productList/products/ChangeProductDirectionItem'
-import ProductListTitle from '@/components/productList/products/ProductListTitle'
-import searchProduct from '@/queries/search/searchProduct'
-import { useQuery } from '@tanstack/react-query'
 import { FilterSearch } from 'iconsax-react'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, type FC } from 'react'
 
-import ProductItem from '@/components/productList/products/ProductItem'
-import { cn } from '@/lib/utils'
+import Products from '@/components/productList/products'
 import useProductSearch from '@/hooks/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import Products from '@/components/productList/products'
 
 interface SearchProps {}
 
@@ -33,15 +25,13 @@ const Search: FC<SearchProps> = () => {
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
 
-    const { data, refetch, fetchNextPage } = useProductSearch(query)
+    const { data, refetch, fetchNextPage } = useProductSearch(
+        `${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
+    )
 
     useEffect(() => {
         refetch()
     }, [query])
-
-    useEffect(() => {
-        console.log(data)
-    }, [data])
 
     const filters = data?.pages[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
