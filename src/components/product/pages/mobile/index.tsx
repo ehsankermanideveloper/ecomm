@@ -1,8 +1,7 @@
 'use client'
 import Price from '@/components/prices/price'
-import api from '@/lib/api'
+import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
-import { useQuery } from '@tanstack/react-query'
 import { ArrowRight2, Profile2User, ShieldTick } from 'iconsax-react'
 import Breadcrumb from '../../../breadcrumb'
 import ButtonModal from '../../../buttons/modal'
@@ -20,6 +19,11 @@ import CustomerRatings from '../../customerRatings'
 import FeatureProtection from '../../features/protection'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
+import useReviewRating from '@/hooks/useReviewRating'
+import FeatureGroupSize from '../../features/groupSize'
+import { Fragment } from 'react'
+import FeatureSize from '../../features/size'
+import FeatureColors from '../../features/colors'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -116,18 +120,16 @@ const dataAllReviews = [
 
 const data = Array.from({ length: 9 })
 
-type Props = {
-    id: string
-    slug: string
-}
+export default function ProductPageMobile() {
+    const { seller, suggestedInstance, attributes, instances } =
+        useProductData()
 
-export default function ProductPageMobile({ id, slug }: Props) {
-    const { data: product } = useQuery({
-        queryKey: ['get product by id', id],
-        queryFn: async () => {
-            return await api(`/market/product/${id}/${slug}`)
-        },
-    })
+    const rating = useReviewRating()
+    const avg = rating?.result?.avg?.toFixed(1)
+    const total = rating?.result.total
+
+    const instance = seller ?? suggestedInstance
+
     return (
         <>
             <HeaderProductMobile />
@@ -143,13 +145,13 @@ export default function ProductPageMobile({ id, slug }: Props) {
             <ContainerPrimary>
                 <div className="flex items-center justify-between">
                     <Link
-                        href={''}
+                        href={instance?.store.name ?? ''}
                         className="text-lg underline underline-offset-2"
                     >
-                        Jessica Simpson
+                        {instance?.store.name}
                     </Link>
 
-                    <ReviewCount rate={4.9} number={107} />
+                    <ReviewCount rate={Number(avg)} number={total} />
                 </div>
 
                 <h1 className="mt-3 text-xl font-bold text-black">
@@ -162,43 +164,24 @@ export default function ProductPageMobile({ id, slug }: Props) {
                 <hr className="mt-5 border-t-2" />
 
                 {/* features */}
-                {/* <FeatureGroupSize
-                    title="Clothing Size Group"
-                    data={[
-                        {
-                            name: 'Women',
-                            currecy: '$',
-                            price: '36.00',
-                            status: true,
-                        },
-                        {
-                            name: `Women's plus`,
-                            currecy: '$',
-                            price: '40.00',
-                            status: false,
-                        },
-                    ]}
-                />
+                {attributes?.map((item, index) => {
+                    return (
+                        <Fragment key={index}>
+                            {item?.field.fieldName === 'sizeGroup-options' && (
+                                // @ts-ignore
+                                <FeatureGroupSize {...item} />
+                            )}
 
-                <FeatureColors
-                    title="Color"
-                    data={[
-                        { name: 'red', color: 'red', status: true },
-                        { name: 'green', color: 'green', status: true },
-                        { name: 'blue', color: 'blue', status: false },
-                    ]}
-                />
+                            {item?.field.fieldName === 'size-options' && (
+                                <FeatureSize {...item} />
+                            )}
 
-                <FeatureSize
-                    title="Clothig Size"
-                    guide={{ name: 'Size Guide', url: '##' }}
-                    data={[
-                        { name: 'XS', status: true },
-                        { name: 'S', status: false },
-                        { name: 'M', status: false },
-                        { name: 'L', status: true },
-                    ]}
-                /> */}
+                            {item?.field.fieldName === 'color-options' && (
+                                <FeatureColors {...item} />
+                            )}
+                        </Fragment>
+                    )
+                })}
             </ContainerPrimary>
 
             <hr className="border-t-8" />

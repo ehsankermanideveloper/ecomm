@@ -1,12 +1,7 @@
 import React from 'react'
+import { Icon } from './type'
 
-type Props = {
-    color?: string
-    size?: string | number
-    type?: 'outline' | 'solid'
-}
-
-export default function Star({ color, size, type = 'solid' }: Props) {
+export default function Star({ color, size, type = 'solid' }: Icon) {
     const s = size ?? '16'
     return (
         <>

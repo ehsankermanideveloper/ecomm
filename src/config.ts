@@ -8,7 +8,15 @@ export const pathnames: Pathnames<typeof locales> = {
     '/': '/',
     '/pathnames': {
         en: '/pathnames',
-       
+    },
+    '/product': {
+        en: '/product',
+    },
+    '/welcome': {
+        en: '/welcome',
+    },
+    '/search': {
+        en: '/search',
     },
 }
 

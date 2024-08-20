@@ -31,6 +31,6 @@ export const useGetProductList = ({ query, slug }) => {
         getPreviousPageParam: (firstPage) =>
             firstPage?.pagination?.currentPage - 1,
         getNextPageParam: (lastPage) =>
-            lastPage?.pagination?.currentPage + 1 ?? null,
+            lastPage ? lastPage?.pagination?.currentPage + 1 : null,
     })
 }

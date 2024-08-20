@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
 
-
 import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 

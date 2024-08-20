@@ -39,7 +39,7 @@ export default function ProductPage({}: Props) {
     const name = seller?.store?.name ?? suggestedInstance?.store.name
 
     const galleries = product?.galleries
-    const productInstanceId = seller?.id
+    const productInstanceId = seller?.id ?? suggestedInstance?.id
 
     const colors = attributes?.filter(
         (v) => v.field.fieldName === 'color-options'
@@ -54,7 +54,7 @@ export default function ProductPage({}: Props) {
 
                     <AboutProduct />
 
-                    <Sellers sellers={sellers} />
+                    <Sellers />
 
                     <FeatureCompareProducts />
                 </ContainerProduct>
