@@ -86,12 +86,31 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
     return response.json()
 }
 
+export type GetDeliveryDate = {
+    success: boolean
+    result: {
+        timeStart: number
+        timeEnd: number
+        date: string
+        dayOfMonth: number
+        dayOfWeek: string
+    }[]
+}
+export const getDeliveryDateAPI = async (
+    shipmentMethodId: string
+): Promise<GetDeliveryDate> => {
+    const response = await fetchWithAuth(`/cart/delivery/${shipmentMethodId}`, {
+        method: 'GET',
+    })
+    return response.json()
+}
+
 const partialAddInfoAPI = async (data: PartialDataType) => {
     const response = await fetchWithAuth('/cart/partial-add-info', {
         method: 'POST',
         body: JSON.stringify(data),
     })
-    return response.json()
+    return await response.json()
 }
 export const useCartActions = () => {
     const dispatch = useDispatch()
@@ -183,6 +202,18 @@ export const useCartActions = () => {
         },
     })
 
+    const { mutate: getDeliveryDates, data: deliveryDates } = useMutation({
+        mutationFn: async (shipmentMethodId: string) =>
+            await getDeliveryDateAPI(shipmentMethodId),
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+    })
+
     const {
         data: cart,
         isLoading: isCartLoading,
@@ -199,5 +230,7 @@ export const useCartActions = () => {
         isCartError,
         updateCartItemQuantity,
         partialAddInfo,
+        deliveryDates,
+        getDeliveryDates,
     }
 }

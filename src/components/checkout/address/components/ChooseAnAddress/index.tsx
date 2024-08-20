@@ -3,21 +3,25 @@ import PageTitle from '@/components/checkout/pageTitle'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
-import { useEffect, useState, type FC } from 'react'
+import { useCartActions } from '@/queries/cart/useCart'
+import { useState, type FC } from 'react'
 
 interface ChooseAnAddressProps {
-    onSelectAddress?: (address: AddressType) => void
+    onSelectAddress?: (addressId: string) => void
     addresses: AddressType[]
+    handleClose: () => void
 }
 
-const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
-    onSelectAddress,
-    addresses,
-}) => {
-    const [selected, setSelected] = useState<string>('121234')
+const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
+    const { partialAddInfo } = useCartActions()
+    const { getAddresses } = useAddresses()
+    const [selected, setSelected] = useState<string>()
 
-    const handleSelectAddress = (address: AddressType) => {
-        onSelectAddress(address)
+    const addresses = getAddresses?.data?.pages?.[0]?.result ?? []
+
+    const handleSelectAddress = async (addressId: string) => {
+        await partialAddInfo({ addressId })
+        handleClose()
     }
 
     return (
@@ -25,9 +29,8 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             <PageTitle title="Choose an Address" />
 
             <RadioGroup
-                value={selected}
                 className="flex flex-col justify-start gap-3"
-                onValueChange={(e) => setSelected(e)}
+                onValueChange={(e) => handleSelectAddress(e)}
             >
                 {addresses &&
                     addresses?.map((address) => (

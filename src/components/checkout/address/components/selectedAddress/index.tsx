@@ -12,9 +12,6 @@ interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const { cart, error, isLoading } = useSelector(selectCart)
-    const { getAddresses } = useAddresses()
-
-    const addresses = getAddresses?.data?.pages?.[0]?.result ?? []
 
     return (
         <section className="flex flex-col items-start justify-start gap-1">
@@ -61,12 +58,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             </svg>
                         </Button>
                     }
-                    component={
-                        <ChooseAnAddress
-                            onSelectAddress={console.log}
-                            addresses={addresses}
-                        />
-                    }
+                    component={ChooseAnAddress}
                 />
 
                 <Modal2
@@ -76,7 +68,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         </Button>
                     }
                     modalName="New Address"
-                    component={<NewAddress />}
+                    component={NewAddress}
                     className="max-w-2xl"
                 />
             </div>

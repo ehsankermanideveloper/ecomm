@@ -102,6 +102,18 @@ export type AddressCart = {
     postalAddress: string
 }
 
+export type AvailableShipmentMethod = {
+    id: string
+    title: string
+    description: string
+    duration: {
+        days: number
+        hours: number
+    }
+    cost: number
+    active: boolean
+}
+
 interface CartData {
     id: string
     status: number
@@ -113,8 +125,8 @@ interface CartData {
     scheduleDate: null | string
     cartItems: CartItem[]
     summary: CartSummary
-    availableShipmentMethods:[]
-    availablePaymentMethods:[]
+    availableShipmentMethods: AvailableShipmentMethod[]
+    availablePaymentMethods: []
 }
 
 // Define the structure of the response from the API
@@ -134,8 +146,8 @@ interface CartState {
 const initialState: CartState = {
     cart: {
         id: null,
-        availableShipmentMethods:[],
-        availablePaymentMethods:[],
+        availableShipmentMethods: [],
+        availablePaymentMethods: [],
         status: null,
         userId: null,
         invoiceId: null,

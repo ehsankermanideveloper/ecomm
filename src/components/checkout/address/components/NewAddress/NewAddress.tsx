@@ -3,9 +3,11 @@ import NewAddressForm from './newAddressForm'
 import SelectLocation from './SelectLocation'
 import { Location } from '@/queries/addresses/addresses'
 
-interface NewAddressProps {}
+interface NewAddressProps {
+    handleClose: () => void
+}
 
-const NewAddress: FC<NewAddressProps> = ({}) => {
+const NewAddress: FC<NewAddressProps> = ({ handleClose }) => {
     const [location, setLocation] = useState<Location & { address: string }>(
         null
     )
@@ -19,9 +21,14 @@ const NewAddress: FC<NewAddressProps> = ({}) => {
         setLocation({ ...location, address })
     }
 
-console.log(location)
-
-    if (location) return <NewAddressForm postalAddress={location?.address} location={location} />
+    if (location)
+        return (
+            <NewAddressForm
+                postalAddress={location?.address}
+                location={location}
+                onClose={handleClose}
+            />
+        )
     return (
         <SelectLocation
             onSelectLocation={(location) => handleSelectLocation(location)}
