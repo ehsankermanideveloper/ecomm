@@ -36,7 +36,7 @@ export type PartialDataType = {
 }
 
 const addToCartAPI = async (item: CartItem) => {
-    const response = await fetchWithAuth('/cart/add', {
+    const response = await fetchWithAuth('/carts/item', {
         method: 'POST',
         body: JSON.stringify(item),
     })
@@ -44,7 +44,7 @@ const addToCartAPI = async (item: CartItem) => {
 }
 
 const deleteFromCartAPI = async (itemId: string): Promise<any> => {
-    const response = await fetchWithAuth(`/cart/item/${itemId}`, {
+    const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'DELETE',
     })
     return response.json()
@@ -57,7 +57,7 @@ const updateCartItemQuantityAPI = async ({
     itemId: string
     qty: number
 }): Promise<any> => {
-    const response = await fetchWithAuth(`/cart/item/${itemId}`, {
+    const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'PATCH',
         body: JSON.stringify({ qty }),
     })
@@ -65,14 +65,14 @@ const updateCartItemQuantityAPI = async ({
 }
 
 const clearCartAPI = async (): Promise<void> => {
-    const response = await fetchWithAuth(`/cart/empty`, {
+    const response = await fetchWithAuth(`/carts/empty`, {
         method: 'PUT',
     })
     return response.json()
 }
 
 const mergeCartAPI = async (cartItems: CartItem[]): Promise<CartItem[]> => {
-    const response = await fetchWithAuth(`/cart/merge`, {
+    const response = await fetchWithAuth(`/carts/merge`, {
         method: 'PUT',
         body: JSON.stringify(cartItems),
     })
@@ -80,7 +80,7 @@ const mergeCartAPI = async (cartItems: CartItem[]): Promise<CartItem[]> => {
 }
 
 export const getCartAPI = async (): Promise<GetResponseCart> => {
-    const response = await fetchWithAuth(`/cart/get`, {
+    const response = await fetchWithAuth(`/carts/info`, {
         method: 'GET',
     })
     return response.json()
@@ -99,14 +99,14 @@ export type GetDeliveryDate = {
 export const getDeliveryDateAPI = async (
     shipmentMethodId: string
 ): Promise<GetDeliveryDate> => {
-    const response = await fetchWithAuth(`/cart/delivery/${shipmentMethodId}`, {
+    const response = await fetchWithAuth(`/carts/delivery-options/${shipmentMethodId}`, {
         method: 'GET',
     })
     return response.json()
 }
 
 const partialAddInfoAPI = async (data: PartialDataType) => {
-    const response = await fetchWithAuth('/cart/partial-add-info', {
+    const response = await fetchWithAuth('/carts/info', {
         method: 'POST',
         body: JSON.stringify(data),
     })
