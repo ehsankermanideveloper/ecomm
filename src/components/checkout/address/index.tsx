@@ -16,7 +16,7 @@ interface AddressPageProps {
 const AddressPage: FC<AddressPageProps> = ({ className }) => {
     const { push } = useRouter()
     const { cart } = useSelector(selectCart)
-    if (cart.cartItems.length === 0) push('cart')
+    if (cart.cartItems.length === 0) push('/cart')
 
     return (
         <div className={cn('flex flex-col gap-5', className)}>
