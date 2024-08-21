@@ -113,6 +113,12 @@ export type AvailableShipmentMethod = {
     cost: number
     active: boolean
 }
+export type AvailablePaymentMethod = {
+    id: string
+    name: string
+    description: string
+    active: boolean
+}
 
 interface CartData {
     id: string
@@ -126,7 +132,7 @@ interface CartData {
     cartItems: CartItem[]
     summary: CartSummary
     availableShipmentMethods: AvailableShipmentMethod[]
-    availablePaymentMethods: []
+    availablePaymentMethods: AvailablePaymentMethod[]
 }
 
 // Define the structure of the response from the API

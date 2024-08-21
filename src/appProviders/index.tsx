@@ -1,6 +1,6 @@
 'use client'
 import { Children } from '@/_types'
-import store from '@/redux/store'
+import store, { persistor } from '@/redux/store'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import 'animate.css'
@@ -15,6 +15,7 @@ import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ModalWriteReview from '@/components/modals/writeReview'
 import { Suspense } from 'react'
 import { useEffect, useState } from 'react'
+import { PersistGate } from 'redux-persist/integration/react'
 
 type Props = Children
 
@@ -41,20 +42,22 @@ export default function AppProviders({ children }: Props) {
     return (
         <Suspense>
             <Provider store={store}>
-                <QueryClientProvider client={queryClient}>
-                    {children}
-                    <Modal
-                        modalName="share-social"
-                        component={<ModalShareLinkSocial />}
-                    />
-                    <Modal
-                        modalName="write-review"
-                        closeBack
-                        className="lg:max-w-xl"
-                        component={<ModalWriteReview />}
-                    />
-                    <ReactQueryDevtools initialIsOpen={false} />
-                </QueryClientProvider>
+                <PersistGate persistor={persistor}>
+                    <QueryClientProvider client={queryClient}>
+                        {children}
+                        <Modal
+                            modalName="share-social"
+                            component={<ModalShareLinkSocial />}
+                        />
+                        <Modal
+                            modalName="write-review"
+                            closeBack
+                            className="lg:max-w-xl"
+                            component={<ModalWriteReview />}
+                        />
+                        <ReactQueryDevtools initialIsOpen={false} />
+                    </QueryClientProvider>
+                </PersistGate>
             </Provider>
         </Suspense>
     )

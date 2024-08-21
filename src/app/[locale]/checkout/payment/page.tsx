@@ -1,3 +1,4 @@
+'use client'
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PaymentPage from '@/components/checkout/payment'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
