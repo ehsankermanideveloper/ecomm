@@ -1,18 +1,17 @@
 'use client'
 import { cn } from '@/lib/utils'
-import {
-    Heart,
-    Home,
-    ProfileCircle,
-    SearchStatus
-} from 'iconsax-react'
 import { Link } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
+import { Heart, Home, ProfileCircle, SearchStatus } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
+    const { user } = useAppSelector(selectAuth)
+
     const [selected, setSelected] = useState('Home')
 
     const items = [
@@ -24,7 +23,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                 />
             ),
             title: 'Account',
-            url: 'auth',
+            url: user ? '/dashboard' : '/auth',
         },
         {
             icon: (
@@ -82,7 +81,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                         )}
                     >
                         {item.icon}
-                        <span className='text-sm'>{item.title}</span>
+                        <span className="text-sm">{item.title}</span>
                     </li>
                 </Link>
             ))}
