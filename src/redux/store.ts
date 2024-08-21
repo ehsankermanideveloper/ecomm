@@ -2,7 +2,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { combineReducers } from 'redux'
-import { persistReducer } from 'redux-persist'
+import { persistReducer, persistStore } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import themeSlice from './themeSlice'
 import authReducer from './auth/authSlice'
@@ -17,7 +17,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['auth'], // Ensure auth is not persisted if not desired
+    blacklist: [],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)
@@ -37,5 +37,7 @@ export type AppDispatch = typeof store.dispatch
 // Use throughout your app instead of plain useDispatch and useSelector
 export const useAppDispatch: () => AppDispatch = useDispatch
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
+
+export const persistor = persistStore(store);
 
 export default store

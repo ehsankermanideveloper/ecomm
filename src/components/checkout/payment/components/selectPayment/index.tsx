@@ -15,10 +15,10 @@ const SelectPayment: FC<SelectPaymentProps> = ({
     onSelect,
     selectedPaymentMethodId,
 }) => {
-    const [selected, setSelected] = useState<string>('')
+    const [selected, setSelected] = useState<string>(null)
 
     useEffect(() => {
-        if (onSelect) onSelect(selected)
+        if (onSelect && selected) onSelect(selected)
     }, [selected])
     useEffect(() => {
         if (selectedPaymentMethodId !== selected)
