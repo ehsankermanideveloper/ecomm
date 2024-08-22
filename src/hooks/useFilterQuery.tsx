@@ -139,8 +139,6 @@ export default function useFilterQuery() {
             .filter(Boolean)
             .join('&')
 
-        console.log(query)
-
         return query
     }
 

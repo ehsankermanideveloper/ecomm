@@ -6,7 +6,7 @@ import addFavorite from '@/queries/wishlists/addFavorite'
 import deleteFavorite from '@/queries/wishlists/deleteFavorite'
 import getFavorite from '@/queries/wishlists/getFavorite'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Heart } from 'iconsax-react'
+import { Heart, Trash } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 
 import { usePathname, useRouter } from '@/navigation'
@@ -21,6 +21,7 @@ export default function ButtonFavorite({
     productInstanceSlug,
     productId,
     className,
+    style,
     ...rest
 }: ButtonFavoriteProps) {
     const router = useRouter()
@@ -82,27 +83,43 @@ export default function ButtonFavorite({
     }
 
     return (
-        <button
-            type="button"
-            aria-label="favorite"
-            aria-pressed={status}
-            className={cn(
-                'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
-                className
+        <>
+            {style == 1 ||
+                (!style && (
+                    <button
+                        type="button"
+                        aria-label="favorite"
+                        aria-pressed={status}
+                        className={cn(
+                            'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
+                            className
+                        )}
+                        {...rest}
+                    >
+                        <div
+                            className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
+                            style={{ boxShadow: '0px 4px 24px 0px #0000001A' }}
+                            onClick={handleFavoriteClick}
+                        >
+                            <Heart
+                                color={status ? '#F02D3A' : '#292D32'}
+                                variant={status ? 'Bold' : 'Outline'}
+                                className="aspect-square w-[1em] lg:w-[1.2em]"
+                            />
+                        </div>
+                    </button>
+                ))}
+
+            {style == 2 && (
+                <button
+                    className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
+                    onClick={() => {
+                        deleteFav.mutate()
+                    }}
+                >
+                    <Trash variant="Outline" size={24} />
+                </button>
             )}
-            {...rest}
-        >
-            <div
-                className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
-                style={{ boxShadow: '0px 4px 24px 0px #0000001A' }}
-                onClick={handleFavoriteClick}
-            >
-                <Heart
-                    color={status ? '#F02D3A' : '#292D32'}
-                    variant={status ? 'Bold' : 'Outline'}
-                    className="aspect-square w-[1em] lg:w-[1.2em]"
-                />
-            </div>
-        </button>
+        </>
     )
 }

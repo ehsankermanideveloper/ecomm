@@ -6,4 +6,5 @@ export type ButtonFavoriteProps = {
     productInstanceId?: string
     className?: string
     place: 'page' | 'card'
+    style?: 1 | 2
 } & ButtonHTMLAttributes<HTMLButtonElement>

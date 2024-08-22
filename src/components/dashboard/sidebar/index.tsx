@@ -1,10 +1,10 @@
 'use client'
 import Image from '@/components/image'
 import { Link, usePathname, useRouter } from '@/navigation'
-import { LogoutCurve } from 'iconsax-react'
-import { menuData } from './data'
+import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { selectAuth, logout } from '@/redux/auth/authSlice'
+import { Edit, LogoutCurve, Sun1 } from 'iconsax-react'
+import { menuData } from './data'
 
 export default function DashboardSidebar() {
     const pathname = usePathname()
@@ -12,6 +12,8 @@ export default function DashboardSidebar() {
 
     const dispatch = useAppDispatch()
     const { user } = useAppSelector(selectAuth)
+
+    const activeMenuItem = pathname.split('/')[2]
 
     return (
         <div className="rounded-2xl bg-white p-6">
@@ -35,6 +37,10 @@ export default function DashboardSidebar() {
                             {user?.user.phone}
                         </span>
                     </div>
+
+                    <Link href={'/dashboard'} className="ms-auto">
+                        <Edit size={24} color="#3D3D3D" />
+                    </Link>
                 </div>
                 <Link
                     href={'/dashboard?#'}
@@ -54,7 +60,7 @@ export default function DashboardSidebar() {
                     <li>
                         <Link
                             href={link ?? ''}
-                            className={`flex items-center gap-1 rounded-xl px-4 py-3 ${pathname === link ? 'bg-primary text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
+                            className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-primary text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
                         >
                             {icon}
                             {name}
@@ -94,6 +100,31 @@ export default function DashboardSidebar() {
                     </button>
                 </li>
             </ul>
+
+            <div className="mt-8 rounded-[26px] border border-dashed border-[#9CC9F4] p-2">
+                <div className="flex flex-col items-center gap-2 rounded-[24px] bg-gradient-to-r from-[#417FE6] to-[#99B5F3] py-5 text-white">
+                    <p className="text-lg font-semibold">E-come Plus</p>
+                    <p className="text-xs font-normal">Today off 20.0$</p>
+                    <Link
+                        href={'/dashboard/ecomm-plus'}
+                        className="rounded-md bg-white px-4 py-2 text-[#4A8CE7]"
+                    >
+                        Join Now
+                    </Link>
+                </div>
+            </div>
+
+            {/* switcher theme */}
+            <button
+                type="button"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-2 text-lg font-medium text-white"
+                style={{
+                    boxShadow: '0px 4px 24px 0px #0000001A',
+                }}
+            >
+                <Sun1 size={24} variant="Outline" />
+                <span>Switch DarkMode</span>
+            </button>
         </div>
     )
 }

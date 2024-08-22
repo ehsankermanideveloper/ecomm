@@ -1,23 +1,21 @@
 'use client'
-import { Link } from '@/navigation'
+import Image from '@/components/image'
 import { ArrowDown2, ArrowUp2, InfoCircle, TickCircle } from 'iconsax-react'
 import { useState } from 'react'
-import CardOrderItem from '../../product-order'
-import HeaderOrderCard from '../header'
 import CardOrderShipping from '../shipping'
-import Image from '@/components/image'
+import HeaderOrderCard from '../headerOrderCard'
 
 export default function CardOrderReturned() {
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const data = Array.from({ length: 4 })
 
-    const dataLength = data?.length
-
     return (
         <div className="cursor-pointer rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
             {/* header */}
-            <HeaderOrderCard />
+            <HeaderOrderCard type="Returned" />
+
+            <CardOrderShipping />
 
             {/* items */}
             <div className="pt-4">
