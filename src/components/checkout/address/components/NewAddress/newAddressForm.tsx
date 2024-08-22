@@ -8,22 +8,32 @@ import {
     SelectValue,
 } from '@/components/form/select/SelectWithActionButton'
 import HelpCircle from '@/components/icons/helpCircle'
-import { Location, NewAddress } from '@/queries/addresses/addresses'
-import { useEffect, type FC } from 'react'
-import { useForm } from 'react-hook-form'
-import { Checkbox } from '@/components/ui/checkbox'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
+import {
+    Location,
+    NewAddress,
+    useAddresses,
+} from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
+import { useEffect, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface NewAddressFormProps {
     postalAddress?: string
     location?: Location
+    onClose?: () => void
 }
 
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
     location,
+    onClose
 }) => {
+    const { cities, countries, states, getStates, getCities } = useAddresses()
+    const { partialAddInfo } = useCartActions()
     const {
+        watch,
         register,
         getValues,
         setValue,
@@ -31,13 +41,33 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         formState: { errors },
     } = useForm<NewAddress>()
 
+    const onSubmit: SubmitHandler<NewAddress> = async (data) => {
+        await partialAddInfo({ address: data })
+        onClose()
+    }
+
     useEffect(() => {
         if (postalAddress) setValue('postalAddress', postalAddress)
+        if (location) setValue('location', location)
     }, [postalAddress])
 
+    useEffect(() => {
+        const countryId = getValues('countryId')
+        if (countryId) getStates(countryId)
+    }, [watch('countryId')])
+
+    useEffect(() => {
+        const stateId = getValues('stateId')
+        if (stateId) getCities(stateId)
+    }, [watch('stateId')])
+
     return (
-        <form className="grid grid-cols-12 gap-x-5 gap-y-8">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="grid grid-cols-12 gap-x-5 gap-y-8"
+        >
             <InputWithActionButton
+                defaultValue={getValues('postalAddress')}
                 button={<HelpCircle height={20} width={20} />}
                 className="col-span-12 w-full"
                 placeholder="enter your Address"
@@ -45,10 +75,13 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 autoFocus
                 {...register('postalAddress')}
             />
-            <span className="col-span-12 text-[#3E5D66] text-sm ">
+            <span className="col-span-12 text-sm text-[#3E5D66]">
                 The above address is entered based on your selected location
             </span>
-            <Select {...register('cityId')}>
+            <Select
+                defaultValue={getValues('cityId')}
+                onValueChange={(e) => setValue('cityId', e)}
+            >
                 <SelectTrigger
                     label="City"
                     className="col-span-6 w-full"
@@ -58,13 +91,18 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        <SelectItem value="est">
-                            Eastern Standard Time (EST)
-                        </SelectItem>
+                        {cities?.result?.map((city) => (
+                            <SelectItem key={city?.id} value={city?.id}>
+                                {city?.name}
+                            </SelectItem>
+                        ))}
                     </SelectGroup>
                 </SelectContent>
             </Select>
-            <Select {...register('stateId')}>
+            <Select
+                defaultValue={getValues('stateId')}
+                onValueChange={(e) => setValue('stateId', e)}
+            >
                 <SelectTrigger
                     label="State"
                     className="col-span-6 w-full"
@@ -74,26 +112,34 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        <SelectItem value="est">
-                            Eastern Standard Time (EST)
-                        </SelectItem>
+                        {states?.result?.map((state) => (
+                            <SelectItem key={state?.id} value={state?.id}>
+                                {state?.name}
+                            </SelectItem>
+                        ))}
                     </SelectGroup>
                 </SelectContent>
             </Select>
-            <Select {...register('countryId')}>
+            <Select
+                defaultValue={getValues('countryId')}
+                onValueChange={(e) => setValue('countryId', e)}
+            >
                 <SelectTrigger
                     label="Country"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
                 >
-                    <SelectValue className='placeholder:text-red-500' placeholder="Country" />
+                    <SelectValue
+                        className="placeholder:text-red-500"
+                        placeholder="Country"
+                    />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectGroup>
-                        <SelectItem value="est">
-                            Eastern Standard Time (EST)
+                    {countries?.result?.map((country) => (
+                        <SelectItem key={country?.id} value={country?.id}>
+                            {country?.name}
                         </SelectItem>
-                    </SelectGroup>
+                    ))}
                 </SelectContent>
             </Select>
 
@@ -105,14 +151,18 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 type="number"
                 {...register('postalCode')}
             />
-            <span className="col-span-12 font-bold text-[#212121] text-xl">Details of the Recipient</span>
+            <span className="col-span-12 text-xl font-bold text-[#212121]">
+                Details of the Recipient
+            </span>
             <InputWithActionButton
+                {...register('name')}
                 button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Enter your full name"
                 label="Name"
             />
             <InputWithActionButton
+                {...register('phone')}
                 button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Phone number"
@@ -123,7 +173,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 <Checkbox className="" />I am the recipient myself
             </span>
             <Button
-                type="button"
+                type="submit"
                 className="col-span-12 h-12 rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff]"
             >
                 Confirm Address

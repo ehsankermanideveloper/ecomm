@@ -55,9 +55,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                            <ShoppingCartIcon
-                                numberOfItems={cart?.cartItems?.length}
-                            />
+                            <ShoppingCartIcon />
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Cart
                                 <span className="text-base font-semibold">

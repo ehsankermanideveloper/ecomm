@@ -8,7 +8,7 @@ export type Location = {
     longitude: number
 }
 
-type AddressType = {
+export type AddressType = {
     id: string
     userId: string
     countryId: string
@@ -17,8 +17,10 @@ type AddressType = {
     postalAddress: string
     postalCode: string
     location: Location
+    name: string
+    phone: string
     type: string
-    isActive: true
+    isActive: boolean
 }
 
 type Result = AddressType[]
@@ -41,7 +43,54 @@ export type NewAddress = {
     postalAddress: string
     location: Location
     postalCode: string
+    name: string
+    phone: string
     type: 'user' | 'store'
+}
+export type CountryType = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: null
+    name: string
+    phoneCode: string
+    isActive: boolean
+}
+
+export type CountriesType = {
+    success: boolean
+    result: CountryType[]
+}
+
+export type StateType = {
+    isActive: boolean
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: null
+    name: string
+    countryId: string
+    location: {}
+}
+
+export type StatesType = {
+    success: boolean
+    result: StateType[]
+}
+
+export type CityType = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: null
+    name: string
+    stateId: string
+    tz: string
+    isActive: boolean
+}
+export type citiesType = {
+    result: CityType[]
+    success: boolean
 }
 
 const addNewAddressApi = async (item: NewAddress) => {
@@ -56,24 +105,35 @@ const getAddressWithLocationApi = async (
     location: Location
 ): Promise<GetAddressWithLocationType> => {
     const response = await fetchWithAuth(
-        `/locations/maps?lat=${location?.latitude}&long=${location?.longitude}`
+        `/locations/maps/lat-lng?lat=${location?.latitude}&long=${location?.longitude}`
     )
     return response.json()
 }
 
 export const useAddresses = () => {
     const newAddress = useMutation({ mutationFn: addNewAddressApi })
-    const countries = useQuery({
+    const { data: countries } = useQuery({
         queryKey: ['countries'],
-        queryFn: () => fetchWithAuth('locations/cities'),
+        queryFn: async (): Promise<CountriesType> => {
+            const response = await fetchWithAuth('/locations/countries')
+            return await response.json()
+        },
     })
-    const states = useMutation({
-        mutationFn: (countryId: string) =>
-            fetchWithAuth(`locations/states?countryId=${countryId}`),
+    const { data: states, mutate: getStates } = useMutation({
+        mutationFn: async (countryId: string): Promise<StatesType> => {
+            const response = await fetchWithAuth(
+                `/locations/states?countryId=${countryId}`
+            )
+            return await response.json()
+        },
     })
-    const cities = useMutation({
-        mutationFn: (stateId: string) =>
-            fetchWithAuth(`locations/cities?stateId=${stateId}`),
+    const { data: cities, mutate: getCities } = useMutation({
+        mutationFn: async (stateId: string): Promise<citiesType> => {
+            const response = await fetchWithAuth(
+                `/locations/cities?stateId=${stateId}`
+            )
+            return await response.json()
+        },
     })
 
     const getAddressWithLocation = useMutation({
@@ -99,6 +159,8 @@ export const useAddresses = () => {
         newAddress,
         countries,
         states,
+        getStates,
+        getCities,
         cities,
         getAddresses,
         getAddressWithLocation,

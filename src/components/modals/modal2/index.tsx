@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import {
     Dialog,
     DialogContent,
-    DialogDescription,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
@@ -27,7 +26,7 @@ type Props = {
     modalName: string
     className?: string
     closeBack?: boolean
-    component: React.ReactNode
+    component: React.ReactNode | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
 }
 
 export default function Modal2({
@@ -42,6 +41,8 @@ export default function Modal2({
     const handleClose = () => {
         setOpen(false)
     }
+
+    const ComponentWithClose = typeof component === 'function' ? component : () => component
 
     if (isDesktop) {
         return (
@@ -58,7 +59,7 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    {component}
+                    <ComponentWithClose handleClose={handleClose} />
                 </DialogContent>
             </Dialog>
         )
@@ -82,7 +83,7 @@ export default function Modal2({
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                {component}
+                <ComponentWithClose handleClose={handleClose} />
             </DrawerContent>
         </Drawer>
     )

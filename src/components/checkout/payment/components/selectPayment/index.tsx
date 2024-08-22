@@ -1,39 +1,29 @@
 'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
-import { useState, type FC } from 'react'
+import { AvailablePaymentMethod } from '@/redux/cart/cartSlice'
+import { useEffect, useState, type FC } from 'react'
 
-interface SelectPaymentProps {}
+interface SelectPaymentProps {
+    availablePaymentMethods?: AvailablePaymentMethod[]
+    onSelect?: (id: AvailablePaymentMethod['id']) => void
+    selectedPaymentMethodId?: string
+}
 
-const SelectPayment: FC<SelectPaymentProps> = ({}) => {
-    const [selected, setSelected] = useState<string>('6868782')
-    const paymentList = [
-        {
-            id: '123111',
-            name: 'Online Payment',
-            description: 'Start Shipping after 4 Day',
-            status: true,
-        },
-        {
-            id: '6868782',
-            name: 'Cash on Delivery',
-            description: 'Just for Afghanistan and UAE',
-            status: true,
-        },
-        {
-            id: '6868783',
-            name: 'Payment E-Comme Plus',
-            description: 'Buy now, Pay later',
-            status: false,
-        },
+const SelectPayment: FC<SelectPaymentProps> = ({
+    availablePaymentMethods = [],
+    onSelect,
+    selectedPaymentMethodId,
+}) => {
+    const [selected, setSelected] = useState<string>(null)
 
-        {
-            id: '6868784',
-            name: 'Digital Wallet',
-            description: 'Payment with Digital Wallet',
-            status: false,
-        },
-    ]
+    useEffect(() => {
+        if (onSelect && selected) onSelect(selected)
+    }, [selected])
+    useEffect(() => {
+        if (selectedPaymentMethodId !== selected)
+            setSelected(selectedPaymentMethodId)
+    }, [selectedPaymentMethodId])
 
     return (
         <RadioGroup
@@ -41,40 +31,40 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
             className="flex flex-col justify-start gap-3"
             onValueChange={setSelected}
         >
-            {paymentList.map((payment) => (
+            {availablePaymentMethods.map((payment) => (
                 <div
-                onClick={() => setSelected(payment.id)}
-                    key={payment.id}
+                    onClick={() => payment.active && setSelected(payment?.id)}
+                    key={payment?.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
-                        !payment.status && 'text-[#ACC6CD]',
-                        selected === payment.id &&
+                        !payment?.active && 'text-[#ACC6CD]',
+                        selected === payment?.id &&
                             'border-[2px] border-[#3570DB]'
                     )}
                 >
                     <RadioGroupItem
-                        disabled={!payment.status}
-                        value={payment.id}
-                        id={payment.id}
+                        disabled={!payment?.active}
+                        value={payment?.id}
+                        id={payment?.id}
                     />
                     <div className="flex flex-col justify-start gap-1">
                         <span
                             className={cn(
                                 'flex flex-row justify-start gap-2 text-sm font-medium',
-                                payment.status && 'text-[#3E5D66]',
-                                selected === payment.id && 'text-[#2A4BA3]'
+                                payment?.active && 'text-[#3E5D66]',
+                                selected === payment?.id && 'text-[#2A4BA3]'
                             )}
                         >
-                            {payment.name}{' '}
+                            {payment?.name}{' '}
                         </span>
                         <span
                             className={cn(
                                 'text-sm font-normal',
-                                payment.status && 'text-[#4B737E]',
-                                selected === payment.id && 'text-[#2B59C3]'
+                                payment?.active && 'text-[#4B737E]',
+                                selected === payment?.id && 'text-[#2B59C3]'
                             )}
                         >
-                            {payment.description}
+                            {payment?.description}
                         </span>
                     </div>
                 </div>

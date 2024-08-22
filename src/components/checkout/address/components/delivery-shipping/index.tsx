@@ -3,12 +3,15 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
 import { useState, type FC } from 'react'
 import SelectTimes from '../selectTimes'
+import { useSelector } from 'react-redux'
+import { selectCart } from '@/redux/cart/cartSlice'
+import { useCartActions } from '@/queries/cart/useCart'
 
 interface DeliveryShippingProps {
     className?: string
 }
 
-const deliveryMethods = [
+const shippingMethods = [
     {
         id: 'Standard-Delivery',
         title: 'Standard Delivery',
@@ -47,59 +50,66 @@ const deliveryMethods = [
 ]
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
-    const [selected, setSelected] = useState<string>('Chose-your-Shipping-Time')
+    const { partialAddInfo } = useCartActions()
+
+    const { cart, error, isLoading } = useSelector(selectCart)
+
+    const selected=cart?.shipmentMethodId??''
+
+    const handleSelect=(shipmentMethodId:string)=>partialAddInfo({shipmentMethodId})
+
     return (
         <RadioGroup
             value={selected}
             className="flex flex-col justify-start gap-3"
-            onValueChange={setSelected}
+            onValueChange={handleSelect}
         >
-            {deliveryMethods.map((deliveryMethod) => (
+            {cart.availableShipmentMethods.map((shippingMethod) => (
                 <div
-                onClick={() => setSelected(deliveryMethod.id)}
-                    key={deliveryMethod.id}
+                    onClick={() => handleSelect(shippingMethod.id)}
+                    key={shippingMethod.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
-                        !deliveryMethod.status && 'text-[#ACC6CD]',
-                        selected === deliveryMethod.id &&
+                        !shippingMethod.active && 'text-[#ACC6CD]',
+                        selected === shippingMethod.id &&
                             'border-[2px] border-[#3570DB]'
                     )}
                 >
                     <RadioGroupItem
-                        disabled={!deliveryMethod.status}
-                        value={deliveryMethod.id}
-                        id={deliveryMethod.id}
+                        disabled={!shippingMethod.active}
+                        value={shippingMethod.id}
+                        id={shippingMethod.id}
                     />
                     <div className="flex flex-col justify-start gap-1">
                         <span
                             className={cn(
                                 'flex flex-row justify-start gap-2 text-sm font-medium',
-                                deliveryMethod.status && 'text-[#3E5D66]',
-                                selected === deliveryMethod.id &&
+                                shippingMethod.active && 'text-[#3E5D66]',
+                                selected === shippingMethod.id &&
                                     'text-[#2A4BA3]'
                             )}
                         >
-                            {deliveryMethod.title}{' '}
+                            {shippingMethod.title}{' '}
                             <span
                                 className={cn(
                                     'font-normal',
-                                    deliveryMethod.status && 'text-[#4b737e]',
-                                    selected === deliveryMethod.id &&
+                                    shippingMethod?.active && 'text-[#4b737e]',
+                                    selected === shippingMethod.id &&
                                         'text-[#2B59C3]'
                                 )}
                             >
-                                {deliveryMethod.price}
+                                {shippingMethod?.cost}
                             </span>
                         </span>
                         <span
                             className={cn(
                                 'text-sm font-normal',
-                                deliveryMethod.status && 'text-[#4B737E]',
-                                selected === deliveryMethod.id &&
+                                shippingMethod.active && 'text-[#4B737E]',
+                                selected === shippingMethod.id &&
                                     'text-[#2B59C3]'
                             )}
                         >
-                            {deliveryMethod.description}
+                            {shippingMethod.description}
                         </span>
                     </div>
                 </div>
@@ -109,6 +119,3 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     )
 }
 export default DeliveryShipping
-function ueState(): [any, any] {
-    throw new Error('Function not implemented.')
-}
