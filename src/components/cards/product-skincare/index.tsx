@@ -7,20 +7,20 @@ import Favorite from '../../buttons/favorite'
 import ColorBullets from '../../color__bullets'
 
 type Props = {
-    id: string
-    slug: string
-    image: string
-    colors: string[]
-    favorite: boolean
+    id?: string
+    slug?: string
+    image?: string
+    colors?: string[]
+    favorite?: boolean
     discount?: number
     price?: number
     fromPrice?: number
     toPrice?: number
-    reviews: number
-    currency: string
-    title: string
+    reviews?: number
+    currency?: string
+    title?: string
     rates?: number
-    shipping: string
+    shipping?: string
 }
 
 export default function CardProductSkincare(props: Props) {

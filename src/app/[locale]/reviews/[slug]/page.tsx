@@ -53,7 +53,7 @@ export default function ProductReviews() {
     })
 
     const countCustomerImages = largeScreen ? 8 : 4
-    const avg = rating?.result.avg.toFixed(1)
+    const avg = rating?.result.avg
     const total = rating?.result.total
     return (
         <>
@@ -91,7 +91,7 @@ export default function ProductReviews() {
                                         </p>
 
                                         <ReviewCount
-                                            rate={Number(avg)}
+                                            rate={avg}
                                             number={total}
                                             className="text-lg"
                                             sizeStar="24"

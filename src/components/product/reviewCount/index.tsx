@@ -22,7 +22,8 @@ export default function ReviewCount({
                 className
             )}
         >
-            <Star color="#FFC700" size={sizeStar ?? 16} /> {rate ?? 0}
+            <Star color="#FFC700" size={sizeStar ?? 16} />{' '}
+            {rate?.toFixed(1) ?? 0}
             <span className="text-font-dark">({number ?? 0} Reviews)</span>
         </div>
     )

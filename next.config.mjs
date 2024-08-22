@@ -20,6 +20,9 @@ const nextConfig = {
             {
                 hostname: 'example.com',
             },
+            {
+                hostname: 'www.pngmart.com',
+            },
         ],
     },
 }

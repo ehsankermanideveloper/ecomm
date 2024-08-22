@@ -33,8 +33,8 @@ type Props = {
 export default function ProductPage({}: Props) {
     const { product, seller, attributes, suggestedInstance } = useProductData()
     const ratings = useReviewRating()
-    const total = ratings?.result.total
-    const avg = ratings?.result.avg?.toFixed(1)
+    const total = ratings?.result?.total
+    const avg = ratings?.result?.avg?.toFixed(1)
     const title = seller?.title ?? suggestedInstance?.title
     const name = seller?.store?.name ?? suggestedInstance?.store.name
 

@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 import React from 'react'
 
 type Props = {
-    price: string|number
+    price: string | number
     discount: number
     currency: string
     className?: string
@@ -15,7 +15,7 @@ export default function PriceOffer({
     className,
 }: Props) {
     const discountedPrice = (Number(price) * (100 - discount)) / 100
-    return (
+    return discount ? (
         <span
             className={cn(
                 'text-base font-medium text-[#A5A5A5] line-through',
@@ -25,5 +25,7 @@ export default function PriceOffer({
             {currency}
             {discountedPrice.toFixed(2)}
         </span>
+    ) : (
+        ''
     )
 }

@@ -54,8 +54,8 @@ export default function InformationProduct() {
                     </ButtonModal>
 
                     <ReviewCount
-                        rate={dataReview?.result.avg}
-                        number={dataReview?.result.total}
+                        rate={dataReview?.result?.avg}
+                        number={dataReview?.result?.total}
                     />
 
                     <div className="flex flex-col gap-2">
