@@ -1,3 +1,4 @@
+'use client'
 import { Link } from '@/navigation'
 import { BoxTick, Convert3DCube, TruckRemove } from 'iconsax-react'
 import React, { Fragment } from 'react'

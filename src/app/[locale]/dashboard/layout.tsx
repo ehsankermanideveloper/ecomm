@@ -1,4 +1,3 @@
-'use client'
 import { Children } from '@/_types'
 import Authorization from '@/components/authorization'
 import ContainerPrimary from '@/components/containers/primary'

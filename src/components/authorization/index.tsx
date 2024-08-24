@@ -1,3 +1,4 @@
+'use client'
 import { Children } from '@/_types'
 import { redirect } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'

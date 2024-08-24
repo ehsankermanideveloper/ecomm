@@ -48,7 +48,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
         <Link href={url} className={cn('w-full', className)}>
             <Button
                 type="button"
-                disabled={cart.cartItems.length === 0}
+                disabled={cart?.cartItems?.length === 0}
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 <span className="mx-1 hidden lg:inline">Continue to </span>
