@@ -5,7 +5,7 @@ import { Fragment, useEffect, type FC } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
-import { getCartData, selectCart } from '@/redux/cart/cartSlice'
+import { CartItem, getCartData, selectCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { Add, Minus, Trash } from 'iconsax-react'
 import { Link } from '@/navigation'
@@ -15,7 +15,10 @@ interface CartPageProps {
     useActions?: typeof useCartActions // Optional injection for easier testing
 }
 
-const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions }) => {
+const CartPage: FC<CartPageProps> = ({
+    className,
+    useActions = useCartActions,
+}) => {
     const dispatch = useAppDispatch()
     const { cart, error, isLoading } = useAppSelector(selectCart)
     const { updateCartItemQuantity, deleteItemFromCart } = useActions()
@@ -42,23 +45,31 @@ const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions })
         deleteItemFromCart(itemId)
     }
 
-    const renderProductItem = (product) => (
+    const renderProductItem = (product: CartItem) => (
         <Fragment key={product.id}>
             <div className="grid w-full grid-cols-12 gap-2 rounded-3xl border border-[#ECECEC] p-4 lg:gap-6">
                 <Image
                     className="col-span-4 h-auto w-full"
-                    src={product?.productInstance?.product?.galleries?.[0]?.file?.link}
+                    src={
+                        product?.productInstance?.product?.galleries?.[0]?.file
+                            ?.link
+                    }
                     alt={product?.productInstance?.product?.name || ''}
                     width={200}
                     height={200}
                 />
                 <section className="col-span-8 mt-4 flex w-full flex-col gap-2">
                     <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707] lg:text-2xl">
-                        <Link href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}>
+                        <Link
+                            href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
+                        >
                             <span>
                                 {product?.productInstance?.product?.name}
                                 <span className="text-base font-light -tracking-[0.32px] text-[#101622]">
-                                    {product?.productInstance?.product?.modelName}
+                                    {
+                                        product?.productInstance?.product
+                                            ?.modelName
+                                    }
                                 </span>
                             </span>
                         </Link>
@@ -70,7 +81,7 @@ const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions })
                         </span>
                     </div>
                     <div>
-                        {product?.productInstance?.fieldsValue?.map(item => (
+                        {product?.productInstance?.fieldsValue?.map((item) => (
                             <div
                                 key={item?.id}
                                 className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888] lg:text-lg"
@@ -88,6 +99,7 @@ const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions })
                                 className="rounded-r-none border-[#b0b0b0]"
                                 variant="outline"
                                 size="icon"
+                                 data-testid="minus"
                                 onClick={() =>
                                     handleUpdateQuantity({
                                         type: 'minus',
@@ -106,6 +118,7 @@ const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions })
                                 {product?.qty}
                             </Button>
                             <Button
+                             data-testid="add"
                                 className="rounded-l-none border-[#b0b0b0]"
                                 variant="outline"
                                 size="icon"
@@ -122,6 +135,7 @@ const CartPage: FC<CartPageProps> = ({ className, useActions = useCartActions })
                         </div>
                         <div>
                             <Button
+                                data-testid="trash"
                                 className="border-[#b0b0b0]"
                                 variant="outline"
                                 size="icon"

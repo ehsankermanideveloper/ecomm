@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 
 // Define the structure of a cart item
-interface CartItem {
+export interface CartItem {
     id: string
     qty: number
     productInstanceId: string
@@ -114,7 +114,7 @@ export type AvailableShipmentMethod = {
     active: boolean
 }
 
-interface CartData {
+export interface CartData {
     id: string
     status: number
     userId: string

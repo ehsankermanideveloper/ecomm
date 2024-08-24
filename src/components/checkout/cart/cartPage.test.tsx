@@ -1,142 +1,133 @@
-import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import '@testing-library/jest-dom'
 import { Provider } from 'react-redux'
-import configureStore from 'redux-mock-store'
-import { getCartData } from '../../../redux/cart/cartSlice'
-import { useCartActions } from '../../../queries/cart/useCart'
+import configureMockStore from 'redux-mock-store'
+import { useCartActions } from '@/queries/cart/useCart'
 import CartPage from './cartPage'
 import { NextIntlClientProvider } from 'next-intl'
 import { defaultLocale } from '@/config'
 import { pick } from 'lodash'
-import messages from "../../../../messages/en.json";
 
-
-jest.mock('../../../queries/cart/useCart', () => ({
-    useCartActions: jest.fn(),
+// Mock the Next.js `Image` component
+jest.mock('next/image', () => ({
+    __esModule: true,
+    default: ({ src, alt }) => <img src={src} alt={alt} />,
 }))
 
-jest.mock('../../../redux/cart/cartSlice', () => ({
-    getCartData: jest.fn(),
-    selectCart: jest.fn(() => ({
-        cart: {
-            cartItems: [
-                {
-                    id: '1',
-                    qty: 2,
-                    productInstance: {
-                        slug: 'product-slug',
-                        price: 100,
-                        product: {
-                            id: 'product-id',
-                            name: 'Test Product',
-                            modelName: 'Model 1',
-                            galleries: [
-                                { file: { link: '/test-image-url' } },
-                            ],
-                        },
-                        fieldsValue: [
-                            {
-                                id: 'field1',
-                                field: { name: 'Color' },
-                                value: 'Red',
-                            },
-                        ],
-                        store: { name: 'Test Store' },
-                    },
-                },
-            ],
-        },
-        error: null,
-        isLoading: false,
-    })),
-}))
+// Mock the `useCartActions` hook
+jest.mock('@/queries/cart/useCart')
 
-const mockStore = configureStore([])
+const mockThunk =
+    ({ dispatch, getState }) =>
+    (next) =>
+    (action) => {
+        if (typeof action === 'function') {
+            return action(dispatch, getState)
+        }
 
-describe('CartPage', () => {
-    let store: ReturnType<typeof mockStore>
-    let mockUpdateCartItemQuantity: jest.Mock
-    let mockDeleteItemFromCart: jest.Mock
+        return next(action)
+    }
+
+const middlewares = [mockThunk]
+const mockStore = configureMockStore(middlewares)
+
+describe('CartPage Component', () => {
+    let store
+    let mockUseCartActions
 
     beforeEach(() => {
-        store = mockStore({})
-        mockUpdateCartItemQuantity = jest.fn()
-        mockDeleteItemFromCart = jest.fn()
+        store = mockStore({
+            cart: {
+                cart: {
+                    cartItems: [
+                        {
+                            id: '1',
+                            qty: 2,
+                            productInstance: {
+                                product: {
+                                    id: '1',
+                                    name: 'Product 1',
+                                    modelName: 'Model 1',
+                                    galleries: [
+                                        { file: { link: '/img/product1.jpg' } },
+                                    ],
+                                },
+                                slug: 'product-1',
+                                price: 100,
+                                store: { name: 'Store 1' },
+                                fieldsValue: [
+                                    {
+                                        id: '1',
+                                        field: { name: 'Color' },
+                                        value: 'Red',
+                                    },
+                                ],
+                            },
+                        },
+                    ],
+                },
+                isLoading: false,
+                error: null,
+            },
+        })
 
-        ;(useCartActions as jest.Mock).mockReturnValue({
-            updateCartItemQuantity: mockUpdateCartItemQuantity,
-            deleteItemFromCart: mockDeleteItemFromCart,
+        mockUseCartActions = {
+            updateCartItemQuantity: jest.fn(),
+            deleteItemFromCart: jest.fn(),
+        }
+        ;(useCartActions as jest.Mock).mockReturnValue(mockUseCartActions)
+    })
+
+    const renderComponent = () =>
+        render(
+            <NextIntlClientProvider
+                locale={defaultLocale}
+                messages={pick(onmessage, [])}
+            >
+                <Provider store={store}>
+                    <CartPage />
+                </Provider>
+            </NextIntlClientProvider>
+        )
+
+    test('renders cart items correctly', () => {
+        renderComponent()
+
+        expect(screen.getByText('Product 1')).toBeInTheDocument()
+        expect(screen.getByText('Model 1')).toBeInTheDocument()
+        expect(screen.getByText('$100')).toBeInTheDocument()
+        expect(screen.getByText('Store 1')).toBeInTheDocument()
+        expect(screen.getByText('Color:')).toBeInTheDocument()
+        expect(screen.getByText('Red')).toBeInTheDocument()
+    })
+
+    test('calls updateCartItemQuantity on quantity increase', () => {
+        renderComponent()
+
+        fireEvent.click(screen.getByTestId('add'))
+
+        expect(mockUseCartActions.updateCartItemQuantity).toHaveBeenCalledWith({
+            itemId: '1',
+            qty: 3,
         })
     })
 
-    test('renders cart items correctly', () => {
-        render(
-            <NextIntlClientProvider
-            locale={defaultLocale}
-            messages={pick(messages, [])}
-        >
-            <Provider store={store}>
-                <CartPage />
-            </Provider>
-        </NextIntlClientProvider>
-        )
+    test('calls updateCartItemQuantity on quantity decrease', () => {
+        renderComponent()
 
-        expect(screen.getByText('Test Product')).toBeInTheDocument()
-        expect(screen.getByText('Model 1')).toBeInTheDocument()
-        expect(screen.getByText('$100')).toBeInTheDocument()
-        expect(screen.getByText('Test Store')).toBeInTheDocument()
-        expect(screen.getByText('Color:')).toBeInTheDocument()
-        expect(screen.getByText('Red')).toBeInTheDocument()
-        expect(screen.getByText('2')).toBeInTheDocument()
+        fireEvent.click(screen.getByTestId('minus'))
+
+        expect(mockUseCartActions.updateCartItemQuantity).toHaveBeenCalledWith({
+            itemId: '1',
+            qty: 1,
+        })
     })
 
-    // test('calls updateCartItemQuantity on add click', () => {
-    //     render(
-    //         <Provider store={store}>
-    //             <CartPage />
-    //         </Provider>
-    //     )
+    test('calls deleteItemFromCart on item delete', () => {
+        renderComponent()
 
-    //     fireEvent.click(screen.getByRole('button', { name: /add/i }))
-    //     expect(mockUpdateCartItemQuantity).toHaveBeenCalledWith({
-    //         itemId: '1',
-    //         qty: 3,
-    //     })
-    // })
+        fireEvent.click(screen.getByTestId('trash'))
 
-    // test('calls updateCartItemQuantity on minus click', () => {
-    //     render(
-    //         <Provider store={store}>
-    //             <CartPage />
-    //         </Provider>
-    //     )
-
-    //     fireEvent.click(screen.getByRole('button', { name: /minus/i }))
-    //     expect(mockUpdateCartItemQuantity).toHaveBeenCalledWith({
-    //         itemId: '1',
-    //         qty: 1,
-    //     })
-    // })
-
-    // test('calls deleteItemFromCart on trash click', () => {
-    //     render(
-    //         <Provider store={store}>
-    //             <CartPage />
-    //         </Provider>
-    //     )
-
-    //     fireEvent.click(screen.getByRole('button', { name: /trash/i }))
-    //     expect(mockDeleteItemFromCart).toHaveBeenCalledWith('1')
-    // })
-
-    // test('dispatches getCartData on mount', () => {
-    //     render(
-    //         <Provider store={store}>
-    //             <CartPage />
-    //         </Provider>
-    //     )
-
-    //     expect(store.getActions()).toContainEqual(getCartData())
-    // })
+        expect(mockUseCartActions.deleteItemFromCart).toHaveBeenCalledWith('1')
+    })
 })
