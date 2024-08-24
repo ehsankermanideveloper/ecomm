@@ -16,9 +16,10 @@ interface PaymentPageProps {
 
 const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
     const { push } = useRouter()
-    const { cart } = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
     const { partialAddInfo } = useCartActions()
-    if (cart.cartItems.length === 0) push('/cart')
+    if (cart?.cartItems?.length === 0) push('/cart')
 
     return (
         <div className={cn('flex flex-col gap-5', className)}>

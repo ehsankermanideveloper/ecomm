@@ -13,7 +13,8 @@ interface OrderSummaryProps {
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
-    const { cart, error, isLoading } = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
 
     const Field = ({
         name,

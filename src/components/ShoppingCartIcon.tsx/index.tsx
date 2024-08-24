@@ -14,7 +14,8 @@ const ShoppingCartIcon: FC<indexProps> = ({
     className,
     variant = 'Outline',
 }) => {
-    const { cart } = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
     return (
         <div className={cn('relative pr-2 text-[#070707]', className)}>
             <ShoppingCart size="24" variant={variant} />

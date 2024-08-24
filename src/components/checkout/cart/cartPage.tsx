@@ -20,7 +20,8 @@ const CartPage: FC<CartPageProps> = ({
     useActions = useCartActions,
 }) => {
     const dispatch = useAppDispatch()
-    const { cart, error, isLoading } = useAppSelector(selectCart)
+    const cartData = useAppSelector(selectCart)
+    const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useActions()
 
     useEffect(() => {
@@ -99,7 +100,7 @@ const CartPage: FC<CartPageProps> = ({
                                 className="rounded-r-none border-[#b0b0b0]"
                                 variant="outline"
                                 size="icon"
-                                 data-testid="minus"
+                                data-testid="minus"
                                 onClick={() =>
                                     handleUpdateQuantity({
                                         type: 'minus',
@@ -118,7 +119,7 @@ const CartPage: FC<CartPageProps> = ({
                                 {product?.qty}
                             </Button>
                             <Button
-                             data-testid="add"
+                                data-testid="add"
                                 className="rounded-l-none border-[#b0b0b0]"
                                 variant="outline"
                                 size="icon"

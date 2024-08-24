@@ -24,7 +24,8 @@ interface CartHeaderProps {}
 
 const CartHeader: FC<CartHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
-    const { cart, error, isLoading } = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useCartActions()
 
     useEffect(() => {
