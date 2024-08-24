@@ -1,8 +1,7 @@
 'use client'
-import { Link, usePathname, useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { CloseCircle, InfoCircle, MoreCircle, TickCircle } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import React from 'react'
 
 type Props = {
     type?: 'Current Order' | 'Delivered' | 'Canceled' | 'Returned'

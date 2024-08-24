@@ -25,7 +25,7 @@ export const menuData = [
     {
         icon: <TaskSquare size={24} variant="Outline" />,
         name: 'Order & Return',
-        link: '/dashboard/order',
+        link: '/dashboard/order/current',
     },
     {
         icon: <Heart size={24} variant="Outline" />,

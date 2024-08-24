@@ -1,21 +1,20 @@
 'use client'
-import React, { useEffect } from 'react'
 import CardOrderDelivered from '@/components/cards/orders'
-import { useParams } from 'next/navigation'
 import CardOrderReturned from '@/components/dashboard/order/returned'
-import useOrderData from '@/queries/order/useOrderData'
+import useOrderCurrent from '@/queries/order/useOrderCurrent'
+import { useParams } from 'next/navigation'
 
 const data = Array.from({ length: 3 })
 
 export default function OrderSlug() {
     const { slug } = useParams()
 
-    const { result } = useOrderData()
+    const { result: currentOrder } = useOrderCurrent()
 
     return (
         <div className="mt-7 flex flex-col gap-6">
             {slug === 'current' &&
-                result?.map((item) => (
+                currentOrder?.map((item) => (
                     <CardOrderDelivered
                         key={`delivered-card-${item.id}`}
                         {...item}

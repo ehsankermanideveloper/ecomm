@@ -2,28 +2,35 @@
 import React from 'react'
 import Search from '../search'
 import { Link, usePathname } from '@/navigation'
-
-const tabs = [
-    {
-        name: 'current order',
-        link: '/dashboard/order/current',
-    },
-    {
-        name: 'delivered',
-        link: '/dashboard/order/delivered',
-    },
-    {
-        name: 'canceled',
-        link: '/dashboard/order/canceled',
-    },
-    {
-        name: 'returned',
-        link: '/dashboard/order/returned',
-    },
-]
+import useOrderCount from '@/queries/order/useOrderCount'
 
 export default function OrderHeader() {
     const pathname = usePathname()
+
+    const { current, delivered, canceled, returned } = useOrderCount()
+
+    const tabs = [
+        {
+            name: 'current order',
+            link: '/dashboard/order/current',
+            count: current,
+        },
+        {
+            name: 'delivered',
+            link: '/dashboard/order/delivered',
+            count: delivered,
+        },
+        {
+            name: 'canceled',
+            link: '/dashboard/order/canceled',
+            count: canceled,
+        },
+        {
+            name: 'returned',
+            link: '/dashboard/order/returned',
+            count: returned,
+        },
+    ]
 
     return (
         !pathname.includes('/dashboard/order/details') && (
@@ -36,16 +43,24 @@ export default function OrderHeader() {
                 </div>
 
                 <div className="mt-6 flex gap-8 border-b border-[#E7E7E7]">
-                    {tabs?.map((tab) => (
-                        <Link
-                            key={`tab-${tab?.name}`}
-                            href={tab?.link}
-                            type="button"
-                            className={`-mb-[1px] border-b-2 pb-2.5 text-lg font-medium capitalize duration-200 ${pathname === tab?.link ? 'border-[#4A8CE7] text-[#4A8CE7]' : 'border-transparent text-[#B0B0B0]'}`}
-                        >
-                            {tab?.name}
-                        </Link>
-                    ))}
+                    {tabs?.map(
+                        (tab) =>
+                            tab.count !== 0 && (
+                                <Link
+                                    key={`tab-${tab?.name}`}
+                                    href={tab?.link}
+                                    type="button"
+                                    className={`-mb-[1px] flex items-center gap-3 border-b-2 pb-2.5 text-lg font-medium capitalize duration-200 ${pathname === tab?.link ? 'border-[#4A8CE7] text-[#4A8CE7]' : 'border-transparent text-[#B0B0B0]'}`}
+                                >
+                                    {tab?.name}
+                                    <div
+                                        className={`flex aspect-square w-5 items-center justify-center rounded-full text-xs ${pathname === tab?.link ? 'bg-[#4A8CE7] text-white' : 'bg-[#B0B0B0] text-[#4A8CE7]'}`}
+                                    >
+                                        {tab.count}
+                                    </div>
+                                </Link>
+                            )
+                    )}
                 </div>
             </>
         )

@@ -1,30 +1,33 @@
 'use client'
 import { Link } from '@/navigation'
-import { BoxTick, Convert3DCube, TruckRemove } from 'iconsax-react'
-import React, { Fragment } from 'react'
-
-const orderData = [
-    {
-        icon: <Convert3DCube size={48} variant="Outline" />,
-        count: '03',
-        name: 'in Progress',
-        color: '#417FE6',
-    },
-    {
-        icon: <BoxTick size={48} variant="Outline" />,
-        count: '15',
-        name: 'delivered',
-        color: '#7CCE56',
-    },
-    {
-        icon: <TruckRemove size={48} variant="Outline" />,
-        count: '10',
-        name: 'canceled',
-        color: '#FF4747',
-    },
-]
+import useOrderCount from '@/queries/order/useOrderCount'
+import { BoxTick, Convert3DCube } from 'iconsax-react'
+import { Fragment, ReactNode } from 'react'
 
 export default function OrderDashboard() {
+    const counts = useOrderCount()
+
+    const cards = [
+        {
+            name: 'In Progress',
+            color: '#417FE6',
+            count: counts.current,
+            icon: <Convert3DCube size={48} variant="Outline" />,
+        },
+        {
+            name: 'Delivered',
+            color: '#7CCE56',
+            count: counts.delivered,
+            icon: <BoxTick size={48} variant="Outline" />,
+        },
+        {
+            name: 'Canceled',
+            color: '#FF4747',
+            count: counts.canceled,
+            icon: <BoxTick size={48} variant="Outline" />,
+        },
+    ]
+
     return (
         <div className="rounded-2xl bg-white p-6">
             <div className="flex items-center justify-between">
@@ -40,36 +43,48 @@ export default function OrderDashboard() {
                 </Link>
             </div>
 
-            <div className="mt-6 flex justify-between">
-                {orderData?.map(({ count, icon, name, color }, index) => (
-                    <Fragment key={name}>
-                        <div className={`flex items-center gap-3`}>
-                            <div
-                                className="flex aspect-square w-20 items-center justify-center rounded-2xl text-white"
-                                style={{
-                                    backgroundColor: color,
-                                    boxShadow: `0px 4px 24px 0px ${color}40`,
-                                }}
-                            >
-                                {icon}
-                            </div>
+            <div className="mt-6 flex justify-between pe-20">
+                {cards.map(
+                    (card, index) =>
+                        card.count !== null && (
+                            <Fragment key={index}>
+                                {index > 0 && (
+                                    <div className="h-20 w-0.5 bg-[#E7E7E7]" />
+                                )}
+                                <Card {...card} />
+                            </Fragment>
+                        )
+                )}
+            </div>
+        </div>
+    )
+}
 
-                            <div className="flex flex-col gap-1">
-                                <p className="text-2xl font-semibold text-[#252525]">
-                                    {count} Orders
-                                </p>
+type CardProps = {
+    color: string
+    count: number
+    icon: ReactNode
+    name: string
+}
+function Card({ color, count, icon, name }: CardProps) {
+    return (
+        <div className="flex items-center gap-3">
+            <div
+                className="flex aspect-square w-20 items-center justify-center rounded-2xl text-white"
+                style={{
+                    backgroundColor: color,
+                    boxShadow: `0px 4px 24px 0px ${color}40`,
+                }}
+            >
+                {icon}
+            </div>
 
-                                <p className="font-medium text-[#888]">
-                                    Orders {name}
-                                </p>
-                            </div>
-                        </div>
+            <div className="flex flex-col gap-1">
+                <p className="text-2xl font-semibold text-[#252525]">
+                    {count} Orders
+                </p>
 
-                        <div
-                            className={`h-20 w-0.5 ${index === 2 ? '' : 'bg-[#E7E7E7]'}`}
-                        />
-                    </Fragment>
-                ))}
+                <p className="font-medium text-[#888]">Orders {name}</p>
             </div>
         </div>
     )

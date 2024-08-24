@@ -70,4 +70,27 @@ export type Orders = {
     success?: boolean
     result?: ResultOrder[]
     pagination?: Pagination
+    loading?: boolean
+}
+
+export enum OrderStatusTypeEnum {
+    PLACED = 1,
+    PAYMENT_FAILED = 2,
+    PROCESSING = 3,
+    IN_PROGRESS = 4,
+    CANCELLED = 5,
+    REJECTED = 6,
+    SHIPPED = 7,
+    DELIVERED = 8,
+    // RETURNED = "returned",
+}
+
+export type OrderCountResult = {
+    count: string
+    type: 1 | 2 | 3 | 4 | 5 | 7 | 8
+}
+
+export type OrderCount = {
+    success: boolean
+    result: OrderCountResult[]
 }
