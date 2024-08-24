@@ -3,7 +3,7 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 
 // Define the structure of a cart item
-interface CartItem {
+export interface CartItem {
     id: string
     qty: number
     productInstanceId: string
@@ -120,7 +120,7 @@ export type AvailablePaymentMethod = {
     active: boolean
 }
 
-interface CartData {
+export interface CartData {
     id: string
     status: number
     userId: string
@@ -181,8 +181,6 @@ export const getCartData = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response: GetResponseCart = await getCartAPI()
-            console.log(response)
-
             if (response.success) {
                 return response.result
             } else {
