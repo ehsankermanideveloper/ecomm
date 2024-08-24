@@ -175,8 +175,6 @@ export const getCartData = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response: GetResponseCart = await getCartAPI()
-            console.log(response)
-
             if (response.success) {
                 return response.result
             } else {
