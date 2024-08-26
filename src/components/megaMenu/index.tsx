@@ -482,7 +482,7 @@ export function MegaMenu() {
                         ))}
                     </NavigationMenuList>
                 </NavigationMenu>
-                <NavigationMenu>
+                <NavigationMenu className="pointer-events-none opacity-30">
                     <NavigationMenuList>
                         {['Sell', 'Gift Cards'].map((item) => (
                             <NavigationMenuItem key={item}>
