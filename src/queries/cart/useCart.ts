@@ -99,9 +99,12 @@ export type GetDeliveryDate = {
 export const getDeliveryDateAPI = async (
     shipmentMethodId: string
 ): Promise<GetDeliveryDate> => {
-    const response = await fetchWithAuth(`/carts/delivery-options/${shipmentMethodId}`, {
-        method: 'GET',
-    })
+    const response = await fetchWithAuth(
+        `/carts/delivery-options/${shipmentMethodId}`,
+        {
+            method: 'GET',
+        }
+    )
     return response.json()
 }
 
@@ -112,6 +115,14 @@ const partialAddInfoAPI = async (data: PartialDataType) => {
     })
     return await response.json()
 }
+
+export const placeOrderAPI = async (): Promise<GetResponseCart> => {
+    const response = await fetchWithAuth(`/carts/place-order`, {
+        method: 'GET',
+    })
+    return response.json()
+}
+
 export const useCartActions = () => {
     const dispatch = useDispatch()
     const dispatchFunc = useAppDispatch()
@@ -213,7 +224,16 @@ export const useCartActions = () => {
             dispatch(setLoading(false))
         },
     })
-
+    const { mutate: placeOrder, data: placeOrderData } = useMutation({
+        mutationFn: async () => await placeOrderAPI(),
+        onMutate: () => {
+            dispatch(setLoading(true))
+        },
+        onSuccess: () => {
+            dispatchFunc(getCartData())
+            dispatch(setLoading(false))
+        },
+    })
     const {
         data: cart,
         isLoading: isCartLoading,
@@ -232,5 +252,7 @@ export const useCartActions = () => {
         partialAddInfo,
         deliveryDates,
         getDeliveryDates,
+        placeOrder,
+        placeOrderData,
     }
 }

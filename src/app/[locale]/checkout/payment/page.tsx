@@ -11,6 +11,7 @@ export default function Payment() {
             />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <PaymentPage className="w-full" />
+
                 <OrderSummary
                     url={`/checkout/gateway`}
                     className="mx-auto max-w-[430px] lg:sticky lg:top-0"

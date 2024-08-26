@@ -1,17 +1,17 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import { selectCart } from '@/redux/cart/cartSlice'
 import { Add } from 'iconsax-react'
 import type { FC } from 'react'
+import { useSelector } from 'react-redux'
 import ChooseAnAddress from '../ChooseAnAddress'
 import NewAddress from '../NewAddress/NewAddress'
-import { useAddresses } from '@/queries/addresses/addresses'
-import { useSelector } from 'react-redux'
-import { selectCart } from '@/redux/cart/cartSlice'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
-    const { cart, error, isLoading } = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
 
     return (
         <section className="flex flex-col items-start justify-start gap-1">

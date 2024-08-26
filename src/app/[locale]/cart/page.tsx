@@ -7,7 +7,8 @@ import { selectCart } from '@/redux/cart/cartSlice'
 import { useSelector } from 'react-redux'
 
 export default function Cart() {
-    const { cart} = useSelector(selectCart)
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-20">
             <PageTitle title={`Shipping Cart (${cart?.cartItems?.length})`} />

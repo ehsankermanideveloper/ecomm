@@ -28,7 +28,7 @@ interface NewAddressFormProps {
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
     location,
-    onClose
+    onClose,
 }) => {
     const { cities, countries, states, getStates, getCities } = useAddresses()
     const { partialAddInfo } = useCartActions()
@@ -79,26 +79,28 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 The above address is entered based on your selected location
             </span>
             <Select
-                defaultValue={getValues('cityId')}
-                onValueChange={(e) => setValue('cityId', e)}
+                defaultValue={getValues('countryId')}
+                onValueChange={(e) => setValue('countryId', e)}
             >
                 <SelectTrigger
-                    label="City"
+                    label="Country"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
                 >
-                    <SelectValue placeholder="City" />
+                    <SelectValue
+                        className="placeholder:text-red-500"
+                        placeholder="Country"
+                    />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectGroup>
-                        {cities?.result?.map((city) => (
-                            <SelectItem key={city?.id} value={city?.id}>
-                                {city?.name}
-                            </SelectItem>
-                        ))}
-                    </SelectGroup>
+                    {countries?.result?.map((country) => (
+                        <SelectItem key={country?.id} value={country?.id}>
+                            {country?.name}
+                        </SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
+
             <Select
                 defaultValue={getValues('stateId')}
                 onValueChange={(e) => setValue('stateId', e)}
@@ -121,25 +123,24 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectContent>
             </Select>
             <Select
-                defaultValue={getValues('countryId')}
-                onValueChange={(e) => setValue('countryId', e)}
+                defaultValue={getValues('cityId')}
+                onValueChange={(e) => setValue('cityId', e)}
             >
                 <SelectTrigger
-                    label="Country"
+                    label="City"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
                 >
-                    <SelectValue
-                        className="placeholder:text-red-500"
-                        placeholder="Country"
-                    />
+                    <SelectValue placeholder="City" />
                 </SelectTrigger>
                 <SelectContent>
-                    {countries?.result?.map((country) => (
-                        <SelectItem key={country?.id} value={country?.id}>
-                            {country?.name}
-                        </SelectItem>
-                    ))}
+                    <SelectGroup>
+                        {cities?.result?.map((city) => (
+                            <SelectItem key={city?.id} value={city?.id}>
+                                {city?.name}
+                            </SelectItem>
+                        ))}
+                    </SelectGroup>
                 </SelectContent>
             </Select>
 
