@@ -18,7 +18,7 @@ export type OrderItems = {
             fieldId?: string
             optionId?: string
             value?: string
-            type?: 'select'
+            type?: 'select' | 'color'
             field?: {
                 name?: string
                 fieldName?: string
@@ -93,4 +93,64 @@ export type OrderCountResult = {
 export type OrderCount = {
     success: boolean
     result: OrderCountResult[]
+}
+
+export type ResultOrderDetails = {
+    id: string
+    createdAt: string
+    shippedAt: null | string
+    deliveredAt: null | string
+    trackingCode: null | string
+    transactionCode: string
+    instanceStatusType: 4
+    status: {
+        type: 4
+        title: string
+    }
+    cart: {
+        id: string
+        scheduleDate: null | string
+        invoice: {
+            totalPrice: number
+        }
+    }
+    items: {
+        id: string
+        qty: number
+        status: 1
+        productInstance: {
+            id: string
+            title: string
+            slug: string
+            uniqueSlug: string
+            price: number
+            fieldsValue: {
+                id: string
+                fieldId: string
+                optionId: string
+                value: string
+                type: 'select'
+                field: {
+                    name: string
+                    fieldName: string
+                    affectPrice: true
+                }
+            }[]
+        }
+        product: {
+            id: string
+            modelName: string
+            galleries: {
+                id: string
+                file: {
+                    mimeType: 'image/jpeg'
+                    link: string
+                }
+            }[]
+        }
+        store: {
+            name: string
+            code: string
+        }
+    }[]
 }

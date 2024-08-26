@@ -3,9 +3,11 @@ import React from 'react'
 import Search from '../search'
 import { Link, usePathname } from '@/navigation'
 import useOrderCount from '@/queries/order/useOrderCount'
+import { useParams } from 'next/navigation'
 
 export default function OrderHeader() {
     const pathname = usePathname()
+    const { slug } = useParams()
 
     const { current, delivered, canceled, returned } = useOrderCount()
 
@@ -33,7 +35,7 @@ export default function OrderHeader() {
     ]
 
     return (
-        !pathname.includes('/dashboard/order/details') && (
+        !pathname.includes(`/dashboard/order/${slug}/details`) && (
             <>
                 <div className="flex w-full items-center justify-between">
                     <span className="text-2xl font-semibold text-[#252525]">
@@ -54,7 +56,7 @@ export default function OrderHeader() {
                                 >
                                     {tab?.name}
                                     <div
-                                        className={`flex aspect-square w-5 items-center justify-center rounded-full text-xs ${pathname === tab?.link ? 'bg-[#4A8CE7] text-white' : 'bg-[#B0B0B0] text-[#4A8CE7]'}`}
+                                        className={`flex aspect-square w-5 items-center justify-center rounded-full text-xs ${pathname === tab?.link ? 'bg-[#4A8CE7] text-white' : 'bg-[#B0B0B0] text-white'}`}
                                     >
                                         {tab.count}
                                     </div>

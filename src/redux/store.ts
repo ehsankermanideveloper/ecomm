@@ -7,11 +7,13 @@ import storage from 'redux-persist/lib/storage'
 import themeSlice from './themeSlice'
 import authReducer from './auth/authSlice'
 import cartReducer from './cart/cartSlice'
+import orderReducer from './order/orderSlice'
 
 const rootReducer = combineReducers({
     theme: themeSlice,
     auth: authReducer,
     cart: cartReducer,
+    order: orderReducer,
 })
 
 const persistConfig = {
@@ -38,6 +40,6 @@ export type AppDispatch = typeof store.dispatch
 export const useAppDispatch: () => AppDispatch = useDispatch
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
 
-export const persistor = persistStore(store);
+export const persistor = persistStore(store)
 
 export default store

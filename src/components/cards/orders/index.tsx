@@ -1,30 +1,57 @@
 'use client'
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
-import { Link } from '@/navigation'
-import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
-import { useState } from 'react'
-import CardOrderItem from '../product-order'
+import { Link, usePathname, useRouter } from '@/navigation'
 import { ResultOrder } from '@/queries/order/type'
+import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
+import { useParams } from 'next/navigation'
+import { createContext, useState } from 'react'
+import CardOrderItem from '../product-order'
 
-export default function CardOrder({ status, items }: ResultOrder) {
+export default function CardOrder({
+    status,
+    items: products,
+    transactionCode,
+    trackingCode,
+    deliveryAt,
+    id,
+    instanceStatusType,
+    cart,
+    createdAt,
+    sentAt,
+}: ResultOrder) {
+    const router = useRouter()
+    const pathname = usePathname()
+    const { slug, code } = useParams()
+
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
-    const data = Array.from({ length: 4 })
-
-    const dataLength = data?.length
+    const handleClick = (id: string) => {
+        if (!code) router.push(`/dashboard/order/${slug}/details/${id}`)
+    }
 
     return (
         <div className="relative z-0 rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
             {/* header */}
-            <HeaderOrderCard type="Delivered" />
+            <button
+                type="button"
+                className="w-full"
+                onClick={() => handleClick(transactionCode)}
+            >
+                <HeaderOrderCard
+                    {...{ createdAt, transactionCode }}
+                    price={cart?.invoice?.totalPrice}
+                />
 
-            <CardOrderShipping />
+                <CardOrderShipping />
+            </button>
 
             {/* items */}
             <div className="border-b border-[#E7E7E7] py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
-                    <span className="text-lg font-semibold">Item (8)</span>
+                    <span className="text-lg font-semibold">
+                        Item ({products?.length})
+                    </span>
 
                     <button
                         type="button"
@@ -39,22 +66,22 @@ export default function CardOrder({ status, items }: ResultOrder) {
                 </div>
 
                 {/* list product */}
-                <Link
-                    href={`/dashboard/order/details/77777777`}
-                    className={`relative flex w-full flex-col gap-3 overflow-hidden duration-200`}
+                <div
+                    className={`relative flex w-full flex-col gap-3 overflow-hidden duration-200 ${!code ? 'cursor-pointer' : ''}`}
                     style={{
                         maxHeight: showProduct ? 3 * 72 + 24 : 0,
                         marginTop: showProduct ? 12 : 0,
                     }}
+                    onClick={() => handleClick(transactionCode)}
                 >
-                    {items?.map((_, index) => (
-                        <CardOrderItem key={`order-list-${index}`} />
+                    {products?.map((item, index) => (
+                        <CardOrderItem key={`order-list-${index}`} {...item} />
                     ))}
 
-                    {showProduct && items?.length > 3 && (
+                    {showProduct && products?.length > 3 && (
                         <div className="absolute bottom-0 z-10 h-20 w-full bg-gradient-to-b from-white/20 to-white to-100%" />
                     )}
-                </Link>
+                </div>
             </div>
 
             {/* Download Receipt */}

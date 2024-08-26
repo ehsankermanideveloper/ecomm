@@ -1,7 +1,10 @@
+'use client'
+import { cardOrderContext } from '@/components/dashboard/order/details'
+import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import { Link } from '@/navigation'
 import { OrderItems } from '@/queries/order/type'
-import React from 'react'
+import { useContext, useEffect } from 'react'
 
 export default function CardOrderItem({
     id,
@@ -11,9 +14,28 @@ export default function CardOrderItem({
     status,
     store,
 }: OrderItems) {
+    const ctx = useContext(cardOrderContext)
+    const repurchase = ctx?.repurchase
+    const setRepurchase = ctx?.setRepurchase
+    const returnList = ctx?.returnList
+    const setReturnList = ctx?.setReturnList
+
+    const colors = productInstance?.fieldsValue.filter(
+        (v) => v.type === 'color'
+    )[0]
+
+    const handleCheckbox = (e: any) => {
+        if (e.currentTarget.checked) {
+            setReturnList([...returnList, productInstance?.id])
+        } else {
+            setReturnList(returnList?.filter((v) => v !== productInstance?.id))
+        }
+    }
+
     return (
-        <>
-            <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+            {repurchase && <CheckBox onChange={(e) => handleCheckbox(e)} />}
+            <div className="flex w-full items-center gap-4">
                 <div className="overflow-hidden rounded-md">
                     <Image
                         src={'/images/dashboard/shoes.png'}
@@ -32,24 +54,29 @@ export default function CardOrderItem({
                         <div className="flex items-center gap-4 text-sm font-medium">
                             <div className="flex items-center gap-1 text-[#888888]">
                                 Color:
-                                <span className="ms-1 aspect-square w-4 rounded-full bg-[#4A8CE7]"></span>
-                                <span>blue</span>
+                                <span
+                                    className="ms-1 aspect-square w-4 rounded-full"
+                                    style={{ backgroundColor: colors?.value }}
+                                />
+                                <span>{colors?.value}</span>
                             </div>
 
-                            <span>12 Month Warranty</span>
+                            {false && <span>12 Month Warranty</span>}
 
                             <Link
-                                href={'#'}
+                                href={`/store/${store?.code}`}
                                 className="text-[#C69B08] underline"
                             >
-                                BSCStore
+                                {store?.name}
                             </Link>
                         </div>
                     </div>
 
-                    <span className="ms-auto text-lg font-bold">150$</span>
+                    <span className="ms-auto text-lg font-bold">
+                        {productInstance?.price}$
+                    </span>
                 </div>
             </div>
-        </>
+        </div>
     )
 }
