@@ -84,7 +84,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    placeholder="saeedkhalilabadi@gmail.com"
+                    placeholder="test@gmail.com"
                     label="Email or Phone number"
                     autoFocus
                     {...register('emailOrPhoneNumber', {

@@ -73,7 +73,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     autoFocus
-                    placeholder="saeedkhalilabadi@gmail.com"
+                    placeholder="test@gmail.com"
                     label="Email or Phone number"
                     {...register('emailOrPhoneNumber', {
                         validate: validateInput,
