@@ -1,5 +1,3 @@
-import OrderSummary from '@/components/checkout/cart/OrderSummary'
-import PaymentGateway from '@/components/checkout/paymentGateway'
 import Stripe from '@/components/checkout/placeOrder/stripe/stripe'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
@@ -10,12 +8,8 @@ export default function Gateway() {
                 urlLink={`/checkout/payment`}
                 title="Payment Gateway"
             />
-            <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
-                <Stripe />
-                {/* <PaymentGateway className="w-full" /> */}
 
-                <OrderSummary url="#" className="mx-auto lg:sticky" />
-            </div>
+            <Stripe />
         </div>
     )
 }

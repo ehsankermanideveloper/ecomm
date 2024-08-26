@@ -10,9 +10,14 @@ import { useSelector } from 'react-redux'
 interface OrderSummaryProps {
     className?: string
     url: string
+    submit?: boolean
 }
 
-const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
+const OrderSummary: FC<OrderSummaryProps> = ({
+    className,
+    url,
+    submit = false,
+}) => {
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
@@ -45,18 +50,28 @@ const OrderSummary: FC<OrderSummaryProps> = ({ className, url }) => {
             <span className="text-xl font-bold text-[#000]">{value}</span>
         </span>
     )
-    const ActionButton = ({ className }: { className?: string }) => (
-        <Link href={url} className={cn('w-full', className)}>
-            <Button
-                type="button"
+    const ActionButton = ({ className }: { className?: string }) =>
+        submit ? (
+            <button
+                type="submit"
                 disabled={cart?.cartItems?.length === 0}
                 className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 <span className="mx-1 hidden lg:inline">Continue to </span>
                 Checkout
-            </Button>
-        </Link>
-    )
+            </button>
+        ) : (
+            <Link href={url} className={cn('w-full', className)}>
+                <button
+                    type="button"
+                    disabled={cart?.cartItems?.length === 0}
+                    className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                >
+                    <span className="mx-1 hidden lg:inline">Continue to </span>
+                    Checkout
+                </button>
+            </Link>
+        )
     return (
         <>
             <div
