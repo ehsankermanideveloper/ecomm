@@ -29,7 +29,8 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const { user } = useAppSelector(selectAuth)
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
     const { param } = useQueryParams()
 
     const backUrl = param('backUrl')

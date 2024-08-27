@@ -1,8 +1,9 @@
+'use client'
 import api from '@/lib/api'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { getSession } from '@/utils/session'
-
-const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
 
 type Props = {
     accessToken: string
@@ -10,15 +11,6 @@ type Props = {
 
 export const getUserDataInit = async (data: Props) => {
     const { accessToken } = await getSession()
-    // const response = await fetchWithAuth(`${apiUrl}/user/init?lang=en`)
-
-    // if (!response.ok) {
-    //     const errorData = await response.json()
-    //     throw new Error(errorData?.snackbar?.message || 'Get data failed')
-    // }
-
-    // return await response.json()
-
     const res = await api(`/user/init?lang=en`, {
         headers: {
             'Content-Type': 'application/json',
@@ -27,4 +19,87 @@ export const getUserDataInit = async (data: Props) => {
     })
 
     return res
+}
+export enum VerifyStatus {
+    REJECTED = 1,
+    PENDING = 2,
+    VERIFIED = 3,
+}
+
+export type LargeUserDataResult = {
+    success: boolean
+    result: {
+        firstName: string | null
+        lastName: string | null
+        birthDate: string | null
+        phone: string | null
+        email: string | null
+        verifiedEmail: VerifyStatus
+        idNumber: string | null
+        verifiedIdNumber: VerifyStatus
+        verifiedPhone: VerifyStatus
+        status: number
+        avatarUrl: string | null
+    }
+}
+const getUserDataAPI = async (): Promise<LargeUserDataResult> => {
+    const response = await fetchWithAuth(`/user/profile?type=LARGE`, {
+        method: 'GET',
+    })
+    return await response.json()
+}
+
+export type UpdateUserDataProps = {
+    firstName?: string
+    lastName?: string
+    avatarUrl?: string
+    birthDate?: string
+    idNumber?: string
+}
+export type UpdateUserDataResultProps = {
+    success: boolean
+    snackbar: {
+        type: string
+        message: {}
+    }
+}
+
+const updateUserDataAPI = async (
+    userData: UpdateUserDataProps
+): Promise<UpdateUserDataResultProps> => {
+    const response = await fetchWithAuth(`/user/profile`, {
+        method: 'PUT',
+        body: JSON.stringify(userData),
+    })
+    return await response.json()
+}
+
+export const useUserData = () => {
+    const [userData, setUserData] = useState<LargeUserDataResult['result']>()
+
+    const { data, refetch: refetchUserData } = useQuery({
+        queryKey: ['userDataLarge'],
+        queryFn: getUserDataAPI,
+    })
+
+    useEffect(() => {
+        if (data?.success && data?.result) setUserData(data.result)
+    }, [data])
+
+    const { mutate: updateUserData } = useMutation({
+        mutationFn: updateUserDataAPI,
+
+        onSuccess: () => {
+            refetchUserData()
+        },
+        onError: (error: any) => {
+            console.log(error.message)
+        },
+    })
+
+    return {
+        userData,
+        refetchUserData,
+        updateUserData,
+    }
 }
