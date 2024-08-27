@@ -2,15 +2,12 @@ import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import { selectCart } from '@/redux/cart/cartSlice'
-import { useSelector } from 'react-redux'
 
 export default function ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
-    const { addToCart, isCartLoading } = useCartActions()
-    const { isLoading } = useSelector(selectCart)
+    const { addToCart } = useCartActions()
 
     const handleAddToCart = () => {
         const result = addToCart({

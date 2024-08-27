@@ -1,0 +1,153 @@
+import useQueryParams from '@/hooks/useQueryParams'
+
+import { Button } from '@/components/ui/button'
+import { useUserData, verifyEmailOrPhoneAPI } from '@/queries/user/getuserData'
+import { useEffect, useState, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import OtpInput from 'react-otp-input'
+import { FormType } from '.'
+import { useMutation } from '@tanstack/react-query'
+import { useRouter } from '@/navigation'
+
+interface GetVerificationCodeFormProps {
+    handleClose?: () => void
+}
+
+interface IFormInput {
+    emailOrPhoneNumber: string
+    code: string
+}
+
+const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
+    handleClose,
+}) => {
+    const { refetchUserData } = useUserData()
+    const [otp, setOtp] = useState<string | null>()
+    const { push } = useRouter()
+    const { param, setParam } = useQueryParams()
+    const [timeLeft, setTimeLeft] = useState<number>(120)
+
+    const {
+        handleSubmit,
+        setValue,
+        setError,
+        clearErrors,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    useEffect(() => {
+        const timerId = setInterval(() => {
+            setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0))
+        }, 1000)
+        return () => clearInterval(timerId)
+    }, [])
+
+    const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
+        mutationFn: verifyEmailOrPhoneAPI,
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        mutate({
+            code: data.code,
+            emailOrPhoneNumber: param('email'),
+        })
+    }
+
+    useEffect(() => {
+        setValue('code', otp)
+        clearErrors('code')
+    }, [otp])
+
+    useEffect(() => {
+        if (isSuccess && data?.success) {
+            refetchUserData()
+            handleClose()
+            push('/dashboard/profile')
+        } else if (isError && error.message)
+            setError('code', { message: error.message, type: 'manual' })
+    }, [isSuccess, isError, data])
+
+    const formatTime = (time: number) => {
+        const minutes = Math.floor(time / 60)
+        const seconds = time % 60
+        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
+    }
+
+    return (
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-start justify-center gap-4"
+        >
+            <div className="mx-auto w-fit justify-center">
+                <label className="text-sm font-medium text-[#3E5D66]">
+                    Type your 6 digit security code
+                </label>
+                <OtpInput
+                    value={otp}
+                    onChange={setOtp}
+                    shouldAutoFocus
+                    numInputs={6}
+                    renderSeparator={<span className="w-2"></span>}
+                    inputType="number"
+                    renderInput={(props, index) => (
+                        <input
+                            {...props}
+                            className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                                otp?.length === 6
+                                    ? isError
+                                        ? '!border-error !text-error'
+                                        : ''
+                                    : ''
+                            }`}
+                            placeholder="-"
+                            onInput={(e) => {
+                                e.currentTarget.style.borderColor = '#3570DB'
+                                e.currentTarget.style.color = '#3570DB'
+                            }}
+                        />
+                    )}
+                    inputStyle={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 12,
+                        fontSize: 20,
+                    }}
+                />
+                {errors.code && (
+                    <span className="text-red-500">{errors.code.message}</span>
+                )}
+            </div>
+            <Button
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl"
+            >
+                Verify
+            </Button>
+
+            {timeLeft === 0 ? (
+                <span className="mx-auto text-[#6D6D6D]">
+                    Didn’t get the code?
+                    <strong
+                        className="cursor-pointer text-[#3570DB]"
+                        onClick={() =>
+                            setParam([
+                                { name: 'form', value: FormType.captchaCode },
+                            ])
+                        }
+                    >
+                        Resend
+                    </strong>
+                </span>
+            ) : (
+                <span className="mx-auto text-[#6D6D6D]">
+                    Remaining time:{' '}
+                    <strong className="text-black">
+                        {formatTime(timeLeft)}
+                    </strong>
+                </span>
+            )}
+        </form>
+    )
+}
+export default GetVerificationCodeForm

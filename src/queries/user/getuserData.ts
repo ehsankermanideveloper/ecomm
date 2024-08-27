@@ -74,6 +74,42 @@ const updateUserDataAPI = async (
     return await response.json()
 }
 
+export type VerifyEmailOrPhoneAPIProps = {
+    emailOrPhoneNumber: string
+    code: string
+}
+export type VerifyEmailOrPhoneAPIResponseSuccess = {
+    success: boolean
+    snackbar: {
+        type: string
+        message: {}
+    }
+}
+export type VerifyEmailOrPhoneAPIResponseFailure = {
+    success: boolean
+    error: {
+        code: number
+        httpCode: number
+        message: string
+    }
+    snackbar: {
+        type: string
+        message: string
+    }
+}
+
+export const verifyEmailOrPhoneAPI = async (
+    data: VerifyEmailOrPhoneAPIProps
+): Promise<
+    VerifyEmailOrPhoneAPIResponseSuccess | VerifyEmailOrPhoneAPIResponseFailure
+> => {
+    const response = await fetchWithAuth(`/user/verify`, {
+        method: 'PUT',
+        body: JSON.stringify(data),
+    })
+    return await response.json()
+}
+
 export const useUserData = () => {
     const [userData, setUserData] = useState<LargeUserDataResult['result']>()
 

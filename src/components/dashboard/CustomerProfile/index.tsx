@@ -4,6 +4,9 @@ import { useEffect, type FC } from 'react'
 import ShowField from './component/ShowField'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditIdNumber from './component/EditIdNumber'
+import EditPhoneNumber from './component/editPhoneNumber'
+import EditEmail from './component/editEmail'
+
 
 interface CustomerProfileProps {}
 
@@ -35,12 +38,14 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     label="Phone Number"
                     value={userData?.phone}
                     status={userData?.verifiedPhone}
+                    editForm={EditPhoneNumber}
                 />
                 <ShowField
                     className="col-span-6"
                     label="Email"
                     value={userData?.email}
                     status={userData?.verifiedEmail}
+                    editForm={EditEmail}
                 />
                 <ShowField
                     className="col-span-6"

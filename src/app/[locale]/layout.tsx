@@ -11,6 +11,7 @@ import AppProviders from '@/appProviders'
 import { locales } from '@/config'
 import MainLayout from '@/components/layout/mainLayout'
 import { Metadata } from 'next'
+import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -52,6 +53,7 @@ export default async function LocaleLayout({
             <body className={clsx('flex h-full flex-col')}>
                 <NextIntlClientProvider messages={messages}>
                     <AppProviders>
+                    <SpinnerMainPage/>
                         <MainLayout>{children}</MainLayout>
                     </AppProviders>
                 </NextIntlClientProvider>
