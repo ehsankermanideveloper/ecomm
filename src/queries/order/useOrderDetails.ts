@@ -1,11 +1,11 @@
 import api from '@/lib/api'
 import { getSession } from '@/utils/session'
 import { useEffect, useState } from 'react'
-import { ResultOrderDetails } from './type'
+import { ResultOrder, ResultOrderDetails } from './type'
 
 export default function useOrderDetails(code: string) {
     const [token, setToken] = useState<string | null>(null)
-    const [result, setResult] = useState<ResultOrderDetails>()
+    const [result, setResult] = useState<ResultOrder>()
     const [success, setSuccess] = useState<boolean | null>(null)
     const [loading, setLoading] = useState<boolean>(false)
 

@@ -25,6 +25,25 @@ export type OrderItems = {
                 affectPrice?: true
             }
         }[]
+        reviews: {
+            id: string
+            createdAt: string
+            updatedAt: string
+            deletedAt: string
+            title: string
+            content: string
+            rating: string
+            positivePoints: string[]
+            negativePoints: string[]
+            tags: []
+            status: 1
+            isVerifiedPurchase: false
+            isAnonymous: false
+            storeId: string
+            userId: string
+            productInstanceId: string
+            productId: string
+        }[]
     }
     product?: {
         id?: string
@@ -44,24 +63,73 @@ export type OrderItems = {
         code?: string
     }
 }
+
+export type AddressOrder = {
+    id: string
+    city: {
+        id: string
+        tz: string
+        name: string
+        stateId: string
+        isActive: boolean
+        createdAt: string
+        deletedAt: string
+    }
+    name: string
+    type: string
+    phone: string
+    state: {
+        id: string
+        name: string
+        isActive: boolean
+        location: {}
+        countryId: string
+        createdAt: string
+        deletedAt: string
+    }
+    cityId: string
+    userId: string
+    country: {
+        id: string
+        name: string
+        isActive: boolean
+        createdAt: string
+        deletedAt: string
+        phoneCode: string
+    }
+    stateId: string
+    isActive: boolean
+    location: {
+        latitude: number
+        longitude: number
+    }
+    countryId: string
+    createdAt: string
+    deletedAt: string
+    postalCode: string
+    postalAddress: string
+}
+
 export type ResultOrder = {
     id?: string
     createdAt?: string
     sentAt?: null
-    deliveryAt?: null
+    deliveredAt?: null
     trackingCode?: null
     transactionCode?: string
+    shippedAt?: string
     instanceStatusType?: number
     status?: {
-        type?: 1 | 2 | 3 | 4 | 5
+        type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
         title?: string
     }
     cart?: {
         id?: string
-        scheduleDate?: null
+        scheduleDate?: string
         invoice?: {
             totalPrice?: number
         }
+        address: AddressOrder
     }
     items?: OrderItems[]
 }

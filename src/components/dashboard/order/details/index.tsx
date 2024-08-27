@@ -1,7 +1,7 @@
 'use client'
 import React, { createContext, Dispatch, SetStateAction, useState } from 'react'
 import CardOrder from '@/components/cards/orders'
-import formatDate from '@/lib/formatDate'
+import { format } from 'date-fns'
 import { Link, useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { ArrowLeft, ReceiptDiscount } from 'iconsax-react'
@@ -29,7 +29,7 @@ export default function OrderDetails() {
         mutationKey: ['cancel order'],
         mutationFn: cancelOrder,
         onSuccess: (res) => {
-            if (res?.success) router.back()
+            if (res?.success) router.push('/dashboard/order/current')
         },
     })
 
@@ -44,6 +44,7 @@ export default function OrderDetails() {
     const deliveryAt = result?.deliveredAt
     const id = result?.id
     const instanceStatusType = result?.instanceStatusType
+    const address = result?.cart?.address
 
     const [repurchase, setRepurchase] = useState(false)
     const [returnList, setReturnList] = useState<string[]>([])
@@ -99,7 +100,11 @@ export default function OrderDetails() {
                 <div>
                     <span>Date add: </span>
                     <span className="text-[#252525]">
-                        {result?.createdAt && formatDate(result?.createdAt)}
+                        {result?.createdAt &&
+                            format(
+                                new Date(result?.createdAt),
+                                'dd / MM / yyyy'
+                            )}
                     </span>
                 </div>
 
@@ -114,19 +119,19 @@ export default function OrderDetails() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#E7E7E7] py-4 text-lg font-medium text-[#888888]">
                 <div>
                     <span>Receiver delivery: </span>
-                    <span className="text-[#252525]">Jennifer Rass</span>
+                    <span className="text-[#252525]">{address?.name}</span>
                 </div>
 
                 <div>
                     <span>Location: </span>
                     <span className="text-[#252525]">
-                        Dubai - DubaiMall, Floor 10
+                        {address?.postalAddress}
                     </span>
                 </div>
 
                 <div className="w-full">
                     <span>Phone Number: </span>
-                    <span className="text-[#252525]">+971 50 1234567</span>
+                    <span className="text-[#252525]"> {address?.phone}</span>
                 </div>
             </div>
 

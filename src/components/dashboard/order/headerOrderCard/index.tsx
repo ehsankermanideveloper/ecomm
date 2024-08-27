@@ -1,6 +1,5 @@
 'use client'
-import formatDate from '@/lib/formatDate'
-import { usePathname, useRouter } from '@/navigation'
+import { format } from 'date-fns'
 import { CloseCircle, InfoCircle, MoreCircle, TickCircle } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 
@@ -52,7 +51,7 @@ export default function HeaderOrderCard({
 
                     {/* date delivered */}
                     <span className="text-[#252525]">
-                        {formatDate(createdAt)}
+                        {createdAt && format(createdAt, 'dd / mm / yyyy')}
                     </span>
                 </div>
 

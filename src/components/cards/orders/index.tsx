@@ -5,7 +5,7 @@ import { Link, usePathname, useRouter } from '@/navigation'
 import { ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import { createContext, useState } from 'react'
+import { useState } from 'react'
 import CardOrderItem from '../product-order'
 
 export default function CardOrder({
@@ -13,12 +13,13 @@ export default function CardOrder({
     items: products,
     transactionCode,
     trackingCode,
-    deliveryAt,
+    deliveredAt,
     id,
     instanceStatusType,
     cart,
     createdAt,
     sentAt,
+    shippedAt,
 }: ResultOrder) {
     const router = useRouter()
     const pathname = usePathname()
@@ -43,7 +44,7 @@ export default function CardOrder({
                     price={cart?.invoice?.totalPrice}
                 />
 
-                <CardOrderShipping />
+                <CardOrderShipping status={status?.type} date={deliveredAt} />
             </button>
 
             {/* items */}
