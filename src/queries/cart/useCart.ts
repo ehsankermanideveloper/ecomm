@@ -155,8 +155,8 @@ export const useCartActions = () => {
     const { setLoading } = useLoading()
     const dispatchFunc = useAppDispatch()
 
-    const getData = () => {
-        dispatchFunc(getCartData()).finally(() => setLoading(false))
+    const getData = async () => {
+        await dispatchFunc(getCartData()).finally(() => setLoading(false))
     }
 
     const { mutate: addToCart } = useMutation({
