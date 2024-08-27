@@ -1,8 +1,59 @@
+'use client'
 import ProgressBar from '@/components/progress/bar'
+import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 
-export default function CardOrderShipping() {
+type Props = { date: string; status: number }
+
+export default function CardOrderShipping({ date, status }: Props) {
+    const timeStamp = date ? Number(date) : 0
+    const [color, setColor] = useState<string>()
+    const [statusName, setStatusName] = useState<string>()
+    const [nextStep, setNextStep] = useState<string>()
+    const [percent, setPercent] = useState<number>(50)
+
+    const statusMap = {
+        4: {
+            color: '#3570DB',
+            name: 'Leaving center',
+            next: 'received by customer',
+            percent: 50,
+        },
+        3: {
+            color: '#3570DB',
+            name: 'Leaving center',
+            next: 'received by customer',
+            percent: 50,
+        },
+        7: {
+            color: '#3570DB',
+            name: 'Leaving center',
+            next: 'received by customer',
+            percent: 50,
+        },
+        8: {
+            color: '#40C792',
+            name: 'Delivered to Customer',
+            next: '',
+            percent: 100,
+        },
+        5: { color: '#EF233C', name: 'Canceled', next: '', percent: 100 },
+    }
+
+    useEffect(() => {
+        const statusInfo = statusMap[status] || {
+            color: '#888888',
+            name: 'Unknown Status',
+            next: '',
+            percent: 0,
+        }
+        setColor(statusInfo.color)
+        setStatusName(statusInfo.name)
+        setNextStep(statusInfo.next)
+        setPercent(statusInfo.percent)
+    }, [status])
+
     return (
         <div className="mt-5 flex items-end justify-between">
             <div className="flex flex-col gap-1">
@@ -17,20 +68,31 @@ export default function CardOrderShipping() {
                 <div className="text-[#888888]">
                     Deliver in:
                     <span className="ms-1 text-[#252525]">
-                        Wednesday - 9 / May / 2024
+                        {format(new Date(timeStamp), 'eeee - dd / MM / yyyy')}
                     </span>
                 </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
                 <div className="flex items-center text-xs font-semibold">
-                    <span className="text-[#3570DB]">Leaving center</span>
-                    <span className="ms-auto text-[#888]">Next Step: </span>
-                    <span className="ms-1 text-[#070707]">
-                        received by customer
-                    </span>
+                    <span style={{ color }}>{statusName}</span>
+                    {nextStep && (
+                        <>
+                            <span className="ms-auto text-[#888]">
+                                Next Step:
+                            </span>
+                            <span className="ms-1 text-[#070707]">
+                                {nextStep}
+                            </span>
+                        </>
+                    )}
                 </div>
-                <ProgressBar width={379} height={8} />
+                <ProgressBar
+                    width={379}
+                    height={8}
+                    color={color}
+                    percent={percent}
+                />
             </div>
         </div>
     )

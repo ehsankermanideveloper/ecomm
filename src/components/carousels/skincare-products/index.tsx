@@ -7,7 +7,7 @@ import CardProductSkincare from '@/components/cards/product-skincare'
 
 export default function CarouselSkinCareProducts() {
     return (
-        <ContainerPrimary className="mt-10 lg:mt-20">
+        <ContainerPrimary className="mt-10 opacity-30 lg:mt-20">
             <Carousel
                 url="#"
                 title="SkinCare Products"

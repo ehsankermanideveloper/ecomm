@@ -1,24 +1,22 @@
 'use client'
-import { usePathname, useRouter } from '@/navigation'
+import { format } from 'date-fns'
 import { CloseCircle, InfoCircle, MoreCircle, TickCircle } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 
 type Props = {
-    type?: 'Current Order' | 'Delivered' | 'Canceled' | 'Returned'
+    price?: number
+    createdAt?: string
+    transactionCode?: string
 }
 
-export default function HeaderOrderCard({}: Props) {
-    const router = useRouter()
-    const pathname = usePathname()
-    const { slug } = useParams()
+export default function HeaderOrderCard({
+    price,
+    createdAt,
+    transactionCode,
+}: Props) {
+    const { slug, code } = useParams()
     return (
-        <div
-            className={`flex flex-col gap-2 border-b border-[#E7E7E7] pb-4 ${pathname == '/dashboard/order/details' ? '' : 'cursor-pointer'}`}
-            onClick={() => {
-                if (pathname !== '/dashboard/order/details')
-                    router.push('/dashboard/order/details')
-            }}
-        >
+        <div className={`flex flex-col gap-2 border-b border-[#E7E7E7] pb-4`}>
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                     {slug === 'current' && (
@@ -43,7 +41,7 @@ export default function HeaderOrderCard({}: Props) {
 
                 {/* price */}
                 <span className="ext-[#252525] text-xl font-bold">
-                    $ 150.00
+                    $ {price}
                 </span>
             </div>
 
@@ -52,14 +50,16 @@ export default function HeaderOrderCard({}: Props) {
                     <span>Date: </span>
 
                     {/* date delivered */}
-                    <span className="text-[#252525]">9 / May / 2024</span>
+                    <span className="text-[#252525]">
+                        {createdAt && format(createdAt, 'dd / mm / yyyy')}
+                    </span>
                 </div>
 
                 <div className="ms-6 text-sm font-medium text-[#888888]">
-                    <span>Order Code:</span>
+                    <span>Order Code: </span>
 
                     {/* code delivered */}
-                    <span className="text-[#252525]">380758229</span>
+                    <span className="text-[#252525]">{transactionCode}</span>
                 </div>
             </div>
         </div>

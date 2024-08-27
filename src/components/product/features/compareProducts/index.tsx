@@ -86,7 +86,7 @@ const dataCompare = [
 export default function FeatureCompareProducts() {
     const height = `${4 * 4.5}rem`
     return (
-        <div className="mt-10">
+        <div className="mt-10 opacity-30">
             <h3 className="text-[2rem] font-bold leading-[2.5] text-black">
                 Compare with similar items
             </h3>

@@ -8,12 +8,14 @@ import themeSlice from './themeSlice'
 import authReducer from './auth/authSlice'
 import cartReducer from './cart/cartSlice'
 import loadingReducer from './loading/loadingSlice'
+import orderReducer from './order/orderSlice'
 
 const rootReducer = combineReducers({
     theme: themeSlice,
     auth: authReducer,
     cart: cartReducer,
     loading: loadingReducer,
+    order: orderReducer,
 })
 
 const persistConfig = {
