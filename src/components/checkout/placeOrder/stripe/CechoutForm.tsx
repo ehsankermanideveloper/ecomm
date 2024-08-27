@@ -14,7 +14,7 @@ const CheckoutForm = () => {
         event.preventDefault()
 
         if (!stripe || !elements) {
-            return // Stripe.js has not yet loaded
+            return  'Stripe.js has not yet loaded'
         }
 
         setIsLoading(true)
