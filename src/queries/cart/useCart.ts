@@ -116,12 +116,44 @@ const partialAddInfoAPI = async (data: PartialDataType) => {
     return await response.json()
 }
 
-export const placeOrderAPI = async (): Promise<GetResponseCart> => {
-    const response = await fetchWithAuth(`/carts/place-order`, {
-        method: 'GET',
-    })
-    return response.json()
+export enum TypeOfPlaceOrder {
+    STRIPE = 'STRIPE',
+    ON_DELIVERY = 'ON_DELIVERY',
 }
+
+export enum PaymentIntentStatusEnum {
+    CREATED,
+    CREATION_FAILED,
+    SUCCEEDED,
+    PAYMENT_FAILED,
+}
+
+export type GetResponsePlaceOrderDataType = {
+    success: boolean
+    snackbar: {
+        type: string
+        message: {}
+    }
+    type: TypeOfPlaceOrder
+    orderId: string
+    data: {
+        clientSecret?: string
+        orderId: string
+        userId: string
+        status: PaymentIntentStatusEnum
+        amount: number
+        currency: string
+        error?: Record<string, any>
+    }
+}
+
+export const placeOrderAPI =
+    async (): Promise<GetResponsePlaceOrderDataType> => {
+        const response = await fetchWithAuth(`/carts/place-order`, {
+            method: 'POST',
+        })
+        return response.json()
+    }
 
 export const useCartActions = () => {
     const dispatch = useDispatch()
@@ -225,7 +257,7 @@ export const useCartActions = () => {
         },
     })
     const { mutate: placeOrder, data: placeOrderData } = useMutation({
-        mutationFn: async () => await placeOrderAPI(),
+        mutationFn: placeOrderAPI,
         onMutate: () => {
             dispatch(setLoading(true))
         },

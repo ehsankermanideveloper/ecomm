@@ -1,4 +1,3 @@
-import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PaymentPage from '@/components/checkout/payment'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
@@ -9,14 +8,7 @@ export default function Payment() {
                 urlLink={`/checkout/address`}
                 title="Payment Method"
             />
-            <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
-                <PaymentPage className="w-full" />
-
-                <OrderSummary
-                    url={`/checkout/gateway`}
-                    className="mx-auto max-w-[430px] lg:sticky lg:top-0"
-                />
-            </div>
+            <PaymentPage className="w-full" />
         </div>
     )
 }
