@@ -11,7 +11,7 @@ import Carousel from '@/components/carousels/carousel'
 export default function CarouselSomeProducts() {
     const { locale } = useParams()
     return (
-        <ContainerPrimary className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <ContainerPrimary className="mt-10 grid grid-cols-1 gap-5 opacity-30 lg:grid-cols-2">
             <div className="order-2 lg:order-1">
                 <Carousel
                     title="Some Products"

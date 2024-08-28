@@ -5,6 +5,7 @@ import { Link } from '@/navigation'
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import getFavorite from '@/queries/wishlists/getFavorite'
 import { useQuery } from '@tanstack/react-query'
+import { count } from 'console'
 import { ShoppingCart } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 
@@ -18,6 +19,8 @@ export default function ListsDashboard() {
     useEffect(() => {
         setResult(data?.result)
     }, [data])
+
+    if (result) console.log(result)
 
     return (
         <div className="rounded-2xl bg-white p-6">
@@ -35,7 +38,8 @@ export default function ListsDashboard() {
             </div>
 
             <div className="mt-7 grid grid-cols-3 gap-7">
-                {result?.map(({ product, productInstance }, index) => {
+                {result?.map(({ product, productInstance, id }) => {
+                    const favoriteId = id
                     const colors = [
                         productInstance?.fieldsValue?.filter(
                             (v: { type: string }) => v.type == 'color'
@@ -46,28 +50,36 @@ export default function ListsDashboard() {
                         await getReviewsRating(productInstance?.slug)
 
                     const image = product?.galleries[0].file.link
-                    const price = productInstance?.price
+                    const price = {
+                        min: productInstance?.price,
+                        max: productInstance?.price,
+                    }
                     const discount = productInstance?.discount
                     const title = productInstance?.title
 
-                    // @ts-ignore
-                    const reviewAvg = reviews?.result?.avg
-                    // @ts-ignore
-                    const reviewCount = reviews?.result?.total
+                    const review = {
+                        // @ts-ignore
+                        count: reviews?.result?.total,
+                        // @ts-ignore
+                        avg: reviews?.result?.avg,
+                    }
 
                     return (
-                        <div className={`favorite-item-${index}`}>
-                            <CardProduct
-                                {...{
-                                    colors,
-                                    image,
-                                    price,
-                                    title,
-                                    discount,
-                                    reviewAvg,
-                                    reviewCount,
-                                }}
-                            />
+                        <div className={`favorite-${favoriteId}`}>
+                            <Link
+                                href={`/product/${product?.id}/${productInstance?.slug}`}
+                            >
+                                <CardProduct
+                                    {...{
+                                        colors,
+                                        image,
+                                        price,
+                                        title,
+                                        discount,
+                                        review,
+                                    }}
+                                />
+                            </Link>
 
                             <div className="mt-6 flex items-center gap-2">
                                 <button className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-[#3570DB] font-medium text-[#3570DB]">

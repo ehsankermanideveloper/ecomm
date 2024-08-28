@@ -33,7 +33,7 @@ export default function IndexPage({ params: { locale } }: Props) {
             <BannersBottom />
             <CarouselCategoriesBottom />
             <CarouselSomeProducts />
-            <CarouselSparingSaving />
+            {/* <CarouselSparingSaving /> */}
             <div className="py-20 lg:py-10" />
         </>
     )

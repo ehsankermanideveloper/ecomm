@@ -1,12 +1,15 @@
 'use client'
-import React from 'react'
-import { SwiperSlide } from 'swiper/react'
-import data from './data'
-import Card from './card'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import useWidgets from '@/queries/widgets/useWidgets'
+import { SwiperSlide } from 'swiper/react'
+import Card from './card'
 
 export default function CarouselCategories() {
+    const { result } = useWidgets()
+
+    const categories = result?.length ? result[2] : null
+
     return (
         <ContainerPrimary className="relative mt-10 lg:mt-20">
             <Carousel
@@ -23,11 +26,17 @@ export default function CarouselCategories() {
                     },
                 }}
             >
-                {data.map((item, index) => (
-                    <SwiperSlide key={`carousel-category-${index}`}>
-                        <Card {...item} />
-                    </SwiperSlide>
-                ))}
+                {categories?.data?.map((category: any) => {
+                    const slug = category?.slug
+                    const image = category?.galleries[0]?.file.link
+                    const title = category?.name
+
+                    return (
+                        <SwiperSlide key={slug}>
+                            <Card {...{ slug, image, title }} />
+                        </SwiperSlide>
+                    )
+                })}
             </Carousel>
         </ContainerPrimary>
     )

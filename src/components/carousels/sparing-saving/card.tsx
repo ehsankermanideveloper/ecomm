@@ -1,13 +1,15 @@
-import { Heart, Star1, TruckFast } from 'iconsax-react'
+import { Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
 import React from 'react'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
+import Image from '@/components/image'
 
 type Props = {
     id: string
+    slug: string
     title: string
     image: string
     discount?: number
@@ -15,12 +17,10 @@ type Props = {
     shipping?: string
     price?: number
     colors?: string[]
-    rates?: number
-    reviews?: number
+    reviews?: { avg: number; count: number }
     favorite?: boolean
     fromPrice?: number
     toPrice?: number
-    locale: string | string[]
 }
 
 export default function Card({
@@ -30,24 +30,27 @@ export default function Card({
     discount,
     image,
     price,
-    shipping,
     title,
-    favorite,
     fromPrice,
-    rates,
     reviews,
     toPrice,
-    locale,
+    slug,
 }: Props) {
     return (
         <div className="relative">
-            <ButtonFavorite place="card" {...{ favorite }} />
+            {/* <ButtonFavorite place="card" {...{ favorite }} /> */}
 
             <Link
-                href={`/${locale}/product/${id}/${title}`}
+                href={`/product/${id}/${slug}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <img src={image} alt="" className="aspect-square w-full" />
+                <Image
+                    src={image}
+                    alt=""
+                    width={360}
+                    height={360}
+                    className="aspect-square w-full"
+                />
 
                 <ColorBullets colors={colors} />
             </Link>
@@ -80,15 +83,19 @@ export default function Card({
                 </p>
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
-                    <Star1 color="#FFC700" size={16} />{' '}
-                    <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <Star1 color="#FFC700" size={16} />
+                    <span className="text-black">
+                        {reviews?.avg.toFixed(1)}
+                    </span>
+                    <span className="text-[#847379]">
+                        ({reviews?.count} Reviews)
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size={18} />
-                        {shipping}
+                        Free Shipping
                     </div>
                     {discount && <BadgeOffer discount={discount} />}
                 </div>

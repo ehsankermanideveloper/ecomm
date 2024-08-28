@@ -14,6 +14,7 @@ type Props = Children & {
     prevID: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
+    className?: string
 }
 
 export default function Carousel(props: Props) {

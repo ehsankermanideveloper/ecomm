@@ -3,8 +3,13 @@ export type CardProduct = {
     colors?: string[]
     title?: string
     currency?: string
-    price?: string
+    price?: {
+        min: number
+        max: number
+    }
     discount?: number
-    reviewCount?: number
-    reviewAvg?: number
+    review?: {
+        avg: number
+        count: number
+    }
 }

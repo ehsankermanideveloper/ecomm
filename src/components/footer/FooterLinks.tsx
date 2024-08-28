@@ -1,3 +1,4 @@
+'use client'
 import type { FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 
@@ -9,22 +10,12 @@ import {
 } from '../ui/navigation-menu'
 import { Button } from '../ui/button'
 import SelectLanguage from '../selectLanguage'
+import useWidgets from '@/queries/widgets/useWidgets'
+import { Link } from '@/navigation'
 
 interface FooterLinksProps {}
 
 const data = [
-    {
-        Categories: [
-            'Electronics',
-            'Fashion',
-            'Home & kitchen',
-            'Beauty & personal care',
-            'Sports & outdoors',
-            'Books, movies & Music',
-            'Toys & games',
-            'Automotive & industrial',
-        ],
-    },
     {
         'Let Us Help You': [
             'Your Account',
@@ -55,17 +46,42 @@ const data = [
 ]
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
+    const { result } = useWidgets()
+    const categories = result?.length ? result[1] : []
+
     return (
         <div className="bg-[#f7f7f7] py-10">
             <ul className="m-auto flex w-full max-w-[1440px] flex-row justify-between">
-                {data.map((item, index) => (
+                <li>
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        <span className="text-base font-bold text-[#000]">
+                            Categories
+                        </span>
+                        {categories?.data?.map((category) => {
+                            const id = category?.id
+                            const slug = category?.slug
+                            const name = category?.name
+                            return (
+                                <li key={id}>
+                                    <Link href={`/category/${slug}`}>
+                                        {name}
+                                    </Link>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                </li>
+                {data?.map((item, index) => (
                     <li key={index}>
-                        {Object.keys(item).map((category) => (
-                            <ul key={category} className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        {Object.keys(item)?.map((category) => (
+                            <ul
+                                key={category}
+                                className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]"
+                            >
                                 <span className="text-base font-bold text-[#000]">
                                     {Object.keys(item)}
                                 </span>
-                                {item[category].map((link) => (
+                                {item[category]?.map((link) => (
                                     <li key={link}>{link}</li>
                                 ))}
                             </ul>
@@ -74,7 +90,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                 ))}
                 <li className="flex flex-col items-start justify-start gap-6">
                     <LogoWithText />
-                    <div className="rounded-[8px] border border-[#A6A6A6] px-4 py-3">
+                    <div className="rounded-[8px] border border-[#A6A6A6] px-4 py-3 opacity-30">
                         <SelectLanguage />
                     </div>
                 </li>
