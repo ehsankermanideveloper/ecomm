@@ -6,7 +6,7 @@ import EditFirstLastName from './component/EditFirstLastName'
 import EditIdNumber from './component/EditIdNumber'
 import EditPhoneNumber from './component/editPhoneNumber'
 import EditEmail from './component/editEmail'
-
+import ChangePasswordForm from './component/ChangePasswordForm'
 
 interface CustomerProfileProps {}
 
@@ -51,6 +51,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     className="col-span-6"
                     label="Your Password"
                     value={'************'}
+                    editForm={ChangePasswordForm}
                 />
                 <ShowField
                     className="col-span-6"

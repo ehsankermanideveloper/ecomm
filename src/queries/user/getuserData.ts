@@ -109,6 +109,33 @@ export const verifyEmailOrPhoneAPI = async (
     })
     return await response.json()
 }
+export type ChangePasswordProps = {
+    password: string
+    newPassword: string
+}
+
+export type ChangePasswordResponseType = {
+    success: boolean
+    error?: {
+        code: number
+        httpCode: number
+        message: string
+    }
+    snackbar: {
+        type: string
+        message: string
+    }
+}
+
+export const changePasswordAPI = async (
+    data: ChangePasswordProps
+): Promise<ChangePasswordResponseType> => {
+    const response = await fetchWithAuth('/user/change-password', {
+        method: 'PUT',
+        body: JSON.stringify(data),
+    })
+    return await response.json()
+}
 
 export const useUserData = () => {
     const [userData, setUserData] = useState<LargeUserDataResult['result']>()
