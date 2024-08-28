@@ -8,7 +8,7 @@ import ContainerPrimary from '@/components/containers/primary'
 
 export default function CarouselCategoriesBottom() {
     return (
-        <ContainerPrimary className="relative mt-10 lg:mt-20">
+        <ContainerPrimary className="relative mt-10 opacity-30 lg:mt-20">
             <Carousel
                 nextID="cats-bottom-nextID"
                 prevID="cats-bottom-prevID"

@@ -12,6 +12,7 @@ import Price from '@/components/prices/price'
 export default function ModalWriteReview() {
     const searchParams = useSearchParams()
     const productInstanceId = searchParams.get('productInstanceId')
+    const typeReview = searchParams.get('type')
 
     const url = useUrl()
 

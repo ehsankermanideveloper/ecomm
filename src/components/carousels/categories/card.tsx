@@ -3,15 +3,15 @@ import { Link } from '@/navigation'
 import React from 'react'
 
 type Props = {
-    id: string
+    slug: string
     image: string
     title: string
 }
 
-export default function Card({ id, image, title }: Props) {
+export default function Card({ slug, image, title }: Props) {
     return (
         <Link
-            href={`/category/${id}`}
+            href={`/search/${slug}`}
             className="flex flex-col items-center gap-4"
         >
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#FFEDEE] duration-200 lg:w-36 lg:bg-[#EDF6FF]">

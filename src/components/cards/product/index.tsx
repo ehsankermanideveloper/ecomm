@@ -8,15 +8,17 @@ import React from 'react'
 import { type CardProduct } from './type'
 
 export default function CardProduct({
+    id,
+    slug,
     image,
     colors,
     title,
     currency,
     price,
     discount,
-    reviewCount,
-    reviewAvg,
+    review,
 }: CardProduct) {
+    const priceOnly = price?.min === price?.max
     return (
         <div className="flex w-full flex-col gap-3">
             <div className="relative overflow-hidden rounded-2xl">
@@ -31,20 +33,34 @@ export default function CardProduct({
             </div>
 
             <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
-                NOW {currency}
-                {price}
-                <PriceOffer
-                    price={price}
-                    currency={currency}
-                    discount={discount}
-                />
+                {priceOnly ? (
+                    <div className="flex items-start gap-2">
+                        <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
+                            NOW {currency}
+                            {price?.min}
+                        </p>
+                        {discount && (
+                            <PriceOffer
+                                price={price?.min}
+                                currency={currency}
+                                discount={discount}
+                            />
+                        )}
+                    </div>
+                ) : (
+                    <div className="text-lg font-bold text-black lg:text-2xl">
+                        From {currency}
+                        {price?.min} - {currency}
+                        {price?.max}
+                    </div>
+                )}
             </div>
 
             <p className="text-xs font-medium text-[#666465] lg:text-lg">
                 {title}
             </p>
 
-            <ReviewCount number={reviewCount} rate={reviewAvg} />
+            <ReviewCount number={review?.count} rate={review?.avg} />
 
             <div className="flex items-center gap-5">
                 <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">

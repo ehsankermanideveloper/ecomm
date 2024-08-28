@@ -48,15 +48,13 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
-        galleries?: [
-            {
-                id?: string
-                file?: {
-                    mimeType?: 'image/jpeg'
-                    link?: string
-                }
-            },
-        ]
+        galleries?: {
+            id?: string
+            file?: {
+                mimeType?: 'image/jpeg'
+                link?: string
+            }
+        }[]
     }
     store?: {
         name?: string
