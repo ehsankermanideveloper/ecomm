@@ -3,7 +3,7 @@ import { getSession } from '@/utils/session'
 import { useEffect, useState } from 'react'
 import { Orders, Pagination, ResultOrder } from './type'
 
-export default function useOrderCurrent(): Orders {
+export default function useOrder(status: string): Orders {
     const [token, setToken] = useState<string | null>(null)
     const [result, setResult] = useState<ResultOrder[]>([])
     const [success, setSuccess] = useState<boolean | null>(null)
@@ -19,7 +19,7 @@ export default function useOrderCurrent(): Orders {
 
         setLoading(true)
         const headers = { Authorization: `Bearer ${token}` }
-        api('/orders?offset=0&size=20&status[0]=3&status[1]=4&status[2]=7', {
+        api(`/orders?offset=0&size=20&${status}`, {
             headers,
         })
             .then((res) => {

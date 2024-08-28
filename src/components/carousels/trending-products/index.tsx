@@ -9,7 +9,7 @@ import Carousel from '@/components/carousels/carousel'
 export default function CarouselTrendingProducts() {
     const [activeSlide, setActiveSlide] = useState<number>(0)
     return (
-        <ContainerPrimary className="mt-10">
+        <ContainerPrimary className="mt-10 opacity-30">
             <Carousel
                 title="Trending Products"
                 url="#"

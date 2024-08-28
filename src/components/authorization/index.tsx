@@ -5,8 +5,9 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 
 export default function Authorization({ children }: Children) {
-    const { status, user } = useAppSelector(selectAuth)
-
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
+    const status = userData?.status
     if (status === 'loading')
         return (
             <div className="flex h-screen items-center justify-center">

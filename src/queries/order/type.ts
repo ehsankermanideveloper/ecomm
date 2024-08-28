@@ -18,12 +18,31 @@ export type OrderItems = {
             fieldId?: string
             optionId?: string
             value?: string
-            type?: 'select'
+            type?: 'select' | 'color'
             field?: {
                 name?: string
                 fieldName?: string
                 affectPrice?: true
             }
+        }[]
+        reviews: {
+            id: string
+            createdAt: string
+            updatedAt: string
+            deletedAt: string
+            title: string
+            content: string
+            rating: string
+            positivePoints: string[]
+            negativePoints: string[]
+            tags: []
+            status: 1
+            isVerifiedPurchase: false
+            isAnonymous: false
+            storeId: string
+            userId: string
+            productInstanceId: string
+            productId: string
         }[]
     }
     product?: {
@@ -44,24 +63,73 @@ export type OrderItems = {
         code?: string
     }
 }
+
+export type AddressOrder = {
+    id: string
+    city: {
+        id: string
+        tz: string
+        name: string
+        stateId: string
+        isActive: boolean
+        createdAt: string
+        deletedAt: string
+    }
+    name: string
+    type: string
+    phone: string
+    state: {
+        id: string
+        name: string
+        isActive: boolean
+        location: {}
+        countryId: string
+        createdAt: string
+        deletedAt: string
+    }
+    cityId: string
+    userId: string
+    country: {
+        id: string
+        name: string
+        isActive: boolean
+        createdAt: string
+        deletedAt: string
+        phoneCode: string
+    }
+    stateId: string
+    isActive: boolean
+    location: {
+        latitude: number
+        longitude: number
+    }
+    countryId: string
+    createdAt: string
+    deletedAt: string
+    postalCode: string
+    postalAddress: string
+}
+
 export type ResultOrder = {
     id?: string
     createdAt?: string
     sentAt?: null
-    deliveryAt?: null
+    deliveredAt?: null
     trackingCode?: null
     transactionCode?: string
+    shippedAt?: string
     instanceStatusType?: number
     status?: {
-        type?: 1 | 2 | 3 | 4 | 5
+        type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
         title?: string
     }
     cart?: {
         id?: string
-        scheduleDate?: null
+        scheduleDate?: string
         invoice?: {
             totalPrice?: number
         }
+        address: AddressOrder
     }
     items?: OrderItems[]
 }
@@ -93,4 +161,64 @@ export type OrderCountResult = {
 export type OrderCount = {
     success: boolean
     result: OrderCountResult[]
+}
+
+export type ResultOrderDetails = {
+    id: string
+    createdAt: string
+    shippedAt: null | string
+    deliveredAt: null | string
+    trackingCode: null | string
+    transactionCode: string
+    instanceStatusType: 4
+    status: {
+        type: 4
+        title: string
+    }
+    cart: {
+        id: string
+        scheduleDate: null | string
+        invoice: {
+            totalPrice: number
+        }
+    }
+    items: {
+        id: string
+        qty: number
+        status: 1
+        productInstance: {
+            id: string
+            title: string
+            slug: string
+            uniqueSlug: string
+            price: number
+            fieldsValue: {
+                id: string
+                fieldId: string
+                optionId: string
+                value: string
+                type: 'select'
+                field: {
+                    name: string
+                    fieldName: string
+                    affectPrice: true
+                }
+            }[]
+        }
+        product: {
+            id: string
+            modelName: string
+            galleries: {
+                id: string
+                file: {
+                    mimeType: 'image/jpeg'
+                    link: string
+                }
+            }[]
+        }
+        store: {
+            name: string
+            code: string
+        }
+    }[]
 }

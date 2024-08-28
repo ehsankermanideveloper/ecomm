@@ -13,7 +13,7 @@ export default function CardOrderReturned() {
     return (
         <div className="cursor-pointer rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
             {/* header */}
-            <HeaderOrderCard type="Returned" />
+            <HeaderOrderCard />
 
             <CardOrderShipping />
 

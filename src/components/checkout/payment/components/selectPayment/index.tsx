@@ -2,7 +2,7 @@
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
 import { AvailablePaymentMethod } from '@/redux/cart/cartSlice'
-import { useEffect, useState, type FC } from 'react'
+import { type FC } from 'react'
 
 interface SelectPaymentProps {
     availablePaymentMethods?: AvailablePaymentMethod[]
@@ -15,30 +15,25 @@ const SelectPayment: FC<SelectPaymentProps> = ({
     onSelect,
     selectedPaymentMethodId,
 }) => {
-    const [selected, setSelected] = useState<string>(null)
-
-    useEffect(() => {
-        if (onSelect && selected) onSelect(selected)
-    }, [selected])
-    useEffect(() => {
-        if (selectedPaymentMethodId !== selected)
-            setSelected(selectedPaymentMethodId)
-    }, [selectedPaymentMethodId])
-
     return (
         <RadioGroup
-            value={selected}
+            value={selectedPaymentMethodId}
             className="flex flex-col justify-start gap-3"
-            onValueChange={setSelected}
+            onValueChange={(e) => {
+                onSelect(e)
+            }}
         >
             {availablePaymentMethods.map((payment) => (
                 <div
-                    onClick={() => payment.active && setSelected(payment?.id)}
+                    onClick={(e) => {
+                        e.preventDefault()
+                        payment.active && onSelect(payment?.id)
+                    }}
                     key={payment?.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
                         !payment?.active && 'text-[#ACC6CD]',
-                        selected === payment?.id &&
+                        selectedPaymentMethodId === payment?.id &&
                             'border-[2px] border-[#3570DB]'
                     )}
                 >
@@ -52,7 +47,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                             className={cn(
                                 'flex flex-row justify-start gap-2 text-sm font-medium',
                                 payment?.active && 'text-[#3E5D66]',
-                                selected === payment?.id && 'text-[#2A4BA3]'
+                                selectedPaymentMethodId === payment?.id &&
+                                    'text-[#2A4BA3]'
                             )}
                         >
                             {payment?.name}{' '}
@@ -61,7 +57,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                             className={cn(
                                 'text-sm font-normal',
                                 payment?.active && 'text-[#4B737E]',
-                                selected === payment?.id && 'text-[#2B59C3]'
+                                selectedPaymentMethodId === payment?.id &&
+                                    'text-[#2B59C3]'
                             )}
                         >
                             {payment?.description}

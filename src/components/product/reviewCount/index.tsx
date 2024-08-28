@@ -4,9 +4,10 @@ import Star from '@/components/icons/star'
 
 type Props = {
     rate: number
-    number: number
+    number?: number
     className?: string
     sizeStar?: string | number
+    title?: string
 }
 
 export default function ReviewCount({
@@ -14,6 +15,7 @@ export default function ReviewCount({
     number,
     className,
     sizeStar,
+    title,
 }: Props) {
     return (
         <div
@@ -22,9 +24,12 @@ export default function ReviewCount({
                 className
             )}
         >
-            <Star color="#FFC700" size={sizeStar ?? 16} />{' '}
+            <Star color="#FFC700" size={sizeStar ?? 16} />
             {rate?.toFixed(1) ?? 0}
-            <span className="text-font-dark">({number ?? 0} Reviews)</span>
+            {number && (
+                <span className="text-font-dark">({number} Reviews)</span>
+            )}
+            {title && <span className="text-font-dark">{title}</span>}
         </div>
     )
 }

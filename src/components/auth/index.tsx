@@ -29,15 +29,23 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const { user } = useAppSelector(selectAuth)
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
     const { param } = useQueryParams()
 
     const backUrl = param('backUrl')
     const formType = param('form')
 
     useEffect(() => {
-        if (user) router.push(backUrl ?? '/')
-    }, [user, backUrl])
+        if (
+            user &&
+            formType !== FormType.getUserNameForgetPassword &&
+            formType !== FormType.captchaCode &&
+            formType !== FormType.changePassword&&
+            formType !== FormType.getVerificationCode
+        )
+            router.push(backUrl ?? '/')
+    }, [user, backUrl, formType])
 
     useEffect(() => {
         if (formType === FormType.welcome) {

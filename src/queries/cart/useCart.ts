@@ -1,13 +1,9 @@
-import {
-    getCartData,
-    GetResponseCart,
-    setError,
-    setLoading,
-} from '@/redux/cart/cartSlice'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useDispatch } from 'react-redux'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import useLoading from '@/hooks/useLoading'
+import { getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch } from '@/redux/store'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { useEffect } from 'react'
 
 interface CartItem {
     qty: number
@@ -156,92 +152,75 @@ export const placeOrderAPI =
     }
 
 export const useCartActions = () => {
-    const dispatch = useDispatch()
+    const { setLoading } = useLoading()
     const dispatchFunc = useAppDispatch()
+
+    const getData = async () => {
+        await dispatchFunc(getCartData()).finally(() => setLoading(false))
+    }
 
     const { mutate: addToCart } = useMutation({
         mutationFn: addToCartAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: (data) => {
-            dispatchFunc(getCartData())
-
-            dispatch(setLoading(false))
-        },
+        onSuccess: () => getData(),
         onError: (error: any) => {
-            dispatch(setError(error.message))
-            dispatch(setLoading(false))
+            console.log(error.message)
         },
     })
 
     const { mutate: deleteItemFromCart } = useMutation({
         mutationFn: deleteFromCartAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
-        },
+        onSuccess: () => getData(),
         onError: (error: any) => {
-            dispatch(setError(error.message))
-            dispatch(setLoading(false))
+            console.log(error.message)
         },
     })
     const { mutate: updateCartItemQuantity } = useMutation({
         mutationFn: updateCartItemQuantityAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
-        },
+        onSuccess: () => getData(),
         onError: (error: any) => {
-            dispatch(setError(error.message))
-            dispatch(setLoading(false))
+            console.log(error.message)
         },
     })
 
     const { mutate: clearCartItems } = useMutation({
         mutationFn: clearCartAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
-        },
+        onSuccess: () => getData(),
         onError: (error: any) => {
-            dispatch(setError(error.message))
-            dispatch(setLoading(false))
+            console.log(error.message)
         },
     })
 
     const { mutate: mergeCartItems } = useMutation({
         mutationFn: mergeCartAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
-        },
+        onSuccess: () => getData(),
         onError: (error: any) => {
-            dispatch(setError(error.message))
-            dispatch(setLoading(false))
+            console.log(error.message)
         },
     })
     const { mutate: partialAddInfo } = useMutation({
         mutationFn: async (data: PartialDataType) =>
             await partialAddInfoAPI(data),
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
+        onSuccess: () => getData(),
+        onError: (error: any) => {
+            console.log(error.message)
         },
     })
 
@@ -249,21 +228,21 @@ export const useCartActions = () => {
         mutationFn: async (shipmentMethodId: string) =>
             await getDeliveryDateAPI(shipmentMethodId),
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
+        onSuccess: () => getData(),
+        onError: (error: any) => {
+            console.log(error.message)
         },
     })
     const { mutate: placeOrder, data: placeOrderData } = useMutation({
         mutationFn: placeOrderAPI,
         onMutate: () => {
-            dispatch(setLoading(true))
+            setLoading(true)
         },
-        onSuccess: () => {
-            dispatchFunc(getCartData())
-            dispatch(setLoading(false))
+        onSuccess: () => getData(),
+        onError: (error: any) => {
+            console.log(error.message)
         },
     })
     const {
@@ -272,6 +251,9 @@ export const useCartActions = () => {
         isError: isCartError,
     } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
 
+    useEffect(() => {
+        setLoading(isCartLoading)
+    }, [isCartLoading])
     return {
         addToCart,
         deleteItemFromCart,
