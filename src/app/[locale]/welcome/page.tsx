@@ -32,9 +32,11 @@ export default function Welcome({ params: { locale } }: Props) {
                             Back to E-Comme
                         </Button>
                     </Link>
+                    <Link href={'/dashboard/profile'}>
                     <span className="mx-auto cursor-pointer text-[#3570DB]">
                         Completion of specifications
                     </span>
+                    </Link>
                 </section>
             </div>
         </div>

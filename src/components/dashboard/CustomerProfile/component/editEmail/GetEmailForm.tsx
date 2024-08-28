@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
+import { useUserData } from '@/queries/user/getuserData'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -19,14 +20,22 @@ interface IFormInput {
 }
 
 const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
+    const { userData } = useUserData()
     const {
         register,
         getValues,
         handleSubmit,
         formState: { errors },
         setError,
+        setValue,
     } = useForm<IFormInput>()
     const { setParam } = useQueryParams()
+
+    useEffect(() => {
+        if (userData) {
+            setValue('email', userData?.email)
+        }
+    }, [userData])
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: ({
@@ -59,7 +68,6 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }, [isSuccess, data, error, isPending])
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-   
 
     const validateInput = (value: string) => {
         if (!value) return 'Email is required'
@@ -83,9 +91,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     })}
                 />
                 {errors.email && (
-                    <span className="text-red-500">
-                        {errors.email.message}
-                    </span>
+                    <span className="text-red-500">{errors.email.message}</span>
                 )}
             </div>
             <Button

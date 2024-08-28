@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
+import { useUserData } from '@/queries/user/getuserData'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -19,14 +20,22 @@ interface IFormInput {
 }
 
 const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
+    const { userData } = useUserData()
     const {
         register,
         getValues,
         handleSubmit,
+        setValue,
         formState: { errors },
         setError,
     } = useForm<IFormInput>()
     const { setParam } = useQueryParams()
+
+    useEffect(() => {
+        if (userData) {
+            setValue('PhoneNumber', userData?.phone)
+        }
+    }, [userData])
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: ({

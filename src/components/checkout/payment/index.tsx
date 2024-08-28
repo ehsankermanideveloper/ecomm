@@ -21,15 +21,17 @@ interface PaymentPageProps {
 
 const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
     const { push } = useRouter()
+    const { getData } = useCartActions()
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
-    const handleSubmit = async(e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
 
-       await placeOrderAPI().then(async (placeOrderData) => {
+        await placeOrderAPI().then(async (placeOrderData) => {
+            await getData()
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
                 await push(
                     `/checkout/gateway/${placeOrderData.data.clientSecret}`

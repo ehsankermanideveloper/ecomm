@@ -6,7 +6,7 @@ interface TopBannerProps {}
 
 const TopBanner: FC<TopBannerProps> = ({}) => {
     return (
-        <div className="hidden grid-cols-12 grid-rows-12 justify-between gap-2 lg:grid lg:grid-rows-3 lg:gap-6">
+        <div className="hidden grid-cols-12 grid-rows-12 justify-between gap-2 lg:grid lg:grid-rows-3 lg:gap-6 opacity-30">
             <Image
                 className="col-span-3 row-span-3 hidden w-full rounded-xl lg:inline-block"
                 src={'/images/productList/banner1.png'}
@@ -19,7 +19,7 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
                 <span className="text-2xl font-bold lg:text-[32px]">
                     The Spring It List
                 </span>
-                <span className="text-[#595d62]">
+                <span className="text-[#595d62]/30">
                     The hottest trends you need right now.
                 </span>
             </section>
@@ -33,7 +33,7 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
 
             <Image
                 src={'/images/productList/banner2.png'}
-                className="col-span-6 row-span-6 w-full rounded-xl lg:col-span-3 lg:row-span-3"
+                className="col-span-6 row-span-6 w-full rounded-xl lg:col-span-3 lg:row-span-3 "
                 alt=""
                 width={310}
                 height={370}

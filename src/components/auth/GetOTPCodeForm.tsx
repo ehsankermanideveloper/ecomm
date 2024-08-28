@@ -1,3 +1,4 @@
+'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import { typeOfAction, verifyOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
@@ -10,6 +11,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
+import useLoading from '@/hooks/useLoading'
 
 interface GetVerificationCodeFormProps {}
 
@@ -20,13 +22,13 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
+    const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
     const { param, setParam } = useQueryParams()
     const type = param('type')
     const router = useRouter()
     const [timeLeft, setTimeLeft] = useState<number>(120)
- 
 
     const {
         handleSubmit,
@@ -48,6 +50,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        setLoading(true)
         mutate({
             code: data.code,
             emailOrPhoneNumber: param('emailOrPhoneNumber'),
@@ -71,6 +74,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             type === typeOfAction.SIGNIN
         )
             dispatch(login(data?.result?.token)).then(() => {
+                router.refresh()
                 router.push('/')
             })
         else if (
@@ -82,11 +86,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                 { name: 'form', value: FormType.changePassword },
                 { name: 'token', value: data.result.token },
             ])
-        } else if (isError && error.message)
+        } else if (isError && error.message) {
             setError('code', { message: error.message, type: 'manual' })
+            setLoading(false)
+        }
     }, [isSuccess, isError, data])
-
-   
 
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
@@ -130,7 +134,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                     renderInput={(props, index) => (
                         <input
                             {...props}
-                           
                             className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
                                 otp?.length === 6
                                     ? isError

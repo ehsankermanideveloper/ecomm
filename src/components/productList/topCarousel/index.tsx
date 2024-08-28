@@ -13,7 +13,7 @@ export type TopCarouselProps = {
 
 export default function TopCarousel({ items, className }: TopCarouselProps) {
     return (
-        <ContainerPrimary className={cn('relative', className)}>
+        <ContainerPrimary className={cn('relative opacity-30', className)}>
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"

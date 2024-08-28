@@ -240,7 +240,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async() =>await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -255,6 +255,7 @@ export const useCartActions = () => {
         setLoading(isCartLoading)
     }, [isCartLoading])
     return {
+        getData,
         addToCart,
         deleteItemFromCart,
         clearCartItems,

@@ -2,7 +2,7 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import { useUserData } from '@/queries/user/getuserData'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface EditIdNumberProps {
@@ -10,7 +10,6 @@ interface EditIdNumberProps {
 }
 interface IFormInput {
     idNumber: string
-    
 }
 
 const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
@@ -19,12 +18,19 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
         register,
         handleSubmit,
         setError,
+        setValue,
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
-            idNumber: userData?.idNumber || ''
+            idNumber: userData?.idNumber || '',
         },
     })
+
+    useEffect(() => {
+        if (userData) {
+            setValue('idNumber', userData.idNumber)
+        }
+    }, [userData])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         updateUserData(data)
@@ -36,8 +42,6 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-6 md:min-w-[500px]"
         >
-          
-
             <InputWithActionButton
                 {...register('idNumber', {
                     required: 'Last Name is required',
@@ -47,7 +51,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
                 error={errors?.idNumber?.message}
             />
             <Button type="submit" variant="default" className="rounded-xl">
-               Verify ID Number
+                Verify ID Number
             </Button>
         </form>
     )

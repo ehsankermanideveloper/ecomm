@@ -2,7 +2,7 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import { useUserData } from '@/queries/user/getuserData'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface EditFirstLastNameProps {
@@ -15,17 +15,26 @@ interface IFormInput {
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const { updateUserData, refetchUserData, userData } = useUserData()
+
     const {
         register,
         handleSubmit,
+        setValue,
         setError,
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
-            firstName: userData?.firstName || '',
-            lastName: userData?.lastName || '',
+            firstName: userData?.firstName,
+            lastName: userData?.lastName,
         },
     })
+
+    useEffect(() => {
+        if (userData) {
+            setValue('firstName', userData.firstName)
+            setValue('lastName', userData.lastName)
+        }
+    }, [userData])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         updateUserData(data)
