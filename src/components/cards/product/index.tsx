@@ -8,8 +8,6 @@ import React from 'react'
 import { type CardProduct } from './type'
 
 export default function CardProduct({
-    id,
-    slug,
     image,
     colors,
     title,

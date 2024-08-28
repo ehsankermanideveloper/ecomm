@@ -1,6 +1,4 @@
 export type CardProduct = {
-    id: string
-    slug: string
     image?: string
     colors?: string[]
     title?: string

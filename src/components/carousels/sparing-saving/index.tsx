@@ -1,18 +1,12 @@
 'use client'
-import React from 'react'
-import { SwiperSlide } from 'swiper/react'
-import data from './data'
-import Card from './card'
-import { useParams } from 'next/navigation'
+import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import useWidgets from '@/queries/widgets/useWidgets'
 import { Link } from '@/navigation'
-import CardProduct from '@/components/cards/product'
+import useWidgets from '@/queries/widgets/useWidgets'
+import { SwiperSlide } from 'swiper/react'
 
 export default function CarouselSparingSaving() {
-    const { locale } = useParams()
-
     const { result } = useWidgets()
 
     const products = result?.length ? result[3] : []

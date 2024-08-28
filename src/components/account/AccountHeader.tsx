@@ -54,7 +54,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 <ProfileCircle size="24" color="#070707" />
                                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                     Account
-                                    <span className="text-base font-semibold">
+                                    <span className="w-[10ch] truncate text-base font-semibold">
                                         {user?.user?.email ?? user?.user?.phone}
                                     </span>
                                 </span>
