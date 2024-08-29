@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { productCtx } from '../../context'
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
 }
 
 export default function FeatureColors({ value, field, fieldId }: Props) {
-    const { setFeatureID } = productCtx()
+    const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
     return (

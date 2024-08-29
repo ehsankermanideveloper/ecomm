@@ -86,7 +86,7 @@ export default function ModalOrderReturn() {
             <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
                 <button
                     type="submit"
-                    className="flex h-12 w-full items-center justify-center rounded-xl bg-[#3570DB] font-semibold text-white"
+                    className="flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white"
                 >
                     Return Product
                 </button>

@@ -31,7 +31,7 @@ export default function ModalAddToCart() {
                 <button className="flex items-center justify-center rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold">
                     View cart
                 </button>
-                <button className="flex items-center justify-center rounded-xl border border-[#3570DB] bg-[#3570DB] py-2 text-base font-semibold text-white">
+                <button className="flex items-center justify-center rounded-xl border border-primary-600 bg-primary-600 py-2 text-base font-semibold text-white">
                     Checkout (1)
                 </button>
             </div>

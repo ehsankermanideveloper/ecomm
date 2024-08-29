@@ -2,7 +2,7 @@
 import useProductData from '@/hooks/useProductData'
 import { Link } from '@/navigation'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
-import { Fragment } from 'react'
+import { Fragment, useContext } from 'react'
 import Banner from '../../banners/banner'
 import Breadcrumb from '../../breadcrumb'
 import ButtonFavorite from '../../buttons/favorite'
@@ -15,6 +15,7 @@ import FeatureSize from '../features/size'
 import FeatureColors from '../features/colors'
 import FeatureGroupSize from '../features/groupSize'
 import FeatureProtection from '../features/protection'
+import { productCtx } from '../context'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -27,7 +28,7 @@ export default function InformationProduct() {
 
     const productInstanceSlug = seller?.slug ?? suggestedInstance?.slug
     const productInstanceId = seller?.id ?? suggestedInstance?.id
-    const name = seller?.name ?? suggestedInstance?.name
+    const name = seller?.store?.name ?? suggestedInstance?.store?.name
     const title = seller?.title ?? suggestedInstance?.title
 
     return (
@@ -120,10 +121,11 @@ export default function InformationProduct() {
 
             <Banner
                 image="/images/product/banner.png"
-                url="#"
+                url="/search?q=test"
                 title-content="Choose your style"
                 className="h-auto"
                 classImage="h-auto"
+                classContent="text-base-white"
             />
         </div>
     )

@@ -11,7 +11,7 @@ export default function CardOrderReturned() {
     const data = Array.from({ length: 4 })
 
     return (
-        <div className="cursor-pointer rounded-2xl border border-[#E7E7E7] bg-white px-6 py-4">
+        <div className="cursor-pointer rounded-2xl border border-grayscale-100 bg-white px-6 py-4">
             {/* header */}
             <HeaderOrderCard />
 
@@ -45,7 +45,7 @@ export default function CardOrderReturned() {
                     {data?.map((_, index) => (
                         <div
                             key={`return-${index}`}
-                            className="rounded-2xl border border-[#E7E7E7] p-4"
+                            className="rounded-2xl border border-grayscale-100 p-4"
                         >
                             <div className="flex items-center gap-2 text-lg font-semibold text-[#252525]">
                                 <TickCircle color="#6DCB23" size={24} />

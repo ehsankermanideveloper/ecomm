@@ -1,18 +1,28 @@
 'use client'
+
+import useProductData from '@/hooks/useProductData'
+import { InfoCircle } from 'iconsax-react'
+import { useEffect, useState } from 'react'
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import { InfoCircle } from 'iconsax-react'
-import { type AboutProduct } from './type'
-import useProductData from '@/hooks/useProductData'
+import { SuggestedInstanceProps } from '../type'
 
 export default function AboutProduct() {
     const { seller, product, suggestedInstance } = useProductData()
 
-    const features = seller ?? suggestedInstance
+    const [features, setFeatures] = useState<SuggestedInstanceProps | null>(
+        null
+    )
+
+    useEffect(() => {
+        if (seller || suggestedInstance) {
+            setFeatures(seller ?? suggestedInstance)
+        }
+    }, [seller, suggestedInstance])
 
     return (
         <div>
@@ -33,11 +43,15 @@ export default function AboutProduct() {
                         Description
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
-                        <div
-                            dangerouslySetInnerHTML={{
-                                __html: product?.description?.html,
-                            }}
-                        />
+                        {product?.description?.html ? (
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: product.description.html,
+                                }}
+                            />
+                        ) : (
+                            <p>No description available.</p>
+                        )}
                     </AccordionContent>
                 </AccordionItem>
 
@@ -46,21 +60,27 @@ export default function AboutProduct() {
                         Specification
                     </AccordionTrigger>
                     <AccordionContent aria-label="Specification">
-                        <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                            {features?.fieldsValue?.map(
-                                ({ id, value, field }) => (
-                                    <li
-                                        className="capitalize"
-                                        key={`specification-item-${id}`}
-                                    >
-                                        <span className="font-semibold">
-                                            {field.name}:
-                                        </span>
-                                        <span className="ms-1">{value}</span>
-                                    </li>
-                                )
-                            )}
-                        </ul>
+                        {features?.fieldsValue?.length ? (
+                            <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
+                                {features.fieldsValue.map(
+                                    ({ id, value, field }) => (
+                                        <li
+                                            className="capitalize"
+                                            key={`specification-item-${id}`}
+                                        >
+                                            <span className="font-semibold">
+                                                {field.name}:
+                                            </span>
+                                            <span className="ms-1">
+                                                {value}
+                                            </span>
+                                        </li>
+                                    )
+                                )}
+                            </ul>
+                        ) : (
+                            <p>No specifications available.</p>
+                        )}
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>

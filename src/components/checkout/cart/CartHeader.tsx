@@ -67,7 +67,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
                         <NavigationMenuContent>
                             <div className="w-[430px]">
-                                <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
+                                <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-base-white">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
@@ -236,7 +236,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                         </span>
                                     </div>
                                     <Link href={'/cart'}>
-                                        <Button className="w-[160px] rounded-[12px] border-[#3570db] bg-[#3570db] px-3 py-5 text-base font-semibold text-[#fff]">
+                                        <Button className="w-[160px] rounded-[12px] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                             Checkout
                                         </Button>
                                     </Link>

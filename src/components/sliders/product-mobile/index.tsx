@@ -51,8 +51,8 @@ export default function SliderProductMobile() {
                 className="bottom-3 start-4"
             />
 
-            <ButtonChangeModel className="absolute start-4 top-4 z-10" />
-            <Button3dImage className="absolute end-4 top-4 z-10" />
+            <ButtonChangeModel className="absolute start-4 top-4 z-10 opacity-30" />
+            <Button3dImage className="absolute end-4 top-4 z-10 opacity-30" />
         </div>
     )
 }

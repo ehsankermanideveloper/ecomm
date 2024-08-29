@@ -41,8 +41,9 @@ export default function CarouselSomeProducts() {
                 <Banner
                     image="/images/landing/banner-3.png"
                     title-content="Explore world of technology"
-                    classTitle="w-[12ch] text-xl"
-                    url=""
+                    classTitle="w-[12ch] text-xl text-base-white"
+                    classBtn="text-base-white"
+                    url="/search?q=test"
                 />
             </div>
         </ContainerPrimary>

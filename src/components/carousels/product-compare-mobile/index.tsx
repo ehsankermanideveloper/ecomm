@@ -100,7 +100,7 @@ export default function CarouselProductCompareMobile() {
 
                                     <Link
                                         href={''}
-                                        className="mt-auto flex h-9 w-20 items-center justify-center rounded-lg bg-[#3570DB] font-semibold text-white"
+                                        className="mt-auto flex h-9 w-20 items-center justify-center rounded-lg bg-primary-600 font-semibold text-white"
                                     >
                                         Buy
                                     </Link>

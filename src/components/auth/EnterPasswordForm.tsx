@@ -57,7 +57,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         >
             <span className="text-3xl font-bold">Enter your Password</span>
             <span
-                className="flex cursor-pointer flex-row justify-start gap-1 text-[#3570DB] underline"
+                className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
                 onClick={() =>
                     setParam([{ name: 'form', value: FormType.getUserName }])
                 }
@@ -99,7 +99,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-12 w-full rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 Sign
             </Button>

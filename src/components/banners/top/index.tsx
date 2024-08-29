@@ -8,14 +8,16 @@ export default function BannersTop() {
             <Banner
                 image="/images/landing/banner-2.png"
                 title-content="Kids Care Products"
-                url="#"
-                classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto"
+                url="/search?q=test"
+                classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
+                classBtn="text-base-white"
             />
             <Banner
                 image="/images/landing/banner-1.png"
                 title-content="Be a Beauty glow-getter"
-                url="#"
-                classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto"
+                url="/search?q=test"
+                classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
+                classBtn="text-base-white"
             />
         </ContainerPrimary>
     )

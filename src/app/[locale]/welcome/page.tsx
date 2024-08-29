@@ -28,14 +28,14 @@ export default function Welcome({ params: { locale } }: Props) {
                         {t('description')}
                     </p>
                     <Link href={`/`}>
-                        <Button className="float-right h-12 w-full rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
+                        <Button className="float-right h-12 w-full rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                             Back to E-Comme
                         </Button>
                     </Link>
                     <Link href={'/dashboard/profile'}>
-                    <span className="mx-auto cursor-pointer text-[#3570DB]">
-                        Completion of specifications
-                    </span>
+                        <span className="mx-auto cursor-pointer text-[#3570DB]">
+                            Completion of specifications
+                        </span>
                     </Link>
                 </section>
             </div>

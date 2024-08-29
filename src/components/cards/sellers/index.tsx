@@ -4,11 +4,11 @@ import React from 'react'
 import ButtonAddToCart from '../../buttons/addToCart'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import SendSeller from '../../icons/sendSeller'
-import { Seller } from './type'
 import { InstancesProps } from '@/components/product/type'
 
-export default function CardSeller(props: Seller & InstancesProps) {
-    const { name, price, quality, satisfaction, currency } = props
+export default function CardSeller(props: InstancesProps) {
+    const { name, price, store } = props
+
     const largeScreen = useLargeScreen()
 
     return (
@@ -17,11 +17,11 @@ export default function CardSeller(props: Seller & InstancesProps) {
                 <div className="flex w-80 gap-1">
                     <Shop size="24" color="#000" variant="Outline" />
                     <div>
-                        <p className="text-sm font-semibold">{name}</p>
+                        <p className="text-sm font-semibold">{store.name}</p>
                         <div className="flex items-center gap-2 text-xs">
                             <div className="flex gap-0.5">
                                 <span className="text-font-essential">
-                                    {satisfaction}%
+                                    100%
                                 </span>
                                 <span className="text-font-dark">
                                     Satisfaction
@@ -30,7 +30,7 @@ export default function CardSeller(props: Seller & InstancesProps) {
                             <div className="h-4 border-s border-border-dark" />
                             <div className="flex gap-0.5">
                                 <span className="text-font-essential">
-                                    {quality}
+                                    Excellent
                                 </span>
                                 <span className="text-font-dark">
                                     Performance
@@ -42,8 +42,7 @@ export default function CardSeller(props: Seller & InstancesProps) {
                 {largeScreen && (
                     <>
                         <div className="ms-auto w-48 text-lg font-bold">
-                            {currency}
-                            {price}
+                            ${price}
                         </div>
                         <ButtonAddToCart
                             className="h-10 w-48"
@@ -75,10 +74,7 @@ export default function CardSeller(props: Seller & InstancesProps) {
 
             {!largeScreen && (
                 <div className="flex items-center justify-between border-t pt-5">
-                    <div className="w-48 text-lg font-bold">
-                        {currency}
-                        {price}
-                    </div>
+                    <div className="w-48 text-lg font-bold">${price}</div>
                     <ButtonAddToCart
                         className="h-10 w-48"
                         productInstanceId=""

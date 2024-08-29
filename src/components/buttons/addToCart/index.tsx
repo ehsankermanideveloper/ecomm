@@ -21,7 +21,7 @@ export default function ButtonAddToCart({
             onClick={handleAddToCart}
             // activeModal="addToCart"
             className={cn(
-                'flex h-12 w-60 items-center justify-center rounded-xl bg-[#3570DB] text-lg font-semibold text-white',
+                'flex h-12 w-60 items-center justify-center rounded-xl bg-primary-600 text-lg font-semibold text-white',
                 className
             )}
             style={{ boxShadow: '0px 8px 40px 0px #10182833' }}

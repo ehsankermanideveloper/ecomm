@@ -24,7 +24,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                     trigger={
                         <Button
                             variant="outline"
-                            className="flex h-fit w-full flex-row gap-2 rounded-xl border-[1px] border-[#ACC6CD] bg-[#fff] text-base font-normal text-[#070707] shadow-xs"
+                            className="flex h-fit w-full flex-row gap-2 rounded-xl border-[1px] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
                         >
                             <span className="line-clamp-1 max-w-[70vw] lg:max-w-full">
                                 {cart?.address?.postalAddress ??
@@ -63,7 +63,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
 
                 <Modal2
                     trigger={
-                        <Button className="h-11 w-11 rounded-lg bg-[#F0F7FE] p-3 text-[#2B59C3]">
+                        <Button className="h-11 w-11 rounded-lg bg-primary-50 p-3 text-[#2B59C3]">
                             <Add size={20} />
                         </Button>
                     }

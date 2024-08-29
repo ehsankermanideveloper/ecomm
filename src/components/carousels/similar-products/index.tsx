@@ -1,14 +1,15 @@
 'use client'
 import React from 'react'
 import { SwiperSlide } from 'swiper/react'
-import data from './data'
-import Card from './card'
-import { useParams } from 'next/navigation'
+import dataFake from './data'
 import ContainerPrimary from '@/components/containers/primary'
 import Carousel from '@/components/carousels/carousel'
+import { type CardProduct as Product } from '@/components/cards/product/type'
+import CardProduct from '@/components/cards/product'
+import { Link } from '@/navigation'
 
-export default function CarouselSimilarProducts() {
-    const { locale } = useParams()
+export default function CarouselProducts(props: any) {
+    const data = props?.length ? props : dataFake
     return (
         <ContainerPrimary className="mt-10 lg:mt-20">
             <Carousel
@@ -27,9 +28,11 @@ export default function CarouselSimilarProducts() {
                     },
                 }}
             >
-                {data.map((item, index) => (
+                {data?.map((product: Product, index: number) => (
                     <SwiperSlide key={`similar-product-slide-${index}`}>
-                        <Card {...item} locale={locale} />
+                        <Link href={''}>
+                            <CardProduct {...product} />
+                        </Link>
                     </SwiperSlide>
                 ))}
             </Carousel>

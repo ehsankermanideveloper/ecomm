@@ -65,7 +65,7 @@ export default function OrderDetails() {
 
     return (
         <cardOrderContext.Provider value={valueContext}>
-            <div className="flex items-center border-b border-[#E7E7E7] pb-4">
+            <div className="flex items-center border-b border-grayscale-100 pb-4">
                 <button
                     type="button"
                     className="flex items-center gap-2 text-2xl font-semibold text-[#252525]"
@@ -85,7 +85,7 @@ export default function OrderDetails() {
                 </div>
             </div>
 
-            <div className="flex items-center justify-between border-b border-[#E7E7E7] py-4 text-lg font-medium text-[#888888]">
+            <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
                 <p>If you wish, you can pay online</p>
 
                 <button
@@ -96,7 +96,7 @@ export default function OrderDetails() {
                 </button>
             </div>
 
-            <div className="flex items-center gap-6 border-b border-[#E7E7E7] py-4 text-lg font-medium text-[#888888]">
+            <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
                 <div>
                     <span>Date add: </span>
                     <span className="text-[#252525]">
@@ -116,7 +116,7 @@ export default function OrderDetails() {
                 </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#E7E7E7] py-4 text-lg font-medium text-[#888888]">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
                 <div>
                     <span>Receiver delivery: </span>
                     <span className="text-[#252525]">{address?.name}</span>
@@ -135,7 +135,7 @@ export default function OrderDetails() {
                 </div>
             </div>
 
-            <div className="flex items-center gap-6 border-b border-[#E7E7E7] py-4 text-lg font-medium text-[#888888]">
+            <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
                 <div>
                     <span>Price: </span>
                     <span className="text-[#252525]">

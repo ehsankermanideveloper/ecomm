@@ -113,7 +113,7 @@ export default function ProductReviews() {
                                         </div>
                                         <ButtonModal
                                             activeModal="write-review"
-                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white"
                                         >
                                             Write a review
                                         </ButtonModal>
@@ -128,7 +128,7 @@ export default function ProductReviews() {
                                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                                         <ButtonModal
                                             activeModal="write-review"
-                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-[#3570DB] bg-[#3570DB] text-white"
+                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white"
                                         >
                                             Write a review
                                         </ButtonModal>

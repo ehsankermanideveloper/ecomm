@@ -16,7 +16,9 @@ export default function HeaderOrderCard({
 }: Props) {
     const { slug, code } = useParams()
     return (
-        <div className={`flex flex-col gap-2 border-b border-[#E7E7E7] pb-4`}>
+        <div
+            className={`flex flex-col gap-2 border-b border-grayscale-100 pb-4`}
+        >
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                     {slug === 'current' && (

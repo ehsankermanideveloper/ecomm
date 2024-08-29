@@ -49,7 +49,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                         <ButtonModal
                             activeModal={`write-review`}
                             query={`?productInstanceId=${productInstanceId}`}
-                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary bg-primary text-white lg:ms-0"
+                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
                         >
                             Write a review
                         </ButtonModal>

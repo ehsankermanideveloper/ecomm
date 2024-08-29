@@ -175,7 +175,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </span>
             <Button
                 type="submit"
-                className="col-span-12 h-12 rounded-[12px] bg-[#3570DB] px-3 py-5 text-base font-semibold text-[#fff]"
+                className="col-span-12 h-12 rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
             >
                 Confirm Address
             </Button>

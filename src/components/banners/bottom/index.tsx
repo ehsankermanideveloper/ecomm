@@ -6,27 +6,30 @@ export default function BannersBottom() {
     return (
         <ContainerPrimary className="mt-10">
             <div
-                className="relative flex h-60 items-center justify-end overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
+                className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
                     backgroundImage: `url(/images/landing/banner-9.png)`,
                     backgroundPositionX: '30%',
                     backgroundPositionY: 'center',
                 }}
             >
-                <div className="relative flex flex-col items-center justify-center gap-4 lg:flex-row lg:p-5">
+                <div className="relative flex w-full flex-col gap-4 p-5 lg:flex-row lg:p-10">
                     <div className="flex w-48 flex-col gap-3 lg:w-[26.25rem] lg:gap-5">
-                        <p className="text-base font-black leading-tight text-black lg:text-[2rem]">
+                        <p className="text-base font-black leading-tight text-base-white lg:text-[2rem]">
                             Revitalize Your Routine: MegaSkincare Sale
                             Extravaganza
                         </p>
-                        <ButtonShop url="#" />
-                        <p className="hidden text-base font-medium text-[#666465] lg:block">
+                        <ButtonShop
+                            url="/search?q=test"
+                            className="text-base-white"
+                        />
+                        <p className="hidden text-base font-medium text-base-white lg:block">
                             Radiant Savings Await! Elevate Your Skincare
                             Routine. Exclusive Sale on Premium Products. Unlock
                             Your Natural Glow Today!
                         </p>
                     </div>
-                    <div className="relative h-auto w-36 lg:w-72">
+                    <div className="relative ms-auto h-auto w-36 lg:w-72">
                         <img src="/images/landing/banner-9-1.png" alt="" />
                     </div>
                 </div>

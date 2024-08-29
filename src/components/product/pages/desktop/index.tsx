@@ -2,27 +2,26 @@
 import CompareReviews from '@/components/compares/reviews'
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
-import Modal from '@/components/modals/modal'
 import ModalAddToCart from '@/components/modals/addTocart'
 import ModalCustomerImages from '@/components/modals/customer-images'
+import Modal from '@/components/modals/modal'
 import AboutProduct from '@/components/product/aboutProduct'
 import AllReviews from '@/components/product/allReviews'
 import CustomerRatings from '@/components/product/customerRatings'
 import FeatureCompareProducts from '@/components/product/features/compareProducts'
+import InformationProduct from '@/components/product/info'
 import FeatureInfoIsNotProduct from '@/components/product/info/isNotProduct'
 import FeatureInfoIsProduct from '@/components/product/info/isProduct'
-import InformationProduct from '@/components/product/info'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
 import useProductData from '@/hooks/useProductData'
+import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
 import { Profile2User, ShieldTick } from 'iconsax-react'
-import { default as sellers } from '../../sellers/data'
-import useReviewRating from '@/hooks/useReviewRating'
-import CarouselSimilarProducts from '../../../carousels/similar-products'
-import CarouselTrendingProducts from '../../../carousels/trending-products'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
+import CarouselProducts from '../../../carousels/similar-products'
+import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
 
 type Props = {
@@ -64,7 +63,7 @@ export default function ProductPage({}: Props) {
 
             {/* suggestion */}
             <ContainerPrimary>
-                <CarouselSimilarProducts />
+                <CarouselProducts />
 
                 <CarouselTrendingProducts />
             </ContainerPrimary>
@@ -86,7 +85,7 @@ export default function ProductPage({}: Props) {
                 </ContainerProduct>
 
                 <div className="relative hidden flex-1 px-5 lg:block">
-                    <div className="overflow-hidden rounded-xl bg-[#F0F7FE] py-3">
+                    <div className="overflow-hidden rounded-xl bg-primary-50 py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                             <ReviewCount rate={Number(avg)} number={total} />
 
@@ -134,9 +133,9 @@ export default function ProductPage({}: Props) {
                 </div>
             </ContainerPrimary>
 
-            <ContainerPrimary>
-                <CarouselSimilarProducts />
-                <CarouselSimilarProducts />
+            <ContainerPrimary className="opacity-30">
+                <CarouselProducts />
+                <CarouselProducts />
                 <div className="py-10" />
             </ContainerPrimary>
 

@@ -467,7 +467,10 @@ export function MegaMenu() {
                             'Baby',
                             'Technology',
                         ].map((item) => (
-                            <NavigationMenuItem key={item}>
+                            <NavigationMenuItem
+                                key={item}
+                                className="opacity-30"
+                            >
                                 <Link href="/" legacyBehavior passHref>
                                     <NavigationMenuLink
                                         className={cn(

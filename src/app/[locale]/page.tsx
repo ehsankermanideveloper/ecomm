@@ -9,16 +9,8 @@ import CarouselSparingSaving from '@/components/carousels/sparing-saving'
 import CarouselTrendingProducts from '@/components/carousels/trending-products'
 import Header from '@/components/headers/header'
 import SliderLanding from '@/components/sliders/landing'
-import { unstable_setRequestLocale } from 'next-intl/server'
 
-type Props = {
-    params: { locale: string }
-}
-
-export default function IndexPage({ params: { locale } }: Props) {
-    // Enable static rendering
-    unstable_setRequestLocale(locale)
-
+export default function IndexPage() {
     return (
         <>
             <Header mobile mobileMenu />

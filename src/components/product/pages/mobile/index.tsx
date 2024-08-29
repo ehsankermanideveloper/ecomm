@@ -7,7 +7,7 @@ import Breadcrumb from '../../../breadcrumb'
 import ButtonModal from '../../../buttons/modal'
 import CardProductReview from '../../../cards/product-review'
 import CarouselProductCompareMobile from '../../../carousels/product-compare-mobile'
-import CarouselSimilarProducts from '../../../carousels/similar-products'
+import CarouselProducts from '../../../carousels/similar-products'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
 import ModalAddToCart from '../../../modals/addTocart'
@@ -243,7 +243,7 @@ export default function ProductPageMobile() {
 
             {/* product similer */}
             <ContainerPrimary>
-                <CarouselSimilarProducts />
+                <CarouselProducts />
             </ContainerPrimary>
 
             <hr className="border-t-8" />
@@ -339,7 +339,7 @@ export default function ProductPageMobile() {
 
             {/* product similer */}
             <ContainerPrimary>
-                <CarouselSimilarProducts />
+                <CarouselProducts />
             </ContainerPrimary>
 
             <div className="mt-auto py-16">
@@ -356,7 +356,7 @@ export default function ProductPageMobile() {
 
                     <ButtonModal
                         activeModal="addToCart"
-                        className="flex h-12 w-48 items-center justify-center rounded-lg bg-[#3570DB] font-semibold text-white"
+                        className="flex h-12 w-48 items-center justify-center rounded-lg bg-primary-600 font-semibold text-white"
                     >
                         Add to cart
                     </ButtonModal>

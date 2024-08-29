@@ -128,7 +128,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
 
                                 <div className="flex flex-row items-center justify-between p-4">
-                                    <Button className="w-full rounded-[12px] border-[#3570db] bg-[#3570db] px-3 py-5 text-base font-semibold text-[#fff]">
+                                    <Button className="w-full rounded-[12px] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                         View All Favorites
                                     </Button>
                                 </div>

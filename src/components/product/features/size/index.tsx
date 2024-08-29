@@ -1,7 +1,7 @@
 'use client'
 
 import { Link } from '@/navigation'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { productCtx } from '../../context'
 
 type Props = {
@@ -16,7 +16,7 @@ type Props = {
 }
 
 export default function FeatureSize({ value, field, guide, fieldId }: Props) {
-    const { setFeatureID } = productCtx()
+    const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
     return (

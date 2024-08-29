@@ -11,7 +11,7 @@ import ButtonModal from '@/components/buttons/modal'
 export default function CarouselProductCustomerImages() {
     const { locale } = useParams()
     return (
-        <ContainerPrimary className="relative mt-10 lg:mt-20">
+        <ContainerPrimary className="relative mt-10 opacity-30 lg:mt-20">
             <Carousel
                 title="Customer images"
                 nextID="product-customer-images-nextID"
