@@ -13,20 +13,25 @@ import api from '@/lib/api'
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 export default async function IndexPage() {
-   const widgets =await api('/market/widgets')
+    const widgets = await api('/market/widgets')
 
-   
     return (
         <>
             <Header mobile mobileMenu />
             <SliderLanding />
             <BannersTop />
             <CarouselCategories />
-            <CarouselProducts title={widgets?.result[3]?.title} data={widgets?.result[3]?.data}/>
+            <CarouselProducts
+                title={widgets?.result[3]?.title}
+                data={widgets?.result[3]?.data}
+            />
             <CarouselSomeProducts />
             <CarouselTrendingProducts />
             <BannersMiddle />
-            <CarouselProducts title={widgets?.result[4]?.title} data={widgets?.result[4]?.data}/>
+            <CarouselProducts
+                title={widgets?.result[4]?.title}
+                data={widgets?.result[4]?.data}
+            />
             <BannersBottom />
             <CarouselCategoriesBottom />
             <CarouselSomeProducts />

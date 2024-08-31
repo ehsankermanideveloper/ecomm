@@ -22,7 +22,7 @@ export default function BannersBottom() {
                             Extravaganza
                         </p>
                         <ButtonShop
-                            url="/search?q=test"
+                            url="/search/ec-1725092749566-Pen-&-Fountain-pen"
                             className="text-base-white"
                         />
                         <p className="hidden text-base font-medium text-base-white lg:block">

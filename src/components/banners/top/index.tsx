@@ -9,14 +9,14 @@ export default function BannersTop() {
             <Banner
                 image="/images/landing/banner-2.png"
                 title-content="Kids Care Products"
-                url="/search?q=test"
+                url="/search/ec-1725102717982-Marker"
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
             />
             <Banner
                 image="/images/landing/banner-1.png"
                 title-content="Be a Beauty glow-getter"
-                url="/search?q=test"
+                url="/search/ec-1725102717982-Marker"
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
             />

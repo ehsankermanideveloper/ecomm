@@ -33,14 +33,14 @@ export default function CarouselCategories() {
                     const title = category?.name
 
                     return (
-                        <Link
-                            href={`/search/${slug}`}
-                            className="flex flex-col items-center gap-4"
-                        >
-                            <SwiperSlide key={slug}>
+                        <SwiperSlide key={slug}>
+                            <Link
+                                href={`/search/${slug}`}
+                                className="flex flex-col items-center gap-4"
+                            >
                                 <Card {...{ image, title }} />
-                            </SwiperSlide>
-                        </Link>
+                            </Link>
+                        </SwiperSlide>
                     )
                 })}
             </Carousel>
