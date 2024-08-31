@@ -31,7 +31,6 @@ const CheckoutForm = () => {
         setIsLoading(false)
 
         if (error) {
-            console.log(error.message)
             router.push('/checkout/payment-failure')
         } else if (paymentIntent && paymentIntent.status === 'succeeded') {
             router.push('/checkout/payment-success')

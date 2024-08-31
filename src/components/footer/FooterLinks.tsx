@@ -53,7 +53,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
         <div className="bg-[#f7f7f7] py-10">
             <ul className="m-auto flex w-full max-w-[1440px] flex-row justify-between">
                 <li>
-                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151] opacity-30">
                         <span className="text-base font-bold text-[#000]">
                             Categories
                         </span>
@@ -63,7 +63,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             const name = category?.name
                             return (
                                 <li key={id}>
-                                    <Link href={`/category/${slug}`}>
+                                    <Link href={`/search/${slug}`}>
                                         {name}
                                     </Link>
                                 </li>
@@ -72,7 +72,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     </ul>
                 </li>
                 {data?.map((item, index) => (
-                    <li key={index}>
+                    <li key={index} className='opacity-30'>
                         {Object.keys(item)?.map((category) => (
                             <ul
                                 key={category}

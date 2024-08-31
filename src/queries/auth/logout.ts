@@ -1,24 +1,13 @@
-const apiUrl = process.env.NEXT_PUBLIC_API_URL
+import api from "@/lib/api"
+
 
 type Props = {
     refreshToken: string
 }
 
-export const logoutUser = async (data: Props) => {
-    const response = await fetch(
-        `${apiUrl}/auth/logout?token=${data.refreshToken}`,
-        {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        }
-    )
+export const logoutUser = async ({refreshToken}: Props) => {
 
-    if (!response.ok) {
-        const errorData = await response.json()
-        throw new Error(errorData?.snackbar?.message || 'Get data failed')
-    }
-
-    return await response.json()
+    
+    
+    return refreshToken && await api(`/auth/logout?token=${refreshToken}`)
 }

@@ -20,8 +20,6 @@ export default function ListsDashboard() {
         setResult(data?.result)
     }, [data])
 
-    if (result) console.log(result)
-
     return (
         <div className="rounded-2xl bg-white p-6">
             <div className="flex items-center justify-between">

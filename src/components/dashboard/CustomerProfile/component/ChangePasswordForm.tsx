@@ -41,7 +41,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     }
 
     useEffect(() => {
-        console.log({ error, data })
 
         if (isSuccess && data?.success) {
             refetchUserData()

@@ -1,4 +1,3 @@
-'use client'
 import ListsDashboard from '@/components/dashboard/lists/dashboard'
 import OrderDashboard from '@/components/dashboard/order/dashboard'
 

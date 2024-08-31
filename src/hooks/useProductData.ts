@@ -26,7 +26,7 @@ export default function useProductData(): ReturnProps {
     const productInstanceId = slug[0]
 
     const { data } = useQuery({
-        queryKey: ['product-id-slug', productInstanceId, productInstanceSlug],
+        queryKey: ['/market/product/', productInstanceId, productInstanceSlug],
         queryFn: () => productSlugId(productInstanceId, productInstanceSlug),
     })
 

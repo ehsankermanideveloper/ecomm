@@ -23,12 +23,11 @@ import CarouselProductCustomerImages from '../../../carousels/product-customer-i
 import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import api from '@/lib/api'
+import { useQuery } from '@tanstack/react-query'
 
-type Props = {
-    id?: string
-    slug?: string
-}
+type Props = {}
 
 export default function ProductPage({}: Props) {
     const { product, seller, attributes, suggestedInstance } = useProductData()
@@ -38,15 +37,28 @@ export default function ProductPage({}: Props) {
     const title = seller?.title ?? suggestedInstance?.title
     const name = seller?.store?.name ?? suggestedInstance?.store.name
 
-    const galleries = product?.galleries
     const productInstanceId = seller?.id ?? suggestedInstance?.id
 
     const colors = attributes?.filter(
         (v) => v.field.fieldName === 'color-options'
     )[0]
 
+    const [relatedProduct, setRelatedProduct] = useState()
 
-    const [relatedProduct,setRelatedProduct] = useState()
+    const { data } = useQuery({
+        queryKey: [
+            '/market/related-products/by-category/',
+            product?.category?.slug,
+        ],
+        queryFn: async () =>
+            await api(
+                `/market/related-products/by-category/${product?.category?.slug}`
+            ),
+    })
+
+    useEffect(() => {
+        setRelatedProduct(data?.result)
+    }, [data])
 
     return (
         <>
@@ -67,7 +79,10 @@ export default function ProductPage({}: Props) {
 
             {/* suggestion */}
             <ContainerPrimary>
-                <CarouselProducts title='Related products' subTitle="Based on what customers bought"/>
+                <CarouselProducts
+                    title="Related products"
+                    data={relatedProduct ? relatedProduct : []}
+                />
 
                 <CarouselTrendingProducts />
             </ContainerPrimary>
@@ -138,8 +153,8 @@ export default function ProductPage({}: Props) {
             </ContainerPrimary>
 
             <ContainerPrimary className="opacity-30">
-                <CarouselProducts title='Similar items you might like' />
-                <CarouselProducts title='Recently viewed items' />
+                <CarouselProducts title="Similar items you might like" />
+                <CarouselProducts title="Recently viewed items" />
                 <div className="py-10" />
             </ContainerPrimary>
 

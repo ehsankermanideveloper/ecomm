@@ -7,24 +7,43 @@ import Carousel from '@/components/carousels/carousel'
 import CardProduct from '@/components/cards/product'
 import { Link } from '@/navigation'
 
-type Props = {
-    title:string
-    subTitle?:string
-    data?:any
+type Product = {
+    productId: string
+    slug: string
+    gallery: { url: string }[]
+    colorOptions?: string[]
+    title: string
+    currency?: string
+    price: number
+    discount?: number
+    review?: number
 }
 
-export default function CarouselProducts({title,subTitle,data}: Props) {
+type Props = {
+    title: string
+    subTitle?: string
+    data?: Product[]
+}
+
+export default function CarouselProducts({ title, subTitle, data }: Props) {
     const dataCarousel = data?.length ? data : dataFake
 
-    const name = (title??'carousel').toLocaleLowerCase().split(' ').join('-')
+    // Utility function to generate IDs
+    const generateId = (base: string) =>
+        base.toLocaleLowerCase().split(' ').join('-')
+
+    // Define navigation IDs based on title
+    const name = generateId(title ?? 'carousel')
+    const nextID = `${name}-nextId`
+    const prevID = `${name}-prevId`
+
     return (
         <ContainerPrimary className="mt-10 lg:mt-20">
             <Carousel
                 title={title}
                 subTitle={subTitle}
-                nextID={`${name}-nextId`}
-                prevID={`${name}-prevId`}
-                
+                nextID={nextID}
+                prevID={prevID}
                 responsive={{
                     320: {
                         slidesPerView: 1.8,
@@ -36,18 +55,27 @@ export default function CarouselProducts({title,subTitle,data}: Props) {
                     },
                 }}
             >
-                {dataCarousel?.map((product) => {
-                    const id = product?.id
-                    const slug = product?.slug
-
-                    return (
-                        <SwiperSlide key={id}>
-                            <Link href={slug??''}>
-                                <CardProduct {...product} />
-                            </Link>
-                        </SwiperSlide>
-                    )
-                })}
+                {dataCarousel.map((product) => (
+                    <SwiperSlide key={product.productId}>
+                        <Link
+                            href={`/product/${product.productId}/${product.slug}`}
+                        >
+                            <CardProduct
+                                image={
+                                    product.gallery
+                                        ? product.gallery[0]?.url
+                                        : ''
+                                }
+                                colors={product.colorOptions}
+                                title={product.title}
+                                currency={product.currency ?? '$'}
+                                price={product.price}
+                                discount={product.discount}
+                                review={product.review}
+                            />
+                        </Link>
+                    </SwiperSlide>
+                ))}
             </Carousel>
         </ContainerPrimary>
     )

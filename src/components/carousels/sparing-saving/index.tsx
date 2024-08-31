@@ -13,6 +13,8 @@ export default function CarouselSparingSaving() {
     const title = products?.title
     const id = title?.split(' ').join('-')
 
+
+
     return (
         <ContainerPrimary className="mt-10 lg:mt-20">
             <Carousel
@@ -41,6 +43,8 @@ export default function CarouselSparingSaving() {
                     const price = product?.price
                     const discount = product?.discount
                     const review = product?.review
+
+                    
                     return (
                         <SwiperSlide key={id}>
                             <Link href={`/product/${id}/${slug}`}>

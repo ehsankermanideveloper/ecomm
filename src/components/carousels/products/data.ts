@@ -3,7 +3,7 @@ import { CardProduct } from '@/components/cards/product/type'
 export default [
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-1.png',
+        gallery: [{ url: '/images/landing/saving-1.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -15,7 +15,7 @@ export default [
     },
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-2.png',
+        gallery: [{ url: '/images/landing/saving-2.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -26,7 +26,7 @@ export default [
     },
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-3.png',
+        gallery: [{ url: '/images/landing/saving-3.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -38,7 +38,7 @@ export default [
     },
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-4.png',
+        gallery: [{ url: '/images/landing/saving-4.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -49,7 +49,7 @@ export default [
     },
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-2.png',
+        gallery: [{ url: '/images/landing/saving-2.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -60,7 +60,7 @@ export default [
     },
     {
         title: 'Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone',
-        image: '/images/landing/saving-1.png',
+        gallery: [{ url: '/images/landing/saving-1.png' }],
         review: {
             avg: 4.9,
             count: 100,
@@ -69,4 +69,4 @@ export default [
         currency: '$',
         colors: ['#FFD78A', '#292D32', '#D9D9D9'],
     },
-] satisfies CardProduct[]
+]

@@ -59,8 +59,8 @@ export const logout = createAsyncThunk(
     'auth/logout',
     async (_, { dispatch }) => {
         const { refreshToken } = await getSession()
-        await logoutUser({ refreshToken })
-        await clearSession()
+         logoutUser({ refreshToken })
+         clearSession()
         dispatch(clearAuth())
     }
 )
@@ -69,7 +69,6 @@ export const refreshToken = createAsyncThunk(
     'auth/refreshToken',
     async (_, { dispatch }) => {
         const { refreshToken } = await getSession()
-        console.log(refreshToken)
         if (!refreshToken) {
             dispatch(logout())
             throw new Error('No refresh token available')
@@ -78,7 +77,6 @@ export const refreshToken = createAsyncThunk(
         const response = await refreshTokenApi({ token: refreshToken })
         if (response.result.accessToken) {
             const token = response.result
-            console.log({ token })
             setSession(token)
             return token.accessToken
         } else {

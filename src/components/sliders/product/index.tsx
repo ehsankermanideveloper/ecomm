@@ -72,7 +72,7 @@ export default function SliderProduct() {
                     {/* change model button */}
                     <button
                         type="button"
-                        className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black shadow"
+                        className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black opacity-30 shadow"
                     >
                         <ProfileAdd
                             size={largeScreen ? 24 : 16}
@@ -86,7 +86,7 @@ export default function SliderProduct() {
                     {/* 3D button */}
                     <button
                         type="button"
-                        className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black shadow"
+                        className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black opacity-30 shadow"
                     >
                         <I3DCubeScan size="24" variant="Outline" />
                     </button>

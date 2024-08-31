@@ -44,7 +44,6 @@ const SelectTimes: FC<SelectTimesProps> = ({}) => {
     const selected = cart?.scheduleDate ?? ''
 
     useEffect(() => {
-        console.log(cart)
         if (cart?.shipmentMethodId) getDeliveryDates(cart?.shipmentMethodId)
     }, [cart?.shipmentMethodId])
 

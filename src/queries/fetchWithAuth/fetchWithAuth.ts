@@ -28,7 +28,6 @@ async function fetchWithAuth(
     if (response.status === 401) {
         // Refresh token if the response is unauthorized
         const resultAction = await store.dispatch(refreshToken())
-        console.log({ resultAction, refreshToken })
 
         if (refreshToken.fulfilled.match(resultAction)) {
             const newAccessToken = resultAction.payload

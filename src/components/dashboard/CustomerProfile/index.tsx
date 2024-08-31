@@ -14,7 +14,6 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const { userData } = useUserData()
 
     useEffect(() => {
-        console.log('userData updated:', userData)
     }, [userData])
 
     return (

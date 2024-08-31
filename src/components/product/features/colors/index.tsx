@@ -17,7 +17,9 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
     const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
-    return (
+    
+
+    return value !==null && (
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>

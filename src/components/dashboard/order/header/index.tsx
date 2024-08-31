@@ -64,6 +64,14 @@ export default function OrderHeader() {
                             )
                     )}
                 </div>
+                {current === 0 && (
+                    <div className="flex flex-1 items-center justify-center lg:px-64">
+                        <img
+                            src="/images/dashboard/placeholder-order.svg"
+                            className="w-full"
+                        />
+                    </div>
+                )}
             </>
         )
     )

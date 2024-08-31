@@ -6,6 +6,7 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import { TruckFast } from 'iconsax-react'
 import React from 'react'
 import { type CardProduct } from './type'
+import TruncateText from '@/components/truncateText'
 
 export default function CardProduct({
     image,
@@ -17,8 +18,9 @@ export default function CardProduct({
     review,
 }: CardProduct) {
     const priceOnly = price?.min === price?.max
+
     return (
-        <div className="flex w-full flex-col gap-3">
+        <div className="flex h-full w-full flex-col gap-3">
             <div className="relative overflow-hidden rounded-2xl">
                 <Image
                     src={image}
@@ -57,18 +59,20 @@ export default function CardProduct({
             </div>
 
             <p className="text-xs font-medium text-[#666465] lg:text-lg">
-                {title}
+                <TruncateText text={title} maxLength={50} />
             </p>
 
-            <ReviewCount number={review?.count} rate={review?.avg} />
+            <div className="mt-auto">
+                <ReviewCount number={review?.count} rate={review?.avg} />
 
-            <div className="flex items-center gap-5">
-                <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
-                    <TruckFast size={18} />
-                    Free Shipping
+                <div className="flex items-center gap-5">
+                    <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
+                        <TruckFast size={18} />
+                        Free Shipping
+                    </div>
+
+                    {discount && <BadgeOffer discount={discount} />}
                 </div>
-
-                {discount && <BadgeOffer discount={discount} />}
             </div>
         </div>
     )
