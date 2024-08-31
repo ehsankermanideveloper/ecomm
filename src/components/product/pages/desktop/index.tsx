@@ -20,9 +20,10 @@ import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
 import { Profile2User, ShieldTick } from 'iconsax-react'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
-import CarouselProducts from '../../../carousels/similar-products'
+import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
+import { useState } from 'react'
 
 type Props = {
     id?: string
@@ -44,6 +45,9 @@ export default function ProductPage({}: Props) {
         (v) => v.field.fieldName === 'color-options'
     )[0]
 
+
+    const [relatedProduct,setRelatedProduct] = useState()
+
     return (
         <>
             {/* information */}
@@ -63,7 +67,7 @@ export default function ProductPage({}: Props) {
 
             {/* suggestion */}
             <ContainerPrimary>
-                <CarouselProducts />
+                <CarouselProducts title='Related products' subTitle="Based on what customers bought"/>
 
                 <CarouselTrendingProducts />
             </ContainerPrimary>
@@ -134,8 +138,8 @@ export default function ProductPage({}: Props) {
             </ContainerPrimary>
 
             <ContainerPrimary className="opacity-30">
-                <CarouselProducts />
-                <CarouselProducts />
+                <CarouselProducts title='Similar items you might like' />
+                <CarouselProducts title='Recently viewed items' />
                 <div className="py-10" />
             </ContainerPrimary>
 

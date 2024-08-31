@@ -1,7 +1,7 @@
 'use client'
 import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import Card from '@/components/carousels/similar-products/card'
+import Card from '@/components/carousels/products/card'
 import data from '../../data'
 
 const dataCompare = [
@@ -130,7 +130,7 @@ export default function FeatureCompareProducts() {
                                     >
                                         <div className="flex h-full flex-col">
                                             <Card
-                                                {...data[index]}
+                                                {...item}
                                                 locale={'en'}
                                                 className="h-auto px-2.5"
                                             />

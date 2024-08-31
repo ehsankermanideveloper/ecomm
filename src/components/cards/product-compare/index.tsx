@@ -6,6 +6,7 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
+import Image from '@/components/image'
 
 export default function CardProductCompare(props: CardProductCompare) {
     const {
@@ -27,13 +28,13 @@ export default function CardProductCompare(props: CardProductCompare) {
 
     return (
         <div className={cn('relative h-full', className)}>
-            <ButtonFavorite place="card" {...{ favorite }} />
+            {/* <ButtonFavorite place="card" {...{ favorite }} /> */}
 
             <Link
                 href={`/product/${id}/${title}`}
                 className="relative flex-1 overflow-hidden rounded-2xl"
             >
-                <img src={image} alt="" className="aspect-square w-full" />
+                <Image width={360} height={360} src={image} alt="" className="aspect-square w-full" />
 
                 <ColorBullets colors={colors} />
             </Link>
@@ -73,7 +74,7 @@ export default function CardProductCompare(props: CardProductCompare) {
                 <div className="flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size={18} />
-                        {shipping}
+                        Shipping free
                     </div>
                     {discount && <BadgeOffer discount={discount} />}
                 </div>

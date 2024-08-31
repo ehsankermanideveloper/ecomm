@@ -7,7 +7,7 @@ import Breadcrumb from '../../../breadcrumb'
 import ButtonModal from '../../../buttons/modal'
 import CardProductReview from '../../../cards/product-review'
 import CarouselProductCompareMobile from '../../../carousels/product-compare-mobile'
-import CarouselProducts from '../../../carousels/similar-products'
+import CarouselProducts from '../../../carousels/products'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
 import ModalAddToCart from '../../../modals/addTocart'
@@ -243,7 +243,7 @@ export default function ProductPageMobile() {
 
             {/* product similer */}
             <ContainerPrimary>
-                <CarouselProducts />
+                <CarouselProducts title='Product simpler' />
             </ContainerPrimary>
 
             <hr className="border-t-8" />
@@ -339,7 +339,7 @@ export default function ProductPageMobile() {
 
             {/* product similer */}
             <ContainerPrimary>
-                <CarouselProducts />
+                <CarouselProducts title='Product smiler' />
             </ContainerPrimary>
 
             <div className="mt-auto py-16">

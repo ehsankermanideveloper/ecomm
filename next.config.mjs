@@ -10,21 +10,13 @@ const withPWAConfig = withPWA({
     skipWaiting: true,
 })
 
+
+const sites = process.env.NEXT_PUBLIC_CONFIG_IMAGE_URL
+const domains = sites?sites.split(','):[]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: {
-        remotePatterns: [
-            {
-                hostname: 'ecomm-api.liara.run',
-            },
-            {
-                hostname: 'example.com',
-            },
-            {
-                hostname: 'www.pngmart.com',
-            },
-        ],
-    },
+    images: {domains},
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))
