@@ -1,4 +1,5 @@
 import Image from '@/components/image'
+import TruncateText from '@/components/truncateText'
 import React from 'react'
 
 type Props = {
@@ -19,8 +20,10 @@ export default function Card({ image, title }: Props) {
                 />
             </div>
             <p className="w-[10ch] text-center text-sm font-medium text-black lg:text-lg">
-                {title}
+                <TruncateText text={title} maxLength={20} />
             </p>
         </>
     )
 }
+
+
