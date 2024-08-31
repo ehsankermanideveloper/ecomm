@@ -1,5 +1,5 @@
 const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL || 'https://ecomm-api.liara.run/api/v1'
+    process.env.NEXT_PUBLIC_API_URL 
 
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import store from '@/redux/store'

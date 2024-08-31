@@ -32,7 +32,7 @@ export default function AppProviders({ children }: Props) {
     const queryClient = new QueryClient({
         defaultOptions: {
             queries: {
-                refetchOnWindowFocus: true,
+                // refetchOnWindowFocus: true,
                 // refetchInterval: 5000,
                 // staleTime: 60000,
             },

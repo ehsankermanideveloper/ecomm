@@ -1,5 +1,4 @@
-const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL || 'https://ecomm-api.liara.run/api/v1'
+const baseUrl = process.env.NEXT_PUBLIC_API_URL 
 
 export default async (
     url: string | URL | globalThis.Request,

@@ -7,6 +7,9 @@ import { useAppSelector } from '@/redux/store'
 export default function Authorization({ children }: Children) {
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
+
+
+    
     const status = userData?.status
     if (status === 'loading')
         return (
@@ -16,6 +19,8 @@ export default function Authorization({ children }: Children) {
         )
 
     if (status === 'failed') redirect('/auth')
+
+    if(user == null) redirect('/auth')
 
     // if (status === 'succeeded') return children
 

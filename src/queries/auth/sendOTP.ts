@@ -1,5 +1,5 @@
 
-const apiUrl = process.env.NEXT_PUBLIC_BASE_URL
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 type Props = {
     emailOrPhoneNumber: string
