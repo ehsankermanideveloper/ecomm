@@ -4,6 +4,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import useWidgets from '@/queries/widgets/useWidgets'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
+import { Link } from '@/navigation'
 
 export default function CarouselCategories() {
     const { result } = useWidgets()
@@ -22,7 +23,7 @@ export default function CarouselCategories() {
                     },
                     1000: {
                         slidesPerView: 7.5,
-                        spaceBetween: 32,
+                        spaceBetween: 20,
                     },
                 }}
             >
@@ -32,9 +33,14 @@ export default function CarouselCategories() {
                     const title = category?.name
 
                     return (
-                        <SwiperSlide key={slug}>
-                            <Card {...{ slug, image, title }} />
-                        </SwiperSlide>
+                        <Link
+                            href={`/search/${slug}`}
+                            className="flex flex-col items-center gap-4"
+                        >
+                            <SwiperSlide key={slug}>
+                                <Card {...{ image, title }} />
+                            </SwiperSlide>
+                        </Link>
                     )
                 })}
             </Carousel>

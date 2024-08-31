@@ -11,7 +11,7 @@ export default function useWidgets() {
     const { data, error } = useQuery({
         queryKey: ['widgets'],
         queryFn: async () => await api('/market/widgets'),
-        initialData
+        // initialData
     })
 
     useEffect(() => {
