@@ -33,8 +33,10 @@ export default function CardProduct({
             <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
                 {priceOnly ? (
                     <div className="flex items-start gap-2">
-                        <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
-                            NOW {currency}
+                        <p
+                            className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
+                        >
+                            {discount && 'NOW'} {currency}
                             {price?.min}
                         </p>
                         {discount && (

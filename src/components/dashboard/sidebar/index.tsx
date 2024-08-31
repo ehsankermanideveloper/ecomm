@@ -60,7 +60,7 @@ export default function DashboardSidebar() {
                     <li>
                         <Link
                             href={link ?? ''}
-                            className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-primary text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
+                            className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
                         >
                             {icon}
                             {name}

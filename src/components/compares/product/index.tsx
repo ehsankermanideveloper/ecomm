@@ -52,7 +52,7 @@ export default function FeatureCompareProducts() {
                                     >
                                         <div className="flex h-full flex-col">
                                             <CardProductCompare
-                                                {...data[index]}
+                                                {...item}
                                                 className="h-auto px-2.5"
                                             />
 

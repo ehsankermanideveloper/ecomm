@@ -58,9 +58,9 @@ export const getUser = createAsyncThunk(
 export const logout = createAsyncThunk(
     'auth/logout',
     async (_, { dispatch }) => {
-        const token = getSession()
-        await logoutUser({ refreshToken: (await token).refreshToken })
-        clearSession()
+        const { refreshToken } = await getSession()
+        await logoutUser({ refreshToken })
+        await clearSession()
         dispatch(clearAuth())
     }
 )

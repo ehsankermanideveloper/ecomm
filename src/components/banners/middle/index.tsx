@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react'
 import ContainerPrimary from '../../containers/primary'
 import Banner from '../banner'

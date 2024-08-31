@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { productCtx } from '../../context'
 type Props = {
     fieldId: string
@@ -22,7 +22,7 @@ export default function FeatureGroupSize({
     fieldId,
     optionId,
 }: Props) {
-    const { setFeatureID } = productCtx()
+    const { setFeatureID } = useContext(productCtx)
 
     const [size, setSize] = useState(0)
 

@@ -27,7 +27,8 @@ export default function ButtonFavorite({
     const router = useRouter()
     const pathname = usePathname()
     const queryClient = useQueryClient()
-    const { user } = useAppSelector(selectAuth)
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
     const [status, setStatus] = useState(false)
 
     // Make sure you are getting the user from the state

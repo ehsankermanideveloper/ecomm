@@ -10,7 +10,8 @@ import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
-    const { user } = useAppSelector(selectAuth)
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
 
     const [selected, setSelected] = useState('Home')
 
