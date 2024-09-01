@@ -157,9 +157,11 @@ export default function useFilterQuery() {
             newBrands: brands,
         })
 
-        router.push(
-            `${pathname}?${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
-        )
+        const url = `${pathname}?${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
+
+        if (typeof window !== undefined) window.history.pushState(null, '', url)
+
+        // router.push(url)
     }
 
     const clearAttributeFilter = (attribute: AttributeProps) => {

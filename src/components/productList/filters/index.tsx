@@ -1,14 +1,12 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
-import { Fragment, useEffect, type FC } from 'react'
+import { Fragment, type FC } from 'react'
 import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
 import { Filters, PriceRange } from './types'
-import useUrl from '@/hooks/useUrl'
-import { useParams } from 'next/navigation'
 
 interface FilterSidebarProps {
     filters: Filters
