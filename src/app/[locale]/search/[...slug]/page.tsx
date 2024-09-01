@@ -27,7 +27,7 @@ export default async function ProductListPage({
     return (
         <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
             <Header mobile />
-            <Breadcrumb className="mt-5 hidden lg:flex " data={breadcrumbData} />
+            <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <TopCarousel className="hidden lg:inline" items={topCarouselData} />
             <ProductsList slug={slug} description="" title="" />

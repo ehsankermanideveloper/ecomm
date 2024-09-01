@@ -53,8 +53,8 @@ export default function ProductReviews() {
     })
 
     const countCustomerImages = largeScreen ? 8 : 4
-    const avg = rating?.result.avg
-    const total = rating?.result.total
+    const avg = rating?.result?.avg
+    const total = rating?.result?.total
     return (
         <>
             <ContainerPrimary>
@@ -86,8 +86,8 @@ export default function ProductReviews() {
                                 {largeScreen ? (
                                     <>
                                         <p className="text-2xl font-bold lg:text-[4rem] lg:leading-tight">
-                                            {rating?.result.avg.toFixed(1)} out
-                                            of 5
+                                            {rating?.result?.avg?.toFixed(1)}{' '}
+                                            out of 5
                                         </p>
 
                                         <ReviewCount
@@ -144,7 +144,7 @@ export default function ProductReviews() {
                 <hr className="lg:border-1 my-5 border-0 lg:my-10" />
             </ContainerPrimary>
 
-            <ContainerPrimary>
+            <ContainerPrimary className="opacity-30">
                 <div className="mb-4 flex items-center justify-between text-lg lg:text-2xl">
                     <p className="font-bold">Customer images</p>
 
@@ -198,11 +198,11 @@ export default function ProductReviews() {
             </ContainerPrimary>
 
             <ContainerPrimary className="my-10 pb-10 lg:p-0">
-                <p className="text-xl font-bold text-black lg:text-2xl">
+                <p className="text-xl font-bold text-black opacity-30 lg:text-2xl">
                     FrequentMentions
                 </p>
 
-                <div className="mt-2 flex items-center gap-2 overflow-x-auto lg:mt-5">
+                <div className="mt-2 flex items-center gap-2 overflow-x-auto opacity-30 lg:mt-5">
                     {dataTags.map((item, index) => (
                         <button
                             type="button"
@@ -215,7 +215,9 @@ export default function ProductReviews() {
                 </div>
 
                 <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-center">
-                    <p className="text-xl font-bold text-black">351 Reviews</p>
+                    <p className="text-xl font-bold text-black">
+                        {total ?? 0} Reviews
+                    </p>
 
                     <div className="ms-auto flex gap-5 lg:gap-10">
                         <section className="flex items-center gap-2">
@@ -263,7 +265,7 @@ export default function ProductReviews() {
                 </div>
 
                 <div className="mt-5 columns-1 gap-5 space-y-5 lg:columns-3">
-                    {dataAllReviews?.result.map((item, index) => (
+                    {dataAllReviews?.result?.map((item, index) => (
                         <CardProductReview
                             key={`product-all-review-${index}`}
                             {...item}

@@ -121,11 +121,11 @@ export default function InformationProduct() {
 
             <Banner
                 image="/images/product/banner.png"
-                url="/search?q=test"
-                title-content="Choose your style"
+                url="/search/ec-1725005389608-Philosophy-and-Psychology-Books"
+                title-content="Philosophy and Psychology Books"
                 className="h-auto"
                 classImage="h-auto"
-                classContent="text-base-white"
+                classContent="text-base-white w-[25ch]"
             />
         </div>
     )

@@ -22,7 +22,7 @@ export default function DashboardSidebar() {
                 <div className="flex items-center gap-2">
                     <Image
                         src={
-                            user?.user.avatarUrl ?? '/images/dashboard/user.png'
+                            user?.user.avatarUrl ?? '/images/dashboard/user.jpg'
                         }
                         alt={''}
                         width={48}
@@ -38,7 +38,7 @@ export default function DashboardSidebar() {
                         </span>
                     </div>
 
-                    <Link href={'/dashboard'} className="ms-auto">
+                    <Link href={'/dashboard/profile'} className="ms-auto">
                         <Edit size={24} color="#3D3D3D" />
                     </Link>
                 </div>
@@ -56,8 +56,15 @@ export default function DashboardSidebar() {
             {/* menu dashboard */}
             <ul className="mt-8 flex flex-col gap-2">
                 {/* menuData import from ./data */}
-                {menuData?.map(({ icon, name, link }) => (
-                    <li>
+                {menuData?.map(({ icon, name, link }, index) => (
+                    <li
+                        className={
+                            index !== 0 &&
+                            index !== 1 &&
+                            index !== 2 &&
+                            'opacity-30'
+                        }
+                    >
                         <Link
                             href={link ?? ''}
                             className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}

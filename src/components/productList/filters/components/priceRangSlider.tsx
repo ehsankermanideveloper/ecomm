@@ -1,5 +1,5 @@
 import RangeSlider from '@/components/rangeSlider.tsx'
-import { useRef, useCallback } from 'react'
+import { useCallback, useRef } from 'react'
 
 import type { FC } from 'react'
 import { PriceRange } from '../types'

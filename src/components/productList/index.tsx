@@ -2,7 +2,7 @@
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { useGetProductList } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
-import { useEffect, type FC } from 'react'
+import { useEffect, useRef, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
@@ -40,6 +40,8 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const { data, refetch, fetchNextPage } = useGetProductList({ query, slug })
 
+    const scrollRef = useRef(null)
+
     useEffect(() => {
         refetch()
     }, [query])
@@ -47,8 +49,12 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     const filters = data?.pages[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
 
+    useEffect(() => {
+        console.log(scrollRef.current)
+    }, [scrollRef])
+
     return (
-        <div className="grid w-full grid-cols-12 gap-6">
+        <div className="grid w-full grid-cols-12 gap-6" ref={scrollRef}>
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                 <MobileFilterLayout
                     text="Filters(2)"
@@ -59,7 +65,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>
-                <RowFilterSection  className='opacity-30'/>
+                <RowFilterSection className="opacity-30" />
             </div>
 
             <FilterSidebar
