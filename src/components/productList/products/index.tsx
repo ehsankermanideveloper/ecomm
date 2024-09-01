@@ -1,14 +1,14 @@
 'use client'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useEffect, useState, type FC } from 'react'
-import { Product, ProductsListProps } from '..'
 import { useInView } from 'react-intersection-observer'
+import { Product } from '..'
 import ChangeProductDirectionItem, {
     ProductDirection,
 } from './ChangeProductDirectionItem'
 import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
-import { Button } from '@/components/ui/button'
 
 export interface ProductsProps {
     items: { result: { products: Product[] } }[]

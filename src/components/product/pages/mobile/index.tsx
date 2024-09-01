@@ -155,8 +155,7 @@ export default function ProductPageMobile() {
                 </div>
 
                 <h1 className="mt-3 text-xl font-bold text-black">
-                    Jessica Simpson Women's and Women's Plus Open Back Maxi Cami
-                    Dress
+                    {instance?.title}
                 </h1>
 
                 <p className="font-normal">Price when purchased Online !</p>
@@ -185,7 +184,7 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             <hr className="border-t-8" />
-            <ContainerPrimary className="px-4 py-5">
+            <ContainerPrimary className="px-4 py-5 opacity-30">
                 <FeatureProtection />
             </ContainerPrimary>
             <hr className="border-t-8" />
@@ -236,14 +235,14 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             <hr className="border-t-8" />
-            <ContainerPrimary className="py-5">
+            <ContainerPrimary className="py-5 opacity-30">
                 <CarouselProductCompareMobile />
             </ContainerPrimary>
             <hr className="border-t-8" />
 
             {/* product similer */}
-            <ContainerPrimary>
-                <CarouselProducts title='Product simpler' />
+            <ContainerPrimary className="pb-10">
+                <CarouselProducts title="Product simpler" />
             </ContainerPrimary>
 
             <hr className="border-t-8" />
@@ -339,7 +338,7 @@ export default function ProductPageMobile() {
 
             {/* product similer */}
             <ContainerPrimary>
-                <CarouselProducts title='Product smiler' />
+                <CarouselProducts title="Product smiler" />
             </ContainerPrimary>
 
             <div className="mt-auto py-16">

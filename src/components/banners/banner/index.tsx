@@ -31,7 +31,7 @@ export default function Banner(props: Props) {
             >
                 <div
                     className={cn(
-                        `text-lg font-black lg:text-[2rem] lg:leading-tight`,
+                        `text-sm font-black leading-none lg:text-[2rem] lg:leading-tight`,
                         props.classTitle
                     )}
                 >
@@ -41,7 +41,7 @@ export default function Banner(props: Props) {
                 <Link
                     href={props.url}
                     className={cn(
-                        'text-xs font-medium underline lg:text-base',
+                        'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
                         props.classBtn
                     )}
                 >
