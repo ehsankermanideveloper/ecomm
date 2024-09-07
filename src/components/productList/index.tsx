@@ -2,7 +2,7 @@
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { useGetProductList } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
-import { useEffect, useRef, type FC } from 'react'
+import { useEffect, useRef, useState, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
@@ -40,12 +40,19 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const { data, refetch, fetchNextPage } = useGetProductList({ query, slug })
 
+    const [filters, setFilters] = useState<any>(null)
+
     useEffect(() => {
         refetch()
     }, [query])
 
-    const filters = data?.pages[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
+
+    useEffect(() => {
+        if (data?.pages[0]?.result?.filters) {
+            setFilters(data?.pages[0]?.result?.filters)
+        }
+    }, [data])
 
     return (
         <div className="grid w-full grid-cols-12 gap-6">

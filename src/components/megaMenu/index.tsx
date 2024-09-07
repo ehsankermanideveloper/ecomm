@@ -17,6 +17,7 @@ import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
 import ShowLocation from './ShowLocation'
 import useMegaCategories from '@/queries/useMegaCategories'
+import ContainerPrimary from '../containers/primary'
 
 // Types
 interface Category {
@@ -446,14 +447,14 @@ export function MegaMenu() {
 
     return (
         <div className="z-[21] w-full bg-[#F5F5F5] py-2">
-            <div className="m-auto flex max-w-[1440px] flex-row items-center justify-between text-base">
+            <ContainerPrimary className="flex flex-row items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
                             <NavigationMenuTrigger className="bg-transparent pl-0">
                                 <HambergerMenu className="h-6 w-6" /> Category
                             </NavigationMenuTrigger>
-                            <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
+                            <NavigationMenuContent className="w-full overflow-hidden rounded-lg p-0">
                                 <ShowCategory
                                     {...data}
                                     children={categoryData?.result}
@@ -510,7 +511,7 @@ export function MegaMenu() {
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>
-            </div>
+            </ContainerPrimary>
         </div>
     )
 }

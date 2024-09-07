@@ -71,6 +71,9 @@
     * {
         @apply select-none;
     }
+    html {
+        @apply md:text-[0.83vw];
+    }
     body {
         font-family: 'DM Sans', sans-serif;
         @apply bg-white text-foreground;

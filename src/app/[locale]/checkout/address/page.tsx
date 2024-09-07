@@ -1,11 +1,12 @@
 import AddressPage from '@/components/checkout/address'
 import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import PageTitle from '@/components/checkout/pageTitle'
+import ContainerPrimary from '@/components/containers/primary'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 
 export default function Address() {
     return (
-        <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-5 pb-20">
+        <ContainerPrimary className="relative flex flex-col gap-6 px-5 pb-20">
             <HeaderWithBackBtn
                 urlLink={`/cart`}
                 title="Delivery and Shipping"
@@ -18,6 +19,6 @@ export default function Address() {
                     className="relative mx-auto max-w-[430px] lg:sticky lg:top-0"
                 />
             </div>
-        </div>
+        </ContainerPrimary>
     )
 }

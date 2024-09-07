@@ -10,8 +10,7 @@ export default async ({ q, offset, size }: Props) => {
         ? { Authorization: `Bearer ${accessToken}` }
         : {}
 
-    return api(
-        `/search/global?offset=${offset ?? 0}&size=${size ?? 20}&q=${q}`,
-        { headers }
-    )
+    return api(`/search/global?offset=${offset ?? 0}&size=${size ?? 20}&${q}`, {
+        headers,
+    })
 }

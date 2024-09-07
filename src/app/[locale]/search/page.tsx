@@ -10,6 +10,7 @@ import { useEffect, type FC } from 'react'
 import Products from '@/components/productList/products'
 import useProductSearch from '@/hooks/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import ContainerPrimary from '@/components/containers/primary'
 
 interface SearchProps {}
 
@@ -37,7 +38,7 @@ const Search: FC<SearchProps> = () => {
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     return (
-        <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
+        <ContainerPrimary className="relative flex flex-col gap-8">
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
 
             <div className="grid w-full grid-cols-12 gap-6">
@@ -67,7 +68,7 @@ const Search: FC<SearchProps> = () => {
                     fetchNextPage={fetchNextPage}
                 />
             </div>
-        </div>
+        </ContainerPrimary>
     )
 }
 export default Search

@@ -15,6 +15,7 @@ import TopBanner from '@/components/categoryWidgets/topBanner'
 import TopTechBrands from '@/components/categoryWidgets/topTechBrands'
 import { getLocale } from 'next-intl/server'
 import Header from '@/components/headers/header'
+import ContainerPrimary from '@/components/containers/primary'
 
 export default function Category(props) {
     const { params } = props
@@ -26,7 +27,7 @@ export default function Category(props) {
     ]
 
     return (
-        <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 pb-24 text-center">
+        <ContainerPrimary className="flex flex-col gap-4 px-6 pb-24 text-center">
             <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
@@ -42,6 +43,6 @@ export default function Category(props) {
                 title="Shop new arrivals"
                 products={carouselData}
             />
-        </div>
+        </ContainerPrimary>
     )
 }

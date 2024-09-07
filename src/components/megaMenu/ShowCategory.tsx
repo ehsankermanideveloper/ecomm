@@ -1,8 +1,8 @@
-import { useEffect, useState, type FC } from 'react'
-import ShowSubCategory, { SubCategoryItem } from './ShowSubCategory'
-import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { useState, type FC } from 'react'
 import CategoryContent from './CategoryContent'
+import ShowSubCategory, { SubCategoryItem } from './ShowSubCategory'
 
 interface ShowCategoryProps {
     name: string
@@ -26,9 +26,9 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
     }
 
     return (
-        <div className="m-auto flex h-[calc(100vh-100px)] w-[1440px] flex-row justify-between overflow-hidden overflow-x-auto rounded-2xl bg-white">
-            <div className="flex flex-row justify-start">
-                <ul className="flex h-full min-w-[256px] flex-col gap-[6px] overflow-auto bg-primary-600 pl-2 pt-8">
+        <div className="m-auto flex h-[calc(100vh-100px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
+            <div className="flex w-full flex-row justify-start">
+                <ul className="flex h-full min-w-[256px] flex-col gap-1.5 overflow-auto bg-primary-600 pl-2 pt-8">
                     <li className="text-base font-bold text-[#fff]">{name}</li>
                     {children?.map((category) => (
                         <li
@@ -46,7 +46,8 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                         </li>
                     ))}
                 </ul>
-                <ul className="flex w-fit flex-col flex-wrap gap-4 pl-6 pt-8">
+
+                <ul className="flex w-full flex-col flex-wrap gap-4 pl-6 pt-8">
                     {showCategorySelected?.children.map((subCategory) => (
                         <li key={subCategory?.id}>
                             <ShowSubCategory {...subCategory} />

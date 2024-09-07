@@ -19,7 +19,7 @@ export type ProductListDataType = {
 }
 
 export const useGetProductList = ({ query, slug }) => {
-    return useInfiniteQuery({
+    const data = useInfiniteQuery({
         queryKey: ['productList', query, slug],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const response = await fetchWithAuth(
@@ -33,4 +33,6 @@ export const useGetProductList = ({ query, slug }) => {
         getNextPageParam: (lastPage) =>
             lastPage ? lastPage?.pagination?.currentPage + 1 : null,
     })
+
+    return data
 }

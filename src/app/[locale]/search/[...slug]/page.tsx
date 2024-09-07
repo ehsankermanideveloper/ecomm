@@ -1,4 +1,5 @@
 import Breadcrumb from '@/components/breadcrumb'
+import ContainerPrimary from '@/components/containers/primary'
 import Header from '@/components/headers/header'
 import ProductsList from '@/components/productList'
 import TopBanner from '@/components/productList/topBanner'
@@ -25,12 +26,12 @@ export default async function ProductListPage({
     ]
 
     return (
-        <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8">
+        <ContainerPrimary className="relative flex flex-col gap-8">
             <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
             <TopBanner />
             <TopCarousel className="hidden lg:inline" items={topCarouselData} />
             <ProductsList slug={slug} description="" title="" />
-        </div>
+        </ContainerPrimary>
     )
 }
