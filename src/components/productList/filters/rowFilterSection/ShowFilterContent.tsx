@@ -30,17 +30,17 @@ const ShowFilterContent: FC<
                 {children}
             </MobileFilterLayout>
             <div className="hidden lg:flex">
-                <NavigationMenu >
+                <NavigationMenu>
                     <NavigationMenuList>
                         <NavigationMenuItem>
                             <NavigationMenuTrigger className="flex flex-row items-start bg-transparent p-0">
-                                <span className="relative flex w-fit flex-row gap-1 items-center justify-between rounded-[32px] bg-[#DEEBFB] px-2 py-1 text-[12px] font-normal">
+                                <span className="relative flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal">
                                     {icon && icon}
                                     {text}
                                     {Arrow && <ArrowDown2 className="ms-2" />}
                                 </span>
                             </NavigationMenuTrigger>
-                            <NavigationMenuContent className="flex min-h-fit min-w-80 flex-col justify-start gap-7 p-5 overflow-hidden rounded-[16px]">
+                            <NavigationMenuContent className="flex min-h-fit min-w-80 flex-col justify-start gap-7 overflow-hidden rounded-[1rem] p-5">
                                 <span className="w-full pb-7 text-start text-lg font-semibold text-[#000]">
                                     {title}
                                 </span>

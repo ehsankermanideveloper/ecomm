@@ -34,7 +34,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                         <li
                             key={category?.id}
                             className={cn(
-                                'rounded-l-[8px] py-2 pl-4 text-sm font-normal text-[#f3f3f3]',
+                                'rounded-l-[0.5rem] py-2 pl-4 text-sm font-normal text-[#f3f3f3]',
                                 isSelected(category?.id) &&
                                     'bg-[#fff] text-[#000]'
                             )}

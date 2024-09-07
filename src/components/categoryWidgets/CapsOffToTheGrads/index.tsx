@@ -38,10 +38,10 @@ interface indexProps {
 const index: FC<indexProps> = ({ data, title }) => {
     return (
         <div className="flex flex-col justify-start gap-8">
-            <span className="text-start hidden lg:flex text-[32px] font-bold text-[#000]">
+            <span className="hidden text-start text-[2rem] font-bold text-[#000] lg:flex">
                 {title}
             </span>
-            <div className="flex flex-col gap-5 p-0 lg:px-4 lg:flex-row">
+            <div className="flex flex-col gap-5 p-0 lg:flex-row lg:px-4">
                 {data.map((item) => (
                     <Cart {...item} />
                 ))}

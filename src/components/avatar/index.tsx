@@ -50,10 +50,10 @@ export function Avatar({
     }
 
     const sizeClasses = {
-        xs: 'w-[24px] h-[24px]',
-        sm: 'w-[32px] h-[32px]',
-        md: 'w-[40px] h-[40px]',
-        lg: 'w-[48px] h-[48px]',
+        xs: 'w-[1.5rem] h-[1.5rem]',
+        sm: 'w-[2rem] h-[2rem]',
+        md: 'w-[2.5rem] h-[2.5rem]',
+        lg: 'w-[40.5rem] h-[40.5rem]',
         xl: 'w-[56px] h-[56px]',
         '2xl': 'w-[64px] h-[64px]',
     }

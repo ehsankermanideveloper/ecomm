@@ -9,7 +9,7 @@ const SearchBox: FC<SearchBoxProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'relative my-auto flex h-14 w-full flex-row items-center justify-start gap-2 rounded-[8px] bg-white px-3 py-2',
+                'relative my-auto flex h-14 w-full flex-row items-center justify-start gap-2 rounded-[0.5rem] bg-white px-3 py-2',
                 className
             )}
         >

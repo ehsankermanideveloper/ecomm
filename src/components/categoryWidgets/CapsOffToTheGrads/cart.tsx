@@ -19,14 +19,14 @@ const Cart: FC<CartProps> = ({ description, image, title, url }) => {
                 height={314}
                 className="h-full w-full rounded-xl"
             />
-            <span className="lg:mt-3 text-base font-bold text-[#3a3335] lg:text-2xl">
+            <span className="text-base font-bold text-[#3a3335] lg:mt-3 lg:text-2xl">
                 {title}
             </span>
-            <span className="lg:mt-2 text-xs font-normal text-[#595d62] lg:text-lg">
+            <span className="text-xs font-normal text-[#595d62] lg:mt-2 lg:text-lg">
                 {description}
             </span>
             <Link
-                className="lg:mt-4 text-[8px] font-medium text-[#000] underline lg:text-base"
+                className="text-[0.5rem] font-medium text-[#000] underline lg:mt-4 lg:text-base"
                 href={url}
             >
                 Shop Now

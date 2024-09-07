@@ -17,7 +17,7 @@ export default function Cart() {
                 <CartPage className="w-full" />
                 <OrderSummary
                     url={`/checkout/address`}
-                    className="relative mx-auto max-w-[430px] lg:sticky lg:top-0"
+                    className="relative mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
                 />
             </div>
         </ContainerPrimary>

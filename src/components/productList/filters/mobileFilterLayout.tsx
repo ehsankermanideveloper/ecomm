@@ -34,7 +34,7 @@ export function MobileFilterLayout({
             <DrawerTrigger asChild className={cn(className)}>
                 <Button
                     variant="outline"
-                    className="flex w-fit flex-row items-center justify-between rounded-[32px] bg-[#DEEBFB] px-2 py-1 text-[12px] font-normal gap-1"
+                    className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal"
                 >
                     {icon && icon}
                     {text}
@@ -62,7 +62,7 @@ export function MobileFilterLayout({
 
                     <DrawerFooter>
                         <DrawerClose asChild>
-                            <Button className="w-full rounded-[12px] bg-[#3570DB]">
+                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB]">
                                 View Results
                             </Button>
                         </DrawerClose>

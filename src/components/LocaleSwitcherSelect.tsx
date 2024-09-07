@@ -1,28 +1,28 @@
-"use client";
+'use client'
 
-import clsx from "clsx";
-import { useParams } from "next/navigation";
-import { ChangeEvent, ReactNode, useTransition } from "react";
-import { useRouter, usePathname } from "@/navigation";
+import clsx from 'clsx'
+import { useParams } from 'next/navigation'
+import { ChangeEvent, ReactNode, useTransition } from 'react'
+import { useRouter, usePathname } from '@/navigation'
 
 type Props = {
-    children: ReactNode;
-    defaultValue: string;
-    label: string;
-};
+    children: ReactNode
+    defaultValue: string
+    label: string
+}
 
 export default function LocaleSwitcherSelect({
     children,
     defaultValue,
     label,
 }: Props) {
-    const router = useRouter();
-    const [isPending, startTransition] = useTransition();
-    const pathname = usePathname();
-    const params = useParams();
+    const router = useRouter()
+    const [isPending, startTransition] = useTransition()
+    const pathname = usePathname()
+    const params = useParams()
 
     function onSelectChange(event: ChangeEvent<HTMLSelectElement>) {
-        const nextLocale = event.target.value;
+        const nextLocale = event.target.value
         startTransition(() => {
             router.replace(
                 // @ts-expect-error -- TypeScript will validate that only known `params`
@@ -30,15 +30,15 @@ export default function LocaleSwitcherSelect({
                 // always match for the current route, we can skip runtime checks.
                 { pathname, params },
                 { locale: nextLocale }
-            );
-        });
+            )
+        })
     }
 
     return (
         <label
             className={clsx(
-                "relative text-gray-400",
-                isPending && "transition-opacity [&:disabled]:opacity-30"
+                'relative text-gray-400',
+                isPending && 'transition-opacity [&:disabled]:opacity-30'
             )}
         >
             <p className="sr-only">{label}</p>
@@ -50,9 +50,9 @@ export default function LocaleSwitcherSelect({
             >
                 {children}
             </select>
-            <span className="pointer-events-none absolute right-2 top-[8px]">
+            <span className="pointer-events-none absolute right-2 top-[0.5rem]">
                 ⌄
             </span>
         </label>
-    );
+    )
 }

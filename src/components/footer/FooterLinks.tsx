@@ -92,7 +92,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     ))}
                     <li className="flex flex-col items-start justify-start gap-6">
                         <LogoWithText />
-                        <div className="rounded-[8px] border border-[#A6A6A6] px-4 py-3 opacity-30">
+                        <div className="rounded-[0.5rem] border border-[#A6A6A6] px-4 py-3 opacity-30">
                             <SelectLanguage />
                         </div>
                     </li>

@@ -30,7 +30,7 @@ const SelectCard: FC<SelectCardProps> = ({}) => {
                     onClick={() => setSelected(card.id)}
                     key={card.id}
                     className={cn(
-                        'flex h-24 w-32 min-w-[120px] cursor-pointer flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
+                        'flex h-24 w-32 min-w-[7.5rem] cursor-pointer flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
                         !card.status && 'text-[#ACC6CD]',
                         selected === card.id && 'border-[2px] border-[#3570DB]'
                     )}

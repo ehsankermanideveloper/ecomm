@@ -17,12 +17,12 @@ const SelectLocation: FC<SelectLocationProps> = ({}) => {
                 <span className="text-sm font-semibold text-[#515151]">
                     Your shipments will be sent to this location.
                 </span>
-                <Button className="h-12 rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
+                <Button className="h-12 rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                     Confirm Location
                 </Button>
             </div>
             <div className="absolute bottom-10 flex w-full flex-row justify-center px-10">
-                <Button className="h-12 w-full rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
+                <Button className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                     Confirm Location
                 </Button>
             </div>

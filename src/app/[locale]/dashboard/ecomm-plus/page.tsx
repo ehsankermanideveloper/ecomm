@@ -8,7 +8,7 @@ export default function EcommPlus() {
                     E-Comme Plus
                 </p>
                 <div className="flex gap-6">
-                    <div className="h-[239px] w-[413px] rounded-[]"></div>
+                    <div className="h-[14.9375rem] w-[25.8125rem] rounded-[]"></div>
                 </div>
             </div>
             <div className="rounded-2xl bg-white p-6"></div>

@@ -31,8 +31,8 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                             </span>
                         </NavigationMenuTrigger>
 
-                        <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
-                            <div className="w-[430px]">
+                        <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
+                            <div className="w-[26.875rem]">
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
                                     Favorites ({result?.length ?? 0})
                                 </div>
@@ -62,12 +62,12 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
                                                                 <span>
                                                                     {
                                                                         product.name
                                                                     }
-                                                                    <span className="ms-2 text-base font-light -tracking-[0.32px] text-[#101622]">
+                                                                    <span className="ms-2 text-base font-light -tracking-[0.2rem] text-[#101622]">
                                                                         {
                                                                             product.modelName
                                                                         }
@@ -128,7 +128,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
 
                                 <div className="flex flex-row items-center justify-between p-4">
-                                    <Button className="w-full rounded-[12px] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                    <Button className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                         View All Favorites
                                     </Button>
                                 </div>

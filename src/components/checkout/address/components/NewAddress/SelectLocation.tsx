@@ -47,7 +47,7 @@ const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
                 </span>
                 <Button
                     onClick={handleContinue}
-                    className="h-12 rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    className="h-12 rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >
                     Continue
                 </Button>
@@ -55,7 +55,7 @@ const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
             <div className="absolute bottom-10 flex w-full flex-row justify-center px-10">
                 <Button
                     onClick={handleContinue}
-                    className="h-12 w-full rounded-[12px] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >
                     Continue
                 </Button>

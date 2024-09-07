@@ -60,13 +60,13 @@ const CartPage: FC<CartPageProps> = ({
                     height={200}
                 />
                 <section className="col-span-8 mt-4 flex w-full flex-col gap-2">
-                    <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-base-black lg:text-2xl">
+                    <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-base-black lg:text-2xl">
                         <Link
                             href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                         >
                             <span>
                                 {product?.productInstance?.product?.name}
-                                <span className="text-base font-light -tracking-[0.32px] text-[#101622]">
+                                <span className="text-base font-light -tracking-[0.2rem] text-[#101622]">
                                     {
                                         product?.productInstance?.product
                                             ?.modelName

@@ -41,7 +41,7 @@ const SignIn: FC<SignInProps> = ({}) => {
             user &&
             formType !== FormType.getUserNameForgetPassword &&
             formType !== FormType.captchaCode &&
-            formType !== FormType.changePassword&&
+            formType !== FormType.changePassword &&
             formType !== FormType.getVerificationCode
         )
             router.push(backUrl ?? '/')
@@ -72,7 +72,7 @@ const SignIn: FC<SignInProps> = ({}) => {
 
     return (
         <div className="fixed bottom-0 left-0 right-0 top-0 z-[100] flex flex-row bg-[#E8F2FD] p-0 lg:p-9">
-            <div className="flex h-[100vh] w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-4 pb-7 pt-9 lg:h-full lg:max-w-[430px]">
+            <div className="flex h-[100vh] w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-4 pb-7 pt-9 lg:h-full lg:max-w-[26.875rem]">
                 <div className="">
                     <LogoWithText />
                 </div>

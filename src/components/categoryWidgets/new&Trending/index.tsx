@@ -21,7 +21,7 @@ const NewTrending: FC<NewTrendingProps> = ({}) => {
                 width={384}
                 height={320}
             />
-            <p className="col-span-3 row-span-4 flex flex-wrap items-center justify-center gap-8 rounded-[10px] bg-[#0a4492] text-base font-black text-[#fff] lg:col-span-4 lg:row-span-1 lg:text-[32px]">
+            <p className="col-span-3 row-span-4 flex flex-wrap items-center justify-center gap-8 rounded-[0.625rem] bg-[#0a4492] text-base font-black text-[#fff] lg:col-span-4 lg:row-span-1 lg:text-[2rem]">
                 New & Trending
             </p>
         </div>

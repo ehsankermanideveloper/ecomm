@@ -63,7 +63,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
             <OrderSummary
                 url="#"
                 submit
-                className="mx-auto max-w-[430px] lg:sticky lg:top-0"
+                className="mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
             />
         </form>
     )

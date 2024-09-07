@@ -23,9 +23,9 @@ const index: FC<indexProps> = ({}) => {
                     Shop New
                 </Link>
             </section>
-            
+
             <Image
-            className='w-[142px] h-[94px] lg:w-[558px] lg:h-[370px]'
+                className="h-[94px] w-[142px] lg:h-[370px] lg:w-[550.5rem]"
                 src={'/images/category/productInfo.png'}
                 width={558}
                 height={370}

@@ -16,11 +16,13 @@ export default function Card({ id, image, discount, name, price }: Props) {
             href={`/category/${id}`}
             className="relative flex flex-col items-center gap-4"
         >
-            <div className="absolute -end-1 z-10 flex flex-col items-start justify-start rounded-[10px] bg-[#f02d3a] px-2 py-1 text-[#fff]">
+            <div className="absolute -end-1 z-10 flex flex-col items-start justify-start rounded-[0.625rem] bg-[#f02d3a] px-2 py-1 text-[#fff]">
                 <span className="text-xs font-black lg:text-base">
                     {discount.value}%
                 </span>
-                <span className="text-[8px] font-medium lg:text-xs">off</span>
+                <span className="text-[0.5rem] font-medium lg:text-xs">
+                    off
+                </span>
             </div>
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] lg:w-36">
                 <Image

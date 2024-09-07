@@ -16,7 +16,7 @@ export default function Address() {
                 <AddressPage className="w-full" />
                 <OrderSummary
                     url={`/checkout/payment`}
-                    className="relative mx-auto max-w-[430px] lg:sticky lg:top-0"
+                    className="relative mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
                 />
             </div>
         </ContainerPrimary>

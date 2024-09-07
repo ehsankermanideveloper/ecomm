@@ -66,7 +66,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                         </NavigationMenuTrigger>
 
                         <NavigationMenuContent>
-                            <div className="w-[430px]">
+                            <div className="w-[26.875rem]">
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-base-white">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
@@ -94,7 +94,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.32px] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
                                                                 <Link
                                                                     href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                                                                 >
@@ -105,7 +105,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                 ?.product
                                                                                 ?.name
                                                                         }
-                                                                        <span className="text-base font-light -tracking-[0.32px] text-[#101622]">
+                                                                        <span className="text-base font-light -tracking-[0.2rem] text-[#101622]">
                                                                             {
                                                                                 product
                                                                                     ?.productInstance
@@ -236,7 +236,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                         </span>
                                     </div>
                                     <Link href={'/cart'}>
-                                        <Button className="w-[160px] rounded-[12px] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                        <Button className="w-[160px] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                             Checkout
                                         </Button>
                                     </Link>

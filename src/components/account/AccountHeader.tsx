@@ -61,8 +61,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 </span>
                             </NavigationMenuTrigger>
 
-                            <NavigationMenuContent className="overflow-hidden rounded-[8px] p-0">
-                                <div className="flex w-full flex-row items-center justify-between px-[16px] py-[9px]">
+                            <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
+                                <div className="flex w-full flex-row items-center justify-between px-[1rem] py-[0.5625rem]">
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <span className="flex h-10 w-10 flex-row items-center justify-center rounded-full bg-[#c4def9]">
                                             <svg
@@ -92,7 +92,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
                                 <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
                                     <Link href={'/dashboard/profile'}>
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <svg
                                                     className="h-4 w-4"
@@ -117,7 +117,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                     <Link href={'#'} className="opacity-30">
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Medal className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -129,7 +129,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                     <Link href={'#'} className="opacity-30">
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <MagicStar className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -141,7 +141,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                     <Link href={'/dashboard/order'}>
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Bag2 className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -150,7 +150,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                     <Link href={'#'} className="opacity-30">
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <ClipboardText className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -162,7 +162,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         href={'/dashboard/reviews'}
                                         className="opacity-30"
                                     >
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Messages2 className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -171,7 +171,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                     <Link href={'#'} className="opacity-30">
-                                        <li className="flex w-full flex-row items-center justify-between px-[10px] py-[9px]">
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Notification className="h-4 w-4 font-normal text-[#070707]" />
 
@@ -184,7 +184,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </Link>
                                 </ul>
                                 <div className="h-[1px] w-full bg-[#e7e7e7]" />
-                                <div className="flex w-full cursor-pointer flex-row items-center justify-between px-[16px] py-[9px]">
+                                <div className="flex w-full cursor-pointer flex-row items-center justify-between px-[1rem] py-[0.5625rem]">
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"

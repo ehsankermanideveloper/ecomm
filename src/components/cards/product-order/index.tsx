@@ -96,7 +96,7 @@ export default function CardOrderItem({
                     <ButtonModal
                         activeModal="write-review"
                         query={`?productInstanceId=${productInstance?.id}?type=edit`}
-                        className={`ms-auto flex items-center gap-2.5 rounded-md border px-[18px] py-2.5 font-semibold ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
+                        className={`ms-auto flex items-center gap-2.5 rounded-md border px-[10.5rem] py-2.5 font-semibold ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
                         style={{
                             boxShadow: `0px 1px 2px 0px ${review?.length ? '#1018280D' : '#1018280D'}`,
                         }}

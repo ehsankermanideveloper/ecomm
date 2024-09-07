@@ -37,7 +37,7 @@ export default function TextSwiper() {
             >
                 {data.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
-                        <p className="max-w-[500px] pb-20 text-[48px] font-bold">
+                        <p className="max-w-[500px] pb-20 text-[40.5rem] font-bold">
                             {item}
                         </p>
                     </SwiperSlide>
