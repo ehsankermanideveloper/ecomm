@@ -2,20 +2,21 @@ import { cn } from '@/lib/utils'
 import React from 'react'
 
 type Props = {
-    size?: number
+    size?: number | string
     color?: string
     className?: string
 }
 
 export default function Check({ size, color, className }: Props) {
+    const width = size
+    const height = Number(width) / 1.25
     return (
         <svg
-            width={size ?? 10}
-            height={size ? size / 1.25 : 8}
             viewBox="0 0 10 8"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             className={cn(className)}
+            style={{ width, height }}
         >
             <path
                 fillRule="evenodd"

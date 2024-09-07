@@ -1,17 +1,18 @@
 import React from 'react'
 
 type Props = {
-    size?: number
+    size?: number | string
 }
 
 export default function Shield({ size }: Props) {
+    const width = size ?? '2.5rem'
+    const height = width
     return (
         <svg
-            width={size ?? '48'}
-            height={size ?? '48'}
             viewBox="0 0 48 48"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            style={{ width, height }}
         >
             <path
                 opacity="0.4"
