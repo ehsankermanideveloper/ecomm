@@ -67,7 +67,7 @@ export default function CardProduct({
 
                 <div className="flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
-                        <TruckFast size={18} />
+                        <TruckFast size="1.125rem" />
                         Free Shipping
                     </div>
 

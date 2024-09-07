@@ -192,7 +192,7 @@ export default function ProductPageMobile() {
             {/* members shiping */}
             <ContainerPrimary className="bg-white">
                 <div className="mt-5 flex items-start gap-2 text-black">
-                    <Profile2User size="24" />
+                    <Profile2User size="1.5rem" />
 
                     <span>
                         Members with Plus status get free online Shipping.
@@ -200,7 +200,7 @@ export default function ProductPageMobile() {
                 </div>
 
                 <div className="my-3 flex items-start gap-2 font-bold text-black">
-                    <ShieldTick size="24" />
+                    <ShieldTick size="1.5rem" />
 
                     <span>Free 90-Day Returns</span>
 
@@ -229,7 +229,7 @@ export default function ProductPageMobile() {
                     </p>
 
                     <Link href={''} className="ms-auto">
-                        <ArrowRight2 size={18} />
+                        <ArrowRight2 size="1.125rem" />
                     </Link>
                 </div>
             </ContainerPrimary>

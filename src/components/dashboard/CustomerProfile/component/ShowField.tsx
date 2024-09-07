@@ -43,7 +43,7 @@ const ShowField: FC<ShowFieldProps> = ({
                     {status && (
                         <span
                             className={cn(
-                                'rounded-md px-4 py-[2px] text-xs font-bold text-white',
+                                'rounded-md px-4 py-[0.125rem] text-xs font-bold text-white',
                                 status === VerifyStatus.VERIFIED &&
                                     'bg-[#20BF86]',
                                 status === VerifyStatus.PENDING &&
@@ -68,9 +68,9 @@ const ShowField: FC<ShowFieldProps> = ({
                 trigger={
                     <Button type="button" variant="ghost">
                         {value ? (
-                            <Edit2 size="24" color="#000000" />
+                            <Edit2 size="1.5rem" color="#000000" />
                         ) : (
-                            <Add size="24" color="#000000" />
+                            <Add size="1.5rem" color="#000000" />
                         )}
                     </Button>
                 }

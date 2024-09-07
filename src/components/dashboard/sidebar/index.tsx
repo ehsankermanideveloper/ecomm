@@ -39,7 +39,7 @@ export default function DashboardSidebar() {
                     </div>
 
                     <Link href={'/dashboard/profile'} className="ms-auto">
-                        <Edit size={24} color="#3D3D3D" />
+                        <Edit size="1.5rem" color="#3D3D3D" />
                     </Link>
                 </div>
                 <Link
@@ -99,7 +99,7 @@ export default function DashboardSidebar() {
                         }}
                     >
                         <LogoutCurve
-                            size={24}
+                            size="1.5rem"
                             variant="Outline"
                             className="rotate-180"
                         />
@@ -108,7 +108,7 @@ export default function DashboardSidebar() {
                 </li>
             </ul>
 
-            <div className="mt-8 rounded-[26px] border border-dashed border-[#9CC9F4] p-2">
+            <div className="mt-8 rounded-[1.625rem] border border-dashed border-[#9CC9F4] p-2">
                 <div className="flex flex-col items-center gap-2 rounded-[1.5rem] bg-gradient-to-r from-[#417FE6] to-[#99B5F3] py-5 text-white">
                     <p className="text-lg font-semibold">E-come Plus</p>
                     <p className="text-xs font-normal">Today off 20.0$</p>
@@ -129,7 +129,7 @@ export default function DashboardSidebar() {
                     boxShadow: '0px 4px 24px 0px #0000001A',
                 }}
             >
-                <Sun1 size={24} variant="Outline" />
+                <Sun1 size="1.5rem" variant="Outline" />
                 <span>Switch DarkMode</span>
             </button>
         </div>

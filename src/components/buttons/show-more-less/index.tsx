@@ -25,14 +25,17 @@ export default function ButtonShowMoreLess(props: ButtonShowMoreLess) {
                 <>
                     Show More
                     <ArrowDown2
-                        size={largeScreen ? 24 : 14}
+                        size={largeScreen ? '1.5rem' : '0.875rem'}
                         variant="Outline"
                     />
                 </>
             ) : (
                 <>
                     Show Less
-                    <ArrowUp2 size={largeScreen ? 24 : 14} variant="Outline" />
+                    <ArrowUp2
+                        size={largeScreen ? '1.5rem' : '0.875rem'}
+                        variant="Outline"
+                    />
                 </>
             )}
         </button>

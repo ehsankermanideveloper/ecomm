@@ -44,7 +44,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[500px]"
+            className="flex flex-col gap-6 md:min-w-[31.25rem]"
         >
             <InputWithActionButton
                 placeholder="First Name"

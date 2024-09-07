@@ -54,8 +54,8 @@ export function Avatar({
         sm: 'w-[2rem] h-[2rem]',
         md: 'w-[2.5rem] h-[2.5rem]',
         lg: 'w-[40.5rem] h-[40.5rem]',
-        xl: 'w-[56px] h-[56px]',
-        '2xl': 'w-[64px] h-[64px]',
+        xl: 'w-[3.5rem] h-[3.5rem]',
+        '2xl': 'w-[4rem] h-[4rem]',
     }
 
     const statusClasses = {

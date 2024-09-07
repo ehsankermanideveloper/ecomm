@@ -9,8 +9,6 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 import { FormType } from '.'
 
-
-
 interface CaptchaFormProps {}
 
 interface IFormInput {
@@ -70,7 +68,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[500px]"
+            className="flex flex-col gap-6 md:min-w-[31.25rem]"
         >
             {captcha}
             <div className="flex w-full flex-col">

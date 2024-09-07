@@ -58,7 +58,7 @@ export default function CardOrderShipping({ date, status }: Props) {
         <div className="mt-5 flex items-end justify-between">
             <div className="flex flex-col gap-1">
                 <div className="flex items-center gap-1 font-bold text-[#252525]">
-                    <TruckFast size={24} variant="Outline" />
+                    <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
                     <span className="font-semibold text-[#FF334C]">
                         Normal Shipping

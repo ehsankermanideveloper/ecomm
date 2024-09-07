@@ -70,14 +70,14 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-base-white">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
                                     {cart?.cartItems?.length > 0 &&
                                         cart?.cartItems?.map(
                                             (product, index) => (
                                                 <Fragment key={product.id}>
                                                     {index > 0 && (
-                                                        <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                                        <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                                     )}
                                                     <div className="flex w-full flex-row justify-start gap-2 p-4">
                                                         <Image
@@ -120,7 +120,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 </span>
                                                             </div>
                                                             <div className="flex flex-row justify-between">
-                                                                <span className="text-[13px] font-normal text-[#c69b08] underline">
+                                                                <span className="text-[0.8125rem] font-normal text-[#c69b08] underline">
                                                                     {
                                                                         product
                                                                             ?.productInstance
@@ -227,7 +227,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             )
                                         )}
                                 </div>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <div className="flex flex-row items-center justify-between p-4">
                                     <div className="flex flex-col justify-start text-lg font-normal text-[#888]">
                                         Total
@@ -236,7 +236,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                         </span>
                                     </div>
                                     <Link href={'/cart'}>
-                                        <Button className="w-[160px] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                        <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                             Checkout
                                         </Button>
                                     </Link>

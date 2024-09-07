@@ -113,7 +113,7 @@ const Filters: FC<FiltersProps> = ({}) => {
                 text="Brand"
                 title="Brands"
                 Arrow
-                icon={<Tag size={16} />}
+                icon={<Tag size="1rem" />}
             >
                 <ShowFilterItem fieldName="" data={brandFilterData} />
             </ShowFilterContent>
@@ -121,14 +121,14 @@ const Filters: FC<FiltersProps> = ({}) => {
             <ShowFilterContent
                 text="In-Store"
                 title="In-Store"
-                icon={<Shop size={16} />}
+                icon={<Shop size="1rem" />}
             >
                 <ShowFilterItem fieldName="" data={brandFilterData} />
             </ShowFilterContent>
             <ShowFilterContent
                 text="Price"
                 title="Price"
-                icon={<DollarCircle size={16} />}
+                icon={<DollarCircle size="1rem" />}
                 Arrow
             >
                 <ShowFilterItem
@@ -140,7 +140,7 @@ const Filters: FC<FiltersProps> = ({}) => {
             <ShowFilterContent
                 text=" Fulfillment Speed"
                 title=" Fulfillment Speed"
-                icon={<Clock size={16} />}
+                icon={<Clock size="1rem" />}
                 Arrow
             >
                 <ShowFilterItem

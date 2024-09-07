@@ -62,7 +62,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                     setParam([{ name: 'form', value: FormType.getUserName }])
                 }
             >
-                <Edit size="24" variant="Outline" />
+                <Edit size="1.5rem" variant="Outline" />
                 Change email or phone number
             </span>
 

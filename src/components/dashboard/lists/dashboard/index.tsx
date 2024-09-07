@@ -81,7 +81,10 @@ export default function ListsDashboard() {
 
                             <div className="mt-6 flex items-center gap-2">
                                 <button className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 font-medium text-[#3570DB]">
-                                    <ShoppingCart variant="Outline" size={24} />
+                                    <ShoppingCart
+                                        variant="Outline"
+                                        size="1.5rem"
+                                    />
                                     <span>Add To your cart</span>
                                 </button>
 

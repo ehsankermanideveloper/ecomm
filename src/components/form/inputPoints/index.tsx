@@ -59,7 +59,7 @@ export function InputPoints({ label, data }: InputPoints) {
                         className="text-[#DF5D54]"
                         onClick={() => handleRemove(index)}
                     >
-                        <Trash variant="Outline" size={20} />
+                        <Trash variant="Outline" size="1.25rem" />
                     </button>
                 </div>
             ))}

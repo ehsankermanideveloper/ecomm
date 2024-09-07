@@ -56,12 +56,12 @@ export default function Modal({
                     >
                         {closeBack ? (
                             !largeScreen ? (
-                                <ArrowLeft size={20} />
+                                <ArrowLeft size="1.25rem" />
                             ) : (
-                                <Add size={20} variant="Outline" />
+                                <Add size="1.25rem" variant="Outline" />
                             )
                         ) : (
-                            <Add size={20} variant="Outline" />
+                            <Add size="1.25rem" variant="Outline" />
                         )}
                     </button>
 

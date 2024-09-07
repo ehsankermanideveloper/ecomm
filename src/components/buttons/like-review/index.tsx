@@ -22,8 +22,10 @@ export default function ButtonLikeReview({ setter, mode }: ButtonLikeReview) {
             className={`flex min-w-16 items-center gap-2 font-semibold text-[#4F4F4F] ${animate ? 'scale-95' : 'scale-100'} duration-200`}
         >
             <button onClick={() => setCount((v) => v + 1)} className="">
-                {mode === 'like' && <Like1 size="24" variant="Outline" />}
-                {mode === 'dislike' && <Dislike size="24" variant="Outline" />}
+                {mode === 'like' && <Like1 size="1.5rem" variant="Outline" />}
+                {mode === 'dislike' && (
+                    <Dislike size="1.5rem" variant="Outline" />
+                )}
             </button>
 
             <span>{count}</span>

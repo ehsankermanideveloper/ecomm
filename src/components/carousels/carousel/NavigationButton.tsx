@@ -21,7 +21,7 @@ export default function CarouselNavigationButton(props: Props) {
                 className="-mb-5 -ms-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
                 aria-label="preview slide"
             >
-                <ArrowLeft2 />
+                <ArrowLeft2 size="1.125rem" />
             </button>
             <button
                 type="button"
@@ -29,7 +29,7 @@ export default function CarouselNavigationButton(props: Props) {
                 id={props.nextID}
                 className="-mb-5 -me-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
             >
-                <ArrowRight2 />
+                <ArrowRight2 size="1.125rem" />
             </button>
         </div>
     )

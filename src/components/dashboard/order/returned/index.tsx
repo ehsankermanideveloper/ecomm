@@ -27,9 +27,9 @@ export default function CardOrderReturned() {
                         onClick={() => setShowProduct(!showProduct)}
                     >
                         {showProduct ? (
-                            <ArrowUp2 variant="Outline" size={24} />
+                            <ArrowUp2 variant="Outline" size="1.5rem" />
                         ) : (
-                            <ArrowDown2 variant="Outline" size={24} />
+                            <ArrowDown2 variant="Outline" size="1.5rem" />
                         )}
                     </button>
                 </div>
@@ -48,7 +48,7 @@ export default function CardOrderReturned() {
                             className="rounded-2xl border border-grayscale-100 p-4"
                         >
                             <div className="flex items-center gap-2 text-lg font-semibold text-[#252525]">
-                                <TickCircle color="#6DCB23" size={24} />
+                                <TickCircle color="#6DCB23" size="1.5rem" />
                                 <span>The goods were received</span>
                             </div>
 
@@ -68,7 +68,7 @@ export default function CardOrderReturned() {
                                     </p>
                                     <div className="flex items-center gap-1 text-[#888888]">
                                         <InfoCircle
-                                            size={24}
+                                            size="1.5rem"
                                             variant="Outline"
                                         />
                                         Technical defects

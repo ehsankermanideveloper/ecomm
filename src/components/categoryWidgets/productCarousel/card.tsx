@@ -79,14 +79,14 @@ export default function Card({
                 </p>
 
                 <div className="flex items-center gap-1.5 text-xs font-bold">
-                    <Star1 color="#FFC700" size={16} />{' '}
+                    <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
                     <span className="text-[#847379]">({reviews} Reviews)</span>
                 </div>
 
                 <div className="flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
-                        <TruckFast size={18} />
+                        <TruckFast size="1.125rem" />
                         {shipping}
                     </div>
                     {discount && <BadgeOffer discount={discount} />}

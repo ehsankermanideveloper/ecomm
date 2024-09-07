@@ -11,7 +11,7 @@ export default function FeatureProtection() {
     return (
         <div className="flex gap-2 rounded-2xl border-b-4 border-white bg-white p-4 shadow-lg-light lg:m-6">
             <div>
-                <Shield size={32} />
+                <Shield size="2rem" />
             </div>
 
             <div className="flex flex-col gap-3 lg:gap-6">

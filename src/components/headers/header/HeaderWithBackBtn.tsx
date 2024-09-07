@@ -25,9 +25,9 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
                 className
             )}
         >
-            <Link href={urlLink??""}>
+            <Link href={urlLink ?? ''}>
                 <Button variant="ghost" onClick={onClickBack}>
-                    <ArrowLeft size={24} />
+                    <ArrowLeft size="1.5rem" />
                 </Button>
             </Link>
             <span className="text-xl font-semibold text-[#000]">{title}</span>

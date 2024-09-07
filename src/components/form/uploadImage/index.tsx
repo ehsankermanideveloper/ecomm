@@ -79,7 +79,7 @@ export function UploadImage({ filesID, label, ...rest }: UploadImage) {
                 className="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-[#ACC6CD] font-normal text-[#5F8D98]"
                 onClick={uploadHandle}
             >
-                <ExportCurve variant="Outline" size={32} />
+                <ExportCurve variant="Outline" size="2rem" />
                 <p>Upload image (JPG, PNG)</p>
             </button>
 

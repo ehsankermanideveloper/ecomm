@@ -28,7 +28,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
     return (
         <div className="m-auto flex h-[calc(100vh-100px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
             <div className="flex w-full flex-row justify-start">
-                <ul className="flex h-full min-w-[256px] flex-col gap-1.5 overflow-auto bg-primary-600 pl-2 pt-8">
+                <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 pl-2 pt-8">
                     <li className="text-base font-bold text-[#fff]">{name}</li>
                     {children?.map((category) => (
                         <li
@@ -55,7 +55,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                     ))}
                 </ul>
             </div>
-            <div className="h-full w-[230px] bg-[#f5f5f5]">
+            <div className="h-full w-[14.375rem] bg-[#f5f5f5]">
                 <CategoryContent />
             </div>
         </div>

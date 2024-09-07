@@ -127,7 +127,7 @@ export default function CarouselProductCompareMobile() {
                                         index < data.length - 1 && 'border-e'
                                     )}
                                 >
-                                    <I3DCubeScan size="24" />
+                                    <I3DCubeScan size="1.5rem" />
                                     <span className="font-bold">6.1”</span>
 
                                     <p className="text-[0.5rem]">

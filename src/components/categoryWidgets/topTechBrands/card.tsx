@@ -18,7 +18,7 @@ export default function Card({ id, image, title }: Props) {
                 <img
                     src={image}
                     alt={title}
-                    className="max-w-[75px] lg:max-w-[100px]"
+                    className="max-w-[4.6875rem] lg:max-w-[6.25rem]"
                 />
             </div>
             <p className="w-[10ch] text-center text-sm font-medium text-black lg:text-xl">

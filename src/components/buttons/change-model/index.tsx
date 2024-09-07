@@ -23,7 +23,10 @@ export default function ButtonChangeModel({
             }}
             {...rest}
         >
-            <ProfileAdd size={largeScreen ? 24 : 14} variant="Bold" />
+            <ProfileAdd
+                size={largeScreen ? '1.5rem' : '0.875rem'}
+                variant="Bold"
+            />
             <span>Change Model</span>
         </button>
     )

@@ -37,7 +37,7 @@ const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
-                <SearchBox className="absolute z-10 ms-[5%] mt-[30px] w-[90%]" />
+                <SearchBox className="absolute z-10 ms-[5%] mt-[1.875rem] w-[90%]" />
                 <SelectLocationMap onSelectLocation={setLocation} />
             </div>
 

@@ -38,9 +38,9 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
                             onClick={() => setSelected(address?.id)}
                             key={address?.id}
                             className={cn(
-                                'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
+                                'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
                                 selected === address?.id &&
-                                    'border-[2px] border-[#2a4ba3] text-[#2A4BA3]'
+                                    'border-[0.125rem] border-[#2a4ba3] text-[#2A4BA3]'
                             )}
                         >
                             <RadioGroupItem

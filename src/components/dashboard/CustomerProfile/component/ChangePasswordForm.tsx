@@ -41,7 +41,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     }
 
     useEffect(() => {
-
         if (isSuccess && data?.success) {
             refetchUserData()
             handleClose()
@@ -65,7 +64,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4 md:min-w-[500px]"
+            className="flex flex-col items-start justify-center gap-4 md:min-w-[31.25rem]"
         >
             <InputWithActionButton
                 autoFocus
@@ -114,13 +113,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     8-100 characters
@@ -132,13 +131,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     Upper & lowercase letters
@@ -150,13 +149,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     At least one number or special character

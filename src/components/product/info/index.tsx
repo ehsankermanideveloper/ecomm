@@ -101,14 +101,14 @@ export default function InformationProduct() {
                 {false && <FeatureProtection />}
 
                 <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
-                    <Profile2User size="24" />
+                    <Profile2User size="1.5rem" />
                     <span>
                         Members with Plus status get free online Shipping.
                     </span>
                 </div>
 
                 <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
-                    <ShieldTick size="24" />
+                    <ShieldTick size="1.5rem" />
                     <span>Free 90-Day Returns</span>
                     <Link
                         href={`#`}

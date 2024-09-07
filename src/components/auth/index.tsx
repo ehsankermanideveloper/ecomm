@@ -87,8 +87,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                     <strong className="mx-1 text-[#000]">Privacy policy</strong>
                 </p>
             </div>
-            <div className="relative hidden h-full w-full grid-cols-3 grid-rows-3 divide-x-[1px] divide-y-[1px] divide-[#C0DAFD] p-4 lg:grid">
-                <div className="absolute bottom-0 start-5 z-[100] h-fit w-fit max-w-[600px]">
+            <div className="relative hidden h-full w-full grid-cols-3 grid-rows-3 divide-x-[0.0625rem] divide-y-[0.0625rem] divide-[#C0DAFD] p-4 lg:grid">
+                <div className="absolute bottom-0 start-5 z-[100] h-fit w-fit max-w-[37.5rem]">
                     <TextSwiper />
                 </div>
 

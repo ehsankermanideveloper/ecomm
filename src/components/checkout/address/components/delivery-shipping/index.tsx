@@ -54,9 +54,10 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
 
     const { cart, error, isLoading } = useSelector(selectCart)
 
-    const selected=cart?.shipmentMethodId??''
+    const selected = cart?.shipmentMethodId ?? ''
 
-    const handleSelect=(shipmentMethodId:string)=>partialAddInfo({shipmentMethodId})
+    const handleSelect = (shipmentMethodId: string) =>
+        partialAddInfo({ shipmentMethodId })
 
     return (
         <RadioGroup
@@ -69,10 +70,10 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                     onClick={() => handleSelect(shippingMethod.id)}
                     key={shippingMethod.id}
                     className={cn(
-                        'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
+                        'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
                         !shippingMethod.active && 'text-[#ACC6CD]',
                         selected === shippingMethod.id &&
-                            'border-[2px] border-[#3570DB]'
+                            'border-[0.125rem] border-[#3570DB]'
                     )}
                 >
                     <RadioGroupItem

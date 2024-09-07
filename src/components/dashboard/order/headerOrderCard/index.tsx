@@ -22,16 +22,32 @@ export default function HeaderOrderCard({
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
                     {slug === 'current' && (
-                        <MoreCircle variant="Bold" size={24} color="#3570DB" />
+                        <MoreCircle
+                            variant="Bold"
+                            size="1.5rem"
+                            color="#3570DB"
+                        />
                     )}
                     {slug === 'delivered' && (
-                        <TickCircle variant="Bold" size={24} color="#6DCB23" />
+                        <TickCircle
+                            variant="Bold"
+                            size="1.5rem"
+                            color="#6DCB23"
+                        />
                     )}
                     {slug === 'canceled' && (
-                        <CloseCircle variant="Bold" size={24} color="#DF5D54" />
+                        <CloseCircle
+                            variant="Bold"
+                            size="1.5rem"
+                            color="#DF5D54"
+                        />
                     )}
                     {slug === 'returned' && (
-                        <InfoCircle variant="Bold" size={24} color="#E5C60D" />
+                        <InfoCircle
+                            variant="Bold"
+                            size="1.5rem"
+                            color="#E5C60D"
+                        />
                     )}
                     <span className="text-lg font-semibold text-[#252525]">
                         {slug === 'current' && 'Current Order'}

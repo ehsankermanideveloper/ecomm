@@ -53,7 +53,7 @@ export default function ModalShareLinkSocial() {
 
             <div className="grid gap-4 px-4 pb-2 pt-4">
                 <button className="flex items-center justify-center gap-2 rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold text-[#344054]">
-                    <Copy size={20} /> <span>Copy Link</span>
+                    <Copy size="1.25rem" /> <span>Copy Link</span>
                 </button>
             </div>
         </>

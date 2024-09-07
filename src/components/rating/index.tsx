@@ -22,7 +22,7 @@ export default function Rating({ range = 5, onChange, ...rest }: Rating) {
                     <Star
                         type={count >= index + 1 ? 'solid' : 'outline'}
                         color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
-                        size={32}
+                        size="2rem"
                     />
                 </button>
             ))}

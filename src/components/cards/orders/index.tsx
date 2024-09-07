@@ -59,9 +59,9 @@ export default function CardOrder({
                         onClick={() => setShowProduct(!showProduct)}
                     >
                         {showProduct ? (
-                            <ArrowUp2 variant="Outline" size={24} />
+                            <ArrowUp2 variant="Outline" size="1.5rem" />
                         ) : (
-                            <ArrowDown2 variant="Outline" size={24} />
+                            <ArrowDown2 variant="Outline" size="1.5rem" />
                         )}
                     </button>
                 </div>
@@ -87,7 +87,7 @@ export default function CardOrder({
 
             {/* Download Receipt */}
             <div className="mt-4 flex items-center gap-2 font-medium text-[#3570DB]">
-                <ReceiptDiscount size={20} variant="Outline" />
+                <ReceiptDiscount size="1.25rem" variant="Outline" />
                 <Link href={'#'} className="underline">
                     Download Your Receipt
                 </Link>

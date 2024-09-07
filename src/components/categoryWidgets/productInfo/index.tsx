@@ -8,10 +8,10 @@ const index: FC<indexProps> = ({}) => {
     return (
         <div className="flex flex-row justify-between bg-[#F5F5F7] p-16">
             <section className="flex flex-col items-start justify-center gap-4">
-                <span className="max-w-[435px] text-wrap text-start text-base font-bold text-[#000] lg:text-3xl">
+                <span className="max-w-[27.1875rem] text-wrap text-start text-base font-bold text-[#000] lg:text-3xl">
                     Get up to $165 toward a new Apple Watch.
                 </span>
-                <span className="hidden max-w-[435px] text-wrap text-start font-normal text-[#595d62] lg:inline-block lg:text-lg">
+                <span className="hidden max-w-[27.1875rem] text-wrap text-start font-normal text-[#595d62] lg:inline-block lg:text-lg">
                     With Apple Trade In, just give us your eligible Apple Watch
                     and get credit for a new one. It’s good for you and
                     the planet.
@@ -25,7 +25,7 @@ const index: FC<indexProps> = ({}) => {
             </section>
 
             <Image
-                className="h-[94px] w-[142px] lg:h-[370px] lg:w-[550.5rem]"
+                className="h-[5.875rem] w-[8.875rem] lg:h-[23.125rem] lg:w-[550.5rem]"
                 src={'/images/category/productInfo.png'}
                 width={558}
                 height={370}

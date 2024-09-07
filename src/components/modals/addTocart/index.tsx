@@ -6,7 +6,7 @@ export default function ModalAddToCart() {
         <>
             <div className="border-b border-[#ddd] px-4 py-2">
                 <p className="flex items-center gap-1.5 text-lg font-medium text-[#3AAD00]">
-                    <TickCircle size={24} variant="Bold" /> Added to cart
+                    <TickCircle size="1.5rem" variant="Bold" /> Added to cart
                 </p>
             </div>
 

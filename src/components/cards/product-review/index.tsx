@@ -25,7 +25,7 @@ export default function CardProductReview(props: CardProductReview) {
         <div className="shadow-[0px 4px 40px 0px #0000001A] relative flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
             {/* option button */}
             <button className="absolute end-4 top-5">
-                <More size="24" variant="Outline" className="rotate-90" />
+                <More size="1.5rem" variant="Outline" className="rotate-90" />
             </button>
 
             <div className="flex items-center gap-3">
@@ -42,7 +42,7 @@ export default function CardProductReview(props: CardProductReview) {
                     <span className="text-xs font-semibold text-[#34A853]">
                         Verified Purchase
                     </span>
-                    <InfoCircle size="16" color="#000" variant="Outline" />
+                    <InfoCircle size="1rem" color="#000" variant="Outline" />
                 </div>
             </div>
 

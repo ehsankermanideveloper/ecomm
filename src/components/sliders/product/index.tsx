@@ -75,7 +75,7 @@ export default function SliderProduct() {
                         className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black opacity-30 shadow"
                     >
                         <ProfileAdd
-                            size={largeScreen ? 24 : 16}
+                            size={largeScreen ? '1.5rem' : '1rem'}
                             variant="Bold"
                         />
                         <span className="text-xs font-semibold lg:text-xl">
@@ -88,7 +88,7 @@ export default function SliderProduct() {
                         type="button"
                         className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black opacity-30 shadow"
                     >
-                        <I3DCubeScan size="24" variant="Outline" />
+                        <I3DCubeScan size="1.5rem" variant="Outline" />
                     </button>
 
                     {/* bullet : show on mobile  */}

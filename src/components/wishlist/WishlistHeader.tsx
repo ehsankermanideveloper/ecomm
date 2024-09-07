@@ -22,7 +22,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                            <Heart size="24" color="#070707" />
+                            <Heart size="1.5rem" color="#070707" />
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Recorder
                                 <span className="text-base font-semibold">
@@ -36,7 +36,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                 <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
                                     Favorites ({result?.length ?? 0})
                                 </div>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full flex-col">
                                     {success &&
                                         result?.map(
@@ -46,7 +46,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                             ) => (
                                                 <Fragment key={product?.id}>
                                                     {index > 0 && (
-                                                        <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                                        <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                                     )}
 
                                                     <div className="flex w-full flex-row justify-start gap-2 p-4">
@@ -79,7 +79,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                                                 </span>
                                                             </div>
                                                             <div className="flex flex-row justify-between">
-                                                                <span className="text-[13px] font-normal text-[#c69b08] underline">
+                                                                <span className="text-[0.8125rem] font-normal text-[#c69b08] underline">
                                                                     {
                                                                         productInstance
                                                                             ?.store
@@ -125,7 +125,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                             )
                                         )}
                                 </div>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
 
                                 <div className="flex flex-row items-center justify-between p-4">
                                     <Button className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">

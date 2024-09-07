@@ -93,7 +93,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                                         alt="time"
                                         width={14}
                                         height={14}
-                                        className="h-[14px] w-[14px]"
+                                        className="h-[0.875rem] w-[0.875rem]"
                                         src={'/icons/time.svg'}
                                     />
                                     {item.keyword}

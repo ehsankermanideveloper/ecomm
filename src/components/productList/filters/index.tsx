@@ -37,7 +37,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                     </CollapsibleLayoutItem>
                 </li>
             )}
-            <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
+            <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
             {brands && (
                 <li key={'filter'} className="w-full">
                     <CollapsibleLayoutItem
@@ -49,12 +49,12 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                 </li>
             )}
 
-            <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
+            <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
             {filters?.attributes &&
                 filters?.attributes?.map((attribute, index) => (
                     <Fragment key={attribute?.id}>
                         {!isFirst(index) && (
-                            <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
+                            <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
                         )}
                         <li key={attribute?.id} className="">
                             <CollapsibleLayoutItem

@@ -16,7 +16,7 @@ const MobileMenu: FC<indexProps> = ({}) => {
             <Link href={'#'}>
                 <li className="font-bold">Services</li>
             </Link>
-            <div className="h-4 w-[2px] bg-[#070707]" />
+            <div className="h-4 w-[0.125rem] bg-[#070707]" />
             {data.map((item) => (
                 <Link key={item.id} href={item?.url}>
                     <li className="w-max">{item?.name}</li>

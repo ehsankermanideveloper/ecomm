@@ -118,7 +118,7 @@ export default function ButtonFavorite({
                         deleteFav.mutate()
                     }}
                 >
-                    <Trash variant="Outline" size={24} />
+                    <Trash variant="Outline" size="1.5rem" />
                 </button>
             )}
         </>

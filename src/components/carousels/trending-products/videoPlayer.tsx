@@ -37,7 +37,11 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
         >
             {!play && (
                 <div className="pointer-events-none absolute inset-0 z-0 flex cursor-pointer items-center justify-center bg-black/50 text-white">
-                    <img src="/images/icons/video.svg" alt="video.svg" />
+                    <img
+                        src="/images/icons/video.svg"
+                        alt="video.svg"
+                        className="aspect-square w-14"
+                    />
                 </div>
             )}
             <video
@@ -49,7 +53,7 @@ const VideoPlayer = ({ src, poster, activeSlide }) => {
                 // onPlaying={handlePlay}
                 // onEnded={handlePause}
                 // onCanPlay={() => setPlay(false)}
-                className="cursor-pointer transition-none"
+                className="w-full cursor-pointer transition-none"
                 muted
                 playsInline
                 controls={false}

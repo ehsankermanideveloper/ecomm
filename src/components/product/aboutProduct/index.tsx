@@ -86,7 +86,7 @@ export default function AboutProduct() {
             </Accordion>
 
             <div className="mt-4 flex items-center gap-1 lg:hidden">
-                <InfoCircle size={18} />
+                <InfoCircle size="1.125rem" />
                 <span>Report This item</span>
             </div>
         </div>

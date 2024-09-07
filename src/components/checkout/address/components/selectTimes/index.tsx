@@ -53,7 +53,7 @@ const SelectTimes: FC<SelectTimesProps> = ({}) => {
     return (
         <RadioGroup
             value={selected}
-            className="scroll-0 flex flex-row justify-start gap-3 overflow-y-auto rounded-2xl border-[1px] border-[#D3E0E4] px-4 py-6"
+            className="scroll-0 flex flex-row justify-start gap-3 overflow-y-auto rounded-2xl border-[0.0625rem] border-[#D3E0E4] px-4 py-6"
             onValueChange={handleSelect}
         >
             {deliveryDates?.result?.map((time) => (

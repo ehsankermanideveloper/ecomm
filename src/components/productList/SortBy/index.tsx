@@ -13,10 +13,10 @@ interface SortByProps {}
 
 const SortBy: FC<SortByProps> = ({}) => {
     return (
-        <div className="flex flex-row items-center justify-start gap-4 min-w-[270px]">
+        <div className="flex min-w-[16.875rem] flex-row items-center justify-start gap-4">
             <span className="text-base font-medium text-[#000]">Sort by:</span>
             <Select>
-                <SelectTrigger className="w-[180px]">
+                <SelectTrigger className="w-[11.25rem]">
                     <SelectValue placeholder="select" />
                 </SelectTrigger>
                 <SelectContent>

@@ -103,12 +103,12 @@ export default function CardOrderItem({
                     >
                         {review?.length ? (
                             <>
-                                <Edit2 size={20} />
+                                <Edit2 size="1.25rem" />
                                 Edit a Review
                             </>
                         ) : (
                             <>
-                                <Message size={20} />
+                                <Message size="1.25rem" />
                                 Write a Review
                             </>
                         )}

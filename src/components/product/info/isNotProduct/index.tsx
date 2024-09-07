@@ -19,9 +19,9 @@ export default function FeatureInfoIsNotProduct() {
 
             <button
                 type="button"
-                className="flex h-12 w-60 items-center justify-center gap-2 rounded-xl bg-primary text-lg font-semibold text-white"
+                className="bg-primary flex h-12 w-60 items-center justify-center gap-2 rounded-xl text-lg font-semibold text-white"
             >
-                <Notification size="24" />
+                <Notification size="1.5rem" />
                 Let me know
             </button>
         </>

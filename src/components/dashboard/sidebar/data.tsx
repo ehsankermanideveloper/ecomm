@@ -13,47 +13,47 @@ import { Menu } from './type'
 
 export const menuData = [
     {
-        icon: <Home size={24} variant="Outline" />,
+        icon: <Home size="1.5rem" variant="Outline" />,
         name: 'Dashboard',
         link: '/dashboard',
     },
     {
-        icon: <Personalcard size={24} variant="Outline" />,
+        icon: <Personalcard size="1.5rem" variant="Outline" />,
         name: 'Profile management',
         link: '/dashboard/profile',
     },
     {
-        icon: <TaskSquare size={24} variant="Outline" />,
+        icon: <TaskSquare size="1.5rem" variant="Outline" />,
         name: 'Order & Return',
         link: '/dashboard/order/current',
     },
     {
-        icon: <Heart size={24} variant="Outline" />,
+        icon: <Heart size="1.5rem" variant="Outline" />,
         name: 'My Lists',
         link: '/dashboard/lists',
     },
     {
-        icon: <Message2 size={24} variant="Outline" />,
+        icon: <Message2 size="1.5rem" variant="Outline" />,
         name: 'Write & Reviews',
         link: '/dashboard/reviews',
     },
     {
-        icon: <Location size={24} variant="Outline" />,
+        icon: <Location size="1.5rem" variant="Outline" />,
         name: 'Addresses',
         link: '/dashboard/addresses',
     },
     {
-        icon: <Gift size={24} variant="Outline" />,
+        icon: <Gift size="1.5rem" variant="Outline" />,
         name: 'Gift Cards',
         link: '/dashboard/gift',
     },
     {
-        icon: <Notification size={24} variant="Outline" />,
+        icon: <Notification size="1.5rem" variant="Outline" />,
         name: 'Support & Message',
         link: '/dashboard/support',
     },
     {
-        icon: <CardPos size={24} variant="Outline" />,
+        icon: <CardPos size="1.5rem" variant="Outline" />,
         name: 'Payment Methods',
         link: '/dashboard/payment',
     },

@@ -14,7 +14,7 @@ const CheckoutForm = () => {
         event.preventDefault()
 
         if (!stripe || !elements) {
-            return  'Stripe.js has not yet loaded'
+            return 'Stripe.js has not yet loaded'
         }
 
         setIsLoading(true)
@@ -48,7 +48,7 @@ const CheckoutForm = () => {
             <OrderSummary
                 url="#"
                 submit
-                className="mx-auto max-w-[500px] lg:sticky"
+                className="mx-auto max-w-[31.25rem] lg:sticky"
             />
         </form>
     )

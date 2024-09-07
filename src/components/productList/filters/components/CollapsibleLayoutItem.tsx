@@ -30,7 +30,7 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
                 onClick={handelClick}
             >
                 {name}
-                {open ? <ArrowUp2 size={16} /> : <ArrowDown2 size={16} />}
+                {open ? <ArrowUp2 size="1rem" /> : <ArrowDown2 size="1rem" />}
             </span>
             <div className={cn('hidden w-full', open && 'flex')}>
                 {children}

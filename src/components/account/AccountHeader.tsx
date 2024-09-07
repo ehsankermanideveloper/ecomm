@@ -52,7 +52,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
                             <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                                <ProfileCircle size="24" color="#070707" />
+                                <ProfileCircle size="1.5rem" color="#070707" />
                                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                     Account
                                     <span className="w-[10ch] truncate text-base font-semibold">
@@ -83,13 +83,13 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </svg>
                                         </span>
 
-                                        <span className="text-sm font-semibold -tracking-[0.42px] text-[#070707]">
+                                        <span className="text-sm font-semibold -tracking-[0.02625rem] text-[#070707]">
                                             {user?.user?.email ??
                                                 user?.user?.phone}
                                         </span>
                                     </div>
                                 </div>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
                                     <Link href={'/dashboard/profile'}>
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
@@ -183,7 +183,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </li>
                                     </Link>
                                 </ul>
-                                <div className="h-[1px] w-full bg-[#e7e7e7]" />
+                                <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <div className="flex w-full cursor-pointer flex-row items-center justify-between px-[1rem] py-[0.5625rem]">
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <svg
@@ -216,7 +216,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     return (
         <Link href={'/auth'}>
             <div className="flex flex-row items-center bg-transparent pl-0">
-                <ProfileCircle size="24" color="#070707" />
+                <ProfileCircle size="1.5rem" color="#070707" />
                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
                     Sign in
                     <span className="text-base font-semibold">Account</span>

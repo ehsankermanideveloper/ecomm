@@ -73,12 +73,12 @@ export default function OrderDetails() {
                         router.push('/dashboard/order/current')
                     }}
                 >
-                    <ArrowLeft size={32} /> Order Details
+                    <ArrowLeft size="2rem" /> Order Details
                 </button>
 
                 {/* Download Receipt */}
                 <div className="ms-auto flex items-center gap-2 font-medium text-[#3570DB]">
-                    <ReceiptDiscount size={20} variant="Outline" />
+                    <ReceiptDiscount size="1.25rem" variant="Outline" />
                     <Link href={'#'} className="underline">
                         Download Your Receipt
                     </Link>

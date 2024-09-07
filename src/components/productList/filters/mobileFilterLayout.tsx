@@ -52,12 +52,12 @@ export function MobileFilterLayout({
                         </span>
                         <DrawerClose asChild>
                             <Add
-                                size={32}
+                                size="2rem"
                                 className="rotate-45 cursor-pointer"
                             />
                         </DrawerClose>
                     </div>
-                    <div className="my-4 h-[1px] w-full bg-[#E0E0E0]" />
+                    <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
                     {children}
 
                     <DrawerFooter>

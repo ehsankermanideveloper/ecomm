@@ -52,7 +52,7 @@ export default function OrderHeader() {
                                     key={`tab-${tab?.name}`}
                                     href={tab?.link}
                                     type="button"
-                                    className={`-mb-[1px] flex items-center gap-3 border-b-2 pb-2.5 text-lg font-medium capitalize duration-200 ${pathname === tab?.link ? 'border-[#4A8CE7] text-[#4A8CE7]' : 'border-transparent text-[#B0B0B0]'}`}
+                                    className={`-mb-[0.0625rem] flex items-center gap-3 border-b-2 pb-2.5 text-lg font-medium capitalize duration-200 ${pathname === tab?.link ? 'border-[#4A8CE7] text-[#4A8CE7]' : 'border-transparent text-[#B0B0B0]'}`}
                                 >
                                     {tab?.name}
                                     <div

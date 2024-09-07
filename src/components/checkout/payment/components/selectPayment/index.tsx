@@ -31,10 +31,10 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                     }}
                     key={payment?.id}
                     className={cn(
-                        'flex flex-row justify-start gap-3 rounded-2xl border-[1px] border-[#D3E0E4] p-4',
+                        'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
                         !payment?.active && 'text-[#ACC6CD]',
                         selectedPaymentMethodId === payment?.id &&
-                            'border-[2px] border-[#3570DB]'
+                            'border-[0.125rem] border-[#3570DB]'
                     )}
                 >
                     <RadioGroupItem

@@ -120,13 +120,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     8-100 characters
@@ -138,13 +138,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     Upper & lowercase letters
@@ -156,13 +156,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                         <TickCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#20BF86]"
-                            size={16}
+                            size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
                             className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
-                            size={16}
+                            size="1rem"
                         />
                     )}
                     At least one number or special character

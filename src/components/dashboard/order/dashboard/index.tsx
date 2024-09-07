@@ -12,19 +12,19 @@ export default function OrderDashboard() {
             name: 'In Progress',
             color: '#417FE6',
             count: counts.current,
-            icon: <Convert3DCube size={48} variant="Outline" />,
+            icon: <Convert3DCube size="3rem" variant="Outline" />,
         },
         {
             name: 'Delivered',
             color: '#7CCE56',
             count: counts.delivered,
-            icon: <BoxTick size={48} variant="Outline" />,
+            icon: <BoxTick size="3rem" variant="Outline" />,
         },
         {
             name: 'Canceled',
             color: '#FF4747',
             count: counts.canceled,
-            icon: <BoxTick size={48} variant="Outline" />,
+            icon: <BoxTick size="3rem" variant="Outline" />,
         },
     ]
 

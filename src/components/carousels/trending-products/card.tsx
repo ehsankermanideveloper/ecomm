@@ -3,6 +3,7 @@ import React from 'react'
 import VideoPlayer from './videoPlayer'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
+import Image from '@/components/image'
 
 type Props = {
     id: string
@@ -39,7 +40,13 @@ export default function Card({
             />
 
             <div className="flex items-start gap-3 rounded-b-[1.25rem] bg-white p-3">
-                <img src={gallery[1]} alt="" className="h-auto w-14" />
+                <Image
+                    width={320}
+                    height={604}
+                    src={gallery[1]}
+                    alt=""
+                    className="h-auto w-14"
+                />
 
                 <div>
                     <div className="flex gap-2">
