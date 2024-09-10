@@ -94,7 +94,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
                                                                 <Link
                                                                     href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                                                                 >
@@ -104,8 +104,8 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                 ?.productInstance
                                                                                 ?.product
                                                                                 ?.name
-                                                                        }
-                                                                        <span className="text-base font-light -tracking-[0.2rem] text-[#101622]">
+                                                                        }{' '}
+                                                                        <span className="text-base font-light text-[#101622]">
                                                                             {
                                                                                 product
                                                                                     ?.productInstance

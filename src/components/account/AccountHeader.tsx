@@ -83,7 +83,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </svg>
                                         </span>
 
-                                        <span className="text-sm font-semibold -tracking-[0.02625rem] text-[#070707]">
+                                        <span className="text-sm font-semibold text-[#070707]">
                                             {user?.user?.email ??
                                                 user?.user?.phone}
                                         </span>

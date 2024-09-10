@@ -62,12 +62,12 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
                                                                 <span>
                                                                     {
                                                                         product.name
                                                                     }
-                                                                    <span className="ms-2 text-base font-light -tracking-[0.2rem] text-[#101622]">
+                                                                    <span className="ms-2 text-base font-light text-[#101622]">
                                                                         {
                                                                             product.modelName
                                                                         }
