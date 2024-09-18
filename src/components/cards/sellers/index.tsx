@@ -1,13 +1,12 @@
 'use client'
-import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
-import React from 'react'
-import ButtonAddToCart from '../../buttons/addToCart'
-import useLargeScreen from '@/hooks/useLargeScreen'
-import SendSeller from '../../icons/sendSeller'
 import { InstancesProps } from '@/components/product/type'
+import useLargeScreen from '@/hooks/useLargeScreen'
+import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
+import ButtonAddToCart from '../../buttons/addToCart'
+import SendSeller from '../../icons/sendSeller'
 
 export default function CardSeller(props: InstancesProps) {
-    const { name, price, store } = props
+    const { name, price, store, id } = props
 
     const largeScreen = useLargeScreen()
 
@@ -46,7 +45,7 @@ export default function CardSeller(props: InstancesProps) {
                         </div>
                         <ButtonAddToCart
                             className="h-10 w-48"
-                            productInstanceId=""
+                            productInstanceId={id}
                         />
                     </>
                 )}

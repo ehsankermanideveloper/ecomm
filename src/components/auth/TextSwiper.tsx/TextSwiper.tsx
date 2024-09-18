@@ -20,7 +20,7 @@ export default function TextSwiper() {
     ]
 
     return (
-        <ContainerPrimary className="mt-5">
+        <ContainerPrimary className="mt-5 w-[90rem]">
             <Swiper
                 modules={[Navigation, Pagination, EffectFade, Autoplay]}
                 slidesPerView={1}
@@ -36,8 +36,8 @@ export default function TextSwiper() {
                 }}
             >
                 {data.map((item, index) => (
-                    <SwiperSlide key={`landing-slider-${index}`}>
-                        <p className="max-w-[31.25rem] pb-20 text-[40.5rem] font-bold">
+                    <SwiperSlide key={`login-slider-${index}`}>
+                        <p className="max-w-[31.25rem] pb-20 text-[2.5rem] font-bold">
                             {item}
                         </p>
                     </SwiperSlide>

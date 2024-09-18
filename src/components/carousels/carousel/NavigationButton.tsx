@@ -7,17 +7,21 @@ type Props = {
     prevID: string
     className?: string
 }
-export default function CarouselNavigationButton(props: Props) {
+export default function CarouselNavigationButton({
+    nextID,
+    prevID,
+    className,
+}: Props) {
     return (
         <div
             className={cn(
                 'absolute top-1/2 z-10 hidden w-full -translate-y-1/2 justify-between lg:flex',
-                props.className
+                className
             )}
         >
             <button
                 type="button"
-                id={props.prevID}
+                id={prevID}
                 className="-mb-5 -ms-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
                 aria-label="preview slide"
             >
@@ -26,7 +30,7 @@ export default function CarouselNavigationButton(props: Props) {
             <button
                 type="button"
                 aria-label="next slide"
-                id={props.nextID}
+                id={nextID}
                 className="-mb-5 -me-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg"
             >
                 <ArrowRight2 size="1.125rem" />
