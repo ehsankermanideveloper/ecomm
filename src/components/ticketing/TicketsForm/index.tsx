@@ -3,12 +3,14 @@ import { Button } from '@/components/ui/button'
 import type { FC, ReactNode } from 'react'
 import CreateTicketForm from './CreateTicketForm'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { cn } from '@/lib/utils'
 
 interface indexProps {
     handleClose?: () => void
     refId?: string
     refType?: TicketTypeEnum
     trigger: ReactNode | string
+    className?:string
 }
 
 const CreateTicket: FC<indexProps> = ({
@@ -16,6 +18,7 @@ const CreateTicket: FC<indexProps> = ({
     refId,
     refType,
     trigger,
+    className
 }) => {
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
@@ -29,7 +32,7 @@ const CreateTicket: FC<indexProps> = ({
 
     return (
         <Modal2
-            className="h-auto max-w-[500px]"
+            className={cn("h-auto max-w-[500px]",className)}
             trigger={trigger}
             onClose={handleClose}
             component={Component}

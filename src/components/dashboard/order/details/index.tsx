@@ -12,6 +12,11 @@ import { cn } from '@/lib/utils'
 import ButtonModal from '@/components/buttons/modal'
 import Modal from '@/components/modals/modal'
 import ModalOrderReturn from '@/components/modals/order-return'
+import { CreateTicket } from '@/components/ticketing'
+
+import HelpCircle from '@/components/icons/helpCircle'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { Button } from '@/components/ui/button'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -94,6 +99,15 @@ export default function OrderDetails() {
                 >
                     Online Payment
                 </button>
+                <CreateTicket
+                    trigger={
+                        <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
+                            <HelpCircle />
+                        </Button>
+                    }
+                    refId={result?.id}
+                    refType={TicketTypeEnum.ORDER}
+                />
             </div>
 
             <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">

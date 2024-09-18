@@ -13,6 +13,9 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
 
     const result = tickets?.result
 
+    if(!result||result?.length===0)
+        return<span className='text-gray-400' >not find any ticket</span>
+
     return (
         <>
             {result &&

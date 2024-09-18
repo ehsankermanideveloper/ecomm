@@ -1,18 +1,19 @@
-const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL 
-
 import { logout, refreshToken } from '@/redux/auth/authSlice'
-import store from '@/redux/store'
+
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 async function fetchWithAuth(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
-    const apiUrl = baseUrl + url
+    // Lazily import the store to avoid circular dependency
+    const {store}=await import('@/redux/store')
+    
     const state = store.getState()
     const accessToken = state.auth.accessToken
     const headers = new Headers(options.headers || {})
-    headers.set('Content-Type', 'application/json')
+    // headers.set('Content-Type', 'application/json')
+
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
@@ -23,7 +24,7 @@ async function fetchWithAuth(
         headers,
     }
 
-    let response = await fetch(apiUrl, optionsWithAuth)
+    let response = await fetch(apiUrl + url, optionsWithAuth)
 
     if (response.status === 401) {
         // Refresh token if the response is unauthorized
@@ -35,7 +36,7 @@ async function fetchWithAuth(
             // Retry the original request with the new token
             headers.set('Authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
-            response = await fetch(apiUrl, optionsWithAuth)
+            response = await fetch(apiUrl + url, optionsWithAuth)
         } else {
             // Handle failed token refresh by logging out
             await store.dispatch(logout())

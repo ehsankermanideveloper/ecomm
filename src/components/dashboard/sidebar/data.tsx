@@ -28,6 +28,11 @@ export const menuData = [
         link: '/dashboard/order/current',
     },
     {
+        icon: <Notification size="1.5rem" variant="Outline" />,
+        name: 'Tickets',
+        link: '/dashboard/tickets',
+    },
+    {
         icon: <Heart size="1.5rem" variant="Outline" />,
         name: 'My Lists',
         link: '/dashboard/lists',

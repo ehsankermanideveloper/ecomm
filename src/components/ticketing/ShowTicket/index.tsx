@@ -29,13 +29,13 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
   return (
     <div
       className={cn(
-        "flex flex-col h-[100vh] justify-between px-2 gap-1 relative",
+        "flex flex-col h-[70vh] justify-between gap-1",
         className
       )}
     >
       <div
         ref={layoutRef}
-        className="flex flex-col h-full justify-end  overflow-y-auto gap-1 "
+        className="h-full justify-end px-3  overflow-y-scroll gap-1 "
       >
         {messages &&
           messages.map((message) => (

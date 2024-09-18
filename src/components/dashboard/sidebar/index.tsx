@@ -62,6 +62,7 @@ export default function DashboardSidebar() {
                             index !== 0 &&
                             index !== 1 &&
                             index !== 2 &&
+                            index!==3&&
                             'opacity-30'
                         }
                     >
