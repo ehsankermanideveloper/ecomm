@@ -18,15 +18,19 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
     const { ticketId } = useTicketId()
 
     const result = tickets?.result
-    
+
     if (!result || result?.length === 0)
-        return <span className="text-gray-400 flex flex-row items-center justify-center w-full ">not find any ticket</span>
-    
+        return (
+            <span className="flex w-full flex-row items-center justify-center text-gray-400">
+                not find any ticket
+            </span>
+        )
+
     return (
         <>
             <ResizablePanelGroup
                 direction="horizontal"
-                className="w-full max-h-[70vh] rounded-lg border md:min-w-[450px]"
+                className="max-h-[70vh] w-full rounded-lg border md:min-w-[450px]"
             >
                 <ResizablePanel defaultSize={15}>
                     <TicketsList />
@@ -38,14 +42,22 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                             defaultSize={7}
                             className="bg-primary-100"
                         >
-                            {ticketId ? <UserInfo /> : 'select ticket'}
+                            {ticketId ? (
+                                <UserInfo />
+                            ) : (
+                                <span className="flex w-full flex-row items-center justify-center text-gray-400">
+                                    select ticket
+                                </span>
+                            )}
                         </ResizablePanel>
                         <ResizableHandle />
                         <ResizablePanel defaultSize={93} className="relative">
                             {ticketId ? (
                                 <ShowTicket className="h-full w-full overflow-y-auto" />
                             ) : (
-                                'select ticket'
+                                <span className="flex w-full flex-row items-center justify-center text-gray-400">
+                                    select ticket
+                                </span>
                             )}
                         </ResizablePanel>
                     </ResizablePanelGroup>
