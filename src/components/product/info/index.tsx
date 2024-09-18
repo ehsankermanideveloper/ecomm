@@ -16,6 +16,9 @@ import FeatureColors from '../features/colors'
 import FeatureGroupSize from '../features/groupSize'
 import FeatureProtection from '../features/protection'
 import { productCtx } from '../context'
+import { CreateTicket } from '@/components/ticketing'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { Button } from '@/components/ui/button'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -46,7 +49,11 @@ export default function InformationProduct() {
                         productInstanceSlug={productInstanceSlug}
                         productInstanceId={productInstanceId}
                     />
-
+                    <CreateTicket
+                    trigger={<Button>hello</Button>}
+                        refId={productInstanceId}
+                        refType={TicketTypeEnum.PRODUCT}
+                    />
                     <ButtonModal
                         activeModal="share-social"
                         className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"

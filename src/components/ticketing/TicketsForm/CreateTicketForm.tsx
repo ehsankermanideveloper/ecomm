@@ -1,0 +1,115 @@
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+
+import {
+    TicketTypeEnum,
+    useTicketingData,
+} from '@/queries/ticketing/useTicketingData'
+import { useEffect, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+
+interface CreateTicketFormProps {
+    handleClose?: () => void
+    refId?: string
+    refType?: TicketTypeEnum
+}
+
+interface IFormInput {
+    about?: string
+    title: string
+    message: string
+}
+
+const CreateTicketForm: FC<CreateTicketFormProps> = ({
+    handleClose,
+    refId,
+    refType,
+}) => {
+    const {
+        reset,
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    const { createTicket } = useTicketingData()
+
+    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        createTicket.mutate({
+            fileIds: [],
+            message: data?.message,
+            refId,
+            refType,
+            title: data?.title,
+        })
+    }
+
+    useEffect(() => {
+        if (createTicket?.isSuccess && handleClose) {
+            handleClose()
+            reset()
+        }
+    }, [createTicket?.isSuccess])
+
+    return (
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex w-full flex-col items-start justify-center gap-4"
+        >
+            <InputWithActionButton
+                autoFocus
+                placeholder="Enter Title"
+                type="text"
+                label="Title"
+                {...register('title', {
+                    required: 'Title is required',
+                })}
+                error={errors?.title?.message}
+            />
+            {refType !== TicketTypeEnum.OTHER ? (
+                <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
+                    About :<span className="text-black">{refId}</span>
+                </span>
+            ) : (
+                <InputWithActionButton
+                    placeholder="Enter About"
+                    type="text"
+                    label="About"
+                    readOnly={refType !== TicketTypeEnum.OTHER}
+                    {...register('about', {
+                        required: 'About is required',
+                    })}
+                    value={refId}
+                    error={errors?.about?.message}
+                />
+            )}
+            <div className="flex w-full flex-col justify-start">
+                <span className="text-sm font-medium text-[#3E5D66]">
+                    Enter Your Message
+                </span>
+                <Textarea
+                    {...register('message', {
+                        required: 'Message is required',
+                    })}
+                    rows={10}
+                    placeholder="Type your message here."
+                />
+                {errors?.message?.message && (
+                    <span className="text-red-500">
+                        {errors?.message?.message}
+                    </span>
+                )}
+            </div>
+
+            <Button
+                disabled={createTicket?.isPending}
+                type="submit"
+                className="float-right h-6 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-2 lg:text-lg"
+            >
+                Create
+            </Button>
+        </form>
+    )
+}
+export default CreateTicketForm

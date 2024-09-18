@@ -1,0 +1,32 @@
+import type { FC } from 'react'
+import TicketItem from './TicketItem'
+import { useTicketingData } from '@/queries/ticketing/useTicketingData'
+import { useTicketId } from '../lib/useTicketId'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+
+interface TicketsListProps {}
+
+const TicketsList: FC<TicketsListProps> = ({}) => {
+    const { tickets } = useTicketingData()
+    const { ticketId } = useTicketId()
+
+    const result = tickets?.result
+
+    return (
+        <>
+            {result &&
+                result.map((ticket) => (
+                    <Link href={`/dashboard/tickets/${ticket?.id}`}>
+                        <TicketItem
+                            data={ticket}
+                            className={cn(
+                                ticket.id === ticketId ? 'bg-primary-200' : ''
+                            )}
+                        />
+                    </Link>
+                ))}
+        </>
+    )
+}
+export default TicketsList
