@@ -11,7 +11,7 @@ import CardOrderItem from '../product-order'
 export default function CardOrder({
     status,
     items: products,
-    transactionCode,
+    orderCode,
     trackingCode,
     deliveredAt,
     id,
@@ -37,14 +37,19 @@ export default function CardOrder({
             <button
                 type="button"
                 className="w-full"
-                onClick={() => handleClick(transactionCode)}
+                onClick={() => orderCode && handleClick(orderCode)}
             >
                 <HeaderOrderCard
-                    {...{ createdAt, transactionCode }}
+                    {...{ createdAt, orderCode }}
                     price={cart?.invoice?.totalPrice}
                 />
 
-                <CardOrderShipping status={status?.type} date={deliveredAt} />
+                {deliveredAt && (
+                    <CardOrderShipping
+                        status={status?.type ?? 0}
+                        date={deliveredAt}
+                    />
+                )}
             </button>
 
             {/* items */}
@@ -73,13 +78,13 @@ export default function CardOrder({
                         maxHeight: showProduct ? 3 * 72 + 24 : 0,
                         marginTop: showProduct ? 12 : 0,
                     }}
-                    onClick={() => handleClick(transactionCode)}
+                    onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
                         <CardOrderItem key={`order-list-${index}`} {...item} />
                     ))}
 
-                    {showProduct && products?.length > 3 && (
+                    {showProduct && products && products?.length > 3 && (
                         <div className="absolute bottom-0 z-10 h-20 w-full bg-gradient-to-b from-white/20 to-white to-100%" />
                     )}
                 </div>

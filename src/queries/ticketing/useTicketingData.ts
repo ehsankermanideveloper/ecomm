@@ -28,6 +28,13 @@ export type Ticket = {
   user: TicketUser;
 };
 
+export type MessageFile = {
+  mimeType: string;
+  link: string;
+  type: string;
+  description: string;
+};
+
 export type Message = {
   id: string;
   createdAt: string;
@@ -36,7 +43,8 @@ export type Message = {
   authorId: string;
   authorType: AuthorTypeEnum;
   author: TicketUser;
-  files: string[];
+  files: { file: MessageFile; id: string }[];
+
 };
 
 export enum TicketTypeEnum {

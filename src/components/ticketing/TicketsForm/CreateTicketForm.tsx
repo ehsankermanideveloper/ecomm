@@ -1,12 +1,12 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { UploadImage } from '@/components/form/uploadImage'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-
 import {
     TicketTypeEnum,
     useTicketingData,
 } from '@/queries/ticketing/useTicketingData'
-import { useEffect, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface CreateTicketFormProps {
@@ -34,13 +34,13 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
     } = useForm<IFormInput>()
 
     const { createTicket } = useTicketingData()
-
+    const [fileIds, setFileIds] = useState<{ id: string; link: string }[]>([])
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         createTicket.mutate({
-            fileIds: [],
+            fileIds: fileIds?.map((file) => file?.id),
             message: data?.message,
-            refId,
-            refType,
+            refId: refId ?? '',
+            refType: refType ?? TicketTypeEnum.OTHER,
             title: data?.title,
         })
     }
@@ -101,6 +101,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                     </span>
                 )}
             </div>
+            <UploadImage label="hello" filesID={setFileIds} />
 
             <Button
                 disabled={createTicket?.isPending}

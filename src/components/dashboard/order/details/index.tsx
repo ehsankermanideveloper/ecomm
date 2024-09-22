@@ -26,7 +26,12 @@ type CardOrderContext = {
     returnList: string[]
     setReturnList: Dispatch<SetStateAction<string[]>>
 }
-export const cardOrderContext = createContext<CardOrderContext>(null)
+export const cardOrderContext = createContext<CardOrderContext>({
+    repurchase: false,
+    returnList: [],
+    setRepurchase: () => {},
+    setReturnList: () => {},
+})
 
 export default function OrderDetails() {
     const router = useRouter()
@@ -44,10 +49,10 @@ export default function OrderDetails() {
 
     const cart = result?.cart
     const createdAt = result?.createdAt
-    const transactionCode = result?.transactionCode
+    const transactionCode = result?.orderCode
     const items = result?.items
     const status = result?.status
-    const trackingCode = result?.transactionCode
+    const trackingCode = result?.orderCode
     const deliveryAt = result?.deliveredAt
     const id = result?.id
     const instanceStatusType = result?.instanceStatusType
@@ -70,15 +75,13 @@ export default function OrderDetails() {
         setReturnList,
     }
 
-
-
     const { data: orderHistory, refetch } = useQuery({
-        queryKey: ["getOrderHistory", code],
+        queryKey: ['getOrderHistory', id],
         queryFn: async ({ queryKey }) => {
-          const code = queryKey[1];
-          return await getOrderHistory(code as string ?? "");
+            const id = queryKey[1]
+            return await getOrderHistory((id as string) ?? '')
         },
-      });
+    })
 
     return (
         <cardOrderContext.Provider value={valueContext}>
@@ -137,7 +140,7 @@ export default function OrderDetails() {
                 <div>
                     <span>Order code: </span>
                     <span className="text-[#252525]">
-                        {result?.transactionCode}
+                        {result?.orderCode}
                     </span>
                 </div>
             </div>
@@ -249,12 +252,12 @@ export default function OrderDetails() {
                 component={<ModalOrderReturn />}
                 className="lg:max-w-xl"
             />
-             {orderHistory?.result && (
-        <TrackingHistory
-          className="bg-white p-4 rounded-xl "
-          data={orderHistory?.result}
-        />
-      )}
+            {orderHistory?.result && (
+                <TrackingHistory
+                    className="rounded-xl bg-white p-4"
+                    data={orderHistory?.result}
+                />
+            )}
         </cardOrderContext.Provider>
     )
 }

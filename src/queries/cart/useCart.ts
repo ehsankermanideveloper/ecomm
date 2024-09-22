@@ -56,6 +56,7 @@ const updateCartItemQuantityAPI = async ({
 }): Promise<any> => {
     const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ qty }),
     })
     return response.json()

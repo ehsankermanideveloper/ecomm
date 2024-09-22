@@ -114,7 +114,7 @@ export type ResultOrder = {
     sentAt?: null
     deliveredAt?: null
     trackingCode?: null
-    transactionCode?: string
+    orderCode?: string
     shippedAt?: string
     instanceStatusType?: number
     status?: {

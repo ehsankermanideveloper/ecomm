@@ -43,7 +43,7 @@ export function UploadImage({ filesID, label, ...rest }: UploadImage) {
         },
     })
 
-    const uploadHandle = () => inputRef.current.click()
+    const uploadHandle = () => inputRef?.current?.click()
 
     const deleteHandle = (imageId: string) => {
         deleteFileMutation.mutateAsync(imageId)
@@ -65,7 +65,7 @@ export function UploadImage({ filesID, label, ...rest }: UploadImage) {
     }
 
     useEffect(() => {
-        filesID(images)
+        if (filesID) filesID(images)
     }, [images])
 
     return (
