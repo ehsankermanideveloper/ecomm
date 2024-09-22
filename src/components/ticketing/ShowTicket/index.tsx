@@ -9,6 +9,9 @@ import Input from './Input'
 import ShowTextMessage from './ShowTextMessage'
 import { cn } from '@/lib/utils'
 import { useTicketId } from '../lib/useTicketId'
+import UploadFileComponent from './UploadFileComponent'
+import Modal2 from '@/components/modals/modal2'
+import { AttachSquare } from 'iconsax-react'
 
 interface ShowTicketProps {
     className?: string
@@ -51,9 +54,19 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
                     ))}
             </div>
 
-            <div className="sticky bottom-0 w-full">
-                <Input className="flex w-full flex-row items-center justify-between gap-2 p-2" />
-            </div>
+            <div className="sticky bottom-0 w-full flex flex-row">
+        <Input className="flex flex-row justify-between w-full gap-2 items-center p-2" />
+        <Modal2
+        className="max-w-[500px] w-full h-fit"
+          component={UploadFileComponent}
+          modalName="send Photo"
+          trigger={
+            <button>
+              <AttachSquare size="50" color="#FF8A65" />
+            </button>
+          }
+        />
+      </div>
         </div>
     )
 }

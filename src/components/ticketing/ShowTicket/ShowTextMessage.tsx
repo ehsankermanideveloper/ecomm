@@ -64,7 +64,7 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                             />
                         ))}
                     </div>
-                    {message}
+                    <div className="whitespace-pre-wrap">{message}</div>
                     <span className="text-xs text-gray-600">
                         {format(new Date(date), 'dd / MMM / yyyy-hh:mm')}
                     </span>
