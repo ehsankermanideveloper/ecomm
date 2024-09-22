@@ -96,6 +96,7 @@ export type citiesType = {
 const addNewAddressApi = async (item: NewAddress) => {
     const response = await fetchWithAuth('/locations/addresses', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
     })
     return response.json()

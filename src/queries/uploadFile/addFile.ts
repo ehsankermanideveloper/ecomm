@@ -6,6 +6,7 @@ export default async (formData: FormData) => {
     return await api('/storages/upload-file', {
         method: 'POST',
         headers: {
+            'Content-Type': 'application/json',
             Authorization: `Bearer ${accessToken}`,
         },
         body: formData,

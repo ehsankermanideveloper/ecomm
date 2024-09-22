@@ -34,6 +34,7 @@ export type PartialDataType = {
 const addToCartAPI = async (item: CartItem) => {
     const response = await fetchWithAuth('/carts/item', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
     })
     return response.json()
@@ -63,6 +64,7 @@ const updateCartItemQuantityAPI = async ({
 const clearCartAPI = async (): Promise<void> => {
     const response = await fetchWithAuth(`/carts/empty`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
     })
     return response.json()
 }
@@ -70,6 +72,7 @@ const clearCartAPI = async (): Promise<void> => {
 const mergeCartAPI = async (cartItems: CartItem[]): Promise<CartItem[]> => {
     const response = await fetchWithAuth(`/carts/merge`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cartItems),
     })
     return response.json()
@@ -107,6 +110,7 @@ export const getDeliveryDateAPI = async (
 const partialAddInfoAPI = async (data: PartialDataType) => {
     const response = await fetchWithAuth('/carts/info', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })
     return await response.json()
@@ -147,6 +151,7 @@ export const placeOrderAPI =
     async (): Promise<GetResponsePlaceOrderDataType> => {
         const response = await fetchWithAuth(`/carts/place-order`, {
             method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
         })
         return response.json()
     }

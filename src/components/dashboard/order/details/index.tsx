@@ -6,7 +6,7 @@ import { Link, useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { ArrowLeft, ReceiptDiscount } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import cancelOrder from '@/queries/order/cancelOrder'
 import { cn } from '@/lib/utils'
 import ButtonModal from '@/components/buttons/modal'
@@ -17,6 +17,8 @@ import { CreateTicket } from '@/components/ticketing'
 import HelpCircle from '@/components/icons/helpCircle'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Button } from '@/components/ui/button'
+import { getOrderHistory } from '@/queries/order/getOrderHistory'
+import TrackingHistory from '../TrackingHistory'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -67,6 +69,16 @@ export default function OrderDetails() {
         returnList,
         setReturnList,
     }
+
+
+
+    const { data: orderHistory, refetch } = useQuery({
+        queryKey: ["getOrderHistory", code],
+        queryFn: async ({ queryKey }) => {
+          const code = queryKey[1];
+          return await getOrderHistory(code as string ?? "");
+        },
+      });
 
     return (
         <cardOrderContext.Provider value={valueContext}>
@@ -237,6 +249,12 @@ export default function OrderDetails() {
                 component={<ModalOrderReturn />}
                 className="lg:max-w-xl"
             />
+             {orderHistory?.result && (
+        <TrackingHistory
+          className="bg-white p-4 rounded-xl "
+          data={orderHistory?.result}
+        />
+      )}
         </cardOrderContext.Provider>
     )
 }
