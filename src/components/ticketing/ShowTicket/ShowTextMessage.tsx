@@ -10,7 +10,7 @@ interface ShowTextMessageProps {
     message: string
     date: string
     className?: string
-    files?: { file: MessageFile; id: string }[]
+    files?: MessageFile[]
 }
 
 const ShowTextMessage: FC<ShowTextMessageProps> = ({
@@ -20,6 +20,9 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
     className,
     files,
 }) => {
+
+
+    console.log({files})
     return (
         <div
             className={cn(
@@ -40,15 +43,15 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                     <div className="">
                         {files?.map((file) => (
                             <Modal2
-                                key={file?.id}
+                                key={file?.fileId}
                                 trigger={
-                                    <button key={file?.id}>
+                                    <button key={file?.fileId}>
                                         <Image
                                             alt=""
                                             width={190}
                                             height={190}
                                             className="w-48"
-                                            src={file?.file?.link}
+                                            src={file?.url}
                                         />
                                     </button>
                                 }
@@ -57,7 +60,7 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                                         alt=""
                                         width={1000}
                                         height={1000}
-                                        src={file?.file?.link}
+                                        src={file?.url}
                                     />
                                 }
                                 modalName="pic"

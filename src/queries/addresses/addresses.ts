@@ -153,7 +153,9 @@ export const useAddresses = () => {
         getPreviousPageParam: (firstPage) =>
             firstPage?.pagination?.currentPage - 1,
         getNextPageParam: (lastPage) =>
-            lastPage?.pagination?.currentPage + 1 ?? null,
+            lastPage?.pagination?.currentPage != null
+                ? lastPage.pagination.currentPage + 1
+                : null,
     })
 
     return {
