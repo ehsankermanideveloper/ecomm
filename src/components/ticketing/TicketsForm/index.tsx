@@ -1,9 +1,8 @@
 import Modal2 from '@/components/modals/modal2'
-import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import type { FC, ReactNode } from 'react'
 import CreateTicketForm from './CreateTicketForm'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { cn } from '@/lib/utils'
 
 interface indexProps {
     handleClose?: () => void
