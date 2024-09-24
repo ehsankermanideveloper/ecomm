@@ -15,7 +15,7 @@ export default function OrderSlug() {
     useEffect(() => {
         switch (slug) {
             case 'current':
-                setQuery('status[0]=3&status[1]=4&status[2]=7')
+                setQuery('')
                 break
             case 'delivered':
                 setQuery('status[0]=8')
