@@ -71,7 +71,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             />
             {refType !== TicketTypeEnum.OTHER ? (
                 <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
-                    About :<span className="text-black">{refSubject}</span>
+                    About <span className="text-black">{refSubject}</span>
                 </span>
             ) : (
                 <InputWithActionButton
