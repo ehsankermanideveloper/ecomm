@@ -9,20 +9,23 @@ interface indexProps {
     handleClose?: () => void
     refId?: string
     refType?: TicketTypeEnum
+    refSubject?: ReactNode | string
     trigger: ReactNode | string
-    className?:string
+    className?: string
 }
 
 const CreateTicket: FC<indexProps> = ({
     handleClose,
     refId,
+    refSubject,
     refType,
     trigger,
-    className
+    className,
 }) => {
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
             <CreateTicketForm
+                refSubject={refSubject}
                 handleClose={handleClose}
                 refId={refId}
                 refType={refType}
@@ -32,7 +35,7 @@ const CreateTicket: FC<indexProps> = ({
 
     return (
         <Modal2
-            className={cn("h-auto max-w-[500px]",className)}
+            className={cn('h-auto max-w-[500px]', className)}
             trigger={trigger}
             onClose={handleClose}
             component={Component}

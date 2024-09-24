@@ -6,13 +6,14 @@ import {
     TicketTypeEnum,
     useTicketingData,
 } from '@/queries/ticketing/useTicketingData'
-import { useEffect, useState, type FC } from 'react'
+import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface CreateTicketFormProps {
     handleClose?: () => void
     refId?: string
     refType?: TicketTypeEnum
+    refSubject?: ReactNode | string
 }
 
 interface IFormInput {
@@ -25,6 +26,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
     handleClose,
     refId,
     refType,
+    refSubject,
 }) => {
     const {
         reset,
@@ -69,7 +71,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             />
             {refType !== TicketTypeEnum.OTHER ? (
                 <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
-                    About :<span className="text-black">{refId}</span>
+                    About :<span className="text-black">{refSubject}</span>
                 </span>
             ) : (
                 <InputWithActionButton

@@ -120,6 +120,7 @@ export default function OrderDetails() {
                             <HelpCircle />
                         </Button>
                     }
+                    refSubject={`create ticket for order: ${result?.orderCode}`}
                     refId={result?.id}
                     refType={TicketTypeEnum.ORDER}
                 />

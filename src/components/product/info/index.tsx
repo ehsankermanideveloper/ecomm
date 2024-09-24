@@ -51,6 +51,7 @@ export default function InformationProduct() {
                     />
 
                     <CreateTicket
+                        refSubject={productInstanceSlug}
                         trigger={
                             <Button className="absolute end-4 top-32 z-10 flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
                                 <HelpCircle />
