@@ -200,3 +200,16 @@ input[type='number'] {
 table tr:nth-child(even) {
     background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
 }
+
+
+.editor-output h1 {
+    font-size: 2em;
+    font-weight: bold;
+    margin: 1em 0;
+}
+
+.editor-output h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 0.75em 0;
+}
