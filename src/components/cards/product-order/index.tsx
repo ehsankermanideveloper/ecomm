@@ -1,14 +1,17 @@
 'use client'
+import ButtonModal from '@/components/buttons/modal'
 import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
 import { OrderItems } from '@/queries/order/type'
-import { Edit2, Message, Message2 } from 'iconsax-react'
-import { useContext, useEffect } from 'react'
-import ButtonModal from '@/components/buttons/modal'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
+import { useContext } from 'react'
 
 export default function CardOrderItem({
     id,
@@ -83,6 +86,20 @@ export default function CardOrderItem({
 
                         <span className="ms-auto text-lg font-bold">
                             {productInstance?.price}$
+                        </span>
+
+                        <span className="ms-auto text-lg font-bold">
+                            <CreateTicket
+                                title={`Return Item from Order #${code}`}
+                                trigger={
+                                    <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
+                                        Return this Item
+                                    </Button>
+                                }
+                                refSubject={`${productInstance?.slug}`}
+                                refId={productInstance?.id}
+                                refType={TicketTypeEnum.ORDER}
+                            />
                         </span>
                     </div>
                 </div>
