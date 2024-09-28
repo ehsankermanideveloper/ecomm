@@ -6,8 +6,14 @@ import { useMutation } from '@tanstack/react-query'
 import { ExportCurve } from 'iconsax-react'
 import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
+import { cn } from '@/lib/utils'
 
-export function UploadImage({ filesID, label, ...rest }: UploadImage) {
+export function UploadImage({
+    filesID,
+    className,
+    label,
+    ...rest
+}: UploadImage) {
     const id = label.split(' ').join('-').toLocaleLowerCase()
 
     const inputRef = useRef(null)
@@ -69,7 +75,7 @@ export function UploadImage({ filesID, label, ...rest }: UploadImage) {
     }, [images])
 
     return (
-        <div className="relative flex flex-col gap-1.5">
+        <div className={cn('relative flex flex-col gap-1.5', className)}>
             <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
                 {label}
             </label>
