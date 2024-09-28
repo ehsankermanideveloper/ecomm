@@ -170,7 +170,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -181,7 +181,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -191,7 +191,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -202,7 +202,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -213,7 +213,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -224,7 +224,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -236,7 +236,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: () => getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -246,7 +246,7 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async() =>await getData(),
+        onSuccess: async () => await getData(),
         onError: (error: any) => {
             console.log(error.message)
         },

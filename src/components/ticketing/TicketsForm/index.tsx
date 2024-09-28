@@ -6,6 +6,7 @@ import CreateTicketForm from './CreateTicketForm'
 
 interface indexProps {
     handleClose?: () => void
+    title?: string
     refId?: string
     refType?: TicketTypeEnum
     refSubject?: ReactNode | string
@@ -14,6 +15,7 @@ interface indexProps {
 }
 
 const CreateTicket: FC<indexProps> = ({
+    title,
     handleClose,
     refId,
     refSubject,
@@ -24,6 +26,7 @@ const CreateTicket: FC<indexProps> = ({
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
             <CreateTicketForm
+                title={title}
                 refSubject={refSubject}
                 handleClose={handleClose}
                 refId={refId}

@@ -11,6 +11,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface CreateTicketFormProps {
     handleClose?: () => void
+    title?:string
     refId?: string
     refType?: TicketTypeEnum
     refSubject?: ReactNode | string
@@ -23,6 +24,7 @@ interface IFormInput {
 }
 
 const CreateTicketForm: FC<CreateTicketFormProps> = ({
+    title,
     handleClose,
     refId,
     refType,
@@ -62,6 +64,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             <InputWithActionButton
                 autoFocus
                 placeholder="Enter Title"
+                value={title??null}
                 type="text"
                 label="Title"
                 {...register('title', {
@@ -103,7 +106,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                     </span>
                 )}
             </div>
-            <UploadImage label="hello" filesID={setFileIds} />
+            <UploadImage label="add images" className='w-full' filesID={setFileIds} />
 
             <Button
                 disabled={createTicket?.isPending}
