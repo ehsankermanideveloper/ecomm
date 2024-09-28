@@ -25,10 +25,10 @@ const SelectPayment: FC<SelectPaymentProps> = ({
         >
             {availablePaymentMethods.map((payment) => (
                 <div
-                    onClick={(e) => {
-                        e.preventDefault()
-                        payment.active && onSelect(payment?.id)
-                    }}
+                    // onClick={(e) => {
+                    //     e.preventDefault()
+                    //     payment.active && onSelect(payment?.id)
+                    // }}
                     key={payment?.id}
                     className={cn(
                         'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
