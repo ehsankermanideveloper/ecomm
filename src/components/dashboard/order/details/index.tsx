@@ -1,5 +1,11 @@
 'use client'
-import React, { createContext, Dispatch, SetStateAction, useState } from 'react'
+import React, {
+    createContext,
+    Dispatch,
+    SetStateAction,
+    useEffect,
+    useState,
+} from 'react'
 import CardOrder from '@/components/cards/orders'
 import { format } from 'date-fns'
 import { Link, useRouter } from '@/navigation'
@@ -19,12 +25,13 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Button } from '@/components/ui/button'
 import { getOrderHistory } from '@/queries/order/getOrderHistory'
 import TrackingHistory from '../TrackingHistory'
+import { OrderItems } from '@/queries/order/type'
 
 type CardOrderContext = {
     repurchase: boolean
     setRepurchase: Dispatch<SetStateAction<boolean>>
-    returnList: string[]
-    setReturnList: Dispatch<SetStateAction<string[]>>
+    returnList: OrderItems[]
+    setReturnList: Dispatch<SetStateAction<OrderItems[]>>
 }
 export const cardOrderContext = createContext<CardOrderContext>({
     repurchase: false,
@@ -59,7 +66,7 @@ export default function OrderDetails() {
     const address = result?.cart?.address
 
     const [repurchase, setRepurchase] = useState(false)
-    const [returnList, setReturnList] = useState<string[]>([])
+    const [returnList, setReturnList] = useState<OrderItems[]>([])
 
     const handleReturn = () => {
         if (!repurchase) setRepurchase(true)
@@ -82,6 +89,10 @@ export default function OrderDetails() {
             return await getOrderHistory((id as string) ?? '')
         },
     })
+
+    useEffect(() => {
+        console.log(returnList)
+    }, [returnList])
 
     return (
         <cardOrderContext.Provider value={valueContext}>
@@ -140,9 +151,7 @@ export default function OrderDetails() {
 
                 <div>
                     <span>Order code: </span>
-                    <span className="text-[#252525]">
-                        {result?.orderCode}
-                    </span>
+                    <span className="text-[#252525]">{result?.orderCode}</span>
                 </div>
             </div>
 

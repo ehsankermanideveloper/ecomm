@@ -13,6 +13,11 @@ import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useContext } from 'react'
 
+export type CardOrderItemProps = {
+    itemData: OrderItems
+    orderIs: string
+}
+
 export default function CardOrderItem({
     id,
     product,
@@ -35,9 +40,12 @@ export default function CardOrderItem({
 
     const handleCheckbox = (e: any) => {
         if (e.currentTarget.checked) {
-            setReturnList([...returnList, productInstance?.id])
+            setReturnList([
+                ...returnList,
+                { id, product, productInstance, qty, status, store },
+            ])
         } else {
-            setReturnList(returnList?.filter((v) => v !== productInstance?.id))
+            setReturnList(returnList?.filter((item) => item.id !== id))
         }
     }
 
@@ -86,20 +94,6 @@ export default function CardOrderItem({
 
                         <span className="ms-auto text-lg font-bold">
                             {productInstance?.price}$
-                        </span>
-
-                        <span className="ms-auto text-lg font-bold">
-                            <CreateTicket
-                                title={`Return Item from Order #${code}`}
-                                trigger={
-                                    <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
-                                        Return this Item
-                                    </Button>
-                                }
-                                refSubject={`${productInstance?.slug}`}
-                                refId={productInstance?.id}
-                                refType={TicketTypeEnum.ORDER}
-                            />
                         </span>
                     </div>
                 </div>

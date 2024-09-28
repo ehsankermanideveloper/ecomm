@@ -81,7 +81,8 @@ export default function CardOrder({
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
-                        <CardOrderItem key={`order-list-${index}`} {...item} />
+                        <CardOrderItem
+                         key={`order-list-${index}`} {...item} />
                     ))}
 
                     {showProduct && products && products?.length > 3 && (
