@@ -44,11 +44,8 @@ export default function CardOrder({
                     price={cart?.invoice?.totalPrice}
                 />
 
-                {deliveredAt && (
-                    <CardOrderShipping
-                        status={status?.type ?? 0}
-                        date={deliveredAt}
-                    />
+                {status && (
+                    <CardOrderShipping status={status} date={deliveredAt} />
                 )}
             </button>
 
@@ -81,8 +78,7 @@ export default function CardOrder({
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
-                        <CardOrderItem
-                         key={`order-list-${index}`} {...item} />
+                        <CardOrderItem key={`order-list-${index}`} {...item} />
                     ))}
 
                     {showProduct && products && products?.length > 3 && (
