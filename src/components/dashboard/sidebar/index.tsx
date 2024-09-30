@@ -5,6 +5,7 @@ import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { Edit, LogoutCurve, Sun1 } from 'iconsax-react'
 import { menuData } from './data'
+import useUserData from '@/queries/auth/useUserData'
 
 export default function DashboardSidebar() {
     const pathname = usePathname()
@@ -14,6 +15,8 @@ export default function DashboardSidebar() {
     const { user } = useAppSelector(selectAuth)
 
     const activeMenuItem = pathname.split('/')[2]
+
+    const { data: userData } = useUserData()
 
     return (
         <div className="rounded-2xl bg-white p-6">
@@ -65,9 +68,9 @@ export default function DashboardSidebar() {
                             {icon}
                             {name}
 
-                            {link == '/dashboard/support' && (
-                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-[#DF5D54] text-xs font-semibold text-white">
-                                    6
+                            {link == '/dashboard/notifications' && (
+                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-error-400 text-xs font-semibold text-white">
+                                    {userData?.result?.notification?.count}
                                 </div>
                             )}
 

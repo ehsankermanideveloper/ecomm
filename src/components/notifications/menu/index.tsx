@@ -11,8 +11,10 @@ export default function NotificationMenu({
 }: Props) {
     return (
         <button
-            className={`flex items-center gap-1 ${
-                active === type ? 'border-b border-black' : ''
+            className={`-mb-0.5 flex items-center gap-2 px-2 pb-2.5 ${
+                active === type
+                    ? 'border-b-2 border-primary-600 text-base-black'
+                    : 'text-grayscale-500'
             }`}
             aria-label={`${type} notifications, ${count} new`}
             onClick={onClick}

@@ -29,7 +29,7 @@ export const menuData = [
     },
     {
         icon: <TaskSquare size="1.5rem" variant="Outline" />,
-        name: 'Notifications',
+        name: 'Messages',
         link: '/dashboard/notifications',
     },
     // {

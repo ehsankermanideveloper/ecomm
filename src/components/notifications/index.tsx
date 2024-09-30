@@ -31,7 +31,7 @@ export default function Notifications() {
         if (notificationData) {
             setFilterData(
                 dataType === 'all'
-                    ? notificationData
+                    ? notificationData?.filter((f) => f.status === 'UNREAD')
                     : notificationData?.filter((f) => f.type === dataType)
             )
         }
@@ -39,28 +39,39 @@ export default function Notifications() {
 
     return (
         <>
-            <div className="flex items-center gap-5 rounded-2xl bg-white px-5 py-3">
-                <NotificationMenu
-                    type="all"
-                    count={String(totalCount ?? 0)}
-                    onClick={() => setDataType('all')}
-                    active={dataType}
-                />
-                {menuData?.map((item) => (
-                    <NotificationMenu
-                        key={item.type}
-                        {...item}
-                        onClick={() => setDataType(item.type)}
-                        active={dataType}
-                    />
-                ))}
-            </div>
+            {data?.result?.notifications?.length ? (
+                <>
+                    <div className="flex items-center gap-5 border-b-2 border-grayscale-200">
+                        <NotificationMenu
+                            type="all"
+                            count={String(totalCount ?? 0)}
+                            onClick={() => setDataType('all')}
+                            active={dataType}
+                        />
+                        {menuData.map((item) => (
+                            <NotificationMenu
+                                key={item.type}
+                                {...item}
+                                onClick={() => setDataType(item.type)}
+                                active={dataType}
+                            />
+                        ))}
+                    </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-4">
-                {filterData?.map((item) => (
-                    <NotificationCard key={item?.id} {...item} />
-                ))}
-            </div>
+                    <div className="mt-8 grid grid-cols-1 gap-4">
+                        {filterData?.map((item) => (
+                            <NotificationCard key={item?.id} {...item} />
+                        ))}
+                    </div>
+                </>
+            ) : (
+                <div className="flex h-full items-center justify-center text-[2.2vw] lg:text-[1.5vw]">
+                    <img
+                        src="/images/dashboard/empty-error.svg"
+                        className="w-[15em]"
+                    />
+                </div>
+            )}
 
             <Modal
                 modalName="notificationModal"
