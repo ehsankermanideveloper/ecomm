@@ -13,11 +13,14 @@ type Props = {
 }
 // verify OTP code
 export const verifyOTP = async (data: Props) => {
-    const response = await fetch(`${apiUrl}/auth/verify-code?lang=en`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-    })
+    const response = await fetch(
+        `${apiUrl}/auth/verify-code/customer?lang=en`,
+        {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        }
+    )
     if (!response.ok) {
         const errorData = await response.json()
         throw new Error(errorData?.snackbar?.message || 'Login failed')
