@@ -1,4 +1,6 @@
+'use client'
 import { logout, refreshToken } from '@/redux/auth/authSlice'
+import { getSession } from '@/utils/session'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -7,17 +9,18 @@ async function fetchWithAuth(
     options: RequestInit = {}
 ): Promise<Response> {
     // Lazily import the store to avoid circular dependency
-    const {store}=await import('@/redux/store')
-    
-    const state = store.getState()
-    const accessToken = state.auth.accessToken
+    const { store } = await import('@/redux/store')
+
+    // const state = store.getState()
+    // const accessToken = state.auth.accessToken
+    const token = await getSession()
+    const accessToken = token.accessToken
     const headers = new Headers(options.headers || {})
     // headers.set('Content-Type', 'application/json')
 
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
-
     // Clone the options object to avoid modifying the original
     const optionsWithAuth = {
         ...options,
@@ -42,6 +45,22 @@ async function fetchWithAuth(
             await store.dispatch(logout())
         }
     }
+
+    return response
+}
+
+export async function fetchWithoutAuth(
+    url: string,
+    options: RequestInit = {}
+): Promise<Response> {
+    const headers = new Headers(options.headers || {})
+
+    const optionsWithAuth = {
+        ...options,
+        headers,
+    }
+
+    let response = await fetch(apiUrl + url, optionsWithAuth)
 
     return response
 }

@@ -43,7 +43,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     useEffect(() => {
         dispatch(getUser())
-    }, [])
+    }, [dispatch])
 
     if (user)
         return (

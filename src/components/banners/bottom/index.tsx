@@ -3,6 +3,7 @@
 import React from 'react'
 import ContainerPrimary from '../../containers/primary'
 import ButtonShop from '../../ui/button.shop'
+import Image from 'next/image'
 
 export default function BannersBottom() {
     return (
@@ -32,7 +33,7 @@ export default function BannersBottom() {
                         </p>
                     </div>
                     <div className="relative ms-auto h-auto w-36 lg:w-72">
-                        <img src="/images/landing/banner-9-1.png" alt="" />
+                        <Image width={200} height={200} src="/images/landing/banner-9-1.png" alt="" />
                     </div>
                 </div>
             </div>

@@ -42,7 +42,6 @@ export default function ProductPage({}: Props) {
     const colors = attributes?.filter(
         (v) => v.field.fieldName === 'color-options'
     )[0]
-
     const [relatedProduct, setRelatedProduct] = useState()
 
     const { data } = useQuery({

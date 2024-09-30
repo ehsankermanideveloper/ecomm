@@ -6,6 +6,7 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
+import Image from 'next/image'
 
 type Props = {
     id: string
@@ -50,7 +51,7 @@ export default function Card({
                 href={`/product/${id}/${title}`}
                 className="relative flex-1 overflow-hidden rounded-2xl"
             >
-                <img src={image} alt="" className="aspect-square w-full" />
+                <Image width={200} height={200}  src={image} alt="" className="aspect-square w-full" />
 
                 <ColorBullets colors={colors} />
             </Link>

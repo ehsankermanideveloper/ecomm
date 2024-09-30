@@ -5,6 +5,7 @@ import BadgeOffer from '../../ui/Badge.offer'
 import PriceOffer from '../../prices/offer'
 import Favorite from '../../buttons/favorite'
 import ColorBullets from '../../color__bullets'
+import Image from 'next/image'
 
 type Props = {
     id?: string
@@ -52,7 +53,7 @@ export default function CardProductSkincare(props: Props) {
                 href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <img src={image} alt="" className="aspect-square w-full" />
+                <Image src={image} alt="" className="aspect-square w-full" />
 
                 <ColorBullets colors={colors} />
 

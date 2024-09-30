@@ -1,11 +1,14 @@
 import useLoading from '@/hooks/useLoading'
-import { getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
+import { CartData, getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { useEffect } from 'react'
+import { getCartIdFromCookies, gestCartId, addCartIdToCookies } from './cartId'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { Response } from '../types'
 
-interface CartItem {
+export interface CartItem {
     qty: number
     productInstanceId: string
 }
@@ -32,7 +35,8 @@ export type PartialDataType = {
 }
 
 const addToCartAPI = async (item: CartItem) => {
-    const response = await fetchWithAuth('/carts/item', {
+    const cartId = await gestCartId()
+    const response = await fetchWithAuth(`/carts/item/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
@@ -54,6 +58,7 @@ const updateCartItemQuantityAPI = async ({
     itemId: string
     qty: number
 }): Promise<any> => {
+    if (qty < 1) return
     const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -63,24 +68,33 @@ const updateCartItemQuantityAPI = async ({
 }
 
 const clearCartAPI = async (): Promise<void> => {
-    const response = await fetchWithAuth(`/carts/empty`, {
+    const cartId = await gestCartId()
+    const response = await fetchWithAuth(`/carts/empty/${cartId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
     })
     return response.json()
 }
 
-const mergeCartAPI = async (cartItems: CartItem[]): Promise<CartItem[]> => {
-    const response = await fetchWithAuth(`/carts/merge`, {
+export const mergeCartAPI = async ({
+    accessToken,
+}: {
+    accessToken: string
+}): Promise<Response<CartData>> => {
+    const cartId = await getCartIdFromCookies()
+    const response = await fetchWithAuth(`/carts/merge/${cartId}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cartItems),
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${accessToken}`,
+        },
     })
     return response.json()
 }
 
 export const getCartAPI = async (): Promise<GetResponseCart> => {
-    const response = await fetchWithAuth(`/carts/info`, {
+    const cartId = await gestCartId()
+    const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
     })
     return response.json()
@@ -109,7 +123,8 @@ export const getDeliveryDateAPI = async (
 }
 
 const partialAddInfoAPI = async (data: PartialDataType) => {
-    const response = await fetchWithAuth('/carts/info', {
+    const cartId = await gestCartId()
+    const response = await fetchWithAuth(`/carts/info/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -150,7 +165,8 @@ export type GetResponsePlaceOrderDataType = {
 
 export const placeOrderAPI =
     async (): Promise<GetResponsePlaceOrderDataType> => {
-        const response = await fetchWithAuth(`/carts/place-order`, {
+        const cartId = await gestCartId()
+        const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
         })
@@ -189,7 +205,7 @@ export const useCartActions = () => {
     const { mutate: updateCartItemQuantity } = useMutation({
         mutationFn: updateCartItemQuantityAPI,
         onMutate: () => {
-            setLoading(true)
+            // setLoading(true)
         },
         onSuccess: async () => await getData(),
         onError: (error: any) => {
@@ -211,7 +227,7 @@ export const useCartActions = () => {
     const { mutate: mergeCartItems } = useMutation({
         mutationFn: mergeCartAPI,
         onMutate: () => {
-            setLoading(true)
+            // setLoading(true)
         },
         onSuccess: async () => await getData(),
         onError: (error: any) => {

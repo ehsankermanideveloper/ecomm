@@ -22,13 +22,13 @@ export default function CardProduct({
     return (
         <div className="flex h-full w-full flex-col gap-3">
             <div className="relative overflow-hidden rounded-2xl">
-                <Image
+                {image&&<Image
                     src={image}
                     alt=""
                     width={360}
                     height={360}
                     className="aspect-square w-full"
-                />
+                />}
                 <ColorBullets {...{ colors }} />
             </div>
 

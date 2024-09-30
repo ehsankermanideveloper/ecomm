@@ -19,6 +19,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { getCartData, selectCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useSelector } from 'react-redux'
+import ShowItemQuantity from './components/ShowItemQuantity'
 
 interface CartHeaderProps {}
 
@@ -34,16 +35,12 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
     const handleUpdateQuantity = ({
         itemId,
-        type,
         qty,
     }: {
-        type: 'add' | 'minus'
         itemId: string
         qty: number
     }) => {
-        if (type === 'add') updateCartItemQuantity({ itemId, qty: qty + 1 })
-        else if (type === 'minus' && qty > 1)
-            updateCartItemQuantity({ itemId, qty: qty - 1 })
+        updateCartItemQuantity({ itemId, qty })
     }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
@@ -161,49 +158,14 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 )}
                                                             </div>
                                                             <div className="flex w-full flex-row justify-between">
-                                                                <div className="flex flex-row items-center justify-start font-semibold text-[#454545]">
-                                                                    <Button
-                                                                        onClick={() =>
-                                                                            handleUpdateQuantity(
-                                                                                {
-                                                                                    itemId: product?.id,
-                                                                                    qty: product?.qty,
-                                                                                    type: 'minus',
-                                                                                }
-                                                                            )
-                                                                        }
-                                                                        className="rounded-r-none border-[#b0b0b0]"
-                                                                        variant="outline"
-                                                                        size="icon"
-                                                                    >
-                                                                        <Minus className="h-5 w-5" />
-                                                                    </Button>
-                                                                    <Button
-                                                                        variant="outline"
-                                                                        size="icon"
-                                                                        className="cursor-default rounded-none border-l-0 border-r-0 border-[#b0b0b0] text-sm hover:bg-white"
-                                                                    >
-                                                                        {
-                                                                            product?.qty
-                                                                        }
-                                                                    </Button>
-                                                                    <Button
-                                                                        className="rounded-l-none border-[#b0b0b0]"
-                                                                        variant="outline"
-                                                                        size="icon"
-                                                                        onClick={() =>
-                                                                            handleUpdateQuantity(
-                                                                                {
-                                                                                    itemId: product?.id,
-                                                                                    qty: product?.qty,
-                                                                                    type: 'add',
-                                                                                }
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Add className="h-5 w-5" />
-                                                                    </Button>
-                                                                </div>
+                                                                <ShowItemQuantity
+                                                                    product={
+                                                                        product
+                                                                    }
+                                                                    handleUpdateQuantity={
+                                                                        handleUpdateQuantity
+                                                                    }
+                                                                />
                                                                 <div>
                                                                     <Button
                                                                         onClick={() =>
