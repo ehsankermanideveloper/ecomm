@@ -15,7 +15,7 @@ export default function CardOrderReturned() {
             {/* header */}
             <HeaderOrderCard />
 
-            <CardOrderShipping date='' status={5}  />
+            {/* <CardOrderShipping date='' status={}   /> */}
 
             {/* items */}
             <div className="pt-4">

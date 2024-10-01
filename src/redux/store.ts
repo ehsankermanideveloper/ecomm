@@ -21,7 +21,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['cart'],
+    blacklist: ['auth','cart'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)
@@ -30,8 +30,13 @@ export const store = configureStore({
     reducer: persistedRootReducer,
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
-            serializableCheck: false,
-            immutableCheck: false,
+            serializableCheck: {
+                // Ignore these action types
+                ignoredActions: ['persist/PERSIST'],
+                // Optionally ignore paths in the state
+                ignoredPaths: ['_persist.register'], // if needed
+            },
+            immutableCheck: true,
         }),
 })
 

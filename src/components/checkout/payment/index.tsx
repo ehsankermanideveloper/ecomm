@@ -1,29 +1,27 @@
 'use client'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
-import PageTitle from '../pageTitle'
-import SelectPayment from './components/selectPayment'
-import AddGiftCard from './components/addGiftCard'
-import AddDiscount from './components/addDiscount'
-import { redirect, useRouter } from '@/navigation'
-import { useSelector } from 'react-redux'
-import { selectCart } from '@/redux/cart/cartSlice'
+import { useRouter } from '@/navigation'
 import {
     placeOrderAPI,
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
+import { CartData } from '@/redux/cart/cartSlice'
+import type { FC } from 'react'
 import OrderSummary from '../cart/OrderSummary'
+import PageTitle from '../pageTitle'
+import AddDiscount from './components/addDiscount'
+import AddGiftCard from './components/addGiftCard'
+import SelectPayment from './components/selectPayment'
 
 interface PaymentPageProps {
     className?: string
+    cart: CartData
 }
 
-const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
+const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const { push } = useRouter()
     const { getData } = useCartActions()
-    const cartData = useSelector(selectCart)
-    const cart = cartData?.cart
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
@@ -33,12 +31,10 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
         await placeOrderAPI().then(async (placeOrderData) => {
             await getData()
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
-                await push(
-                    `/checkout/gateway/${placeOrderData.data.clientSecret}`
-                )
+                push(`/checkout/gateway/${placeOrderData.data.clientSecret}`)
 
             if (placeOrderData?.type === TypeOfPlaceOrder.ON_DELIVERY) {
-                await push('/checkout/payment-success')
+                push('/checkout/payment-success')
             }
         })
     }

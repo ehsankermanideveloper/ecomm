@@ -1,12 +1,11 @@
 import useLoading from '@/hooks/useLoading'
 import { CartData, getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { useAppDispatch } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { useEffect } from 'react'
-import { getCartIdFromCookies, gestCartId, addCartIdToCookies } from './cartId'
-import { selectAuth } from '@/redux/auth/authSlice'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { gestCartId, getCartIdFromCookies, newCartId } from './cartId'
 
 export interface CartItem {
     qty: number
@@ -96,7 +95,14 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
     const cartId = await gestCartId()
     const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
+    }).then(async (data) => {
+        if (data.status == 400) {
+            await newCartId()
+            console.log({ data: data.status == 400 })
+        }
+        return data
     })
+
     return response.json()
 }
 
@@ -169,6 +175,11 @@ export const placeOrderAPI =
         const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+        }).then(async (data) => {
+            if (data.status == 200) {
+                await newCartId()
+            }
+            return data
         })
         return response.json()
     }
@@ -258,11 +269,14 @@ export const useCartActions = () => {
         },
     })
     const { mutate: placeOrder, data: placeOrderData } = useMutation({
-        mutationFn: placeOrderAPI,
+        mutationFn: async () => await placeOrderAPI(),
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async () => {
+            await newCartId()
+            // await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },

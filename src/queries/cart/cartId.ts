@@ -2,27 +2,25 @@ import { GetResponseCart } from '@/redux/cart/cartSlice'
 import Cookies from 'js-cookie'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-
-
-
-
 export const CreateNewGestCart = async (): Promise<GetResponseCart> => {
     const response = await fetchWithAuth('/carts', {
         method: 'POST',
         headers: {},
     })
-
     return await response.json()
 }
 
 export const gestCartId = async (): Promise<string> => {
     const cartId = await getCartIdFromCookies()
     if (cartId) return cartId
-
     const newCart = await CreateNewGestCart()
     await addCartIdToCookies({ cartId: newCart?.result?.id })
-
     return newCart?.result?.id
+}
+
+export const newCartId = async (): Promise<string> => {
+    await clearCartIdFromCookies()
+    return gestCartId()
 }
 
 export const addCartIdToCookies = async ({ cartId }: { cartId: string }) => {
@@ -31,7 +29,6 @@ export const addCartIdToCookies = async ({ cartId }: { cartId: string }) => {
 
 export const getCartIdFromCookies = async (): Promise<string> => {
     const cartId = await Cookies.get('cartId')
-
     return cartId
 }
 

@@ -65,14 +65,11 @@ export default function ProductPage({}: Props) {
             <ContainerPrimary className="mt-10 flex flex-col gap-5 lg:flex-row">
                 <ContainerProduct>
                     <SliderProduct />
-
                     <AboutProduct />
-
                     <Sellers />
 
                     {false && <FeatureCompareProducts />}
                 </ContainerProduct>
-
                 <InformationProduct />
             </ContainerPrimary>
 
