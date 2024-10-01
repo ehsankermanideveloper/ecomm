@@ -25,6 +25,8 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
+        console.log(cart)
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
