@@ -1,3 +1,4 @@
+'use client'
 import BannersBottom from '@/components/banners/bottom'
 import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
@@ -10,7 +11,6 @@ import Header from '@/components/headers/header'
 import SliderLanding from '@/components/sliders/landing'
 import api from '@/lib/api'
 
-const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 export default async function IndexPage() {
     const widgets = await api('/market/widgets')

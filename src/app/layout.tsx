@@ -1,3 +1,4 @@
+
 import { ReactNode } from 'react'
 import './styles.css'
 import { Metadata, Viewport } from 'next'
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
     title: 'PWA with Next 14',
     description: 'PWA application with Next 14',
     generator: 'Next.js',
-    manifest: '/manifest.json',
+    // manifest: '/manifest.json',
     keywords: ['nextjs', 'nextjs14', 'next14', 'pwa', 'next-pwa'],
     icons: [
         { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
