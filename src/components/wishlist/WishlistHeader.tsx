@@ -33,7 +33,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
 
                         <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
                             <div className="w-[26.875rem]">
-                                <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-[#070707]">
+                                <div className="w-full p-4 pt-6 text-xl font-bold text-[#070707]">
                                     Favorites ({result?.length ?? 0})
                                 </div>
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
@@ -62,12 +62,12 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
                                                                 <span>
                                                                     {
                                                                         product.name
                                                                     }
-                                                                    <span className="ms-2 text-base font-light -tracking-[0.2rem] text-[#101622]">
+                                                                    <span className="ms-2 text-base font-light text-[#101622]">
                                                                         {
                                                                             product.modelName
                                                                         }

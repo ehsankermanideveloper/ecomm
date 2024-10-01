@@ -67,7 +67,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
                         <NavigationMenuContent>
                             <div className="w-[26.875rem]">
-                                <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-base-white">
+                                <div className="w-full p-4 pt-6 text-xl font-bold text-base-white">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
@@ -94,7 +94,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                             height={94}
                                                         />
                                                         <section className="mt-4 flex w-full flex-col gap-2">
-                                                            <div className="flex flex-row justify-between text-base font-bold -tracking-[0.2rem] text-[#070707]">
+                                                            <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
                                                                 <Link
                                                                     href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                                                                 >
@@ -105,7 +105,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                 ?.product
                                                                                 ?.name
                                                                         }
-                                                                        <span className="text-base font-light -tracking-[0.2rem] text-[#101622]">
+                                                                        <span className="text-base font-light text-[#101622]">
                                                                             {
                                                                                 product
                                                                                     ?.productInstance
