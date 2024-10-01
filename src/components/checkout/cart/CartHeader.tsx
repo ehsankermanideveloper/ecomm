@@ -64,7 +64,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
                         <NavigationMenuContent>
                             <div className="w-[26.875rem]">
-                                <div className="w-full p-4 pt-6 text-xl font-bold -tracking-[0.4] text-base-white">
+                                <div className="w-full p-4 pt-6 text-xl font-bold text-base-white">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
