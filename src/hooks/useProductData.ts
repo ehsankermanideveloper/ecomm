@@ -5,9 +5,10 @@ import {
     ProductProps,
     SuggestedInstanceProps,
 } from '@/components/product/type'
+import api from '@/lib/api'
 import productSlugId from '@/queries/product/productSlugId'
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import { useContext, useEffect, useState, useMemo } from 'react'
 
 type ReturnProps = {
@@ -18,16 +19,38 @@ type ReturnProps = {
     suggestedInstance: SuggestedInstanceProps | null
 }
 
-export default function useProductData(): ReturnProps {
+type Props = {
+    value?: string
+    field?: string
+}
+
+export default function useProductData({
+    field,
+    value,
+}: Props = {}): ReturnProps {
     const { slug } = useParams()
     const { featureID } = useContext(productCtx)
 
     const productInstanceSlug = slug[1]
     const productInstanceId = slug[0]
+    const searchParams = useSearchParams()
+    const optionField = searchParams.get('attributes[0][f]')
+    const optionValue = searchParams.get('attributes[0][v]')
+
+    const url =
+        optionField && optionValue
+            ? `/market/product/${productInstanceId}/${productInstanceSlug}?attributes[0][f]=${optionField}&attributes[0][v]=${optionField == 'color-options' ? '%23' : ''}${optionValue}`
+            : `/market/product/${productInstanceId}/${productInstanceSlug}`
 
     const { data } = useQuery({
-        queryKey: ['/market/product/', productInstanceId, productInstanceSlug],
-        queryFn: () => productSlugId(productInstanceId, productInstanceSlug),
+        queryKey: [
+            'product',
+            productInstanceId,
+            productInstanceSlug,
+            optionField ?? '',
+            optionValue ?? '',
+        ],
+        queryFn: async () => await await api(url),
     })
 
     const [seller, setSeller] = useState<SuggestedInstanceProps | null>(null)

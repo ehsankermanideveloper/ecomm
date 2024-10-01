@@ -20,10 +20,11 @@ import {
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import getReviews from '@/queries/reviews/getReviews'
-import getReviewsRating from '@/queries/reviews/getReviewsRating'
+// import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
 import ProgressbarProductRating from '@/components/progress/product-rating'
+import React from 'react'
 
 const data = Array.from({ length: 9 })
 
@@ -187,13 +188,6 @@ export default function ProductReviews() {
                             +{data.length - countCustomerImages}
                         </ButtonModal>
                     )}
-
-                    <Modal
-                        modalName="product-gallery"
-                        closeBack
-                        component={<ModalProductGallery />}
-                        className="lg:max-w-xl"
-                    />
                 </div>
             </ContainerPrimary>
 
@@ -273,6 +267,13 @@ export default function ProductReviews() {
                     ))}
                 </div>
             </ContainerPrimary>
+
+            <Modal
+                modalName="product-gallery"
+                closeBack
+                component={<ModalProductGallery />}
+                className="lg:max-w-xl"
+            />
         </>
     )
 }

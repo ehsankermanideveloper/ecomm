@@ -3,6 +3,8 @@
 import { Link } from '@/navigation'
 import React, { useContext, useState } from 'react'
 import { productCtx } from '../../context'
+import { useRouter } from 'next/navigation'
+import useUrl from '@/hooks/useUrl'
 
 type Props = {
     fieldId: string
@@ -16,6 +18,8 @@ type Props = {
 }
 
 export default function FeatureSize({ value, field, guide, fieldId }: Props) {
+    const router = useRouter()
+    const url = useUrl()
     const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
@@ -41,10 +45,12 @@ export default function FeatureSize({ value, field, guide, fieldId }: Props) {
                 {value?.map((item, index) => (
                     <button
                         key={`product-size-${index}`}
-                        className={`rounded-lg border-2 px-10 py-2 ${size === index ? 'border-white bg-white shadow-sm-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
+                        className={`rounded-lg border-2 px-10 py-2 ${size === index ? 'border-white bg-white' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                         onClick={() => {
                             setSize(index)
                             setFeatureID(fieldId)
+                            const URL = `${url}?attributes[0][f]=${field?.fieldName}&attributes[0][v]=${item}`
+                            router.push(URL)
                         }}
                     >
                         {item}

@@ -19,7 +19,7 @@ export default function ModalProductGallery() {
                 </p>
             </div>
 
-            <div className="relative mx-6 mt-auto aspect-square rounded-2xl lg:mt-5 lg:flex-1">
+            <div className="relative mt-auto aspect-square rounded-2xl px-6 lg:mt-5 lg:flex-1">
                 <Swiper
                     modules={[Navigation, EffectFade, Pagination]}
                     effect="fade"
@@ -29,9 +29,9 @@ export default function ModalProductGallery() {
                         prevEl: '#modal-product-slide-prevID',
                     }}
                     pagination={{
-                        el: '#product-gallery',
+                        el: '#productGallery',
                         renderBullet: (index, className) => {
-                            let url = galleries[index]?.file?.link
+                            let url = galleries?.[index]?.file?.link
 
                             return `<div class="swiper-pagination-bullet" style="background-image:url(${url})"></div>`
                         },
@@ -60,7 +60,7 @@ export default function ModalProductGallery() {
 
             <div className="scroll-0 relative mb-auto mt-4 flex-grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
                 <div
-                    id="product-gallery"
+                    id="productGallery"
                     className="mb-6 flex"
                     style={{
                         width: galleries?.length * 112,

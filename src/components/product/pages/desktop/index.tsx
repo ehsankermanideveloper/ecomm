@@ -23,7 +23,7 @@ import CarouselProductCustomerImages from '../../../carousels/product-customer-i
 import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
 
@@ -70,7 +70,7 @@ export default function ProductPage({}: Props) {
 
                     <Sellers />
 
-                    <FeatureCompareProducts />
+                    {false && <FeatureCompareProducts />}
                 </ContainerProduct>
 
                 <InformationProduct />
@@ -83,18 +83,18 @@ export default function ProductPage({}: Props) {
                     data={relatedProduct ? relatedProduct : []}
                 />
 
-                <CarouselTrendingProducts />
+                {false && <CarouselTrendingProducts />}
             </ContainerPrimary>
 
             {/* reviews */}
-            <ContainerPrimary className="mt-10 flex gap-5">
-                <ContainerProduct>
+            <ContainerPrimary className="mt-20 flex gap-5">
+                <ContainerProduct className="mt-10">
                     <CustomerRatings productInstanceId={productInstanceId} />
 
                     <hr className="mt-10 hidden border-t-2 lg:block" />
 
                     <div className="flex flex-col gap-10">
-                        <CarouselProductCustomerImages />
+                        {false && <CarouselProductCustomerImages />}
 
                         <CompareReviews />
 
@@ -151,9 +151,14 @@ export default function ProductPage({}: Props) {
                 </div>
             </ContainerPrimary>
 
-            <ContainerPrimary className="opacity-30">
-                <CarouselProducts title="Similar items you might like" />
-                <CarouselProducts title="Recently viewed items" />
+            <ContainerPrimary className="">
+                {false && (
+                    <>
+                        <CarouselProducts title="Similar items you might like" />
+                        <CarouselProducts title="Recently viewed items" />
+                    </>
+                )}
+
                 <div className="py-10" />
             </ContainerPrimary>
 

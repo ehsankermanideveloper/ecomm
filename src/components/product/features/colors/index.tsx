@@ -2,6 +2,8 @@
 
 import { useContext, useState } from 'react'
 import { productCtx } from '../../context'
+import useUrl from '@/hooks/useUrl'
+import { useRouter } from 'next/navigation'
 
 type Props = {
     fieldId: string
@@ -14,6 +16,9 @@ type Props = {
 }
 
 export default function FeatureColors({ value, field, fieldId }: Props) {
+    const url = useUrl()
+    const router = useRouter()
+
     const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
@@ -36,6 +41,9 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
                             onClick={() => {
                                 setSize(index)
                                 setFeatureID(fieldId)
+
+                                const URL = `${url}?attributes[0][f]=${field?.fieldName}&attributes[0][v]=${item.replace('#', '')}`
+                                router.push(URL)
                             }}
                         >
                             <div

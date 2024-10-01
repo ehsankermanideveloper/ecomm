@@ -483,31 +483,33 @@ export function MegaMenu() {
                         ))}
                     </NavigationMenuList>
                 </NavigationMenu>
-                <NavigationMenu className="pointer-events-none opacity-30">
-                    <NavigationMenuList>
-                        {['Sell', 'Gift Cards'].map((item) => (
-                            <NavigationMenuItem key={item}>
-                                <Link href="/" legacyBehavior passHref>
-                                    <NavigationMenuLink
-                                        className={cn(
-                                            navigationMenuTriggerStyle(),
-                                            'bg-transparent'
-                                        )}
-                                    >
-                                        {item}
-                                    </NavigationMenuLink>
-                                </Link>
+                {false && (
+                    <NavigationMenu className="pointer-events-none opacity-30">
+                        <NavigationMenuList>
+                            {['Sell', 'Gift Cards'].map((item) => (
+                                <NavigationMenuItem key={item}>
+                                    <Link href="/" legacyBehavior passHref>
+                                        <NavigationMenuLink
+                                            className={cn(
+                                                navigationMenuTriggerStyle(),
+                                                'bg-transparent'
+                                            )}
+                                        >
+                                            {item}
+                                        </NavigationMenuLink>
+                                    </Link>
+                                </NavigationMenuItem>
+                            ))}
+                            <NavigationMenuItem>
+                                <ShowLocation />
                             </NavigationMenuItem>
-                        ))}
-                        <NavigationMenuItem>
-                            <ShowLocation />
-                        </NavigationMenuItem>
 
-                        <NavigationMenuItem>
-                            <SelectLanguage />
-                        </NavigationMenuItem>
-                    </NavigationMenuList>
-                </NavigationMenu>
+                            <NavigationMenuItem>
+                                <SelectLanguage />
+                            </NavigationMenuItem>
+                        </NavigationMenuList>
+                    </NavigationMenu>
+                )}
             </ContainerPrimary>
         </div>
     )
