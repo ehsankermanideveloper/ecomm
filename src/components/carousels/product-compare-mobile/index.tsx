@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import Carousel from '@/components/carousels/carousel'
 import ButtonShowMoreLess from '@/components/buttons/show-more-less'
 import Price from '@/components/prices/price'
+import Image from 'next/image'
 
 const data = Array.from({ length: 4 })
 
@@ -52,7 +53,7 @@ export default function CarouselProductCompareMobile() {
                                     </div>
 
                                     <div>
-                                        <img src="/images/product/phone-2.png" />
+                                        <Image width={100} height={100} alt='' src="/images/product/phone-2.png" />
                                     </div>
 
                                     <div className="flex flex-col items-start gap-3 self-start">

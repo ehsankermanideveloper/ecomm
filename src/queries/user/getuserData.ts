@@ -69,6 +69,7 @@ const updateUserDataAPI = async (
 ): Promise<UpdateUserDataResultProps> => {
     const response = await fetchWithAuth(`/user/profile`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData),
     })
     return await response.json()
@@ -105,6 +106,7 @@ export const verifyEmailOrPhoneAPI = async (
 > => {
     const response = await fetchWithAuth(`/user/verify`, {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })
     return await response.json()
@@ -132,6 +134,7 @@ export const changePasswordAPI = async (
 ): Promise<ChangePasswordResponseType> => {
     const response = await fetchWithAuth('/user/change-password', {
         method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })
     return await response.json()

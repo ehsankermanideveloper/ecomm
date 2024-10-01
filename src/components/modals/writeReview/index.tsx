@@ -8,6 +8,7 @@ import Rating from '../../rating'
 import { useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
 import Price from '@/components/prices/price'
+import Image from 'next/image'
 
 export default function ModalWriteReview() {
     const searchParams = useSearchParams()
@@ -89,7 +90,7 @@ export default function ModalWriteReview() {
             <div className="h-[80vh] overflow-y-auto lg:pb-20">
                 <div className="flex items-center gap-4 border-b border-[#DDDDDD] p-4">
                     <div className="aspect-square w-40 overflow-hidden rounded-2xl">
-                        <img src="/images/product/phone-1.png" />
+                        <Image alt='' width={100} height={100}  src="/images/product/phone-1.png" />
                     </div>
 
                     <div className="flex flex-col">

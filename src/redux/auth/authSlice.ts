@@ -4,6 +4,12 @@ import { getUserDataInit } from '@/queries/user/getuserData'
 import { clearSession, getSession, setSession } from '@/utils/session'
 import { RootState } from '../store'
 import { logoutUser } from '@/queries/auth/logout'
+import { mergeCartAPI } from '@/queries/cart/useCart'
+import {
+    addCartIdToCookies,
+    clearCartIdFromCookies,
+} from '@/queries/cart/cartId'
+import { getCartData } from '../cart/cartSlice'
 
 interface AuthState {
     user: any
@@ -33,9 +39,13 @@ export const login = createAsyncThunk(
         await setSession({ accessToken, refreshToken })
         const response = await getUserDataInit({ accessToken })
         if (response.success && response?.result) {
+            const cart = await mergeCartAPI({ accessToken })
+            if (cart?.result?.id) {
+                await addCartIdToCookies({ cartId: cart?.result?.id })
+                await dispatch(getCartData()).unwrap()
+            }
             dispatch(setUser(response?.result))
         }
-
         return { accessToken, refreshToken }
     }
 )
@@ -44,12 +54,14 @@ export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
         const token = await getSession()
-
+        if (!token.accessToken) return
         const response = await getUserDataInit({
             accessToken: token.accessToken,
         })
+       
         if (response.success && response?.result) {
             dispatch(setUser(response?.result))
+            // dispatch(setToken())
         }
         return true
     }
@@ -59,9 +71,11 @@ export const logout = createAsyncThunk(
     'auth/logout',
     async (_, { dispatch }) => {
         const { refreshToken } = await getSession()
-         logoutUser({ refreshToken })
-         clearSession()
+        await logoutUser({ refreshToken })
+        await clearSession()
         dispatch(clearAuth())
+        await clearCartIdFromCookies()
+        await dispatch(getCartData()).unwrap()
     }
 )
 
@@ -85,6 +99,11 @@ export const refreshToken = createAsyncThunk(
     }
 )
 
+export const setToken = createAsyncThunk('', async (_, { dispatch }) => {
+    const token = await getSession()
+    return token
+})
+
 const authSlice = createSlice({
     name: 'auth',
     initialState,
@@ -92,6 +111,7 @@ const authSlice = createSlice({
         setUser(state, action: PayloadAction<any>) {
             state.user = action.payload
         },
+
         clearAuth(state) {
             state.user = null
             state.accessToken = null
@@ -104,6 +124,7 @@ const authSlice = createSlice({
                 state.status = 'loading'
                 state.error = null
             })
+
             .addCase(
                 login.fulfilled,
                 (
@@ -154,6 +175,19 @@ const authSlice = createSlice({
                 state.status = 'failed'
                 state.error = action.error.message || 'Failed to refresh token'
             })
+            .addCase(
+                setToken.fulfilled,
+                (
+                    state,
+                    action: PayloadAction<{
+                        accessToken: string
+                        refreshToken: string
+                    }>
+                ) => {
+                    state.accessToken = action.payload.accessToken
+                    state.refreshToken = action.payload.refreshToken
+                }
+            )
     },
 })
 

@@ -1,25 +1,44 @@
 'use client'
-import React, { createContext, Dispatch, SetStateAction, useState } from 'react'
+import React, {
+    createContext,
+    Dispatch,
+    SetStateAction,
+    useEffect,
+    useState,
+} from 'react'
 import CardOrder from '@/components/cards/orders'
 import { format } from 'date-fns'
 import { Link, useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { ArrowLeft, ReceiptDiscount } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import cancelOrder from '@/queries/order/cancelOrder'
 import { cn } from '@/lib/utils'
 import ButtonModal from '@/components/buttons/modal'
 import Modal from '@/components/modals/modal'
 import ModalOrderReturn from '@/components/modals/order-return'
+import { CreateTicket } from '@/components/ticketing'
+
+import HelpCircle from '@/components/icons/helpCircle'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { Button } from '@/components/ui/button'
+import { getOrderHistory } from '@/queries/order/getOrderHistory'
+import TrackingHistory from '../TrackingHistory'
+import { OrderItems } from '@/queries/order/type'
 
 type CardOrderContext = {
     repurchase: boolean
     setRepurchase: Dispatch<SetStateAction<boolean>>
-    returnList: string[]
-    setReturnList: Dispatch<SetStateAction<string[]>>
+    returnList: OrderItems[]
+    setReturnList: Dispatch<SetStateAction<OrderItems[]>>
 }
-export const cardOrderContext = createContext<CardOrderContext>(null)
+export const cardOrderContext = createContext<CardOrderContext>({
+    repurchase: false,
+    returnList: [],
+    setRepurchase: () => {},
+    setReturnList: () => {},
+})
 
 export default function OrderDetails() {
     const router = useRouter()
@@ -37,17 +56,17 @@ export default function OrderDetails() {
 
     const cart = result?.cart
     const createdAt = result?.createdAt
-    const transactionCode = result?.transactionCode
+    const transactionCode = result?.orderCode
     const items = result?.items
     const status = result?.status
-    const trackingCode = result?.transactionCode
+    const trackingCode = result?.orderCode
     const deliveryAt = result?.deliveredAt
     const id = result?.id
     const instanceStatusType = result?.instanceStatusType
     const address = result?.cart?.address
 
     const [repurchase, setRepurchase] = useState(false)
-    const [returnList, setReturnList] = useState<string[]>([])
+    const [returnList, setReturnList] = useState<OrderItems[]>([])
 
     const handleReturn = () => {
         if (!repurchase) setRepurchase(true)
@@ -62,6 +81,18 @@ export default function OrderDetails() {
         returnList,
         setReturnList,
     }
+
+    const { data: orderHistory, refetch } = useQuery({
+        queryKey: ['getOrderHistory', id],
+        queryFn: async ({ queryKey }) => {
+            const id = queryKey[1]
+            return await getOrderHistory((id as string) ?? '')
+        },
+    })
+
+    useEffect(() => {
+        console.log(returnList)
+    }, [returnList])
 
     return (
         <cardOrderContext.Provider value={valueContext}>
@@ -94,6 +125,16 @@ export default function OrderDetails() {
                 >
                     Online Payment
                 </button>
+                <CreateTicket
+                    trigger={
+                        <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
+                            <HelpCircle />
+                        </Button>
+                    }
+                    refSubject={`create ticket for order: ${result?.orderCode}`}
+                    refId={result?.id}
+                    refType={TicketTypeEnum.ORDER}
+                />
             </div>
 
             <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
@@ -110,9 +151,7 @@ export default function OrderDetails() {
 
                 <div>
                     <span>Order code: </span>
-                    <span className="text-[#252525]">
-                        {result?.transactionCode}
-                    </span>
+                    <span className="text-[#252525]">{result?.orderCode}</span>
                 </div>
             </div>
 
@@ -223,6 +262,12 @@ export default function OrderDetails() {
                 component={<ModalOrderReturn />}
                 className="lg:max-w-xl"
             />
+            {orderHistory?.result && (
+                <TrackingHistory
+                    className="rounded-xl bg-white p-4"
+                    data={orderHistory?.result}
+                />
+            )}
         </cardOrderContext.Provider>
     )
 }

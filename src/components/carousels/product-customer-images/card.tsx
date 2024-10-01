@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 type Props = {
     id: string
     title: string
@@ -33,7 +35,7 @@ export default function Card({
 }: Props) {
     return (
         <div className="relative h-[10.4375rem] w-[10.6875rem] overflow-hidden rounded-lg border border-[#CDCFD2]">
-            <img src={image} alt="" className="h-full w-full" />
+            <Image src={image} height={200} width={200} alt="" className="h-full w-full" />
         </div>
     )
 }

@@ -1,14 +1,22 @@
 'use client'
+import ButtonModal from '@/components/buttons/modal'
 import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
 import { OrderItems } from '@/queries/order/type'
-import { Edit2, Message, Message2 } from 'iconsax-react'
-import { useContext, useEffect } from 'react'
-import ButtonModal from '@/components/buttons/modal'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
+import { useContext } from 'react'
+
+export type CardOrderItemProps = {
+    itemData: OrderItems
+    orderIs: string
+}
 
 export default function CardOrderItem({
     id,
@@ -32,9 +40,12 @@ export default function CardOrderItem({
 
     const handleCheckbox = (e: any) => {
         if (e.currentTarget.checked) {
-            setReturnList([...returnList, productInstance?.id])
+            setReturnList([
+                ...returnList,
+                { id, product, productInstance, qty, status, store },
+            ])
         } else {
-            setReturnList(returnList?.filter((v) => v !== productInstance?.id))
+            setReturnList(returnList?.filter((item) => item.id !== id))
         }
     }
 

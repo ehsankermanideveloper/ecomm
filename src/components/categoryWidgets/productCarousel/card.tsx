@@ -4,6 +4,7 @@ import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
+import Image from 'next/image'
 
 export type CardProps = {
     id: string
@@ -46,7 +47,7 @@ export default function Card({
                 href={`/${locale}/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <img src={image} alt="" className="aspect-square w-full" />
+                <Image width={200} height={200} src={image} alt="" className="aspect-square w-full" />
 
                 <ColorBullets colors={colors} />
             </Link>

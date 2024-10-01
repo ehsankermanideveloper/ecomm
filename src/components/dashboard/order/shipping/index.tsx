@@ -1,10 +1,11 @@
 'use client'
 import ProgressBar from '@/components/progress/bar'
+import { ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import React, { useEffect, useState } from 'react'
 
-type Props = { date: string; status: number }
+type Props = { date: string; status:ResultOrder['status'] }
 
 export default function CardOrderShipping({ date, status }: Props) {
     const timeStamp = date ? Number(date) : 0
@@ -13,24 +14,44 @@ export default function CardOrderShipping({ date, status }: Props) {
     const [nextStep, setNextStep] = useState<string>()
     const [percent, setPercent] = useState<number>(50)
 
+    // PLACED = 1,
+    // PAYMENT_FAILED = 2,
+    // PROCESSING = 3,
+    // IN_PROGRESS = 4,
+    // CANCELLED = 5,
+    // REJECTED = 6,
+    // SHIPPED = 7,
+    // DELIVERED = 8,
+
+
     const statusMap = {
-        4: {
+        1: {
             color: '#3570DB',
-            name: 'Leaving center',
-            next: 'received by customer',
-            percent: 50,
+            name: 'order placed',
+            next: 'Processing',
+            percent: 15,
         },
+        2: { color: '#EF233C', name: 'Payment Failed', next: '', percent: 0 },
         3: {
             color: '#3570DB',
-            name: 'Leaving center',
-            next: 'received by customer',
+            name: 'Processing',
+            next: 'In Progress',
+            percent: 35,
+        },
+
+        4: {
+            color: '#3570DB',
+            name: 'In Progress',
+            next: 'Shipping',
             percent: 50,
         },
+        6: { color: '#EF233C', name: 'Rejected', next: '', percent: 100 },
+        5: { color: '#EF233C', name: 'Canceled', next: '', percent: 100 },
         7: {
             color: '#3570DB',
-            name: 'Leaving center',
-            next: 'received by customer',
-            percent: 50,
+            name: 'Shipping',
+            next: 'Delivered to Customer',
+            percent: 75,
         },
         8: {
             color: '#40C792',
@@ -38,11 +59,10 @@ export default function CardOrderShipping({ date, status }: Props) {
             next: '',
             percent: 100,
         },
-        5: { color: '#EF233C', name: 'Canceled', next: '', percent: 100 },
     }
 
     useEffect(() => {
-        const statusInfo = statusMap[status] || {
+        const statusInfo = statusMap[status.type] || {
             color: '#888888',
             name: 'Unknown Status',
             next: '',

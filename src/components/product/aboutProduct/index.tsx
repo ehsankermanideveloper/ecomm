@@ -9,6 +9,8 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
+import 'react-quill/dist/quill.snow.css' // Load Quill's snow theme CSS for editor
+import 'quill/dist/quill.core.css'
 import { SuggestedInstanceProps } from '../type'
 
 export default function AboutProduct() {
@@ -44,11 +46,15 @@ export default function AboutProduct() {
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
                         {product?.description?.html ? (
-                            <div
-                                dangerouslySetInnerHTML={{
-                                    __html: product.description.html,
-                                }}
-                            />
+                            <div className="editor-output ql-editor">
+                                <h3>Editor Output:</h3>
+                                {/* Render the output with the correct Quill styles */}
+                                <div
+                                    dangerouslySetInnerHTML={{
+                                        __html: product?.description?.html,
+                                    }}
+                                />
+                            </div>
                         ) : (
                             <p>No description available.</p>
                         )}

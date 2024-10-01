@@ -10,13 +10,13 @@ type Props = {
 export default function Card({ image, title }: Props) {
     return (
         <>
-            <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#FFEDEE] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
+            <div className="relative flex aspect-square w-24 items-center justify-center overflow-hidden rounded-full bg-[#FFEDEE] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
                 <Image
                     src={image}
                     alt={title}
                     width={96}
                     height={96}
-                    className="aspect-square w-16 duration-200 lg:w-24"
+                    className="aspect-square w-16 p-7 duration-200 lg:w-36"
                 />
             </div>
             <p className="w-[10ch] text-center text-sm font-medium text-black lg:text-lg">
@@ -25,5 +25,3 @@ export default function Card({ image, title }: Props) {
         </>
     )
 }
-
-

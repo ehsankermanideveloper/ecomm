@@ -24,6 +24,7 @@ import FeatureGroupSize from '../../features/groupSize'
 import { Fragment } from 'react'
 import FeatureSize from '../../features/size'
 import FeatureColors from '../../features/colors'
+import Image from 'next/image'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -222,7 +223,7 @@ export default function ProductPageMobile() {
             {/* banner */}
             <ContainerPrimary className="py-4">
                 <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
-                    <img src="/images/icons/logo-1.svg" alt="" />
+                    <Image width={200} height={200} src="/images/icons/logo-1.svg" alt="" />
 
                     <p className="text-xs font-black">
                         About E-comme + and All the benefits

@@ -1,11 +1,22 @@
 'use client'
-import Price from '@/components/prices/price'
-import useUrl from '@/hooks/useUrl'
-import { useSearchParams } from 'next/navigation'
-import { FormEvent, useContext, useState } from 'react'
-import { CheckBox, TextArea, UploadImage } from '../../form'
-import { FileType } from '../../form/uploadImage/type'
 import { cardOrderContext } from '@/components/dashboard/order/details'
+import useUrl from '@/hooks/useUrl'
+import {
+    TicketTypeEnum,
+    useTicketingData,
+} from '@/queries/ticketing/useTicketingData'
+import Image from 'next/image'
+import { useSearchParams } from 'next/navigation'
+import { useContext, useEffect, useState } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { TextArea, UploadImage } from '../../form'
+import { FileType } from '../../form/uploadImage/type'
+
+interface IFormInput {
+    about?: string
+    title: string
+    message: string
+}
 
 export default function ModalOrderReturn() {
     const searchParams = useSearchParams()
@@ -17,19 +28,46 @@ export default function ModalOrderReturn() {
 
     const url = useUrl()
 
-    const [filesID, setFilesID] = useState<FileType[]>()
     const [content, setContent] = useState<string>('')
 
     const [error, setError] = useState<string>()
 
-    const submitForm = (e: FormEvent) => {
-        e.preventDefault()
-        if (returnList.length)
-            alert('This endpoint not create! you can only cancel order.')
+    const {
+        reset,
+        register,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    const { createTicket } = useTicketingData()
+    const [fileIds, setFileIds] = useState<FileType[]>([])
+    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        createTicket.mutate({
+            fileIds: fileIds?.map((file) => file?.id),
+            message: `${returnList.map((item) => item?.productInstance?.title + '(instance Id==> ' + item?.productInstance?.id + ') \n')}  
+            
+            ${content}`,
+            refId: undefined,
+            refType: TicketTypeEnum.OTHER,
+            title: 'return order item',
+        })
     }
 
+    useEffect(() => {
+        if (createTicket?.isSuccess) {
+            ctx?.setRepurchase(false)
+            ctx?.setReturnList([])
+            if (typeof window !== undefined)
+                window.history.pushState(null, '', url)
+            reset()
+        }
+    }, [createTicket?.isSuccess])
+
     return (
-        <form onSubmit={submitForm} className="relative h-dvh lg:h-[85vh]">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="relative h-dvh lg:h-[85vh]"
+        >
             <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                     Returning reason
@@ -37,38 +75,39 @@ export default function ModalOrderReturn() {
             </div>
 
             <div className="h-[80vh] overflow-y-auto lg:pb-20">
-                <div className="flex items-center gap-4 border-b border-[#DDDDDD] p-4">
-                    <div className="aspect-square w-40 overflow-hidden rounded-2xl">
-                        <img src="/images/product/phone-1.png" />
-                    </div>
-
-                    <div className="flex flex-col">
-                        <p className="text-xl font-semibold text-black">
-                            Restored Apple iPhone 15 128GB - Green (Factory
-                            Unlocked) (Refurbished)
-                        </p>
-
-                        <Price
-                            currency="$"
-                            discount={35}
-                            price="685.99"
-                            className="text-xl"
+                {returnList.map((item) => (
+                    <div
+                        key={item?.id}
+                        className="flex items-center gap-4 border-b border-[#DDDDDD] p-4"
+                    >
+                        <Image
+                            width={200}
+                            height={200}
+                            alt=""
+                            className="h-10 w-10 rounded-lg"
+                            src={item?.product?.galleries?.[0]?.file?.link}
                         />
+
+                        <div className="flex flex-col">
+                            <p className="text-sm font-semibold text-black">
+                                {item.productInstance.title}
+                            </p>
+                        </div>
                     </div>
-                </div>
+                ))}
 
                 <div className="px-4 py-5">
-                    <p className="font-xl text-xl font-semibold text-black">
+                    {/* <p className="font-xl text-xl font-semibold text-black">
                         Choose or Describe your Reason for Returning
-                    </p>
+                    </p> */}
 
                     {error && <p className="text-error">{error}</p>}
 
                     <div className="mt-5 flex flex-col gap-4">
-                        <CheckBox label="Wrong Color Sent" />
+                        {/* <CheckBox label="Wrong Color Sent" />
                         <CheckBox label="It is different from the product photo" />
                         <CheckBox label="The product is damaged" />
-                        <CheckBox label="Another Reason" />
+                        <CheckBox label="Another Reason" /> */}
 
                         <TextArea
                             label="Describe your problem "
@@ -78,7 +117,7 @@ export default function ModalOrderReturn() {
                         />
                         <UploadImage
                             label="Upload image (Optional)"
-                            filesID={setFilesID}
+                            filesID={setFileIds}
                         />
                     </div>
                 </div>

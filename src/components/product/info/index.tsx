@@ -1,21 +1,24 @@
 'use client'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
 import useProductData from '@/hooks/useProductData'
+import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
-import { Fragment, useContext } from 'react'
+import { HelpCircle } from 'lucide-react'
+import { Fragment } from 'react'
 import Banner from '../../banners/banner'
 import Breadcrumb from '../../breadcrumb'
 import ButtonFavorite from '../../buttons/favorite'
 import ButtonModal from '../../buttons/modal'
-import FeatureInfoIsNotProduct from './isNotProduct'
-import FeatureInfoIsProduct from './isProduct'
-import ReviewCount from '../reviewCount'
-import useReviewRating from '@/hooks/useReviewRating'
-import FeatureSize from '../features/size'
 import FeatureColors from '../features/colors'
 import FeatureGroupSize from '../features/groupSize'
 import FeatureProtection from '../features/protection'
-import { productCtx } from '../context'
+import FeatureSize from '../features/size'
+import ReviewCount from '../reviewCount'
+import FeatureInfoIsNotProduct from './isNotProduct'
+import FeatureInfoIsProduct from './isProduct'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -45,6 +48,17 @@ export default function InformationProduct() {
                         productId={product?.id}
                         productInstanceSlug={productInstanceSlug}
                         productInstanceId={productInstanceId}
+                    />
+
+                    <CreateTicket
+                        refSubject={productInstanceSlug}
+                        trigger={
+                            <Button className="absolute end-4 top-32 z-10 flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
+                                <HelpCircle />
+                            </Button>
+                        }
+                        refId={productInstanceId}
+                        refType={TicketTypeEnum.PRODUCT}
                     />
 
                     <ButtonModal

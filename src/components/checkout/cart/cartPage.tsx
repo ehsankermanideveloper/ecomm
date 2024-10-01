@@ -4,15 +4,16 @@ import { Fragment, useEffect, type FC } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem, getCartData, selectCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { Add, Minus, Trash } from 'iconsax-react'
-import { Link } from '@/navigation'
+import { Trash } from 'iconsax-react'
+import ShowItemQuantity from './components/ShowItemQuantity'
 
 interface CartPageProps {
     className?: string
-    useActions?: typeof useCartActions // Optional injection for easier testing
+    useActions?: typeof useCartActions
 }
 
 const CartPage: FC<CartPageProps> = ({
@@ -30,16 +31,12 @@ const CartPage: FC<CartPageProps> = ({
 
     const handleUpdateQuantity = ({
         itemId,
-        type,
         qty,
     }: {
-        type: 'add' | 'minus'
         itemId: string
         qty: number
     }) => {
-        const newQty = type === 'add' ? qty + 1 : qty - 1
-        if (type === 'minus' && qty <= 1) return
-        updateCartItemQuantity({ itemId, qty: newQty })
+        updateCartItemQuantity({ itemId, qty })
     }
 
     const handleDeleteItem = (itemId: string) => {
@@ -95,45 +92,10 @@ const CartPage: FC<CartPageProps> = ({
                         ))}
                     </div>
                     <div className="flex w-full flex-row justify-between">
-                        <div className="flex flex-row items-center justify-start font-semibold text-[#454545]">
-                            <Button
-                                className="rounded-r-none border-[#b0b0b0]"
-                                variant="outline"
-                                size="icon"
-                                data-testid="minus"
-                                onClick={() =>
-                                    handleUpdateQuantity({
-                                        type: 'minus',
-                                        itemId: product?.id,
-                                        qty: product?.qty,
-                                    })
-                                }
-                            >
-                                <Minus className="h-5 w-5" />
-                            </Button>
-                            <Button
-                                variant="outline"
-                                size="icon"
-                                className="cursor-default rounded-none border-l-0 border-r-0 border-[#b0b0b0] text-sm hover:bg-white"
-                            >
-                                {product?.qty}
-                            </Button>
-                            <Button
-                                data-testid="add"
-                                className="rounded-l-none border-[#b0b0b0]"
-                                variant="outline"
-                                size="icon"
-                                onClick={() =>
-                                    handleUpdateQuantity({
-                                        type: 'add',
-                                        itemId: product?.id,
-                                        qty: product?.qty,
-                                    })
-                                }
-                            >
-                                <Add className="h-5 w-5" />
-                            </Button>
-                        </div>
+                        <ShowItemQuantity
+                            handleUpdateQuantity={handleUpdateQuantity}
+                            product={product}
+                        />
                         <div>
                             <Button
                                 data-testid="trash"

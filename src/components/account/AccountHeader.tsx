@@ -43,7 +43,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     useEffect(() => {
         dispatch(getUser())
-    }, [])
+    }, [dispatch])
 
     if (user)
         return (
@@ -170,12 +170,12 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </div>
                                         </li>
                                     </Link>
-                                    <Link href={'#'} className="opacity-30">
+                                    <Link href={'/dashboard/tickets'} className="">
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Notification className="h-4 w-4 font-normal text-[#070707]" />
 
-                                                <span>Messages</span>
+                                                <span>Tickets</span>
                                             </div>
                                             <Badge className="flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
                                                 2

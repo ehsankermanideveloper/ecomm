@@ -8,6 +8,7 @@ type OrderCount = {
     delivered: number
     canceled: number
     returned: number
+    placed: number
 }
 
 export default function useOrderCount(): OrderCount {
@@ -46,6 +47,7 @@ export default function useOrderCount(): OrderCount {
                 delivered: 0,
                 canceled: 0,
                 returned: 0,
+                placed: 0,
             }
 
         const counts = {
@@ -53,13 +55,15 @@ export default function useOrderCount(): OrderCount {
             delivered: 0,
             canceled: 0,
             returned: 0,
+            placed: 0,
         }
 
         result.forEach((item) => {
-            if ([3, 4, 7].includes(item.type))
+            if ([1, 3, 4, 7].includes(item.type))
                 counts.inProgress += Number(item.count)
             if (item.type === 8) counts.delivered = Number(item.count)
             if (item.type === 5) counts.canceled = Number(item.count)
+            if (item.type === 1) counts.placed = Number(item.count)
             // if (item.type === 'returned') counts.canceled = Number(item.count)
         })
 
@@ -71,5 +75,6 @@ export default function useOrderCount(): OrderCount {
         delivered: counts?.delivered,
         canceled: counts?.canceled,
         returned: counts?.returned,
+        placed: counts?.placed,
     }
 }
