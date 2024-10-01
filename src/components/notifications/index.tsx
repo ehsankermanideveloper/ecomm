@@ -1,0 +1,82 @@
+'use client'
+import React from 'react'
+import useNotifications, {
+    NotificationsType,
+} from '@/queries/notifications/useNotifications'
+import NotificationCard from './card'
+import NotificationMenu from './menu'
+import { useEffect, useMemo, useState } from 'react'
+import Modal from '../modals/modal'
+import NotificationModal from './modal'
+
+export default function Notifications() {
+    const { data } = useNotifications()
+
+    const menuData = data?.result?.types
+    const notificationData = data?.result?.notifications
+
+    const [dataType, setDataType] = useState('all')
+    const [filterData, setFilterData] = useState<NotificationsType[]>()
+
+    const totalCount = useMemo(
+        () =>
+            menuData?.length &&
+            menuData
+                ?.map((item) => Number(item.count))
+                .reduce((prev, next) => prev + next),
+        [menuData]
+    )
+
+    useEffect(() => {
+        if (notificationData) {
+            setFilterData(
+                dataType === 'all'
+                    ? notificationData?.filter((f) => f.status === 'UNREAD')
+                    : notificationData?.filter((f) => f.type === dataType)
+            )
+        }
+    }, [notificationData, dataType])
+
+    return (
+        <>
+            {data?.result?.notifications?.length ? (
+                <>
+                    <div className="flex items-center gap-5 border-b-2 border-grayscale-200">
+                        <NotificationMenu
+                            type="all"
+                            count={String(totalCount ?? 0)}
+                            onClick={() => setDataType('all')}
+                            active={dataType}
+                        />
+                        {menuData.map((item) => (
+                            <NotificationMenu
+                                key={item.type}
+                                {...item}
+                                onClick={() => setDataType(item.type)}
+                                active={dataType}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="mt-8 grid grid-cols-1 gap-4">
+                        {filterData?.map((item) => (
+                            <NotificationCard key={item?.id} {...item} />
+                        ))}
+                    </div>
+                </>
+            ) : (
+                <div className="flex h-full items-center justify-center text-[2.2vw] lg:text-[1.5vw]">
+                    <img
+                        src="/images/dashboard/empty-error.svg"
+                        className="w-[15em]"
+                    />
+                </div>
+            )}
+
+            <Modal
+                modalName="notificationModal"
+                component={<NotificationModal />}
+            />
+        </>
+    )
+}

@@ -28,38 +28,38 @@ export const menuData = [
         link: '/dashboard/order/current',
     },
     {
-        icon: <Notification size="1.5rem" variant="Outline" />,
-        name: 'Tickets',
-        link: '/dashboard/tickets',
+        icon: <TaskSquare size="1.5rem" variant="Outline" />,
+        name: 'Messages',
+        link: '/dashboard/notifications',
     },
-    {
-        icon: <Heart size="1.5rem" variant="Outline" />,
-        name: 'My Lists',
-        link: '/dashboard/lists',
-    },
-    {
-        icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'Write & Reviews',
-        link: '/dashboard/reviews',
-    },
-    {
-        icon: <Location size="1.5rem" variant="Outline" />,
-        name: 'Addresses',
-        link: '/dashboard/addresses',
-    },
-    {
-        icon: <Gift size="1.5rem" variant="Outline" />,
-        name: 'Gift Cards',
-        link: '/dashboard/gift',
-    },
-    {
-        icon: <Notification size="1.5rem" variant="Outline" />,
-        name: 'Support & Message',
-        link: '/dashboard/support',
-    },
-    {
-        icon: <CardPos size="1.5rem" variant="Outline" />,
-        name: 'Payment Methods',
-        link: '/dashboard/payment',
-    },
+    // {
+    //     icon: <Heart size="1.5rem" variant="Outline" />,
+    //     name: 'My Lists',
+    //     link: '/dashboard/lists',
+    // },
+    // {
+    //     icon: <Message2 size="1.5rem" variant="Outline" />,
+    //     name: 'Write & Reviews',
+    //     link: '/dashboard/reviews',
+    // },
+    // {
+    //     icon: <Location size="1.5rem" variant="Outline" />,
+    //     name: 'Addresses',
+    //     link: '/dashboard/addresses',
+    // },
+    // {
+    //     icon: <Gift size="1.5rem" variant="Outline" />,
+    //     name: 'Gift Cards',
+    //     link: '/dashboard/gift',
+    // },
+    // {
+    //     icon: <Notification size="1.5rem" variant="Outline" />,
+    //     name: 'Support & Message',
+    //     link: '/dashboard/support',
+    // },
+    // {
+    //     icon: <CardPos size="1.5rem" variant="Outline" />,
+    //     name: 'Payment Methods',
+    //     link: '/dashboard/payment',
+    // },
 ] satisfies Menu[]

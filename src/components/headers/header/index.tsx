@@ -6,6 +6,7 @@ import HeadUp from './HeadUp'
 import { MegaMenu } from '@/components/megaMenu'
 import SearchInput from '@/components/SearchInput'
 import MobileMenu from '@/components/MobileMenu'
+import React from 'react'
 
 interface indexProps {
     mobile?: boolean

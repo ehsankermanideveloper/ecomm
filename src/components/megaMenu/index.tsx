@@ -16,8 +16,9 @@ import * as React from 'react'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
 import ShowLocation from './ShowLocation'
-import useMegaCategories from '@/queries/useMegaCategories'
+import useMegaCategories from '@/queries/categories/useMegaCategories'
 import ContainerPrimary from '../containers/primary'
+import useMenuCategories from '@/queries/categories/useMenuCategories'
 
 // Types
 interface Category {
@@ -444,6 +445,7 @@ ListItem.displayName = 'ListItem'
 
 export function MegaMenu() {
     const categoryData = useMegaCategories()
+    const { data: menuData } = useMenuCategories()
 
     return (
         <div className="z-[21] w-full bg-[#F5F5F5] py-2">
@@ -461,25 +463,20 @@ export function MegaMenu() {
                                 />
                             </NavigationMenuContent>
                         </NavigationMenuItem>
-                        {[
-                            'Best Selling',
-                            'Home',
-                            'Fashion',
-                            'Baby',
-                            'Technology',
-                        ].map((item) => (
-                            <NavigationMenuItem
-                                key={item}
-                                className="opacity-30"
-                            >
-                                <Link href="/" legacyBehavior passHref>
+                        {menuData?.result?.map((item) => (
+                            <NavigationMenuItem key={item.slug}>
+                                <Link
+                                    href={`/search/${item.slug}`}
+                                    legacyBehavior
+                                    passHref
+                                >
                                     <NavigationMenuLink
                                         className={cn(
                                             navigationMenuTriggerStyle(),
                                             'bg-transparent'
                                         )}
                                     >
-                                        {item}
+                                        {item.name}
                                     </NavigationMenuLink>
                                 </Link>
                             </NavigationMenuItem>

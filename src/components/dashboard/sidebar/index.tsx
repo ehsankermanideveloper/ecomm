@@ -5,6 +5,7 @@ import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { Edit, LogoutCurve, Sun1 } from 'iconsax-react'
 import { menuData } from './data'
+import useUserData from '@/queries/auth/useUserData'
 
 export default function DashboardSidebar() {
     const pathname = usePathname()
@@ -14,6 +15,8 @@ export default function DashboardSidebar() {
     const { user } = useAppSelector(selectAuth)
 
     const activeMenuItem = pathname.split('/')[2]
+
+    const { data: userData } = useUserData()
 
     return (
         <div className="rounded-2xl bg-white p-6">
@@ -57,15 +60,7 @@ export default function DashboardSidebar() {
             <ul className="mt-8 flex flex-col gap-2">
                 {/* menuData import from ./data */}
                 {menuData?.map(({ icon, name, link }, index) => (
-                    <li
-                        className={
-                            index !== 0 &&
-                            index !== 1 &&
-                            index !== 2 &&
-                            index!==3&&
-                            'opacity-30'
-                        }
-                    >
+                    <li>
                         <Link
                             href={link ?? ''}
                             className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
@@ -73,9 +68,9 @@ export default function DashboardSidebar() {
                             {icon}
                             {name}
 
-                            {link == '/dashboard/support' && (
-                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-[#DF5D54] text-xs font-semibold text-white">
-                                    6
+                            {link == '/dashboard/notifications' && (
+                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-error-400 text-xs font-semibold text-white">
+                                    {userData?.result?.notification?.count}
                                 </div>
                             )}
 
