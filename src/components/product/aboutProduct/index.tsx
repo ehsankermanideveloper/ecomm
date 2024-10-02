@@ -9,7 +9,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import 'react-quill/dist/quill.snow.css' // Load Quill's snow theme CSS for editor
+import 'react-quill/dist/quill.snow.css' 
 import 'quill/dist/quill.core.css'
 import { SuggestedInstanceProps } from '../type'
 
