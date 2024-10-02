@@ -5,20 +5,20 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 
 export default function Authorization({ children }: Children) {
-    const { user, status } = useAppSelector(selectAuth)
+    const userData = useAppSelector(selectAuth)
 
-    if (status === 'loading')
+    if (userData?.status === 'loading')
         return (
             <div className="flex h-screen items-center justify-center">
                 Loading...
             </div>
         )
 
-    if (status === 'failed') redirect('/auth')
+    if (userData?.status === 'failed') redirect('/auth')
 
-    if (user == null) redirect('/auth')
+    if (userData?.user == null) redirect('/auth')
 
     // if (status === 'succeeded') return children
 
-    if (user) return children
+    if (userData?.user) return children
 }

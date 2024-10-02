@@ -5,11 +5,9 @@ import ContainerPrimary from '@/components/containers/primary'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 import { useRouter } from '@/navigation'
 
-type Props = { params: { clientSecret: string } }
-
-export default function Gateway({ params }: Props) {
+export default function Gateway({ params }: { params: { slug: string[] } }) {
     const { push } = useRouter()
-    const { clientSecret } = params
+    const clientSecret = params?.slug?.[0]
     if (!clientSecret) push('/cart')
 
     if (clientSecret)

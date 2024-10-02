@@ -1,6 +1,7 @@
 'use client'
 import { useRouter } from '@/navigation'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
+import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import OrderSummary from '../../cart/OrderSummary'
 
@@ -8,6 +9,9 @@ const CheckoutForm = () => {
     const stripe = useStripe()
     const elements = useElements()
     const router = useRouter()
+    const { params } = useParams()
+    const orderCode = params?.[1]
+
     const [isLoading, setIsLoading] = useState(false)
 
     const handleSubmit = async (event) => {
@@ -22,19 +26,14 @@ const CheckoutForm = () => {
         const { error, paymentIntent } = await stripe.confirmPayment({
             elements,
             confirmParams: {
-                // Return URL where the user will be redirected after the payment
                 return_url: `${window.location.origin}/checkout/payment-result`,
             },
             redirect: 'if_required',
         })
 
         setIsLoading(false)
-
-        if (error) {
-            router.push('/checkout/payment-failure')
-        } else if (paymentIntent && paymentIntent.status === 'succeeded') {
-            router.push('/checkout/payment-success')
-        }
+        if (orderCode) router.push(`/checkout/paymentStatus/${orderCode}`)
+        else router.push(`/`)
     }
 
     return (

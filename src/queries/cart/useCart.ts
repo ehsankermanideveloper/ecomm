@@ -156,8 +156,9 @@ export type GetResponsePlaceOrderDataType = {
         type: string
         message: {}
     }
-    type: TypeOfPlaceOrder
+    type: TypeOfPlaceOrder.STRIPE
     orderId: string
+    orderCode:string
     data: {
         clientSecret?: string
         orderId: string
@@ -168,21 +169,31 @@ export type GetResponsePlaceOrderDataType = {
         error?: Record<string, any>
     }
 }
-
-export const placeOrderAPI =
-    async (): Promise<GetResponsePlaceOrderDataType> => {
-        const cartId = await gestCartId()
-        const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-        }).then(async (data) => {
-            if (data.status == 200) {
-                await newCartId()
-            }
-            return data
-        })
-        return response.json()
+type PlaceOrderResponseOffline = {
+    success: boolean
+    orderId: string
+    data: {
+        message: string
     }
+    type: TypeOfPlaceOrder.ON_DELIVERY
+    orderCode: string
+}
+
+export const placeOrderAPI = async (): Promise<
+    GetResponsePlaceOrderDataType | PlaceOrderResponseOffline
+> => {
+    const cartId = await gestCartId()
+    const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+    }).then(async (data) => {
+        if (data.status == 200) {
+            await newCartId()
+        }
+        return data
+    })
+    return response.json()
+}
 
 export const useCartActions = () => {
     const { setLoading } = useLoading()

@@ -25,18 +25,16 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
-        console.log(cart)
-
     const handleSubmit = async (e) => {
         e.preventDefault()
 
         await placeOrderAPI().then(async (placeOrderData) => {
             await getData()
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
-                push(`/checkout/gateway/${placeOrderData.data.clientSecret}`)
+                push(`/checkout/gateway/${placeOrderData.data.clientSecret}/${placeOrderData?.data?.orderId}`)
 
             if (placeOrderData?.type === TypeOfPlaceOrder.ON_DELIVERY) {
-                push('/checkout/payment-success')
+                push(`/checkout/paymentStatus/${placeOrderData?.orderCode}`)
             }
         })
     }
