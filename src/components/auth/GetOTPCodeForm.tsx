@@ -5,13 +5,14 @@ import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
-import { useRouter } from 'next/navigation'
+
 import { useEffect, useState, useRef, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
 import useLoading from '@/hooks/useLoading'
+import { useRouter } from '@/navigation'
 
 interface GetVerificationCodeFormProps {}
 
@@ -27,6 +28,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     const [otp, setOtp] = useState<string | null>()
     const { param, setParam } = useQueryParams()
     const type = param('type')
+    const backUrl = param('backUrl')
     const router = useRouter()
     const [timeLeft, setTimeLeft] = useState<number>(120)
 
@@ -75,7 +77,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
         )
             dispatch(login(data?.result?.token)).then(() => {
                 router.refresh()
-                router.push('/')
+                router.push(backUrl ?? '/')
             })
         else if (
             isSuccess &&
