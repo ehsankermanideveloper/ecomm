@@ -1,8 +1,8 @@
 'use client'
 
-import useMutationNotificationsToRead from '@/queries/notifications/useMutationNotificationsToRead'
+import useMutationNotificationsToUnread from '@/queries/notifications/useMutationNotificationsToUnread'
 import { useQueryClient } from '@tanstack/react-query'
-import { CalendarAdd, Eye, More } from 'iconsax-react'
+import { EyeSlash, I3DRotate, More } from 'iconsax-react'
 import { useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
@@ -17,11 +17,11 @@ export default function NotificationOptionButton({ id, status }: Props) {
     const [isOpen, setIsOpen] = useState(false)
     const refContainer = useRef(null)
 
-    const { mutateAsync } = useMutationNotificationsToRead({
+    const { mutateAsync, isPending } = useMutationNotificationsToUnread({
         inAppIds: [id],
     })
 
-    const handleMarkAsRead = () => {
+    const handleMarkAsUnread = () => {
         mutateAsync().then((res) => {
             if (res?.success) {
                 queryClient.refetchQueries({ queryKey: ['userData'] })
@@ -36,33 +36,34 @@ export default function NotificationOptionButton({ id, status }: Props) {
     useOnClickOutside(refContainer, () => setIsOpen(false))
 
     return (
-        <div className="relative">
-            <button onClick={() => setIsOpen(true)}>
-                <More size={24} color="#000" variant="Linear" />
-            </button>
+        status !== 'UNREAD' && (
+            <div className="relative">
+                <button onClick={() => setIsOpen(true)}>
+                    <More size={24} color="#000" variant="Linear" />
+                </button>
 
-            {isOpen && (
-                <div
-                    ref={refContainer}
-                    className="absolute end-full top-full flex w-40 flex-col gap-3 rounded-2xl bg-base-white p-4"
-                    style={{ boxShadow: '0px 0px 40px 0px #45474533' }}
-                >
-                    {status === 'UNREAD' && (
-                        <button
-                            className="flex items-center gap-1 text-sm text-base-black"
-                            onClick={handleMarkAsRead}
-                        >
-                            <Eye size={16} />
-                            Mark as Read
-                        </button>
-                    )}
-
-                    <button className="flex items-center gap-1 text-sm text-base-black">
-                        <CalendarAdd size={16} />
-                        Set a Reminder
-                    </button>
-                </div>
-            )}
-        </div>
+                {isOpen && (
+                    <div
+                        ref={refContainer}
+                        className="absolute end-full top-full flex w-40 flex-col gap-3 rounded-2xl bg-base-white p-4"
+                        style={{ boxShadow: '0px 0px 40px 0px #45474533' }}
+                    >
+                        {isPending ? (
+                            <div className="text-primary-600">
+                                <I3DRotate size="20" className="animate-spin" />
+                            </div>
+                        ) : (
+                            <button
+                                className="flex items-center gap-1 text-sm text-base-black"
+                                onClick={handleMarkAsUnread}
+                            >
+                                <EyeSlash size={16} />
+                                Mark as Unread
+                            </button>
+                        )}
+                    </div>
+                )}
+            </div>
+        )
     )
 }

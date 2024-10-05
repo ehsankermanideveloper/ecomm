@@ -31,7 +31,7 @@ export default function Notifications() {
         if (notificationData) {
             setFilterData(
                 dataType === 'all'
-                    ? notificationData?.filter((f) => f.status === 'UNREAD')
+                    ? notificationData
                     : notificationData?.filter((f) => f.type === dataType)
             )
         }

@@ -20,6 +20,7 @@ export default function NotificationMenu({
             onClick={onClick}
         >
             <span className={`capitalize`}>{type}</span>
+
             <span className="flex aspect-square w-4 items-center justify-center rounded-full bg-primary-600 text-xs text-white">
                 {count}
             </span>
