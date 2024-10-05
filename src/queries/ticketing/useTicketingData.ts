@@ -3,59 +3,107 @@ import { Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export type TicketUser = {
-    firstName: string
-    lastName: string
-    phone: string
-    email: string
-    avatarUrl: string | null
-}
-
-export enum AuthorTypeEnum {
-    SUPPORTER = 'SUPPORTER',
-    USER = 'USER',
-}
-
-export type Ticket = {
-    id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: string | null
-    title: string
-    refId: string
-    refType: string
-    status: string
-    userId: string
-    user: TicketUser
-}
-
-export type MessageFile = {
-    url: string
-    fileId: string
-}
-
-export type Message = {
-    id: string
-    createdAt: string
-    message: string
-    ticketId: string
-    authorId: string
-    authorType: AuthorTypeEnum
-    author: TicketUser
-    files: MessageFile[]
-}
-
-export enum TicketTypeEnum {
-    PRODUCT = 'PRODUCT',
-    ORDER = 'ORDER',
-    OTHER = 'OTHER',
-}
-export type CreateTicketRequestType = {
-    message: string
-    fileIds: string[]
-    title: string
-    refId: string
-    refType: TicketTypeEnum
-}
+    firstName: string;
+    lastName: string;
+    phone: string;
+    email: string;
+    avatarUrl: string | null;
+  };
+  
+  export enum AuthorTypeEnum {
+    SUPPORTER = "SUPPORTER",
+    USER = "USER",
+  }
+  
+  export enum TicketStatusEnum {
+    NEW = "NEW",
+    RESPOND = "RESPOND",
+    IN_PROGRESS = "IN_PROGRESS",
+    CLOSED = "CLOSED",
+  }
+  export type ProductReference = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string;
+    productId: string;
+    categoryId: string;
+    brandId: string;
+    storeId: string;
+    title: string;
+    name: string;
+    slug: string;
+    uniqueSlug: string;
+    amount: number;
+    price: number;
+    priceUpdatedAt: null;
+    keywords: string;
+    instanceKey: string;
+    description: Record<string, unknown>; // More specific than {}
+    status: number;
+    salesCount: number;
+  };
+  
+  // Define OrderReference type
+  export type OrderReference = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string;
+    statusId: string;
+    userId: string;
+    cartId: string;
+    shippedAt: string;
+    deliveredAt: string;
+    trackingCode: string;
+    orderCode: string;
+    instanceStatusType: number;
+  };
+  
+  export type Reference = null | ProductReference | OrderReference;
+  
+  export type Ticket = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    deletedAt: string | null;
+    title: string;
+    refId: string;
+    refType: TicketTypeEnum;
+    status: TicketStatusEnum;
+    userId: string;
+    user: TicketUser;
+    reference: Reference;
+  };
+  
+  export type MessageFile = {
+    url: string;
+    fileId: string;
+  };
+  export type Message = {
+    id: string;
+    createdAt: string;
+    message: string;
+    ticketId: string;
+    authorId: string;
+    authorType: AuthorTypeEnum;
+    author: TicketUser;
+    files: MessageFile[];
+  };
+  
+  export enum TicketTypeEnum {
+    PRODUCT = "PRODUCT",
+    ORDER = "ORDER",
+    OTHER = "OTHER",
+  }
+  export type CreateTicketRequestType = {
+    message: string;
+    fileIds: string[];
+    title: string;
+    refId: string;
+    refType: TicketTypeEnum;
+  };
+  
 
 export const useTicketingData = () => {
     const { data: tickets, refetch } = useQuery({

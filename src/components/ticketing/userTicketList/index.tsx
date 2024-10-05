@@ -32,14 +32,14 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                 direction="horizontal"
                 className="max-h-[70vh] w-full rounded-lg border md:min-w-[450px]"
             >
-                <ResizablePanel defaultSize={15}>
+                <ResizablePanel defaultSize={30}>
                     <TicketsList />
                 </ResizablePanel>
                 <ResizableHandle />
-                <ResizablePanel defaultSize={85}>
+                <ResizablePanel defaultSize={85} className='border-2 border-black rounded-md'>
                     <ResizablePanelGroup direction="vertical">
                         <ResizablePanel
-                            defaultSize={7}
+                            defaultSize={10}
                             className="bg-primary-100"
                         >
                             {ticketId ? (

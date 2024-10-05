@@ -31,7 +31,7 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'flex h-[70vh] flex-col justify-between gap-1',
+                'flex h-[70vh] flex-col justify-between gap-1 ',
                 className
             )}
         >
