@@ -1,9 +1,7 @@
 'use client'
 
 import useUrl from '@/hooks/useUrl'
-import useMutationNotificationsToRead from '@/queries/notifications/useMutationNotificationsToRead'
 import useNotificationId from '@/queries/notifications/useNotificationId'
-import { useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { useSearchParams } from 'next/navigation'
 

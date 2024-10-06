@@ -31,15 +31,6 @@ const breadcrumbData = [
     { title: 'Sub page', url: '/product/saving-3/kkkk' },
 ]
 
-const dataTags = [
-    { name: 'price', review: 20 },
-    { name: 'material', review: 100 },
-    { name: 'size', review: 3 },
-    { name: 'appearnce', review: 53 },
-    { name: 'comfort', review: 15 },
-    { name: 'fit', review: 15 },
-]
-
 const dataAllReviews = [
     {
         name: 'Darcy',
@@ -223,7 +214,12 @@ export default function ProductPageMobile() {
             {/* banner */}
             <ContainerPrimary className="py-4">
                 <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
-                    <Image width={200} height={200} src="/images/icons/logo-1.svg" alt="" />
+                    <Image
+                        width={200}
+                        height={200}
+                        src="/images/icons/logo-1.svg"
+                        alt=""
+                    />
 
                     <p className="text-xs font-black">
                         About E-comme + and All the benefits

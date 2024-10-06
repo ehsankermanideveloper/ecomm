@@ -1,31 +1,49 @@
-import { Link } from '@/navigation'
+'use client'
+import { Link, usePathname } from '@/navigation'
 import { Copy } from 'iconsax-react'
-import React from 'react'
-
-const dataSocials = [
-    {
-        image: '/images/icons/telegram.png',
-        link: '',
-    },
-    {
-        image: '/images/icons/instagram.png',
-        link: '',
-    },
-    {
-        image: '/images/icons/whatsup.png',
-        link: '',
-    },
-    {
-        image: '/images/icons/x.png',
-        link: '',
-    },
-    {
-        image: '/images/icons/facebook.png',
-        link: '',
-    },
-]
+import React, { useState } from 'react'
 
 export default function ModalShareLinkSocial() {
+    const currentURL = window.location.href
+    const [isCopy, setIsCopy] = useState(false)
+
+    const dataSocials = [
+        {
+            image: '/images/icons/telegram.png',
+            link: `https://t.me/share/url?url=${currentURL}`,
+        },
+        {
+            image: '/images/icons/instagram.png',
+            link: `https://www.instagram.com/sharer/sharer.php?u=${currentURL}`,
+        },
+        {
+            image: '/images/icons/whatsup.png',
+            link: `https://api.whatsapp.com/send?%20${currentURL}`,
+        },
+        {
+            image: '/images/icons/x.png',
+            link: `https://twitter.com/intent/tweet?url=${currentURL}`,
+        },
+        {
+            image: '/images/icons/facebook.png',
+            link: `https://www.facebook.com/sharer/sharer.php?u=${currentURL}`,
+        },
+    ]
+
+    const copyURL = () => {
+        setIsCopy(true)
+        navigator.clipboard
+            .writeText(currentURL)
+            .then(() => {
+                setTimeout(() => {
+                    setIsCopy(false)
+                }, 300)
+            })
+            .catch((err) => {
+                console.error('Error copying address: ', err)
+            })
+    }
+
     return (
         <>
             <div className="border-b border-[#ddd] px-4 py-2">
@@ -40,7 +58,12 @@ export default function ModalShareLinkSocial() {
                 </span>
                 <div className="flex gap-2.5">
                     {dataSocials.map((social, index) => (
-                        <Link href={social.link} key={`social-icon-${index}`}>
+                        <Link
+                            href={social.link}
+                            key={`social-icon-${index}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
                             <img
                                 src={social.image}
                                 alt=""
@@ -51,9 +74,18 @@ export default function ModalShareLinkSocial() {
                 </div>
             </div>
 
-            <div className="grid gap-4 px-4 pb-2 pt-4">
-                <button className="flex items-center justify-center gap-2 rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold text-[#344054]">
-                    <Copy size="1.25rem" /> <span>Copy Link</span>
+            <div className="grid h-16 w-full items-center gap-4 px-4 pb-2 pt-4">
+                <button
+                    className="flex items-center justify-center gap-2 rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold text-[#344054]"
+                    onClick={copyURL}
+                >
+                    {!isCopy ? (
+                        <>
+                            <Copy size="1.25rem" /> <span>Copy Link</span>
+                        </>
+                    ) : (
+                        'The site address was copied!'
+                    )}
                 </button>
             </div>
         </>

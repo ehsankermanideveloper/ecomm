@@ -2,6 +2,8 @@
 
 import React, { useContext, useState } from 'react'
 import { productCtx } from '../../context'
+import { useRouter } from 'next/navigation'
+import useUrl from '@/hooks/useUrl'
 type Props = {
     fieldId: string
     optionId: string[]
@@ -22,6 +24,8 @@ export default function FeatureGroupSize({
     fieldId,
     optionId,
 }: Props) {
+    const router = useRouter()
+    const url = useUrl()
     const { setFeatureID } = useContext(productCtx)
 
     const [size, setSize] = useState(0)
@@ -42,7 +46,10 @@ export default function FeatureGroupSize({
                         className={`flex flex-col items-center rounded-lg border-2 px-10 py-2 ${index === size ? 'border-white bg-white shadow-lg-light' : 'pointer-events-none border-border-primary text-font-unSelect'}`}
                         onClick={() => {
                             setSize(index)
-                            setFeatureID(fieldId)
+                            // setFeatureID(fieldId)
+
+                            const URL = `${url}?attributes[0][f]=${field?.fieldName}&attributes[0][v]=${item}`
+                            router.push(URL)
                         }}
                     >
                         {item.name}
