@@ -93,7 +93,10 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
                 )}
                 {result &&
                     result.map((ticket) => (
-                        <Link href={`/dashboard/tickets/${ticket?.id}`}>
+                        <Link
+                            key={ticket?.id}
+                            href={`/dashboard/tickets/${ticket?.id}`}
+                        >
                             <TicketItem
                                 data={ticket}
                                 className={cn(

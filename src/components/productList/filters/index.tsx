@@ -56,7 +56,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                         {!isFirst(index) && (
                             <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
                         )}
-                        <li key={attribute?.id} className="">
+                        <li  className="">
                             <CollapsibleLayoutItem
                                 open={
                                     selectedFilters.attributes.filter(

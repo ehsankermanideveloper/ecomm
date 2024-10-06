@@ -10,7 +10,7 @@ export type SubCategoryItem = {
 
 const ShowSubCategory: FC<SubCategoryItem> = ({ children, id, name, slug }) => {
     return (
-        <ul key={name} className="flex w-full flex-col gap-3">
+        <ul key={id} className="flex w-full flex-col gap-3">
             <li key={name} className="text-base font-semibold text-[#000]">
                 <Link href={`/search/${slug}`}>{name}</Link>
             </li>

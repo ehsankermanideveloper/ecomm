@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import type { FC } from 'react'
+import { Fragment, type FC } from 'react'
 import { type Breadcrumb } from './type'
 
 const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
@@ -16,7 +16,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
             <Link href={'/'}>Home page</Link>
 
             {data.map((item, index) => (
-                <>
+                <Fragment key={item.url}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="16"
@@ -36,7 +36,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                     ) : (
                         <Link href={item.url}>{item.title}</Link>
                     )}
-                </>
+                </Fragment>
             ))}
         </div>
     )
