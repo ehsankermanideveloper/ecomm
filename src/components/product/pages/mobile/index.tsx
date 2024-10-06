@@ -25,6 +25,7 @@ import { Fragment } from 'react'
 import FeatureSize from '../../features/size'
 import FeatureColors from '../../features/colors'
 import Image from 'next/image'
+import ButtonAddToCart from '@/components/buttons/addToCart'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -350,12 +351,17 @@ export default function ProductPageMobile() {
                         className="max-w-32 flex-wrap"
                     />
 
-                    <ButtonModal
+                    <ButtonAddToCart
+                        className="h-10 w-48"
+                        productInstanceId={instance?.id}
+                    />
+
+                    {/* <ButtonModal
                         activeModal="addToCart"
                         className="flex h-12 w-48 items-center justify-center rounded-lg bg-primary-600 font-semibold text-white"
                     >
                         Add to cart
-                    </ButtonModal>
+                    </ButtonModal> */}
                 </div>
             </div>
 

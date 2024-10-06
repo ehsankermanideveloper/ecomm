@@ -16,7 +16,7 @@ export default function Card({ image, title }: Props) {
                     alt={title}
                     width={96}
                     height={96}
-                    className="aspect-square w-16 p-7 duration-200 lg:w-36"
+                    className="aspect-square w-16 duration-200 lg:w-36 lg:p-7"
                 />
             </div>
             <p className="w-[10ch] text-center text-sm font-medium text-black lg:text-lg">

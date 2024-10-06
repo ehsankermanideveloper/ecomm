@@ -24,6 +24,10 @@ export default async function IndexPage() {
             (widget) => widget.typeName === 'most_popular_products'
         )
 
+        const mostViewedProductsWidget = widgets.find(
+            (widget) => widget.typeName === 'most_popular_products'
+        )
+
         return (
             <>
                 <Header mobile mobileMenu />
@@ -42,6 +46,12 @@ export default async function IndexPage() {
                 {/* <CarouselTrendingProducts /> */}
 
                 <BannersMiddle />
+                {mostViewedProductsWidget && (
+                    <CarouselProducts
+                        title={mostViewedProductsWidget.title}
+                        data={mostViewedProductsWidget.data}
+                    />
+                )}
 
                 {mostSoldProductsWidget && (
                     <CarouselProducts

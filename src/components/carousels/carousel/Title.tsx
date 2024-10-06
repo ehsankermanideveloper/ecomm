@@ -7,7 +7,7 @@ export default function Title({ title, url, subTitle }: Props) {
     return (
         <div className="mb-4 flex items-center justify-between text-black lg:mb-7">
             <div>
-                <p className="text-xl font-bold leading-tight lg:text-[2rem]">
+                <p className="text-xl font-bold capitalize leading-tight lg:text-[2rem]">
                     {title}
                 </p>
                 {subTitle && (
