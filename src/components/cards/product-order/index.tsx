@@ -66,7 +66,7 @@ export default function CardOrderItem({
                     <div className="flex flex-1 gap-2.5 text-[#252525]">
                         <div className="flex flex-col gap-1.5">
                             <p className="text-base font-semibold">
-                                {productInstance?.title}
+                                {`${productInstance?.title} (${qty})`}
                             </p>
 
                             <div className="flex items-center gap-4 text-sm font-medium">
