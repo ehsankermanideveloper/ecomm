@@ -25,7 +25,7 @@ export default async function IndexPage() {
         )
 
         const mostViewedProductsWidget = widgets.find(
-            (widget) => widget.typeName === 'most_popular_products'
+            (widget) => widget.typeName === 'most_viewed_products'
         )
 
         return (
