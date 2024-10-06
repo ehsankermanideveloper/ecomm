@@ -259,7 +259,7 @@ export default function OrderDetails() {
 
             <Modal
                 modalName="returnOrderModal"
-                component={<ModalOrderReturn />}
+                component={<ModalOrderReturn id={result?.id} />}
                 className="lg:max-w-xl"
             />
             {orderHistory?.result && (

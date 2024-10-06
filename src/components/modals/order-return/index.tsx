@@ -6,7 +6,7 @@ import {
     useTicketingData,
 } from '@/queries/ticketing/useTicketingData'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import { useContext, useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { TextArea, UploadImage } from '../../form'
@@ -18,14 +18,15 @@ interface IFormInput {
     message: string
 }
 
-export default function ModalOrderReturn() {
+export default function ModalOrderReturn({ id }: { id: string }) {
     const searchParams = useSearchParams()
     const productInstanceId = searchParams.get('productInstanceId')
 
     const ctx = useContext(cardOrderContext)
 
     const returnList = ctx?.returnList
-
+    const params = useParams()
+    const code = params?.code as string
     const url = useUrl()
 
     const [content, setContent] = useState<string>('')
@@ -47,9 +48,9 @@ export default function ModalOrderReturn() {
             message: `${returnList.map((item) => item?.productInstance?.title + '(instance Id==> ' + item?.productInstance?.id + ') \n')}  
             
             ${content}`,
-            refId: undefined,
-            refType: TicketTypeEnum.OTHER,
-            title: 'return order item',
+            refId: id,
+            refType: TicketTypeEnum.ORDER,
+            title: `return order items from #${code}`,
         })
     }
 
