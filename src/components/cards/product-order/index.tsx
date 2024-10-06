@@ -66,10 +66,15 @@ export default function CardOrderItem({
                     <div className="flex flex-1 gap-2.5 text-[#252525]">
                         <div className="flex flex-col gap-1.5">
                             <p className="text-base font-semibold">
-                                {`${productInstance?.title} (${qty})`}
+                                {`${productInstance?.title} `}
                             </p>
 
                             <div className="flex items-center gap-4 text-sm font-medium">
+                                <div className="flex items-center gap-1 text-[#888888]">
+                                    Qty:
+                                    
+                                    <span className='text-black'>{qty}</span>
+                                </div>
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Color:
                                     <span
@@ -78,7 +83,7 @@ export default function CardOrderItem({
                                             backgroundColor: colors?.value,
                                         }}
                                     />
-                                    <span>{colors?.value}</span>
+                                    <span className='text-black'>{colors?.value}</span>
                                 </div>
 
                                 {false && <span>12 Month Warranty</span>}
