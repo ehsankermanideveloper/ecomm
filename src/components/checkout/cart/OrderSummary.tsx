@@ -55,17 +55,20 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             <button
                 type="submit"
                 disabled={cart?.cartItems?.length === 0}
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className={cn(
+                    'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg',
+                    className
+                )}
             >
                 <span className="mx-1 hidden lg:inline">Continue to </span>
                 Checkout
             </button>
         ) : (
-            <Link href={url} className={cn('w-full', className)}>
+            <Link href={url} className={cn('w-full h-12 ', className)}>
                 <button
                     type="button"
                     disabled={cart?.cartItems?.length === 0}
-                    className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    className="float-right h-full w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >
                     <span className="mx-1 hidden lg:inline">Continue to </span>
                     Checkout
@@ -112,7 +115,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className="m-0 flex-col items-start justify-start"
                     value="$2,500.60"
                 />
-                <ActionButton />
+                <ActionButton className="" />
             </div>
         </>
     )
