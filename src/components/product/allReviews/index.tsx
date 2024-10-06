@@ -27,25 +27,24 @@ export default function AllReviews() {
 
     return (
         <div>
-            <div className="opacity-30">
-                <p className="text-2xl font-bold text-black">
-                    FrequentMentions
-                </p>
+            <p className="mt-5 text-2xl font-bold text-black">Reviews</p>
+            {false && (
+                <div className="opacity-30">
+                    <div className="mt-5 flex items-center gap-2">
+                        {dataTags.map((item, index) => (
+                            <button
+                                type="button"
+                                key={`product-review-tag-${index}`}
+                                className="rounded-lg border border-border-primary bg-white px-3 py-2 text-sm capitalize"
+                            >
+                                {item.name} ({item.review})
+                            </button>
+                        ))}
+                    </div>
 
-                <div className="mt-5 flex items-center gap-2">
-                    {dataTags.map((item, index) => (
-                        <button
-                            type="button"
-                            key={`product-review-tag-${index}`}
-                            className="rounded-lg border border-border-primary bg-white px-3 py-2 text-sm capitalize"
-                        >
-                            {item.name} ({item.review})
-                        </button>
-                    ))}
+                    <hr className="mt-10 border-t-2 border-border-primary" />
                 </div>
-
-                <hr className="mt-10 border-t-2 border-border-primary" />
-            </div>
+            )}
 
             <div className="mt-10 columns-2 gap-5 space-y-5">
                 {status &&

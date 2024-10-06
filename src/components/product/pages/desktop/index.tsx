@@ -93,7 +93,7 @@ export default function ProductPage({}: Props) {
                     <div className="flex flex-col gap-10">
                         {false && <CarouselProductCustomerImages />}
 
-                        <CompareReviews />
+                        {false && <CompareReviews />}
 
                         <AllReviews />
                     </div>
