@@ -1,13 +1,8 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (formData: FormData) => {
-    const { accessToken } = await getSession()
-    return await api('/storages/upload-file', {
+    return await fetchWithAuth('/storages/upload-file', {
         method: 'POST',
-        headers: {
-            Authorization: `Bearer ${accessToken}`,
-        },
         body: formData,
-    })
+    }).then((r) => r.json())
 }

@@ -4,7 +4,7 @@ import ButtonShowMoreLess from '../../buttons/show-more-less'
 import { type Sellers } from './type'
 import CardSeller from '@/components/cards/sellers'
 import { Seller } from '@/components/cards/sellers/type'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 
 export default function Sellers() {
     const { instances } = useProductData()

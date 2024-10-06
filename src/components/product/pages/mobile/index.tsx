@@ -1,6 +1,6 @@
 'use client'
 import Price from '@/components/prices/price'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import { Link } from '@/navigation'
 import { ArrowRight2, Profile2User, ShieldTick } from 'iconsax-react'
 import Breadcrumb from '../../../breadcrumb'

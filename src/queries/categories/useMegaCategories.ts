@@ -1,17 +1,11 @@
-import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default function useMegaCategories() {
-    const { isLoading, error, data } = useQuery({
+    return useQuery({
         queryKey: ['megaCategories'],
         queryFn: async () => {
-            return await api('/categories/tree')
+            return await fetchWithAuth('/categories/tree').then((r) => r.json())
         },
     })
-
-    if (isLoading) return 'Loading...'
-
-    if (error) return 'An error has occurred: ' + error.message
-
-    return data
 }

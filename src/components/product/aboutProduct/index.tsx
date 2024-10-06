@@ -1,6 +1,6 @@
 'use client'
 
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import { InfoCircle } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 import {
@@ -9,7 +9,7 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import 'react-quill/dist/quill.snow.css' 
+import 'react-quill/dist/quill.snow.css'
 import 'quill/dist/quill.core.css'
 import { SuggestedInstanceProps } from '../type'
 

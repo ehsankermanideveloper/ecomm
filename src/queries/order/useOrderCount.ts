@@ -1,6 +1,5 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
 import { useEffect, useMemo, useState } from 'react'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { OrderCountResult } from './type'
 
 type OrderCount = {
@@ -14,18 +13,10 @@ type OrderCount = {
 export default function useOrderCount(): OrderCount {
     const [result, setResult] = useState<OrderCountResult[]>([])
     const [success, setSuccess] = useState<boolean>(false)
-    const [token, setToken] = useState<string | null>(null)
 
     useEffect(() => {
-        getSession().then((res) => setToken(res?.accessToken || null))
-    }, [])
-
-    useEffect(() => {
-        if (!token) return
-
-        const headers = { Authorization: `Bearer ${token}` }
-
-        api('/orders/status', { headers })
+        fetchWithAuth('/orders/status')
+            .then((r) => r.json())
             .then((res) => {
                 if (res?.success) {
                     setSuccess(true)
@@ -38,7 +29,7 @@ export default function useOrderCount(): OrderCount {
                 console.error('Error fetching order count:', error)
                 setSuccess(false)
             })
-    }, [token])
+    }, [])
 
     const counts = useMemo(() => {
         if (!success || !result)

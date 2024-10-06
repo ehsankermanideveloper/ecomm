@@ -1,5 +1,5 @@
-import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 export type MenuCategoriesResultType = {
@@ -21,7 +21,9 @@ export default function useMenuCategories() {
     return useQuery({
         queryKey: ['Menu Categories'],
         queryFn: async (): Promise<Response<MenuCategoriesResultType[]>> => {
-            return await api('/categories/featured')
+            return await fetchWithAuth('/categories/featured').then((r) =>
+                r.json()
+            )
         },
     })
 }

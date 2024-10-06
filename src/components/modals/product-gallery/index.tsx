@@ -1,5 +1,5 @@
 'use client'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'

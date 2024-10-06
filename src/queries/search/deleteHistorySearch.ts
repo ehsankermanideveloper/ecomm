@@ -1,15 +1,7 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (keyword: string) => {
-    const { accessToken } = await getSession()
-
-    const headers = {
-        Authorization: `Bearer ${accessToken}`,
-    }
-
-    return await api(`/search/history?keyword=${keyword}`, {
+    return await fetchWithAuth(`/search/history?keyword=${keyword}`, {
         method: 'DELETE',
-        headers,
-    })
+    }).then((r) => r.json())
 }

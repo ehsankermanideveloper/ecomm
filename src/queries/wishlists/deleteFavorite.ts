@@ -1,14 +1,13 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (productId: string, productInstanceSlug?: string) => {
-    const { accessToken } = await getSession()
-
-    return await api(`/wishlists/items/${productId}/${productInstanceSlug}`, {
-        method: 'DELETE',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
-        },
-    })
+    return await fetchWithAuth(
+        `/wishlists/items/${productId}/${productInstanceSlug}`,
+        {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        }
+    ).then((r) => r.json())
 }

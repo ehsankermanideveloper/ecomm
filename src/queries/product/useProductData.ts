@@ -9,6 +9,7 @@ import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useContext, useEffect, useState, useMemo } from 'react'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {
     product: ProductProps | null
@@ -49,7 +50,7 @@ export default function useProductData({
             optionField ?? '',
             optionValue ?? '',
         ],
-        queryFn: async () => await api(url),
+        queryFn: async () => await fetchWithAuth(url).then((r) => r.json()),
     })
 
     const [seller, setSeller] = useState<SuggestedInstanceProps | null>(null)

@@ -1,7 +1,7 @@
 'use client'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'

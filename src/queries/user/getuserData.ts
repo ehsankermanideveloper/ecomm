@@ -1,22 +1,18 @@
 'use client'
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type Props = {
     accessToken: string
 }
 
 export const getUserDataInit = async (data: Props) => {
-    const { accessToken } = await getSession()
-    const res = await api(`/user/init?lang=en`, {
+    const res = await fetchWithAuth(`/user/init?lang=en`, {
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
-    })
+    }).then((r) => r.json())
 
     return res
 }
