@@ -6,7 +6,6 @@ import {
     SuggestedInstanceProps,
 } from '@/components/product/type'
 import api from '@/lib/api'
-import productSlugId from '@/queries/product/productSlugId'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useContext, useEffect, useState, useMemo } from 'react'
@@ -50,7 +49,7 @@ export default function useProductData({
             optionField ?? '',
             optionValue ?? '',
         ],
-        queryFn: async () => await await api(url),
+        queryFn: async () => await api(url),
     })
 
     const [seller, setSeller] = useState<SuggestedInstanceProps | null>(null)

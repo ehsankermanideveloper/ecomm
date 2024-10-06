@@ -19,7 +19,7 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
     const url = useUrl()
     const router = useRouter()
 
-    const { setFeatureID } = useContext(productCtx)
+    // const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
     return (
@@ -40,7 +40,7 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
                             className={`rounded-lg border-2 p-4 ${size === index ? 'border-white bg-white shadow-lg-light' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                             onClick={() => {
                                 setSize(index)
-                                setFeatureID(fieldId)
+                                // setFeatureID(fieldId)
 
                                 const URL = `${url}?attributes[0][f]=${field?.fieldName}&attributes[0][v]=${item.replace('#', '')}`
                                 router.push(URL)

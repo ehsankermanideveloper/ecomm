@@ -20,7 +20,7 @@ type Props = {
 export default function FeatureSize({ value, field, guide, fieldId }: Props) {
     const router = useRouter()
     const url = useUrl()
-    const { setFeatureID } = useContext(productCtx)
+    // const { setFeatureID } = useContext(productCtx)
     const [size, setSize] = useState(0)
 
     return (
@@ -48,7 +48,7 @@ export default function FeatureSize({ value, field, guide, fieldId }: Props) {
                         className={`rounded-lg border-2 px-10 py-2 ${size === index ? 'border-white bg-white' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                         onClick={() => {
                             setSize(index)
-                            setFeatureID(fieldId)
+                            // setFeatureID(fieldId)
                             const URL = `${url}?attributes[0][f]=${field?.fieldName}&attributes[0][v]=${item}`
                             router.push(URL)
                         }}

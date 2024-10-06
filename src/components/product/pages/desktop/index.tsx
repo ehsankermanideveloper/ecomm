@@ -26,6 +26,7 @@ import FeatureColors from '../../features/colors'
 import React, { useEffect, useState } from 'react'
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
+import useProductRelated from '@/queries/product/useProductRelated'
 
 type Props = {}
 
@@ -44,19 +45,12 @@ export default function ProductPage({}: Props) {
     )[0]
     const [relatedProduct, setRelatedProduct] = useState()
 
-    const { data } = useQuery({
-        queryKey: [
-            '/market/related-products/by-category/',
-            product?.category?.slug,
-        ],
-        queryFn: async () =>
-            await api(
-                `/market/related-products/by-category/${product?.category?.slug}`
-            ),
-    })
+    const { data } = useProductRelated(product?.category?.slug)
 
     useEffect(() => {
-        setRelatedProduct(data?.result)
+        if (data?.result?.length) {
+            setRelatedProduct(data?.result)
+        }
     }, [data])
 
     return (

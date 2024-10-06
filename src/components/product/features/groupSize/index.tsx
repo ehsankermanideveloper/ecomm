@@ -26,7 +26,7 @@ export default function FeatureGroupSize({
 }: Props) {
     const router = useRouter()
     const url = useUrl()
-    const { setFeatureID } = useContext(productCtx)
+    // const { setFeatureID } = useContext(productCtx)
 
     const [size, setSize] = useState(0)
 

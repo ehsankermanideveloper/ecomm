@@ -7,7 +7,7 @@ import { More } from 'iconsax-react'
 export default function HeaderProductMobile() {
     return (
         <header className="flex items-center px-4 py-3">
-            <ButtonBack route="/" />
+            <ButtonBack />
 
             <ButtonFavorite
                 place="card"
