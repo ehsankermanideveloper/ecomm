@@ -38,12 +38,11 @@ const SignIn: FC<SignInProps> = ({}) => {
 
     useEffect(() => {
         if (
-            (user &&
-                formType !== FormType.getUserNameForgetPassword &&
-                formType !== FormType.captchaCode &&
-                formType !== FormType.changePassword &&
-                formType !== FormType.getVerificationCode) ||
-            !user
+            user &&
+            formType !== FormType.getUserNameForgetPassword &&
+            formType !== FormType.captchaCode &&
+            formType !== FormType.changePassword &&
+            formType !== FormType.getVerificationCode
         )
             router.push(backUrl ?? '/')
     }, [user, backUrl, formType])
