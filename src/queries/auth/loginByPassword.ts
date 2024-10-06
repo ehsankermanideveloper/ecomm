@@ -6,7 +6,7 @@ type Props = {
 }
 
 export const loginByPassword = async (data: Props) => {
-    const response = await fetch(`${apiUrl}/auth/signIn/customer?lang=en`, {
+    const response = await fetch(`${apiUrl}/auth/signIn?lang=en`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
