@@ -70,20 +70,12 @@ export default function CardOrder({
 
                 {/* list product */}
                 <div
-                    className={`relative flex w-full flex-col gap-3 overflow-hidden duration-200 ${!code ? 'cursor-pointer' : ''}`}
-                    style={{
-                        maxHeight: showProduct ? 3 * 72 + 24 : 0,
-                        marginTop: showProduct ? 12 : 0,
-                    }}
+                    className={`relative flex w-full flex-col gap-3 duration-200 ${!code ? 'cursor-pointer' : ''}`}
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
                         <CardOrderItem key={`order-list-${index}`} {...item} />
                     ))}
-
-                    {showProduct && products && products?.length > 3 && (
-                        <div className="absolute bottom-0 z-10 h-20 w-full bg-gradient-to-b from-white/20 to-white to-100%" />
-                    )}
                 </div>
             </div>
 
