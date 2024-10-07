@@ -459,7 +459,7 @@ export function MegaMenu() {
                             <NavigationMenuContent className="w-full overflow-hidden rounded-lg p-0">
                                 <ShowCategory
                                     {...data}
-                                    children={categoryData?.result}
+                                    children={categoryData?.data?.result}
                                 />
                             </NavigationMenuContent>
                         </NavigationMenuItem>

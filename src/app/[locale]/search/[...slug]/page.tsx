@@ -1,3 +1,4 @@
+"use client"
 import Breadcrumb from '@/components/breadcrumb'
 import ContainerPrimary from '@/components/containers/primary'
 import Header from '@/components/headers/header'

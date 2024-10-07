@@ -2,18 +2,19 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { useState, type FC } from 'react'
 import CategoryContent from './CategoryContent'
-import ShowSubCategory, { SubCategoryItem } from './ShowSubCategory'
+import ShowSubCategory from './ShowSubCategory'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 
 interface ShowCategoryProps {
     name: string
     url: string
     id: string
-    children: [] | SubCategoryItem[]
+    children: [] | MenuTreeCategoriesItemType[]
 }
 
 const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
     const [showCategorySelected, setShowCategorySelected] =
-        useState<SubCategoryItem>(null)
+        useState<MenuTreeCategoriesItemType>(null)
 
     const handelSelectCategory = (category) => {
         setTimeout(() => {
