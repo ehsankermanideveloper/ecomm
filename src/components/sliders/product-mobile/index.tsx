@@ -4,7 +4,7 @@ import { Pagination } from 'swiper/modules'
 import CarouselPagination from '../../carousels/carousel/Pagination'
 import ButtonChangeModel from '../../buttons/change-model'
 import Button3dImage from '../../buttons/3d-image'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import Image from '@/components/image'
 
 export default function SliderProductMobile() {

@@ -1,6 +1,6 @@
 'use client'
 import useLargeScreen from '@/hooks/useLargeScreen'
-import useProductData from '@/hooks/useProductData'
+import useProductData from '@/queries/product/useProductData'
 import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
 import { useState } from 'react'
 import ButtonModal from '../../buttons/modal'

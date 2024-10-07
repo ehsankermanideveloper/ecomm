@@ -1,5 +1,4 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type Props = {
     productId?: string
@@ -12,8 +11,6 @@ export default async ({
     productId,
     productInstanceSlug,
 }: Props) => {
-    const { accessToken } = await getSession()
-
     const input = {
         type: 'favorite',
         productInstanceId,
@@ -21,12 +18,11 @@ export default async ({
         productInstanceSlug,
     }
 
-    return await api('/wishlists/items', {
+    return await fetchWithAuth('/wishlists/items', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify(input),
-    })
+    }).then((r) => r.json())
 }

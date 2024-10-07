@@ -1,13 +1,8 @@
 import { Search } from '@/components/SearchInput/type'
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (q?: string): Promise<Search> => {
-    const { accessToken } = await getSession()
-
-    const headers = { Authorization: `Bearer ${accessToken}` }
-
     const url = `/search/autocomplete${q ? `?q=${q}` : ''}`
 
-    return api(url, { headers })
+    return fetchWithAuth(url).then((r) => r.json())
 }

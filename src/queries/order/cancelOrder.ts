@@ -1,13 +1,12 @@
 import api from '@/lib/api'
 import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (transactionCode: string) => {
-    const { accessToken } = await getSession()
-
-    const headers = { Authorization: `Bearer ${accessToken}` }
-
-    return await api(`/orders/cancel/${transactionCode}`, {
+    return await fetchWithAuth(`/orders/cancel/${transactionCode}`, {
         method: 'DELETE',
-        headers,
-    })
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    }).then((r) => r.json())
 }

@@ -1,27 +1,21 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
 import { useEffect, useState } from 'react'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Orders, Pagination, ResultOrder } from './type'
 
 export default function useOrder(status: string): Orders {
-    const [token, setToken] = useState<string | null>(null)
     const [result, setResult] = useState<ResultOrder[]>([])
     const [success, setSuccess] = useState<boolean | null>(null)
     const [pagination, setPagination] = useState<Pagination | null>(null)
     const [loading, setLoading] = useState<boolean>(false)
 
     useEffect(() => {
-        getSession().then((res) => setToken(res?.accessToken))
-    }, [])
-
-    useEffect(() => {
-        if (!token) return
-
         setLoading(true)
-        const headers = { Authorization: `Bearer ${token}` }
-        api(`/orders?offset=0&size=20&${status}`, {
-            headers,
+        fetchWithAuth(`/orders?offset=0&size=20&${status}`, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
         })
+            .then((r) => r.json())
             .then((res) => {
                 setResult(res?.result || [])
                 setSuccess(res?.success || false)
@@ -34,7 +28,7 @@ export default function useOrder(status: string): Orders {
             .finally(() => {
                 setLoading(false)
             })
-    }, [token])
+    }, [])
 
     return { result, success, pagination, loading }
 }

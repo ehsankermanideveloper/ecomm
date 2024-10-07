@@ -1,12 +1,9 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async () => {
-    const { accessToken } = await getSession()
-    return await api('/wishlists/items', {
+    return await fetchWithAuth('/wishlists/items', {
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
-    })
+    }).then((r) => r.json())
 }

@@ -1,5 +1,5 @@
-import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default function useProductRelated(slug?: string) {
     return useQuery({
@@ -8,7 +8,9 @@ export default function useProductRelated(slug?: string) {
             if (!slug) {
                 return Promise.reject(new Error('Slug is required'))
             }
-            return api(`/market/related-products/by-category/${slug}`)
+            return fetchWithAuth(
+                `/market/related-products/by-category/${slug}`
+            ).then((r) => r.json())
         },
         enabled: !!slug,
         retry: 1,

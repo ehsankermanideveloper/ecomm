@@ -1,5 +1,4 @@
-import api from '@/lib/api'
-import { getSession } from '@/utils/session'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type Params = {
     title: string
@@ -47,14 +46,11 @@ type Return =
       }
 
 export default async function (params: Params): Promise<Return> {
-    const { accessToken } =await getSession()
-
-    return await api('/reviews', {
+    return await fetchWithAuth('/reviews', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify(params),
-    })
+    }).then((r) => r.json())
 }

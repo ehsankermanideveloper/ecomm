@@ -12,71 +12,60 @@ import CarouselProducts from '@/components/carousels/products'
 import api from '@/lib/api'
 
 export default async function IndexPage() {
-    try {
-        const widgetsResponse = await api('/market/widgets')
-        const widgets = widgetsResponse?.result || []
+    const widgetsResponse = await api('/market/widgets')
 
-        const mostSoldProductsWidget = widgets.find(
-            (widget) => widget.typeName === 'most_sold_products'
-        )
+    const widgets = widgetsResponse?.result || []
 
-        const mostPopularProductsWidget = widgets.find(
-            (widget) => widget.typeName === 'most_popular_products'
-        )
+    const mostSoldProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_sold_products'
+    )
 
-        const mostViewedProductsWidget = widgets.find(
-            (widget) => widget.typeName === 'most_viewed_products'
-        )
+    const mostPopularProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_popular_products'
+    )
 
-        return (
-            <>
-                <Header mobile mobileMenu />
-                <SliderLanding />
-                <BannersTop />
-                <CarouselCategories />
+    const mostViewedProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_viewed_products'
+    )
+    return (
+        <>
+            <Header mobile mobileMenu />
+            <SliderLanding />
+            <BannersTop />
+            <CarouselCategories />
 
-                {mostPopularProductsWidget && (
-                    <CarouselProducts
-                        title={mostPopularProductsWidget.title}
-                        data={mostPopularProductsWidget.data}
-                    />
-                )}
+            {mostPopularProductsWidget && (
+                <CarouselProducts
+                    title={mostPopularProductsWidget.title}
+                    data={mostPopularProductsWidget.data}
+                />
+            )}
 
-                {/* <CarouselSomeProducts /> */}
-                {/* <CarouselTrendingProducts /> */}
+            {/* <CarouselSomeProducts /> */}
+            {/* <CarouselTrendingProducts /> */}
 
-                <BannersMiddle />
-                {mostViewedProductsWidget && (
-                    <CarouselProducts
-                        title={mostViewedProductsWidget.title}
-                        data={mostViewedProductsWidget.data}
-                    />
-                )}
+            <BannersMiddle />
+            {mostViewedProductsWidget && (
+                <CarouselProducts
+                    title={mostViewedProductsWidget.title}
+                    data={mostViewedProductsWidget.data}
+                />
+            )}
 
-                {mostSoldProductsWidget && (
-                    <CarouselProducts
-                        title={mostSoldProductsWidget.title}
-                        data={mostSoldProductsWidget.data}
-                    />
-                )}
+            {mostSoldProductsWidget && (
+                <CarouselProducts
+                    title={mostSoldProductsWidget.title}
+                    data={mostSoldProductsWidget.data}
+                />
+            )}
 
-                <BannersBottom />
-                <CarouselCategoriesBottom />
+            <BannersBottom />
+            <CarouselCategoriesBottom />
 
-                {/* <CarouselSomeProducts /> */}
-                {/* <CarouselSparingSaving /> */}
+            {/* <CarouselSomeProducts /> */}
+            {/* <CarouselSparingSaving /> */}
 
-                <div className="py-20 lg:py-10" />
-            </>
-        )
-    } catch (error) {
-        console.error('Error receiving widgets:', error)
-        return (
-            <div className="flex h-screen items-center justify-center">
-                <p className="text-red-500">
-                    Error loading page. Search again.
-                </p>
-            </div>
-        )
-    }
+            <div className="py-20 lg:py-10" />
+        </>
+    )
 }

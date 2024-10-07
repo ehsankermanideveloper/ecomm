@@ -1,17 +1,15 @@
 import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
+import fetchWithAuth from './fetchWithAuth/fetchWithAuth'
 
 export default function useGetProduct(id: string, slug: string) {
-    const { isLoading, error, data } = useQuery({
-        queryKey: ['get product by id', id],
+    return useQuery({
+        queryKey: ['productId', id],
         queryFn: async () => {
-            return await api(`/market/product/${id}/${slug}`)
+            return await fetchWithAuth(`/market/product/${id}/${slug}`).then(
+                (r) => r.json()
+            )
         },
+        enabled: !!(id && slug),
     })
-
-    if (isLoading) return 'Loading...'
-
-    if (error) return 'An error has occurred: ' + error.message
-
-    return data
 }

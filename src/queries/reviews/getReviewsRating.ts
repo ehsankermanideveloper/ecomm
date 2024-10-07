@@ -1,4 +1,4 @@
-import api from '@/lib/api'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 type Data = {
     success: boolean
     result: {
@@ -13,5 +13,7 @@ type Data = {
 }
 
 export default async (productInstanceSlug: string): Promise<Data> => {
-    return await api(`/reviews/rating/${productInstanceSlug}`)
+    return await fetchWithAuth(`/reviews/rating/${productInstanceSlug}`).then(
+        (r) => r.json()
+    )
 }
