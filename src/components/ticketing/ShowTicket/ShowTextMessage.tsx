@@ -20,23 +20,24 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
     className,
     files,
 }) => {
-
-
-    console.log({files})
+    console.log({ files })
     return (
         <div
             className={cn(
-                'flex w-full flex-row',
-                isMyMessage ? 'justify-end' : 'justify-start',
+                'flex w-full flex-col',
+                isMyMessage ? 'justify-start' : 'justify-end',
                 className
             )}
         >
+            <span className="text-xs text-gray-600">
+                {format(new Date(date), 'dd / MMM / yyyy-hh:mm')}
+            </span>
             <span
                 className={cn(
                     'flex w-fit flex-row flex-wrap rounded-xl p-2',
                     isMyMessage
-                        ? 'rounded-br-none bg-slate-400'
-                        : 'rounded-bl-none bg-orange-200'
+                        ? 'bg-primary-600 text-white'
+                        : 'bg-grayscale-100 text-grayscale-950'
                 )}
             >
                 <div className="flex flex-col">
@@ -68,9 +69,6 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                         ))}
                     </div>
                     <div className="whitespace-pre-wrap">{message}</div>
-                    <span className="text-xs text-gray-600">
-                        {format(new Date(date), 'dd / MMM / yyyy-hh:mm')}
-                    </span>
                 </div>
             </span>
         </div>

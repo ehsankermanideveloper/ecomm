@@ -1,0 +1,16 @@
+import { Children } from '@/_types'
+import { cn } from '@/lib/utils'
+import type { FC, ReactNode } from 'react'
+
+interface ShowTitlePageMobileProps {
+    className?: string
+    children: ReactNode
+}
+
+const ShowTitlePageMobile: FC<ShowTitlePageMobileProps> = ({
+    children,
+    className,
+}) => {
+    return <div className={cn('', className)}>{children}</div>
+}
+export default ShowTitlePageMobile

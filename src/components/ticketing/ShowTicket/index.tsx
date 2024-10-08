@@ -48,7 +48,7 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
                             key={message?.id}
                             message={message?.message}
                             isMyMessage={
-                                message.authorType === AuthorTypeEnum.SUPPORTER
+                                message.authorType === AuthorTypeEnum.USER
                             }
                         />
                     ))}

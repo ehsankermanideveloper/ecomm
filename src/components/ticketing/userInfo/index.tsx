@@ -24,17 +24,16 @@ const UserInfo: FC<UserInfoProps> = ({ className }) => {
     })
 
     return (
-        <div className="flex flex-row justify-start gap-10 items-center">
-            <div
-                className={cn(
-                    'flex  flex-row items-center gap-2 p-2',
-                    className
-                )}
-            >
-                <ProfileCircle size={'2.4rem'} color="#000" />
+        <div
+            className={cn(
+                'flex flex-row items-center justify-start gap-10',
+                className
+            )}
+        >
+            <div className={cn('flex flex-row items-center gap-2 p-2')}>
                 <div className="flex flex-col">
                     <span className="text-xl font-semibold text-black">
-                        {showNameOfUser(data?.result?.user)}
+                        {data?.result?.title}
                     </span>
                 </div>
             </div>
