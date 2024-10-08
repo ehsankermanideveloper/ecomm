@@ -1,18 +1,21 @@
 'use client'
-
+import { Children } from '@/_types'
 import { redirect } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
-import { ReactNode } from 'react'
+import { getSession } from '@/utils/session'
+import { useEffect, useState } from 'react'
 
-interface AuthorizationProps {
-    children: ReactNode
-}
+export default function Authorization({ children }: Children) {
+    const [isAuth, setIsAuth] = useState(false)
 
-export default function Authorization({ children }: AuthorizationProps) {
-    const data = useAppSelector(selectAuth)
+    useEffect(() => {
+        getSession().then((res) => {
+            if (res.accessToken) {
+                setIsAuth(true)
+            } else {
+                redirect('/auth')
+            }
+        })
+    }, [isAuth])
 
-    if (!data?.user?.user) redirect('/auth')
-
-    return <>{children}</>
+    return isAuth && children
 }
