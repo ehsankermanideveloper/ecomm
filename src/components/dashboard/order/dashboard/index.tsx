@@ -43,13 +43,13 @@ export default function OrderDashboard() {
                 </Link>
             </div>
 
-            <div className="mt-6 flex justify-between pe-20">
+            <div className="mt-6 flex justify-between">
                 {cards.map(
                     (card, index) =>
                         card.count !== null && (
                             <Fragment key={index}>
                                 {index > 0 && (
-                                    <div className="h-20 w-0.5 bg-[#E7E7E7]" />
+                                    <div className="h-40 w-0.5 bg-[#E7E7E7] lg:h-20" />
                                 )}
                                 <Card {...card} />
                             </Fragment>
@@ -68,7 +68,7 @@ type CardProps = {
 }
 function Card({ color, count, icon, name }: CardProps) {
     return (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col items-center justify-between gap-3 lg:flex-row">
             <div
                 className="flex aspect-square w-20 items-center justify-center rounded-2xl text-white"
                 style={{
@@ -79,12 +79,14 @@ function Card({ color, count, icon, name }: CardProps) {
                 {icon}
             </div>
 
-            <div className="flex flex-col gap-1">
-                <p className="text-2xl font-semibold text-[#252525]">
+            <div className="flex flex-col items-center gap-1 lg:items-start">
+                <p className="text-xl font-semibold text-[#252525] lg:text-2xl">
                     {count} Orders
                 </p>
 
-                <p className="font-medium text-[#888]">Orders {name}</p>
+                <p className="text-sm font-medium text-[#888] lg:text-base">
+                    Orders {name}
+                </p>
             </div>
         </div>
     )

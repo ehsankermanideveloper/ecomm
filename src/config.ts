@@ -18,10 +18,10 @@ export const pathnames: Pathnames<typeof locales> = {
         en: '/welcome',
         // ar: '/welcome',
     },
-    // '/search': {
-    //     en: '/search',
-    //     // ar: '/search',
-    // },
+    '/search': {
+        en: '/search',
+        // ar: '/search',
+    },
 }
 
 export const localePrefix: LocalePrefix<typeof locales> = 'always'

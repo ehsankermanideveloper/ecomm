@@ -3,9 +3,11 @@ import OrderDashboard from '@/components/dashboard/order/dashboard'
 
 export default function Dashboard() {
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-3 lg:gap-6">
             <OrderDashboard />
-            <ListsDashboard />
+            <div className="hidden lg:block">
+                <ListsDashboard />
+            </div>
         </div>
     )
 }

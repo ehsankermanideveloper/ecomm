@@ -60,7 +60,7 @@ export default function DashboardSidebar() {
             <ul className="mt-8 flex flex-col gap-2">
                 {/* menuData import from ./data */}
                 {menuData?.map(({ icon, name, link }, index) => (
-                    <li key={name+link}>
+                    <li key={name + link}>
                         <Link
                             href={link ?? ''}
                             className={`flex items-center gap-1 rounded-xl px-4 py-3 ${link.includes(activeMenuItem) ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white`}
