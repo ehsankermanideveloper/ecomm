@@ -64,7 +64,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 error={errors?.lastName?.message}
             />
             <Button type="submit" variant="default" className="rounded-xl">
-                check information
+                save
             </Button>
         </form>
     )

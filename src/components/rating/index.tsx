@@ -14,6 +14,7 @@ export default function Rating({ range = 5, onChange, ...rest }: Rating) {
         <div className="flex" {...rest}>
             {Array.from({ length: range }).map((_, index) => (
                 <button
+                    key={index}
                     type="button"
                     onClick={() => {
                         setCount(index + 1)

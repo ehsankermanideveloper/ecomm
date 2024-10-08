@@ -43,7 +43,7 @@ const index: FC<indexProps> = ({ data, title }) => {
             </span>
             <div className="flex flex-col gap-5 p-0 lg:flex-row lg:px-4">
                 {data.map((item) => (
-                    <Cart {...item} />
+                    <Cart {...item} key={item.url} />
                 ))}
             </div>
         </div>

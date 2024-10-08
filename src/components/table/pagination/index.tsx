@@ -29,7 +29,6 @@ const Pagination: React.FC<PaginationProps> = ({
 
     const ButtonPageNumber = ({ page }: { page: number }) => (
         <button
-            key={page}
             onClick={() => handleClick(page)}
             className={`aspect-square w-10 flex items-center justify-center rounded-full text-sm ${
                 page === currentPage
@@ -71,7 +70,7 @@ const Pagination: React.FC<PaginationProps> = ({
                 ) : (
                     <>
                         {pages.map((page) => (
-                            <ButtonPageNumber page={page} />
+                            <ButtonPageNumber key={page} page={page} />
                         ))}
                     </>
                 )}

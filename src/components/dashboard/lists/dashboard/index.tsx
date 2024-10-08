@@ -63,7 +63,7 @@ export default function ListsDashboard() {
                     }
 
                     return (
-                        <div className={`favorite-${favoriteId}`}>
+                        <div className={`favorite-${favoriteId}`} key={id}>
                             <Link
                                 href={`/product/${product?.id}/${productInstance?.slug}`}
                             >

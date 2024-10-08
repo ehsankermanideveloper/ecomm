@@ -29,7 +29,7 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
         <ul className={cn('flex flex-col gap-6', className)}>
             {data.options.map((option) => (
                 <li
-                    key={option.id}
+                    key={option?.id}
                     className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]"
                 >
                     <span className="flex flex-row items-center justify-start gap-2">
