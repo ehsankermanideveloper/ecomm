@@ -8,7 +8,9 @@ import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-    const { user } = useAppSelector(selectAuth)
+    const dataUser = useAppSelector(selectAuth)
+
+    const user = dataUser?.user
 
     return (
         <div className="rounded-2xl bg-white p-6">
@@ -22,7 +24,7 @@ export default function DashboardSidebar() {
 
             <SidebarMenu />
 
-            <div className="mt-8 rounded-[1.625rem] border border-dashed border-[#9CC9F4] p-2">
+            {/* <div className="mt-8 rounded-[1.625rem] border border-dashed border-[#9CC9F4] p-2">
                 <div className="flex flex-col items-center gap-2 rounded-[1.5rem] bg-gradient-to-r from-[#417FE6] to-[#99B5F3] py-5 text-white">
                     <p className="text-lg font-semibold">E-come Plus</p>
                     <p className="text-xs font-normal">Today off 20.0$</p>
@@ -33,7 +35,7 @@ export default function DashboardSidebar() {
                         Join Now
                     </Link>
                 </div>
-            </div>
+            </div> */}
 
             {/* switcher theme */}
             <button
