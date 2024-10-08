@@ -12,7 +12,9 @@ export default function DashboardSidebar() {
     const router = useRouter()
 
     const dispatch = useAppDispatch()
-    const { user } = useAppSelector(selectAuth)
+    const dataUser = useAppSelector(selectAuth)
+
+    const user = dataUser?.user
 
     const activeMenuItem = pathname.split('/')[2]
 

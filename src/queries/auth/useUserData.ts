@@ -22,10 +22,9 @@ type UserDataType = {
 }
 
 export default function useUserData() {
-    const { data, isPending } = useQuery({
+    return useQuery({
         queryKey: ['userData'],
         queryFn: async (): Promise<Response<UserDataType>> =>
             await fetchWithAuth('/user/init?lang=en').then((r) => r.json()),
     })
-    return { data, isPending }
 }
