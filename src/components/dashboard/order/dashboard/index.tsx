@@ -29,7 +29,7 @@ export default function OrderDashboard() {
     ]
 
     return (
-        <div className="rounded-2xl bg-white p-6">
+        <div className="bg-white p-6 lg:rounded-2xl">
             <div className="flex items-center justify-between">
                 <p className="text-2xl font-semibold text-[#252525] underline underline-offset-8">
                     My Order
@@ -49,7 +49,7 @@ export default function OrderDashboard() {
                         card.count !== null && (
                             <Fragment key={index}>
                                 {index > 0 && (
-                                    <div className="h-40 w-0.5 bg-[#E7E7E7] lg:h-20" />
+                                    <div className="h-36 w-0.5 bg-[#E7E7E7] lg:h-20" />
                                 )}
                                 <Card {...card} />
                             </Fragment>
@@ -80,11 +80,11 @@ function Card({ color, count, icon, name }: CardProps) {
             </div>
 
             <div className="flex flex-col items-center gap-1 lg:items-start">
-                <p className="text-xl font-semibold text-[#252525] lg:text-2xl">
+                <p className="text-lg font-semibold text-[#252525] lg:text-2xl">
                     {count} Orders
                 </p>
 
-                <p className="text-sm font-medium text-[#888] lg:text-base">
+                <p className="text-xs font-medium text-[#888] lg:text-base">
                     Orders {name}
                 </p>
             </div>
