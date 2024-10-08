@@ -3,9 +3,11 @@ import Modal2 from '@/components/modals/modal2'
 import { cn } from '@/lib/utils'
 import { MessageFile } from '@/queries/ticketing/useTicketingData'
 import { format } from 'date-fns'
+import { Clock } from 'iconsax-react'
 import { type FC } from 'react'
 
 interface ShowTextMessageProps {
+    name?: string
     isMyMessage?: boolean
     message: string
     date: string
@@ -19,28 +21,47 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
     message,
     className,
     files,
+    name,
 }) => {
-    console.log({ files })
     return (
         <div
             className={cn(
-                'flex w-full flex-col',
+                'flex w-full flex-row',
                 isMyMessage ? 'justify-start' : 'justify-end',
                 className
             )}
         >
-            <span className="text-xs text-gray-600">
-                {format(new Date(date), 'dd / MMM / yyyy-hh:mm')}
+            <div className='flex flex-col w-fit'>
+
+            <span
+                className={cn(
+                    'flex w-full flex-row items-center gap-1 py-2 text-xs',
+                    isMyMessage
+                        ? 'justify-end text-primary-600'
+                        : 'justify-start text-gray-950'
+                )}
+            >
+                <Clock className="h-4 w-4" />
+                {format(new Date(date), 'hh:mm - dd  MMM  yyyy')}
             </span>
             <span
                 className={cn(
-                    'flex w-fit flex-row flex-wrap rounded-xl p-2',
+                    'flex w-fit min-w-40 flex-row flex-wrap rounded-xl p-2',
                     isMyMessage
                         ? 'bg-primary-600 text-white'
                         : 'bg-grayscale-100 text-grayscale-950'
                 )}
             >
                 <div className="flex flex-col">
+                    <div className="whitespace-pre-wrap text-xs font-normal leading-5 text-grayscale-100 mb-2">
+                        {isMyMessage ? (
+                            name
+                        ) : (
+                            <span className="text-grayscale-500">
+                                Support Team{' '}
+                            </span>
+                        )}
+                    </div>
                     <div className="">
                         {files?.map((file) => (
                             <Modal2
@@ -68,9 +89,11 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                             />
                         ))}
                     </div>
-                    <div className="whitespace-pre-wrap">{message}</div>
+                    <div className="whitespace-pre-wrap max-w-max break-words break-all">{message}</div>
                 </div>
             </span>
+            </div>
+
         </div>
     )
 }

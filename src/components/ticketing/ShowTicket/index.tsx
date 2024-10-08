@@ -12,6 +12,7 @@ import { useTicketId } from '../lib/useTicketId'
 import UploadFileComponent from './UploadFileComponent'
 import Modal2 from '@/components/modals/modal2'
 import { AttachSquare } from 'iconsax-react'
+import { showNameOfUser } from '../lib/showNameOfUser'
 
 interface ShowTicketProps {
     className?: string
@@ -31,17 +32,18 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'flex h-[70vh] flex-col justify-between gap-1 ',
+                'flex h-full flex-col justify-between gap-1 lg:h-[70vh]',
                 className
             )}
         >
             <div
                 ref={layoutRef}
-                className="h-full justify-end gap-1 overflow-y-scroll px-3"
+                className="h-full justify-end flex flex-col gap-1 overflow-y-scroll px-3"
             >
                 {messages &&
                     messages.map((message) => (
                         <ShowTextMessage
+                            name={showNameOfUser(message?.author)}
                             date={message?.createdAt}
                             files={message?.files}
                             className="my-1"
@@ -54,19 +56,19 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
                     ))}
             </div>
 
-            <div className="sticky bottom-0 w-full flex flex-row">
-        <Input className="flex flex-row justify-between w-full gap-2 items-center p-2" />
-        <Modal2
-        className="max-w-[500px] w-full h-fit"
-          component={UploadFileComponent}
-          modalName="send Photo"
-          trigger={
-            <button>
-              <AttachSquare size="50" color="#FF8A65" />
-            </button>
-          }
-        />
-      </div>
+            <div className="sticky bottom-0 flex w-full flex-row">
+                <Input className="flex w-full flex-row items-center justify-between gap-2 p-2" />
+                <Modal2
+                    className="h-fit w-full max-w-[500px]"
+                    component={UploadFileComponent}
+                    modalName="send Photo"
+                    trigger={
+                        <button>
+                            <AttachSquare size="50" color="#FF8A65" />
+                        </button>
+                    }
+                />
+            </div>
         </div>
     )
 }
