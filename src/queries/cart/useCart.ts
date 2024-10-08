@@ -1,3 +1,4 @@
+'use client'
 import useLoading from '@/hooks/useLoading'
 import { CartData, getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch } from '@/redux/store'

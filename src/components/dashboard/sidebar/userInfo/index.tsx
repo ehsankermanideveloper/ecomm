@@ -1,17 +1,14 @@
 import Image from '@/components/image'
 import { Link } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
 import { Edit } from 'iconsax-react'
 import React from 'react'
 
-type Props = {
-    user?: {
-        avatarUrl?: string
-        firstName?: string
-        phone?: string
-    }
-}
+export default function UserInfo() {
+    const userData = useAppSelector(selectAuth)
+    const user = userData?.user
 
-export default function UserInfo({ user }: Props) {
     return (
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">
             <Image

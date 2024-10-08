@@ -1,7 +1,8 @@
+
 import React from 'react'
 import { menuData } from '../data'
 import { Link, usePathname, useRouter } from '@/navigation'
-import { ArrowRight, ArrowRight2, LogoutCurve } from 'iconsax-react'
+import {  ArrowRight2, LogoutCurve } from 'iconsax-react'
 import useUserData from '@/queries/auth/useUserData'
 import { useAppDispatch } from '@/redux/store'
 import { logout } from '@/redux/auth/authSlice'

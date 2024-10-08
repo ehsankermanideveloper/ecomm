@@ -1,20 +1,17 @@
 'use client'
 import { Link } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
 import { Sun1 } from 'iconsax-react'
 import EcommPlusLink from './ecommPlusLink'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-    const { user } = useAppSelector(selectAuth)
 
     return (
         <div className="rounded-2xl bg-white p-6">
             {/* user information */}
             <div className="flex flex-col gap-6">
-                <UserInfo user={user?.user} />
+                <UserInfo  />
                 <EcommPlusLink />
             </div>
 
