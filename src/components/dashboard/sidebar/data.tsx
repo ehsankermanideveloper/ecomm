@@ -32,6 +32,11 @@ export const menuData = [
         name: 'Messages',
         link: '/dashboard/notifications',
     },
+    {
+        icon: <TaskSquare size="1.5rem" variant="Outline" />,
+        name: 'Tickets',
+        link: '/dashboard/tickets',
+    },
     // {
     //     icon: <Heart size="1.5rem" variant="Outline" />,
     //     name: 'My Lists',
