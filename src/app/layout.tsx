@@ -23,9 +23,10 @@ export const metadata: Metadata = {
     keywords: ['nextjs', 'nextjs14', 'next14', 'pwa', 'next-pwa'],
     icons: [
         { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
-        { rel: 'icon', url: '/icons/logo-144x144.png' },
+        { rel: 'icon', url: '/favicon.png', sizes: '32x32', type: 'image/x-icon' }, // Added favicon
     ],
 }
+
 
 // Since we have a `not-found.tsx` page on the root, a layout file
 // is required, even if it's just passing children through.
