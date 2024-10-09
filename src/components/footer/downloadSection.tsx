@@ -14,7 +14,7 @@ const DownloadSection: FC<DownloadSectionProps> = ({}) => {
                     Download E-Comme Applications
                 </span>
                 <span className="flex flex-row gap-6">
-                    <Button>Download for ios</Button>
+                    {/* <Button>Download for ios</Button> */}
                     <Button>Download for Android</Button>
                 </span>
             </ContainerPrimary>

@@ -18,7 +18,7 @@ const Footer: FC<indexProps> = ({}) => {
     return (
         <>
             <div className="mt-auto hidden lg:block">
-                <FeedbackSection />
+                {/* <FeedbackSection /> */}
                 <FooterLinks />
                 <DownloadSection />
                 <CopyRight />

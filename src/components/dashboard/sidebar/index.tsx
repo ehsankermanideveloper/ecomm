@@ -12,7 +12,7 @@ export default function DashboardSidebar() {
             {/* user information */}
             <div className="flex flex-col gap-6">
                 <UserInfo  />
-                <EcommPlusLink />
+                {/* <EcommPlusLink /> */}
             </div>
 
             <hr className="mt-5" />
@@ -33,7 +33,7 @@ export default function DashboardSidebar() {
             </div> */}
 
             {/* switcher theme */}
-            <button
+            {/* <button
                 type="button"
                 className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-2 text-lg font-medium text-white"
                 style={{
@@ -42,7 +42,7 @@ export default function DashboardSidebar() {
             >
                 <Sun1 size="1.5rem" variant="Outline" />
                 <span>Switch DarkMode</span>
-            </button>
+            </button> */}
         </div>
     )
 }

@@ -55,7 +55,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
             <ContainerPrimary>
                 <ul className="flex w-full flex-row justify-between">
                     <li>
-                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151] opacity-30">
+                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151] ">
                             <span className="text-base font-bold text-[#000]">
                                 Categories
                             </span>

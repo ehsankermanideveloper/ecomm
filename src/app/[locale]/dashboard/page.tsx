@@ -33,7 +33,7 @@ export default function Dashboard() {
         <div className="flex flex-col gap-3 lg:gap-6">
             <div className="flex flex-col gap-3 bg-white p-6 lg:hidden">
                 <UserInfo />
-                <EcommPlusLink />
+                {/* <EcommPlusLink /> */}
             </div>
 
             <OrderDashboard />

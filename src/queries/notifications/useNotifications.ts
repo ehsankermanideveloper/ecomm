@@ -41,7 +41,7 @@ export default function useNotifications({
             await fetchWithAuth(
                 `/notifications/in-app?offset=${p}&size=${s}`
             ).then((res) => res.json()),
-        refetchInterval: 300,
+        refetchInterval: 5000,
         refetchIntervalInBackground: true,
     })
 

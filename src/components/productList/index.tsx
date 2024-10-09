@@ -66,7 +66,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>
-                <RowFilterSection className="opacity-30" />
+                {/* <RowFilterSection className="opacity-30" /> */}
             </div>
 
             <FilterSidebar

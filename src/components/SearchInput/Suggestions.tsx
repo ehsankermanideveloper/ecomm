@@ -73,41 +73,45 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                         ))}
                     </ul>
                 </section>
-                <section className="flex flex-col gap-3">
-                    <span className="ps-2 text-base font-bold text-black">
-                        Recent searches
-                    </span>
-                    <ul className="flex flex-col gap-2">
-                        {histories?.map((item, index) => (
-                            <li
-                                key={`item-${index}`}
-                                className="flex flex-row items-center justify-between rounded-xl text-base font-normal"
-                            >
-                                <span
-                                    className="flex cursor-pointer flex-row items-center gap-2"
-                                    onClick={() =>
-                                        setSelectRecentSearch(item.keyword)
-                                    }
+                {histories?.length > 0 && (
+                    <section className="flex flex-col gap-3">
+                        <span className="ps-2 text-base font-bold text-black">
+                            Recent searches
+                        </span>
+                        <ul className="flex flex-col gap-2">
+                            {histories?.map((item, index) => (
+                                <li
+                                    key={`item-${index}`}
+                                    className="flex flex-row items-center justify-between rounded-xl text-base font-normal"
                                 >
-                                    <Image
-                                        alt="time"
-                                        width={14}
-                                        height={14}
-                                        className="h-[0.875rem] w-[0.875rem]"
-                                        src={'/icons/time.svg'}
-                                    />
-                                    {item.keyword}
-                                </span>
-                                <Button
-                                    onClick={() => removeHandle(item.keyword)}
-                                    variant="ghost"
-                                >
-                                    Remove
-                                </Button>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
+                                    <span
+                                        className="flex cursor-pointer flex-row items-center gap-2"
+                                        onClick={() =>
+                                            setSelectRecentSearch(item.keyword)
+                                        }
+                                    >
+                                        <Image
+                                            alt="time"
+                                            width={14}
+                                            height={14}
+                                            className="h-[0.875rem] w-[0.875rem]"
+                                            src={'/icons/time.svg'}
+                                        />
+                                        {item.keyword}
+                                    </span>
+                                    <Button
+                                        onClick={() =>
+                                            removeHandle(item.keyword)
+                                        }
+                                        variant="ghost"
+                                    >
+                                        Remove
+                                    </Button>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
             </div>
         )
     }

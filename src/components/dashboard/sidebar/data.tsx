@@ -8,6 +8,7 @@ import {
     Gift,
     Notification,
     CardPos,
+    Bag2,
 } from 'iconsax-react'
 import { Menu } from './type'
 
@@ -23,13 +24,13 @@ export const menuData = [
         link: '/dashboard/profile',
     },
     {
-        icon: <TaskSquare size="1.5rem" variant="Outline" />,
+        icon: <Bag2 size="1.5rem" variant="Outline" />,
         name: 'Order & Return',
         link: '/dashboard/order/current',
     },
     {
-        icon: <TaskSquare size="1.5rem" variant="Outline" />,
-        name: 'Messages',
+        icon: <Notification size="1.5rem" variant="Outline" />,
+        name: 'Notifications',
         link: '/dashboard/notifications',
     },
     {

@@ -11,11 +11,11 @@ import Products from '@/components/productList/products'
 import useProductSearch from '@/hooks/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import ContainerPrimary from '@/components/containers/primary'
-
+import useLoading from '@/hooks/useLoading'
 
 export default function Search() {
     const searchParams = useSearchParams()
-
+    const { setLoading } = useLoading()
     const searchKey = searchParams.get('q')
 
     const { query } = useFilterQuery()
@@ -25,7 +25,7 @@ export default function Search() {
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
 
-    const { data, refetch, fetchNextPage } = useProductSearch(
+    const { data, refetch, fetchNextPage, isLoading } = useProductSearch(
         `${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
     )
 
@@ -33,12 +33,26 @@ export default function Search() {
         refetch()
     }, [query])
 
+    useEffect(() => {
+        setLoading(isLoading)
+    }, [isLoading])
+
     const filters = data?.pages[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
 
+    if (total === 0)
+        return (
+            <div className="m-auto  flex flex-col items-center justify-center min-h-[70vh]">
+                <img
+                    src="/images/dashboard/placeholder-order.svg"
+                    className="h-96 w-96 "
+                />
+                <p className='text-3xl text-black font-semibold'>Not found any product please change your search</p>
+            </div>
+        )
     return (
         <ContainerPrimary className="relative flex flex-col gap-8">
-            <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
+            {/* <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} /> */}
 
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
@@ -51,7 +65,7 @@ export default function Search() {
                     >
                         <FilterSidebar filters={filters} />
                     </MobileFilterLayout>
-                    <RowFilterSection />
+                    {/* <RowFilterSection /> */}
                 </div>
 
                 <FilterSidebar

@@ -60,7 +60,7 @@ export default async function IndexPage() {
             )}
 
             <BannersBottom />
-            <CarouselCategoriesBottom />
+            {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}

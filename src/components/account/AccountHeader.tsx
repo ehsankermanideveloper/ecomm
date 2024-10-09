@@ -7,6 +7,7 @@ import {
     Messages2,
     Notification,
     ProfileCircle,
+    TaskSquare,
 } from 'iconsax-react'
 
 import { useEffect, type FC } from 'react'
@@ -116,7 +117,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </div>
                                         </li>
                                     </Link>
-                                    <Link href={'#'} className="opacity-30">
+                                    {/* <Link href={'#'} className="opacity-30">
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Medal className="h-4 w-4 font-normal text-[#070707]" />
@@ -127,8 +128,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                                 2 Point
                                             </span>
                                         </li>
-                                    </Link>
-                                    <Link href={'#'} className="opacity-30">
+                                    </Link> */}
+                                    {/* <Link href={'#'} className="opacity-30">
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <MagicStar className="h-4 w-4 font-normal text-[#070707]" />
@@ -139,7 +140,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                                 Buy
                                             </span>
                                         </li>
-                                    </Link>
+                                    </Link> */}
                                     <Link href={'/dashboard/order'}>
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
@@ -149,7 +150,17 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </div>
                                         </li>
                                     </Link>
-                                    <Link href={'#'} className="opacity-30">
+                                    <Link href={'/dashboard/notifications'}>
+                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
+                                            <div className="flex flex-row items-center justify-start gap-1">
+                                                <Notification className="h-4 w-4 font-normal text-[#070707]" />
+
+                                                <span>Notifications</span>
+                                            </div>
+                                        </li>
+                                    </Link>
+
+                                    {/* <Link href={'#'} className="opacity-30">
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <ClipboardText className="h-4 w-4 font-normal text-[#070707]" />
@@ -157,8 +168,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                                 <span>Lists</span>
                                             </div>
                                         </li>
-                                    </Link>
-                                    <Link
+                                    </Link> */}
+                                    {/* <Link
                                         href={'/dashboard/reviews'}
                                         className="opacity-30"
                                     >
@@ -169,20 +180,20 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                                 <span>Reviews</span>
                                             </div>
                                         </li>
-                                    </Link>
+                                    </Link> */}
                                     <Link
                                         href={'/dashboard/tickets'}
                                         className=""
                                     >
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
-                                                <Notification className="h-4 w-4 font-normal text-[#070707]" />
+                                                <TaskSquare className="h-4 w-4 font-normal text-[#070707]" />
 
                                                 <span>Tickets</span>
                                             </div>
-                                            <Badge className="flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
+                                            {/* <Badge className="flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
                                                 2
-                                            </Badge>
+                                            </Badge> */}
                                         </li>
                                     </Link>
                                 </ul>
@@ -218,7 +229,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
         )
 
     return (
-        <Link href={'/auth'} className='mt-2' >
+        <Link href={'/auth'} className="mt-2">
             <div className="flex flex-row items-start gap-2 bg-transparent pl-0">
                 <ProfileCircle size="1.5rem" color="#070707" />
                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
