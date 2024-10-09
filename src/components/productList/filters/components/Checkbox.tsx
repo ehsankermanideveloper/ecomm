@@ -48,7 +48,7 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
                         />
                         {option.name}
                     </span>
-                    <span>120</span>
+                    {/* <span>120</span> */}
                 </li>
             ))}
         </ul>

@@ -11,6 +11,10 @@ import { useTicketId } from '../lib/useTicketId'
 import TicketsList from '../showTicketsListUser'
 import UserInfo from '../userInfo'
 import MobileLayout from './MobileLayout'
+import Input from '../ShowTicket/Input'
+import Modal2 from '@/components/modals/modal2'
+import UploadFileComponent from '../ShowTicket/UploadFileComponent'
+import { AttachSquare } from 'iconsax-react'
 
 interface AdminTicketsListProps {}
 
@@ -28,9 +32,9 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
         )
     return (
         <>
-            <MobileLayout className="lg:hidden h-full" />
+            <MobileLayout className="h-full lg:hidden" />
 
-            <div className=" h-[70vh]  hidden lg:flex">
+            <div className="hidden h-[70vh] lg:flex">
                 <ResizablePanelGroup
                     direction="horizontal"
                     className="h-full w-full rounded-lg border md:min-w-[450px]"
@@ -57,18 +61,30 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                                 )}
                             </ResizablePanel>
                             <ResizableHandle />
-                            <ResizablePanel
-                                defaultSize={90}
-                                className="relative"
-                            >
-                                {ticketId ? (
-                                    <ShowTicket className="overflow-y-auto" />
-                                ) : (
-                                    <span className="flex w-full flex-row items-center justify-center text-gray-400">
-                                        select ticket
-                                    </span>
-                                )}
-                            </ResizablePanel>
+                            {ticketId && (
+                                <ResizablePanel
+                                    defaultSize={90}
+                                    className="flex flex-col gap-5 px-4"
+                                >
+                                    <ShowTicket className='h-full' />
+                                    <div className="sticky bottom-5 flex w-full flex-row">
+                                        <Input className="flex w-full flex-row items-center justify-between gap-2" />
+                                        <Modal2
+                                            className="h-fit w-full max-w-[500px]"
+                                            component={UploadFileComponent}
+                                            modalName="send Photo"
+                                            trigger={
+                                                <button>
+                                                    <AttachSquare
+                                                        size="50"
+                                                        color="#FF8A65"
+                                                    />
+                                                </button>
+                                            }
+                                        />
+                                    </div>
+                                </ResizablePanel>
+                            )}
                         </ResizablePanelGroup>
                     </ResizablePanel>
                 </ResizablePanelGroup>

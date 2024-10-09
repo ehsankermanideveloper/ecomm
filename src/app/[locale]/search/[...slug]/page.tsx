@@ -1,4 +1,4 @@
-"use client"
+
 import Breadcrumb from '@/components/breadcrumb'
 import ContainerPrimary from '@/components/containers/primary'
 import Header from '@/components/headers/header'
@@ -30,8 +30,8 @@ export default async function ProductListPage({
         <ContainerPrimary className="relative flex flex-col gap-8">
             <Header mobile />
             <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} />
-            <TopBanner />
-            <TopCarousel className="hidden lg:inline" items={topCarouselData} />
+            {/* <TopBanner />
+            <TopCarousel className="hidden lg:inline" items={topCarouselData} /> */}
             <ProductsList slug={slug} description="" title="" />
         </ContainerPrimary>
     )

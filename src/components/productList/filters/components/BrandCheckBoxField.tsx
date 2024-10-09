@@ -45,7 +45,7 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
                         />
                         {brand.title}
                     </span>
-                    <span>120</span>
+                    {/* <span>120</span> */}
                 </li>
             ))}
         </ul>
