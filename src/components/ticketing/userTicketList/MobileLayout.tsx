@@ -29,7 +29,7 @@ const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
             </div>
         )
     return (
-        <div className={cn('', className)}>
+        <div className={cn('h-full flex flex-col justify-start', className)}>
             <div className="flex flex-row items-center justify-between px-4 py-6">
                 <BackButtonMobile />
                 <ShowTitlePageMobile className="text-xl font-semibold leading-7 text-gray-950">

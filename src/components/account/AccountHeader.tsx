@@ -170,7 +170,10 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             </div>
                                         </li>
                                     </Link>
-                                    <Link href={'/dashboard/tickets'} className="">
+                                    <Link
+                                        href={'/dashboard/tickets'}
+                                        className=""
+                                    >
                                         <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Notification className="h-4 w-4 font-normal text-[#070707]" />
@@ -213,13 +216,14 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                 </NavigationMenu>
             </div>
         )
+
     return (
-        <Link href={'/auth'}>
-            <div className="flex flex-row items-center bg-transparent pl-0">
+        <Link href={'/auth'} className='mt-2' >
+            <div className="flex flex-row items-start gap-2 bg-transparent pl-0">
                 <ProfileCircle size="1.5rem" color="#070707" />
                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
-                    Sign in
-                    <span className="text-base font-semibold">Account</span>
+                    Recorder
+                    <span className="text-base font-semibold">Sign in</span>
                 </span>
             </div>
         </Link>

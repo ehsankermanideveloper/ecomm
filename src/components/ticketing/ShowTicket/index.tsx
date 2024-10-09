@@ -25,20 +25,20 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
 
     useEffect(() => {
         if (layoutRef?.current) {
-            layoutRef.current?.scrollIntoView({ behavior: 'smooth' })
+            layoutRef.current?.scrollIntoView({ behavior: 'instant' })
         }
     }, [messages])
 
     return (
         <div
             className={cn(
-                'flex h-full flex-col justify-between gap-1 lg:h-[70vh]',
+                'flex h-full  flex-col overflow-auto justify-between gap-1 lg:h-[62vh] relative',
                 className
             )}
         >
             <div
                 ref={layoutRef}
-                className="h-full justify-end flex flex-col gap-1 overflow-y-scroll px-3"
+                className="overflow-y-scroll px-3 relative"
             >
                 {messages &&
                     messages.map((message) => (

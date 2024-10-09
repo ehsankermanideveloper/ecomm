@@ -13,7 +13,7 @@ export default function layout({ children }: Children) {
                         <div className="hidden lg:col-span-3 lg:block">
                             <DashboardSidebar />
                         </div>
-                        <div className="col-span-12 h-full lg:col-span-9">
+                        <div className="col-span-12  h-full lg:col-span-9">
                             {children}
                         </div>
                     </div>

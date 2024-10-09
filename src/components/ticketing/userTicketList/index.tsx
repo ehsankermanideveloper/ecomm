@@ -28,19 +28,19 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
         )
     return (
         <>
-            <MobileLayout className="lg:hidden" />
+            <MobileLayout className="lg:hidden h-full" />
 
-            <div className=" h-full hidden lg:flex">
+            <div className=" h-[70vh]  hidden lg:flex">
                 <ResizablePanelGroup
                     direction="horizontal"
-                    className="max-h-[70vh] w-full rounded-lg border md:min-w-[450px]"
+                    className="h-full w-full rounded-lg border md:min-w-[450px]"
                 >
                     <ResizablePanel defaultSize={30}>
                         <TicketsList />
                     </ResizablePanel>
                     <ResizableHandle />
                     <ResizablePanel
-                        defaultSize={85}
+                        defaultSize={70}
                         className="rounded-md border-2 border-black"
                     >
                         <ResizablePanelGroup direction="vertical">
@@ -58,11 +58,11 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                             </ResizablePanel>
                             <ResizableHandle />
                             <ResizablePanel
-                                defaultSize={93}
+                                defaultSize={90}
                                 className="relative"
                             >
                                 {ticketId ? (
-                                    <ShowTicket className="h-full w-full overflow-y-auto" />
+                                    <ShowTicket className="overflow-y-auto" />
                                 ) : (
                                     <span className="flex w-full flex-row items-center justify-center text-gray-400">
                                         select ticket
