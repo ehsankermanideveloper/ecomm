@@ -146,6 +146,7 @@ export const useUserData = () => {
 
     useEffect(() => {
         if (data?.success && data?.result) setUserData(data.result)
+        else setUserData(null)
     }, [data])
 
     const { mutate: updateUserData } = useMutation({

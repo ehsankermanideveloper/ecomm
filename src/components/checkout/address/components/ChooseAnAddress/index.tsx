@@ -26,8 +26,6 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
 
     return (
         <div className="p-6">
-            <PageTitle title="Choose an Address" />
-
             <RadioGroup
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => handleSelectAddress(e)}

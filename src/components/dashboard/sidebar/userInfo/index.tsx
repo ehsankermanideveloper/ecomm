@@ -1,13 +1,13 @@
+'use client'
 import Image from '@/components/image'
 import { Link } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
+import { useUserData } from '@/queries/user/getuserData'
 import { Edit } from 'iconsax-react'
-import React from 'react'
 
 export default function UserInfo() {
-    const userData = useAppSelector(selectAuth)
-    const user = userData?.user
+    const {userData} = useUserData()
+    const user = userData
+
 
     return (
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">

@@ -23,19 +23,20 @@ import { Link } from '@/navigation'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { logout, selectAuth, getUser } from '@/redux/auth/authSlice'
 import { useQueryClient } from '@tanstack/react-query'
+import { useUserData } from '@/queries/user/getuserData'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
-    const userData = useAppSelector(selectAuth)
-    const user = userData?.user
+    const { userData, refetchUserData } = useUserData()
+    const user = userData
 
     const queryClient = useQueryClient()
 
-    const handleLogout = () => {
-        dispatch(logout())
-
+    const handleLogout = async () => {
+        await dispatch(logout())
+        refetchUserData()
         queryClient.removeQueries({
             queryKey: ['get-favorite'],
             type: 'active',
@@ -44,6 +45,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     useEffect(() => {
         dispatch(getUser())
+        refetchUserData()
     }, [dispatch])
 
     if (user)
@@ -57,7 +59,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                     Account
                                     <span className="w-[10ch] truncate text-base font-semibold">
-                                        {user?.user?.email ?? user?.user?.phone}
+                                        {user?.email ?? user?.phone}
                                     </span>
                                 </span>
                             </NavigationMenuTrigger>
@@ -85,8 +87,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </span>
 
                                         <span className="text-sm font-semibold text-[#070707]">
-                                            {user?.user?.email ??
-                                                user?.user?.phone}
+                                            {user?.email ??
+                                                user?.phone}
                                         </span>
                                     </div>
                                 </div>

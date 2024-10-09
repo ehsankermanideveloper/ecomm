@@ -192,6 +192,9 @@ input[type='number'] {
 #price-range-slider .range-slider__range[data-active] {
     height: 16px;
 }
+#price-range-slider input {
+    display:none
+}
 
 #fulfillmentSpeed-range-slider .range-slider__thumb {
     display: none;
@@ -200,7 +203,6 @@ input[type='number'] {
 table tr:nth-child(even) {
     background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
 }
-
 
 .editor-output h1 {
     font-size: 2em;
