@@ -11,6 +11,6 @@ const ShowTitlePageMobile: FC<ShowTitlePageMobileProps> = ({
     children,
     className,
 }) => {
-    return <div className={cn('', className)}>{children}</div>
+    return <div className={cn('flex flex-col justify-center', className)}>{children}</div>
 }
 export default ShowTitlePageMobile

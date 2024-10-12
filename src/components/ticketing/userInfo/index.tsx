@@ -22,19 +22,16 @@ const UserInfo: FC<UserInfoProps> = ({ className }) => {
     })
 
     return (
-        <div className={cn("flex flex-row items-center justify-start gap-10",className)}>
-            <div
-                className={cn(
-                    'flex flex-row items-center gap-2 p-2',
-                    
-                )}
-            >
-                <div className="flex flex-col">
-                    <span className="text-xs lg:text-xl  font-semibold text-black">
-                        {data?.result?.title}
-                    </span>
-                </div>
-            </div>
+        <div
+            className={cn(
+                'flex w-full flex-col gap-2 items-start lg:items-center justify-start lg:flex-row lg:gap-5 lg:px-2',
+                className
+            )}
+        >
+            <span className="text-xs font-semibold text-black lg:text-xl">
+                {data?.result?.title}
+            </span>
+
             <ShowTicketRef ticket={data?.result} className="w-fit" />
         </div>
     )

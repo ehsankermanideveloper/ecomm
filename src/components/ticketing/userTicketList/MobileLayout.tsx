@@ -25,8 +25,8 @@ const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
             >
                 <div className="flex flex-row items-center justify-between gap-2 px-4 mt-2 py-2 relative">
                     <BackButtonMobile className="w-16" />
-                    <ShowTitlePageMobile className="h-12 w-full rounded-2xl bg-grayscale-100 px-2 text-xl font-semibold leading-7 text-gray-950">
-                        <UserInfo className="flex w-full flex-row justify-start gap-5" />
+                    <ShowTitlePageMobile className="h-12 w-full  rounded-2xl bg-grayscale-100 px-2 text-xl font-semibold leading-7 text-gray-950">
+                        <UserInfo  />
                     </ShowTitlePageMobile>
                     <div />
                 </div>
