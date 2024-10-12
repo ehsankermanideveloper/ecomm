@@ -30,7 +30,7 @@ const UserInfo: FC<UserInfoProps> = ({ className }) => {
                 )}
             >
                 <div className="flex flex-col">
-                    <span className="text-xl font-semibold text-black">
+                    <span className="text-xs lg:text-xl  font-semibold text-black">
                         {data?.result?.title}
                     </span>
                 </div>

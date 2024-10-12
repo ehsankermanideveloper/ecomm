@@ -9,12 +9,14 @@ import { cn } from '@/lib/utils'
 import { showNameOfUser } from '../lib/showNameOfUser'
 import { useTicketId } from '../lib/useTicketId'
 import ShowTextMessage from './ShowTextMessage'
+import { useUserData } from '@/queries/user/getuserData'
 
 interface ShowTicketProps {
     className?: string
 }
 
 const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
+    const{userData}= useUserData()
     const layoutRef = useRef<HTMLDivElement>(null)
     const { ticketId } = useTicketId()
     const { messages } = useMessages(ticketId)
@@ -33,7 +35,7 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
             {messages &&
                 messages.map((message) => (
                     <ShowTextMessage
-                        name={showNameOfUser(message?.author)}
+                        name={showNameOfUser(userData)}
                         date={message?.createdAt}
                         files={message?.files}
                         className="my-1"

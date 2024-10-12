@@ -62,7 +62,7 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                             </span>
                         )}
                     </div>
-                    <div className="">
+                    <div className="flex flex-row flex-wrap gap-2 ">
                         {files?.map((file) => (
                             <Modal2
                                 key={file?.fileId}
@@ -72,7 +72,7 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                                             alt=""
                                             width={190}
                                             height={190}
-                                            className="w-48"
+                                            className="w-20 h-20 rounded-md"
                                             src={file?.url}
                                         />
                                     </button>

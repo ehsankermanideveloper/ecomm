@@ -139,7 +139,11 @@ export const changePasswordAPI = async (
 export const useUserData = () => {
     const [userData, setUserData] = useState<LargeUserDataResult['result']>()
 
-    const { data, refetch: refetchUserData } = useQuery({
+    const {
+        data,
+        refetch: refetchUserData,
+        isLoading,
+    } = useQuery({
         queryKey: ['userDataLarge'],
         queryFn: getUserDataAPI,
     })
@@ -164,5 +168,6 @@ export const useUserData = () => {
         userData,
         refetchUserData,
         updateUserData,
+        isLoading,
     }
 }
