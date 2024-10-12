@@ -82,7 +82,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                                 name={attribute.name}
                             >
                                 <ShowFilterItem
-                                    fieldName={attribute.fieldName}
+                                    fieldName={attribute?.fieldName}
                                     data={attribute}
                                     key={attribute?.id}
                                 />

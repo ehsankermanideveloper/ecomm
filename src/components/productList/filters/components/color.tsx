@@ -1,11 +1,11 @@
-import type { FC } from 'react'
-import { Attribute, FilterItem } from '../types'
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
+import { AttributesType } from '@/queries/productList/getProductList'
+import type { FC } from 'react'
 
 interface colorProps {
-    data: Attribute
+    data: AttributesType
     className?: string
     fieldName: string
 }

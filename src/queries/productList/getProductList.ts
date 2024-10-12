@@ -18,14 +18,13 @@ export enum FieldTypeEnum {
     RADIO = 'radio',
 }
 
-type CategoryType = {
+export type CategoryType = {
     name: string
     priority: number
     description: string
     slug: string
 }
-
-type AttributesType = {
+export type AttributesType = {
     id: string
     name: string
     fieldName: string
@@ -37,7 +36,7 @@ type AttributesType = {
     }[]
 }
 
-type BrandsType = {
+export type BrandsType = {
     id: string
     name: string
     title: string
