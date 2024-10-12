@@ -1,8 +1,8 @@
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
-export default async (
+export default async function (
     url: string | URL | globalThis.Request,
     init?: RequestInit
-) => {
+) {
     return await fetch(`${baseUrl}${url}`, init).then((r) => r.json())
 }

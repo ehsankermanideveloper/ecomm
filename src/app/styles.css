@@ -68,9 +68,6 @@
 }
 
 @layer base {
-    * {
-        @apply select-none;
-    }
     html {
         /* @apply md:text-[0.83vw]; */
     }
@@ -193,7 +190,7 @@ input[type='number'] {
     height: 16px;
 }
 #price-range-slider input {
-    display:none
+    display: none;
 }
 
 #fulfillmentSpeed-range-slider .range-slider__thumb {
