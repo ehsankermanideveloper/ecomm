@@ -9,9 +9,11 @@ import ChangeProductDirectionItem, {
 } from './ChangeProductDirectionItem'
 import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
 
 export interface ProductsProps {
-    items: { result: { products: Product[] } }[]
+    items: Response<ResultPLP>[]
     description: string
     title: string
     className?: string

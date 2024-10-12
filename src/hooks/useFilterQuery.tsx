@@ -20,7 +20,7 @@ type Filters = {
 function attributesToQuery(attributes: AttributeProps[]) {
     return attributes
         .map((attr, index) => {
-            return `attributes[${index}][f]=${attr.f}&attributes[${index}][v]=${attr.v}`
+            return `attributes[${index}][f]=${attr.f}&attributes[${index}][v]=${encodeURIComponent(attr.v)}`
         })
         .join('&')
 }
@@ -159,7 +159,8 @@ export default function useFilterQuery() {
 
         const url = `${pathname}?${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
 
-        if (typeof window !== undefined) window.history.pushState(null, '', url)
+        if (typeof window !== undefined)
+            window.history.pushState(null, '', url)
 
         // router.push(url)
     }
@@ -208,6 +209,7 @@ export default function useFilterQuery() {
     }, [attributes, brands, price])
 
     const isSelectedAttribute = (props: AttributeProps) => {
+        console.log({ attributes })
         return attributes.some(
             (item) => item.f === props.f && item.v === props.v
         )

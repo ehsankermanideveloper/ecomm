@@ -19,6 +19,7 @@ export interface MobileFilterLayoutProps {
     text: string
     icon?: ReactNode
     Arrow?: boolean
+    selected?: boolean
 }
 
 export function MobileFilterLayout({
@@ -28,6 +29,7 @@ export function MobileFilterLayout({
     text,
     Arrow = false,
     icon,
+    selected,
 }: MobileFilterLayoutProps) {
     return (
         <Drawer>
@@ -35,6 +37,11 @@ export function MobileFilterLayout({
                 <Button
                     variant="outline"
                     className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal"
+                    style={
+                        selected
+                            ? { backgroundColor: '#3570db', color: '#fff' }
+                            : {}
+                    }
                 >
                     {icon && icon}
                     {text}
@@ -62,7 +69,7 @@ export function MobileFilterLayout({
 
                     <DrawerFooter>
                         <DrawerClose asChild>
-                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB]">
+                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB] text-white">
                                 View Results
                             </Button>
                         </DrawerClose>

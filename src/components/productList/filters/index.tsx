@@ -6,45 +6,61 @@ import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
-import { Filters, PriceRange } from './types'
+import { Brand, PriceRange } from './types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 
 interface FilterSidebarProps {
-    filters: Filters
+    filters?: ResultPLP['filters']
+    priceRange?: PriceRange
+    brands?: Brand[]
     className?: string
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({
+    className,
+    filters,
+    brands,
+    priceRange,
+}) => {
     const isFirst = (index: number) => (index === 0 ? true : false)
     const { setPriceFilter, filters: selectedFilters } = useFilterQuery()
     const { price } = selectedFilters
-    const priceRange = filters?.priceRange
-    const brands = filters?.brands
+    const priceRangeData = filters?.priceRange ?? priceRange
+    const brandsData = filters?.brands ?? brands
     const onchange = (price: PriceRange) => {
         setPriceFilter(price)
     }
 
     return (
-        <ul className={cn('flex w-full flex-col rounded-2xl p-6', className)}>
-            {priceRange && (
+        <ul
+            className={cn(
+                'flex w-full flex-col overflow-auto rounded-2xl p-6',
+                className
+            )}
+        >
+            {priceRangeData && (
                 <li key={'price'} className="w-full">
                     <CollapsibleLayoutItem name="Price" open>
                         <PriceRangSlider
                             from={price?.min}
                             to={price?.max}
                             onChange={onchange}
-                            {...priceRange}
+                            {...priceRangeData}
                             className={className}
                         />
                     </CollapsibleLayoutItem>
                 </li>
             )}
-            <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
-            {brands && (
+            <div className="my-4 h-[0.0625rem] max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
+            {brandsData && (
                 <li key={'filter'} className="w-full">
                     <CollapsibleLayoutItem
                         name="Brand"
-                        open={selectedFilters.brands.length > 0}
+                        open={
+                            brands?.length > 0 ||
+                            selectedFilters?.brands?.length > 0
+                        }
                     >
-                        <BrandFilters brands={brands} />
+                        <BrandFilters brands={brandsData} />
                     </CollapsibleLayoutItem>
                 </li>
             )}
@@ -56,7 +72,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, filters }) => {
                         {!isFirst(index) && (
                             <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
                         )}
-                        <li  className="">
+                        <li className="">
                             <CollapsibleLayoutItem
                                 open={
                                     selectedFilters.attributes.filter(
