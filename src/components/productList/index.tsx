@@ -7,6 +7,7 @@ import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
+import useLoading from '@/hooks/useLoading'
 
 export type Product = {
     title: string
@@ -37,14 +38,22 @@ export interface ProductsListProps {
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     const { query } = useFilterQuery()
+    const { setLoading } = useLoading()
 
-    const { data, refetch, fetchNextPage } = useGetProductList({ query, slug })
+    const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
+        query,
+        slug,
+    })
 
     const [filters, setFilters] = useState<any>(null)
 
     useEffect(() => {
         refetch()
     }, [query])
+
+    useEffect(() => {
+        setLoading(isLoading)
+    }, [isLoading])
 
     const total = data?.pages[0]?.pagination?.total ?? 0
 
