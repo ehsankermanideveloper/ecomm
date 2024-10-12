@@ -1,7 +1,6 @@
 'use client'
 
 import useUrl from '@/hooks/useUrl'
-import { Link } from '@/navigation'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
