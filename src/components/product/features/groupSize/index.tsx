@@ -1,9 +1,8 @@
 'use client'
 
-import React, { useContext, useState } from 'react'
-import { productCtx } from '../../context'
-import { useRouter } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 type Props = {
     fieldId: string
     optionId: string[]

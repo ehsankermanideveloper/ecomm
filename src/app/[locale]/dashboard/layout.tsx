@@ -14,7 +14,6 @@ export default function layout({ children }: Children) {
     return (
         <div className="bg-[#FAFAFA]">
             <ContainerPrimary className="min-h-screen p-0">
-                {/* <Authorization> */}
                 <div className="grid grid-cols-12 lg:gap-6 lg:py-10">
                     <div className="hidden lg:col-span-3 lg:block">
                         <DashboardSidebar />
@@ -23,7 +22,6 @@ export default function layout({ children }: Children) {
                         {children}
                     </div>
                 </div>
-                {/* </Authorization> */}
             </ContainerPrimary>
         </div>
     )

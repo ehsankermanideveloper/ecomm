@@ -1,7 +1,7 @@
 'use client'
-import { Link, usePathname } from '@/navigation'
+import { Link } from '@/navigation'
 import { Copy } from 'iconsax-react'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 export default function ModalShareLinkSocial() {
     const currentURL = window.location.href
@@ -46,18 +46,18 @@ export default function ModalShareLinkSocial() {
 
     return (
         <>
-            <div className="border-b border-[#ddd] px-4 py-2">
+            {/* <div className="border-b border-[#ddd] px-4 py-2">
                 <p className="flex items-center gap-1.5 text-lg font-bold text-black">
                     Share
                 </p>
-            </div>
+            </div> */}
 
             <div className="flex flex-col gap-3 border-b border-[#DDDDDD] px-4 py-4">
                 <span className="text-black">
                     Share this product with your friends!
                 </span>
                 <div className="flex gap-2.5">
-                    {dataSocials.map((social, index) => (
+                    {dataSocials?.map((social, index) => (
                         <Link
                             href={social.link}
                             key={`social-icon-${index}`}

@@ -55,8 +55,8 @@ export default function CarouselProducts({ title, subTitle, data }: Props) {
                     },
                 }}
             >
-                {dataCarousel.map((product) => (
-                    <SwiperSlide key={product.productId}>
+                {dataCarousel?.map((product, index) => (
+                    <SwiperSlide key={`product-${index}`}>
                         <Link
                             href={`/product/${product.productId}/${product.slug}`}
                         >

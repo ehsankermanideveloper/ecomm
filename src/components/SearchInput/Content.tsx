@@ -44,11 +44,13 @@ const Content: FC<ContentProps> = ({
     const params = useParams()
     const q = searchParams.get('q')
 
-    const [searchKey, setSearchKey] = useState<string>()
+    const [searchKey, setSearchKey] = useState<string>('')
 
     useEffect(() => {
-        setSearchKey(q)
-        setOpenSuggestions(false)
+        if (q) {
+            setSearchKey(q)
+            setOpenSuggestions(false)
+        }
     }, [params])
 
     return (
@@ -65,8 +67,7 @@ const Content: FC<ContentProps> = ({
                 onFocus={() => setOpenSuggestions(true)}
                 value={searchKey}
                 onChange={(e) => {
-                    const value = e.currentTarget.value
-                    setSearchKey(value)
+                    setSearchKey(e.currentTarget.value)
                 }}
                 onKeyDown={(e) => {
                     if (e.key === 'Enter' && searchKey) {
