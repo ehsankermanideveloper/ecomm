@@ -50,7 +50,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                         <ResizablePanelGroup direction="vertical">
                             <ResizablePanel
                                 defaultSize={10}
-                                className="bg-primary-100"
+                                className="bg-primary-100 flex flex-col h-full justify-center items-center"
                             >
                                 {ticketId ? (
                                     <UserInfo />
