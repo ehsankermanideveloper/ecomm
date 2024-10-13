@@ -1,0 +1,77 @@
+'use client'
+
+import useUrl from '@/hooks/useUrl'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useMemo } from 'react'
+
+type Props = {
+    fieldId?: string
+    optionId?: string[]
+    value?: string[]
+    field?: {
+        name: string
+        fieldName: string
+    }
+}
+
+export default function FeatureSelect({ value, field }: Props) {
+    const router = useRouter()
+    const url = useUrl()
+
+    const searchParams = useSearchParams()
+
+    const fieldValue = searchParams.get('attributes[0][v]') || ''
+
+    const selectedIndex = useMemo(() => {
+        return value?.findIndex((item) => item === fieldValue)
+    }, [value, fieldValue])
+
+    const selectedValue = useMemo(() => {
+        return selectedIndex !== -1 ? value?.[selectedIndex] : value[0]
+    }, [selectedIndex, value])
+
+    const createURL = (selectedItem: string) => {
+        const params = new URLSearchParams(searchParams.toString())
+        params.set('attributes[0][f]', field.fieldName)
+        params.set('attributes[0][v]', selectedItem)
+        return `${url}?${params.toString()}`
+    }
+
+    const handleClick = (item: string) => {
+        const newURL = createURL(item)
+        router.push(newURL)
+    }
+
+    if (!value || value.length === 0 || !field?.name) {
+        return null
+    }
+
+    return (
+        <div className="mt-6 px-4">
+            <div className="flex items-center gap-1 text-lg text-black">
+                <span className="font-bold">{field?.name}:</span>
+                <span className="inline-block min-w-10 font-normal">
+                    {selectedValue}
+                </span>
+            </div>
+
+            <div className="scroll-0 flex gap-3 overflow-x-auto py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+                {value?.map((item) => {
+                    const isSelected =
+                        item === fieldValue || item === selectedValue
+                    return (
+                        <button
+                            aria-label={item}
+                            key={`product-size-${item}`}
+                            className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
+                            onClick={() => handleClick(item)}
+                            aria-pressed={isSelected}
+                        >
+                            {item}
+                        </button>
+                    )
+                })}
+            </div>
+        </div>
+    )
+}

@@ -1,8 +1,12 @@
 'use client'
+import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
-import useProductData from '@/queries/product/useProductData'
+import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
+import useProductData from '@/queries/product/useProductData'
 import { ArrowRight2, Profile2User, ShieldTick } from 'iconsax-react'
+import Image from 'next/image'
+import { Fragment } from 'react'
 import Breadcrumb from '../../../breadcrumb'
 import ButtonModal from '../../../buttons/modal'
 import CardProductReview from '../../../cards/product-review'
@@ -16,16 +20,11 @@ import ModalProductGallery from '../../../modals/product-gallery'
 import SliderProductMobile from '../../../sliders/product-mobile'
 import AboutProduct from '../../aboutProduct'
 import CustomerRatings from '../../customerRatings'
+import FeatureColors from '../../features/colors'
 import FeatureProtection from '../../features/protection'
+import FeatureSelect from '../../features/select'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
-import useReviewRating from '@/hooks/useReviewRating'
-import FeatureGroupSize from '../../features/groupSize'
-import { Fragment } from 'react'
-import FeatureSize from '../../features/size'
-import FeatureColors from '../../features/colors'
-import Image from 'next/image'
-import ButtonAddToCart from '@/components/buttons/addToCart'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -159,16 +158,11 @@ export default function ProductPageMobile() {
                 {attributes?.map((item, index) => {
                     return (
                         <Fragment key={index}>
-                            {item?.field.fieldName === 'sizeGroup-options' && (
-                                // @ts-ignore
-                                <FeatureGroupSize {...item} />
+                            {item?.field.type === 'select' && (
+                                <FeatureSelect {...item} />
                             )}
 
-                            {item?.field.fieldName === 'size-options' && (
-                                <FeatureSize {...item} />
-                            )}
-
-                            {item?.field.fieldName === 'color-options' && (
+                            {item?.field.type === 'color' && (
                                 <FeatureColors {...item} />
                             )}
                         </Fragment>

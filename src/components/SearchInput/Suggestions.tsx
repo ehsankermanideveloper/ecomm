@@ -1,12 +1,9 @@
 'use client'
+import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { forwardRef, useEffect, useRef, type FC } from 'react'
-import { Button } from '../ui/button'
-import Image from 'next/image'
-import { SuggestionsProps } from './type'
-import deleteHistorySearch from '@/queries/search/deleteHistorySearch'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import search from '@/queries/search/search'
 import { useOnClickOutside } from 'usehooks-ts'
+import RecentSearch from './RecentSearch'
+import { SuggestionsProps } from './type'
 
 const Suggestions: FC<SuggestionsProps> = forwardRef(
     ({
@@ -14,41 +11,15 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
         setSelectTrendingSearch,
         setOpenSuggestions,
     }) => {
-        const { data } = useQuery({
-            queryKey: ['search'],
-            queryFn: async () => await search(),
-        })
-        const result = data?.result
-
-        const histories = result?.histories
-        const autoComplete = result?.autoComplete
-        const categories = result?.categories
-        const trends = result?.trends
+        const { data: searchData } = useSearchAutocomplete()
 
         const containerRef = useRef(null)
-
-        const queryClient = useQueryClient()
-        const deleteHistoryMutation = useMutation({
-            mutationKey: ['delete-history-search'],
-            mutationFn: deleteHistorySearch,
-            onSuccess: async (res) => {
-                if (res.success)
-                    queryClient.refetchQueries({
-                        queryKey: ['search'],
-                        type: 'active',
-                    })
-            },
-        })
-
-        const removeHandle = (keyword: string) => {
-            deleteHistoryMutation.mutate(keyword)
-        }
 
         useOnClickOutside(containerRef, () => setOpenSuggestions(false))
 
         useEffect(() => {
-            if (data?.success) setOpenSuggestions(true)
-        }, [data])
+            if (searchData?.success) setOpenSuggestions(true)
+        }, [searchData])
 
         return (
             <div
@@ -60,7 +31,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                         Trending Search
                     </span>
                     <ul className="flex flex-row gap-2 overflow-x-auto lg:flex-wrap">
-                        {trends?.map((item) => (
+                        {searchData?.result?.trends?.map((item) => (
                             <li
                                 onClick={() =>
                                     setSelectTrendingSearch(item.keyword)
@@ -73,42 +44,27 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                         ))}
                     </ul>
                 </section>
-                {histories?.length > 0 && (
+
+                {searchData?.result?.histories?.length > 0 && (
                     <section className="flex flex-col gap-3">
                         <span className="ps-2 text-base font-bold text-black">
                             Recent searches
                         </span>
                         <ul className="flex flex-col gap-2">
-                            {histories?.map((item, index) => (
-                                <li
-                                    key={`item-${index}`}
-                                    className="flex flex-row items-center justify-between rounded-xl text-base font-normal"
-                                >
-                                    <span
-                                        className="flex cursor-pointer flex-row items-center gap-2"
-                                        onClick={() =>
-                                            setSelectRecentSearch(item.keyword)
-                                        }
-                                    >
-                                        <Image
-                                            alt="time"
-                                            width={14}
-                                            height={14}
-                                            className="h-[0.875rem] w-[0.875rem]"
-                                            src={'/icons/time.svg'}
+                            {searchData?.result?.histories?.map(
+                                (item, index) => (
+                                    <li key={`recent-item-${index}`}>
+                                        <RecentSearch
+                                            keyword={item.keyword}
+                                            selectRecentSearch={() =>
+                                                setSelectRecentSearch(
+                                                    item.keyword
+                                                )
+                                            }
                                         />
-                                        {item.keyword}
-                                    </span>
-                                    <Button
-                                        onClick={() =>
-                                            removeHandle(item.keyword)
-                                        }
-                                        variant="ghost"
-                                    >
-                                        Remove
-                                    </Button>
-                                </li>
-                            ))}
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </section>
                 )}

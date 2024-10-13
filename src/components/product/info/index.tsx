@@ -1,9 +1,11 @@
 'use client'
+import Modal2 from '@/components/modals/modal2'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import useProductData from '@/queries/product/useProductData'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
+import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
@@ -11,11 +13,9 @@ import { Fragment } from 'react'
 import Banner from '../../banners/banner'
 import Breadcrumb from '../../breadcrumb'
 import ButtonFavorite from '../../buttons/favorite'
-import ButtonModal from '../../buttons/modal'
 import FeatureColors from '../features/colors'
-import FeatureGroupSize from '../features/groupSize'
 import FeatureProtection from '../features/protection'
-import FeatureSize from '../features/size'
+import FeatureSelect from '../features/select'
 import ReviewCount from '../reviewCount'
 import FeatureInfoIsNotProduct from './isNotProduct'
 import FeatureInfoIsProduct from './isProduct'
@@ -61,12 +61,16 @@ export default function InformationProduct() {
                         refType={TicketTypeEnum.PRODUCT}
                     />
 
-                    <ButtonModal
-                        activeModal="share-social"
-                        className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"
-                    >
-                        <Share className="aspect-square w-5 text-black lg:w-6" />
-                    </ButtonModal>
+                    <Modal2
+                        className="h-auto max-w-sm"
+                        component={ModalShareLinkSocial}
+                        modalName="Share"
+                        trigger={
+                            <button className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12">
+                                <Share className="aspect-square w-5 text-black lg:w-6" />
+                            </button>
+                        }
+                    />
 
                     <ReviewCount
                         rate={dataReview?.result?.avg}
@@ -96,16 +100,11 @@ export default function InformationProduct() {
                 {attributes?.map((item, index) => {
                     return (
                         <Fragment key={index}>
-                            {item?.field.fieldName === 'sizeGroup-options' && (
-                                // @ts-ignore
-                                <FeatureGroupSize {...item} />
+                            {item?.field.type === 'select' && (
+                                <FeatureSelect {...item} />
                             )}
 
-                            {item?.field.fieldName === 'size-options' && (
-                                <FeatureSize {...item} />
-                            )}
-
-                            {item?.field.fieldName === 'color-options' && (
+                            {item?.field.type === 'color' && (
                                 <FeatureColors {...item} />
                             )}
                         </Fragment>

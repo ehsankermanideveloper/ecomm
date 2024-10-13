@@ -101,6 +101,7 @@ export type AttributesProps = {
     optionId: string[]
     value: string[]
     field: {
+        type: 'color' | 'select'
         name: string
         fieldName:
             | 'color-options'

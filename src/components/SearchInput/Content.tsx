@@ -2,10 +2,8 @@
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { useParams, useSearchParams } from 'next/navigation'
-import { useEffect, useState, type FC } from 'react'
+import { FormEvent, useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useMutation } from '@tanstack/react-query'
-import search from '@/queries/search/search'
 
 const Icon = () => (
     <svg
@@ -44,15 +42,29 @@ const Content: FC<ContentProps> = ({
     const params = useParams()
     const q = searchParams.get('q')
 
-    const [searchKey, setSearchKey] = useState<string>()
+    const [searchKey, setSearchKey] = useState<string>('')
 
     useEffect(() => {
-        setSearchKey(q)
-        setOpenSuggestions(false)
-    }, [params])
+        if (q) {
+            setSearchKey(q)
+            setOpenSuggestions(false)
+        } else {
+            setSearchKey('')
+        }
+    }, [params, q])
+
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault()
+
+        if (searchKey) {
+            router.push(`/search?q=${searchKey}`)
+            setOpenSuggestions(false)
+        }
+    }
 
     return (
-        <div
+        <form
+            onSubmit={handleSubmit}
             className={cn(
                 'relative my-auto flex h-14 w-full max-w-[33.3125rem] flex-row items-center justify-start gap-2 rounded-[0.5rem] bg-primary-50 px-3 py-2',
                 className
@@ -65,14 +77,7 @@ const Content: FC<ContentProps> = ({
                 onFocus={() => setOpenSuggestions(true)}
                 value={searchKey}
                 onChange={(e) => {
-                    const value = e.currentTarget.value
-                    setSearchKey(value)
-                }}
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter' && searchKey) {
-                        router.push(`/search?q=${searchKey}`)
-                        setOpenSuggestions(false)
-                    }
+                    setSearchKey(e.currentTarget.value)
                 }}
             />
             {openSuggestions && (
@@ -83,7 +88,7 @@ const Content: FC<ContentProps> = ({
                     searchKey={searchKey}
                 />
             )}
-        </div>
+        </form>
     )
 }
 export default Content

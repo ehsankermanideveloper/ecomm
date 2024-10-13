@@ -20,7 +20,7 @@ export type ProductListDataType = {
 
 export default function useProductSearch(q: string) {
     return useInfiniteQuery({
-        queryKey: ['productSearch',q],
+        queryKey: ['productSearch', q],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = pageParam
             return await searchProduct({ q, offset, size })

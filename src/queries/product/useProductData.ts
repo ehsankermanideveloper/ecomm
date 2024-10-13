@@ -1,3 +1,6 @@
+import { useContext, useMemo } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useParams, useSearchParams } from 'next/navigation'
 import { productCtx } from '@/components/product/context'
 import {
     AttributesProps,
@@ -5,10 +8,6 @@ import {
     ProductProps,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import api from '@/lib/api'
-import { useQuery } from '@tanstack/react-query'
-import { useParams, useSearchParams } from 'next/navigation'
-import { useContext, useEffect, useState, useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {
@@ -17,6 +16,8 @@ type ReturnProps = {
     seller: SuggestedInstanceProps | null
     attributes: AttributesProps[]
     suggestedInstance: SuggestedInstanceProps | null
+    isLoading: boolean
+    isError: boolean
 }
 
 type Props = {
@@ -31,52 +32,74 @@ export default function useProductData({
     const { slug } = useParams()
     const { featureID } = useContext(productCtx)
 
-    const productInstanceSlug = slug[1]
-    const productInstanceId = slug[0]
+    const [productInstanceId, productInstanceSlug] = useMemo(() => {
+        if (Array.isArray(slug) && slug.length >= 2) {
+            return [slug[0], slug[1]]
+        }
+        return ['', '']
+    }, [slug])
+
     const searchParams = useSearchParams()
     const optionField = searchParams.get('attributes[0][f]')
     const optionValue = searchParams.get('attributes[0][v]')
 
-    const url =
-        optionField && optionValue
-            ? `/market/product/${productInstanceId}/${productInstanceSlug}?attributes[0][f]=${optionField}&attributes[0][v]=${optionField == 'color-options' ? '%23' : ''}${optionValue}`
-            : `/market/product/${productInstanceId}/${productInstanceSlug}`
+    const url = useMemo(() => {
+        const baseUrl = `/market/product/${productInstanceId}/${productInstanceSlug}`
+        if (optionField && optionValue) {
+            return `${baseUrl}?attributes[0][f]=${encodeURIComponent(optionField)}&attributes[0][v]=${encodeURIComponent(optionValue)}`
+        }
+        return baseUrl
+    }, [productInstanceId, productInstanceSlug, optionField, optionValue])
 
-    const { data } = useQuery({
-        queryKey: [
+    const queryKey = useMemo(
+        () => [
             'product',
             productInstanceId,
             productInstanceSlug,
-            optionField ?? '',
-            optionValue ?? '',
+            optionField || '',
+            optionValue || '',
         ],
-        queryFn: async () => await fetchWithAuth(url).then((r) => r.json()),
+        [productInstanceId, productInstanceSlug, optionField, optionValue]
+    )
+
+    const { data, isLoading, isError } = useQuery({
+        queryKey,
+        queryFn: async () => {
+            const response = await fetchWithAuth(url)
+            if (!response.ok) {
+                throw new Error('Network response was not ok')
+            }
+            return response.json()
+        },
+        enabled: true,
+        staleTime: 5 * 60 * 1000,
     })
 
-    const [seller, setSeller] = useState<SuggestedInstanceProps | null>(null)
-    const [product, setProduct] = useState<ProductProps | null>(null)
-    const [attributes, setAttributes] = useState<AttributesProps[]>([])
-    const [instances, setInstances] = useState<InstancesProps[]>([])
-    const [suggestedInstance, setSuggestedInstance] =
-        useState<SuggestedInstanceProps | null>(null)
+    const {
+        product = null,
+        instances = [],
+        suggestedInstance = null,
+        attributes = [],
+    } = data?.success ? data.result : {}
 
-    useEffect(() => {
-        if (data?.success) {
-            setProduct(data.result.product)
-            setInstances(data.result.instances)
-            setSuggestedInstance(data.result.suggestedInstance)
-            setAttributes(data.result.attributes)
-
-            const foundSeller = data.result.instances.find((instance) =>
+    const seller = useMemo(() => {
+        if (!instances || !featureID) return null
+        return (
+            instances.find((instance) =>
                 instance.fieldsValue.some(
                     (field) => field.fieldId === featureID
                 )
-            )
+            ) || null
+        )
+    }, [instances, featureID])
 
-            // @ts-ignore
-            setSeller(foundSeller || null)
-        }
-    }, [data, featureID])
-
-    return { seller, product, instances, attributes, suggestedInstance }
+    return {
+        seller,
+        product,
+        instances,
+        attributes,
+        suggestedInstance,
+        isLoading,
+        isError,
+    }
 }

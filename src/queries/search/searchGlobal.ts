@@ -1,0 +1,14 @@
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
+import { SearchGlobalResultType } from './type'
+
+export default async ({
+    q,
+    offset,
+    size,
+}): Promise<Response<SearchGlobalResultType>> => {
+    return fetchWithAuth(
+        `/search/global?offset=${offset ?? 0}&size=${size ?? 20}&${q}`,
+        {}
+    ).then((r) => r.json())
+}
