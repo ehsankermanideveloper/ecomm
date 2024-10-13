@@ -1,16 +1,14 @@
 'use client'
-import Breadcrumb from '@/components/breadcrumb'
 import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
-import RowFilterSection from '@/components/productList/filters/rowFilterSection'
 import { FilterSearch } from 'iconsax-react'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, type FC } from 'react'
+import { useEffect } from 'react'
 
-import Products from '@/components/productList/products'
-import useProductSearch from '@/hooks/search/useProductSearch'
-import useFilterQuery from '@/hooks/useFilterQuery'
 import ContainerPrimary from '@/components/containers/primary'
+import Products from '@/components/productList/products'
+import useProductSearch from '@/queries/search/useProductSearch'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import useLoading from '@/hooks/useLoading'
 
 export default function Search() {
@@ -40,16 +38,19 @@ export default function Search() {
     const filters = data?.pages[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
 
-    if (total === 0)
-        return (
-            <div className="m-auto  flex flex-col items-center justify-center min-h-[70vh]">
-                <img
-                    src="/images/dashboard/placeholder-order.svg"
-                    className="h-96 w-96 "
-                />
-                <p className='text-3xl text-black font-semibold'>Not found any product please change your search</p>
-            </div>
-        )
+    // if (total === 0)
+    //     return (
+    //         <div className="m-auto flex min-h-[70vh] flex-col items-center justify-center">
+    //             <img
+    //                 src="/images/dashboard/placeholder-order.svg"
+    //                 className="h-96 w-96"
+    //             />
+    //             <p className="text-3xl font-semibold text-black">
+    //                 Not found any product please change your search
+    //             </p>
+    //         </div>
+    //     )
+
     return (
         <ContainerPrimary className="relative flex flex-col gap-8">
             {/* <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} /> */}

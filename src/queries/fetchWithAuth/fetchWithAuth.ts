@@ -1,10 +1,9 @@
-'use client'
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import { getSession } from '@/utils/session'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
-async function fetchWithAuth(
+export default async function fetchWithAuth(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
@@ -48,21 +47,3 @@ async function fetchWithAuth(
 
     return response
 }
-
-export async function fetchWithoutAuth(
-    url: string,
-    options: RequestInit = {}
-): Promise<Response> {
-    const headers = new Headers(options.headers || {})
-
-    const optionsWithAuth = {
-        ...options,
-        headers,
-    }
-
-    let response = await fetch(apiUrl + url, optionsWithAuth)
-
-    return response
-}
-
-export default fetchWithAuth

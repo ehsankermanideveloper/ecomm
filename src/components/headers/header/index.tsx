@@ -19,8 +19,6 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
-    const path = usePathname()
-
     return (
         <>
             <div
