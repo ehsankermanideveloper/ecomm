@@ -24,7 +24,7 @@ const color: FC<colorProps> = ({ data, className, fieldName }) => {
         else clearAttributeFilter({ f: fieldName, v: value })
     }
 
-    console.log({ data, fieldName })
+
     return (
         <ul className={cn('flex flex-col gap-6', className)}>
             {data.options.map((option) => (

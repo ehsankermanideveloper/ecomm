@@ -27,13 +27,14 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const priceRangeData = filters?.priceRange ?? priceRange
     const brandsData = filters?.brands ?? brands
     const onchange = (price: PriceRange) => {
+        console.log({ price })
         setPriceFilter(price)
     }
 
     return (
         <ul
             className={cn(
-                'flex w-full flex-col overflow-auto rounded-2xl p-6',
+                'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-6 lg:h-max',
                 className
             )}
         >

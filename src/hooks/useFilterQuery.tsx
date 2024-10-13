@@ -1,4 +1,4 @@
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
 interface AttributeProps {
@@ -9,7 +9,7 @@ interface AttributeProps {
 type PriceProps = {
     min: number
     max: number
-}
+} | null
 
 type Filters = {
     attributes: AttributeProps[]
@@ -19,10 +19,10 @@ type Filters = {
 
 function attributesToQuery(attributes: AttributeProps[]) {
     return attributes
-        .map((attr, index) => {
+        ?.map((attr, index) => {
             return `attributes[${index}][f]=${attr.f}&attributes[${index}][v]=${encodeURIComponent(attr.v)}`
         })
-        .join('&')
+        ?.join('&')
 }
 
 function brandToQuery(brands: string[]) {
@@ -57,8 +57,10 @@ function usePriceFromUrl() {
     return price
 }
 
-function priceToQuery(price: PriceProps) {
-    return price ? 'price[min]=' + price?.min + '&price[max]=' + price.max : ''
+function priceToQuery(newPrice: PriceProps) {
+    return newPrice && newPrice?.min && newPrice?.max
+        ? `price[min]=${newPrice.min}&price[max]=${newPrice.max}`
+        : ''
 }
 
 const parseAttributesFromQuery = (
@@ -105,7 +107,6 @@ const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] => {
 }
 
 export default function useFilterQuery() {
-    const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
     const attributes = parseAttributesFromQuery(searchParams)
@@ -127,14 +128,14 @@ export default function useFilterQuery() {
         newPrice,
         newBrands,
     }: {
-        newBrands?: string[]
-        newPrice?: PriceProps
-        newAttributes?: AttributeProps[]
+        newBrands: string[]
+        newPrice: PriceProps | null
+        newAttributes: AttributeProps[]
     }) => {
         const query = [
-            priceToQuery(newPrice ?? price),
-            attributesToQuery(newAttributes ?? attributes),
-            brandToQuery(newBrands ?? brands),
+            priceToQuery(newPrice),
+            attributesToQuery(newAttributes),
+            brandToQuery(newBrands),
         ]
             .filter(Boolean)
             .join('&')
@@ -148,9 +149,11 @@ export default function useFilterQuery() {
         brands,
     }: {
         brands?: string[]
-        price?: PriceProps
+        price?: PriceProps | null
         attributes?: AttributeProps[]
     }) => {
+        console.log({ price, brands, attributes })
+
         const query = constructQueryString({
             newAttributes: attributes,
             newPrice: price,
@@ -159,21 +162,22 @@ export default function useFilterQuery() {
 
         const url = `${pathname}?${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
 
-        if (typeof window !== undefined)
-            window.history.pushState(null, '', url)
-
-        // router.push(url)
+        if (typeof window !== undefined) window.history.pushState(null, '', url)
     }
 
     const clearAttributeFilter = (attribute: AttributeProps) => {
         const newAttributes = attributes.filter(
             (item) => item.f !== attribute.f || item.v !== attribute.v
         )
-        setFiltersOnUrl({ attributes: newAttributes })
+        setFiltersOnUrl({
+            attributes: newAttributes,
+            price,
+            brands,
+        })
     }
 
-    const setPriceFilter = (price: PriceProps) => {
-        setFiltersOnUrl({ price })
+    const setPriceFilter = (newPrice: PriceProps) => {
+        setFiltersOnUrl({ price: newPrice, attributes, brands })
     }
 
     const setBrandFilter = (brand: string) => {
@@ -181,6 +185,28 @@ export default function useFilterQuery() {
             brands: [...brands, brand],
             attributes: attributes,
             price: price,
+        })
+    }
+    const clearAllBrandFilter = async () => {
+        setFiltersOnUrl({
+            brands: [],
+            attributes: attributes,
+            price: price,
+        })
+    }
+    const clearAllAttributeFilter = async () => {
+        setFiltersOnUrl({
+            brands,
+            attributes: [],
+            price: price,
+        })
+    }
+    const clearPriceFilter = async () => {
+        console.log('hello')
+        setFiltersOnUrl({
+            price: null,
+            attributes,
+            brands,
         })
     }
     const clearBrandFilter = (brand: string) => {
@@ -192,10 +218,11 @@ export default function useFilterQuery() {
             price: price,
         })
     }
-
     const addAttributeFilter = (newAttribute: AttributeProps) => {
         setFiltersOnUrl({
             attributes: [...attributes, newAttribute],
+            brands,
+            price,
         })
     }
 
@@ -209,7 +236,6 @@ export default function useFilterQuery() {
     }, [attributes, brands, price])
 
     const isSelectedAttribute = (props: AttributeProps) => {
-        console.log({ attributes })
         return attributes.some(
             (item) => item.f === props.f && item.v === props.v
         )
@@ -223,6 +249,7 @@ export default function useFilterQuery() {
         setFiltersOnUrl({
             attributes: [],
             price: null,
+            brands: [],
         })
     }
 
@@ -230,6 +257,9 @@ export default function useFilterQuery() {
         param,
         setBrandFilter,
         clearBrandFilter,
+        clearAllAttributeFilter,
+        clearAllBrandFilter,
+        clearPriceFilter,
         addAttributeFilter,
         clearAttributeFilter,
         setPriceFilter,

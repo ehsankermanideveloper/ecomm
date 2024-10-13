@@ -41,7 +41,8 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
-    const { query } = useFilterQuery()
+    const { query, clearPriceFilter, clearAllBrandFilter, clear } =
+        useFilterQuery()
     const { setLoading } = useLoading()
     const { filters: selectedFilters } = useFilterQuery()
     const { attributes, brands, price } = selectedFilters
@@ -79,32 +80,31 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                     Arrow={true}
                     icon={<FilterSearch className="ms-2" />}
                     selected={attributes.length > 0 || brands.length > 0}
+                    clear={clear}
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>
                 <MobileFilterLayout
-                    text={
-                        price.min || price.max
-                            ? `$${price?.max}-$${price.min}`
-                            : 'Price'
-                    }
+                    text={price ? `$${price?.min}-$${price?.max}` : 'Price'}
                     className={cn('flex flex-row justify-start lg:hidden')}
-                    title="Sort and Filters"
+                    title="What’s your Price range?"
                     Arrow={true}
                     icon={<FilterSearch className="ms-2" />}
                     selected={
                         price?.max ? true : false || price?.min ? true : false
                     }
+                    clear={clearPriceFilter}
                 >
                     <FilterSidebar priceRange={filters?.priceRange} />
                 </MobileFilterLayout>
                 <MobileFilterLayout
                     text={`Brands (${brands?.length})`}
                     className="flex flex-row justify-start lg:hidden"
-                    title="Sort and Filters"
+                    title="Brands"
                     Arrow={true}
                     icon={<FilterSearch className="ms-2" />}
-                    selected={brands.length > 0}
+                    selected={brands?.length > 0}
+                    clear={clearAllBrandFilter}
                 >
                     <FilterSidebar brands={filters?.brands} />
                 </MobileFilterLayout>

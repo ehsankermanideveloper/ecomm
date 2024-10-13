@@ -24,19 +24,20 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
     const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
     const handleOnChange = useCallback(
-        (price: PriceRange) => {
+        (price: { from: number; to: number }) => {
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current)
             }
 
             timeoutRef.current = setTimeout(() => {
-                if (price.max !== to || price.min !== from) {
-                    onChange(price)
+                if (price.to !== to || price.from !== from) {
+                    onChange({ max: price.to, min: price.from })
                 }
             }, 1000)
         },
-        [onChange]
+        []
     )
+ 
 
     return (
         <RangeSlider
@@ -44,7 +45,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
             to={to}
             onchange={(e) => {
                 if (e.from !== min || e.to !== max) {
-                    handleOnChange({ max: e.to, min: e.from })
+                    handleOnChange({ to: e.to, from: e.from })
                 }
             }}
             className={className}
