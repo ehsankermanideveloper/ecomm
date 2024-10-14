@@ -2,6 +2,8 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { toast } from 'react-toastify'
+import { Response } from '../types'
 
 type Props = {
     accessToken: string
@@ -62,7 +64,7 @@ export type UpdateUserDataResultProps = {
 
 const updateUserDataAPI = async (
     userData: UpdateUserDataProps
-): Promise<UpdateUserDataResultProps> => {
+): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/user/profile`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -155,12 +157,13 @@ export const useUserData = () => {
 
     const { mutate: updateUserData } = useMutation({
         mutationFn: updateUserDataAPI,
-
-        onSuccess: () => {
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
             refetchUserData()
         },
-        onError: (error: any) => {
-            console.log(error.message)
+        onError: (error) => {
+            toast.error('Something went wrong!')
         },
     })
 

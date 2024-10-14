@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { useUserData } from '@/queries/user/getUserData'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 
 interface EditFirstLastNameProps {
     handleClose?: () => void
@@ -20,7 +21,6 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
         register,
         handleSubmit,
         setValue,
-        setError,
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
@@ -63,7 +63,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 label="Last Name"
                 error={errors?.lastName?.message}
             />
-            <Button type="submit" variant="default" className="rounded-xl">
+            <Button  type="submit" variant="default" className="rounded-xl">
                 save
             </Button>
         </form>

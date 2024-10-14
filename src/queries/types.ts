@@ -1,21 +1,19 @@
-type Message = {
-    value: string;
-};
+
 
 export type Response<T> = {
     success: true | false;
     result?: T;
-    pagination: {
+    pagination?: {
         total: number;
         currentPage: number;
     };
     error?: {
         code: number;
         httpCode: number;
-        message: Message;
+        message: string;
     };
     snackbar?: {
-        type: string;
-        message: Message;
+        type:  'error' | 'success' | 'info' | 'warning';
+        message: string;
     };
 };

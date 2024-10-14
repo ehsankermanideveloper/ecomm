@@ -17,7 +17,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
+        watch,
         setValue,
         formState: { errors },
     } = useForm<IFormInput>({
@@ -50,7 +50,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
                 label="ID Number"
                 error={errors?.idNumber?.message}
             />
-            <Button type="submit" variant="default" className="rounded-xl">
+            <Button disabled={watch('idNumber')===userData?.idNumber} type="submit" variant="default" className="rounded-xl">
                 Verify ID Number
             </Button>
         </form>

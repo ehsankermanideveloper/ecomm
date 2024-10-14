@@ -7,7 +7,7 @@ export default async function fetchWithAuth(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
-    // Lazily import the store to avoid circular dependency
+  
     const { store } = await import('@/redux/store')
 
     // const state = store.getState()
@@ -20,7 +20,7 @@ export default async function fetchWithAuth(
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
-    // Clone the options object to avoid modifying the original
+   
     const optionsWithAuth = {
         ...options,
         headers,
@@ -29,18 +29,18 @@ export default async function fetchWithAuth(
     let response = await fetch(apiUrl + url, optionsWithAuth)
 
     if (response.status === 401) {
-        // Refresh token if the response is unauthorized
+        
         const resultAction = await store.dispatch(refreshToken())
 
         if (refreshToken.fulfilled.match(resultAction)) {
             const newAccessToken = resultAction.payload
 
-            // Retry the original request with the new token
+         
             headers.set('Authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
             response = await fetch(apiUrl + url, optionsWithAuth)
         } else {
-            // Handle failed token refresh by logging out
+           
             await store.dispatch(logout())
         }
     }

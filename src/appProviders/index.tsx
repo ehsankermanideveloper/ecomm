@@ -16,6 +16,8 @@ import ModalWriteReview from '@/components/modals/writeReview'
 import { Suspense } from 'react'
 import { useEffect, useState } from 'react'
 import { PersistGate } from 'redux-persist/integration/react'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 
 type Props = Children
 
@@ -45,6 +47,7 @@ export default function AppProviders({ children }: Props) {
                 <PersistGate persistor={persistor}>
                     <QueryClientProvider client={queryClient}>
                         {children}
+                        <ToastContainer />
                         <Modal
                             modalName="share-social"
                             component={<ModalShareLinkSocial />}
