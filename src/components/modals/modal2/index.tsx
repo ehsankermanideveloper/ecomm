@@ -17,12 +17,20 @@ import {
     DrawerTrigger,
 } from '@/components/ui/drawer'
 
+<<<<<<< HEAD
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import { useMediaQuery } from 'usehooks-ts'
 
 type Props = {
     open?: boolean
+=======
+import { useMediaQuery } from 'usehooks-ts'
+import { cn } from '@/lib/utils'
+import { ArrowLeft } from 'iconsax-react'
+
+type Props = {
+>>>>>>> origin/refactor/ECDEV-279-optionProduct&shareLink
     onClose?: () => void
     trigger: React.ReactNode
     modalName: string
@@ -35,7 +43,10 @@ type Props = {
 
 export default function Modal2({
     onClose,
+<<<<<<< HEAD
     open: openComponent,
+=======
+>>>>>>> origin/refactor/ECDEV-279-optionProduct&shareLink
     component,
     className,
     modalName,
@@ -48,9 +59,6 @@ export default function Modal2({
         setOpen(false)
         if (onClose) onClose()
     }
-    React.useEffect(() => {
-        if (openComponent) setOpen(openComponent)
-    }, [openComponent])
 
     const ComponentWithClose =
         typeof component === 'function' ? component : () => component
@@ -81,7 +89,11 @@ export default function Modal2({
             <DrawerTrigger asChild>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(
+<<<<<<< HEAD
                     'left-0 flex h-auto w-[100vw] max-w-[100vw] justify-start overflow-y-auto rounded-none bg-white',
+=======
+                    'left-0 flex h-[100vh] w-[100vw] !max-w-[100vw] justify-start overflow-y-auto rounded-none bg-white',
+>>>>>>> origin/refactor/ECDEV-279-optionProduct&shareLink
                     className
                 )}
             >

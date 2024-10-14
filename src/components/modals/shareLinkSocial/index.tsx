@@ -12,13 +12,13 @@ export default function ModalShareLinkSocial() {
             image: '/images/icons/telegram.png',
             link: `https://t.me/share/url?url=${currentURL}`,
         },
-        {
-            image: '/images/icons/instagram.png',
-            link: `https://www.instagram.com/sharer/sharer.php?u=${currentURL}`,
-        },
+        // {
+        //     image: '/images/icons/instagram.png',
+        //     link: `https://www.instagram.com/sharer/sharer.php?u=${currentURL}`,
+        // },
         {
             image: '/images/icons/whatsup.png',
-            link: `https://api.whatsapp.com/send?%20${currentURL}`,
+            link: `https://api.whatsapp.com/send/?text=%20${currentURL}`,
         },
         {
             image: '/images/icons/x.png',
@@ -56,6 +56,7 @@ export default function ModalShareLinkSocial() {
                 <span className="text-black">
                     Share this product with your friends!
                 </span>
+
                 <div className="flex gap-2.5">
                     {dataSocials?.map((social, index) => (
                         <Link

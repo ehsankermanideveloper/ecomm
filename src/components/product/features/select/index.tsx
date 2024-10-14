@@ -1,6 +1,7 @@
 'use client'
 
 import useUrl from '@/hooks/useUrl'
+import useProductData from '@/queries/product/useProductData'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -14,11 +15,17 @@ type Props = {
     }
 }
 
-export default function FeatureSelect({ value, field }: Props) {
+export default function FeatureSelect({ value, field, fieldId }: Props) {
     const router = useRouter()
     const url = useUrl()
 
     const searchParams = useSearchParams()
+
+    const { suggestedInstance } = useProductData()
+
+    const fieldSuggest = suggestedInstance?.fieldsValue?.find(
+        (v) => v.fieldId === fieldId
+    )
 
     const fieldValue = searchParams.get('attributes[0][v]') || ''
 
@@ -27,7 +34,9 @@ export default function FeatureSelect({ value, field }: Props) {
     }, [value, fieldValue])
 
     const selectedValue = useMemo(() => {
-        return selectedIndex !== -1 ? value?.[selectedIndex] : value[0]
+        return selectedIndex !== -1
+            ? value?.[selectedIndex]
+            : fieldSuggest.value
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
