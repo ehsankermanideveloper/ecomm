@@ -7,6 +7,7 @@ import { useEffect } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { gestCartId, getCartIdFromCookies, newCartId } from './cartId'
+import { toast } from 'react-toastify'
 
 export interface CartItem {
     qty: number
@@ -34,7 +35,7 @@ export type PartialDataType = {
     scheduleDate?: string
 }
 
-const addToCartAPI = async (item: CartItem) => {
+const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
     const cartId = await gestCartId()
     const response = await fetchWithAuth(`/carts/item/${cartId}`, {
         method: 'POST',
@@ -159,7 +160,7 @@ export type GetResponsePlaceOrderDataType = {
     }
     type: TypeOfPlaceOrder.STRIPE
     orderId: string
-    orderCode:string
+    orderCode: string
     data: {
         clientSecret?: string
         orderId: string
@@ -204,14 +205,18 @@ export const useCartActions = () => {
         await dispatchFunc(getCartData()).finally(() => setLoading(false))
     }
 
-    const { mutate: addToCart } = useMutation({
+    const addToCart = useMutation({
         mutationFn: addToCartAPI,
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+            await getData()
+        },
         onError: (error: any) => {
-            console.log(error.message)
+            toast.error('Something went wrong!')
         },
     })
 
