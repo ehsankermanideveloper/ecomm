@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 
 interface GetPhoneNumberFormProps {
     className?: string

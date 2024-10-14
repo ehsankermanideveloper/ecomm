@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import { getUserDataInit } from '@/queries/user/getuserData'
+import { getUserDataInit } from '@/queries/user/getUserData'
 import { clearSession, getSession, setSession } from '@/utils/session'
 import { RootState } from '../store'
 import { logoutUser } from '@/queries/auth/logout'

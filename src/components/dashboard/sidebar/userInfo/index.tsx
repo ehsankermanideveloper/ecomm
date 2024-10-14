@@ -1,7 +1,7 @@
 'use client'
 import Image from '@/components/image'
 import { Link } from '@/navigation'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 import { Edit } from 'iconsax-react'
 
 export default function UserInfo() {

@@ -1,7 +1,7 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
-import { changePasswordAPI, useUserData } from '@/queries/user/getuserData'
+import { changePasswordAPI, useUserData } from '@/queries/user/getUserData'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { useRouter } from '@/navigation'
