@@ -19,6 +19,8 @@ export interface MobileFilterLayoutProps {
     text: string
     icon?: ReactNode
     Arrow?: boolean
+    selected?: boolean
+    clear?: () => void
 }
 
 export function MobileFilterLayout({
@@ -28,6 +30,8 @@ export function MobileFilterLayout({
     text,
     Arrow = false,
     icon,
+    selected,
+    clear,
 }: MobileFilterLayoutProps) {
     return (
         <Drawer>
@@ -35,6 +39,11 @@ export function MobileFilterLayout({
                 <Button
                     variant="outline"
                     className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal"
+                    style={
+                        selected
+                            ? { backgroundColor: '#3570db', color: '#fff' }
+                            : {}
+                    }
                 >
                     {icon && icon}
                     {text}
@@ -42,13 +51,16 @@ export function MobileFilterLayout({
                 </Button>
             </DrawerTrigger>
             <DrawerContent>
-                <div className="mx-auto w-full max-w-sm px-4">
+                <div className="mx-auto w-full max-w-lg px-4">
                     <div className="flex w-full flex-row items-center justify-between">
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
                             {title}
-                            <span className="cursor-pointer text-base font-medium text-[#DF5D54] underline">
+                            <button
+                                className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
+                                onClick={clear}
+                            >
                                 Clear all
-                            </span>
+                            </button>
                         </span>
                         <DrawerClose asChild>
                             <Add
@@ -62,7 +74,7 @@ export function MobileFilterLayout({
 
                     <DrawerFooter>
                         <DrawerClose asChild>
-                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB]">
+                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB] text-white">
                                 View Results
                             </Button>
                         </DrawerClose>

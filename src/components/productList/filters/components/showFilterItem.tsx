@@ -1,11 +1,11 @@
+import { AttributesType } from '@/queries/productList/getProductList'
 import type { FC } from 'react'
-import { Attribute } from '../types'
 import Checkbox from './Checkbox'
 import Color from './color'
 
 interface ShowFilterItemProps {
     value?: boolean
-    data: Attribute
+    data: AttributesType
     className?: string
     fieldName: string
     onChange?: (value: boolean) => void

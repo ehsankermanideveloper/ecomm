@@ -17,6 +17,7 @@ const SelectTrigger = React.forwardRef<
     React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
         icon?: React.ReactNode
         label: string
+        error?:string
         placeholder?: string
     }
 >(
@@ -24,6 +25,7 @@ const SelectTrigger = React.forwardRef<
         {
             className,
             label,
+            error,
             children,
             placeholder,
             icon = <ChevronDown className="h-4 w-4 opacity-50" />,
@@ -49,6 +51,11 @@ const SelectTrigger = React.forwardRef<
                 {children}
                 <SelectPrimitive.Icon asChild>{icon}</SelectPrimitive.Icon>
             </SelectPrimitive.Trigger>
+            {error && (
+                    <span className="text-red-500">
+                        {error}
+                    </span>
+                )}
         </div>
     )
 )

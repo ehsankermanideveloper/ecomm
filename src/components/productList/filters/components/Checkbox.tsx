@@ -1,12 +1,12 @@
 'use client'
-import type { FC } from 'react'
-import { Attribute } from '../types'
-import { cn } from '@/lib/utils'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import { cn } from '@/lib/utils'
+import { AttributesType } from '@/queries/productList/getProductList'
+import type { FC } from 'react'
 interface CheckboxProps {
     value?: boolean
-    data: Attribute
+    data: AttributesType
     className?: string
     fieldName: string
     onChange?: (value: boolean) => void

@@ -1,6 +1,6 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 import type { FC } from 'react'
 import CaptchaForm from './captchaForm'
 import GetPhoneNumberForm from './GetPhoneNumberForm'

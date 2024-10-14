@@ -23,7 +23,7 @@ import { Link } from '@/navigation'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { logout, selectAuth, getUser } from '@/redux/auth/authSlice'
 import { useQueryClient } from '@tanstack/react-query'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 
 interface AccountHeaderProps {}
 

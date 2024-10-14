@@ -3,25 +3,68 @@ const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 import { Product } from '@/components/productList'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 
-type Result = {
-    category: any
-    filters: any
+export enum FieldTypeEnum {
+    SELECT = 'select',
+    BUTTON_SELECT = 'buttonSelect',
+    LIST = 'list',
+    CHECKBOX = 'checkbox',
+    COLOR = 'color',
+    TEXT = 'text',
+    INT_NUMBER = 'intNumber',
+    REAL_NUMBER = 'realNumber',
+    IMAGE = 'image',
+    RADIO = 'radio',
+}
+
+export type CategoryType = {
+    name: string
+    priority: number
+    description: string
+    slug: string
+}
+export type AttributesType = {
+    id: string
+    name: string
+    fieldName: string
+    type: FieldTypeEnum
+    options: {
+        id: string
+        name: string
+        value: string
+    }[]
+}
+
+export type BrandsType = {
+    id: string
+    name: string
+    title: string
+    description: string
+    code: string
+    value: string
+}
+type PriceRangeType = {
+    max: number
+    min: number
+}
+
+export type ResultPLP = {
+    category: CategoryType
+    filters: {
+        brands: BrandsType[]
+        attributes: AttributesType[]
+        priceRange: PriceRangeType
+    }
     products: Product[]
     sort: {}
     sortOptions: { id: number }[]
 }
 
-export type ProductListDataType = {
-    result: Result
-    pagination: { total: number; currentPage: number }
-    success: boolean
-}
-
 export const useGetProductList = ({ query, slug }) => {
     const data = useInfiniteQuery({
         queryKey: ['productList', query, slug],
-        queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
+        queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
             const response = await fetchWithAuth(
                 `/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}`
             )

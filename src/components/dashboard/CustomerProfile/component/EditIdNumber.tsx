@@ -1,7 +1,7 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
@@ -17,7 +17,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
+        watch,
         setValue,
         formState: { errors },
     } = useForm<IFormInput>({
@@ -50,7 +50,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
                 label="ID Number"
                 error={errors?.idNumber?.message}
             />
-            <Button type="submit" variant="default" className="rounded-xl">
+            <Button disabled={watch('idNumber')===userData?.idNumber} type="submit" variant="default" className="rounded-xl">
                 Verify ID Number
             </Button>
         </form>

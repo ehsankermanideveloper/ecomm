@@ -1,7 +1,7 @@
 import useQueryParams from '@/hooks/useQueryParams'
 
 import { Button } from '@/components/ui/button'
-import { useUserData, verifyEmailOrPhoneAPI } from '@/queries/user/getuserData'
+import { useUserData, verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'

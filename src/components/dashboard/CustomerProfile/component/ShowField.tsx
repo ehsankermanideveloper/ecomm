@@ -1,7 +1,7 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { VerifyStatus } from '@/queries/user/getuserData'
+import { VerifyStatus } from '@/queries/user/getUserData'
 import { Add, Edit2 } from 'iconsax-react'
 import type { FC, ReactNode } from 'react'
 
@@ -40,7 +40,7 @@ const ShowField: FC<ShowFieldProps> = ({
                     <span className="text-base font-medium text-[#888888]">
                         {label}
                     </span>
-                    {status && (
+                    {status&&value && (
                         <span
                             className={cn(
                                 'rounded-md px-4 py-[0.125rem] text-xs font-bold text-white',

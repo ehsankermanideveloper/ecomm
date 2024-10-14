@@ -1,16 +1,18 @@
-import type { FC } from 'react'
+import type { FC, ReactNode } from 'react'
 import SortBy from '../../SortBy'
-import Filters from './Filters'
+// import Filters from './Filters'
 import { cn } from '@/lib/utils'
 
 interface indexProps {
     className?: string
+    children?: ReactNode
 }
 
-const RowFilterSection: FC<indexProps> = ({ className }) => {
+const RowFilterSection: FC<indexProps> = ({ className, children }) => {
     return (
         <div className={cn('flex w-full flex-row justify-between', className)}>
-            <Filters />
+            {children}
+            {/* <Filters /> */}
 
             <SortBy />
         </div>

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 import { showNameOfUser } from '../lib/showNameOfUser'
 import { useTicketId } from '../lib/useTicketId'
 import ShowTextMessage from './ShowTextMessage'
-import { useUserData } from '@/queries/user/getuserData'
+import { useUserData } from '@/queries/user/getUserData'
 
 interface ShowTicketProps {
     className?: string
