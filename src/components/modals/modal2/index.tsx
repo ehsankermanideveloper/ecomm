@@ -76,7 +76,7 @@ export default function Modal2({
             <DrawerTrigger asChild>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(
-                    'left-0 flex h-[100vh] w-[100vw] !max-w-[100vw] justify-start overflow-y-auto rounded-none bg-white',
+                    'left-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',
                     className
                 )}
             >

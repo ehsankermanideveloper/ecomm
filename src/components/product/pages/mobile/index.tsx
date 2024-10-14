@@ -1,5 +1,4 @@
 'use client'
-import CreateTicketForm from '@/components/ticketing/TicketsForm/CreateTicketForm'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
 import useReviewRating from '@/hooks/useReviewRating'
@@ -9,15 +8,14 @@ import { ArrowRight2, Profile2User, ShieldTick } from 'iconsax-react'
 import Image from 'next/image'
 import { Fragment, useEffect, useState } from 'react'
 import Breadcrumb from '../../../breadcrumb'
-import ButtonModal from '../../../buttons/modal'
 import CardProductReview from '../../../cards/product-review'
 // import CarouselProductCompareMobile from '../../../carousels/product-compare-mobile'
+import useProductRelated from '@/queries/product/useProductRelated'
 import CarouselProducts from '../../../carousels/products'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
 import ModalAddToCart from '../../../modals/addTocart'
 import Modal from '../../../modals/modal'
-import ModalProductGallery from '../../../modals/product-gallery'
 import SliderProductMobile from '../../../sliders/product-mobile'
 import AboutProduct from '../../aboutProduct'
 import CustomerRatings from '../../customerRatings'
@@ -26,7 +24,6 @@ import FeatureProtection from '../../features/protection'
 import FeatureSelect from '../../features/select'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
-import useProductRelated from '@/queries/product/useProductRelated'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -260,7 +257,7 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             {/* suggestion */}
-            <ContainerPrimary className="py-5">
+            {/* <ContainerPrimary className="py-5">
                 <p className="text-lg font-bold">Product suggestion</p>
                 <div className="scroll-0 mt-4 flex w-full flex-nowrap gap-1.5 overflow-x-auto">
                     {Array.from({ length: 12 }).map((_, index) => (
@@ -272,7 +269,7 @@ export default function ProductPageMobile() {
                         </button>
                     ))}
                 </div>
-            </ContainerPrimary>
+            </ContainerPrimary> */}
 
             <hr className="border-t-8" />
 
@@ -374,7 +371,7 @@ export default function ProductPageMobile() {
             </div>
 
             {/* modals */}
-            <Modal modalName="addToCart" component={<ModalAddToCart />} />
+            {/* <Modal modalName="addToCart" component={<ModalAddToCart />} /> */}
         </>
     )
 }
