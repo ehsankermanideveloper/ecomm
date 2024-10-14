@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 
 type Props = {
+    open?: boolean
     onClose?: () => void
     trigger: React.ReactNode
     modalName: string
@@ -33,6 +34,7 @@ type Props = {
 }
 
 export default function Modal2({
+    open: openComponent,
     onClose,
     component,
     className,
@@ -46,6 +48,10 @@ export default function Modal2({
         setOpen(false)
         if (onClose) onClose()
     }
+
+    React.useEffect(() => {
+        if (openComponent) setOpen(openComponent)
+    }, [openComponent])
 
     const ComponentWithClose =
         typeof component === 'function' ? component : () => component
