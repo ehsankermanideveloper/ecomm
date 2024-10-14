@@ -12,9 +12,12 @@ import {
 import 'react-quill/dist/quill.snow.css'
 import 'quill/dist/quill.core.css'
 import { SuggestedInstanceProps } from '../type'
+import CreateTicketForm from '@/components/ticketing/TicketsForm/CreateTicketForm'
+import { CreateTicket } from '@/components/ticketing'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
 export default function AboutProduct() {
-    const { seller, product, suggestedInstance } = useProductData()
+    const { seller, product, suggestedInstance, instances } = useProductData()
 
     const [features, setFeatures] = useState<SuggestedInstanceProps | null>(
         null
@@ -68,14 +71,14 @@ export default function AboutProduct() {
                     <AccordionContent aria-label="Specification">
                         {features?.fieldsValue?.length ? (
                             <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                                {features.fieldsValue.map(
+                                {features?.fieldsValue?.map(
                                     ({ id, value, field }) => (
                                         <li
                                             className="capitalize"
                                             key={`specification-item-${id}`}
                                         >
                                             <span className="font-semibold">
-                                                {field.name}:
+                                                {field?.name}:
                                             </span>
                                             <span className="ms-1">
                                                 {value}
@@ -91,10 +94,17 @@ export default function AboutProduct() {
                 </AccordionItem>
             </Accordion>
 
-            <div className="mt-4 flex items-center gap-1 lg:hidden">
-                <InfoCircle size="1.125rem" />
-                <span>Report This item</span>
-            </div>
+            <CreateTicket
+                trigger={
+                    <div className="mt-4 flex cursor-pointer items-center gap-1 lg:hidden">
+                        <InfoCircle size="1.125rem" />
+                        <span>Report This item</span>
+                    </div>
+                }
+                refType={TicketTypeEnum?.PRODUCT}
+                refId={suggestedInstance?.id}
+                refSubject={suggestedInstance?.name}
+            />
         </div>
     )
 }

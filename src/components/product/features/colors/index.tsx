@@ -3,6 +3,7 @@
 import { useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
+import useProductData from '@/queries/product/useProductData'
 
 type Props = {
     fieldId: string
@@ -14,10 +15,16 @@ type Props = {
     }
 }
 
-export default function FeatureColors({ value, field }: Props) {
+export default function FeatureColors({ value, field, fieldId }: Props) {
     const searchParams = useSearchParams()
     const router = useRouter()
     const url = useUrl()
+
+    const { suggestedInstance } = useProductData()
+
+    const fieldSuggest = suggestedInstance?.fieldsValue?.find(
+        (v) => v.fieldId === fieldId
+    )
 
     const fieldValue = searchParams.get('attributes[0][v]') || ''
 
@@ -26,7 +33,9 @@ export default function FeatureColors({ value, field }: Props) {
     }, [value, fieldValue])
 
     const selectedValue = useMemo(() => {
-        return selectedIndex !== -1 ? value?.[selectedIndex] : value[0]
+        return selectedIndex !== -1
+            ? value?.[selectedIndex]
+            : fieldSuggest.value
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
@@ -49,14 +58,15 @@ export default function FeatureColors({ value, field }: Props) {
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field.name}:</span>
+
                 <span className="inline-block min-w-10 font-normal capitalize">
                     {selectedValue}
                 </span>
             </div>
+
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const isSelected =
-                        item === fieldValue || item === selectedValue
+                    const isSelected = item === fieldSuggest.value
                     return (
                         <button
                             aria-label={item}

@@ -15,18 +15,16 @@ import FeatureInfoIsProduct from '@/components/product/info/isProduct'
 import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
-import useProductData from '@/queries/product/useProductData'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
+import useProductData from '@/queries/product/useProductData'
+import useProductRelated from '@/queries/product/useProductRelated'
 import { Profile2User, ShieldTick } from 'iconsax-react'
+import { useEffect, useState } from 'react'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
 import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
-import React, { useEffect, useState } from 'react'
-import api from '@/lib/api'
-import { useQuery } from '@tanstack/react-query'
-import useProductRelated from '@/queries/product/useProductRelated'
 
 type Props = {}
 
@@ -143,12 +141,8 @@ export default function ProductPage({}: Props) {
             </ContainerPrimary>
 
             <ContainerPrimary className="">
-                {false && (
-                    <>
-                        <CarouselProducts title="Similar items you might like" />
-                        <CarouselProducts title="Recently viewed items" />
-                    </>
-                )}
+                {/* <CarouselProducts title="Similar items you might like" /> */}
+                {/* <CarouselProducts title="Recently viewed items" /> */}
 
                 <div className="py-10" />
             </ContainerPrimary>

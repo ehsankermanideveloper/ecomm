@@ -1,4 +1,5 @@
 'use client'
+import CreateTicketForm from '@/components/ticketing/TicketsForm/CreateTicketForm'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
 import useReviewRating from '@/hooks/useReviewRating'
@@ -6,11 +7,11 @@ import { Link } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
 import { ArrowRight2, Profile2User, ShieldTick } from 'iconsax-react'
 import Image from 'next/image'
-import { Fragment } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import Breadcrumb from '../../../breadcrumb'
 import ButtonModal from '../../../buttons/modal'
 import CardProductReview from '../../../cards/product-review'
-import CarouselProductCompareMobile from '../../../carousels/product-compare-mobile'
+// import CarouselProductCompareMobile from '../../../carousels/product-compare-mobile'
 import CarouselProducts from '../../../carousels/products'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
@@ -25,6 +26,7 @@ import FeatureProtection from '../../features/protection'
 import FeatureSelect from '../../features/select'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
+import useProductRelated from '@/queries/product/useProductRelated'
 
 const breadcrumbData = [
     { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -113,14 +115,23 @@ const dataAllReviews = [
 const data = Array.from({ length: 9 })
 
 export default function ProductPageMobile() {
-    const { seller, suggestedInstance, attributes, instances } =
-        useProductData()
+    const { seller, suggestedInstance, attributes, product } = useProductData()
 
     const rating = useReviewRating()
     const avg = rating?.result?.avg?.toFixed(1)
     const total = rating?.result?.total
 
     const instance = seller ?? suggestedInstance
+
+    const [relatedProduct, setRelatedProduct] = useState()
+
+    const { data } = useProductRelated(product?.category?.slug)
+
+    useEffect(() => {
+        if (data?.result?.length) {
+            setRelatedProduct(data?.result)
+        }
+    }, [data])
 
     return (
         <>
@@ -226,15 +237,18 @@ export default function ProductPageMobile() {
                 </div>
             </ContainerPrimary>
 
-            <hr className="border-t-8" />
+            {/* <hr className="border-t-8" />
             <ContainerPrimary className="py-5 opacity-30">
                 <CarouselProductCompareMobile />
-            </ContainerPrimary>
+            </ContainerPrimary> */}
             <hr className="border-t-8" />
 
-            {/* product similer */}
+            {/* Related products */}
             <ContainerPrimary className="pb-10">
-                <CarouselProducts title="Product simpler" />
+                <CarouselProducts
+                    title="Related products"
+                    data={relatedProduct ? relatedProduct : []}
+                />
             </ContainerPrimary>
 
             <hr className="border-t-8" />
@@ -268,7 +282,7 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             {/* customer images */}
-            <ContainerPrimary>
+            {/* <ContainerPrimary>
                 <div className="mb-4 flex items-center justify-between text-2xl">
                     <p className="font-bold">Customer images</p>
                 </div>
@@ -304,7 +318,7 @@ export default function ProductPageMobile() {
                         className="lg:max-w-xl"
                     />
                 </div>
-            </ContainerPrimary>
+            </ContainerPrimary> */}
 
             {/* comments */}
             <ContainerPrimary className="mt-10">
@@ -329,9 +343,9 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             {/* product similer */}
-            <ContainerPrimary>
+            {/* <ContainerPrimary>
                 <CarouselProducts title="Product smiler" />
-            </ContainerPrimary>
+            </ContainerPrimary> */}
 
             <div className="mt-auto py-16">
                 <div

@@ -1,9 +1,8 @@
 'use client'
+import CardProductCompare from '@/components/cards/product-compare'
 import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import CardProductCompare from '@/components/cards/product-compare'
 import dataCompare from './data'
-import data from '@/components/carousels/products/data'
 
 export default function FeatureCompareProducts() {
     const height = `${4 * 4.5}rem`
