@@ -10,7 +10,7 @@ import CardOrder from '@/components/cards/orders'
 import { format } from 'date-fns'
 import { Link, useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { ArrowLeft, ReceiptDiscount } from 'iconsax-react'
+import { ArrowLeft, More, ReceiptDiscount } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import cancelOrder from '@/queries/order/cancelOrder'
@@ -25,7 +25,9 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Button } from '@/components/ui/button'
 import { getOrderHistory } from '@/queries/order/getOrderHistory'
 import TrackingHistory from '../TrackingHistory'
-import { OrderItems } from '@/queries/order/type'
+import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
+import OrderReceipt from '../OrderReceipt'
+import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -42,7 +44,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 
 export default function OrderDetails() {
     const router = useRouter()
-    const { code } = useParams()
+    const { slug, code } = useParams()
 
     const cancelMutation = useMutation({
         mutationKey: ['cancel order'],
@@ -90,30 +92,14 @@ export default function OrderDetails() {
         },
     })
 
-    useEffect(() => {
-        console.log(returnList)
-    }, [returnList])
-
     return (
         <cardOrderContext.Provider value={valueContext}>
-            <div className="flex items-center border-b border-grayscale-100 pb-4">
-                <button
-                    type="button"
-                    className="flex items-center gap-2 text-2xl font-semibold text-[#252525]"
-                    onClick={() => {
-                        router.push('/dashboard/order/current')
-                    }}
-                >
-                    <ArrowLeft size="2rem" /> Order Details
-                </button>
+            <div className="flex w-full items-center justify-between border-b border-grayscale-100 pb-4">
+                <BackButtonMobile url="/dashboard/order/current" />
 
-                {/* Download Receipt */}
-                <div className="ms-auto flex items-center gap-2 font-medium text-[#3570DB]">
-                    <ReceiptDiscount size="1.25rem" variant="Outline" />
-                    <Link href={'#'} className="underline">
-                        Download Your Receipt
-                    </Link>
-                </div>
+                <span className="text-2xl font-bold">{` ${slug} Order`}</span>
+
+                <More className="rotate-90" />
             </div>
 
             <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
@@ -211,51 +197,56 @@ export default function OrderDetails() {
             </div>
 
             {/* buttons */}
-            <div className="mt-10 flex items-center gap-6">
-                {!repurchase && (
-                    <button
-                        type="button"
-                        className={`rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`}
-                        style={{
-                            boxShadow: `0px 1px 2px 0px #1018280D`,
-                        }}
-                        onClick={handleReturn}
-                    >
-                        Repurchase goods
-                    </button>
-                )}
-
-                {repurchase && (
-                    <ButtonModal
-                        activeModal="returnOrderModal"
-                        query="?orderCode=st-code-12345"
-                        className={cn(
-                            `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
-                            returnList.length
-                                ? ''
-                                : 'pointer-events-none opacity-30'
+            {status?.type !== OrderStatusTypeEnum.CANCELLED && (
+                <div className="mt-10 flex items-center gap-6">
+                    {status?.type >= OrderStatusTypeEnum.DELIVERED &&
+                        !repurchase && (
+                            <button
+                                type="button"
+                                className={`rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`}
+                                style={{
+                                    boxShadow: `0px 1px 2px 0px #1018280D`,
+                                }}
+                                onClick={handleReturn}
+                            >
+                                Repurchase goods
+                            </button>
                         )}
-                        style={{
-                            boxShadow: `0px 1px 2px 0px #1018280D`,
-                        }}
-                    >
-                        Returning
-                    </ButtonModal>
-                )}
 
-                <div className="h-11 border-l border-[#E7E7E7]" />
+                    {repurchase && (
+                        <ButtonModal
+                            activeModal="returnOrderModal"
+                            query="?orderCode=st-code-12345"
+                            className={cn(
+                                `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
+                                returnList.length
+                                    ? ''
+                                    : 'pointer-events-none opacity-30'
+                            )}
+                            style={{
+                                boxShadow: `0px 1px 2px 0px #1018280D`,
+                            }}
+                        >
+                            Returning
+                        </ButtonModal>
+                    )}
 
-                <button
-                    type="button"
-                    className="rounded-md border border-[#FDF4F3] bg-[#FDF4F3] px-[10.5rem] py-2.5 font-semibold text-[#AA332B]"
-                    style={{
-                        boxShadow: `0px 1px 2px 0px #1018280D`,
-                    }}
-                    onClick={handleCancel}
-                >
-                    Cancel Order
-                </button>
-            </div>
+                    <div className="h-11 border-l border-[#E7E7E7]" />
+
+                    {status?.type < OrderStatusTypeEnum.SHIPPED && (
+                        <button
+                            type="button"
+                            className="rounded-md border border-[#FDF4F3] bg-[#FDF4F3] px-[10.5rem] py-2.5 font-semibold text-[#AA332B]"
+                            style={{
+                                boxShadow: `0px 1px 2px 0px #1018280D`,
+                            }}
+                            onClick={handleCancel}
+                        >
+                            Cancel Order
+                        </button>
+                    )}
+                </div>
+            )}
 
             <Modal
                 modalName="returnOrderModal"

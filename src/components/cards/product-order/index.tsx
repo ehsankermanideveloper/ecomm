@@ -49,31 +49,33 @@ export default function CardOrderItem({
         }
     }
 
+
+    
+
     return (
         <>
             <div className="flex items-center gap-3">
                 {repurchase && <CheckBox onChange={(e) => handleCheckbox(e)} />}
                 <div className="flex w-full items-center gap-4">
-                    <div className="overflow-hidden rounded-md">
+                    <div className="h-16 w-16 overflow-hidden rounded-md">
                         <Image
                             src={product?.galleries[0]?.file?.link}
-                            alt=""
-                            width={72}
-                            height={72}
+                            alt="h-full w-full"
+                            width={100}
+                            height={100}
                         />
                     </div>
 
                     <div className="flex flex-1 gap-2.5 text-[#252525]">
-                        <div className="flex flex-col gap-1.5">
-                            <p className="text-base font-semibold">
+                        <div className="flex w-full flex-col gap-1.5">
+                            <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
                                 {`${productInstance?.title} `}
                             </p>
 
                             <div className="flex items-center gap-4 text-sm font-medium">
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Qty:
-                                    
-                                    <span className='text-black'>{qty}</span>
+                                    <span className="text-black">{qty}</span>
                                 </div>
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Color:
@@ -83,21 +85,15 @@ export default function CardOrderItem({
                                             backgroundColor: colors?.value,
                                         }}
                                     />
-                                    <span className='text-black'>{colors?.value}</span>
+                                    <span className="text-black">
+                                        {colors?.value}
+                                    </span>
                                 </div>
 
                                 {false && <span>12 Month Warranty</span>}
-
-                                <Link
-                                    href={`/store/${store?.code}`}
-                                    className="text-[#C69B08] underline"
-                                >
-                                    {store?.name}
-                                </Link>
                             </div>
                         </div>
-
-                        <span className="ms-auto text-lg font-bold">
+                        <span className="ms-auto hidden text-lg font-bold lg:visible">
                             {productInstance?.price}$
                         </span>
                     </div>
@@ -107,26 +103,30 @@ export default function CardOrderItem({
                 <div className="flex items-center">
                     <ReviewCount rate={4.6} title="Your Review Point" />
 
-                    {/* button */}
-
                     <ButtonModal
                         activeModal="write-review"
                         query={`?productInstanceId=${productInstance?.id}?type=edit`}
-                        className={`ms-auto flex items-center gap-2.5 rounded-md border px-[10.5rem] py-2.5 font-semibold ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
+                        className={`ms-auto flex items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 font-semibold text-primary-600 ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
                         style={{
                             boxShadow: `0px 1px 2px 0px ${review?.length ? '#1018280D' : '#1018280D'}`,
                         }}
                     >
                         {review?.length ? (
-                            <>
-                                <Edit2 size="1.25rem" />
+                            <span className="flex flex-row items-center gap-2 text-primary-600">
+                                <Edit2
+                                    size="1.25rem"
+                                    className="text-primary-600"
+                                />
                                 Edit a Review
-                            </>
+                            </span>
                         ) : (
-                            <>
-                                <Message size="1.25rem" />
+                            <span className="flex flex-row items-center gap-2 text-primary-600">
+                                <Message
+                                    size="1.25rem"
+                                    className="text-primary-600"
+                                />
                                 Write a Review
-                            </>
+                            </span>
                         )}
                     </ButtonModal>
                 </div>

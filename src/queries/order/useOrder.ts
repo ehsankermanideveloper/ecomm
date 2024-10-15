@@ -1,34 +1,39 @@
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 import { Orders, Pagination, ResultOrder } from './type'
 
-export default function useOrder(status: string): Orders {
-    const [result, setResult] = useState<ResultOrder[]>([])
-    const [success, setSuccess] = useState<boolean | null>(null)
+const getOrdersByStatusApi = async (
+    status: string
+): Promise<Response<ResultOrder[]>> => {
+    const response = await fetchWithAuth(`/orders?offset=0&size=20&${status}`, {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    })
+
+    return response.json()
+}
+
+export enum OrdersTypeEnum {
+    'returned' = 'status[0]=9',
+    'canceled' = 'status[0]=5',
+    'current' = 'status[0]=3&status[1]=4&status[2]=7&status[3]=1',
+    'delivered' = 'status[0]=8',
+}
+export default function useOrder(type: OrdersTypeEnum): Orders {
+    const orders = useQuery({
+        queryKey: [type],
+        queryFn: async () => await getOrdersByStatusApi(OrdersTypeEnum[type]),
+    })
+
     const [pagination, setPagination] = useState<Pagination | null>(null)
-    const [loading, setLoading] = useState<boolean>(false)
 
-    useEffect(() => {
-        setLoading(true)
-        fetchWithAuth(`/orders?offset=0&size=20&${status}`, {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        })
-            .then((r) => r.json())
-            .then((res) => {
-                setResult(res?.result || [])
-                setSuccess(res?.success || false)
-                setPagination(res?.pagination || null)
-            })
-            .catch((error) => {
-                console.error('Error fetching orders:', error)
-                setSuccess(false)
-            })
-            .finally(() => {
-                setLoading(false)
-            })
-    }, [])
-
-    return { result, success, pagination, loading }
+    return {
+        result: orders?.data?.result,
+        success: orders.isSuccess,
+        pagination,
+        loading: orders.isLoading,
+    }
 }
