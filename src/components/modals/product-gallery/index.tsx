@@ -4,7 +4,6 @@ import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import Image from '@/components/image'
-import './index.css'
 
 export default function ModalProductGallery() {
     const { product } = useProductData()
@@ -12,7 +11,14 @@ export default function ModalProductGallery() {
     const galleries = product?.galleries
 
     return (
-        <div className="relative flex h-dvh flex-col overflow-y-auto rounded-2xl shadow-lg-dark lg:h-full">
+        <div className="relative flex h-dvh flex-col overflow-y-auto rounded-2xl lg:h-full">
+            <style>{`#productGallery>img {
+                    --swiper-pagination-bullet-width: 104px;
+                    --swiper-pagination-bullet-height: 104px;
+                    --swiper-pagination-bullet-border-radius: 1rem;
+                    --swiper-pagination-bullet-inactive-opacity: 0.4;
+                    border:1px solid #CDCFD2;
+                }`}</style>
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-xl font-bold text-[#212121] lg:text-start">
                     Product Gallery
@@ -32,8 +38,7 @@ export default function ModalProductGallery() {
                         el: '#productGallery',
                         renderBullet: (index, className) => {
                             let url = galleries?.[index]?.file?.link
-
-                            return `<div class="swiper-pagination-bullet" style="background-image:url(${url})"></div>`
+                            return `<img src="${url}" class="swiper-pagination-bullet" srcset="${url}" />`
                         },
                         clickable: true,
                     }}
@@ -58,7 +63,7 @@ export default function ModalProductGallery() {
                 />
             </div>
 
-            <div className="scroll-0 relative mb-auto mt-4 flex-grow overflow-x-auto px-4 lg:mx-6 lg:p-0">
+            <div className="relative mb-auto mt-4 flex-grow overflow-x-auto px-4 lg:mx-6 lg:mb-4 lg:p-0">
                 <div
                     id="productGallery"
                     className="mb-6 flex"

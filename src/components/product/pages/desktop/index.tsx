@@ -29,14 +29,14 @@ import FeatureColors from '../../features/colors'
 type Props = {}
 
 export default function ProductPage({}: Props) {
-    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const { product, attributes, suggestedInstance } = useProductData()
     const ratings = useReviewRating()
     const total = ratings?.result?.total
     const avg = ratings?.result?.avg?.toFixed(1)
-    const title = seller?.title ?? suggestedInstance?.title
-    const name = seller?.store?.name ?? suggestedInstance?.store.name
+    const title = /*seller?.title ??*/ suggestedInstance?.title
+    const name = /*seller?.store?.name ??*/ suggestedInstance?.store.name
 
-    const productInstanceId = seller?.id ?? suggestedInstance?.id
+    const productInstanceId = /*seller?.id ??*/ suggestedInstance?.id
 
     const colors = attributes?.filter(
         (v) => v.field.fieldName === 'color-options'
@@ -97,12 +97,9 @@ export default function ProductPage({}: Props) {
                             <ReviewCount rate={Number(avg)} number={total} />
 
                             <div className="flex flex-col gap-2">
-                                <Link
-                                    href={'#'}
-                                    className="text-lg font-normal text-black underline underline-offset-4"
-                                >
+                                <p className="text-lg font-normal text-black underline underline-offset-4">
                                     {name}
-                                </Link>
+                                </p>
 
                                 <h1 className="w-[26.875rem] text-2xl font-bold text-black">
                                     {title}

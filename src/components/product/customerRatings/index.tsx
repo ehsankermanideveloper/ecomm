@@ -1,11 +1,12 @@
 'use client'
+import Modal2 from '@/components/modals/modal2'
+import ModalWriteReview from '@/components/modals/writeReview'
+import ProgressbarProductRating from '@/components/progress/product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import { useRouter } from '@/navigation'
 import { useParams } from 'next/navigation'
-import ButtonModal from '@/components/buttons/modal'
 import ReviewCount from '../reviewCount'
-import ProgressbarProductRating from '@/components/progress/product-rating'
 
 export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
@@ -46,13 +47,20 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     )}
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
-                        <ButtonModal
-                            activeModal={`write-review`}
-                            query={`?productInstanceId=${productInstanceId}`}
-                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
-                        >
-                            Write a review
-                        </ButtonModal>
+                        <Modal2
+                            trigger={
+                                <button className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0">
+                                    Write a review
+                                </button>
+                            }
+                            component={
+                                <ModalWriteReview
+                                    productInstanceId={productInstanceId}
+                                />
+                            }
+                            modalName=""
+                            className="max-w-2xl p-0 lg:h-[90vh]"
+                        />
 
                         <button
                             className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"

@@ -26,13 +26,13 @@ const breadcrumbData = [
 ]
 
 export default function InformationProduct() {
-    const { product, seller, attributes, suggestedInstance } = useProductData()
+    const { product, attributes, suggestedInstance } = useProductData()
     const dataReview = useReviewRating()
 
-    const productInstanceSlug = seller?.slug ?? suggestedInstance?.slug
-    const productInstanceId = seller?.id ?? suggestedInstance?.id
-    const name = seller?.store?.name ?? suggestedInstance?.store?.name
-    const title = seller?.title ?? suggestedInstance?.title
+    const productInstanceSlug = suggestedInstance?.slug
+    const productInstanceId = suggestedInstance?.id
+    const name = suggestedInstance?.store?.name
+    const title = suggestedInstance?.title
 
     return (
         <div className="relative flex flex-1 flex-col gap-3">
@@ -53,9 +53,14 @@ export default function InformationProduct() {
                     <CreateTicket
                         refSubject={productInstanceSlug}
                         trigger={
-                            <Button className="absolute end-4 top-32 z-10 flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
+                            <button
+                                className="absolute end-4 top-32 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
+                                style={{
+                                    boxShadow: '0px 4px 24px 0px #0000001A',
+                                }}
+                            >
                                 <HelpCircle />
-                            </Button>
+                            </button>
                         }
                         refId={productInstanceId}
                         refType={TicketTypeEnum.PRODUCT}
@@ -78,12 +83,9 @@ export default function InformationProduct() {
                     />
 
                     <div className="flex flex-col gap-2">
-                        <Link
-                            href={productInstanceSlug ?? ''}
-                            className="text-lg font-normal text-black underline underline-offset-4"
-                        >
+                        <p className="text-lg font-normal text-black underline underline-offset-4">
                             {name ?? ''}
-                        </Link>
+                        </p>
 
                         <h1 className="w-[26.875rem] text-2xl font-bold text-black">
                             {title}
