@@ -25,6 +25,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
 import ProgressbarProductRating from '@/components/progress/product-rating'
 import React from 'react'
+import Modal2 from '@/components/modals/modal2'
+import ModalWriteReview from '@/components/modals/writeReview'
 
 const data = Array.from({ length: 9 })
 
@@ -112,12 +114,16 @@ export default function ProductReviews() {
                                                 sizeStar="24"
                                             />
                                         </div>
-                                        <ButtonModal
-                                            activeModal="write-review"
-                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white"
-                                        >
-                                            Write a review
-                                        </ButtonModal>
+                                        <Modal2
+                                            trigger={
+                                                <button className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white">
+                                                    Write a review
+                                                </button>
+                                            }
+                                            component={<ModalWriteReview />}
+                                            modalName=""
+                                            className="max-w-2xl p-0 lg:h-[90vh]"
+                                        />
                                     </div>
                                 )}
 
@@ -127,12 +133,16 @@ export default function ProductReviews() {
 
                                 {largeScreen && (
                                     <div className="mt-5 flex gap-5 text-sm font-semibold">
-                                        <ButtonModal
-                                            activeModal="write-review"
-                                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white"
-                                        >
-                                            Write a review
-                                        </ButtonModal>
+                                        <Modal2
+                                            trigger={
+                                                <button className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white">
+                                                    Write a review
+                                                </button>
+                                            }
+                                            component={<ModalWriteReview />}
+                                            modalName=""
+                                            className="max-w-2xl p-0 lg:h-[90vh]"
+                                        />
                                     </div>
                                 )}
                             </div>
@@ -181,12 +191,16 @@ export default function ProductReviews() {
                     )}
 
                     {data.length > countCustomerImages && (
-                        <ButtonModal
-                            activeModal="product-gallery"
-                            className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
-                        >
-                            +{data.length - countCustomerImages}
-                        </ButtonModal>
+                        <Modal2
+                            trigger={
+                                <button className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white">
+                                    +{data.length - countCustomerImages}
+                                </button>
+                            }
+                            component={<ModalProductGallery />}
+                            modalName=""
+                            className="lg:max-w-lg"
+                        />
                     )}
                 </div>
             </ContainerPrimary>
@@ -267,13 +281,6 @@ export default function ProductReviews() {
                     ))}
                 </div>
             </ContainerPrimary>
-
-            <Modal
-                modalName="product-gallery"
-                closeBack
-                component={<ModalProductGallery />}
-                className="lg:max-w-xl"
-            />
         </>
     )
 }

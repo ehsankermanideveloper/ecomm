@@ -1,11 +1,8 @@
 'use client'
-import useLargeScreen from '@/hooks/useLargeScreen'
+import Modal2 from '@/components/modals/modal2'
 import useProductData from '@/queries/product/useProductData'
-import { I3DCubeScan, ProfileAdd } from 'iconsax-react'
 import { useState } from 'react'
-import ButtonModal from '../../buttons/modal'
 import Image from '../../image'
-import Modal from '../../modals/modal'
 import ModalProductGallery from '../../modals/product-gallery'
 
 export default function SliderProduct() {
@@ -14,7 +11,6 @@ export default function SliderProduct() {
     const previewCountImage = 4
 
     const galleries = product?.galleries
-    const largeScreen = useLargeScreen()
 
     const [slide, setSlide] = useState(0)
 
@@ -46,12 +42,16 @@ export default function SliderProduct() {
                     )}
 
                     {galleries?.length > previewCountImage && (
-                        <ButtonModal
-                            activeModal="product-gallery"
-                            className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
-                        >
-                            +{galleries?.length - 4}
-                        </ButtonModal>
+                        <Modal2
+                            trigger={
+                                <button className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white">
+                                    +{galleries?.length - 4}
+                                </button>
+                            }
+                            component={<ModalProductGallery />}
+                            modalName=""
+                            className="!p-0 lg:h-auto lg:max-w-xl"
+                        />
                     )}
                 </div>
 
@@ -69,28 +69,6 @@ export default function SliderProduct() {
                         className="h-full w-full"
                     />
 
-                    {/* change model button */}
-                    <button
-                        type="button"
-                        className="absolute start-5 top-5 z-10 flex rounded-lg bg-white px-2.5 py-1.5 text-black opacity-30 shadow"
-                    >
-                        <ProfileAdd
-                            size={largeScreen ? '1.5rem' : '1rem'}
-                            variant="Bold"
-                        />
-                        <span className="text-xs font-semibold lg:text-xl">
-                            Change Model
-                        </span>
-                    </button>
-
-                    {/* 3D button */}
-                    <button
-                        type="button"
-                        className="absolute end-5 top-5 z-10 flex aspect-square w-12 items-center justify-center rounded-full bg-white text-black opacity-30 shadow"
-                    >
-                        <I3DCubeScan size="1.5rem" variant="Outline" />
-                    </button>
-
                     {/* bullet : show on mobile  */}
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
                         {galleries?.map((item, index) => (
@@ -104,13 +82,6 @@ export default function SliderProduct() {
                     </div>
                 </div>
             </div>
-
-            <Modal
-                modalName="product-gallery"
-                closeBack
-                className="lg:max-w-2xl"
-                component={<ModalProductGallery />}
-            />
         </>
     )
 }

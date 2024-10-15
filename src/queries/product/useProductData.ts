@@ -1,6 +1,3 @@
-import { useContext, useMemo } from 'react'
-import { useQuery } from '@tanstack/react-query'
-import { useParams, useSearchParams } from 'next/navigation'
 import { productCtx } from '@/components/product/context'
 import {
     AttributesProps,
@@ -8,12 +5,14 @@ import {
     ProductProps,
     SuggestedInstanceProps,
 } from '@/components/product/type'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useParams, useSearchParams } from 'next/navigation'
+import { useContext, useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {
     product: ProductProps | null
     instances: InstancesProps[]
-    seller: SuggestedInstanceProps | null
     attributes: AttributesProps[]
     suggestedInstance: SuggestedInstanceProps | null
     isLoading: boolean
@@ -30,7 +29,6 @@ export default function useProductData({
     value,
 }: Props = {}): ReturnProps {
     const { slug } = useParams()
-    const { featureID } = useContext(productCtx)
 
     const [productInstanceId, productInstanceSlug] = useMemo(() => {
         if (Array.isArray(slug) && slug.length >= 2) {
@@ -56,23 +54,17 @@ export default function useProductData({
             'product',
             productInstanceId,
             productInstanceSlug,
-            optionField || '',
-            optionValue || '',
+            optionField || field || '',
+            optionValue || value || '',
         ],
         [productInstanceId, productInstanceSlug, optionField, optionValue]
     )
 
     const { data, isLoading, isError } = useQuery({
         queryKey,
-        queryFn: async () => {
-            const response = await fetchWithAuth(url)
-            if (!response.ok) {
-                throw new Error('Network response was not ok')
-            }
-            return response.json()
-        },
-        enabled: true,
-        staleTime: 5 * 60 * 1000,
+        queryFn: async () => await fetchWithAuth(url).then((r) => r.json()),
+        // staleTime: 5 * 60 * 1000,
+        placeholderData: keepPreviousData,
     })
 
     const {
@@ -82,19 +74,7 @@ export default function useProductData({
         attributes = [],
     } = data?.success ? data.result : {}
 
-    const seller = useMemo(() => {
-        if (!instances || !featureID) return null
-        return (
-            instances.find((instance) =>
-                instance.fieldsValue.some(
-                    (field) => field.fieldId === featureID
-                )
-            ) || null
-        )
-    }, [instances, featureID])
-
     return {
-        seller,
         product,
         instances,
         attributes,

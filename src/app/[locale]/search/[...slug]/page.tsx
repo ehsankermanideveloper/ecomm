@@ -1,12 +1,6 @@
-
-import Breadcrumb from '@/components/breadcrumb'
 import ContainerPrimary from '@/components/containers/primary'
 import Header from '@/components/headers/header'
 import ProductsList from '@/components/productList'
-import TopBanner from '@/components/productList/topBanner'
-import TopCarousel, {
-    topCarouselData,
-} from '@/components/productList/topCarousel'
 
 export const revalidate = 3600
 

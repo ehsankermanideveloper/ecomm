@@ -9,11 +9,24 @@ import { useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
 import Price from '@/components/prices/price'
 import Image from 'next/image'
+import useProductData from '@/queries/product/useProductData'
+import Authorization from '@/components/authorization'
+import { useRouter } from 'next/navigation'
+import { Loader } from 'lucide-react'
 
-export default function ModalWriteReview() {
+type Props = {
+    productInstanceId?: string
+}
+
+export default function ModalWriteReview({ productInstanceId }: Props) {
+    const router = useRouter()
     const searchParams = useSearchParams()
-    const productInstanceId = searchParams.get('productInstanceId')
-    const typeReview = searchParams.get('type')
+    const field = searchParams.get('attributes[0][f]') || ''
+    const value = searchParams.get('attributes[0][v]') || ''
+    const { suggestedInstance, product } = useProductData({
+        field,
+        value,
+    })
 
     const url = useUrl()
 
@@ -35,7 +48,6 @@ export default function ModalWriteReview() {
         onSuccess: (res) => {
             if (res.success) {
                 queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
-
                 if (typeof window !== undefined)
                     window.history.pushState(null, '', url)
             } else console.log(res)
@@ -50,21 +62,12 @@ export default function ModalWriteReview() {
             return
         }
 
-        // if (!positive?.length) {
-        //     setError('Please write the positive points of this product.')
-        //     return
-        // }
-        // if (!negative?.length) {
-        //     setError('Please write the negative points of this product.')
-        //     return
-        // }
-
         if (!content) {
             setError('Please write the content for your review.')
             return
         }
 
-        setError('') // Clear any existing error messages
+        setError('')
 
         addReviewMutation.mutate({
             title,
@@ -80,94 +83,109 @@ export default function ModalWriteReview() {
     }
 
     return (
-        <form onSubmit={submitForm} className="relative h-dvh lg:h-[85vh]">
-            <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
-                <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
-                    Write a review
-                </p>
-            </div>
-
-            <div className="h-[80vh] overflow-y-auto lg:pb-20">
-                <div className="flex items-center gap-4 border-b border-[#DDDDDD] p-4">
-                    <div className="aspect-square w-40 overflow-hidden rounded-2xl">
-                        <Image alt='' width={100} height={100}  src="/images/product/phone-1.png" />
-                    </div>
-
-                    <div className="flex flex-col">
-                        <p className="text-xl font-semibold text-black">
-                            Restored Apple iPhone 15 128GB - Green (Factory
-                            Unlocked) (Refurbished)
-                        </p>
-
-                        <Price
-                            currency="$"
-                            discount={35}
-                            price="685.99"
-                            className="text-xl"
-                        />
-                    </div>
+        <Authorization>
+            <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
+                <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
+                    <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
+                        Write a review
+                    </p>
                 </div>
 
-                <div className="px-4 py-5">
-                    <p className="font-xl text-xl font-semibold text-black">
-                        Describe your point of view
-                    </p>
-
-                    {error && <p className="text-error">{error}</p>}
-
-                    <div className="mt-5 flex flex-col gap-4">
-                        <Input
-                            label="Comment Title"
-                            name="title"
-                            value={title}
-                            onChange={(e) => setTitle(e.currentTarget.value)}
-                        />
-
-                        <InputPoints
-                            label="Positive Points"
-                            data={setPositivePoints}
-                        />
-                        <InputPoints
-                            label="Negative Points"
-                            data={setNegativePoints}
-                        />
-                        <TextArea
-                            label="Comment text"
-                            placeholder="Enter a description..."
-                            name="content"
-                            value={content}
-                            onChange={(e) => setContent(e.currentTarget.value)}
-                        />
-                        <UploadImage
-                            label="Upload image (Optional)"
-                            filesID={setFilesID}
-                        />
-
-                        <div className="flex items-center justify-between">
-                            <span className="text-xl font-medium">
-                                Rate it!
-                            </span>
-                            <Rating onChange={setRating} />
+                <div className="h-[80vh] overflow-y-auto lg:pb-20">
+                    <div className="flex gap-3 border-b border-[#DDDDDD] p-4">
+                        <div className="aspect-square w-40 overflow-hidden rounded-2xl">
+                            <Image
+                                alt=""
+                                width={100}
+                                height={100}
+                                src={product?.galleries?.[0]?.file?.link}
+                                className="w-full"
+                            />
                         </div>
 
-                        <CheckBox
-                            label="Post a comment anonymously"
-                            name="isAnonymous"
-                            onChange={(e) =>
-                                setIsAnonymous(e.currentTarget.checked)
-                            }
-                        />
+                        <div className="flex flex-col">
+                            <p className="mb-3 text-xl font-semibold text-black">
+                                {suggestedInstance?.title}
+                            </p>
+
+                            <Price
+                                currency="$"
+                                // discount={35}
+                                price={String(suggestedInstance?.price)}
+                                className="text-xl"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="px-4 py-5">
+                        <p className="font-xl text-xl font-semibold text-black">
+                            Describe your point of view
+                        </p>
+
+                        {error && <p className="text-error-600">{error}</p>}
+
+                        <div className="mt-5 flex flex-col gap-4">
+                            <Input
+                                label="Comment Title"
+                                name="title"
+                                value={title}
+                                onChange={(e) =>
+                                    setTitle(e.currentTarget.value)
+                                }
+                            />
+
+                            <InputPoints
+                                label="Positive Points"
+                                data={setPositivePoints}
+                            />
+                            <InputPoints
+                                label="Negative Points"
+                                data={setNegativePoints}
+                            />
+                            <TextArea
+                                label="Comment text"
+                                placeholder="Enter a description..."
+                                name="content"
+                                value={content}
+                                onChange={(e) =>
+                                    setContent(e.currentTarget.value)
+                                }
+                            />
+                            <UploadImage
+                                label="Upload image (Optional)"
+                                filesID={setFilesID}
+                            />
+
+                            <div className="flex items-center justify-between">
+                                <span className="text-xl font-medium">
+                                    Rate it!
+                                </span>
+                                <Rating onChange={setRating} />
+                            </div>
+
+                            <CheckBox
+                                label="Post a comment anonymously"
+                                name="isAnonymous"
+                                onChange={(e) =>
+                                    setIsAnonymous(e.currentTarget.checked)
+                                }
+                            />
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
-                <button
-                    type="submit"
-                    className="flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white"
-                >
-                    Register a comment
-                </button>
-            </div>
-        </form>
+                <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
+                    <button
+                        type="submit"
+                        className="flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white"
+                    >
+                        {addReviewMutation.isPending ? (
+                            <Loader />
+                        ) : (
+                            'Register a comment'
+                        )}
+                    </button>
+                </div>
+            </form>
+        </Authorization>
     )
 }

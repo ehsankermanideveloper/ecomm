@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
+import { GetColorName } from 'hex-color-to-color-name'
 
 type Props = {
     fieldId: string
@@ -17,7 +18,6 @@ type Props = {
 
 export default function FeatureColors({ value, field, fieldId }: Props) {
     const searchParams = useSearchParams()
-    const router = useRouter()
     const url = useUrl()
 
     const { suggestedInstance } = useProductData()
@@ -47,7 +47,8 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-        router.push(newURL)
+        if (typeof window !== undefined)
+            window.history.pushState(null, '', newURL)
     }
 
     if (!value || value.length === 0 || !field?.name) {
@@ -60,7 +61,7 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
                 <span className="font-bold">{field.name}:</span>
 
                 <span className="inline-block min-w-10 font-normal capitalize">
-                    {selectedValue}
+                    {GetColorName(selectedValue)}
                 </span>
             </div>
 

@@ -4,11 +4,8 @@ import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
-import { CreateTicket } from '@/components/ticketing'
-import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
 import { OrderItems } from '@/queries/order/type'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useContext } from 'react'
@@ -72,8 +69,7 @@ export default function CardOrderItem({
                             <div className="flex items-center gap-4 text-sm font-medium">
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Qty:
-                                    
-                                    <span className='text-black'>{qty}</span>
+                                    <span className="text-black">{qty}</span>
                                 </div>
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Color:
@@ -83,7 +79,9 @@ export default function CardOrderItem({
                                             backgroundColor: colors?.value,
                                         }}
                                     />
-                                    <span className='text-black'>{colors?.value}</span>
+                                    <span className="text-black">
+                                        {colors?.value}
+                                    </span>
                                 </div>
 
                                 {false && <span>12 Month Warranty</span>}

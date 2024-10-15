@@ -48,7 +48,9 @@ export default function FeatureSelect({ value, field, fieldId }: Props) {
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-        router.push(newURL)
+
+        if (typeof window !== undefined)
+            window.history.pushState(null, '', newURL)
     }
 
     if (!value || value.length === 0 || !field?.name) {
@@ -64,7 +66,7 @@ export default function FeatureSelect({ value, field, fieldId }: Props) {
                 </span>
             </div>
 
-            <div className="scroll-0 flex gap-3 overflow-x-auto py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+            <div className="scroll-0 flex gap-3 overflow-x-auto px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                 {value?.map((item) => {
                     const isSelected =
                         item === fieldValue || item === selectedValue
@@ -72,7 +74,7 @@ export default function FeatureSelect({ value, field, fieldId }: Props) {
                         <button
                             aria-label={item}
                             key={`product-size-${item}`}
-                            className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
+                            className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white shadow' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
                             onClick={() => handleClick(item)}
                             aria-pressed={isSelected}
                         >

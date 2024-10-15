@@ -2,48 +2,36 @@
 import type { FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 
-import {
-    NavigationMenu,
-    NavigationMenuContent,
-    NavigationMenuItem,
-    NavigationMenuTrigger,
-} from '../ui/navigation-menu'
-import { Button } from '../ui/button'
-import SelectLanguage from '../selectLanguage'
-import useWidgets from '@/queries/widgets/useWidgets'
 import { Link } from '@/navigation'
+import useWidgets from '@/queries/widgets/useWidgets'
 import ContainerPrimary from '../containers/primary'
 
 interface FooterLinksProps {}
 
-const data = [
+const usHelp = [
+    { name: 'Your Account', link: '#' },
+    { name: 'Your Orders', link: '#' },
+    { name: 'Shipping Rates & Policies', link: '#' },
+    { name: 'Returns & Replacements', link: '#' },
+    { name: 'Help', link: '#' },
+    { name: 'E-Comme App Download', link: '#' },
+]
+
+const gettingUs = [
+    { name: 'About E-Comme', link: '#' },
+    { name: 'Blog', link: '#' },
+    { name: 'Contact us', link: '#' },
+    { name: 'Seller Center', link: '#' },
+]
+
+const socialNetworks = [
+    { name: 'Whatsapp', link: 'https://wa.me/989155706221' },
+    { name: 'Twitter', link: 'https://x.com/bsla_tech/' },
     {
-        'Let Us Help You': [
-            'Your Account',
-            'Your Orders',
-            'Shipping Rates & Policies',
-            'Returns & Replacements',
-            'Help',
-            'E-Comme App Download',
-        ],
+        name: 'Linkedin',
+        link: 'https://www.linkedin.com/company/bsla-technologies',
     },
-    {
-        'Get to know us': [
-            'About E-Comme',
-            'Blog',
-            'Contact us',
-            'Seller Center',
-        ],
-    },
-    {
-        'Social Networks': [
-            'Instagram',
-            'Facebook',
-            'Whatsapp',
-            'Twitter',
-            'Telegram',
-        ],
-    },
+    { name: 'Telegram', link: 'https://t.me/bsla_technologies' },
 ]
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
@@ -53,50 +41,99 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     return (
         <div className="bg-[#f7f7f7] py-10">
             <ContainerPrimary>
-                <ul className="flex w-full flex-row justify-between">
-                    <li>
-                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151] ">
-                            <span className="text-base font-bold text-[#000]">
-                                Categories
-                            </span>
-                            {categories?.data?.map((category) => {
-                                const id = category?.id
-                                const slug = category?.slug
-                                const name = category?.name
-                                return (
-                                    <li key={id}>
-                                        <Link href={`/search/${slug}`}>
-                                            {name}
-                                        </Link>
-                                    </li>
-                                )
-                            })}
-                        </ul>
-                    </li>
-                    {data?.map((item, index) => (
-                        <li key={index} className="opacity-30">
-                            {Object.keys(item)?.map((category) => (
-                                <ul
-                                    key={category}
-                                    className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]"
+                <div className="flex w-full flex-row justify-between">
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        <span className="text-base font-bold text-[#000]">
+                            Categories
+                        </span>
+                        {categories?.data?.map((category) => (
+                            <li key={category?.id}>
+                                <Link href={`/search/${category?.slug}`}>
+                                    {category?.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        <span className="text-base font-bold text-[#000]">
+                            Let Us Help You
+                        </span>
+                        {usHelp?.map((item, index) => (
+                            <li key={`upHelp-item-${index}`}>
+                                <Link
+                                    href={item?.link}
+                                    className="pointer-events-none opacity-30"
                                 >
-                                    <span className="text-base font-bold text-[#000]">
-                                        {Object.keys(item)}
-                                    </span>
-                                    {item[category]?.map((link) => (
-                                        <li key={link}>{link}</li>
-                                    ))}
-                                </ul>
-                            ))}
-                        </li>
-                    ))}
-                    <li className="flex flex-col items-start justify-start gap-6">
+                                    {item?.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        <span className="text-base font-bold text-[#000]">
+                            Get to know us
+                        </span>
+                        {gettingUs?.map((item, index) => (
+                            <li key={`gettingUs-item-${index}`}>
+                                <Link
+                                    href={item?.link}
+                                    className="pointer-events-none opacity-30"
+                                >
+                                    {item?.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                        <span className="text-base font-bold text-[#000]">
+                            Social Networks
+                        </span>
+                        {socialNetworks?.map((item, index) => (
+                            <li key={`social-item-${index}`}>
+                                <Link
+                                    href={item?.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {item?.name}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="flex flex-col items-start justify-start gap-3">
                         <LogoWithText />
-                        <div className="rounded-[0.5rem] border border-[#A6A6A6] px-4 py-3 opacity-30">
-                            <SelectLanguage />
+
+                        <div className="mt-3 text-grayscale-950">
+                            <p className="font-semibold">
+                                Support phone number
+                            </p>
+                            <Link
+                                href={`tel:+989155706221`}
+                                className="text-sm underline-offset-4 hover:underline"
+                            >
+                                +98-915 570 6221
+                            </Link>
                         </div>
-                    </li>
-                </ul>
+
+                        <div className="text-grayscale-950">
+                            <p className="font-semibold">Support email</p>
+                            <Link
+                                href={`mailto:hi@bsla.dev`}
+                                className="text-sm underline-offset-4 hover:underline"
+                            >
+                                hi@bsla.dev
+                            </Link>
+                        </div>
+
+                        <div className="text-sm text-grayscale-950">
+                            We answer you 24 hours a day, 7 days a week
+                        </div>
+                    </div>
+                </div>
             </ContainerPrimary>
         </div>
     )

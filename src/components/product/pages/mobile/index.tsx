@@ -14,8 +14,6 @@ import useProductRelated from '@/queries/product/useProductRelated'
 import CarouselProducts from '../../../carousels/products'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
-import ModalAddToCart from '../../../modals/addTocart'
-import Modal from '../../../modals/modal'
 import SliderProductMobile from '../../../sliders/product-mobile'
 import AboutProduct from '../../aboutProduct'
 import CustomerRatings from '../../customerRatings'
@@ -109,16 +107,14 @@ const dataAllReviews = [
     },
 ]
 
-const data = Array.from({ length: 9 })
-
 export default function ProductPageMobile() {
-    const { seller, suggestedInstance, attributes, product } = useProductData()
+    const { suggestedInstance, attributes, product } = useProductData()
 
     const rating = useReviewRating()
     const avg = rating?.result?.avg?.toFixed(1)
     const total = rating?.result?.total
 
-    const instance = seller ?? suggestedInstance
+    const instance = suggestedInstance
 
     const [relatedProduct, setRelatedProduct] = useState()
 
@@ -144,12 +140,9 @@ export default function ProductPageMobile() {
 
             <ContainerPrimary>
                 <div className="flex items-center justify-between">
-                    <Link
-                        href={instance?.store.name ?? ''}
-                        className="text-lg underline underline-offset-2"
-                    >
+                    <p className="text-lg underline underline-offset-8">
                         {instance?.store.name}
-                    </Link>
+                    </p>
 
                     <ReviewCount rate={Number(avg)} number={total} />
                 </div>
@@ -178,10 +171,10 @@ export default function ProductPageMobile() {
                 })}
             </ContainerPrimary>
 
-            <hr className="border-t-8" />
+            {/* <hr className="border-t-8" />
             <ContainerPrimary className="px-4 py-5 opacity-30">
                 <FeatureProtection />
-            </ContainerPrimary>
+            </ContainerPrimary> */}
             <hr className="border-t-8" />
 
             {/* members shiping */}
@@ -234,10 +227,6 @@ export default function ProductPageMobile() {
                 </div>
             </ContainerPrimary>
 
-            {/* <hr className="border-t-8" />
-            <ContainerPrimary className="py-5 opacity-30">
-                <CarouselProductCompareMobile />
-            </ContainerPrimary> */}
             <hr className="border-t-8" />
 
             {/* Related products */}
@@ -256,66 +245,12 @@ export default function ProductPageMobile() {
                 </div>
             </ContainerPrimary>
 
-            {/* suggestion */}
-            {/* <ContainerPrimary className="py-5">
-                <p className="text-lg font-bold">Product suggestion</p>
-                <div className="scroll-0 mt-4 flex w-full flex-nowrap gap-1.5 overflow-x-auto">
-                    {Array.from({ length: 12 }).map((_, index) => (
-                        <button
-                            key={`suggestion-${index}`}
-                            className="rounded-lg border border-[#CDCFD2] px-3 py-2"
-                        >
-                            shoes
-                        </button>
-                    ))}
-                </div>
-            </ContainerPrimary> */}
-
             <hr className="border-t-8" />
 
             {/* customer rating */}
             <ContainerPrimary className="py-5">
                 <CustomerRatings />
             </ContainerPrimary>
-
-            {/* customer images */}
-            {/* <ContainerPrimary>
-                <div className="mb-4 flex items-center justify-between text-2xl">
-                    <p className="font-bold">Customer images</p>
-                </div>
-                <div className="relative grid grid-cols-4 gap-4">
-                    {data?.map(
-                        (item, index) =>
-                            index < 4 && (
-                                <div
-                                    key={`product-customer-image-${index}`}
-                                    className="relative aspect-square w-full overflow-hidden rounded-2xl border"
-                                >
-                                    <img
-                                        src={'/images/product/phone-1.png'}
-                                        alt=""
-                                        className="h-full w-full"
-                                    />
-                                </div>
-                            )
-                    )}
-                    {data?.length > 4 && (
-                        <ButtonModal
-                            activeModal="product-gallery"
-                            className="absolute end-0 top-0 z-10 flex aspect-square h-full items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white"
-                        >
-                            +{data?.length - 8}
-                        </ButtonModal>
-                    )}
-
-                    <Modal
-                        modalName="product-gallery"
-                        closeBack
-                        component={<ModalProductGallery />}
-                        className="lg:max-w-xl"
-                    />
-                </div>
-            </ContainerPrimary> */}
 
             {/* comments */}
             <ContainerPrimary className="mt-10">
@@ -339,11 +274,6 @@ export default function ProductPageMobile() {
                 </div>
             </ContainerPrimary>
 
-            {/* product similer */}
-            {/* <ContainerPrimary>
-                <CarouselProducts title="Product smiler" />
-            </ContainerPrimary> */}
-
             <div className="mt-auto py-16">
                 <div
                     className="fixed bottom-0 end-0 start-0 z-30 flex items-center justify-between bg-white p-3"
@@ -360,18 +290,8 @@ export default function ProductPageMobile() {
                         className="h-10 w-48"
                         productInstanceId={instance?.id}
                     />
-
-                    {/* <ButtonModal
-                        activeModal="addToCart"
-                        className="flex h-12 w-48 items-center justify-center rounded-lg bg-primary-600 font-semibold text-white"
-                    >
-                        Add to cart
-                    </ButtonModal> */}
                 </div>
             </div>
-
-            {/* modals */}
-            {/* <Modal modalName="addToCart" component={<ModalAddToCart />} /> */}
         </>
     )
 }
