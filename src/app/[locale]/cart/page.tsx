@@ -14,7 +14,7 @@ export default function Cart() {
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
-    const link = user ? '/checkout/address' : 'auth?backUrl=checkout/address'
+    const link = user ? '/checkout/address' : 'auth?backUrl=/checkout/address'
 
     return (
         <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-20">

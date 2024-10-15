@@ -147,14 +147,12 @@ export default function ProductPage({}: Props) {
                 <div className="py-10" />
             </ContainerPrimary>
 
-            {/* modals */}
-            <Modal modalName="addToCart" component={<ModalAddToCart />} />
-            <Modal
+            {/* <Modal
                 modalName="customer-images"
                 closeBack
                 component={<ModalCustomerImages />}
                 className="max-w-2xl"
-            />
+            /> */}
         </>
     )
 }

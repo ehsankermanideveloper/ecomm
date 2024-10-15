@@ -29,9 +29,9 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useCartActions()
 
-    useEffect(() => {
-        dispatch(getCartData())
-    }, [dispatch])
+    // useEffect(() => {
+    //     dispatch(getCartData())
+    // }, [])
 
     const handleUpdateQuantity = ({
         itemId,
@@ -57,7 +57,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Cart
                                 <span className="text-base font-semibold">
-                                    {`${cart?.summary?.total > 0 ? '$' + cart?.summary?.total : ''} `}
+                                    {`${cart?.summary?.subTotal > 0 ? '$' + cart?.summary?.subTotal : ''} `}
                                 </span>
                             </span>
                         </NavigationMenuTrigger>
@@ -194,7 +194,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                     <div className="flex flex-col justify-start text-lg font-normal text-[#888]">
                                         Total
                                         <span className="text-xl font-bold text-[#070707]">
-                                            {`${cart?.summary?.total > 0 ? '$' : ''} ${cart?.summary?.total}`}
+                                            {`${cart?.summary?.subTotal > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
                                         </span>
                                     </div>
                                     <Link href={'/cart'}>

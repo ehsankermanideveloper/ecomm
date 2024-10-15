@@ -62,7 +62,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Your Birthday"
-                    value={format(parseISO(userData?.birthDate), 'yyyy,MMM,dd')}
+                    value={userData?.birthDate&&format(parseISO(userData?.birthDate), 'yyyy,MMM,dd')}
                     editForm={EditBirthDateForm}
                 />
                 {/* <ShowField

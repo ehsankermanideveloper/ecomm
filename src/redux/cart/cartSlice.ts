@@ -174,7 +174,6 @@ const initialState: CartState = {
     isLoading: false,
     error: null,
 }
-
 // Async thunk to get cart data
 export const getCartData = createAsyncThunk(
     'cart/getCart',

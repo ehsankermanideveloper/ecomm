@@ -11,12 +11,14 @@ import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import { useRouter } from '@/navigation'
+import { useUserData } from '@/queries/user/getUserData'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
     password: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
+    const {  refetchUserData } = useUserData()
     const {
         register,
         handleSubmit,
@@ -42,6 +44,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(() => {
                 router.push(backUrl ?? '/')
+                refetchUserData()
             })
         }
         if (isError && error?.message) {
