@@ -5,10 +5,10 @@ import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
 
 export default function FeatureInfoIsProduct() {
-    const { seller, suggestedInstance } = useProductData()
-    const price = seller?.price ?? suggestedInstance?.price
-    const id = seller?.id ?? suggestedInstance?.id
-    const currency = seller?.currency ?? suggestedInstance?.currency
+    const { suggestedInstance } = useProductData()
+    const price = suggestedInstance?.price
+    const id = suggestedInstance?.id
+    const currency = suggestedInstance?.currency
     return (
         <>
             <div className="w-[26.875rem]">
