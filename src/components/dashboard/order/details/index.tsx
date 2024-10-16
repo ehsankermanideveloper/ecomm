@@ -12,7 +12,13 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { More } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import { createContext, Dispatch, SetStateAction, useState } from 'react'
+import {
+    createContext,
+    Dispatch,
+    SetStateAction,
+    useRef,
+    useState,
+} from 'react'
 
 import HelpCircle from '@/components/icons/helpCircle'
 import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
@@ -23,6 +29,14 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import TrackingHistory from '../TrackingHistory'
 import ShowFieldValue from './ShowFieldValue'
 import CardOrderShipping from '../shipping'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -38,6 +52,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 })
 
 export default function OrderDetails() {
+    const createTicketRef = useRef(null)
     const router = useRouter()
     const { slug, code } = useParams()
 
@@ -87,9 +102,15 @@ export default function OrderDetails() {
         },
     })
 
+    const handleCreateTicket = (e) => {
+        if (createTicketRef.current) {
+            createTicketRef.current.click()
+        }
+    }
+
     return (
         <cardOrderContext.Provider value={valueContext}>
-            <div className="flex w-full items-center justify-between border-b border-grayscale-100 pb-4">
+            <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
                     className="lg:hidden"
                     url={`/dashboard/order/${slug}`}
@@ -97,9 +118,39 @@ export default function OrderDetails() {
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
                     {` ${slug} Order`}
                 </span>
-                <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
-                    <More className="rotate-90 text-gray-950" />
-                </Button>
+
+                <CreateTicket
+                    trigger={
+                        <Button
+                            id="createTicket"
+                            ref={createTicketRef}
+                            className="hidden"
+                            variant="ghost"
+                        >
+                            create ticket
+                        </Button>
+                    }
+                    refSubject={`create ticket for order: ${result?.orderCode}`}
+                    refId={result?.id}
+                    refType={TicketTypeEnum.ORDER}
+                />
+                <DropdownMenu>
+                    <DropdownMenuTrigger>
+                        <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
+                            <More className="rotate-90 text-gray-950" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem>
+                            <Button
+                                variant="ghost"
+                                onClick={handleCreateTicket}
+                            >
+                                create ticket
+                            </Button>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
             </div>
 
             {/* <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
@@ -112,138 +163,134 @@ export default function OrderDetails() {
                     Online Payment
                 </button>
             </div> */}
-            <div className="flex w-full flex-row justify-between border-b border-grayscale-100 py-4">
-                <div className="flex items-center gap-6 text-lg font-medium text-[#888888]">
-                    <ShowFieldValue
-                        fieldTitle={'Date add:'}
-                        fieldValue={
-                            result?.createdAt &&
-                            format(
-                                new Date(result?.createdAt),
-                                'dd / MM / yyyy'
-                            )
-                        }
-                    />
-                    <ShowFieldValue
-                        fieldTitle="Order code:"
-                        fieldValue={result?.orderCode}
-                    />
-                    <ShowFieldValue
-                        fieldTitle=" Total Order Price:"
-                        fieldValue={result?.cart?.invoice?.total}
-                    />
-                </div>
-                <CreateTicket
-                    trigger={
-                        <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
-                            <HelpCircle height={30} width={30} />
-                        </Button>
-                    }
-                    refSubject={`create ticket for order: ${result?.orderCode}`}
-                    refId={result?.id}
-                    refType={TicketTypeEnum.ORDER}
-                />
-            </div>
-            <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0">
-                <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
-                    <span className="py-3 text-base font-bold text-gray-950">
-                        Delivery Details
-                    </span>
-                    <ShowFieldValue
-                        fieldTitle="Receiver delivery:"
-                        fieldValue={address?.name}
-                    />
-                    <ShowFieldValue
-                        fieldTitle="Phone Number:"
-                        fieldValue={address?.phone}
-                    />
-                    <ShowFieldValue
-                        fieldTitle="Address:"
-                        fieldValue={address?.postalAddress}
-                    />
-                </div>
 
-                <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
-                    <span className="py-3 text-base font-bold text-gray-950">
-                        Order Summary
-                    </span>
-                    <ShowFieldValue
-                        fieldTitle="Cost of Items"
-                        fieldValue={result?.cart?.invoice?.subTotal}
-                    />
-                    <ShowFieldValue
-                        fieldTitle="Shipping Cost"
-                        fieldValue={result?.cart?.invoice?.shipmentAndHandling}
-                    />
-                    <ShowFieldValue
-                        fieldTitle={`Tax(${result?.cart?.invoice?.varPercent}%)`}
-                        fieldValue={result?.cart?.invoice?.vat}
-                    />
-                    <ShowFieldValue
-                        fieldTitle="Order Total"
-                        fieldValue={result?.cart?.invoice?.total}
-                    />
-                </div>
-            </div>
-            <CardOrderShipping status={status} />
-            <div className="mt-6">
-                {/* @ts-ignore */}
-                <CardOrderOnDetails
-                    {...{
-                        cart,
-                        createdAt,
-                        items,
-                        transactionCode,
-                        status,
-                        trackingCode,
-                        deliveryAt,
-                        id,
-                        instanceStatusType,
-                    }}
+            <div className="flex flex-col items-start gap-2 py-2 text-lg font-medium text-[#888888] lg:flex-row lg:items-center lg:gap-6 lg:py-6">
+                <ShowFieldValue
+                    className="w-full justify-between lg:w-auto"
+                    fieldTitle={'Date add:'}
+                    fieldValue={
+                        result?.createdAt &&
+                        format(new Date(result?.createdAt), 'dd / MMM / yyyy')
+                    }
                 />
+                <ShowFieldValue
+                    className="w-full justify-between lg:w-auto"
+                    fieldTitle="Order code:"
+                    fieldValue={result?.orderCode}
+                />
+                <ShowFieldValue
+                    className="w-full justify-between lg:w-auto"
+                    fieldTitle=" Total Order Price:"
+                    fieldValue={result?.cart?.invoice?.total}
+                />
+            </div>
+            <div className="flex flex-col-reverse lg:flex-col">
+                <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0">
+                    <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
+                        <span className="py-3 text-base font-bold text-gray-950">
+                            Delivery Details
+                        </span>
+                        <ShowFieldValue
+                            fieldTitle="Receiver delivery:"
+                            fieldValue={address?.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle="Phone Number:"
+                            fieldValue={address?.phone}
+                        />
+                        <ShowFieldValue
+                            fieldTitle="Address:"
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.postalAddress}
+                        />
+                    </div>
+
+                    <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6 lg:ps-4">
+                        <span className="py-3 text-base font-bold text-gray-950">
+                            Order Summary
+                        </span>
+                        <ShowFieldValue
+                            fieldTitle="Cost of Items"
+                            fieldValue={result?.cart?.invoice?.subTotal}
+                        />
+                        <ShowFieldValue
+                            fieldTitle="Shipping Cost"
+                            fieldValue={
+                                result?.cart?.invoice?.shipmentAndHandling
+                            }
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`Tax(${result?.cart?.invoice?.varPercent}%)`}
+                            fieldValue={result?.cart?.invoice?.vat}
+                        />
+                        <ShowFieldValue
+                            fieldTitle="Order Total"
+                            fieldValue={result?.cart?.invoice?.total}
+                        />
+                    </div>
+                </div>
+                <div>
+                    <CardOrderShipping status={status} />
+
+                    {/* @ts-ignore */}
+                    <CardOrderOnDetails
+                        {...{
+                            cart,
+                            createdAt,
+                            items,
+                            transactionCode,
+                            status,
+                            trackingCode,
+                            deliveryAt,
+                            id,
+                            instanceStatusType,
+                        }}
+                    />
+                    {status?.type !== OrderStatusTypeEnum.CANCELLED && (
+                        <div className="mt-10 flex items-center gap-6">
+                            {status?.type >= OrderStatusTypeEnum.DELIVERED &&
+                                !repurchase && (
+                                    <button
+                                        type="button"
+                                        className={`w-full rounded-md border border-[#2B59C3] bg-[#2B59C3] py-2.5 font-semibold text-white`}
+                                        style={{
+                                            boxShadow: `0px 1px 2px 0px #1018280D`,
+                                        }}
+                                        onClick={handleReturn}
+                                    >
+                                        Repurchase goods
+                                    </button>
+                                )}
+
+                            {repurchase && (
+                                <ButtonModal
+                                    activeModal="returnOrderModal"
+                                    query="?orderCode=st-code-12345"
+                                    className={cn(
+                                        `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
+                                        returnList.length
+                                            ? ''
+                                            : 'pointer-events-none opacity-30'
+                                    )}
+                                    style={{
+                                        boxShadow: `0px 1px 2px 0px #1018280D`,
+                                    }}
+                                >
+                                    Returning
+                                </ButtonModal>
+                            )}
+                        </div>
+                    )}
+                </div>
             </div>
 
             {/* buttons */}
             {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                 <div className="mt-10 flex items-center gap-6">
-                    {status?.type >= OrderStatusTypeEnum.DELIVERED &&
-                        !repurchase && (
-                            <button
-                                type="button"
-                                className={`rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`}
-                                style={{
-                                    boxShadow: `0px 1px 2px 0px #1018280D`,
-                                }}
-                                onClick={handleReturn}
-                            >
-                                Repurchase goods
-                            </button>
-                        )}
-
-                    {repurchase && (
-                        <ButtonModal
-                            activeModal="returnOrderModal"
-                            query="?orderCode=st-code-12345"
-                            className={cn(
-                                `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
-                                returnList.length
-                                    ? ''
-                                    : 'pointer-events-none opacity-30'
-                            )}
-                            style={{
-                                boxShadow: `0px 1px 2px 0px #1018280D`,
-                            }}
-                        >
-                            Returning
-                        </ButtonModal>
-                    )}
-
-                    <div className="h-11 border-l border-[#E7E7E7]" />
-
                     {status?.type < OrderStatusTypeEnum.SHIPPED && (
                         <button
                             type="button"
-                            className="rounded-md border border-[#FDF4F3] bg-[#FDF4F3] px-[10.5rem] py-2.5 font-semibold text-[#AA332B]"
+                            className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:px-[10.5rem]"
                             style={{
                                 boxShadow: `0px 1px 2px 0px #1018280D`,
                             }}
@@ -262,7 +309,7 @@ export default function OrderDetails() {
             />
             {orderHistory?.result && (
                 <TrackingHistory
-                    className="rounded-xl bg-white p-4"
+                    className="hidden rounded-xl bg-white p-4 lg:flex"
                     data={orderHistory?.result}
                 />
             )}

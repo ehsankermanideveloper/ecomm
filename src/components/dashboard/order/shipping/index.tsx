@@ -73,8 +73,8 @@ export default function CardOrderShipping({ status }: Props) {
     }, [status])
 
     return (
-        <div className="mt-5 flex items-end justify-between">
-            <div className="flex flex-col gap-1">
+        <div className="mt-5 grid grid-cols-12 items-start justify-between lg:flex-row">
+            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6">
                 <div className="flex items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
@@ -96,7 +96,7 @@ export default function CardOrderShipping({ status }: Props) {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="col-span-12 flex w-full flex-col gap-1.5 rounded-md bg-blue-50 p-5 lg:col-span-6 lg:bg-white">
                 <div className="flex items-center text-xs font-semibold">
                     <span style={{ color }}>{statusName}</span>
                     {nextStep && (
@@ -110,8 +110,11 @@ export default function CardOrderShipping({ status }: Props) {
                         </>
                     )}
                 </div>
+
+                {/* <Progress value={33} /> */}
+
                 <ProgressBar
-                    width={379}
+                    width="100%"
                     height={8}
                     color={color}
                     percent={percent}

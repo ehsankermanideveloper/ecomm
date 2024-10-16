@@ -58,7 +58,7 @@ export default function CardOrderItemOnDetails({
                         className="h-[50%] w-[50%] rounded-md lg:h-16 lg:w-16"
                     />
                     <div className="flex w-full gap-2.5 text-[#252525]">
-                        <div className="flex w-full flex-col items-start justify-between  gap-1.5">
+                        <div className="flex w-full flex-col items-start justify-between gap-1.5">
                             <p className="max-w-[80%] break-words text-sm font-semibold lg:text-base">
                                 {`${productInstance?.title} `}
                             </p>
@@ -87,7 +87,7 @@ export default function CardOrderItemOnDetails({
                                 <span>12 Month Warranty</span>
                             </div>
                         </div>
-                        <span className="flex flex-row items-end  text-lg font-bold ">
+                        <span className="flex flex-row items-end text-lg font-bold">
                             {productInstance?.price}$
                         </span>
                     </div>
@@ -111,7 +111,9 @@ export default function CardOrderItemOnDetails({
                                     size="1.25rem"
                                     className="text-primary-600"
                                 />
-                                Edit a Review
+                                <span className="hidden lg:flex">
+                                    Edit a Review
+                                </span>
                             </span>
                         ) : (
                             <span className="flex flex-row items-center gap-2 text-primary-600">
@@ -119,7 +121,9 @@ export default function CardOrderItemOnDetails({
                                     size="1.25rem"
                                     className="text-primary-600"
                                 />
-                                Write a Review
+                                <span className="hidden lg:flex">
+                                    Write a Review
+                                </span>
                             </span>
                         )}
                     </ButtonModal>

@@ -1,13 +1,15 @@
 import React from 'react'
 import s from './index.module.css'
+import { cn } from '@/lib/utils'
 
 type Props = {
     title?: string
     color?: string
     backgroundColor?: string
     percent?: number
-    width?: number
+    width?: number | string
     height?: number
+    className?: string
 }
 
 export default function ProgressBar({
@@ -17,9 +19,12 @@ export default function ProgressBar({
     backgroundColor,
     width,
     height,
+    className,
 }: Props) {
     return (
-        <div className="flex items-center justify-between gap-2">
+        <div
+            className={cn('flex items-center justify-between gap-2', className)}
+        >
             {title && <span className="text-[#595D62]">{title}</span>}
 
             <div

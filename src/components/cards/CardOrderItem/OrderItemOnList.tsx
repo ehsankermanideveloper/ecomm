@@ -94,7 +94,7 @@ export default function OrderItemOnList({
                             </div>
                         </div>
                     </div>
-                    <span className="hidden text-lg text-black font-bold lg:flex">
+                    <span className="hidden text-lg font-bold text-black lg:flex">
                         {productInstance?.price}$
                     </span>
                 </div>
@@ -117,7 +117,9 @@ export default function OrderItemOnList({
                                     size="1.25rem"
                                     className="text-primary-600"
                                 />
-                                Edit a Review
+                                <span className="hidden lg:flex">
+                                    Edit a Review
+                                </span>
                             </span>
                         ) : (
                             <span className="flex flex-row items-center gap-2 text-primary-600">
@@ -125,7 +127,9 @@ export default function OrderItemOnList({
                                     size="1.25rem"
                                     className="text-primary-600"
                                 />
-                                Write a Review
+                                <span className="hidden lg:flex">
+                                    Write a Review
+                                </span>
                             </span>
                         )}
                     </ButtonModal>

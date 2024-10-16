@@ -46,7 +46,7 @@ export default function CardOrder({
                     price={cart?.invoice?.total}
                 />
 
-                <section className="hidden lg:visible">
+                <section className="hidden lg:flex">
                     {status && (
                         <CardOrderShipping status={status} />
                     )}

@@ -7,7 +7,7 @@ import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
-import CardOrderItemOnDetails from '../CardOrderItem/CardOrderItemOnDetails'
+import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 
 export default function CardOrder({
     status,
@@ -45,7 +45,7 @@ export default function CardOrder({
                     price={cart?.invoice?.total}
                 />
 
-                <section className="hidden lg:visible">
+                <section className="hidden lg:flex">
                     {status && <CardOrderShipping status={status} />}
                 </section>
             </button>
@@ -61,11 +61,11 @@ export default function CardOrder({
                         type="button"
                         onClick={() => setShowProduct(!showProduct)}
                     >
-                        {showProduct ? (
+                        {/* {showProduct ? (
                             <ArrowUp2 variant="Outline" size="1.5rem" />
                         ) : (
                             <ArrowDown2 variant="Outline" size="1.5rem" />
-                        )}
+                        )} */}
                     </button>
                 </div>
 
@@ -75,7 +75,7 @@ export default function CardOrder({
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
-                        <CardOrderItemOnDetails
+                        <OrderItemOnList
                             key={`order-list-${index}`}
                             {...item}
                         />
