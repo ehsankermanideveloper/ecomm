@@ -1,12 +1,10 @@
 'use client'
-import React, { useMemo } from 'react'
-import Search from '../search'
-import Link from 'next/link' // فرض بر این است که از 'next/link' استفاده می‌کنید
-import { usePathname } from 'next/navigation'
-import useOrderCount from '@/queries/order/useOrderCount'
-import { useParams } from 'next/navigation'
 import { cn } from '@/lib/utils'
-import Image from '@/components/image'
+import useOrderCount from '@/queries/order/useOrderCount'
+import { useParams, usePathname } from 'next/navigation'
+import { useMemo } from 'react'
+import Search from '../search'
+import { Link } from '@/navigation'
 
 export default function OrderHeader() {
     const pathname = usePathname()

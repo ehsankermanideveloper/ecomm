@@ -148,9 +148,9 @@ export enum OrderStatusTypeEnum {
     REJECTED = 6,
     SHIPPED = 7,
     DELIVERED = 8,
-    // RETURNED = "returned",
-}
-
+    RETURNED = 9,
+  }
+  
 export type OrderCountResult = {
     count: string
     type: 1 | 2 | 3 | 4 | 5 | 7 | 8
@@ -220,3 +220,5 @@ export type ResultOrderDetails = {
         }
     }[]
 }
+
+

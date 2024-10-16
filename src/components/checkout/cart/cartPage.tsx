@@ -25,9 +25,9 @@ const CartPage: FC<CartPageProps> = ({
     const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useActions()
 
-    useEffect(() => {
-        dispatch(getCartData())
-    }, [dispatch])
+    // useEffect(() => {
+    //     dispatch(getCartData())
+    // }, [])
 
     const handleUpdateQuantity = ({
         itemId,

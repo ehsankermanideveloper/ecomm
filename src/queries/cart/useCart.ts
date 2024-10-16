@@ -1,13 +1,18 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
-import { CartData, getCartData, GetResponseCart } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
+import {
+    CartData,
+    getCartData,
+    GetResponseCart,
+    selectCart,
+} from '@/redux/cart/cartSlice'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
+import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
-import { gestCartId, getCartIdFromCookies, newCartId } from './cartId'
-import { toast } from 'react-toastify'
+import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
+import { useEffect } from 'react'
 
 export interface CartItem {
     qty: number
@@ -36,7 +41,8 @@ export type PartialDataType = {
 }
 
 const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
-    const cartId = await gestCartId()
+    const cartId = await getCartId()
+
     const response = await fetchWithAuth(`/carts/item/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -69,7 +75,7 @@ const updateCartItemQuantityAPI = async ({
 }
 
 const clearCartAPI = async (): Promise<void> => {
-    const cartId = await gestCartId()
+    const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/empty/${cartId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -94,13 +100,13 @@ export const mergeCartAPI = async ({
 }
 
 export const getCartAPI = async (): Promise<GetResponseCart> => {
-    const cartId = await gestCartId()
+    const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
     }).then(async (data) => {
         if (data.status == 400) {
             await newCartId()
-            console.log({ data: data.status == 400 })
+            console.log({ data })
         }
         return data
     })
@@ -131,7 +137,7 @@ export const getDeliveryDateAPI = async (
 }
 
 const partialAddInfoAPI = async (data: PartialDataType) => {
-    const cartId = await gestCartId()
+    const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/info/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -184,7 +190,7 @@ type PlaceOrderResponseOffline = {
 export const placeOrderAPI = async (): Promise<
     GetResponsePlaceOrderDataType | PlaceOrderResponseOffline
 > => {
-    const cartId = await gestCartId()
+    const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -200,8 +206,22 @@ export const placeOrderAPI = async (): Promise<
 export const useCartActions = () => {
     const { setLoading } = useLoading()
     const dispatchFunc = useAppDispatch()
+    const cartData = useAppSelector(selectCart)
+
+    const {
+        data: cart,
+        isLoading: isCartLoading,
+        isError: isCartError,
+        refetch,
+    } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
+
+    useEffect(() => {
+        setLoading(isCartLoading)
+    }, [isCartLoading])
 
     const getData = async () => {
+        setLoading(false)
+        refetch()
         await dispatchFunc(getCartData()).finally(() => setLoading(false))
     }
 
@@ -291,22 +311,14 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async () => {
-            await newCartId()
+            // await newCartId()
             // await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
         },
     })
-    const {
-        data: cart,
-        isLoading: isCartLoading,
-        isError: isCartError,
-    } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
 
-    useEffect(() => {
-        setLoading(isCartLoading)
-    }, [isCartLoading])
     return {
         getData,
         addToCart,

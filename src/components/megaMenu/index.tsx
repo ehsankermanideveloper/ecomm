@@ -467,7 +467,6 @@ export function MegaMenu() {
                             <NavigationMenuItem key={item.slug}>
                                 <Link
                                     href={`/search/${item.slug}`}
-                                    legacyBehavior
                                     passHref
                                 >
                                     <NavigationMenuLink
@@ -488,7 +487,7 @@ export function MegaMenu() {
                         <NavigationMenuList>
                             {['Sell', 'Gift Cards'].map((item) => (
                                 <NavigationMenuItem key={item}>
-                                    <Link href="/" legacyBehavior passHref>
+                                    <Link href="/"  passHref>
                                         <NavigationMenuLink
                                             className={cn(
                                                 navigationMenuTriggerStyle(),

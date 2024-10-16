@@ -42,7 +42,7 @@ export const login = createAsyncThunk(
             const cart = await mergeCartAPI({ accessToken })
             if (cart?.result?.id) {
                 await addCartIdToCookies({ cartId: cart?.result?.id })
-                await dispatch(getCartData()).unwrap()
+                // await dispatch(getCartData()).unwrap()
             }
             dispatch(setUser(response?.result))
         }
@@ -74,7 +74,7 @@ export const logout = createAsyncThunk(
         await logoutUser({ refreshToken })
         await clearSession()
         dispatch(clearAuth())
-        await clearCartIdFromCookies()
+        if (refreshToken) await clearCartIdFromCookies()
         await dispatch(getCartData()).unwrap()
     }
 )

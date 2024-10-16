@@ -2,11 +2,12 @@
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
 import { Link, usePathname, useRouter } from '@/navigation'
-import { ResultOrder } from '@/queries/order/type'
+import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import CardOrderItem from '../product-order'
+import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 
 export default function CardOrder({
     status,
@@ -44,15 +45,17 @@ export default function CardOrder({
                     price={cart?.invoice?.totalPrice}
                 />
 
-                {status && (
-                    <CardOrderShipping status={status} date={deliveredAt} />
-                )}
+                <section className="hidden lg:visible">
+                    {status && (
+                        <CardOrderShipping status={status} date={deliveredAt} />
+                    )}
+                </section>
             </button>
 
             {/* items */}
             <div className="border-b border-grayscale-100 py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
-                    <span className="text-lg font-semibold">
+                    <span className="text-sm font-semibold lg:text-lg">
                         Item ({products?.length})
                     </span>
 
@@ -79,13 +82,7 @@ export default function CardOrder({
                 </div>
             </div>
 
-            {/* Download Receipt */}
-            <div className="mt-4 flex items-center gap-2 font-medium text-[#3570DB]">
-                <ReceiptDiscount size="1.25rem" variant="Outline" />
-                <Link href={'#'} className="underline">
-                    Download Your Receipt
-                </Link>
-            </div>
+            {status?.type === OrderStatusTypeEnum.DELIVERED && <OrderReceipt />}
         </div>
     )
 }

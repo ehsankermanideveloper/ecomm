@@ -13,6 +13,7 @@ import { FormType } from '.'
 import { Button } from '../ui/button'
 import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
+import { useUserData } from '@/queries/user/getUserData'
 
 interface GetVerificationCodeFormProps {}
 
@@ -23,6 +24,7 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
+    const {  refetchUserData } = useUserData()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
@@ -78,6 +80,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             dispatch(login(data?.result?.token)).then(() => {
                 router.refresh()
                 router.push(backUrl ?? '/')
+                refetchUserData()
             })
         else if (
             isSuccess &&
