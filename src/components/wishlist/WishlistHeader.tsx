@@ -1,3 +1,4 @@
+'use client'
 import { Heart } from 'iconsax-react'
 import Image from 'next/image'
 import { Fragment, type FC } from 'react'
@@ -10,12 +11,21 @@ import {
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
 import { WishlistHeaderProps } from './type'
+import Cookies from 'js-cookie'
+import { useRouter } from '@/navigation'
 
 const WishlistHeader: FC<WishlistHeaderProps> = ({
     success,
     result,
     pagination,
 }) => {
+    const router = useRouter()
+
+    const handleAllFavorites = () => {
+        const accessToken = Cookies.get('accessToken')
+        if (!accessToken) router.push('/auth?backUrl=/dashboard/myList')
+        else router.push('/dashboard/myList')
+    }
     return (
         <div className="z-30">
             <NavigationMenu className="bg-transparent">
@@ -128,7 +138,10 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
 
                                 <div className="flex flex-row items-center justify-between p-4">
-                                    <Button className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                    <Button
+                                        className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
+                                        onClick={handleAllFavorites}
+                                    >
                                         View All Favorites
                                     </Button>
                                 </div>

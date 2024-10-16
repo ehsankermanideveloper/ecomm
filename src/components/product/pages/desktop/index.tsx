@@ -30,7 +30,7 @@ export default function ProductPage({}: Props) {
     const ratings = useReviewRating()
     const total = ratings?.result?.total
     const avg = ratings?.result?.avg?.toFixed(1)
-    const title =  suggestedInstance?.title
+    const title = suggestedInstance?.title
     const name = suggestedInstance?.store.name
 
     const productInstanceId = suggestedInstance?.id

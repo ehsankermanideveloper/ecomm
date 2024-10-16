@@ -1,33 +1,20 @@
 'use client'
 
+import { CreateTicket } from '@/components/ticketing'
 import useProductData from '@/queries/product/useProductData'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
-import { useEffect, useState } from 'react'
+import 'quill/dist/quill.core.css'
+import 'react-quill/dist/quill.snow.css'
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import 'react-quill/dist/quill.snow.css'
-import 'quill/dist/quill.core.css'
-import { SuggestedInstanceProps } from '../type'
-import CreateTicketForm from '@/components/ticketing/TicketsForm/CreateTicketForm'
-import { CreateTicket } from '@/components/ticketing'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
 export default function AboutProduct() {
-    const { seller, product, suggestedInstance, instances } = useProductData()
-
-    const [features, setFeatures] = useState<SuggestedInstanceProps | null>(
-        null
-    )
-
-    useEffect(() => {
-        if (seller || suggestedInstance) {
-            setFeatures(seller ?? suggestedInstance)
-        }
-    }, [seller, suggestedInstance])
+    const { product, suggestedInstance } = useProductData()
 
     return (
         <div>
@@ -69,10 +56,10 @@ export default function AboutProduct() {
                         Specification
                     </AccordionTrigger>
                     <AccordionContent aria-label="Specification">
-                        {features?.fieldsValue?.length ? (
+                        {suggestedInstance?.fieldsValue?.length ? (
                             <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
-                                {features?.fieldsValue?.map(
-                                    ({ id, value, field }) => (
+                                {suggestedInstance?.fieldsValue?.map(
+                                    ({ id, field, option }) => (
                                         <li
                                             className="capitalize"
                                             key={`specification-item-${id}`}
@@ -81,7 +68,7 @@ export default function AboutProduct() {
                                                 {field?.name}:
                                             </span>
                                             <span className="ms-1">
-                                                {value}
+                                                {option?.name}
                                             </span>
                                         </li>
                                     )
@@ -96,7 +83,7 @@ export default function AboutProduct() {
 
             <CreateTicket
                 trigger={
-                    <div className="mt-4 flex cursor-pointer items-center gap-1 lg:hidden">
+                    <div className="mt-4 flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline lg:hidden">
                         <InfoCircle size="1.125rem" />
                         <span>Report This item</span>
                     </div>
