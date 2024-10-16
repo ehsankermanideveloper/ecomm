@@ -20,15 +20,17 @@ export default function CardProduct({
     const priceOnly = price?.min === price?.max
 
     return (
-        <div className="flex h-full w-full flex-col gap-3">
+        <div className="flex w-full flex-1 flex-col gap-3">
             <div className="relative overflow-hidden rounded-2xl">
-                {image&&<Image
-                    src={image}
-                    alt=""
-                    width={360}
-                    height={360}
-                    className="aspect-square w-full"
-                />}
+                {image && (
+                    <Image
+                        src={image}
+                        alt=""
+                        width={360}
+                        height={360}
+                        className="aspect-square w-full"
+                    />
+                )}
                 <ColorBullets {...{ colors }} />
             </div>
 
@@ -38,7 +40,7 @@ export default function CardProduct({
                         <p
                             className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                         >
-                            {discount && 'NOW'} {currency}
+                            {discount && 'NOW'} {currency ?? '$'}
                             {price?.min}
                         </p>
                         {discount && (
@@ -65,7 +67,7 @@ export default function CardProduct({
             <div className="mt-auto">
                 <ReviewCount number={review?.count} rate={review?.avg} />
 
-                <div className="flex items-center gap-5">
+                <div className="mt-2 flex items-center gap-5">
                     <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size="1.125rem" />
                         Free Shipping
