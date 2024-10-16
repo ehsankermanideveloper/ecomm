@@ -4,7 +4,6 @@ import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
-import { Link } from '@/navigation'
 import { OrderItems } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
@@ -15,7 +14,7 @@ export type CardOrderItemProps = {
     orderIs: string
 }
 
-export default function CardOrderItem({
+export default function OrderItemOnList({
     id,
     product,
     productInstance,
@@ -46,34 +45,39 @@ export default function CardOrderItem({
         }
     }
 
-
-    
-
     return (
         <>
             <div className="flex items-center gap-3">
                 {repurchase && <CheckBox onChange={(e) => handleCheckbox(e)} />}
-                <div className="flex w-full items-center gap-4">
-                    <div className="h-16 w-16 overflow-hidden rounded-md">
-                        <Image
-                            src={product?.galleries[0]?.file?.link}
-                            alt="h-full w-full"
-                            width={100}
-                            height={100}
-                        />
-                    </div>
-
-                    <div className="flex flex-1 gap-2.5 text-[#252525]">
-                        <div className="flex w-full flex-col gap-1.5">
-                            <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
-                                {`${productInstance?.title} `}
-                            </p>
-
-                            <div className="flex items-center gap-4 text-sm font-medium">
-                                <div className="flex items-center gap-1 text-[#888888]">
-                                    Qty:
-                                    <span className="text-black">{qty}</span>
+                <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
+                    <Image
+                        src={product?.galleries[0]?.file?.link}
+                        alt=""
+                        width={200}
+                        height={200}
+                        className="h-16 w-16 rounded-md"
+                    />
+                    <div className="flex w-full flex-col gap-2.5 text-[#252525]">
+                        <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
+                            {`${productInstance?.title} `}
+                        </p>
+                        <div className="flex w-full flex-col gap-1.5 lg:flex-row">
+                            <div className="flex flex-row justify-start gap-3">
+                                <div className="flex items-center gap-1 text-[#888888] lg:hidden">
+                                    Price:
+                                    <span className="text-black">
+                                        {' '}
+                                        {productInstance?.price}$
+                                    </span>
                                 </div>
+                                <div className="flex items-center gap-1 text-[#888888]">
+                                    <span className="text-sm text-warning-600">
+                                        {store?.name}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-row items-start gap-2 text-sm font-medium">
                                 <div className="flex items-center gap-1 text-[#888888]">
                                     Color:
                                     <span
@@ -83,17 +87,16 @@ export default function CardOrderItem({
                                         }}
                                     />
                                     <span className="text-black">
-                                        {colors?.value}
+                                        {colors?.option?.name}
                                     </span>
                                 </div>
-
-                                {false && <span>12 Month Warranty</span>}
+                                <span>12 Month Warranty</span>
                             </div>
                         </div>
-                        <span className="ms-auto hidden text-lg font-bold lg:visible">
-                            {productInstance?.price}$
-                        </span>
                     </div>
+                    <span className="hidden text-lg text-black font-bold lg:flex">
+                        {productInstance?.price}$
+                    </span>
                 </div>
             </div>
             {slug === 'delivered' && code && (

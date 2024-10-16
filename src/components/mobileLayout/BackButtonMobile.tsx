@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import { Link, useRouter } from '@/navigation'
 import { ArrowLeft } from 'iconsax-react'
 import type { FC } from 'react'
@@ -13,15 +14,20 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
         return (
             <Link
                 href={url}
-                className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
-                onClick={router.back}
+                className={cn(
+                    'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm',
+                    className
+                )}
             >
                 <ArrowLeft className="text-2xl" color="#2F3237" />
             </Link>
         )
     return (
         <button
-            className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
+            className={cn(
+                'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm',
+                className
+            )}
             onClick={router.back}
         >
             <ArrowLeft className="text-2xl" color="#2F3237" />

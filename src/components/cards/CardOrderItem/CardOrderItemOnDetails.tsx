@@ -1,0 +1,130 @@
+'use client'
+import ButtonModal from '@/components/buttons/modal'
+import { cardOrderContext } from '@/components/dashboard/order/details'
+import { CheckBox } from '@/components/form'
+import Image from '@/components/image'
+import ReviewCount from '@/components/product/reviewCount'
+import { OrderItems } from '@/queries/order/type'
+import { Edit2, Message } from 'iconsax-react'
+import { useParams } from 'next/navigation'
+import { useContext } from 'react'
+
+export type CardOrderItemProps = {
+    itemData: OrderItems
+    orderIs: string
+}
+
+export default function CardOrderItemOnDetails({
+    id,
+    product,
+    productInstance,
+    qty,
+    status,
+    store,
+}: OrderItems) {
+    const { slug, code } = useParams()
+    const ctx = useContext(cardOrderContext)
+    const repurchase = ctx?.repurchase
+    const setRepurchase = ctx?.setRepurchase
+    const returnList = ctx?.returnList
+    const setReturnList = ctx?.setReturnList
+    const review = productInstance?.reviews
+
+    const colors = productInstance?.fieldsValue.filter(
+        (v) => v.type === 'color'
+    )[0]
+
+    const handleCheckbox = (e: any) => {
+        if (e.currentTarget.checked) {
+            setReturnList([
+                ...returnList,
+                { id, product, productInstance, qty, status, store },
+            ])
+        } else {
+            setReturnList(returnList?.filter((item) => item.id !== id))
+        }
+    }
+
+    return (
+        <>
+            <div className="flex items-center gap-3">
+                {repurchase && <CheckBox onChange={(e) => handleCheckbox(e)} />}
+                <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
+                    <Image
+                        src={product?.galleries[0]?.file?.link}
+                        alt=""
+                        width={200}
+                        height={200}
+                        className="h-[50%] w-[50%] rounded-md lg:h-16 lg:w-16"
+                    />
+                    <div className="flex w-full gap-2.5 text-[#252525]">
+                        <div className="flex w-full flex-col items-start justify-between  gap-1.5">
+                            <p className="max-w-[80%] break-words text-sm font-semibold lg:text-base">
+                                {`${productInstance?.title} `}
+                            </p>
+
+                            <div className="flex flex-col items-start justify-between gap-1 text-sm font-medium lg:flex-row lg:gap-4">
+                                <div className="flex items-center gap-1 text-[#888888]">
+                                    Qty:
+                                    <span className="text-black">{qty}</span>
+                                </div>
+                                <span className="text-sm text-warning-600">
+                                    {store?.name}
+                                </span>
+                                <div className="flex items-center gap-1 text-[#888888]">
+                                    Color:
+                                    <span
+                                        className="ms-1 aspect-square w-4 rounded-full"
+                                        style={{
+                                            backgroundColor: colors?.value,
+                                        }}
+                                    />
+                                    <span className="text-black">
+                                        {colors?.option?.name}
+                                    </span>
+                                </div>
+
+                                <span>12 Month Warranty</span>
+                            </div>
+                        </div>
+                        <span className="flex flex-row items-end  text-lg font-bold ">
+                            {productInstance?.price}$
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {slug === 'delivered' && code && (
+                <div className="flex items-center">
+                    <ReviewCount rate={4.6} title="Your Review Point" />
+
+                    <ButtonModal
+                        activeModal="write-review"
+                        query={`?productInstanceId=${productInstance?.id}?type=edit`}
+                        className={`ms-auto flex items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 font-semibold text-primary-600 ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
+                        style={{
+                            boxShadow: `0px 1px 2px 0px ${review?.length ? '#1018280D' : '#1018280D'}`,
+                        }}
+                    >
+                        {review?.length ? (
+                            <span className="flex flex-row items-center gap-2 text-primary-600">
+                                <Edit2
+                                    size="1.25rem"
+                                    className="text-primary-600"
+                                />
+                                Edit a Review
+                            </span>
+                        ) : (
+                            <span className="flex flex-row items-center gap-2 text-primary-600">
+                                <Message
+                                    size="1.25rem"
+                                    className="text-primary-600"
+                                />
+                                Write a Review
+                            </span>
+                        )}
+                    </ButtonModal>
+                </div>
+            )}
+        </>
+    )
+}

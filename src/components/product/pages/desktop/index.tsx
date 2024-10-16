@@ -2,9 +2,6 @@
 import CompareReviews from '@/components/compares/reviews'
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
-import ModalAddToCart from '@/components/modals/addTocart'
-import ModalCustomerImages from '@/components/modals/customer-images'
-import Modal from '@/components/modals/modal'
 import AboutProduct from '@/components/product/aboutProduct'
 import AllReviews from '@/components/product/allReviews'
 import CustomerRatings from '@/components/product/customerRatings'
@@ -33,10 +30,10 @@ export default function ProductPage({}: Props) {
     const ratings = useReviewRating()
     const total = ratings?.result?.total
     const avg = ratings?.result?.avg?.toFixed(1)
-    const title = /*seller?.title ??*/ suggestedInstance?.title
-    const name = /*seller?.store?.name ??*/ suggestedInstance?.store.name
+    const title =  suggestedInstance?.title
+    const name = suggestedInstance?.store.name
 
-    const productInstanceId = /*seller?.id ??*/ suggestedInstance?.id
+    const productInstanceId = suggestedInstance?.id
 
     const colors = attributes?.filter(
         (v) => v.field.fieldName === 'color-options'

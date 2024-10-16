@@ -6,15 +6,15 @@ import { useParams } from 'next/navigation'
 type Props = {
     price?: number
     createdAt?: string
-    transactionCode?: string
+    orderCode?: string
 }
 
 export default function HeaderOrderCard({
     price,
     createdAt,
-    transactionCode,
+    orderCode,
 }: Props) {
-    const { slug, code } = useParams()
+    const { slug } = useParams()
     return (
         <div
             className={`flex flex-col gap-2 border-b border-grayscale-100 pb-4`}
@@ -77,7 +77,7 @@ export default function HeaderOrderCard({
                     <span>Order Code: </span>
 
                     {/* code delivered */}
-                    <span className="text-[#252525]">{transactionCode}</span>
+                    <span className="text-[#252525]">{orderCode}</span>
                 </div>
             </div>
         </div>

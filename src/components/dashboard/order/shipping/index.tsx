@@ -5,10 +5,9 @@ import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import React, { useEffect, useState } from 'react'
 
-type Props = { date: string; status:ResultOrder['status'] }
+type Props = { status: ResultOrder['status'] }
 
-export default function CardOrderShipping({ date, status }: Props) {
-    const timeStamp = date ? Number(date) : 0
+export default function CardOrderShipping({ status }: Props) {
     const [color, setColor] = useState<string>()
     const [statusName, setStatusName] = useState<string>()
     const [nextStep, setNextStep] = useState<string>()
@@ -22,7 +21,6 @@ export default function CardOrderShipping({ date, status }: Props) {
     // REJECTED = 6,
     // SHIPPED = 7,
     // DELIVERED = 8,
-
 
     const statusMap = {
         1: {
@@ -62,7 +60,7 @@ export default function CardOrderShipping({ date, status }: Props) {
     }
 
     useEffect(() => {
-        const statusInfo = statusMap[status.type] || {
+        const statusInfo = statusMap[status?.type] || {
             color: '#888888',
             name: 'Unknown Status',
             next: '',
@@ -87,9 +85,14 @@ export default function CardOrderShipping({ date, status }: Props) {
 
                 <div className="text-[#888888]">
                     Deliver in:
-                    <span className="ms-1 text-[#252525]">
-                        {format(new Date(timeStamp), 'eeee - dd / MM / yyyy')}
-                    </span>
+                    {status?.createAt && (
+                        <span className="ms-1 text-[#252525]">
+                            {format(
+                                new Date(status?.createAt),
+                                'eeee - dd / MM / yyyy'
+                            )}
+                        </span>
+                    )}
                 </div>
             </div>
 

@@ -1,33 +1,28 @@
 'use client'
-import React, {
-    createContext,
-    Dispatch,
-    SetStateAction,
-    useEffect,
-    useState,
-} from 'react'
-import CardOrder from '@/components/cards/orders'
-import { format } from 'date-fns'
-import { Link, useRouter } from '@/navigation'
-import useOrderDetails from '@/queries/order/useOrderDetails'
-import { ArrowLeft, More, ReceiptDiscount } from 'iconsax-react'
-import { useParams } from 'next/navigation'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import cancelOrder from '@/queries/order/cancelOrder'
-import { cn } from '@/lib/utils'
 import ButtonModal from '@/components/buttons/modal'
+import CardOrderOnDetails from '@/components/cards/CardOrder/CardOrderOnDetails'
 import Modal from '@/components/modals/modal'
 import ModalOrderReturn from '@/components/modals/order-return'
 import { CreateTicket } from '@/components/ticketing'
+import { cn } from '@/lib/utils'
+import { useRouter } from '@/navigation'
+import cancelOrder from '@/queries/order/cancelOrder'
+import useOrderDetails from '@/queries/order/useOrderDetails'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { format } from 'date-fns'
+import { More } from 'iconsax-react'
+import { useParams } from 'next/navigation'
+import { createContext, Dispatch, SetStateAction, useState } from 'react'
 
 import HelpCircle from '@/components/icons/helpCircle'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
 import { Button } from '@/components/ui/button'
 import { getOrderHistory } from '@/queries/order/getOrderHistory'
-import TrackingHistory from '../TrackingHistory'
 import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
-import OrderReceipt from '../OrderReceipt'
-import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import TrackingHistory from '../TrackingHistory'
+import ShowFieldValue from './ShowFieldValue'
+import CardOrderShipping from '../shipping'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -95,14 +90,19 @@ export default function OrderDetails() {
     return (
         <cardOrderContext.Provider value={valueContext}>
             <div className="flex w-full items-center justify-between border-b border-grayscale-100 pb-4">
-                <BackButtonMobile url="/dashboard/order/current" />
-
-                <span className="text-2xl font-bold">{` ${slug} Order`}</span>
-
-                <More className="rotate-90" />
+                <BackButtonMobile
+                    className="lg:hidden"
+                    url={`/dashboard/order/${slug}`}
+                />
+                <span className="flex flex-row items-center gap-2 text-2xl font-bold">
+                    {` ${slug} Order`}
+                </span>
+                <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
+                    <More className="rotate-90 text-gray-950" />
+                </Button>
             </div>
 
-            <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
+            {/* <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
                 <p>If you wish, you can pay online</p>
 
                 <button
@@ -111,10 +111,32 @@ export default function OrderDetails() {
                 >
                     Online Payment
                 </button>
+            </div> */}
+            <div className="flex w-full flex-row justify-between border-b border-grayscale-100 py-4">
+                <div className="flex items-center gap-6 text-lg font-medium text-[#888888]">
+                    <ShowFieldValue
+                        fieldTitle={'Date add:'}
+                        fieldValue={
+                            result?.createdAt &&
+                            format(
+                                new Date(result?.createdAt),
+                                'dd / MM / yyyy'
+                            )
+                        }
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Order code:"
+                        fieldValue={result?.orderCode}
+                    />
+                    <ShowFieldValue
+                        fieldTitle=" Total Order Price:"
+                        fieldValue={result?.cart?.invoice?.total}
+                    />
+                </div>
                 <CreateTicket
                     trigger={
                         <Button className="flex aspect-square h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:h-12 lg:w-12">
-                            <HelpCircle />
+                            <HelpCircle height={30} width={30} />
                         </Button>
                     }
                     refSubject={`create ticket for order: ${result?.orderCode}`}
@@ -122,66 +144,51 @@ export default function OrderDetails() {
                     refType={TicketTypeEnum.ORDER}
                 />
             </div>
-
-            <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
-                <div>
-                    <span>Date add: </span>
-                    <span className="text-[#252525]">
-                        {result?.createdAt &&
-                            format(
-                                new Date(result?.createdAt),
-                                'dd / MM / yyyy'
-                            )}
+            <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0">
+                <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
+                    <span className="py-3 text-base font-bold text-gray-950">
+                        Delivery Details
                     </span>
+                    <ShowFieldValue
+                        fieldTitle="Receiver delivery:"
+                        fieldValue={address?.name}
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Phone Number:"
+                        fieldValue={address?.phone}
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Address:"
+                        fieldValue={address?.postalAddress}
+                    />
                 </div>
 
-                <div>
-                    <span>Order code: </span>
-                    <span className="text-[#252525]">{result?.orderCode}</span>
+                <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
+                    <span className="py-3 text-base font-bold text-gray-950">
+                        Order Summary
+                    </span>
+                    <ShowFieldValue
+                        fieldTitle="Cost of Items"
+                        fieldValue={result?.cart?.invoice?.subTotal}
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Shipping Cost"
+                        fieldValue={result?.cart?.invoice?.shipmentAndHandling}
+                    />
+                    <ShowFieldValue
+                        fieldTitle={`Tax(${result?.cart?.invoice?.varPercent}%)`}
+                        fieldValue={result?.cart?.invoice?.vat}
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Order Total"
+                        fieldValue={result?.cart?.invoice?.total}
+                    />
                 </div>
             </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
-                <div>
-                    <span>Receiver delivery: </span>
-                    <span className="text-[#252525]">{address?.name}</span>
-                </div>
-
-                <div>
-                    <span>Location: </span>
-                    <span className="text-[#252525]">
-                        {address?.postalAddress}
-                    </span>
-                </div>
-
-                <div className="w-full">
-                    <span>Phone Number: </span>
-                    <span className="text-[#252525]"> {address?.phone}</span>
-                </div>
-            </div>
-
-            <div className="flex items-center gap-6 border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
-                <div>
-                    <span>Price: </span>
-                    <span className="text-[#252525]">
-                        ${result?.cart?.invoice?.totalPrice}
-                    </span>
-                </div>
-
-                <div>
-                    <span>Profit Purchase: </span>
-                    <span className="text-[#252525]">$35.94</span>
-                </div>
-
-                <div>
-                    <span>Shipping cost (based on weight and volume): </span>
-                    <span className="text-[#252525]">$20.00</span>
-                </div>
-            </div>
-
+            <CardOrderShipping status={status} />
             <div className="mt-6">
                 {/* @ts-ignore */}
-                <CardOrder
+                <CardOrderOnDetails
                     {...{
                         cart,
                         createdAt,

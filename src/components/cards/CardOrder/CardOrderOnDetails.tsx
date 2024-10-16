@@ -1,13 +1,13 @@
 'use client'
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
+import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
-import { Link, usePathname, useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
-import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
+import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
-import CardOrderItem from '../product-order'
-import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
+import CardOrderItemOnDetails from '../CardOrderItem/CardOrderItemOnDetails'
 
 export default function CardOrder({
     status,
@@ -42,13 +42,11 @@ export default function CardOrder({
             >
                 <HeaderOrderCard
                     {...{ createdAt, orderCode }}
-                    price={cart?.invoice?.totalPrice}
+                    price={cart?.invoice?.total}
                 />
 
                 <section className="hidden lg:visible">
-                    {status && (
-                        <CardOrderShipping status={status} date={deliveredAt} />
-                    )}
+                    {status && <CardOrderShipping status={status} />}
                 </section>
             </button>
 
@@ -77,7 +75,10 @@ export default function CardOrder({
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
-                        <CardOrderItem key={`order-list-${index}`} {...item} />
+                        <CardOrderItemOnDetails
+                            key={`order-list-${index}`}
+                            {...item}
+                        />
                     ))}
                 </div>
             </div>
