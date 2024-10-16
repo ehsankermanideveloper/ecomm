@@ -108,7 +108,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                <ActionButton className="hidden lg:inline-block" />
+                <ActionButton className="hidden lg:inline-block mb-4" />
             </div>
             <div className="sticky bottom-24 flex flex-row items-center justify-center gap-2 bg-white lg:hidden">
                 <Total

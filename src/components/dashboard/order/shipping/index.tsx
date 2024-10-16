@@ -5,10 +5,9 @@ import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import React, { useEffect, useState } from 'react'
 
-type Props = { date: string; status:ResultOrder['status'] }
+type Props = { status: ResultOrder['status'] }
 
-export default function CardOrderShipping({ date, status }: Props) {
-    const timeStamp = date ? Number(date) : 0
+export default function CardOrderShipping({ status }: Props) {
     const [color, setColor] = useState<string>()
     const [statusName, setStatusName] = useState<string>()
     const [nextStep, setNextStep] = useState<string>()
@@ -22,7 +21,6 @@ export default function CardOrderShipping({ date, status }: Props) {
     // REJECTED = 6,
     // SHIPPED = 7,
     // DELIVERED = 8,
-
 
     const statusMap = {
         1: {
@@ -62,7 +60,7 @@ export default function CardOrderShipping({ date, status }: Props) {
     }
 
     useEffect(() => {
-        const statusInfo = statusMap[status.type] || {
+        const statusInfo = statusMap[status?.type] || {
             color: '#888888',
             name: 'Unknown Status',
             next: '',
@@ -75,8 +73,8 @@ export default function CardOrderShipping({ date, status }: Props) {
     }, [status])
 
     return (
-        <div className="mt-5 flex items-end justify-between">
-            <div className="flex flex-col gap-1">
+        <div className="mt-5 grid grid-cols-12 w-full items-start justify-between">
+            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6 ">
                 <div className="flex items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
@@ -85,15 +83,20 @@ export default function CardOrderShipping({ date, status }: Props) {
                     </span>
                 </div>
 
-                <div className="text-[#888888]">
+                <div className="text-[#888888] flex flex-row items-start">
                     Deliver in:
-                    <span className="ms-1 text-[#252525]">
-                        {format(new Date(timeStamp), 'eeee - dd / MM / yyyy')}
-                    </span>
+                    {status?.createAt && (
+                        <span className="ms-1 text-[#252525]">
+                            {format(
+                                new Date(status?.createAt),
+                                'eeee - dd / MM / yyyy'
+                            )}
+                        </span>
+                    )}
                 </div>
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="col-span-12 flex w-full flex-col gap-1.5 rounded-md bg-blue-50 p-5 lg:col-span-6 lg:bg-white">
                 <div className="flex items-center text-xs font-semibold">
                     <span style={{ color }}>{statusName}</span>
                     {nextStep && (
@@ -107,8 +110,11 @@ export default function CardOrderShipping({ date, status }: Props) {
                         </>
                     )}
                 </div>
+
+                {/* <Progress value={33} /> */}
+
                 <ProgressBar
-                    width={379}
+                    width="100%"
                     height={8}
                     color={color}
                     percent={percent}

@@ -19,6 +19,9 @@ export type OrderItems = {
             optionId?: string
             value?: string
             type?: 'select' | 'color'
+            option?: {
+                name: string
+            }
             field?: {
                 name?: string
                 fieldName?: string
@@ -120,12 +123,23 @@ export type ResultOrder = {
     status?: {
         type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
         title?: string
+        createAt?: string
     }
     cart?: {
         id?: string
         scheduleDate?: string
         invoice?: {
-            totalPrice?: number
+            id: string
+            createdAt: string
+            updatedAt: string
+            deletedAt: null
+            total: number
+            subTotal: number
+            discount: number
+            varPercent: number
+            vat: number
+            shipmentAndHandling: number
+            cartId: string
         }
         address: AddressOrder
     }
@@ -149,8 +163,8 @@ export enum OrderStatusTypeEnum {
     SHIPPED = 7,
     DELIVERED = 8,
     RETURNED = 9,
-  }
-  
+}
+
 export type OrderCountResult = {
     count: string
     type: 1 | 2 | 3 | 4 | 5 | 7 | 8
@@ -220,5 +234,3 @@ export type ResultOrderDetails = {
         }
     }[]
 }
-
-
