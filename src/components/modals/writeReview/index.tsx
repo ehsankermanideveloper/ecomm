@@ -1,25 +1,23 @@
 'use client'
+import Authorization from '@/components/authorization'
+import Price from '@/components/prices/price'
+import useUrl from '@/hooks/useUrl'
+import useProductData from '@/queries/product/useProductData'
+import addReview from '@/queries/reviews/addReview'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Loader } from 'lucide-react'
+import Image from 'next/image'
+import { useSearchParams } from 'next/navigation'
 import { FormEvent, useState } from 'react'
 import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../../form'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import addReview from '@/queries/reviews/addReview'
 import { FileType } from '../../form/uploadImage/type'
 import Rating from '../../rating'
-import { useSearchParams } from 'next/navigation'
-import useUrl from '@/hooks/useUrl'
-import Price from '@/components/prices/price'
-import Image from 'next/image'
-import useProductData from '@/queries/product/useProductData'
-import Authorization from '@/components/authorization'
-import { useRouter } from 'next/navigation'
-import { Loader } from 'lucide-react'
 
 type Props = {
     productInstanceId?: string
 }
 
 export default function ModalWriteReview({ productInstanceId }: Props) {
-    const router = useRouter()
     const searchParams = useSearchParams()
     const field = searchParams.get('attributes[0][f]') || ''
     const value = searchParams.get('attributes[0][v]') || ''
@@ -176,7 +174,8 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                 <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
                     <button
                         type="submit"
-                        className="flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white"
+                        className={`flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white ${title?.length > 3 ? '' : 'opacity-30'}`}
+                        disabled={title?.length < 3}
                     >
                         {addReviewMutation.isPending ? (
                             <Loader />

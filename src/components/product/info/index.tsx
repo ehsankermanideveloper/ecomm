@@ -20,11 +20,6 @@ import ReviewCount from '../reviewCount'
 import FeatureInfoIsNotProduct from './isNotProduct'
 import FeatureInfoIsProduct from './isProduct'
 
-const breadcrumbData = [
-    { title: 'Sub page', url: '/category/saving-3/kkkk' },
-    { title: 'Sub page', url: '/product/saving-3/kkkk' },
-]
-
 export default function InformationProduct() {
     const { product, attributes, suggestedInstance } = useProductData()
     const dataReview = useReviewRating()
@@ -33,6 +28,13 @@ export default function InformationProduct() {
     const productInstanceId = suggestedInstance?.id
     const name = suggestedInstance?.store?.name
     const title = suggestedInstance?.title
+
+    const breadcrumbData = [
+        {
+            title: product?.category?.name ?? 'Category Name',
+            url: `/search/${product?.category?.slug}`,
+        },
+    ]
 
     return (
         <div className="relative flex flex-1 flex-col gap-3">

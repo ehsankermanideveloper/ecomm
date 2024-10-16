@@ -6,12 +6,22 @@ import { useAppSelector } from '@/redux/store'
 import { Heart, Home, ProfileCircle, SearchStatus } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
+import ButtonFavorite from '../buttons/favorite/index.jsx'
+import { useQuery } from '@tanstack/react-query'
+import getFavorite from '@/queries/wishlists/getFavorite'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
+
+    const { data: dataFav } = useQuery({
+        queryKey: ['get-favorite'],
+        queryFn: getFavorite,
+    })
+
+    console.log(dataFav)
 
     const [selected, setSelected] = useState('Home')
 
@@ -28,10 +38,17 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         },
         {
             icon: (
-                <Heart variant={selected === 'Favorite' ? 'Bold' : 'Outline'} />
+                <div className="relative">
+                    <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
+                        {dataFav?.result?.length ?? 0}
+                    </div>
+                    <Heart
+                        variant={selected === 'Favorite' ? 'Bold' : 'Outline'}
+                    />
+                </div>
             ),
-            title: 'Favorite',
-            url: '#',
+            title: 'Favorites',
+            url: '/dashboard/myList',
         },
         {
             icon: (

@@ -9,14 +9,16 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
     return (
         <div
             className={cn(
-                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-[#4b737e] opacity-30',
+                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-[#4b737e]',
                 className
             )}
         >
-            <Link href={'/'}>Home page</Link>
+            <Link href={'/'} className="underline-offset-4 hover:underline">
+                Home page
+            </Link>
 
-            {data.map((item, index) => (
-                <Fragment key={item.url}>
+            {data?.map((item, index) => (
+                <Fragment key={item?.url}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="16"
@@ -31,11 +33,23 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                             strokeLinejoin="round"
                         />
                     </svg>
-                    {isLast(index) ? (
+                    {/* {isLast(index) ? (
                         <span className="text-[#070707]">{item.title}</span>
                     ) : (
-                        <Link href={item.url}>{item.title}</Link>
-                    )}
+                        <Link
+                            href={item.url}
+                            className="underline-offset-4 hover:underline"
+                        >
+                            {item.title}
+                        </Link>
+                    )} */}
+
+                    <Link
+                        href={item?.url}
+                        className="underline-offset-4 hover:underline"
+                    >
+                        {item?.title}
+                    </Link>
                 </Fragment>
             ))}
         </div>

@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import type { FC, ReactNode } from 'react'
 import CreateTicketForm from './CreateTicketForm'
+import Authorization from '@/components/authorization'
 
 interface indexProps {
     handleClose?: () => void
@@ -25,13 +26,15 @@ const CreateTicket: FC<indexProps> = ({
 }) => {
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
-            <CreateTicketForm
-                title={title}
-                refSubject={refSubject}
-                handleClose={handleClose}
-                refId={refId}
-                refType={refType}
-            />
+            <Authorization>
+                <CreateTicketForm
+                    title={title}
+                    refSubject={refSubject}
+                    handleClose={handleClose}
+                    refId={refId}
+                    refType={refType}
+                />
+            </Authorization>
         )
     }
 

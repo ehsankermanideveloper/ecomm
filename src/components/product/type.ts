@@ -57,6 +57,7 @@ export type ProductProps = {
     category: {
         slug: string
         description: string
+        name?: string
     }
     brand: {
         name: string
@@ -92,6 +93,9 @@ export type SuggestedInstanceProps = {
             fieldName: string
             affectPrice: boolean
         }
+        option: {
+            name: string
+        }
     }[]
     isInFavoriteWishlist: boolean
 }
@@ -99,7 +103,11 @@ export type SuggestedInstanceProps = {
 export type AttributesProps = {
     fieldId: string
     optionId: string[]
-    value: string[]
+    value: {
+        optionId: string
+        value: string
+        name: string
+    }[]
     field: {
         type: 'color' | 'select'
         name: string

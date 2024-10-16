@@ -4,18 +4,13 @@ import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
+import { AttributesProps } from '../../type'
 
-type Props = {
-    fieldId?: string
-    optionId?: string[]
-    value?: string[]
-    field?: {
-        name: string
-        fieldName: string
-    }
-}
-
-export default function FeatureSelect({ value, field, fieldId }: Props) {
+export default function FeatureSelect({
+    value,
+    field,
+    fieldId,
+}: AttributesProps) {
     const router = useRouter()
     const url = useUrl()
 
@@ -30,18 +25,18 @@ export default function FeatureSelect({ value, field, fieldId }: Props) {
     const fieldValue = searchParams.get('attributes[0][v]') || ''
 
     const selectedIndex = useMemo(() => {
-        return value?.findIndex((item) => item === fieldValue)
+        return value?.findIndex((item) => item.value === fieldValue)
     }, [value, fieldValue])
 
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
-            ? value?.[selectedIndex]
-            : fieldSuggest.value
+            ? value?.[selectedIndex].name
+            : fieldSuggest?.option?.name
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
         const params = new URLSearchParams(searchParams.toString())
-        params.set('attributes[0][f]', field.fieldName)
+        params.set('attributes[0][f]', field?.fieldName)
         params.set('attributes[0][v]', selectedItem)
         return `${url}?${params.toString()}`
     }
@@ -68,17 +63,16 @@ export default function FeatureSelect({ value, field, fieldId }: Props) {
 
             <div className="scroll-0 flex gap-3 overflow-x-auto px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                 {value?.map((item) => {
-                    const isSelected =
-                        item === fieldValue || item === selectedValue
+                    const isSelected = item.value === fieldSuggest.value
                     return (
                         <button
-                            aria-label={item}
-                            key={`product-size-${item}`}
+                            aria-label={item.value}
+                            key={`product-size-${item.value}`}
                             className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white shadow' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
-                            onClick={() => handleClick(item)}
+                            onClick={() => handleClick(item.value)}
                             aria-pressed={isSelected}
                         >
-                            {item}
+                            {item.value}
                         </button>
                     )
                 })}

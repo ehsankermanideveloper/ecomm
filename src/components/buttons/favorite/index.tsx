@@ -10,10 +10,8 @@ import { Heart, Trash } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 
 import { usePathname, useRouter } from '@/navigation'
+import Cookies from 'js-cookie'
 import { ButtonFavoriteProps } from './type'
-import { useAppSelector } from '@/redux/store'
-import { selectAuth } from '@/redux/auth/authSlice'
-// Ensure the import is correct
 
 export default function ButtonFavorite({
     place,
@@ -27,8 +25,6 @@ export default function ButtonFavorite({
     const router = useRouter()
     const pathname = usePathname()
     const queryClient = useQueryClient()
-    const userData = useAppSelector(selectAuth)
-    const user = userData?.user
     const [status, setStatus] = useState(false)
 
     // Make sure you are getting the user from the state
@@ -66,11 +62,10 @@ export default function ButtonFavorite({
     })
 
     const handleFavoriteClick = () => {
-        if (!user) {
+        const accessToken = Cookies.get('accessToken')
+        if (!accessToken) {
             router.push(`/auth?backUrl=${pathname}`)
-            return
         }
-
         if (status) {
             deleteFav.mutate()
         } else {
