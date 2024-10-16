@@ -23,11 +23,6 @@ import FeatureSelect from '../../features/select'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
 
-const breadcrumbData = [
-    { title: 'Sub page', url: '/category/saving-3/kkkk' },
-    { title: 'Sub page', url: '/product/saving-3/kkkk' },
-]
-
 const dataAllReviews = [
     {
         name: 'Darcy',
@@ -125,6 +120,13 @@ export default function ProductPageMobile() {
             setRelatedProduct(data?.result)
         }
     }, [data])
+
+    const breadcrumbData = [
+        {
+            title: product?.category?.name ?? 'Category Name',
+            url: `/search/${product?.category?.slug}`,
+        },
+    ]
 
     return (
         <>
@@ -258,7 +260,7 @@ export default function ProductPageMobile() {
                     <p className="text-lg font-bold">Most relative Comments</p>
                     <Link
                         href={'/reviews/ddd'}
-                        className="underline underline-offset-1"
+                        className="pointer-events-none underline underline-offset-1 opacity-30"
                     >
                         See More
                     </Link>
@@ -281,8 +283,8 @@ export default function ProductPageMobile() {
                 >
                     <Price
                         currency="$"
-                        price="36.00"
-                        discount={30}
+                        price={String(instance?.price)}
+                        // discount={30}
                         className="max-w-32 flex-wrap"
                     />
 

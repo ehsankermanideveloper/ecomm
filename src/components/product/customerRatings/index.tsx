@@ -62,12 +62,14 @@ export default function CustomerRatings({ productInstanceId }: any) {
                             className="max-w-2xl p-0 lg:h-[90vh]"
                         />
 
-                        <button
-                            className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
-                            onClick={handleViewAll}
-                        >
-                            View all reviews
-                        </button>
+                        {false && (
+                            <button
+                                className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
+                                onClick={handleViewAll}
+                            >
+                                View all reviews
+                            </button>
+                        )}
                     </div>
                 </div>
 

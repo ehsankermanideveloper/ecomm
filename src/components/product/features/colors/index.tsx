@@ -1,10 +1,11 @@
 'use client'
 
-import { useMemo } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
 import { GetColorName } from 'hex-color-to-color-name'
+import { useSearchParams } from 'next/navigation'
+import { useMemo } from 'react'
+import { AttributesProps } from '../../type'
 
 type Props = {
     fieldId: string
@@ -16,7 +17,11 @@ type Props = {
     }
 }
 
-export default function FeatureColors({ value, field, fieldId }: Props) {
+export default function FeatureColors({
+    value,
+    field,
+    fieldId,
+}: AttributesProps) {
     const searchParams = useSearchParams()
     const url = useUrl()
 
@@ -29,13 +34,13 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
     const fieldValue = searchParams.get('attributes[0][v]') || ''
 
     const selectedIndex = useMemo(() => {
-        return value?.findIndex((item) => item === fieldValue)
+        return value?.findIndex((item) => item.value === fieldValue)
     }, [value, fieldValue])
 
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
-            ? value?.[selectedIndex]
-            : fieldSuggest.value
+            ? value?.[selectedIndex]?.name
+            : fieldSuggest?.option?.name
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
@@ -51,39 +56,39 @@ export default function FeatureColors({ value, field, fieldId }: Props) {
             window.history.pushState(null, '', newURL)
     }
 
-    if (!value || value.length === 0 || !field?.name) {
+    if (!value || value?.length === 0 || !field?.name) {
         return null
     }
 
     return (
         <div className="mt-6 px-4">
             <div className="flex items-center gap-1 text-lg text-black">
-                <span className="font-bold">{field.name}:</span>
+                <span className="font-bold">{field?.name}:</span>
 
                 <span className="inline-block min-w-10 font-normal capitalize">
-                    {GetColorName(selectedValue)}
+                    {selectedValue}
                 </span>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const isSelected = item === fieldSuggest.value
+                    const isSelected = item.value === fieldSuggest.value
                     return (
                         <button
-                            aria-label={item}
-                            key={`product-color-${item}`}
+                            aria-label={item.value}
+                            key={`product-color-${item.value}`}
                             className={`rounded-lg border-2 p-4 transition-colors duration-200 ${
                                 isSelected
                                     ? 'border-white bg-white shadow-lg-light'
                                     : 'border-[#CDCFD2] bg-[#F5F5F7]'
                             }`}
-                            onClick={() => handleClick(item)}
+                            onClick={() => handleClick(item.value)}
                             aria-pressed={isSelected}
                         >
                             <div
                                 className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"
                                 style={{
-                                    backgroundColor: item,
+                                    backgroundColor: item.value,
                                 }}
                             />
                         </button>
