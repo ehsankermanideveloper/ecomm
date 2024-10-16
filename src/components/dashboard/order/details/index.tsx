@@ -230,7 +230,9 @@ export default function OrderDetails() {
                     </div>
                 </div>
                 <div>
-                    <CardOrderShipping status={status} />
+                    <section className="lg:hidden">
+                        {status && <CardOrderShipping status={status} />}
+                    </section>
 
                     {/* @ts-ignore */}
                     <CardOrderOnDetails

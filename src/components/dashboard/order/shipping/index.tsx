@@ -73,8 +73,8 @@ export default function CardOrderShipping({ status }: Props) {
     }, [status])
 
     return (
-        <div className="mt-5 grid grid-cols-12 items-start justify-between lg:flex-row">
-            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6">
+        <div className="mt-5 grid grid-cols-12 w-full items-start justify-between">
+            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6 ">
                 <div className="flex items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
@@ -83,7 +83,7 @@ export default function CardOrderShipping({ status }: Props) {
                     </span>
                 </div>
 
-                <div className="text-[#888888]">
+                <div className="text-[#888888] flex flex-row items-start">
                     Deliver in:
                     {status?.createAt && (
                         <span className="ms-1 text-[#252525]">

@@ -37,7 +37,7 @@ export default function CardOrder({
             {/* header */}
             <button
                 type="button"
-                className="w-full"
+                className="w-full  "
                 onClick={() => orderCode && handleClick(orderCode)}
             >
                 <HeaderOrderCard
@@ -45,7 +45,7 @@ export default function CardOrder({
                     price={cart?.invoice?.total}
                 />
 
-                <section className="hidden lg:flex">
+                <section className="hidden lg:flex w-full">
                     {status && <CardOrderShipping status={status} />}
                 </section>
             </button>

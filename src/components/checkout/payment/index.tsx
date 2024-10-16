@@ -53,8 +53,8 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
                         partialAddInfo({ paymentMethodId })
                     }
                 />
-                <AddGiftCard />
-                <AddDiscount />
+                {/* <AddGiftCard />
+                <AddDiscount /> */}
             </div>
             <OrderSummary
                 url="#"

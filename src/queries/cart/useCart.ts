@@ -313,6 +313,7 @@ export const useCartActions = () => {
         onSuccess: async () => {
             // await newCartId()
             // await getData()
+            setLoading(false)
         },
         onError: (error: any) => {
             console.log(error.message)
