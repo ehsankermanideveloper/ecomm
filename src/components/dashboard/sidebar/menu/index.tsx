@@ -27,7 +27,7 @@ export default function SidebarMenu() {
                             <span className="me-auto">{name}</span>
 
                             {link == '/dashboard/notifications' && (
-                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-error-400 text-xs font-semibold text-white">
+                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-white text-xs font-semibold text-primary-500">
                                     {userData?.result?.notification?.count}
                                 </div>
                             )}
