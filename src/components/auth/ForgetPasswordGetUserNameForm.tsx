@@ -6,6 +6,7 @@ import { FormType } from '.'
 import useQueryParams from '@/hooks/useQueryParams'
 import { useMutation } from '@tanstack/react-query'
 import { checkUser, typeOfAction } from '@/queries/auth'
+import useLoading from '@/hooks/useLoading'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -25,10 +26,14 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         formState: { errors },
     } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
-
+    const { setLoading } = useLoading()
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: checkUser,
     })
+
+    useEffect(() => {
+        setLoading(isPending)
+    }, [isPending])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
