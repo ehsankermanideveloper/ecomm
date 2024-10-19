@@ -16,38 +16,43 @@ type Props = {
 }
 export default function Banner(props: Props) {
     return (
-        <div className={cn('relative block h-full flex-grow', props.className)}>
+        <Link
+            href={props?.url}
+            className={cn('relative block flex-grow', props?.className)}
+        >
             <img
-                src={props.image}
+                src={props?.image}
                 alt=""
-                className={cn('h-full w-full', props.classImage)}
+                className={cn('h-full w-full', props?.classImage)}
             />
 
-            <div
-                className={cn(
-                    'absolute inset-5 z-10 flex flex-col text-black lg:inset-x-10',
-                    props.classContent
-                )}
-            >
+            {false && (
                 <div
                     className={cn(
-                        `text-sm font-black leading-none lg:text-[2rem] lg:leading-tight`,
-                        props.classTitle
+                        'absolute inset-5 z-10 flex flex-col text-black lg:inset-x-10',
+                        props?.classContent
                     )}
                 >
-                    {props['title-content']}
-                </div>
+                    <div
+                        className={cn(
+                            `text-sm font-black leading-none lg:text-[2rem] lg:leading-tight`,
+                            props?.classTitle
+                        )}
+                    >
+                        {props['title-content']}
+                    </div>
 
-                <Link
-                    href={props.url}
-                    className={cn(
-                        'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
-                        props.classBtn
-                    )}
-                >
-                    {props['btn-content'] ?? 'Shop Now'}
-                </Link>
-            </div>
-        </div>
+                    <Link
+                        href={props?.url}
+                        className={cn(
+                            'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
+                            props?.classBtn
+                        )}
+                    >
+                        {props['btn-content'] ?? 'Shop Now'}
+                    </Link>
+                </div>
+            )}
+        </Link>
     )
 }

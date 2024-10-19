@@ -6,9 +6,10 @@ import ContainerPrimary from '@/components/containers/primary'
 
 import 'swiper/css/effect-fade'
 import data from './data'
-import Slide from './slide'
+// import Slide from './slide'
 import CarouselPagination from '../../carousels/carousel/Pagination'
 import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
+import { Link } from '@/navigation'
 
 export default function SliderLanding() {
     return (
@@ -26,9 +27,15 @@ export default function SliderLanding() {
                     clickable: true,
                 }}
             >
-                {data.map((item, index) => (
+                {data?.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
-                        <Slide {...item} key={`landing-slider-${index}`} />
+                        {/* <Slide {...item} /> */}
+                        <Link href={`/search/#`}>
+                            <img
+                                src="/images/banners/1.png"
+                                className="w-full"
+                            />
+                        </Link>
                     </SwiperSlide>
                 ))}
             </Swiper>
