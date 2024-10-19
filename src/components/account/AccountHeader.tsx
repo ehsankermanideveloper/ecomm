@@ -14,26 +14,19 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
+import { useLogout } from '@/hooks/useLogout'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
-    const router = useRouter()
     const dispatch = useAppDispatch()
     const { userData, refetchUserData } = useUserData()
     const user = userData
 
-    const queryClient = useQueryClient()
+    const { logout } = useLogout()
 
     const handleLogout = async () => {
-        await dispatch(logout())
-        refetchUserData()
-        queryClient.removeQueries({
-            queryKey: ['get-favorite'],
-            type: 'active',
-        })
-
-        router.push('/')
+        await logout()
     }
 
     useEffect(() => {

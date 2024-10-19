@@ -8,8 +8,8 @@ import ContainerPrimary from '../containers/primary'
 
 interface FooterLinksProps {}
 
-const usHelp = [
-    { name: 'Your Account', link: '#' },
+export const usHelp = [
+    { name: 'Your Account', link: '/dashboard/profile' },
     { name: 'Your Orders', link: '#' },
     { name: 'Shipping Rates & Policies', link: '#' },
     { name: 'Returns & Replacements', link: '#' },
@@ -17,7 +17,7 @@ const usHelp = [
     { name: 'E-Comme App Download', link: '#' },
 ]
 
-const gettingUs = [
+export const gettingUs = [
     { name: 'About E-Comme', link: '#' },
     { name: 'Blog', link: '#' },
     { name: 'Contact us', link: '#' },
@@ -33,6 +33,10 @@ const socialNetworks = [
     },
     { name: 'Telegram', link: 'https://t.me/bsla_technologies' },
 ]
+
+
+
+
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { result } = useWidgets()
