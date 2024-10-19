@@ -13,8 +13,10 @@ import {
 import { WishlistHeaderProps } from './type'
 import Cookies from 'js-cookie'
 import { useRouter } from '@/navigation'
+import { Response } from '@/queries/types'
+import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
-const WishlistHeader: FC<WishlistHeaderProps> = ({
+const WishlistHeader: FC<Response<FavoritesResultType[]>> = ({
     success,
     result,
     pagination,
