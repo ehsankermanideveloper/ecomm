@@ -4,7 +4,7 @@ import { Link } from '@/navigation'
 import { useUserData } from '@/queries/user/getUserData'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
 import type { FC } from 'react'
-import LogoWithText from '../logo/logoWithText'
+import LogoWithText from '../../logo/logoWithText'
 
 interface MobileMenuProps {}
 
@@ -14,10 +14,12 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const user = () => {
         return (
             <span className="flex flex-row justify-start gap-1">
+                <span className="truncate w-[10ch]">
+                    {showNameOfUser(userData) ?? (
+                        <Link href={'/auth'}>Sing in</Link>
+                    )}
+                </span>
                 <ProfileCircle className="h-6 w-6 text-gray-950" />
-                {showNameOfUser(userData) ?? (
-                    <Link href={'/auth'}>Sing in</Link>
-                )}
             </span>
         )
     }

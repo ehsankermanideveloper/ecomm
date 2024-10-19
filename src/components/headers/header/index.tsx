@@ -7,7 +7,7 @@ import { MegaMenu } from '@/components/megaMenu'
 import SearchInput from '@/components/SearchInput'
 import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import React from 'react'
-import MobileMenu from '@/components/MobileMenu/MobileMenu'
+import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 
 interface indexProps {
     mobile?: boolean
