@@ -5,8 +5,9 @@ import type { FC } from 'react'
 import HeadUp from './HeadUp'
 import { MegaMenu } from '@/components/megaMenu'
 import SearchInput from '@/components/SearchInput'
-import MobileMenu from '@/components/MobileMenu'
+import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import React from 'react'
+import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 
 interface indexProps {
     mobile?: boolean
@@ -36,10 +37,11 @@ const Header: FC<indexProps> = ({
                     mobile && 'flex lg:hidden'
                 )}
             >
+                {mobileMenu && <MobileMenu />}
                 <div className="w-full px-4 pt-2">
                     <SearchInput className="m-auto" />
                 </div>
-                {mobileMenu && <MobileMenu />}
+                {mobileMenu && <MobileFeaturedCategories />}
             </div>
         </>
     )
