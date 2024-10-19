@@ -70,6 +70,7 @@
 @layer base {
     html {
         /* @apply md:text-[0.83vw]; */
+        @apply scroll-smooth;
     }
     body {
         font-family: 'DM Sans', sans-serif;
