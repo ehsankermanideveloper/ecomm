@@ -58,7 +58,7 @@ export default function Modal2({
 
     if (isDesktop) {
         return (
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open} onOpenChange={setOpen} >
                 <DialogTrigger asChild>{trigger}</DialogTrigger>
                 <DialogContent
                     className={cn(
