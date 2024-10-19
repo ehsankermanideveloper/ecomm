@@ -4,39 +4,48 @@ import React from 'react'
 import ContainerPrimary from '../../containers/primary'
 import ButtonShop from '../../ui/button.shop'
 import Image from 'next/image'
+import { Link } from '@/navigation'
 
 export default function BannersBottom() {
     return (
         <ContainerPrimary className="mt-10">
-            <div
+            <Link
+                href={`/search/#`}
                 className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
-                    backgroundImage: `url(/images/landing/banner-9.png)`,
+                    backgroundImage: `url(/images/banners/9.png)`,
                     backgroundPositionX: '30%',
                     backgroundPositionY: 'center',
                 }}
             >
-                <div className="relative flex w-full flex-col gap-4 p-5 lg:flex-row lg:p-10">
-                    <div className="flex w-48 flex-col gap-3 lg:w-[26.25rem] lg:gap-5">
-                        <p className="text-base font-black leading-tight text-base-white lg:text-[2rem]">
-                            Revitalize Your Routine: MegaSkincare Sale
-                            Extravaganza
-                        </p>
-                        <ButtonShop
-                            url="/search/ec-1725092749566-Pen-&-Fountain-pen"
-                            className="text-base-white"
-                        />
-                        <p className="hidden text-base font-medium text-base-white lg:block">
-                            Radiant Savings Await! Elevate Your Skincare
-                            Routine. Exclusive Sale on Premium Products. Unlock
-                            Your Natural Glow Today!
-                        </p>
+                {false && (
+                    <div className="relative flex w-full flex-col gap-4 p-5 lg:flex-row lg:p-10">
+                        <div className="flex w-48 flex-col gap-3 lg:w-[26.25rem] lg:gap-5">
+                            <p className="text-base font-black leading-tight text-base-white lg:text-[2rem]">
+                                Revitalize Your Routine: MegaSkincare Sale
+                                Extravaganza
+                            </p>
+                            <ButtonShop
+                                url="/search/ec-1725092749566-Pen-&-Fountain-pen"
+                                className="text-base-white"
+                            />
+                            <p className="hidden text-base font-medium text-base-white lg:block">
+                                Radiant Savings Await! Elevate Your Skincare
+                                Routine. Exclusive Sale on Premium Products.
+                                Unlock Your Natural Glow Today!
+                            </p>
+                        </div>
+                        <div className="relative ms-auto h-auto w-36 lg:w-72">
+                            <Image
+                                width={200}
+                                height={200}
+                                src="/images/landing/banner-9-1.png"
+                                alt=""
+                            />
+                        </div>
                     </div>
-                    <div className="relative ms-auto h-auto w-36 lg:w-72">
-                        <Image width={200} height={200} src="/images/landing/banner-9-1.png" alt="" />
-                    </div>
-                </div>
-            </div>
+                )}
+            </Link>
         </ContainerPrimary>
     )
 }
