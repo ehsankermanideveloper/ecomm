@@ -30,7 +30,7 @@ export const menuData = [
     },
     {
         icon: <Notification size="1.5rem" variant="Outline" />,
-        name: 'Notifications',
+        name: 'Support & Messages',
         link: '/dashboard/notifications',
     },
     {

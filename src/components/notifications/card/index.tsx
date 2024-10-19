@@ -23,7 +23,7 @@ export default function NotificationCard(props: NotificationsType) {
                 queryClient.refetchQueries({ queryKey: ['userData'] })
                 queryClient.refetchQueries({ queryKey: ['notifications'] })
             } else {
-                toast.error('Your request failed.')
+                toast.error(res?.snackbar?.message)
             }
         })
     }
@@ -71,7 +71,7 @@ export default function NotificationCard(props: NotificationsType) {
                     query={`?notificationId=${props?.id}`}
                     className="mt-3 flex flex-col items-start gap-2"
                 >
-                    <p className="max-w-lg truncate text-sm text-grayscale-950">
+                    <p className="max-w-xs truncate text-sm text-grayscale-950 lg:max-w-lg">
                         {props?.content}
                     </p>
                     <p className="text-sm text-grayscale-600">
