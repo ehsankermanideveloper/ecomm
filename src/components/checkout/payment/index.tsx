@@ -31,7 +31,9 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
         await placeOrderAPI().then(async (placeOrderData) => {
             await getData()
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
-                push(`/checkout/gateway/${placeOrderData.data.clientSecret}/${placeOrderData?.data?.orderId}`)
+                push(
+                    `/checkout/gateway/${placeOrderData.data.clientSecret}/${placeOrderData?.data?.orderId}`
+                )
 
             if (placeOrderData?.type === TypeOfPlaceOrder.ON_DELIVERY) {
                 push(`/checkout/paymentStatus/${placeOrderData?.orderCode}`)
@@ -57,6 +59,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
                 <AddDiscount /> */}
             </div>
             <OrderSummary
+                disabledButton={cart.paymentMethodId === null}
                 url="#"
                 submit
                 className="mx-auto max-w-[26.875rem] lg:sticky lg:top-0"

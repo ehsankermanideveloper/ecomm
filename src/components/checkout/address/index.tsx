@@ -21,7 +21,6 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
     const { cart } = useSelector(selectCart)
 
     useEffect(() => {
-        console.log({cart})
         if (!cart?.id && cart?.cartItems?.length === 0) push('/cart')
     }, [cart])
 
@@ -40,6 +39,11 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                     <ShippingDetails />
                 </div>
                 <OrderSummary
+                    disabledButton={
+                        cart.address === null ||
+                        cart.shipmentMethodId === null ||
+                        cart.scheduleDate === null
+                    }
                     url={`/checkout/payment`}
                     className="relative mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
                 />
