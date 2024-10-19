@@ -1,9 +1,5 @@
 'use client'
-import ButtonAddToCart from '@/components/buttons/addToCart'
-import ButtonFavorite from '@/components/buttons/favorite'
-import CardProduct from '@/components/cards/product'
 import { Link } from '@/navigation'
-import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useEffect, useState } from 'react'
 import MyListCard from '../card'
@@ -32,12 +28,15 @@ export default function ListsDashboard() {
             </div>
 
             <div className="relative mt-7 grid grid-cols-3 gap-x-5 gap-y-8">
-                {result?.map(({ product, productInstance, id }) => (
-                    <MyListCard
-                        {...{ product, productInstance, id }}
-                        key={id}
-                    />
-                ))}
+                {result?.map(
+                    ({ product, productInstance, id }, index) =>
+                        index < 3 && (
+                            <MyListCard
+                                {...{ product, productInstance, id }}
+                                key={id}
+                            />
+                        )
+                )}
             </div>
         </div>
     )
