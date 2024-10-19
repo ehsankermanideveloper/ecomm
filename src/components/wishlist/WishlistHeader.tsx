@@ -13,8 +13,10 @@ import {
 import { WishlistHeaderProps } from './type'
 import Cookies from 'js-cookie'
 import { useRouter } from '@/navigation'
+import { Response } from '@/queries/types'
+import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
-const WishlistHeader: FC<WishlistHeaderProps> = ({
+const WishlistHeader: FC<Response<FavoritesResultType[]>> = ({
     success,
     result,
     pagination,
@@ -42,7 +44,7 @@ const WishlistHeader: FC<WishlistHeaderProps> = ({
                         </NavigationMenuTrigger>
 
                         <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
-                            <div className="w-[26.875rem]">
+                            <div className="max-h-[28rem] w-[26.875rem] overflow-y-auto">
                                 <div className="w-full p-4 pt-6 text-xl font-bold text-[#070707]">
                                     Favorites ({result?.length ?? 0})
                                 </div>

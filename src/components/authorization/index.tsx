@@ -15,7 +15,7 @@ export default function Authorization({ children }: AuthorizationProps) {
 
     useEffect(() => {
         if (!accessToken) {
-            router.push(`/auth?backUrl=${pathname}`)
+            router.replace(`/auth?backUrl=${pathname}`)
         }
     }, [accessToken, router])
 

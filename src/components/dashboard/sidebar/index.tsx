@@ -1,17 +1,14 @@
 'use client'
-import { Link } from '@/navigation'
-import { Sun1 } from 'iconsax-react'
-import EcommPlusLink from './ecommPlusLink'
+import Authorization from '@/components/authorization'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-
     return (
         <div className="rounded-2xl bg-white p-6">
             {/* user information */}
             <div className="flex flex-col gap-6">
-                <UserInfo  />
+                <UserInfo />
                 {/* <EcommPlusLink /> */}
             </div>
 

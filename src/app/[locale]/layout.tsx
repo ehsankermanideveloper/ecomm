@@ -53,7 +53,7 @@ export default async function LocaleLayout({
             <body className={clsx('flex h-full flex-col')}>
                 <NextIntlClientProvider messages={messages}>
                     <AppProviders>
-                    <SpinnerMainPage/>
+                        <SpinnerMainPage />
                         <MainLayout>{children}</MainLayout>
                     </AppProviders>
                 </NextIntlClientProvider>
