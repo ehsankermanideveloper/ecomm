@@ -7,14 +7,14 @@ interface LogoWithTextProps {}
 
 const LogoWithText: FC<LogoWithTextProps> = () => {
     return (
-        <Link href={'/'} className="flex min-w-fit flex-row gap-2">
-            <Image src={Logo} alt="" width={64} height={64} />
+        <Link href={'/'} className="flex min-w-fit w- flex-row gap-2">
+            <Image src={Logo} alt="" className='w-10 h-10 lg:w-16 lg:h-16'  width={64} height={64} />
             <div className="flex flex-col">
-                <span className="text-[2rem] font-light">
+                <span className="text-[0.8rem]  lg:text-[2rem] font-light">
                     <span className="font-black">E</span>
                     -Comm
                 </span>
-                <span className="text-xs font-normal tracking-[0.315rem] text-[#070707]">
+                <span className="text-[8px] text-xs font-normal tracking-[0.315rem] text-[#070707]">
                     Online Store
                 </span>
             </div>

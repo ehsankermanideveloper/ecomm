@@ -14,8 +14,8 @@ const MobileFeaturedCategories: FC<indexProps> = ({}) => {
                 <li className="font-bold">Home</li>
             </Link>
             <div className="h-4 w-[0.125rem] bg-[#070707]" />
-            {menuItems.map((item) => (
-                <Link key={item.name} href={`/search/${item?.slug}`}>
+            {menuItems?.map((item) => (
+                <Link key={item?.name} href={`/search/${item?.slug}`}>
                     <li className="w-max">{item?.name}</li>
                 </Link>
             ))}
