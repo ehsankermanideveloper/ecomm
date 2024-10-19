@@ -1,13 +1,12 @@
 'use client'
 import Image from 'next/image'
-import { Fragment, useEffect, type FC } from 'react'
+import { Fragment, type FC } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
-import { CartItem, getCartData, selectCart } from '@/redux/cart/cartSlice'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { CartItem } from '@/redux/cart/cartSlice'
 import { Trash } from 'iconsax-react'
 import ShowItemQuantity from './components/ShowItemQuantity'
 
@@ -20,14 +19,7 @@ const CartPage: FC<CartPageProps> = ({
     className,
     useActions = useCartActions,
 }) => {
-    const dispatch = useAppDispatch()
-    const cartData = useAppSelector(selectCart)
-    const cart = cartData?.cart
-    const { updateCartItemQuantity, deleteItemFromCart } = useActions()
-
-    // useEffect(() => {
-    //     dispatch(getCartData())
-    // }, [])
+    const { cart, updateCartItemQuantity, deleteItemFromCart } = useActions()
 
     const handleUpdateQuantity = ({
         itemId,
@@ -115,7 +107,7 @@ const CartPage: FC<CartPageProps> = ({
 
     return (
         <div className={cn('flex w-full flex-col gap-4', className)}>
-            {cart?.cartItems?.map(renderProductItem)}
+            {cart?.result?.cartItems?.map(renderProductItem)}
         </div>
     )
 }

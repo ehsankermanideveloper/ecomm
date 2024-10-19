@@ -5,6 +5,8 @@ import { useParams, usePathname } from 'next/navigation'
 import { useMemo } from 'react'
 import Search from '../search'
 import { Link } from '@/navigation'
+import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
+import SearchButtonMobile from '@/components/mobileLayout/SearchButtonMobile'
 
 export default function OrderHeader() {
     const pathname = usePathname()
@@ -18,21 +20,25 @@ export default function OrderHeader() {
                 name: 'Current Order',
                 link: '/dashboard/order/current',
                 count: current,
+                key: 'current',
             },
             {
                 name: 'Delivered',
                 link: '/dashboard/order/delivered',
                 count: delivered,
+                key: 'delivered',
             },
             {
                 name: 'Canceled',
                 link: '/dashboard/order/canceled',
                 count: canceled,
+                key: 'canceled',
             },
             {
                 name: 'Returned',
                 link: '/dashboard/order/returned',
                 count: returned,
+                key: 'returned',
             },
         ],
         [current, delivered, canceled, returned]
@@ -41,15 +47,21 @@ export default function OrderHeader() {
     return (
         !pathname.includes(`/dashboard/order/${slug}/details`) && (
             <>
-                <div className="flex w-full items-center justify-between">
-                    <span className="text-2xl font-semibold text-[#252525]">
+                <div className="flex w-full items-center justify-between lg:hidden">
+                    <BackButtonMobile url="/dashboard/" />
+                    <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
                         Order History
                     </span>
-                    <Search />
+                    <SearchButtonMobile url="/search" />
+                </div>
+                <div className="hidden w-full items-center justify-between lg:flex">
+                    <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
+                        Order History
+                    </span>
                 </div>
 
                 <nav
-                    className="mt-6 flex gap-8 border-b border-[#E7E7E7]"
+                    className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]"
                     aria-label="Order Tabs"
                 >
                     {tabs
@@ -59,13 +71,10 @@ export default function OrderHeader() {
                                 key={`tab-${tab.name}`}
                                 href={tab.link}
                                 className={cn(
-                                    '-mb-[0.0625rem] flex items-center gap-3 border-b-2 pb-2.5 text-lg font-medium capitalize duration-200',
-                                    {
-                                        'border-[#4A8CE7] text-[#4A8CE7]':
-                                            pathname === tab.link,
-                                        'border-transparent text-[#B0B0B0]':
-                                            pathname !== tab.link,
-                                    }
+                                    '-mb-[0.0625rem] flex items-center gap-3 border-b-2 border-transparent pb-2.5 text-xs font-medium capitalize text-[#B0B0B0] duration-200 lg:text-lg',
+
+                                    slug === tab.key &&
+                                        'border-[#4A8CE7] text-[#4A8CE7]'
                                 )}
                                 aria-current={
                                     pathname === tab.link ? 'page' : undefined
@@ -74,13 +83,10 @@ export default function OrderHeader() {
                                 {tab.name}
                                 <div
                                     className={cn(
-                                        'flex aspect-square w-5 items-center justify-center rounded-full text-xs',
-                                        {
-                                            'bg-[#4A8CE7] text-white':
-                                                pathname === tab.link,
-                                            'bg-[#B0B0B0] text-white':
-                                                pathname !== tab.link,
-                                        }
+                                        'flex aspect-square w-5 items-center justify-center rounded-full bg-[#B0B0B0] text-xs text-white',
+
+                                        slug === tab.key &&
+                                            'bg-[#4A8CE7] text-white'
                                     )}
                                 >
                                     {tab.count}

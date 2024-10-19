@@ -11,12 +11,14 @@ interface OrderSummaryProps {
     className?: string
     url: string
     submit?: boolean
+    disabledButton?: boolean
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
     className,
     url,
     submit = false,
+    disabledButton = false,
 }) => {
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
@@ -52,9 +54,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     )
     const ActionButton = ({ className }: { className?: string }) =>
         submit ? (
-            <button
+            <Button
                 type="submit"
-                disabled={cart?.cartItems?.length === 0}
+                disabled={disabledButton || cart?.cartItems?.length === 0}
                 className={cn(
                     'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg',
                     className
@@ -62,17 +64,17 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             >
                 <span className="mx-1 hidden lg:inline">Continue to </span>
                 Checkout
-            </button>
+            </Button>
         ) : (
-            <Link href={url} className={cn('w-full h-12 ', className)}>
-                <button
+            <Link href={disabledButton||cart?.cartItems?.length === 0?"#":url} className={cn('h-12 w-full', className)}>
+                <Button
                     type="button"
-                    disabled={cart?.cartItems?.length === 0}
-                    className="float-right h-full w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    disabled={disabledButton||cart?.cartItems?.length === 0}
+                    className="float-right h-full w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >
                     <span className="mx-1 hidden lg:inline">Continue to </span>
                     Checkout
-                </button>
+                </Button>
             </Link>
         )
     return (
@@ -108,7 +110,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                <ActionButton className="hidden lg:inline-block" />
+                <ActionButton className="mb-4 hidden lg:inline-block" />
             </div>
             <div className="sticky bottom-24 flex flex-row items-center justify-center gap-2 bg-white lg:hidden">
                 <Total

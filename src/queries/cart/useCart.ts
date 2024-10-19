@@ -13,6 +13,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
 import { useEffect } from 'react'
+import { error } from 'console'
 
 export interface CartItem {
     qty: number
@@ -103,13 +104,18 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
-    }).then(async (data) => {
-        if (data.status == 400) {
-            await newCartId()
-            console.log({ data })
-        }
-        return data
     })
+        .then(async (data) => {
+            if (data.status == 400 || data.status == 404) {
+                await newCartId()
+                console.log({ data })
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
 
     return response.json()
 }
@@ -313,6 +319,7 @@ export const useCartActions = () => {
         onSuccess: async () => {
             // await newCartId()
             // await getData()
+            setLoading(false)
         },
         onError: (error: any) => {
             console.log(error.message)
