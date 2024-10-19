@@ -9,7 +9,11 @@ export default function DashboardLists() {
 
     return (
         <div className="flex h-full flex-col rounded-2xl bg-white px-6 py-7">
-            <HeaderMobile title="My Lists" className="mb-8 lg:hidden" />
+            <HeaderMobile
+                title="My Lists"
+                className="mb-8 lg:hidden"
+                backLink="/dashboard"
+            />
 
             <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">
                 <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
@@ -32,7 +36,7 @@ export default function DashboardLists() {
             )}
 
             {data?.result?.length && (
-                <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                     {data?.result?.map(({ id, product, productInstance }) => (
                         <MyListCard
                             {...{ id, product, productInstance }}
