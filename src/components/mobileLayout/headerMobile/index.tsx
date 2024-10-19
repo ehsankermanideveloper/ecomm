@@ -19,7 +19,7 @@ export default function HeaderMobile({
     return (
         <div
             className={cn(
-                'sticky top-0 z-50 flex w-full items-center justify-between bg-white py-5 pb-4',
+                'sticky top-0 z-50 flex w-full items-center justify-between bg-white px-4 py-5',
                 className
             )}
         >

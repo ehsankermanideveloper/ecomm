@@ -87,7 +87,11 @@ export default function Modal2({
                 )}
             >
                 <DrawerHeader className="flex flex-row justify-between text-left">
-                    <Button variant="ghost" onClick={handleClose}>
+                    <Button
+                        variant="ghost"
+                        onClick={handleClose}
+                        className="hidden"
+                    >
                         <ArrowLeft />
                     </Button>
                     <DrawerTitle className="text-2xl font-bold text-black">
