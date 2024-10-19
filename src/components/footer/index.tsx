@@ -2,12 +2,11 @@
 import { type FC } from 'react'
 import CopyRight from './copyRight'
 
-import DownloadSection from './downloadSection'
-import FeedbackSection from './feedbackSection'
-import FooterLinks from './FooterLinks'
-import MobileNavigation from './MobileNavigation'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
+import DownloadSection from './downloadSection'
+import FooterLinks from './FooterLinks'
+import MobileNavigation from './MobileNavigation'
 
 interface indexProps {}
 

@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 import { usePathname, useRouter } from '@/navigation'
 import Cookies from 'js-cookie'
 import { ButtonFavoriteProps } from './type'
+import { Loader2 } from 'lucide-react'
 
 export default function ButtonFavorite({
     place,
@@ -26,8 +27,6 @@ export default function ButtonFavorite({
     const pathname = usePathname()
     const queryClient = useQueryClient()
     const [status, setStatus] = useState(false)
-
-    // Make sure you are getting the user from the state
 
     const { data: dataFav } = useQuery({
         queryKey: ['get-favorite'],
@@ -57,7 +56,7 @@ export default function ButtonFavorite({
 
     const deleteFav = useMutation({
         mutationKey: ['delete-favorite', productInstanceId],
-        mutationFn: () => deleteFavorite(productId, productInstanceSlug),
+        mutationFn: () => deleteFavorite(productInstanceId),
         onSuccess: () => handleMutationSuccess(false),
     })
 
@@ -113,7 +112,11 @@ export default function ButtonFavorite({
                         deleteFav.mutate()
                     }}
                 >
-                    <Trash variant="Outline" size="1.5rem" />
+                    {deleteFav?.isPending ? (
+                        <Loader2 className="animate-spin" />
+                    ) : (
+                        <Trash variant="Outline" size="1.5rem" />
+                    )}
                 </button>
             )}
         </>

@@ -1,0 +1,50 @@
+'use client'
+import MyListCard from '@/components/dashboard/lists/card'
+import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import useFavorites from '@/queries/wishlists/useFavorites'
+import React from 'react'
+
+export default function DashboardLists() {
+    const { data } = useFavorites()
+
+    return (
+        <div className="flex h-full flex-col rounded-2xl bg-white px-6 py-7">
+            <HeaderMobile
+                title="My Lists"
+                className="mb-8 lg:hidden"
+                backLink="/dashboard"
+            />
+
+            <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">
+                <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
+                    <button className="flex items-center gap-2.5 capitalize text-primary-500">
+                        favorite list
+                        <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
+                            {data?.result?.length}
+                        </div>
+                    </button>
+                </li>
+            </ul>
+
+            {!data?.result?.length && (
+                <div className="flex h-[60vh] flex-col items-center justify-center">
+                    <img src="/images/dashboard/no-mylist.svg" />
+                    <p className="mt-10 text-2xl font-medium">
+                        Your Wishlist is Empty.
+                    </p>
+                </div>
+            )}
+
+            {data?.result?.length && (
+                <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+                    {data?.result?.map(({ id, product, productInstance }) => (
+                        <MyListCard
+                            {...{ id, product, productInstance }}
+                            key={id}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    )
+}

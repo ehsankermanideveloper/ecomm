@@ -1,8 +1,8 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-export default async (productId: string, productInstanceSlug?: string) => {
+export default async (productInstanceId: string) => {
     return await fetchWithAuth(
-        `/wishlists/items/${productId}/${productInstanceSlug}`,
+        `/wishlists/items/by-instance/${productInstanceId}`,
         {
             method: 'DELETE',
             headers: {

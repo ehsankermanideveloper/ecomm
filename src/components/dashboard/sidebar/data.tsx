@@ -38,11 +38,11 @@ export const menuData = [
         name: 'Tickets',
         link: '/dashboard/tickets',
     },
-    // {
-    //     icon: <Heart size="1.5rem" variant="Outline" />,
-    //     name: 'My Lists',
-    //     link: '/dashboard/lists',
-    // },
+    {
+        icon: <Heart size="1.5rem" variant="Outline" />,
+        name: 'My List',
+        link: '/dashboard/myList',
+    },
     // {
     //     icon: <Message2 size="1.5rem" variant="Outline" />,
     //     name: 'Write & Reviews',

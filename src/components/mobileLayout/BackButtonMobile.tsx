@@ -14,21 +14,15 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
         return (
             <Link
                 href={url}
-                className={cn(
-                    'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm',
-                    className
-                )}
+                className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
             >
                 <ArrowLeft className="text-2xl" color="#2F3237" />
             </Link>
         )
     return (
         <button
-            className={cn(
-                'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm',
-                className
-            )}
-            onClick={router.back}
+            className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
+            onClick={() => router.back()}
         >
             <ArrowLeft className="text-2xl" color="#2F3237" />
         </button>

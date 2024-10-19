@@ -1,17 +1,12 @@
 'use client'
-import {
-    Bag2,
-    ClipboardText,
-    MagicStar,
-    Medal,
-    Messages2,
-    Notification,
-    ProfileCircle,
-    TaskSquare,
-} from 'iconsax-react'
+import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 
+import { Link, useRouter } from '@/navigation'
+import { useUserData } from '@/queries/user/getUserData'
+import { getUser, logout } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
+import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, type FC } from 'react'
-import { Badge } from '../ui/badge'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -19,15 +14,11 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
-import { Link } from '@/navigation'
-import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { logout, selectAuth, getUser } from '@/redux/auth/authSlice'
-import { useQueryClient } from '@tanstack/react-query'
-import { useUserData } from '@/queries/user/getUserData'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
+    const router = useRouter()
     const dispatch = useAppDispatch()
     const { userData, refetchUserData } = useUserData()
     const user = userData
@@ -41,6 +32,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             queryKey: ['get-favorite'],
             type: 'active',
         })
+
+        router.push('/')
     }
 
     useEffect(() => {
@@ -87,8 +80,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </span>
 
                                         <span className="text-sm font-semibold text-[#070707]">
-                                            {user?.email ??
-                                                user?.phone}
+                                            {user?.email ?? user?.phone}
                                         </span>
                                     </div>
                                 </div>
@@ -200,6 +192,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </Link>
                                 </ul>
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
+
                                 <div className="flex w-full cursor-pointer flex-row items-center justify-between px-[1rem] py-[0.5625rem]">
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <svg
