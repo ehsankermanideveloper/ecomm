@@ -69,7 +69,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                     }
                     modalName="New Address"
                     component={NewAddress}
-                    className="max-w-2xl"
+                    className="max-w-2xl top-0 lg:top-[50%]"
                 />
             </div>
             <span className="mt-1 text-lg font-medium text-[#3e5f66]">

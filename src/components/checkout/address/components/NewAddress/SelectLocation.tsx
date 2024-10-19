@@ -6,6 +6,8 @@ import SelectLocationMap from '@/components/map/SelectLocationMap'
 import { Button } from '@/components/ui/button'
 import { Location, useAddresses } from '@/queries/addresses/addresses'
 import SearchBox from './SearchBox'
+import Loading from '@/components/loading/Loading'
+import useLoading from '@/hooks/useLoading'
 
 interface SelectLocationProps {
     onSelectLocation?: ({
@@ -19,12 +21,17 @@ interface SelectLocationProps {
 
 const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
     const [location, setLocation] = useState<Location>()
+    const {setLoading}=useLoading()
     const { getAddressWithLocation } = useAddresses()
     const handleContinue = async () => {
         if (location) {
             getAddressWithLocation.mutate(location)
         }
     }
+
+useEffect(()=>{
+    setLoading(getAddressWithLocation.isPending)
+},[getAddressWithLocation?.isPending])
 
     useEffect(() => {
         if (onSelectLocation && getAddressWithLocation?.isSuccess && location)
@@ -54,6 +61,7 @@ const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
             </div>
             <div className="absolute bottom-10 flex w-full flex-row justify-center px-10">
                 <Button
+                    disabled={getAddressWithLocation?.isPending}
                     onClick={handleContinue}
                     className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >

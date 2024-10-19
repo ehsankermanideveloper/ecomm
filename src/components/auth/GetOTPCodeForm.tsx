@@ -24,7 +24,7 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
-    const {  refetchUserData } = useUserData()
+    const { refetchUserData } = useUserData()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
@@ -54,7 +54,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        setLoading(true)
         mutate({
             code: data.code,
             emailOrPhoneNumber: param('emailOrPhoneNumber'),
@@ -93,9 +92,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             ])
         } else if (isError && error.message) {
             setError('code', { message: error.message, type: 'manual' })
-            setLoading(false)
         }
-    }, [isSuccess, isError, data])
+
+        setLoading(isPending)
+    }, [isSuccess, isError, data, isPending])
 
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
