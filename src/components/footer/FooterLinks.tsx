@@ -10,18 +10,17 @@ interface FooterLinksProps {}
 
 export const usHelp = [
     { name: 'Your Account', link: '/dashboard/profile' },
-    { name: 'Your Orders', link: '#' },
-    { name: 'Shipping Rates & Policies', link: '#' },
-    { name: 'Returns & Replacements', link: '#' },
-    { name: 'Help', link: '#' },
-    { name: 'E-Comme App Download', link: '#' },
+    { name: 'Your Orders', link: '/dashboard/order/current' },
+    // { name: 'Shipping Rates & Policies', link: '#' },
+    // { name: 'Returns & Replacements', link: '#' },
+    { name: 'Help', link: '/faq' },
 ]
 
 export const gettingUs = [
-    { name: 'About E-Comme', link: '#' },
-    { name: 'Blog', link: '#' },
-    { name: 'Contact us', link: '#' },
-    { name: 'Seller Center', link: '#' },
+    { name: 'About E-Comme', link: '/about-us' },
+    // { name: 'Blog', link: '/blog' },
+    { name: 'Contact us', link: '/contact-us' },
+    { name: 'Seller Center', link: 'https://ecomm-dev-seller.liara.run' },
 ]
 
 const socialNetworks = [
@@ -33,10 +32,6 @@ const socialNetworks = [
     },
     { name: 'Telegram', link: 'https://t.me/bsla_technologies' },
 ]
-
-
-
-
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { result } = useWidgets()
@@ -65,12 +60,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </span>
                         {usHelp?.map((item, index) => (
                             <li key={`upHelp-item-${index}`}>
-                                <Link
-                                    href={item?.link}
-                                    className="pointer-events-none opacity-30"
-                                >
-                                    {item?.name}
-                                </Link>
+                                <Link href={item?.link}>{item?.name}</Link>
                             </li>
                         ))}
                     </ul>
@@ -81,12 +71,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </span>
                         {gettingUs?.map((item, index) => (
                             <li key={`gettingUs-item-${index}`}>
-                                <Link
-                                    href={item?.link}
-                                    className="pointer-events-none opacity-30"
-                                >
-                                    {item?.name}
-                                </Link>
+                                <Link href={item?.link}>{item?.name}</Link>
                             </li>
                         ))}
                     </ul>
