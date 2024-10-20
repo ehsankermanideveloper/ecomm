@@ -1,6 +1,6 @@
 import { Children } from '@/_types'
 import React from 'react'
-import { Navigation } from 'swiper/modules'
+import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import Title from './Title'
@@ -26,11 +26,16 @@ export default function Carousel(props: Props) {
             {title && <Title {...{ title, url, subTitle }} />}
 
             <Swiper
-                modules={[Navigation]}
+                modules={[Navigation, Autoplay]}
                 breakpoints={responsive}
                 navigation={{
                     nextEl: `#${nextID}`,
                     prevEl: `#${prevID}`,
+                }}
+                loop={true}
+                autoplay={{
+                    delay: 2500,
+                    disableOnInteraction: false,
                 }}
                 onSlideChange={onSlideChange}
             >
