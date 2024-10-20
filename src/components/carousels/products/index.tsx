@@ -56,6 +56,14 @@ export default function CarouselProducts({
                         slidesPerView: 1.8,
                         spaceBetween: 12,
                     },
+                    768: {
+                        slidesPerView: 2.8,
+                        spaceBetween: 12,
+                    },
+                    992: {
+                        slidesPerView: 3.5,
+                        spaceBetween: 16,
+                    },
                     1024: {
                         slidesPerView: 4.5,
                         spaceBetween: 30,
