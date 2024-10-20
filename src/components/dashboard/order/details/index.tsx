@@ -117,7 +117,7 @@ export default function OrderDetails() {
                     url={`/dashboard/order/${slug}`}
                 />
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
-                    {` ${toCamelCaseCase(slug as string)} Order`}
+                    {slug?` ${toCamelCaseCase(slug as string)} Order`:'Order details'}
                 </span>
 
                 <CreateTicket
