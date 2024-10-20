@@ -36,8 +36,8 @@ export default async function IndexPage() {
 
             {mostPopularProductsWidget && (
                 <CarouselProducts
-                    title={mostPopularProductsWidget.title}
-                    data={mostPopularProductsWidget.data}
+                    title={mostPopularProductsWidget?.title}
+                    data={mostPopularProductsWidget?.data}
                 />
             )}
 
@@ -47,15 +47,16 @@ export default async function IndexPage() {
             <BannersMiddle />
             {mostViewedProductsWidget && (
                 <CarouselProducts
-                    title={mostViewedProductsWidget.title}
-                    data={mostViewedProductsWidget.data}
+                    title={mostViewedProductsWidget?.title}
+                    data={mostViewedProductsWidget?.data}
+                    className="mt-0"
                 />
             )}
 
             {mostSoldProductsWidget && (
                 <CarouselProducts
-                    title={mostSoldProductsWidget.title}
-                    data={mostSoldProductsWidget.data}
+                    title={mostSoldProductsWidget?.title}
+                    data={mostSoldProductsWidget?.data}
                 />
             )}
 
@@ -65,7 +66,7 @@ export default async function IndexPage() {
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}
 
-            <div className="py-20 lg:py-10" />
+            <div className="py-5 lg:py-10" />
         </>
     )
 }
