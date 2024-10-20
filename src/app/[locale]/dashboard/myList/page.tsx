@@ -26,16 +26,14 @@ export default function DashboardLists() {
                 </li>
             </ul>
 
-            {!data?.result?.length && (
+            {!data?.result?.length ? (
                 <div className="flex h-[60vh] flex-col items-center justify-center">
                     <img src="/images/dashboard/no-mylist.svg" />
                     <p className="mt-10 text-2xl font-medium">
                         Your Wishlist is Empty.
                     </p>
                 </div>
-            )}
-
-            {data?.result?.length && (
+            ) : (
                 <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                     {data?.result?.map(({ id, product, productInstance }) => (
                         <MyListCard
