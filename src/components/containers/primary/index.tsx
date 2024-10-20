@@ -10,7 +10,7 @@ export default function ContainerPrimary(props: Props) {
     return (
         <div
             className={cn(
-                'mx-auto w-full max-w-[90rem] px-2.5 xl:px-0',
+                'mx-auto w-full max-w-[90rem] px-4 xl:px-0',
                 props.className
             )}
         >

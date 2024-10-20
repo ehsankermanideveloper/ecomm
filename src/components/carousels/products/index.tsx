@@ -6,6 +6,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import Carousel from '@/components/carousels/carousel'
 import CardProduct from '@/components/cards/product'
 import { Link } from '@/navigation'
+import { cn } from '@/lib/utils'
 
 type Product = {
     productId: string
@@ -23,9 +24,15 @@ type Props = {
     title: string
     subTitle?: string
     data?: Product[]
+    className?: string
 }
 
-export default function CarouselProducts({ title, subTitle, data }: Props) {
+export default function CarouselProducts({
+    title,
+    subTitle,
+    data,
+    className,
+}: Props) {
     const dataCarousel = data?.length ? data : dataFake
 
     // Utility function to generate IDs
@@ -38,7 +45,7 @@ export default function CarouselProducts({ title, subTitle, data }: Props) {
     const prevID = `${name}-prevId`
 
     return (
-        <ContainerPrimary className="mt-10 lg:mt-20">
+        <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
                 title={title}
                 subTitle={subTitle}
