@@ -10,6 +10,7 @@ import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
 import { useUserData } from '@/queries/user/getUserData'
+import { phoneNumberRegex } from '@/lib/regex'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -52,8 +53,8 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }
 
     useEffect(() => {
-        if (isSuccess && data.success) {
-            data.result.available === false
+        if (isSuccess && data?.success) {
+            data?.result?.available === false
                 ? setParam([
                       { name: 'form', value: FormType.captchaCode },
                       {
@@ -65,10 +66,10 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                       message: 'this number already used!',
                   })
         }
-    }, [isSuccess, data, error, isPending])
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
+        if (data?.snackbar?.message)
+            setError('PhoneNumber', { message: data?.snackbar?.message })
+    }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
         if (!value) return 'Email or phone is required'

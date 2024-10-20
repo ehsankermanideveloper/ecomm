@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { useMutation } from '@tanstack/react-query'
 import { checkUser } from '@/queries/auth'
 import useQueryParams from '@/hooks/useQueryParams'
+import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -21,6 +22,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const {
         register,
         getValues,
+        setError,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -59,10 +61,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                       { name: 'form', value: FormType.enterPassword },
                   ])
         }
+        if (data?.snackbar?.message)
+            setError('emailOrPhoneNumber', { message: data?.snackbar?.message })
     }, [isSuccess, data, error, isPending])
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
 
     const validateInput = (value: string) => {
         if (!value) return 'Email or phone is required'

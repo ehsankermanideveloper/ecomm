@@ -9,7 +9,16 @@ export type OrderStatusResult = {
         id: string
         invoice: {
             id: string
-            totalPrice: number
+            createdAt: string
+            updatedAt: string
+            deletedAt: string
+            total: string
+            subTotal: string
+            discount: string
+            vatPercent: string
+            vat: string
+            shipmentAndHandling: string
+            cartId: string
         }
         paymentMethod: {
             id: string

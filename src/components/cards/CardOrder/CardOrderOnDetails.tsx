@@ -35,20 +35,18 @@ export default function CardOrder({
     return (
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-6 py-4">
             {/* header */}
-            <button
-                type="button"
-                className="w-full  "
-                onClick={() => orderCode && handleClick(orderCode)}
-            >
+            <div className="w-full">
                 <HeaderOrderCard
                     {...{ createdAt, orderCode }}
                     price={cart?.invoice?.total}
                 />
 
-                <section className="hidden lg:flex w-full">
-                    {status && <CardOrderShipping status={status} />}
+                <section className="hidden w-full lg:flex">
+                    {status && (
+                        <CardOrderShipping status={status} cart={cart} />
+                    )}
                 </section>
-            </button>
+            </div>
 
             {/* items */}
             <div className="border-b border-grayscale-100 py-4">

@@ -7,6 +7,7 @@ import useQueryParams from '@/hooks/useQueryParams'
 import { useMutation } from '@tanstack/react-query'
 import { checkUser, typeOfAction } from '@/queries/auth'
 import useLoading from '@/hooks/useLoading'
+import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -52,13 +53,13 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         }
         if (isSuccess && data?.result?.available === false) {
             setError('emailOrPhoneNumber', {
-                message: 'this email phoneNumber not exist',
+                message: data?.snackbar?.message,
             })
         }
-    }, [isSuccess, data, error, isPending])
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    const phoneNumberRegex = /^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\./0-9]*$/
+        if (data?.snackbar?.message)
+            setError('emailOrPhoneNumber', { message: data?.snackbar?.message })
+    }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
         if (!value) return 'Email or phone is required'

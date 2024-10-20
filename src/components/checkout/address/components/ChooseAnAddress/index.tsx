@@ -4,7 +4,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 
 interface ChooseAnAddressProps {
     onSelectAddress?: (addressId: string) => void
@@ -16,24 +16,26 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
     const { partialAddInfo } = useCartActions()
     const { getAddresses } = useAddresses()
     const [selected, setSelected] = useState<string>()
-
     const addresses = getAddresses?.data?.pages?.[0]?.result ?? []
 
     const handleSelectAddress = async (addressId: string) => {
+        setSelected(addressId)
         await partialAddInfo({ addressId })
         handleClose()
     }
 
+  
     return (
         <div className="p-6">
             <RadioGroup
+                value={selected}
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => handleSelectAddress(e)}
             >
                 {addresses &&
                     addresses?.map((address) => (
                         <div
-                            onClick={() => setSelected(address?.id)}
+                            onClick={() => handleSelectAddress(address?.id)}
                             key={address?.id}
                             className={cn(
                                 'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
@@ -64,13 +66,13 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
                                 >
                                     {address?.name}
                                 </span>
-                                <span
+                                {/* <span
                                     className={cn(
                                         'text-sm font-semibold text-[#2B59C3]'
                                     )}
                                 >
                                     Edit Address
-                                </span>
+                                </span> */}
                             </div>
                         </div>
                     ))}

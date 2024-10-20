@@ -12,13 +12,14 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import { useRouter } from '@/navigation'
 import { useUserData } from '@/queries/user/getUserData'
+import { InputPassword } from '../form/InputPassword'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
     password: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
-    const {  refetchUserData } = useUserData()
+    const { refetchUserData } = useUserData()
     const {
         register,
         handleSubmit,
@@ -72,11 +73,9 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
             </span>
 
             <div className="flex w-full flex-col">
-                <InputWithActionButton
+                <InputPassword
                     autoFocus
                     placeholder="Enter your password"
-                    type="password"
-                    button={<Eye className="cursor-pointer" />}
                     label="Password"
                     {...register('password', {
                         required: 'Password is required',

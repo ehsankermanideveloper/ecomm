@@ -37,6 +37,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import toCamelCaseCase from '@/lib/toCamelCaseCase'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -116,7 +117,7 @@ export default function OrderDetails() {
                     url={`/dashboard/order/${slug}`}
                 />
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
-                    {` ${slug} Order`}
+                    {` ${toCamelCaseCase(slug as string)} Order`}
                 </span>
 
                 <CreateTicket
@@ -231,7 +232,9 @@ export default function OrderDetails() {
                 </div>
                 <div>
                     <section className="lg:hidden">
-                        {status && <CardOrderShipping status={status} />}
+                        {status && (
+                            <CardOrderShipping status={status} cart={cart} />
+                        )}
                     </section>
 
                     {/* @ts-ignore */}
@@ -288,11 +291,11 @@ export default function OrderDetails() {
 
             {/* buttons */}
             {status?.type !== OrderStatusTypeEnum.CANCELLED && (
-                <div className="mt-10 flex items-center gap-6">
+                <div className="flex items-center gap-6">
                     {status?.type < OrderStatusTypeEnum.SHIPPED && (
                         <button
                             type="button"
-                            className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:px-[10.5rem]"
+                            className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
                             style={{
                                 boxShadow: `0px 1px 2px 0px #1018280D`,
                             }}

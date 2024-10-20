@@ -7,6 +7,7 @@ import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { useRouter } from '@/navigation'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { InputPassword } from '@/components/form/InputPassword'
 
 interface ChangePasswordFormProps {
     handleClose: () => void
@@ -66,11 +67,9 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4 md:min-w-[31.25rem]"
         >
-            <InputWithActionButton
+            <InputPassword
                 autoFocus
                 placeholder="Enter your password"
-                type="password"
-                button={<Eye className="cursor-pointer" />}
                 label="Create a new Password"
                 {...register('password', {
                     required: 'Password is required',
@@ -83,11 +82,9 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 </span>
             </Link>
 
-            <InputWithActionButton
+            <InputPassword
                 autoFocus
                 placeholder="Enter your new Password"
-                type="password"
-                button={<Eye className="cursor-pointer" />}
                 label="Create a new Password"
                 {...register('newPassword', {
                     required: 'new Password is required',
@@ -162,10 +159,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 </span>
             </section>
 
-            <InputWithActionButton
+            <InputPassword
                 placeholder="Enter your new password"
-                type="password"
-                button={<Eye className="cursor-pointer" />}
                 label="Repeat the new Password"
                 {...register('confirmPassword', {
                     required: 'Please confirm your password',

@@ -55,7 +55,7 @@ export default function PaymentStatus() {
                             {orderData?.createdAt &&
                                 format(
                                     new Date(orderData?.createdAt),
-                                    'dd / MMM / yyyy'
+                                    'dd  MMM  yyyy'
                                 )}
                         </span>
                     </div>
@@ -82,7 +82,7 @@ export default function PaymentStatus() {
                         <span className="font-medium text-grayscale-400">
                             Payment Amount:
                         </span>
-                        <span className="font-medium text-black">{`$${orderData?.cart?.invoice?.totalPrice}`}</span>
+                        <span className="font-medium text-black">{`$${orderData?.cart?.invoice?.total}`}</span>
                     </div>
                 </div>
 

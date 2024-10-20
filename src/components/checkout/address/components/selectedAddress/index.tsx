@@ -6,11 +6,13 @@ import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 import ChooseAnAddress from '../ChooseAnAddress'
 import NewAddress from '../NewAddress/NewAddress'
+import { useAddresses } from '@/queries/addresses/addresses'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const cartData = useSelector(selectCart)
+    const { getAddresses } = useAddresses()
     const cart = cartData?.cart
 
     return (
@@ -23,6 +25,10 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                     modalName="Choose an Address"
                     trigger={
                         <Button
+                            disabled={
+                                getAddresses?.data?.pages?.[0]?.result
+                                    ?.length === 0
+                            }
                             variant="outline"
                             className="flex h-fit w-full flex-row gap-2 rounded-xl border-[0.0625rem] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
                         >
@@ -58,7 +64,11 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             </svg>
                         </Button>
                     }
-                    component={ChooseAnAddress}
+                    component={
+                        getAddresses?.data?.pages?.[0]?.result?.length > 0
+                            ? ChooseAnAddress
+                            : NewAddress
+                    }
                 />
 
                 <Modal2
@@ -69,7 +79,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                     }
                     modalName="New Address"
                     component={NewAddress}
-                    className="max-w-2xl top-0 lg:top-[50%]"
+                    className="top-0 max-w-2xl lg:top-[50%]"
                 />
             </div>
             <span className="mt-1 text-lg font-medium text-[#3e5f66]">

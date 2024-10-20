@@ -47,7 +47,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                 className={cn(
                     'lg:hidden',
                     openSuggestions &&
-                        'fixed bottom-0 left-0 right-0 top-0 z-50 bg-white lg:hidden'
+                        'fixed bottom-0 left-0 right-0 top-0 bg-white lg:hidden z-[60]'
                 )}
             >
                 <Content

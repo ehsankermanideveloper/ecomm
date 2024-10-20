@@ -48,7 +48,7 @@ export default function CardOrder({
 
                 <section className="hidden lg:flex">
                     {status && (
-                        <CardOrderShipping status={status} />
+                        <CardOrderShipping status={status} cart={cart} />
                     )}
                 </section>
             </button>

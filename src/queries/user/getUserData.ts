@@ -77,31 +77,13 @@ export type VerifyEmailOrPhoneAPIProps = {
     emailOrPhoneNumber: string
     code: string
 }
-export type VerifyEmailOrPhoneAPIResponseSuccess = {
+type Result = {
     success: boolean
-    snackbar: {
-        type: string
-        message: {}
-    }
-}
-export type VerifyEmailOrPhoneAPIResponseFailure = {
-    success: boolean
-    error: {
-        code: number
-        httpCode: number
-        message: string
-    }
-    snackbar: {
-        type: string
-        message: string
-    }
 }
 
 export const verifyEmailOrPhoneAPI = async (
     data: VerifyEmailOrPhoneAPIProps
-): Promise<
-    VerifyEmailOrPhoneAPIResponseSuccess | VerifyEmailOrPhoneAPIResponseFailure
-> => {
+): Promise<Response<Result>> => {
     const response = await fetchWithAuth(`/user/verify`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

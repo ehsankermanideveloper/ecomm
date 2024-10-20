@@ -1,109 +1,120 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { toast } from 'react-toastify'
 
 export type TicketUser = {
-    firstName: string;
-    lastName: string;
-    phone: string;
-    email: string;
-    avatarUrl: string | null;
-  };
-  
-  export enum AuthorTypeEnum {
-    SUPPORTER = "SUPPORTER",
-    USER = "USER",
-  }
-  
-  export enum TicketStatusEnum {
-    NEW = "NEW",
-    RESPOND = "RESPOND",
-    IN_PROGRESS = "IN_PROGRESS",
-    CLOSED = "CLOSED",
-  }
-  export type ProductReference = {
-    id: string;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string;
-    productId: string;
-    categoryId: string;
-    brandId: string;
-    storeId: string;
-    title: string;
-    name: string;
-    slug: string;
-    uniqueSlug: string;
-    amount: number;
-    price: number;
-    priceUpdatedAt: null;
-    keywords: string;
-    instanceKey: string;
-    description: Record<string, unknown>; // More specific than {}
-    status: number;
-    salesCount: number;
-  };
-  
-  // Define OrderReference type
-  export type OrderReference = {
-    id: string;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string;
-    statusId: string;
-    userId: string;
-    cartId: string;
-    shippedAt: string;
-    deliveredAt: string;
-    trackingCode: string;
-    orderCode: string;
-    instanceStatusType: number;
-  };
-  
-  export type Reference = null | ProductReference | OrderReference;
-  
-  export type Ticket = {
-    id: string;
-    createdAt: string;
-    updatedAt: string;
-    deletedAt: string | null;
-    title: string;
-    refId: string;
-    refType: TicketTypeEnum;
-    status: TicketStatusEnum;
-    userId: string;
-    user: TicketUser;
-    reference: Reference;
-  };
-  
-  export type MessageFile = {
-    url: string;
-    fileId: string;
-  };
-  export type Message = {
-    id: string;
-    createdAt: string;
-    message: string;
-    ticketId: string;
-    authorId: string;
-    authorType: AuthorTypeEnum;
-    author: TicketUser;
-    files: MessageFile[];
-  };
-  
-  export enum TicketTypeEnum {
-    PRODUCT = "PRODUCT",
-    ORDER = "ORDER",
-    OTHER = "OTHER",
-  }
-  export type CreateTicketRequestType = {
-    message: string;
-    fileIds: string[];
-    title: string;
-    refId: string;
-    refType: TicketTypeEnum;
-  };
-  
+    firstName: string
+    lastName: string
+    phone: string
+    email: string
+    avatarUrl: string | null
+}
+
+export enum AuthorTypeEnum {
+    SUPPORTER = 'SUPPORTER',
+    USER = 'USER',
+}
+
+export enum TicketStatusEnum {
+    NEW = 'NEW',
+    RESPOND = 'RESPOND',
+    IN_PROGRESS = 'IN_PROGRESS',
+    CLOSED = 'CLOSED',
+}
+export type ProductReference = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    productId: string
+    categoryId: string
+    brandId: string
+    storeId: string
+    title: string
+    name: string
+    slug: string
+    uniqueSlug: string
+    amount: number
+    price: number
+    priceUpdatedAt: null
+    keywords: string
+    instanceKey: string
+    description: Record<string, unknown> // More specific than {}
+    status: number
+    salesCount: number
+}
+
+// Define OrderReference type
+export type OrderReference = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    statusId: string
+    userId: string
+    cartId: string
+    shippedAt: string
+    deliveredAt: string
+    trackingCode: string
+    orderCode: string
+    instanceStatusType: number
+}
+
+export type Reference = null | ProductReference | OrderReference
+
+export type Ticket = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string | null
+    title: string
+    refId: string
+    refType: TicketTypeEnum
+    status: TicketStatusEnum
+    userId: string
+    user: TicketUser
+    reference: Reference
+}
+
+export type MessageFile = {
+    url: string
+    fileId: string
+}
+export type Message = {
+    id: string
+    createdAt: string
+    message: string
+    ticketId: string
+    authorId: string
+    authorType: AuthorTypeEnum
+    author: TicketUser
+    files: MessageFile[]
+}
+
+export enum TicketTypeEnum {
+    PRODUCT = 'PRODUCT',
+    ORDER = 'ORDER',
+    OTHER = 'OTHER',
+}
+export type CreateTicketRequestType = {
+    message: string
+    fileIds: string[]
+    title: string
+    refId: string
+    refType: TicketTypeEnum
+}
+
+const createTicketAPI = async (
+    data: CreateTicketRequestType
+): Promise<Response<null>> => {
+    const response = await fetchWithAuth(`/ticket`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    })
+    return response.json()
+}
 
 export const useTicketingData = () => {
     const { data: tickets, refetch } = useQuery({
@@ -118,12 +129,15 @@ export const useTicketingData = () => {
     })
 
     const createTicket = useMutation({
-        mutationFn: async (data: CreateTicketRequestType) =>
-            fetchWithAuth(`/ticket`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-            }).then(() => refetch()),
+        mutationFn: createTicketAPI,
+        onSuccess: async (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+            refetch()
+        },
+        onError: (error: any) => {
+            toast.error('Something went wrong!')
+        },
     })
 
     return { tickets, createTicket }

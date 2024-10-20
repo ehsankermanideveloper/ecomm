@@ -11,6 +11,8 @@ import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
+import Image from 'next/image'
+import { pages } from 'next/dist/build/templates/app-page'
 
 export interface ProductsProps {
     items: Response<ResultPLP>[]
@@ -51,8 +53,19 @@ const Products: FC<ProductsProps> = ({
             </div>
 
             <div className={cn('grid w-full grid-cols-12 gap-6')}>
-                {items?.map((page) =>
-                    page?.result?.products?.map((item) => (
+                {items?.[0].result?.products?.length === 0 && (
+                    <div className="col-span-12 row-span-12 flex h-full w-full flex-row items-center justify-center lg:col-span-8">
+                        <Image
+                            src={'/images/dashboard/NotFoundProduct.svg'}
+                            alt="NotFoundProduct"
+                            width={600}
+                            height={600}
+                            className="h-[20rem] w-[20rem]"
+                        />
+                    </div>
+                )}
+                {items?.map((page) => {
+                    return page?.result?.products?.map((item) => (
                         <ProductItem
                             key={item.slug}
                             className={cn(
@@ -65,9 +78,14 @@ const Products: FC<ProductsProps> = ({
                             direction={direction}
                         />
                     ))
-                )}
+                })}
             </div>
-            <Button variant="ghost" ref={ref} onClick={fetchNextPage}>
+            <Button
+                variant="ghost"
+                className="mx-auto"
+                ref={ref}
+                onClick={fetchNextPage}
+            >
                 load More...
             </Button>
         </div>

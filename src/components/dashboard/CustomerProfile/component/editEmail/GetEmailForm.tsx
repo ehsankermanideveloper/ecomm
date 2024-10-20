@@ -10,6 +10,7 @@ import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
 import { useUserData } from '@/queries/user/getUserData'
+import { emailRegex } from '@/lib/regex'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -65,9 +66,9 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                       message: 'this email already used!',
                   })
         }
+        if (data?.snackbar?.message)
+            setError('email', { message: data?.snackbar?.message })
     }, [isSuccess, data, error, isPending])
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     const validateInput = (value: string) => {
         if (!value) return 'Email is required'
