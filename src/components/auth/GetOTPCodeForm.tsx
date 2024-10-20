@@ -69,6 +69,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     useEffect(() => {
         if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
             dispatch(login(data?.result?.token)).then(() => {
+                refetchUserData()
                 setParam([{ name: 'form', value: FormType.welcome }])
             })
         else if (

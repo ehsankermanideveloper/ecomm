@@ -66,10 +66,15 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 Checkout
             </Button>
         ) : (
-            <Link href={disabledButton||cart?.cartItems?.length === 0?"#":url} className={cn('h-12 w-full', className)}>
+            <Link
+                href={
+                    disabledButton || cart?.cartItems?.length === 0 ? '#' : url
+                }
+                className={cn('h-12 w-full', className)}
+            >
                 <Button
                     type="button"
-                    disabled={disabledButton||cart?.cartItems?.length === 0}
+                    disabled={disabledButton || cart?.cartItems?.length === 0}
                     className="float-right h-full w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
                 >
                     <span className="mx-1 hidden lg:inline">Continue to </span>
@@ -115,7 +120,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             <div className="sticky bottom-24 flex flex-row items-center justify-center gap-2 bg-white lg:hidden">
                 <Total
                     className="m-0 flex-col items-start justify-start"
-                    value="$2,500.60"
+                    value={`$${cart?.summary?.total}`}
                 />
                 <ActionButton className="" />
             </div>

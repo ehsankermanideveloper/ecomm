@@ -9,6 +9,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import { InputPassword } from '../form/InputPassword'
 
 interface ChangePasswordFormProps {}
 
@@ -90,12 +91,11 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 minutes
             </div>
 
-            <InputWithActionButton
+            <InputPassword
                 autoFocus
                 placeholder="Enter your password"
-                type="password"
                 button={<Eye className="cursor-pointer" />}
-                label="Create a new Password"
+                label="Enter Current Password"
                 {...register('password', {
                     required: 'Password is required',
                     validate: {
@@ -169,10 +169,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 </span>
             </section>
 
-            <InputWithActionButton
+            <InputPassword
                 placeholder="Repeat your password"
-                type="password"
-                button={<Eye className="cursor-pointer" />}
                 label="Repeat the new Password"
                 {...register('confirmPassword', {
                     required: 'Please confirm your password',
@@ -188,13 +186,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                     {errors.confirmPassword.message}
                 </span>
             )}
-            <Button
-                disabled={isPending}
-                type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
-            >
-                Change Password
-            </Button>
+
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>

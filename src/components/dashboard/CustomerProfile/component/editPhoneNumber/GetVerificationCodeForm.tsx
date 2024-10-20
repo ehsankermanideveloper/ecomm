@@ -65,6 +65,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             push('/dashboard/profile')
         } else if (isError && error.message)
             setError('code', { message: error.message, type: 'manual' })
+
+        if (data?.snackbar?.message)
+            setError('code', { message: data?.snackbar?.message })
     }, [isSuccess, isError, data])
 
     const formatTime = (time: number) => {

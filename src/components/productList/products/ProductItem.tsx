@@ -95,10 +95,10 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                 </div>
 
                 <div className="flex items-center gap-5">
-                    <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
+                    {/* <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size="1.125rem" />
                         {'shipping'}
-                    </div>
+                    </div> */}
                     {false && <BadgeOffer discount={20} />}
                 </div>
             </div>

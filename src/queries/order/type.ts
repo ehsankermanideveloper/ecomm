@@ -142,6 +142,16 @@ export type ResultOrder = {
             cartId: string
         }
         address: AddressOrder
+        shipmentMethod: {
+            id: string
+            title: string
+            description: string
+            duration: {
+                days: number
+                hours: number
+            }
+            cost: number
+        }
     }
     items?: OrderItems[]
 }

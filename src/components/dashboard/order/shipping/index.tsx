@@ -5,9 +5,9 @@ import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import React, { useEffect, useState } from 'react'
 
-type Props = { status: ResultOrder['status'] }
+type Props = { status: ResultOrder['status'],cart:ResultOrder['cart'] }
 
-export default function CardOrderShipping({ status }: Props) {
+export default function CardOrderShipping({ status,cart }: Props) {
     const [color, setColor] = useState<string>()
     const [statusName, setStatusName] = useState<string>()
     const [nextStep, setNextStep] = useState<string>()
@@ -75,11 +75,11 @@ export default function CardOrderShipping({ status }: Props) {
     return (
         <div className="mt-5 grid grid-cols-12 w-full items-start justify-between">
             <div className="col-span-12 flex flex-col gap-1 lg:col-span-6 ">
-                <div className="flex items-center gap-1 font-bold text-[#252525]">
+                <div className="flex flex-row items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
                     <span className="font-semibold text-[#FF334C]">
-                        Normal Shipping
+                        {cart?.shipmentMethod?.title}
                     </span>
                 </div>
 

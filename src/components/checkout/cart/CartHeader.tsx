@@ -29,9 +29,9 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useCartActions()
 
-    // useEffect(() => {
-    //     dispatch(getCartData())
-    // }, [])
+    useEffect(() => {
+        dispatch(getCartData())
+    }, [])
 
     const handleUpdateQuantity = ({
         itemId,
@@ -54,7 +54,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
                             <ShoppingCartIcon />
-                            <span className="flex flex-col items-start gap-2 text-sm font-normal">
+                            <span className="flex flex-col items-start gap-2 text-sm font-normal ">
                                 Cart
                                 <span className="text-base font-semibold">
                                     {`${cart?.summary?.subTotal > 0 ? '$' + cart?.summary?.subTotal : ''} `}
@@ -64,7 +64,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
                         <NavigationMenuContent>
                             <div className="w-[26.875rem]">
-                                <div className="w-full p-4 pt-6 text-xl font-bold text-base-white">
+                                <div className="w-full p-4 pt-6 text-xl font-bold text-gray-950">
                                     Cart ({cart?.cartItems?.length ?? 0})
                                 </div>
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
@@ -117,7 +117,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 </span>
                                                             </div>
                                                             <div className="flex flex-row justify-between">
-                                                                <span className="text-[0.8125rem] font-normal text-[#c69b08] underline">
+                                                                <span className="text-[0.8125rem] font-normal text-[#c69b08]">
                                                                     {
                                                                         product
                                                                             ?.productInstance
@@ -125,13 +125,13 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                             ?.name
                                                                     }
                                                                 </span>
-                                                                <span className="text-xs font-medium text-[#888] line-through">
+                                                                {/* <span className="text-xs font-medium text-[#888] line-through">
                                                                     {
                                                                         product
                                                                             ?.productInstance
                                                                             ?.price
                                                                     }
-                                                                </span>
+                                                                </span> */}
                                                             </div>
                                                             <div>
                                                                 {product.productInstance.fieldsValue.map(
@@ -197,11 +197,15 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             {`${cart?.summary?.subTotal > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
                                         </span>
                                     </div>
-                                    <Link href={'/cart'}>
-                                        <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
-                                            Checkout
-                                        </Button>
-                                    </Link>
+                                    {cart.cartItems.length > 0 ? (
+                                        <Link href={'/cart'}>
+                                            <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                                Checkout
+                                            </Button>
+                                        </Link>
+                                    ): <Button disabled className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
+                                    Checkout
+                                </Button>}
                                 </div>
                             </div>
                         </NavigationMenuContent>

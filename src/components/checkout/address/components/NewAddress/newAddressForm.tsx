@@ -168,7 +168,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 className="col-span-6"
                 placeholder="Phone number"
                 label="Phone number"
-                type="tel"
+                type="number"
             />
             <span className="col-span-12 flex flex-row items-center justify-start gap-2">
                 <Checkbox className="" />I am the recipient myself

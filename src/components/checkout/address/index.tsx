@@ -1,16 +1,15 @@
 'use client'
+import ContainerPrimary from '@/components/containers/primary'
+import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 import { cn } from '@/lib/utils'
+import { useRouter } from '@/navigation'
+import { selectCart } from '@/redux/cart/cartSlice'
 import { useEffect, type FC } from 'react'
+import { useSelector } from 'react-redux'
+import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
-import ShippingDetails from './components/ShippingDetails'
-import { useSelector } from 'react-redux'
-import { selectCart } from '@/redux/cart/cartSlice'
-import { useRouter } from '@/navigation'
-import ContainerPrimary from '@/components/containers/primary'
-import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
-import OrderSummary from '../cart/OrderSummary'
 
 interface AddressPageProps {
     className?: string
@@ -36,7 +35,6 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                     <SelectedAddress />
                     <PageTitle title="Delivery & Shipping" />
                     <DeliveryShipping />
-                    <ShippingDetails />
                 </div>
                 <OrderSummary
                     disabledButton={

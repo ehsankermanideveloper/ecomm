@@ -66,7 +66,7 @@ const CartPage: FC<CartPageProps> = ({
                         <span>{`$${product?.productInstance.price}`}</span>
                     </div>
                     <div className="flex flex-row justify-between">
-                        <span className="text-[0.8125rem] font-normal text-[#c69b08] underline lg:text-lg">
+                        <span className="text-[0.8125rem] font-normal text-[#c69b08]  lg:text-lg">
                             {product?.productInstance?.store?.name}
                         </span>
                     </div>

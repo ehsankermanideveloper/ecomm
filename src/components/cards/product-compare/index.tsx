@@ -78,10 +78,10 @@ export default function CardProductCompare(props: CardProductCompare) {
                 </div>
 
                 <div className="flex items-center gap-5">
-                    <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
+                    {/* <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                         <TruckFast size="1.125rem" />
                         Free shipping
-                    </div>
+                    </div> */}
                     {discount && <BadgeOffer discount={discount} />}
                 </div>
             </div>
