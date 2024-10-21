@@ -1,13 +1,12 @@
 'use client'
 import Image from '@/components/image'
-import { Link } from '@/navigation'
+// import { Link } from '@/navigation'
 import { useUserData } from '@/queries/user/getUserData'
-import { Edit } from 'iconsax-react'
+// import { Edit } from 'iconsax-react'
 
 export default function UserInfo() {
-    const {userData} = useUserData()
+    const { userData } = useUserData()
     const user = userData
-
 
     return (
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">
@@ -27,9 +26,9 @@ export default function UserInfo() {
                 </span>
             </div>
 
-            <Link href={'/dashboard/profile'} className="ms-auto">
+            {/* <Link href={'/dashboard/profile'} className="ms-auto">
                 <Edit size="1.5rem" color="#3D3D3D" />
-            </Link>
+            </Link> */}
         </div>
     )
 }

@@ -12,9 +12,13 @@ export default function FeatureInfoIsProduct() {
     return (
         <>
             <div className="w-[26.875rem]">
-                <Price price={String(price)} currency={currency ?? '$'} />
+                <Price
+                    price={String(price)}
+                    currency={currency ?? '$'}
+                    className="text-[2rem]"
+                />
 
-                <div className="mt-2 font-bold text-black">
+                <div className="mt-2 hidden font-bold text-black">
                     As low as $27/mo <span className="font-normal">with</span>{' '}
                     e-comme+{' '}
                     <Link
@@ -24,7 +28,7 @@ export default function FeatureInfoIsProduct() {
                         Learn how
                     </Link>
                 </div>
-                <p className="text-base text-black">
+                <p className="mt-2 text-base text-black">
                     Price when purchased Online !
                 </p>
             </div>

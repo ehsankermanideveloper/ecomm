@@ -84,6 +84,7 @@ export default function ButtonFavorite({
                     <button
                         type="button"
                         aria-label="favorite"
+                        title="Add this product to your wish list"
                         aria-pressed={status}
                         className={cn(
                             'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
@@ -111,6 +112,7 @@ export default function ButtonFavorite({
                     onClick={() => {
                         deleteFav.mutate()
                     }}
+                    title="Delete this product to your wish list"
                 >
                     {deleteFav?.isPending ? (
                         <Loader2 className="animate-spin" />
