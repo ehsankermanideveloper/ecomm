@@ -9,7 +9,7 @@ export default function BannersTop() {
             <Banner
                 image="/images/banners/2.png"
                 title-content=""
-                url="/search/#"
+                url="/search/ec-1728201720600-Mobile-Phone"
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
@@ -17,7 +17,7 @@ export default function BannersTop() {
             <Banner
                 image="/images/banners/3.png"
                 title-content=""
-                url="/search/#"
+                url="/search/ec-1728201720600-Mobile-Phone"
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"

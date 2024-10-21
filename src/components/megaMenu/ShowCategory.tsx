@@ -10,9 +10,16 @@ interface ShowCategoryProps {
     url: string
     id: string
     children: [] | MenuTreeCategoriesItemType[]
+    onClose: () => void
 }
 
-const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
+const ShowCategory: FC<ShowCategoryProps> = ({
+    children,
+    id,
+    name,
+    url,
+    onClose,
+}) => {
     const [showCategorySelected, setShowCategorySelected] =
         useState<MenuTreeCategoriesItemType>(null)
 
@@ -25,9 +32,10 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
     const isSelected = (id: string) => {
         return id === showCategorySelected?.id
     }
+    
 
     return (
-        <div className="m-auto flex h-[calc(100vh-100px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
+        <div className="m-auto flex h-[calc(100vh-250px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
             <div className="flex w-full flex-row justify-start">
                 <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 pl-2 pt-8">
                     <li className="text-base font-bold text-[#fff]">{name}</li>
@@ -41,7 +49,10 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            <Link href={`/category/${category?.slug}`}>
+                            <Link
+                                href={`/category/${category?.slug}`}
+                                onClick={() => onclose}
+                            >
                                 {category.name}
                             </Link>
                         </li>
@@ -56,9 +67,9 @@ const ShowCategory: FC<ShowCategoryProps> = ({ children, id, name, url }) => {
                     ))}
                 </ul>
             </div>
-            <div className="h-full w-[14.375rem] bg-[#f5f5f5]">
+            {/* <div className="h-full w-[14.375rem] bg-[#f5f5f5]">
                 <CategoryContent />
-            </div>
+            </div> */}
         </div>
     )
 }

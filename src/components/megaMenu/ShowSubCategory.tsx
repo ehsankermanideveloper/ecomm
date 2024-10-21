@@ -4,6 +4,8 @@ import { Link } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 
 
+
+
 const ShowSubCategory: FC<MenuTreeCategoriesItemType> = ({ children, id, name, slug }) => {
     return (
         <ul key={id} className="flex w-full flex-col gap-3">
