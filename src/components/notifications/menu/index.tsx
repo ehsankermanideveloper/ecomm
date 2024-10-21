@@ -21,7 +21,7 @@ export default function NotificationMenu({
         >
             <span className={`capitalize`}>{type}</span>
 
-            <span className="flex aspect-square w-4 items-center justify-center rounded-full bg-primary-600 text-xs text-white">
+            <span className="flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs text-white">
                 {count}
             </span>
         </button>
