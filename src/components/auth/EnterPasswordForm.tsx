@@ -43,9 +43,9 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
 
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
-            dispatch(login(data?.result?.token)).then(() => {
+            dispatch(login(data?.result?.token)).then(async() => {
+                await refetchUserData()
                 router.push(backUrl ?? '/')
-                refetchUserData()
             })
         }
         if (isError && error?.message) {
