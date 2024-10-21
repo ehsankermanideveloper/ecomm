@@ -33,6 +33,10 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         title,
     } = product
 
+    const priceOnly = price?.min === price?.max
+    const discount = undefined
+    const currency = undefined
+
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
@@ -74,10 +78,34 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     </div>
                 )}
 
-                {price && (
+                {/* {price && (
                     <div className="text-lg font-bold text-black lg:text-2xl">
                         From {'$'}
                         {price?.min} - {'$'}
+                        {price?.max}
+                    </div>
+                )} */}
+
+                {priceOnly ? (
+                    <div className="flex items-start gap-2">
+                        <p
+                            className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
+                        >
+                            {discount && 'NOW'} {currency ?? '$'}
+                            {price?.min}
+                        </p>
+                        {discount && (
+                            <PriceOffer
+                                price={price?.min}
+                                currency={currency}
+                                discount={discount}
+                            />
+                        )}
+                    </div>
+                ) : (
+                    <div className="text-lg font-bold text-black lg:text-2xl">
+                        From {currency}
+                        {price?.min} - {currency}
                         {price?.max}
                     </div>
                 )}

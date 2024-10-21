@@ -72,7 +72,7 @@ export default function FeatureSelect({
                             onClick={() => handleClick(item.value)}
                             aria-pressed={isSelected}
                         >
-                            {item.value}
+                            {item?.name}
                         </button>
                     )
                 })}
