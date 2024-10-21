@@ -68,8 +68,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
 
     useEffect(() => {
         if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
-            dispatch(login(data?.result?.token)).then(() => {
-                refetchUserData()
+            dispatch(login(data?.result?.token)).then(async () => {
+                await refetchUserData()
                 setParam([{ name: 'form', value: FormType.welcome }])
             })
         else if (
@@ -77,10 +77,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             data?.result?.token &&
             type === typeOfAction.SIGNIN
         )
-            dispatch(login(data?.result?.token)).then(() => {
+            dispatch(login(data?.result?.token)).then(async () => {
+                await refetchUserData()
                 router.refresh()
                 router.push(backUrl ?? '/')
-                refetchUserData()
             })
         else if (
             isSuccess &&
