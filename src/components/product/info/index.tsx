@@ -57,6 +57,7 @@ export default function InformationProduct() {
                         trigger={
                             <button
                                 className="absolute end-4 top-32 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
+                                title="Report This item"
                                 style={{
                                     boxShadow: '0px 4px 24px 0px #0000001A',
                                 }}
@@ -73,7 +74,10 @@ export default function InformationProduct() {
                         component={ModalShareLinkSocial}
                         modalName="Share"
                         trigger={
-                            <button className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12">
+                            <button
+                                className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"
+                                title="Share This Product"
+                            >
                                 <Share className="aspect-square w-5 text-black lg:w-6" />
                             </button>
                         }
