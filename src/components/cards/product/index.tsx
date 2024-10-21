@@ -4,7 +4,6 @@ import PriceOffer from '@/components/prices/offer'
 import ReviewCount from '@/components/product/reviewCount'
 import TruncateText from '@/components/truncateText'
 import BadgeOffer from '@/components/ui/Badge.offer'
-import { TruckFast } from 'iconsax-react'
 import { type CardProduct } from './type'
 
 export default function CardProduct({
@@ -20,16 +19,14 @@ export default function CardProduct({
 
     return (
         <div className="flex w-full flex-1 flex-col gap-3">
-            <div className="relative w-64 overflow-hidden rounded-2xl lg:w-full">
-                {image && (
-                    <Image
-                        src={image}
-                        alt=""
-                        width={360}
-                        height={360}
-                        className="aspect-square w-full"
-                    />
-                )}
+            <div className="relative max-w-64 overflow-hidden rounded-2xl lg:w-full">
+                <Image
+                    src={image}
+                    alt=""
+                    width={360}
+                    height={360}
+                    className="aspect-square w-full"
+                />
                 <ColorBullets {...{ colors }} />
             </div>
             <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
