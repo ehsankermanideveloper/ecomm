@@ -30,7 +30,7 @@ export default function SliderLanding() {
                 {data?.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
                         {/* <Slide {...item} /> */}
-                        <Link href={`/search/ec-1728201720600-Mobile-Phone`}>
+                        <Link href={`/search/ec-1729344981802-Paint-Palette`}>
                             <img
                                 src="/images/banners/1.png"
                                 className="w-full"
