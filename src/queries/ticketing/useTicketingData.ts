@@ -162,7 +162,7 @@ export const useMessages = (ticketId: string) => {
 
     const createMessage = useMutation({
         mutationFn: async (data: CreateMessageRequestType) =>
-            fetchWithAuth(`/ticket/${ticketId}/message`, {
+            fetchWithAuth(`/ticket/${ticketId}/message/customer`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),

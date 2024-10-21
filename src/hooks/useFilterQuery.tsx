@@ -152,8 +152,6 @@ export default function useFilterQuery() {
         price?: PriceProps | null
         attributes?: AttributeProps[]
     }) => {
-        console.log({ price, brands, attributes })
-
         const query = constructQueryString({
             newAttributes: attributes,
             newPrice: price,
@@ -177,6 +175,7 @@ export default function useFilterQuery() {
     }
 
     const setPriceFilter = (newPrice: PriceProps) => {
+        // console.log({ attributes, brands })
         setFiltersOnUrl({ price: newPrice, attributes, brands })
     }
 
@@ -202,7 +201,6 @@ export default function useFilterQuery() {
         })
     }
     const clearPriceFilter = async () => {
-        console.log('hello')
         setFiltersOnUrl({
             price: null,
             attributes,
@@ -252,6 +250,8 @@ export default function useFilterQuery() {
             brands: [],
         })
     }
+
+    // console.log({ filters })
 
     return {
         param,
