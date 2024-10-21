@@ -10,7 +10,7 @@ export default function BannersMiddle() {
             <Banner
                 title-content=""
                 image="/images/banners/4.png"
-                url="/search/ec-1728201720600-Mobile-Phone"
+                url="/search/ec-1725102717982-Marker"
                 classTitle="text-xl"
                 className="col-span-12 lg:col-span-6 lg:row-span-2"
                 classContent="hidden"
@@ -19,7 +19,7 @@ export default function BannersMiddle() {
             <Banner
                 title-content=""
                 image="/images/banners/5.png"
-                url="/search/ec-1728201720600-Mobile-Phone"
+                url="/search/ec-1725102717982-Marker"
                 className="col-span-12 row-span-1 lg:col-span-4"
                 classContent="hidden"
             />
@@ -28,7 +28,7 @@ export default function BannersMiddle() {
                 classTitle="lg:text-base"
                 image="/images/banners/banner6.png"
                 classBtn="lg:text-xs hidden"
-                url="/search/ec-1728201720600-Mobile-Phone"
+                url="/search/ec-1729344981802-Paint-Palette"
                 classContent="w-[13ch] text-white lg:inset-x-6 "
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
@@ -38,14 +38,14 @@ export default function BannersMiddle() {
                 classBtn="lg:text-xs"
                 classContent="lg:inset-x-6 hidden"
                 image="/images/banners/7.png"
-                url="/search/ec-1728201720600-Mobile-Phone"
+                url="/search/ec-1729344981802-Paint-Palette"
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
 
             <Banner
                 title-content=""
                 image="/images/banners/8.png"
-                url="/search/ec-1728201720600-Mobile-Phone"
+                url="/search/ec-1725102717982-Marker"
                 className="col-span-12 row-span-2 aspect-square overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
                 classContent="text-end lg:text-start text-base-white hidden"
                 classImage="-mt-40 w-full lg:mt-0"

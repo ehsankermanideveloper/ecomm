@@ -10,7 +10,7 @@ export default function BannersBottom() {
     return (
         <ContainerPrimary className="mt-10">
             <Link
-                href={`/search/ec-1725092749566-Pen-&-Fountain-pen`}
+                href={`/search/ec-1729343081480-Postel-and-Crayon`}
                 className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
                     backgroundImage: `url(/images/banners/9.png)`,
@@ -26,7 +26,7 @@ export default function BannersBottom() {
                                 Extravaganza
                             </p>
                             <ButtonShop
-                                url="/search/ec-1725092749566-Pen-&-Fountain-pen"
+                                url="/search/ec-1729343081480-Postel-and-Crayon"
                                 className="text-base-white"
                             />
                             <p className="hidden text-base font-medium text-base-white lg:block">
