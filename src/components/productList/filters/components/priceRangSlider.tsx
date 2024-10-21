@@ -1,5 +1,5 @@
 import RangeSlider from '@/components/rangeSlider.tsx'
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 import type { FC } from 'react'
 import { PriceRange } from '../types'
@@ -30,23 +30,25 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
             }
 
             timeoutRef.current = setTimeout(() => {
+                console.log({ price })
                 if (price.to !== to || price.from !== from) {
                     onChange({ max: price.to, min: price.from })
                 }
             }, 1000)
         },
-        []
+        [from, to]
     )
- 
+
+    useEffect(() => {
+        console.log({ from, to })
+    }, [from, to])
 
     return (
         <RangeSlider
             from={from}
             to={to}
             onchange={(e) => {
-                if (e.from !== min || e.to !== max) {
-                    handleOnChange({ to: e.to, from: e.from })
-                }
+                handleOnChange({ to: e.to, from: e.from })
             }}
             className={className}
             prefix="$"
