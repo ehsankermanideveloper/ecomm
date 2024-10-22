@@ -22,7 +22,11 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     priceRange,
 }) => {
     const isFirst = (index: number) => (index === 0 ? true : false)
-    const { setPriceFilter, filters: selectedFilters } = useFilterQuery()
+    const {
+        setPriceFilter,
+        filters: selectedFilters,
+        clearAllFilters,
+    } = useFilterQuery()
     const { price } = selectedFilters
     const priceRangeData = filters?.priceRange ?? priceRange
     const brandsData = filters?.brands ?? brands
@@ -37,6 +41,23 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                 className
             )}
         >
+            {(selectedFilters.attributes.length > 0 ||
+                selectedFilters.brands.length > 0 ||
+                selectedFilters.price !== null) && (
+                <li className="flex w-full flex-row items-center justify-between gap-4 py-3 text-xl font-bold text-[#212121]">
+                    <button
+                        className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
+                        onClick={clearAllFilters}
+                    >
+                        Clear all
+                    </button>
+                    <span className="text-gray-400">
+                        {selectedFilters.attributes.length +
+                            selectedFilters.brands.length +
+                            (selectedFilters.price ? 1 : 0)}
+                    </span>
+                </li>
+            )}
             {priceRangeData && (
                 <li key={'price'} className="w-full">
                     <CollapsibleLayoutItem name="Price" open>

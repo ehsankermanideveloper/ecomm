@@ -1,17 +1,16 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import useLoading from '@/hooks/useLoading'
+import { cn } from '@/lib/utils'
 import {
     ResultPLP,
     useGetProductList,
 } from '@/queries/productList/getProductList'
 import { FilterSearch } from 'iconsax-react'
-import { useEffect, useRef, useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
-import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
-import useLoading from '@/hooks/useLoading'
-import { cn } from '@/lib/utils'
 
 export type Product = {
     title: string

@@ -119,7 +119,7 @@ export default function useFilterQuery() {
     }
 
     const setPriceFilter = (newPrice: PriceProps) => {
-        console.log({newPrice,filters})
+    
         setFiltersOnUrl({
             price: newPrice, 
             attributes: filters.attributes,

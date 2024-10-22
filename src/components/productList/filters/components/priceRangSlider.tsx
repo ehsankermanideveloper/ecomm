@@ -1,5 +1,5 @@
 import RangeSlider, { Range } from '@/components/rangeSlider.tsx'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { FC } from 'react'
 
@@ -23,12 +23,25 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
     const [price, setPrice] = useState<Range>({ from: min, to: max })
 
     useEffect(() => {
-        if (from !== price?.from || to !== price?.to) setPrice({ from, to })
-    }, [from, to])
+        if (from !== price?.from || to !== price?.to) {
+            if (from < min) {
+                setPrice((lastData) => ({ ...lastData, from: min }))
+            } else setPrice((lastData) => ({ ...lastData, from }))
+            if (to > max) setPrice((lastData) => ({ ...lastData, to: max }))
+            else setPrice((lastData) => ({ ...lastData, to }))
+        }
+    }, [to])
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
-            onChange(price)
+            if (price?.from < min) onChange({ from: min, to })
+            if (price?.to > max) onChange({ from, to: max })
+            if (
+                (price.from != min || price.to != max) &&
+                price?.from >= min &&
+                price?.to <= max
+            )
+                onChange(price)
         }, 500)
 
         return () => clearTimeout(delayDebounceFn)
