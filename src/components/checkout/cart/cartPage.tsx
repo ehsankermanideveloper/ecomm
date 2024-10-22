@@ -53,8 +53,10 @@ const CartPage: FC<CartPageProps> = ({
                         <Link
                             href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                         >
-                            <span>
-                                {product?.productInstance?.product?.name}
+                            <span className="flex flex-col">
+                                <span className="max-w-[10rem] truncate lg:max-w-[30rem]">
+                                    {product?.productInstance?.title}
+                                </span>
                                 <span className="text-base font-light text-[#101622]">
                                     {
                                         product?.productInstance?.product
@@ -66,7 +68,7 @@ const CartPage: FC<CartPageProps> = ({
                         <span>{`$${product?.productInstance.price}`}</span>
                     </div>
                     <div className="flex flex-row justify-between">
-                        <span className="text-[0.8125rem] font-normal text-[#c69b08]  lg:text-lg">
+                        <span className="text-[0.8125rem] font-normal text-[#c69b08] lg:text-lg">
                             {product?.productInstance?.store?.name}
                         </span>
                     </div>
@@ -74,12 +76,19 @@ const CartPage: FC<CartPageProps> = ({
                         {product?.productInstance?.fieldsValue?.map((item) => (
                             <div
                                 key={item?.id}
-                                className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888] lg:text-lg"
+                                className="flex flex-row items-center justify-start gap-1 text-sm font-normal text-[#888] lg:text-lg"
                             >
                                 {item?.field?.name}:
-                                <span className="font-medium text-[#070707]">
-                                    {item?.value}
-                                </span>
+                                {item?.type === 'color' ? (
+                                    <span
+                                        className="h-5 w-5 rounded-full"
+                                        style={{ backgroundColor: item?.value }}
+                                    ></span>
+                                ) : (
+                                    <span className="font-medium text-[#070707]">
+                                        {item?.value}
+                                    </span>
+                                )}
                             </div>
                         ))}
                     </div>
