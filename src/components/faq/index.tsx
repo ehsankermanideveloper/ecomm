@@ -61,7 +61,11 @@ export default function FAQ() {
                     </p>
 
                     <div className="mt-10 w-full rounded-2xl bg-[#F3F5F6] p-5 lg:p-10">
-                        <Accordion type="single" collapsible>
+                        <Accordion
+                            type="single"
+                            collapsible
+                            defaultValue="item-0"
+                        >
                             {questions?.map((item, index) => (
                                 <AccordionItem
                                     value={`item-${index}`}

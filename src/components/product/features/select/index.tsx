@@ -53,30 +53,32 @@ export default function FeatureSelect({
     }
 
     return (
-        <div className="mt-6 px-4">
-            <div className="flex items-center gap-1 text-lg text-black">
-                <span className="font-bold">{field?.name}:</span>
-                <span className="inline-block min-w-10 font-normal">
-                    {selectedValue}
-                </span>
-            </div>
+        value?.length > 1 && (
+            <div className="mt-6 px-4">
+                <div className="flex items-center gap-1 text-lg text-black">
+                    <span className="font-bold">{field?.name}:</span>
+                    <span className="inline-block min-w-10 font-normal">
+                        {selectedValue}
+                    </span>
+                </div>
 
-            <div className="scroll-0 flex gap-3 overflow-x-auto px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
-                {value?.map((item) => {
-                    const isSelected = item.value === fieldSuggest.value
-                    return (
-                        <button
-                            aria-label={item.value}
-                            key={`product-size-${item.value}`}
-                            className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white shadow' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
-                            onClick={() => handleClick(item.value)}
-                            aria-pressed={isSelected}
-                        >
-                            {item?.name}
-                        </button>
-                    )
-                })}
+                <div className="scroll-0 flex gap-3 overflow-x-auto px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+                    {value?.map((item) => {
+                        const isSelected = item.value === fieldSuggest.value
+                        return (
+                            <button
+                                aria-label={item.value}
+                                key={`product-size-${item.value}`}
+                                className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white shadow' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
+                                onClick={() => handleClick(item.value)}
+                                aria-pressed={isSelected}
+                            >
+                                {item?.name}
+                            </button>
+                        )
+                    })}
+                </div>
             </div>
-        </div>
+        )
     )
 }

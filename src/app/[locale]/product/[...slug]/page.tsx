@@ -6,7 +6,7 @@ import React from 'react'
 export default function Product() {
     return (
         <>
-            <div className="hidden lg:block">
+            <div className="lg:block">
                 <ProductPage />
             </div>
             <div className="lg:hidden">

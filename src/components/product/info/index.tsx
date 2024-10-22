@@ -2,7 +2,6 @@
 import Modal2 from '@/components/modals/modal2'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
-import { Button } from '@/components/ui/button'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
@@ -37,7 +36,7 @@ export default function InformationProduct() {
     ]
 
     return (
-        <div className="relative flex flex-1 flex-col gap-3">
+        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3">
             <div className="rounded-xl bg-bg-3 px-4 py-2">
                 <Breadcrumb data={breadcrumbData} />
             </div>

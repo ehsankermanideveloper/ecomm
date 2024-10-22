@@ -13,6 +13,7 @@ import Carousel from '../carousels/carousel'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, EffectFade, Navigation } from 'swiper/modules'
 import Image from '../image'
+import HeaderMobile from '../mobileLayout/headerMobile'
 
 const dataCardOffer = [
     {
@@ -81,6 +82,7 @@ const dataSlide = [
 export default function AboutUs() {
     return (
         <>
+            <HeaderMobile title="About Us" className="lg:hidden" />
             <ContainerPrimary className="flex flex-col gap-16 py-20">
                 <div className="flex flex-col items-center gap-5">
                     <h2 className="text-5xl font-bold text-primary-600">
