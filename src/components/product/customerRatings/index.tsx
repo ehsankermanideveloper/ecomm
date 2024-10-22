@@ -7,10 +7,13 @@ import useReviewRating from '@/hooks/useReviewRating'
 import { useRouter } from '@/navigation'
 import { useParams } from 'next/navigation'
 import ReviewCount from '../reviewCount'
+import { useState } from 'react'
+import Authorization from '@/components/authorization'
 
 export default function CustomerRatings({ productInstanceId }: any) {
     const router = useRouter()
     const { slug } = useParams()
+    const [open, setOpen] = useState(false)
 
     const productInstanceSlug = slug[1]
 
@@ -47,21 +50,29 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     )}
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
-                        <Modal2
-                            trigger={
-                                <button className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0">
-                                    Write a review
-                                </button>
-                            }
-                            component={
-                                <ModalWriteReview
-                                    productInstanceId={productInstanceId}
+                        <button
+                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
+                            onClick={() => setOpen(true)}
+                        >
+                            Write a review
+                        </button>
+                        {open && (
+                            <Authorization>
+                                <Modal2
+                                    trigger={''}
+                                    open={open}
+                                    component={
+                                        <ModalWriteReview
+                                            productInstanceId={
+                                                productInstanceId
+                                            }
+                                        />
+                                    }
+                                    modalName=""
+                                    className="max-w-2xl p-0 lg:h-[90vh]"
                                 />
-                            }
-                            modalName=""
-                            className="max-w-2xl p-0 lg:h-[90vh]"
-                        />
-
+                            </Authorization>
+                        )}
                         {false && (
                             <button
                                 className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"

@@ -81,7 +81,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
     }
 
     return (
-        <Authorization>
+        <>
             <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
                 <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                     <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
@@ -185,6 +185,6 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                     </button>
                 </div>
             </form>
-        </Authorization>
+        </>
     )
 }
