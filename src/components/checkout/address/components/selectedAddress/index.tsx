@@ -20,8 +20,9 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
             <span className="text-sm font-medium text-[#a5a5a5]">
                 Delivery information
             </span>
-            <div className="flex flex-row items-center justify-start gap-2">
+            <div className="flex flex-row items-center justify-start gap-2 w-full">
                 <Modal2
+                className='w-full'
                     modalName="Choose an Address"
                     trigger={
                         <Button
@@ -30,7 +31,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                                     ?.length === 0
                             }
                             variant="outline"
-                            className="flex h-fit w-full flex-row gap-2 rounded-xl border-[0.0625rem] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
+                            className="flex flex-row justify-between h-fit w-full min-w-[300px] gap-2 rounded-xl border-[0.0625rem] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
                         >
                             <span className="line-clamp-1 max-w-[70vw] lg:max-w-full">
                                 {cart?.address?.postalAddress ??

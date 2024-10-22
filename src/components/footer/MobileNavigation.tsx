@@ -21,8 +21,6 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         queryFn: getFavorite,
     })
 
-    console.log(dataFav)
-
     const [selected, setSelected] = useState('Home')
 
     const items = [

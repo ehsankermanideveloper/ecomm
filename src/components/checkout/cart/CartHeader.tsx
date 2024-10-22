@@ -197,7 +197,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             {`${cart?.summary?.subTotal > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
                                         </span>
                                     </div>
-                                    {cart.cartItems.length > 0 ? (
+                                    {cart?.cartItems?.length > 0 ? (
                                         <Link href={'/cart'}>
                                             <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                                 Checkout

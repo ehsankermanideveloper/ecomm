@@ -1,7 +1,7 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { Product } from '@/components/productList'
-import { useInfiniteQuery } from '@tanstack/react-query'
+import { useInfiniteQuery ,keepPreviousData} from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
@@ -70,11 +70,13 @@ export const useGetProductList = ({ query, slug }) => {
             )
             return await response.json()
         },
+
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             firstPage?.pagination?.currentPage - 1,
         getNextPageParam: (lastPage) =>
             lastPage ? lastPage?.pagination?.currentPage + 1 : null,
+        placeholderData:keepPreviousData
     })
 
     return data
