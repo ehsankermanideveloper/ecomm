@@ -6,7 +6,7 @@ import { More } from 'iconsax-react'
 
 export default function HeaderProductMobile() {
     return (
-        <header className="flex items-center px-4 py-3">
+        <div className="flex items-center px-4 py-3">
             <ButtonBack />
 
             <ButtonFavorite
@@ -32,6 +32,6 @@ export default function HeaderProductMobile() {
             >
                 <More variant="Outline" size="1.5rem" />
             </button>
-        </header>
+        </div>
     )
 }
