@@ -54,7 +54,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
                             <ShoppingCartIcon />
-                            <span className="flex flex-col items-start gap-2 text-sm font-normal ">
+                            <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Cart
                                 <span className="text-base font-semibold">
                                     {`${cart?.summary?.subTotal > 0 ? '$' + cart?.summary?.subTotal : ''} `}
@@ -140,7 +140,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                             key={
                                                                                 item?.id
                                                                             }
-                                                                            className="flex flex-row justify-start gap-1 text-sm font-normal text-[#888]"
+                                                                            className="flex flex-row justify-start items-center gap-1 text-sm font-normal text-[#888]"
                                                                         >
                                                                             {
                                                                                 item
@@ -148,11 +148,22 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                     ?.name
                                                                             }
                                                                             :
-                                                                            <span className="text-sm font-medium text-[#070707]">
-                                                                                {
-                                                                                    item?.value
-                                                                                }
-                                                                            </span>
+                                                                            {item?.type ===
+                                                                            'color' ? (
+                                                                                <span
+                                                                                    className="h-4 w-4 rounded-full"
+                                                                                    style={{
+                                                                                        backgroundColor:
+                                                                                            item?.value,
+                                                                                    }}
+                                                                                ></span>
+                                                                            ) : (
+                                                                                <span className="font-medium text-[#070707]">
+                                                                                    {
+                                                                                        item?.value
+                                                                                    }
+                                                                                </span>
+                                                                            )}
                                                                         </div>
                                                                     )
                                                                 )}
@@ -203,9 +214,14 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                 Checkout
                                             </Button>
                                         </Link>
-                                    ): <Button disabled className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
-                                    Checkout
-                                </Button>}
+                                    ) : (
+                                        <Button
+                                            disabled
+                                            className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
+                                        >
+                                            Checkout
+                                        </Button>
+                                    )}
                                 </div>
                             </div>
                         </NavigationMenuContent>
