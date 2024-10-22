@@ -35,7 +35,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
     const priceOnly = price?.min === price?.max
     const discount = undefined
-    const currency = undefined
+    const currency = '$'
 
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
