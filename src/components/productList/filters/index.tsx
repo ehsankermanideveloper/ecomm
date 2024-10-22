@@ -26,9 +26,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const { price } = selectedFilters
     const priceRangeData = filters?.priceRange ?? priceRange
     const brandsData = filters?.brands ?? brands
-    const onchange = (price: PriceRange) => {
-        console.log({ price })
-        setPriceFilter(price)
+    const onchange = ({ from, to }: { from: number; to: number }) => {
+        setPriceFilter({ max: to, min: from })
     }
 
     return (

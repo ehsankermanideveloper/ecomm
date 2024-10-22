@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import Slider from 'react-range-slider-input'
 import 'react-range-slider-input/dist/style.css'
 
-type Range = {
+export type Range = {
     from: number
     to: number
 }
