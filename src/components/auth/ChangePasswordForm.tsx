@@ -187,19 +187,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 </span>
             )}
 
-            <span
-                className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParam([
-                        {
-                            name: 'form',
-                            value: FormType.getVerificationCode,
-                        },
-                    ])
-                }
+            <Button
+                disabled={isPending}
+                type="submit"
+                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Sign in with OTP Code
-            </span>
+                Change Password
+            </Button>
         </form>
     )
 }
