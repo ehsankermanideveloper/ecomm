@@ -41,7 +41,7 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
-    const { query, clearPriceFilter, clearAllBrandFilter, clear } =
+    const { query, clearPriceFilter, clearAllBrandFilter, clearAllFilters } =
         useFilterQuery()
     const { setLoading } = useLoading()
     const { filters: selectedFilters } = useFilterQuery()
@@ -80,7 +80,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                     Arrow={true}
                     icon={<FilterSearch className="ms-2" />}
                     selected={attributes.length > 0 || brands.length > 0}
-                    clear={clear}
+                    clear={clearAllFilters}
                 >
                     <FilterSidebar filters={filters} />
                 </MobileFilterLayout>

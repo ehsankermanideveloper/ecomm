@@ -3,9 +3,8 @@ import ContainerPrimary from '@/components/containers/primary'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import { selectCart } from '@/redux/cart/cartSlice'
+import { useCartActions } from '@/queries/cart/useCart'
 import { useEffect, type FC } from 'react'
-import { useSelector } from 'react-redux'
 import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import DeliveryShipping from './components/delivery-shipping'
@@ -17,7 +16,8 @@ interface AddressPageProps {
 
 const AddressPage: FC<AddressPageProps> = ({ className }) => {
     const { push } = useRouter()
-    const { cart } = useSelector(selectCart)
+    const { cart: cartData } = useCartActions()
+    const cart = cartData?.result
 
     useEffect(() => {
         if (!cart?.id && cart?.cartItems?.length === 0) push('/cart')
@@ -38,9 +38,9 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                 </div>
                 <OrderSummary
                     disabledButton={
-                        cart.address === null ||
-                        cart.shipmentMethodId === null ||
-                        cart.scheduleDate === null
+                        cart?.address === null ||
+                        cart?.shipmentMethodId === null ||
+                        cart?.scheduleDate === null
                     }
                     url={`/checkout/payment`}
                     className="relative mx-auto max-w-[26.875rem] lg:sticky lg:top-0"

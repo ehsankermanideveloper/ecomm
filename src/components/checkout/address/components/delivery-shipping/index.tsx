@@ -15,8 +15,9 @@ interface DeliveryShippingProps {
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     const { partialAddInfo } = useCartActions()
 
-    const { cart, error, isLoading } = useSelector(selectCart)
+    const { cart: cartData } = useCartActions()
 
+    const cart = cartData?.result
     const selected = cart?.shipmentMethodId ?? ''
 
     const handleSelect = (shipmentMethodId: string) =>
@@ -25,16 +26,16 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     return (
         <RadioGroup
             value={selected}
-            className="flex flex-col justify-start gap-3"
+            className="flex w-full flex-col justify-start gap-5"
             onValueChange={handleSelect}
         >
-            {cart.availableShipmentMethods.map((shippingMethod) => (
-                <div className="flex flex-col items-start justify-start">
+            {cart?.availableShipmentMethods?.map((shippingMethod) => (
+                <div className="flex w-full flex-col items-start justify-start">
                     <div
                         onClick={() => handleSelect(shippingMethod.id)}
                         key={shippingMethod.id}
                         className={cn(
-                            'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
+                            'flex w-full flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
                             !shippingMethod.active && 'text-[#ACC6CD]',
                             selected === shippingMethod.id &&
                                 'border-[0.125rem] border-[#3570DB]'
@@ -81,8 +82,8 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                     </div>
                     {selected === shippingMethod.id && (
                         <>
-                            <ShippingDetails />
-                            <SelectTimes />
+                            {/* <ShippingDetails /> */}
+                            <SelectTimes  className='my-4' />
                         </>
                     )}
                 </div>
