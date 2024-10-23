@@ -17,7 +17,7 @@ const DownloadSection: FC<DownloadSectionProps> = ({}) => {
                     {/* <Button>Download for ios</Button> */}
                     <Button>
                         <a
-                            href="https://expo.dev/artifacts/eas/xdrWXGtB2EdWVTEVT4rSQ1.apk"
+                            href="https://expo.dev/artifacts/eas/uBsFnfKik5nwESFrVJy8NA.apk"
                             target="_blank"
                             download={true}
                         >

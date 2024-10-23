@@ -1,4 +1,3 @@
-'use client'
 import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import React from 'react'
