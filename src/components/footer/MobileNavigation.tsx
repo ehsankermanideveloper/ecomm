@@ -61,15 +61,15 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             title: 'Cart',
             url: '/cart',
         },
-        {
-            icon: (
-                <SearchStatus
-                    variant={selected === 'Category' ? 'Bold' : 'Outline'}
-                />
-            ),
-            title: 'Category',
-            url: '/category/test',
-        },
+        // {
+        //     icon: (
+        //         <SearchStatus
+        //             variant={selected === 'Category' ? 'Bold' : 'Outline'}
+        //         />
+        //     ),
+        //     title: 'Category',
+        //     url: '/category/test',
+        // },
         {
             icon: <Home variant={selected === 'Home' ? 'Bold' : 'Outline'} />,
             title: 'Home',
