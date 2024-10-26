@@ -26,8 +26,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-    const { setParam } = useQueryParams()
+    const { setParam, param } = useQueryParams()
 
+    const emailOrPhoneNumber = param('emailOrPhoneNumber')
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: ({
             emailOrPhoneNumber,
@@ -85,6 +86,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    defaultValue={emailOrPhoneNumber}
                     placeholder="test@gmail.com"
                     label="Email or Phone number"
                     autoFocus

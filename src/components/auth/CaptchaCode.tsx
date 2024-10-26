@@ -96,6 +96,25 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             >
                 Verify
             </Button>
+
+
+            <span
+                className="flex cursor-pointer mt-14 mx-auto flex-row justify-center gap-1 text-primary-600 underline"
+                onClick={() => {
+                    setParam([{ name: 'form', value: FormType.getUserName }])
+                }}
+            >
+                <Edit size="1.5rem" variant="Outline" />
+                Change email or phone number
+            </span>
+            <span
+                className="mx-auto mt-8 cursor-pointer text-[#3570DB]"
+                onClick={() =>
+                    setParam([{ name: 'form', value: FormType.enterPassword }])
+                }
+            >
+                Sign in with Password
+            </span>
         </form>
     )
 }

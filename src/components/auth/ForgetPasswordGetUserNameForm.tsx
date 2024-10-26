@@ -26,8 +26,12 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
+
     const { param, setParam } = useQueryParams()
     const { setLoading } = useLoading()
+
+    const emailOrPhoneNumber = param('emailOrPhoneNumber')
+
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: checkUser,
     })
@@ -78,6 +82,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    defaultValue={emailOrPhoneNumber}
                     autoFocus
                     placeholder="test@gmail.com"
                     label="Email or Phone number"
