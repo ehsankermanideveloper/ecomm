@@ -1,12 +1,11 @@
 import { gettingUs, usHelp } from '@/components/footer/FooterLinks'
+import { useLogout } from '@/hooks/useLogout'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { useUserData } from '@/queries/user/getUserData'
 import { Add } from 'iconsax-react'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
-import useUser from '@/queries/auth/useUserData'
-import { useLogout } from '@/hooks/useLogout'
 
 interface MenuListProps {
     open: boolean
