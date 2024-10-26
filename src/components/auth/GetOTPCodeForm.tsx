@@ -6,14 +6,13 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
-import { useEffect, useState, useRef, type FC } from 'react'
+import useLoading from '@/hooks/useLoading'
+import { useRouter } from '@/navigation'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
-import useLoading from '@/hooks/useLoading'
-import { useRouter } from '@/navigation'
-import { useUserData } from '@/queries/user/getUserData'
 
 interface GetVerificationCodeFormProps {}
 
@@ -24,7 +23,6 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
-    const { refetchUserData } = useUserData()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
@@ -69,7 +67,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     useEffect(() => {
         if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
             dispatch(login(data?.result?.token)).then(async () => {
-                await refetchUserData()
                 setParam([{ name: 'form', value: FormType.welcome }])
             })
         else if (
@@ -78,7 +75,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             type === typeOfAction.SIGNIN
         )
             dispatch(login(data?.result?.token)).then(async () => {
-                await refetchUserData()
                 router.refresh()
                 router.push(backUrl ?? '/')
             })

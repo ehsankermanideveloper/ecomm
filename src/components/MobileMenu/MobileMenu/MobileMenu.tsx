@@ -1,23 +1,24 @@
 import { showNameOfUser } from '@/lib/showNameOfUser'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import { useUserData } from '@/queries/user/getUserData'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
+import useUserData from '@/queries/auth/useUserData'
 
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
-    const { userData } = useUserData()
+    const { user } = useUserData()
+    const userData=user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
     const toggleMenu = () => {
         setIsOpen(!isOpen)
     }
 
-    const user = () => {
+    const userInfo = () => {
         return (
             <>
                 <MenuList open={isOpen} onClose={toggleMenu} />
@@ -45,7 +46,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                 >
                     <HambergerMenu className="h-6 w-6 text-gray-950" />
                 </button>
-                {user()}
+                {userInfo()}
             </div>
         </div>
     )

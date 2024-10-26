@@ -1,11 +1,12 @@
 'use client'
 import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 
-import { Link, useRouter } from '@/navigation'
-import { useUserData } from '@/queries/user/getUserData'
-import { getUser, logout } from '@/redux/auth/authSlice'
+import { Link } from '@/navigation'
+
+import { useLogout } from '@/hooks/useLogout'
+import useUserData from '@/queries/auth/useUserData'
+import { getUser } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
-import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, type FC } from 'react'
 import {
     NavigationMenu,
@@ -14,14 +15,13 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
-import { useLogout } from '@/hooks/useLogout'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
-    const { userData, refetchUserData } = useUserData()
-    const user = userData
+    const { user: userData } = useUserData()
+    const user = userData?.user
 
     const { logout } = useLogout()
 
@@ -30,8 +30,11 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     }
 
     useEffect(() => {
+        console.log({ userData })
+    }, [userData])
+
+    useEffect(() => {
         dispatch(getUser())
-        refetchUserData()
     }, [dispatch])
 
     if (user)

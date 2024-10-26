@@ -1,12 +1,13 @@
 import { gettingUs, usHelp } from '@/components/footer/FooterLinks'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import { useUserData } from '@/queries/user/getUserData'
+
 import { Add } from 'iconsax-react'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
 import useUser from '@/queries/auth/useUserData'
 import { useLogout } from '@/hooks/useLogout'
+import useUserData from '@/queries/auth/useUserData'
 
 interface MenuListProps {
     open: boolean
@@ -14,7 +15,8 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const { userData } = useUserData()
+    const { user } = useUserData()
+    const userData = user?.user
     const { logout } = useLogout()
 
     const handleLogout = async () => {

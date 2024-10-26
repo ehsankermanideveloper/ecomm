@@ -9,7 +9,41 @@ type Props = {
     accessToken: string
 }
 
-export const getUserDataInit = async (data: Props) => {
+export type InitUserResult = {
+    user: {
+        firstName: string
+        lastName: string
+        birthDate: string
+        phone: string
+        email: string
+        status: 1
+        avatarUrl: string
+    }
+    dateTime: string
+    isLoggedIn: true
+    notification: {
+        count: number
+        list: {
+            id: string
+            createdAt: string
+            title: string
+            content: string
+            subject: string
+            type: string
+            status: string
+            priority: string
+            createdBy: string
+        }[]
+    }
+    order: {
+        count: number
+    }
+    review: {
+        count: number
+    }
+}
+
+export const getUserDataInit = async (): Promise<Response<InitUserResult>> => {
     const res = await fetchWithAuth(`/user/init?lang=en`, {
         headers: {
             'Content-Type': 'application/json',

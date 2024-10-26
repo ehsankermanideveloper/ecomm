@@ -3,23 +3,20 @@ import { loginByPassword } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { Edit, Eye } from 'iconsax-react'
+import { Edit } from 'iconsax-react'
 
+import { useRouter } from '@/navigation'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
-import { InputWithActionButton } from '../form/inputWithActionButton'
-import { Button } from '../ui/button'
-import { useRouter } from '@/navigation'
-import { useUserData } from '@/queries/user/getUserData'
 import { InputPassword } from '../form/InputPassword'
+import { Button } from '../ui/button'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
     password: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
-    const { refetchUserData } = useUserData()
     const {
         register,
         handleSubmit,
@@ -43,8 +40,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
 
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
-            dispatch(login(data?.result?.token)).then(async() => {
-                await refetchUserData()
+            dispatch(login(data?.result?.token)).then(async () => {
                 router.push(backUrl ?? '/')
             })
         }

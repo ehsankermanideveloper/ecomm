@@ -12,8 +12,7 @@ import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
+import useUserData from '@/queries/auth/useUserData'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -29,8 +28,8 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const userData = useAppSelector(selectAuth)
-    const user = userData?.user
+    const userData = useUserData()
+    const user = userData?.user?.user
     const { param } = useQueryParams()
 
     const backUrl = param('backUrl')

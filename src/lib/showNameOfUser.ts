@@ -1,8 +1,11 @@
-import { LargeUserDataResult } from '@/queries/user/getUserData'
+type UserInfo = {
+    firstName: string
+    lastName: string
+    email: string
+    phone: string
+}
 
-export const showNameOfUser = (
-    user: LargeUserDataResult['result']
-): string | null => {
+export const showNameOfUser = (user: UserInfo): string | null => {
     if (user === null) return null
 
     const nameOfUser = `${user?.firstName} ${user?.lastName}`

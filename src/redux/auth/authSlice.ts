@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import { getUserDataInit } from '@/queries/user/getUserData'
+import { getUserDataInit, InitUserResult } from '@/queries/user/getUserData'
 import { clearSession, getSession, setSession } from '@/utils/session'
 import { RootState } from '../store'
 import { logoutUser } from '@/queries/auth/logout'
@@ -12,7 +12,7 @@ import {
 import { getCartData } from '../cart/cartSlice'
 
 interface AuthState {
-    user: any
+    user: InitUserResult
     accessToken: string | null
     refreshToken: string | null
     status: 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -37,7 +37,7 @@ export const login = createAsyncThunk(
         { dispatch }
     ) => {
         await setSession({ accessToken, refreshToken })
-        const response = await getUserDataInit({ accessToken })
+        const response = await getUserDataInit()
         if (response.success && response?.result) {
             const cart = await mergeCartAPI({ accessToken })
             if (cart?.result?.id) {
@@ -55,9 +55,7 @@ export const getUser = createAsyncThunk(
     async (_, { dispatch }) => {
         const token = await getSession()
         if (!token.accessToken) return
-        const response = await getUserDataInit({
-            accessToken: token.accessToken,
-        })
+        const response = await getUserDataInit()
 
         if (response.success && response?.result) {
             dispatch(setUser(response?.result))

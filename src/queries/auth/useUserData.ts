@@ -2,6 +2,10 @@ import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { NotificationsType } from '../notifications/useNotifications'
+import { useSelector } from 'react-redux'
+import { getUser, selectAuth } from '@/redux/auth/authSlice'
+import { useEffect } from 'react'
+import { useAppDispatch } from '@/redux/store'
 
 type UserDataType = {
     user: {
@@ -22,9 +26,18 @@ type UserDataType = {
 }
 
 export default function useUserData() {
-    return useQuery({
+    const data = useSelector(selectAuth)
+    const dispatch = useAppDispatch()
+
+    useEffect(() => {
+        dispatch(getUser())
+    }, [])
+
+    const userData = useQuery({
         queryKey: ['userData'],
         queryFn: async (): Promise<Response<UserDataType>> =>
             await fetchWithAuth('/user/init?lang=en').then((r) => r.json()),
     })
+
+    return { user: data?.user, userData }
 }

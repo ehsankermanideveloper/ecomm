@@ -10,7 +10,7 @@ export default function SidebarMenu() {
     const router = useRouter()
     const pathname = usePathname()
     const activeMenuItem = pathname.split('/')[2]
-    const { data: userData } = useUserData()
+    const {user: userData } = useUserData()
     const dispatch = useAppDispatch()
 
     return (
@@ -28,7 +28,7 @@ export default function SidebarMenu() {
 
                             {link == '/dashboard/notifications' && (
                                 <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-white text-xs font-semibold text-primary-500">
-                                    {userData?.result?.notification?.count}
+                                    {userData?.notification?.count}
                                 </div>
                             )}
 
