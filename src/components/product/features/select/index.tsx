@@ -64,13 +64,13 @@ export default function FeatureSelect({
 
                 <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
-                        const isSelected = item.value === fieldSuggest.value
+                        const isSelected = item?.value === fieldSuggest?.value
                         return (
                             <button
-                                aria-label={item.value}
-                                key={`product-size-${item.value}`}
+                                aria-label={item?.value}
+                                key={`product-size-${item?.value}`}
                                 className={`rounded-lg bg-white px-10 py-2 ${!isSelected ? '' : 'shadow shadow-primary-500'}`}
-                                onClick={() => handleClick(item.value)}
+                                onClick={() => handleClick(item?.value)}
                                 aria-pressed={isSelected}
                             >
                                 {item?.name}
