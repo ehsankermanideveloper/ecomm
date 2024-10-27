@@ -29,7 +29,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                 urlLink={`/cart`}
                 title="Delivery and Shipping"
             />
-            <PageTitle title="Address" />
+            <PageTitle title="Address" backUrl='/cart' />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <div className={cn('flex w-full flex-col gap-5', className)}>
                     <SelectedAddress />

@@ -16,21 +16,27 @@ import {
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useEffect, type FC } from 'react'
+import { useUserData } from '@/queries/user/getUserData'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { validate } from 'uuid'
 
 interface NewAddressFormProps {
     postalAddress?: string
     location?: Location
     onClose?: () => void
 }
-
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
     location,
     onClose,
 }) => {
+    const [useMyName, setUseMyName] = useState<boolean>(false)
     const { cities, countries, states, getStates, getCities } = useAddresses()
+    const { userData } = useUserData()
+    const lastName = userData?.lastName
+    const firstName = userData?.firstName
+    const phone = userData?.phone
     const { partialAddInfo } = useCartActions()
     const {
         watch,
@@ -45,6 +51,15 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         await partialAddInfo({ address: data })
         onClose()
     }
+    useEffect(() => {
+        if (useMyName) {
+            setValue('name', firstName + ' ' + lastName)
+            setValue('phone', phone)
+        } else {
+            setValue('name', '')
+            setValue('phone', '')
+        }
+    }, [useMyName])
 
     useEffect(() => {
         if (postalAddress) setValue('postalAddress', postalAddress)
@@ -60,6 +75,13 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         const stateId = getValues('stateId')
         if (stateId) getCities(stateId)
     }, [watch('stateId')])
+
+
+    useEffect(() => {
+        register('countryId', { required: 'Country is required' });
+        register('cityId', { required: 'City is required' });
+        register('stateId', { required: 'State is required' });
+      }, [register]);
 
     return (
         <form
@@ -81,11 +103,13 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <Select
                 defaultValue={getValues('countryId')}
                 onValueChange={(e) => setValue('countryId', e)}
+                
             >
                 <SelectTrigger
                     label="Country"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
+                    error={errors?.countryId?.message}
                 >
                     <SelectValue
                         className="placeholder:text-red-500"
@@ -106,6 +130,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 onValueChange={(e) => setValue('stateId', e)}
             >
                 <SelectTrigger
+                    error={errors?.stateId?.message}
                     label="State"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
@@ -127,6 +152,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 onValueChange={(e) => setValue('cityId', e)}
             >
                 <SelectTrigger
+                    error={errors?.cityId?.message}
                     label="City"
                     className="col-span-6 w-full"
                     icon={<HelpCircle height={20} width={20} />}
@@ -150,20 +176,27 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 placeholder="ZIP Code"
                 label="ZIP Code"
                 type="number"
-                {...register('postalCode')}
+                {...register('postalCode', {
+                    required: 'ZIP Code is required',
+                })}
+                error={errors?.postalCode?.message}
             />
             <span className="col-span-12 text-xl font-bold text-[#212121]">
                 Details of the Recipient
             </span>
             <InputWithActionButton
-                {...register('name')}
+                disabled={useMyName}
+                {...register('name', { required: 'Name is required' })}
+                error={errors?.name?.message}
                 button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Enter your full name"
                 label="Name"
             />
             <InputWithActionButton
-                {...register('phone')}
+                disabled={useMyName}
+                {...register('phone', { required: 'Phone number is required' })}
+                error={errors?.phone?.message}
                 button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Phone number"
@@ -171,7 +204,17 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 type="number"
             />
             <span className="col-span-12 flex flex-row items-center justify-start gap-2">
-                <Checkbox className="" />I am the recipient myself
+                <Checkbox
+                    disabled={
+                        lastName === null ||
+                        firstName === null ||
+                        phone === null
+                    }
+                    checked={useMyName}
+                    className=""
+                    onCheckedChange={(e) => setUseMyName(e as boolean)}
+                />
+                I am the recipient myself
             </span>
             <Button
                 type="submit"
