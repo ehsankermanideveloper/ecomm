@@ -33,7 +33,6 @@ export function MegaMenu() {
     const { data: menuData } = useMenuCategories()
 
     const handleOutsideClick = (event: MouseEvent) => {
-        // Close the menu if the user clicks outside of the menu
         if (
             menuRef.current &&
             !menuRef.current.contains(event.target as Node)
