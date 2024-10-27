@@ -72,17 +72,17 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const isSelected = item.value === fieldSuggest.value
+                    const isSelected = item?.value === fieldSuggest?.value
                     return (
                         <button
-                            aria-label={item.value}
-                            key={`product-color-${item.value}`}
+                            aria-label={item?.value}
+                            key={`product-color-${item?.value}`}
                             className={`rounded-lg border-2 p-4 transition-colors duration-200 ${
                                 isSelected
                                     ? 'border-white bg-white shadow-lg-light'
                                     : 'border-[#CDCFD2] bg-[#F5F5F7]'
                             }`}
-                            onClick={() => handleClick(item.value)}
+                            onClick={() => handleClick(item?.value)}
                             aria-pressed={isSelected}
                         >
                             <div

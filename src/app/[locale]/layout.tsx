@@ -45,19 +45,8 @@ export default async function LocaleLayout({
     const messages = await getMessages()
 
     return (
-        <html
-            className="h-full"
-            lang={locale}
-            dir={locale === 'ar' ? 'rtl' : 'ltr'}
-        >
-            <body className={clsx('flex h-full flex-col')}>
-                <NextIntlClientProvider messages={messages}>
-                    <AppProviders>
-                        <SpinnerMainPage />
-                        <MainLayout>{children}</MainLayout>
-                    </AppProviders>
-                </NextIntlClientProvider>
-            </body>
-        </html>
+        <NextIntlClientProvider messages={messages}>
+            <MainLayout>{children}</MainLayout>
+        </NextIntlClientProvider>
     )
 }
