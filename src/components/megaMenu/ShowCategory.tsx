@@ -23,10 +23,6 @@ const ShowCategory: FC<ShowCategoryProps> = ({
         useState<MenuTreeCategoriesItemType>(null)
 
     useEffect(() => {
-        console.log({ showCategorySelected })
-    }, [showCategorySelected])
-
-    useEffect(() => {
         setShowCategorySelected(children?.[0])
     }, [])
 
