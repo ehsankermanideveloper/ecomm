@@ -62,14 +62,14 @@ export default function FeatureSelect({
                     </span>
                 </div>
 
-                <div className="scroll-0 flex gap-3 overflow-x-auto px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+                <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
                         const isSelected = item.value === fieldSuggest.value
                         return (
                             <button
                                 aria-label={item.value}
                                 key={`product-size-${item.value}`}
-                                className={`rounded-lg border-2 px-10 py-2 ${isSelected ? 'border-white bg-white shadow' : 'border-[#CDCFD2] bg-[#F5F5F7]'}`}
+                                className={`rounded-lg bg-white px-10 py-2 ${!isSelected ? '' : 'shadow shadow-primary-500'}`}
                                 onClick={() => handleClick(item.value)}
                                 aria-pressed={isSelected}
                             >
