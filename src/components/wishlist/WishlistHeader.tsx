@@ -1,5 +1,7 @@
 'use client'
+import { useRouter } from '@/navigation'
 import { Heart } from 'iconsax-react'
+import Cookies from 'js-cookie'
 import Image from 'next/image'
 import { Fragment, type FC } from 'react'
 import { Button } from '../ui/button'
@@ -10,18 +12,14 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-right-menu'
-import { WishlistHeaderProps } from './type'
-import Cookies from 'js-cookie'
-import { useRouter } from '@/navigation'
-import { Response } from '@/queries/types'
-import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
+import useFavorites from '@/queries/wishlists/useFavorites'
+import WishlistIcon from '../wishListIcon/wishlistIcon'
 
-const WishlistHeader: FC<Response<FavoritesResultType[]>> = ({
-    success,
-    result,
-    pagination,
-}) => {
+const WishlistHeader = () => {
+    const { data, isSuccess } = useFavorites()
+
     const router = useRouter()
+    const favoriteList = data?.result
 
     const handleAllFavorites = () => {
         const accessToken = Cookies.get('accessToken')
@@ -34,7 +32,7 @@ const WishlistHeader: FC<Response<FavoritesResultType[]>> = ({
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                            <Heart size="1.5rem" color="#070707" />
+                            <WishlistIcon  />
                             <span className="flex flex-col items-start gap-2 text-sm font-normal">
                                 Recorder
                                 <span className="text-base font-semibold">
@@ -46,13 +44,13 @@ const WishlistHeader: FC<Response<FavoritesResultType[]>> = ({
                         <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
                             <div className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                 <div className="sticky top-0 z-10 w-full bg-white p-4 pt-6 text-xl font-bold text-[#070707] shadow">
-                                    Favorites ({result?.length ?? 0})
+                                    Favorites ({favoriteList?.length ?? 0})
                                 </div>
                                 <div className="max-h-[20rem] w-full overflow-y-auto">
                                     <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                     <div className="flex w-full flex-col">
-                                        {success &&
-                                            result?.map(
+                                        {isSuccess &&
+                                            favoriteList?.map(
                                                 (
                                                     {
                                                         product,

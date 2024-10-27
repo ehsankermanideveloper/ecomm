@@ -12,7 +12,7 @@ interface PageTitleProps {
 const PageTitle: FC<PageTitleProps> = ({ title, className, backUrl }) => {
     if (backUrl)
         return (
-            <div className="flex flex-row justify-start items-center gap-4">
+            <div className="flex flex-row justify-start items-center gap-4 ">
                 <Link href={backUrl}>
                     <ArrowLeft className="h-8 w-8 text-gray-950" />
                 </Link>

@@ -20,6 +20,7 @@ import {
 import { useMediaQuery } from 'usehooks-ts'
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = {
     open?: boolean
@@ -42,7 +43,7 @@ export default function Modal2({
     trigger,
 }: Props) {
     const [open, setOpen] = React.useState(false)
-    const isDesktop = useMediaQuery('(min-width: 1024px)')
+    const { isDesktop } = useResponsive()
 
     const handleClose = () => {
         setOpen(false)
@@ -58,7 +59,7 @@ export default function Modal2({
 
     if (isDesktop) {
         return (
-            <Dialog open={open} onOpenChange={setOpen} >
+            <Dialog open={open} onOpenChange={setOpen}>
                 <DialogTrigger asChild>{trigger}</DialogTrigger>
                 <DialogContent
                     className={cn(

@@ -4,7 +4,7 @@ import { Fragment, useEffect, type FC } from 'react'
 
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 
-import { Add, Minus, Trash } from 'iconsax-react'
+import { Trash } from 'iconsax-react'
 
 import { Button } from '@/components/ui/button'
 import {

@@ -1,14 +1,15 @@
 'use client'
+
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
+import getFavorite from '@/queries/wishlists/getFavorite'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
-import { Heart, Home, ProfileCircle, SearchStatus } from 'iconsax-react'
-import { useState, type FC } from 'react'
-import ShoppingCartIcon from '../ShoppingCartIcon.tsx'
-import ButtonFavorite from '../buttons/favorite/index.jsx'
 import { useQuery } from '@tanstack/react-query'
-import getFavorite from '@/queries/wishlists/getFavorite'
+import { Home, ProfileCircle } from 'iconsax-react'
+import { useState, type FC } from 'react'
+import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
+import WishlistIcon from '../wishListIcon/wishlistIcon'
 
 interface MobileNavigationProps {}
 
@@ -36,14 +37,9 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         },
         {
             icon: (
-                <div className="relative">
-                    <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
-                        {dataFav?.result?.length ?? 0}
-                    </div>
-                    <Heart
-                        variant={selected === 'Favorite' ? 'Bold' : 'Outline'}
-                    />
-                </div>
+                <WishlistIcon
+                    variant={selected === 'Favorite' ? 'Bold' : 'Outline'}
+                />
             ),
             title: 'Favorites',
             url: '/dashboard/myList',

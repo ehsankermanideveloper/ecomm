@@ -6,10 +6,7 @@ import getFavorite from '@/queries/wishlists/getFavorite'
 import { useQuery } from '@tanstack/react-query'
 
 export default function UserInfo({}) {
-    const { data: wishlist } = useQuery({
-        queryKey: ['get-favorite'],
-        queryFn: getFavorite,
-    })
+ 
 
     return (
         <ul className="my-auto flex h-11 min-w-fit flex-row justify-center gap-6">
@@ -17,7 +14,7 @@ export default function UserInfo({}) {
                 <AccountHeader />
             </li>
             <li className="flex flex-row">
-                <WishlistHeader {...wishlist} />
+                <WishlistHeader  />
             </li>
             <li className="flex flex-row">
                 <CartHeader />
