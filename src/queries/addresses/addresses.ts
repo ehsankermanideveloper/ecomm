@@ -1,7 +1,9 @@
+'use client'
 const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 
 export type Location = {
     latitude: number
@@ -24,6 +26,38 @@ export type AddressType = {
 }
 
 type Result = AddressType[]
+
+export type ResultAddress = {
+    isActive: string
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    userId: string
+    countryId: string
+    stateId: string
+    cityId: string
+    postalAddress: string
+    postalCode: string
+    location: {
+        latitude: number
+        longitude: number
+        address: string
+    }
+    name: string
+    phone: string
+    type: string
+    city: {
+        name: string
+    }
+    state: {
+        isActive: true
+        name: string
+    }
+    country: {
+        name: string
+    }
+}
 
 export type AddressListType = {
     result: Result
@@ -143,7 +177,7 @@ export const useAddresses = () => {
 
     const getAddresses = useInfiniteQuery({
         queryKey: ['AddressList'],
-        queryFn: async ({ pageParam }): Promise<AddressListType> => {
+        queryFn: async ({ pageParam }): Promise<Response<ResultAddress[]>> => {
             const response = await fetchWithAuth(
                 `/locations/addresses?size=${size}&offset=${pageParam}`
             )
