@@ -25,10 +25,11 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
-            handleUpdateQuantity({
-                itemId: product?.id,
-                qty,
-            })
+            if (product.qty !== qty)
+                handleUpdateQuantity({
+                    itemId: product?.id,
+                    qty,
+                })
         }, 500)
 
         return () => clearTimeout(delayDebounceFn)

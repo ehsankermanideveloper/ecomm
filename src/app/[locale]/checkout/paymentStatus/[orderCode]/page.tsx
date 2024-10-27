@@ -1,4 +1,4 @@
-'use client'
+
 import PaymentStatus from '@/components/checkout/placeOrder/paymentStatus'
 import { redirect } from '@/navigation'
 

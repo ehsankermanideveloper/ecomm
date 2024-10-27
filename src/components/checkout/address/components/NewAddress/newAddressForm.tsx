@@ -90,7 +90,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         >
             <InputWithActionButton
                 defaultValue={getValues('postalAddress')}
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-12 w-full"
                 placeholder="enter your Address"
                 label="Delivery information"
@@ -108,7 +108,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 <SelectTrigger
                     label="Country"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
                     error={errors?.countryId?.message}
                 >
                     <SelectValue
@@ -133,7 +133,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     error={errors?.stateId?.message}
                     label="State"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder="State" />
                 </SelectTrigger>
@@ -155,7 +155,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     error={errors?.cityId?.message}
                     label="City"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder="City" />
                 </SelectTrigger>
@@ -171,7 +171,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <InputWithActionButton
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="ZIP Code"
                 label="ZIP Code"
@@ -188,7 +188,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 disabled={useMyName}
                 {...register('name', { required: 'Name is required' })}
                 error={errors?.name?.message}
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Enter your full name"
                 label="Name"
@@ -197,7 +197,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 disabled={useMyName}
                 {...register('phone', { required: 'Phone number is required' })}
                 error={errors?.phone?.message}
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Phone number"
                 label="Phone number"
