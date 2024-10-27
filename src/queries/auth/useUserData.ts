@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux'
 import { getUser, selectAuth } from '@/redux/auth/authSlice'
 import { useEffect } from 'react'
 import { useAppDispatch } from '@/redux/store'
+import { Refresh } from 'iconsax-react'
 
 type UserDataType = {
     user: {
@@ -33,11 +34,15 @@ export default function useUserData() {
         dispatch(getUser())
     }, [])
 
+    const refetch = () => {
+        dispatch(getUser())
+    }
+
     const userData = useQuery({
         queryKey: ['userData'],
         queryFn: async (): Promise<Response<UserDataType>> =>
             await fetchWithAuth('/user/init?lang=en').then((r) => r.json()),
     })
 
-    return { user: data?.user, userData }
+    return { user: data?.user, userData, refetch }
 }

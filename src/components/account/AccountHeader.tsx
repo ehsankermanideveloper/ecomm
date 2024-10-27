@@ -20,7 +20,7 @@ interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
-    const { user: userData } = useUserData()
+    const { user: userData, refetch } = useUserData()
     const user = userData?.user
 
     const { logout } = useLogout()
@@ -30,11 +30,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     }
 
     useEffect(() => {
-        console.log({ userData })
-    }, [userData])
-
-    useEffect(() => {
-        dispatch(getUser())
+        refetch()
     }, [dispatch])
 
     if (user)
