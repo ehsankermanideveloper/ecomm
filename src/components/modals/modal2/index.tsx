@@ -17,7 +17,6 @@ import {
     DrawerTrigger,
 } from '@/components/ui/drawer'
 
-import { useMediaQuery } from 'usehooks-ts'
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import useResponsive from '@/lib/useResponsive'
@@ -32,6 +31,7 @@ type Props = {
     component:
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
+    componentProps?: any 
 }
 
 export default function Modal2({
@@ -41,6 +41,7 @@ export default function Modal2({
     className,
     modalName,
     trigger,
+    componentProps, 
 }: Props) {
     const [open, setOpen] = React.useState(false)
     const { isDesktop } = useResponsive()
@@ -72,7 +73,7 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    <ComponentWithClose handleClose={handleClose} />
+                    <ComponentWithClose handleClose={handleClose} {...componentProps} />
                 </DialogContent>
             </Dialog>
         )
@@ -100,7 +101,7 @@ export default function Modal2({
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                <ComponentWithClose handleClose={handleClose} />
+                <ComponentWithClose handleClose={handleClose} {...componentProps} />
             </DrawerContent>
         </Drawer>
     )

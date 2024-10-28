@@ -1,47 +1,62 @@
 'use client'
-import NewAddress from '@/components/checkout/address/components/NewAddress/NewAddress'
+import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import useLoading from '@/hooks/useLoading'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
-import { LocationAdd } from 'iconsax-react'
+import { Add, LocationAdd } from 'iconsax-react'
+import { useEffect } from 'react'
 import ShowAddress from './ShowAddress'
 
 type Props = {
     className?: string
 }
 export default function Addresses({ className }: Props) {
-    const { getAddresses } = useAddresses()
-    const addresses = getAddresses?.data?.pages
+    const { addresses: addressList, refetch } = useAddresses()
+    const { isDesktop } = useResponsive()
+    const addresses = addressList?.result
 
     return (
         <div className={cn('', className)}>
             <HeaderMobile
-                title="Addresses"
+                title="Locations"
                 className="mb-8 lg:hidden"
                 backLink="/dashboard"
             />
 
             <ul className="mb-10 flex w-full justify-between text-lg font-medium">
-                <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
+                <li className="-mb-[1px] hidden border-b-4 border-primary-500 pb-2 lg:flex">
                     <button className="flex items-center gap-2.5 capitalize text-primary-500">
                         My Addresses
                         <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
-                            {addresses?.[0]?.result?.length}
+                            {addresses?.length}
                         </div>
                     </button>
                 </li>
                 <li className="w-fit">
                     <Modal2
                         trigger={
-                            <Button
-                                variant="outline"
-                                className="rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
-                            >
-                                <LocationAdd size="1.25rem" />
-                                Add New address
-                            </Button>
+                            isDesktop ? (
+                                <Button
+                                    variant="outline"
+                                    className="rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
+                                >
+                                    <span className="hidden flex-row justify-start gap-1 lg:flex">
+                                        <LocationAdd size="1.25rem" />
+                                        Add New address
+                                    </span>
+                                </Button>
+                            ) : (
+                                <Button
+                                    variant="default"
+                                    className="fixed bottom-24 end-7 z-50 h-14 w-14 rounded-full p-0 lg:hidden"
+                                >
+                                    <Add size={50} />
+                                </Button>
+                            )
                         }
                         modalName="New Address"
                         component={NewAddress}
@@ -60,7 +75,7 @@ export default function Addresses({ className }: Props) {
                         trigger={
                             <Button
                                 variant="outline"
-                                className="rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
+                                className="mt-4 rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
                             >
                                 <LocationAdd size="1.25rem" />
                                 Add New address
@@ -73,15 +88,14 @@ export default function Addresses({ className }: Props) {
                 </div>
             ) : (
                 <div className="flex flex-col gap-10 divide-y-2">
-                    {addresses?.map((page) =>
-                        page?.result?.map((address) => (
-                            <ShowAddress
-                                className="pt-8"
-                                key={address?.id}
-                                address={address}
-                            />
-                        ))
-                    )}
+                    {addresses?.map((address) => (
+                        <ShowAddress
+                            refetch={refetch}
+                            className="pt-8"
+                            key={address?.id}
+                            address={address}
+                        />
+                    ))}
                 </div>
             )}
         </div>

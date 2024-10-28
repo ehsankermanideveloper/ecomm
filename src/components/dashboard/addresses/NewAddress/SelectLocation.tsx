@@ -10,6 +10,7 @@ import Loading from '@/components/loading/Loading'
 import useLoading from '@/hooks/useLoading'
 
 interface SelectLocationProps {
+    location?: Location
     onSelectLocation?: ({
         address,
         location,
@@ -19,9 +20,12 @@ interface SelectLocationProps {
     }) => void
 }
 
-const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
+const SelectLocation: FC<SelectLocationProps> = ({
+    onSelectLocation,
+    location: defaultLocation,
+}) => {
     const [location, setLocation] = useState<Location>()
-    const {setLoading}=useLoading()
+    const { setLoading } = useLoading()
     const { getAddressWithLocation } = useAddresses()
     const handleContinue = async () => {
         if (location) {
@@ -29,9 +33,9 @@ const SelectLocation: FC<SelectLocationProps> = ({ onSelectLocation }) => {
         }
     }
 
-useEffect(()=>{
-    setLoading(getAddressWithLocation.isPending)
-},[getAddressWithLocation?.isPending])
+    useEffect(() => {
+        setLoading(getAddressWithLocation.isPending)
+    }, [getAddressWithLocation?.isPending])
 
     useEffect(() => {
         if (onSelectLocation && getAddressWithLocation?.isSuccess && location)
@@ -45,7 +49,9 @@ useEffect(()=>{
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
                 <SearchBox className="absolute z-10 ms-[5%] mt-[1.875rem] w-[90%]" />
-                <SelectLocationMap onSelectLocation={setLocation} />
+                <SelectLocationMap
+                initialViewPort={{...defaultLocation,zoom:15}}
+                onSelectLocation={setLocation}  />
             </div>
 
             <div className="hidden w-full flex-row items-center justify-between lg:flex">

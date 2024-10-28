@@ -1,4 +1,4 @@
-import NewAddress from '@/components/checkout/address/components/NewAddress/NewAddress'
+import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import ShowLocationMap from '@/components/map/ShowLocationMap'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
@@ -13,31 +13,54 @@ import { ResultAddress } from '@/queries/addresses/addresses'
 import { More } from 'iconsax-react'
 import Image from 'next/image'
 import { useRef, type FC } from 'react'
+import DeleteAddress from './deleteAddress'
 
 interface ShowAddressProps {
     address: ResultAddress
     className?: string
+    refetch?: () => void
 }
 
-const ShowAddress: FC<ShowAddressProps> = ({ address, className }) => {
+const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     const editAddressRef = useRef(null)
+    const deleteAddressRef = useRef(null)
 
     const handleEditAddress = (e) => {
         if (editAddressRef?.current) {
             editAddressRef.current.click()
         }
     }
+    const handleDeleteAddress = (e) => {
+        if (deleteAddressRef?.current) {
+            deleteAddressRef.current.click()
+        }
+    }
 
-    const ShowField = ({ title, value }: { title: string; value: string }) => (
-        <span className="flex flex-col justify-start text-base font-medium text-gray-500">
+    const ShowField = ({
+        title,
+        value,
+        className,
+    }: {
+        title: string
+        value: string
+        className?: string
+    }) => (
+        <span
+            className={cn(
+                'flex flex-col justify-start text-base font-medium text-gray-500',
+                className
+            )}
+        >
             {title}
             <span className="text-xl font-semibold text-gray-950">{value}</span>
         </span>
     )
 
     return (
-        <div className={cn("h-full w-full",className)}>
+        <div className={cn('h-full w-full', className)}>
             <Modal2
+                onClose={refetch}
+                componentProps={{ address }}
                 trigger={
                     <Button
                         ref={editAddressRef}
@@ -51,7 +74,21 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className }) => {
                 component={NewAddress}
                 className="top-0 max-w-2xl lg:top-[50%]"
             />
-            <section className="flex flex-row items-center justify-between">
+            <Modal2
+                onClose={refetch}
+                trigger={
+                    <Button
+                        ref={deleteAddressRef}
+                        variant="outline"
+                        className="hidden rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
+                    ></Button>
+                }
+                componentProps={{ address }}
+                modalName="Delete Address"
+                component={DeleteAddress}
+                className="max-h-fit max-w-2xl lg:top-[50%]"
+            />
+            <section className="my-4 flex flex-row items-center justify-between">
                 <span className="flex flex-row items-center justify-start gap-4 text-xl font-bold text-gray-950">
                     <Image
                         width={100}
@@ -75,27 +112,43 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className }) => {
                             </Button>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
-                            <Button variant="ghost" onClick={handleEditAddress}>
+                            <Button
+                                variant="ghost"
+                                onClick={handleDeleteAddress}
+                            >
                                 Delete Address
                             </Button>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </section>
-            <span className="w-full text-xl font-semibold text-gray-950">
+            <span className="w-full py-4 text-xl font-semibold text-gray-950">
                 {address?.postalAddress}
             </span>
-            <section className="grid grid-cols-12 gap-6">
+            <section className="my-2 flex flex-col-reverse gap-4 lg:grid lg:grid-cols-12">
                 {address?.location && (
                     <ShowLocationMap
                         marker={address?.location}
-                        className="h-96 w-full col-span-9 rounded-3xl overflow-hidden"
+                        zoom={13}
+                        className="col-span-12 h-96 w-full overflow-hidden rounded-3xl lg:col-span-9"
                     />
                 )}
-                <div className='col-span-3 flex flex-col gap-6'>
-                    <ShowField title="City" value={address?.city?.name} />
-                    <ShowField title="ZipCode" value={address?.postalCode} />
-                    <ShowField title="Phone Number" value={address?.phone} />
+                <div className="col-span-12 grid grid-cols-2 grid-rows-2 lg:col-span-3 lg:grid-rows-6">
+                    <ShowField
+                        title="City"
+                        className="col-span-1 lg:col-span-2"
+                        value={address?.city?.name}
+                    />
+                    <ShowField
+                        className="col-span-1 lg:col-span-2"
+                        title="ZipCode"
+                        value={address?.postalCode}
+                    />
+                    <ShowField
+                        className="col-span-1 lg:col-span-2"
+                        title="Phone Number"
+                        value={address?.phone}
+                    />
                 </div>
             </section>
         </div>

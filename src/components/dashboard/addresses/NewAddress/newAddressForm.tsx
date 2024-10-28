@@ -13,6 +13,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import {
     Location,
     NewAddress,
+    ResultAddress,
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
@@ -25,14 +26,24 @@ interface NewAddressFormProps {
     postalAddress?: string
     location?: Location
     onClose?: () => void
+    address?: ResultAddress
 }
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
     location,
     onClose,
+    address,
 }) => {
     const [useMyName, setUseMyName] = useState<boolean>(false)
-    const { cities, countries, states, getStates, getCities } = useAddresses()
+    const {
+        cities,
+        countries,
+        states,
+        getStates,
+        getCities,
+        refetch,
+        updateAddress,
+    } = useAddresses()
     const { userData } = useUserData()
     const lastName = userData?.lastName
     const firstName = userData?.firstName
@@ -47,8 +58,21 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         formState: { errors },
     } = useForm<NewAddress>()
 
+    useEffect(() => {
+        if (address?.id) {
+            setValue('cityId', address.cityId)
+            setValue('countryId', address.countryId)
+            setValue('stateId', address.stateId)
+            setValue('postalCode', address.postalCode)
+            setValue('name', address.name)
+            setValue('phone', address.phone)
+        }
+    }, [address])
+
     const onSubmit: SubmitHandler<NewAddress> = async (data) => {
-        await partialAddInfo({ address: data })
+        if (address?.id) updateAddress.mutate({ data, id: address?.id })
+        else partialAddInfo({ address: data })
+        await refetch()
         onClose()
     }
     useEffect(() => {
@@ -76,12 +100,11 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         if (stateId) getCities(stateId)
     }, [watch('stateId')])
 
-
     useEffect(() => {
-        register('countryId', { required: 'Country is required' });
-        register('cityId', { required: 'City is required' });
-        register('stateId', { required: 'State is required' });
-      }, [register]);
+        register('countryId', { required: 'Country is required' })
+        register('cityId', { required: 'City is required' })
+        register('stateId', { required: 'State is required' })
+    }, [register])
 
     return (
         <form
@@ -101,9 +124,8 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 The above address is entered based on your selected location
             </span>
             <Select
-                defaultValue={getValues('countryId')}
+                value={getValues('countryId')}
                 onValueChange={(e) => setValue('countryId', e)}
-                
             >
                 <SelectTrigger
                     label="Country"
@@ -126,7 +148,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <Select
-                defaultValue={getValues('stateId')}
+                value={getValues('stateId')}
                 onValueChange={(e) => setValue('stateId', e)}
             >
                 <SelectTrigger
@@ -148,7 +170,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectContent>
             </Select>
             <Select
-                defaultValue={getValues('cityId')}
+                value={getValues('cityId')}
                 onValueChange={(e) => setValue('cityId', e)}
             >
                 <SelectTrigger
@@ -175,6 +197,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 className="col-span-6"
                 placeholder="ZIP Code"
                 label="ZIP Code"
+                defaultValue={getValues('postalCode')}
                 type="number"
                 {...register('postalCode', {
                     required: 'ZIP Code is required',
@@ -185,6 +208,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 Details of the Recipient
             </span>
             <InputWithActionButton
+                defaultValue={getValues('name')}
                 disabled={useMyName}
                 {...register('name', { required: 'Name is required' })}
                 error={errors?.name?.message}
@@ -194,6 +218,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 label="Name"
             />
             <InputWithActionButton
+                defaultValue={getValues('phone')}
                 disabled={useMyName}
                 {...register('phone', { required: 'Phone number is required' })}
                 error={errors?.phone?.message}
