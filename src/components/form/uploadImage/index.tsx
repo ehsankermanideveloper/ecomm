@@ -105,7 +105,7 @@ export function UploadImage({
 
             {images && (
                 <div className="flex flex-wrap gap-1.5">
-                    {images.map((image) => (
+                    {images?.map((image) => (
                         <div
                             key={image.id}
                             className="relative aspect-square w-14 rounded-lg border border-border-primary"

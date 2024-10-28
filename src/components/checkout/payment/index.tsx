@@ -38,6 +38,10 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             if (placeOrderData?.type === TypeOfPlaceOrder.ON_DELIVERY) {
                 push(`/checkout/paymentStatus/${placeOrderData?.orderCode}`)
             }
+
+            if (placeOrderData?.type === TypeOfPlaceOrder.BANK_TRANSFER) {
+                push(`/checkout/paymentPending/${placeOrderData?.orderCode}`)
+            }
         })
     }
 
@@ -59,7 +63,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
                 <AddDiscount /> */}
             </div>
             <OrderSummary
-                disabledButton={cart.paymentMethodId === null}
+                disabledButton={cart?.paymentMethodId === null}
                 url="#"
                 submit
                 className="mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
