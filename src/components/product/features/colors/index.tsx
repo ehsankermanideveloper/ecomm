@@ -77,10 +77,8 @@ export default function FeatureColors({
                         <button
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-lg border-2 p-4 transition-colors duration-200 ${
-                                isSelected
-                                    ? 'border-white bg-white shadow-lg-light'
-                                    : 'border-[#CDCFD2] bg-[#F5F5F7]'
+                            className={`rounded-lg bg-white p-4 transition-colors duration-200 ${
+                                isSelected ? 'shadow shadow-primary-500' : ''
                             }`}
                             onClick={() => handleClick(item?.value)}
                             aria-pressed={isSelected}

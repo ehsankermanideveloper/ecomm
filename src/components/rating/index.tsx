@@ -3,7 +3,12 @@ import React, { useEffect, useState } from 'react'
 import { type Rating } from './type'
 import Star from '../icons/star'
 
-export default function Rating({ range = 5, onChange, ...rest }: Rating) {
+export default function Rating({
+    range = 5,
+    size = '2rem',
+    onChange,
+    ...rest
+}: Rating) {
     const [count, setCount] = useState(0)
 
     useEffect(() => {
@@ -23,7 +28,7 @@ export default function Rating({ range = 5, onChange, ...rest }: Rating) {
                     <Star
                         type={count >= index + 1 ? 'solid' : 'outline'}
                         color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
-                        size="2rem"
+                        size={size}
                     />
                 </button>
             ))}

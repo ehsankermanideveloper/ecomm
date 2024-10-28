@@ -155,6 +155,7 @@ const partialAddInfoAPI = async (data: PartialDataType) => {
 export enum TypeOfPlaceOrder {
     STRIPE = 'STRIPE',
     ON_DELIVERY = 'ON_DELIVERY',
+    BANK_TRANSFER = 'BANK_TRANSFER',
 }
 
 export enum PaymentIntentStatusEnum {
@@ -189,7 +190,7 @@ type PlaceOrderResponseOffline = {
     data: {
         message: string
     }
-    type: TypeOfPlaceOrder.ON_DELIVERY
+    type: TypeOfPlaceOrder.ON_DELIVERY | TypeOfPlaceOrder.BANK_TRANSFER
     orderCode: string
 }
 

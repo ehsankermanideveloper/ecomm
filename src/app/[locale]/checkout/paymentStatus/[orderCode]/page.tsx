@@ -6,7 +6,7 @@ export default function Page({ params }: { params: { orderCode: string } }) {
     const orderCode = params?.orderCode
     if (orderCode)
         return (
-            <div className="flex lg:pb-10 lg:pt-24  flex-col items-center justify-center">
+            <div className="flex flex-col items-center justify-center lg:pb-10 lg:pt-24">
                 <PaymentStatus />
             </div>
         )

@@ -1,0 +1,16 @@
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
+
+export type CountriesResultType = {
+    id: string
+    name: string
+    logo: string
+}
+
+export default async function getCountryFetch(
+    orderCode: string
+): Promise<Response<CountriesResultType[]>> {
+    return await fetchWithAuth(`/orders/available-banks/${orderCode}`).then(
+        (r) => r.json()
+    )
+}
