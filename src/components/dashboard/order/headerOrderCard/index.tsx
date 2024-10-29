@@ -1,27 +1,27 @@
 'use client'
+import { ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
-import { CloseCircle, InfoCircle, MoreCircle, TickCircle } from 'iconsax-react'
+import {
+    CloseCircle,
+    InfoCircle,
+    MoreCircle,
+    TickCircle,
+    Timer,
+} from 'iconsax-react'
 import { useParams } from 'next/navigation'
 
-type Props = {
-    price?: number
-    createdAt?: string
-    orderCode?: string
-}
-
-export default function HeaderOrderCard({
-    price,
-    createdAt,
-    orderCode,
-}: Props) {
+export default function HeaderOrderCard({ ...order }: ResultOrder) {
     const { slug } = useParams()
     return (
         <div
             className={`flex flex-col gap-2 border-b border-grayscale-100 pb-4`}
         >
             <div className="flex items-center justify-between">
-                <div className="flex gap-2">
-                    {slug === 'current' && (
+                <div className="flex items-center gap-2">
+                    {order?.status?.type === 1 &&
+                    order?.paymentMethod?.handlerName === 'BANK_TRANSFER' ? (
+                        <Timer variant="Bold" size="1.5rem" color="#3570DB" />
+                    ) : (
                         <MoreCircle
                             variant="Bold"
                             size="1.5rem"
@@ -50,7 +50,11 @@ export default function HeaderOrderCard({
                         />
                     )}
                     <span className="text-lg font-semibold text-[#252525]">
-                        {slug === 'current' && 'Current Order'}
+                        {order?.status?.type === 1 &&
+                        order?.paymentMethod?.handlerName === 'BANK_TRANSFER'
+                            ? 'Awaiting Payment'
+                            : 'Current Order'}
+
                         {slug === 'delivered' && 'Delivered Order'}
                         {slug === 'canceled' && 'Canceled Order'}
                         {slug === 'returned' && 'Returned Order'}
@@ -59,7 +63,7 @@ export default function HeaderOrderCard({
 
                 {/* price */}
                 <span className="ext-[#252525] text-xl font-bold">
-                    $ {price}
+                    $ {order?.cart?.invoice?.total}
                 </span>
             </div>
 
@@ -69,7 +73,8 @@ export default function HeaderOrderCard({
 
                     {/* date delivered */}
                     <span className="text-[#252525]">
-                        {createdAt && format(createdAt, 'dd / mm / yyyy')}
+                        {order?.createdAt &&
+                            format(order?.createdAt, 'dd / mm / yyyy')}
                     </span>
                 </div>
 
@@ -77,7 +82,7 @@ export default function HeaderOrderCard({
                     <span>Order Code: </span>
 
                     {/* code delivered */}
-                    <span className="text-[#252525]">{orderCode}</span>
+                    <span className="text-[#252525]">{order?.orderCode}</span>
                 </div>
             </div>
         </div>

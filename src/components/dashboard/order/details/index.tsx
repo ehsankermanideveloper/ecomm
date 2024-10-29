@@ -20,24 +20,26 @@ import {
     useState,
 } from 'react'
 
-import HelpCircle from '@/components/icons/helpCircle'
+import BankPaymentConfirmation from '@/components/checkout/paymentPending/BankPaymentConfirmation'
 import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import { getOrderHistory } from '@/queries/order/getOrderHistory'
-import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import TrackingHistory from '../TrackingHistory'
-import ShowFieldValue from './ShowFieldValue'
-import CardOrderShipping from '../shipping'
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import toCamelCaseCase from '@/lib/toCamelCaseCase'
+import { getOrderHistory } from '@/queries/order/getOrderHistory'
+import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
+import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import CardOrderShipping from '../shipping'
+import TrackingHistory from '../TrackingHistory'
+import ShowFieldValue from './ShowFieldValue'
+import useBankTransfer from '@/queries/order/useBankTransfer'
+import BankTransferTable from '../bankTransfer/table'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -67,6 +69,9 @@ export default function OrderDetails() {
 
     const { result } = useOrderDetails(code as string)
 
+    const { data: remainingData } = useBankTransferRemaining(code as string)
+    const { data: bankTransferData } = useBankTransfer(code as string)
+
     const cart = result?.cart
     const createdAt = result?.createdAt
     const transactionCode = result?.orderCode
@@ -77,6 +82,7 @@ export default function OrderDetails() {
     const id = result?.id
     const instanceStatusType = result?.instanceStatusType
     const address = result?.cart?.address
+    const paymentMethod = result?.paymentMethod
 
     const [repurchase, setRepurchase] = useState(false)
     const [returnList, setReturnList] = useState<OrderItems[]>([])
@@ -117,8 +123,33 @@ export default function OrderDetails() {
                     url={`/dashboard/order/${slug}`}
                 />
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
-                    {slug?` ${toCamelCaseCase(slug as string)} Order`:'Order details'}
+                    {slug && !code
+                        ? ` ${toCamelCaseCase(slug as string)} Order`
+                        : 'Order details'}
                 </span>
+
+                {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
+                    status?.type === 1 && (
+                        <Modal2
+                            trigger={
+                                <button className="absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5">
+                                    <span className="hidden lg:inline">
+                                        Submit Bank Transfer Receipt
+                                    </span>
+                                    <span className="lg:hidden">Transfer</span>
+                                </button>
+                            }
+                            modalName=""
+                            component={
+                                <BankPaymentConfirmation
+                                    orderCode={code as string}
+                                    className="h-[90vh] max-w-lg border-none"
+                                    maxHeightForm="57vh"
+                                />
+                            }
+                            className="max-w-lg p-0 lg:h-[90vh]"
+                        />
+                    )}
 
                 <CreateTicket
                     trigger={
@@ -184,6 +215,16 @@ export default function OrderDetails() {
                     fieldTitle=" Total Order Price:"
                     fieldValue={result?.cart?.invoice?.total}
                 />
+
+                {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
+                    status?.type === 1 && (
+                        <div className="ms-auto text-sm text-error-500">
+                            Balance Due:{' '}
+                            <span className="font-bold">
+                                ${remainingData?.result?.remaining?.confirmed}
+                            </span>
+                        </div>
+                    )}
             </div>
             <div className="flex flex-col-reverse lg:flex-col">
                 <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0">
@@ -286,6 +327,15 @@ export default function OrderDetails() {
                             )}
                         </div>
                     )}
+                </div>
+            </div>
+
+            <div className="mb-5 rounded-2xl border p-4">
+                <p className="text-lg font-bold text-grayscale-950">
+                    Bank Transfer Details
+                </p>
+                <div className="mt-5 overflow-hidden rounded-2xl border">
+                    <BankTransferTable data={bankTransferData?.result ?? []} />
                 </div>
             </div>
 

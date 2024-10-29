@@ -19,7 +19,7 @@ export default function OrderSlug() {
                     slug === 'returned' ? (
                         <CardOrderReturned key={item.id} {...item} />
                     ) : (
-                        <CardOrder key={item.id} {...item} />
+                        <CardOrder key={item?.id} {...item} />
                     )
                 )
             ) : (

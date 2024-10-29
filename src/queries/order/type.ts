@@ -141,8 +141,8 @@ export type ResultOrder = {
             shipmentAndHandling: number
             cartId: string
         }
-        address: AddressOrder
-        shipmentMethod: {
+        address?: AddressOrder
+        shipmentMethod?: {
             id: string
             title: string
             description: string
@@ -154,6 +154,18 @@ export type ResultOrder = {
         }
     }
     items?: OrderItems[]
+    paymentMethod?: {
+        id: string
+        name: string
+        description: string
+        handlerName: 'BANK_TRANSFER'
+    }
+    user?: {
+        firstName: string
+        lastName: string
+        phone: string
+        email: string
+    }
 }
 
 export type Orders = {

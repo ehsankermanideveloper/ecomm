@@ -1,5 +1,4 @@
 'use client'
-import Authorization from '@/components/authorization'
 import Price from '@/components/prices/price'
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'

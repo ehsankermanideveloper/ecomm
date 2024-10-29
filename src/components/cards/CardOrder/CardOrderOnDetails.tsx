@@ -2,28 +2,14 @@
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
 import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
-import { usePathname, useRouter } from '@/navigation'
+import { useRouter } from '@/navigation'
 import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
-import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 
-export default function CardOrder({
-    status,
-    items: products,
-    orderCode,
-    trackingCode,
-    deliveredAt,
-    id,
-    instanceStatusType,
-    cart,
-    createdAt,
-    sentAt,
-    shippedAt,
-}: ResultOrder) {
+export default function CardOrder({ ...order }: ResultOrder) {
     const router = useRouter()
-    const pathname = usePathname()
     const { slug, code } = useParams()
 
     const [showProduct, setShowProduct] = useState<boolean>(true)
@@ -36,14 +22,14 @@ export default function CardOrder({
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-6 py-4">
             {/* header */}
             <div className="w-full">
-                <HeaderOrderCard
-                    {...{ createdAt, orderCode }}
-                    price={cart?.invoice?.total}
-                />
+                <HeaderOrderCard {...order} />
 
                 <section className="hidden w-full lg:flex">
-                    {status && (
-                        <CardOrderShipping status={status} cart={cart} />
+                    {order?.status && (
+                        <CardOrderShipping
+                            status={order?.status}
+                            cart={order?.cart}
+                        />
                     )}
                 </section>
             </div>
@@ -52,7 +38,7 @@ export default function CardOrder({
             <div className="border-b border-grayscale-100 py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
                     <span className="text-sm font-semibold lg:text-lg">
-                        Item ({products?.length})
+                        Item ({order?.items?.length})
                     </span>
 
                     <button
@@ -70,9 +56,11 @@ export default function CardOrder({
                 {/* list product */}
                 <div
                     className={`relative flex w-full flex-col gap-3 duration-200 ${!code ? 'cursor-pointer' : ''}`}
-                    onClick={() => orderCode && handleClick(orderCode)}
+                    onClick={() =>
+                        order?.orderCode && handleClick(order?.orderCode)
+                    }
                 >
-                    {products?.map((item, index) => (
+                    {order?.items?.map((item, index) => (
                         <OrderItemOnList
                             key={`order-list-${index}`}
                             {...item}
@@ -81,7 +69,9 @@ export default function CardOrder({
                 </div>
             </div>
 
-            {status?.type === OrderStatusTypeEnum.DELIVERED && <OrderReceipt />}
+            {order?.status?.type === OrderStatusTypeEnum.DELIVERED && (
+                <OrderReceipt />
+            )}
         </div>
     )
 }

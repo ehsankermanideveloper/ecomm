@@ -1,24 +1,46 @@
 'use client'
 
 import Image from '@/components/image'
-import Modal2 from '@/components/modals/modal2'
-import ModalWriteReview from '@/components/modals/writeReview'
-import { Clock, Messages2 } from 'iconsax-react'
-import React, { useState } from 'react'
-import Rating from '@/components/rating'
+import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
+import { Clock, TickCircle } from 'iconsax-react'
+import { useState } from 'react'
 import ReviewOptionButton from '../optionButton'
+import { format } from 'date-fns'
 
-export default function ReviewCommentCard() {
+export default function ReviewCommentCard({
+    id,
+    product,
+    productInstance,
+    title,
+    content,
+    status,
+    positivePoints,
+    negativePoints,
+    createdAt,
+}: UserReviewsResultType) {
     const [rating, setRating] = useState<number | undefined>()
 
     return (
         <div className="relative flex flex-col gap-5 p-4">
-            <ReviewOptionButton id="" className="absolute end-0" />
+            <ReviewOptionButton
+                {...{
+                    id,
+                    product,
+                    productInstance,
+                    title,
+                    content,
+                    status,
+                    positivePoints,
+                    negativePoints,
+                    createdAt,
+                }}
+                className="absolute end-0"
+            />
 
             <div className="flex gap-5">
                 <div>
                     <Image
-                        src={'/images/landing/cate-2.png'}
+                        src={product?.galleries?.[0]?.file?.link}
                         alt=""
                         className="aspect-auto w-40"
                         width={160}
@@ -26,35 +48,51 @@ export default function ReviewCommentCard() {
                     />
                 </div>
                 <div className="flex flex-1 flex-col gap-5">
-                    <p className="text-xl text-grayscale-950">MackBook Pro</p>
+                    <p className="text-xl text-grayscale-950">
+                        {productInstance?.title}
+                    </p>
 
-                    <div className="flex h-7 w-32 items-center justify-center gap-1 rounded-full bg-grayscale-100 text-xs font-bold text-grayscale-400">
-                        <Clock size={16} /> in checking
-                    </div>
+                    {status === 0 && (
+                        <div className="flex h-7 w-28 items-center justify-center gap-1 rounded-lg bg-grayscale-100 text-xs font-bold text-grayscale-400">
+                            <Clock size={16} /> in checking
+                        </div>
+                    )}
+
+                    {status === 1 && (
+                        <div className="flex h-7 w-28 items-center justify-center gap-1 rounded-lg bg-success-500 text-xs font-bold text-white">
+                            <TickCircle size={16} /> confirmed
+                        </div>
+                    )}
                 </div>
             </div>
 
             <div className="flex flex-col gap-3">
-                <p className="text-2xl font-medium text-base-black">
-                    Best Quality
-                </p>
+                <p className="text-2xl font-medium text-base-black">{title}</p>
 
                 <p className="text-xl font-medium text-grayscale-600">
-                    This is a best mobile in world
+                    {content}
                 </p>
 
                 <ul className="list-inside list-['+'] marker:text-success-600">
-                    <li>
-                        <span className="ps-2">best quality</span>
-                    </li>
+                    {positivePoints?.map((item, index) => (
+                        <li key={`positive-item-${index}`}>
+                            <span className="ps-2">{item}</span>
+                        </li>
+                    ))}
                 </ul>
 
                 <ul className="list-inside list-['-'] marker:text-error-600">
-                    <li>
-                        <span className="ps-2">note work</span>
-                    </li>
+                    {negativePoints?.map((item, index) => (
+                        <li key={`positive-item-${index}`}>
+                            <span className="ps-2">{item}</span>
+                        </li>
+                    ))}
                 </ul>
             </div>
+
+            <p className="text-sm text-grayscale-300">
+                {format(createdAt, 'dd MMM - yyyy')}
+            </p>
         </div>
     )
 }

@@ -103,6 +103,7 @@ export default function BankPaymentConfirmation({
             {
                 onSuccess: (res) => {
                     if (res?.success) {
+                        form.reset()
                         toast.success(res?.snackbar?.message)
                     } else {
                         toast.warning(res?.snackbar?.message)
@@ -248,9 +249,7 @@ export default function BankPaymentConfirmation({
                                         <Input
                                             placeholder="Transaction Reference No."
                                             className="focus-visible:ring-0"
-                                            value={
-                                                field.value ?? String(orderCode)
-                                            }
+                                            value={field.value}
                                             onChange={field.onChange}
                                         />
                                         <FormMessage />

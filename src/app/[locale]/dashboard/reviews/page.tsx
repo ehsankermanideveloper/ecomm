@@ -1,7 +1,8 @@
-
+'use client'
 import ReviewCommentCard from '@/components/dashboard/reviews/commentCard'
 import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import useUserReviews from '@/queries/reviews/useUserReviews'
 
 const tabs = [
     {
@@ -15,6 +16,8 @@ const tabs = [
 ]
 
 export default function page() {
+    const { data: userReviewsData } = useUserReviews()
+
     return (
         <div className="rounded-2xl bg-white p-6">
             <p className="mb-4 text-2xl font-bold text-base-black">
@@ -45,9 +48,12 @@ export default function page() {
                 </TabsContent>
 
                 <TabsContent value={tabs?.[1]?.value}>
-                    <div className="grid grid-cols-1 gap-5">
-                        {Array.from({ length: 2 })?.map((item, index) => (
-                            <ReviewCommentCard key={`comment-item-${index}`} />
+                    <div className="grid grid-cols-1 gap-10">
+                        {userReviewsData?.result?.map((item, index) => (
+                            <ReviewCommentCard
+                                {...item}
+                                key={`comment-item-${index}`}
+                            />
                         ))}
                     </div>
                 </TabsContent>
