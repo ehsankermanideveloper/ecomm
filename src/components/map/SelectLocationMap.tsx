@@ -9,14 +9,13 @@ import { Button } from '../ui/button'
 import { Location } from '@/queries/addresses/addresses'
 import { RecordCircle } from 'iconsax-react'
 
-
 interface Props {
     initialViewPort?: {
         latitude: number
         longitude: number
         zoom: number
     }
-    initialMarkers?: any[]
+    initialMarkers?: Location[]
     setCenterOnQueryParams?: boolean
     moveEndHandler?: (map: ViewStateChangeEvent | undefined) => void
     onSelectLocation?: (location: Location) => void
@@ -36,7 +35,7 @@ const SelectLocationMap: React.FC<Props> = ({
 
     useEffect(() => {
         onSelectLocation(marker)
-    }, [marker])
+    }, [marker, zoom])
 
     const {
         error: getLocationError,
@@ -45,7 +44,13 @@ const SelectLocationMap: React.FC<Props> = ({
     } = useLocation()
 
     useEffect(() => {
-        if (getLocationError === null)
+        if (initialViewPort?.latitude) {
+            setMarker({
+                latitude: initialViewPort.latitude,
+                longitude: initialViewPort.longitude,
+            })
+            setZoom(14)
+        } else if (!initialViewPort?.latitude && getLocationError === null)
             setMarker({
                 latitude: userLocation.latitude,
                 longitude: userLocation.longitude,

@@ -1,0 +1,157 @@
+import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
+import ShowLocationMap from '@/components/map/ShowLocationMap'
+import Modal2 from '@/components/modals/modal2'
+import { Button } from '@/components/ui/button'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
+import { ResultAddress } from '@/queries/addresses/addresses'
+import { More } from 'iconsax-react'
+import Image from 'next/image'
+import { useRef, type FC } from 'react'
+import DeleteAddress from './deleteAddress'
+
+interface ShowAddressProps {
+    address: ResultAddress
+    className?: string
+    refetch?: () => void
+}
+
+const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
+    const editAddressRef = useRef(null)
+    const deleteAddressRef = useRef(null)
+
+    const handleEditAddress = (e) => {
+        if (editAddressRef?.current) {
+            editAddressRef.current.click()
+        }
+    }
+    const handleDeleteAddress = (e) => {
+        if (deleteAddressRef?.current) {
+            deleteAddressRef.current.click()
+        }
+    }
+
+    const ShowField = ({
+        title,
+        value,
+        className,
+    }: {
+        title: string
+        value: string
+        className?: string
+    }) => (
+        <span
+            className={cn(
+                'flex flex-col justify-start text-base font-medium text-gray-500',
+                className
+            )}
+        >
+            {title}
+            <span className="text-xl font-semibold text-gray-950">{value}</span>
+        </span>
+    )
+
+    return (
+        <div className={cn('h-full w-full', className)}>
+            <Modal2
+                onClose={refetch}
+                componentProps={{ address }}
+                trigger={
+                    <Button
+                        ref={editAddressRef}
+                        variant="outline"
+                        className="hidden rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
+                    >
+                        editAddress
+                    </Button>
+                }
+                modalName="New Address"
+                component={NewAddress}
+                className="top-0 max-w-2xl lg:top-[50%]"
+            />
+            <Modal2
+                onClose={refetch}
+                trigger={
+                    <Button
+                        ref={deleteAddressRef}
+                        variant="outline"
+                        className="hidden rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
+                    ></Button>
+                }
+                componentProps={{ address }}
+                modalName="Delete Address"
+                component={DeleteAddress}
+                className="max-h-fit max-w-2xl lg:top-[50%]"
+            />
+            <section className="my-4 flex flex-row items-center justify-between">
+                <span className="flex flex-row items-center justify-start gap-4 text-xl font-bold text-gray-950">
+                    <Image
+                        width={100}
+                        height={100}
+                        className="h-12 w-12"
+                        alt=""
+                        src={'/images/icons/user.svg'}
+                    />
+                    {address?.name}
+                </span>
+                <DropdownMenu>
+                    <DropdownMenuTrigger>
+                        <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
+                            <More className="rotate-90 text-gray-950" />
+                        </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuItem>
+                            <Button variant="ghost" onClick={handleEditAddress}>
+                                Edit Address
+                            </Button>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                            <Button
+                                variant="ghost"
+                                onClick={handleDeleteAddress}
+                            >
+                                Delete Address
+                            </Button>
+                        </DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </section>
+            <span className="w-full py-4 text-xl font-semibold text-gray-950">
+                {address?.postalAddress}
+            </span>
+            <section className="my-2 flex flex-col-reverse gap-4 lg:grid lg:grid-cols-12">
+                {address?.location && (
+                    <ShowLocationMap
+                        marker={address?.location}
+                        zoom={13}
+                        className="col-span-12 h-96 w-full overflow-hidden rounded-3xl lg:col-span-9"
+                    />
+                )}
+                <div className="col-span-12 grid grid-cols-2 grid-rows-2 lg:col-span-3 lg:grid-rows-6">
+                    <ShowField
+                        title="City"
+                        className="col-span-1 lg:col-span-2"
+                        value={address?.city?.name}
+                    />
+                    <ShowField
+                        className="col-span-1 lg:col-span-2"
+                        title="ZipCode"
+                        value={address?.postalCode}
+                    />
+                    <ShowField
+                        className="col-span-1 lg:col-span-2"
+                        title="Phone Number"
+                        value={address?.phone}
+                    />
+                </div>
+            </section>
+        </div>
+    )
+}
+export default ShowAddress

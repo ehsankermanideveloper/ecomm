@@ -48,6 +48,21 @@ export const menuData = [
         name: 'Tickets',
         link: '/dashboard/tickets',
     },
+    {
+        icon: <Heart size="1.5rem" variant="Outline" />,
+        name: 'My List',
+        link: '/dashboard/myList',
+    },
+    {
+        icon: <Location size="1.5rem" variant="Outline" />,
+        name: 'Addresses',
+        link: '/dashboard/addresses',
+    },
+    // {
+    //     icon: <Message2 size="1.5rem" variant="Outline" />,
+    //     name: 'Write & Reviews',
+    //     link: '/dashboard/reviews',
+    // },
     // {
     //     icon: <Location size="1.5rem" variant="Outline" />,
     //     name: 'Addresses',

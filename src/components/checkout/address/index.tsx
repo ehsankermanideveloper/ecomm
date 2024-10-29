@@ -9,6 +9,7 @@ import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
+import useResponsive from '@/lib/useResponsive'
 
 interface AddressPageProps {
     className?: string
@@ -18,7 +19,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
     const { push } = useRouter()
     const { cart: cartData } = useCartActions()
     const cart = cartData?.result
-
+    const { isDesktop } = useResponsive()
     useEffect(() => {
         if (!cart?.id && cart?.cartItems?.length === 0) push('/cart')
     }, [cart])
@@ -29,7 +30,12 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                 urlLink={`/cart`}
                 title="Delivery and Shipping"
             />
-            <PageTitle title="Address" />
+
+            {isDesktop ? (
+                <PageTitle title="Address" backUrl="/cart" />
+            ) : (
+                <PageTitle title="Address" />
+            )}
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <div className={cn('flex w-full flex-col gap-5', className)}>
                     <SelectedAddress />

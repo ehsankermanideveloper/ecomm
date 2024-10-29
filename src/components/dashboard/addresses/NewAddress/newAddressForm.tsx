@@ -13,24 +13,41 @@ import { Checkbox } from '@/components/ui/checkbox'
 import {
     Location,
     NewAddress,
+    ResultAddress,
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useEffect, type FC } from 'react'
+import { useUserData } from '@/queries/user/getUserData'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { validate } from 'uuid'
 
 interface NewAddressFormProps {
     postalAddress?: string
     location?: Location
     onClose?: () => void
+    address?: ResultAddress
 }
-
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
     location,
     onClose,
+    address,
 }) => {
-    const { cities, countries, states, getStates, getCities } = useAddresses()
+    const [useMyName, setUseMyName] = useState<boolean>(false)
+    const {
+        cities,
+        countries,
+        states,
+        getStates,
+        getCities,
+        refetch,
+        updateAddress,
+    } = useAddresses()
+    const { userData } = useUserData()
+    const lastName = userData?.lastName
+    const firstName = userData?.firstName
+    const phone = userData?.phone
     const { partialAddInfo } = useCartActions()
     const {
         watch,
@@ -41,10 +58,32 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         formState: { errors },
     } = useForm<NewAddress>()
 
+    useEffect(() => {
+        if (address?.id) {
+            setValue('cityId', address.cityId)
+            setValue('countryId', address.countryId)
+            setValue('stateId', address.stateId)
+            setValue('postalCode', address.postalCode)
+            setValue('name', address.name)
+            setValue('phone', address.phone)
+        }
+    }, [address])
+
     const onSubmit: SubmitHandler<NewAddress> = async (data) => {
-        await partialAddInfo({ address: data })
+        if (address?.id) updateAddress.mutate({ data, id: address?.id })
+        else partialAddInfo({ address: data })
+        await refetch()
         onClose()
     }
+    useEffect(() => {
+        if (useMyName) {
+            setValue('name', firstName + ' ' + lastName)
+            setValue('phone', phone)
+        } else {
+            setValue('name', '')
+            setValue('phone', '')
+        }
+    }, [useMyName])
 
     useEffect(() => {
         if (postalAddress) setValue('postalAddress', postalAddress)
@@ -61,6 +100,12 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         if (stateId) getCities(stateId)
     }, [watch('stateId')])
 
+    useEffect(() => {
+        register('countryId', { required: 'Country is required' })
+        register('cityId', { required: 'City is required' })
+        register('stateId', { required: 'State is required' })
+    }, [register])
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -68,7 +113,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         >
             <InputWithActionButton
                 defaultValue={getValues('postalAddress')}
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-12 w-full"
                 placeholder="enter your Address"
                 label="Delivery information"
@@ -79,13 +124,14 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 The above address is entered based on your selected location
             </span>
             <Select
-                defaultValue={getValues('countryId')}
+                value={getValues('countryId')}
                 onValueChange={(e) => setValue('countryId', e)}
             >
                 <SelectTrigger
                     label="Country"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
+                    error={errors?.countryId?.message}
                 >
                     <SelectValue
                         className="placeholder:text-red-500"
@@ -102,13 +148,14 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <Select
-                defaultValue={getValues('stateId')}
+                value={getValues('stateId')}
                 onValueChange={(e) => setValue('stateId', e)}
             >
                 <SelectTrigger
+                    error={errors?.stateId?.message}
                     label="State"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder="State" />
                 </SelectTrigger>
@@ -123,13 +170,14 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectContent>
             </Select>
             <Select
-                defaultValue={getValues('cityId')}
+                value={getValues('cityId')}
                 onValueChange={(e) => setValue('cityId', e)}
             >
                 <SelectTrigger
+                    error={errors?.cityId?.message}
                     label="City"
                     className="col-span-6 w-full"
-                    icon={<HelpCircle height={20} width={20} />}
+                    // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder="City" />
                 </SelectTrigger>
@@ -145,33 +193,53 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <InputWithActionButton
-                button={<HelpCircle height={20} width={20} />}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="ZIP Code"
                 label="ZIP Code"
+                defaultValue={getValues('postalCode')}
                 type="number"
-                {...register('postalCode')}
+                {...register('postalCode', {
+                    required: 'ZIP Code is required',
+                })}
+                error={errors?.postalCode?.message}
             />
             <span className="col-span-12 text-xl font-bold text-[#212121]">
                 Details of the Recipient
             </span>
             <InputWithActionButton
-                {...register('name')}
-                button={<HelpCircle height={20} width={20} />}
+                defaultValue={getValues('name')}
+                disabled={useMyName}
+                {...register('name', { required: 'Name is required' })}
+                error={errors?.name?.message}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Enter your full name"
                 label="Name"
             />
             <InputWithActionButton
-                {...register('phone')}
-                button={<HelpCircle height={20} width={20} />}
+                defaultValue={getValues('phone')}
+                disabled={useMyName}
+                {...register('phone', { required: 'Phone number is required' })}
+                error={errors?.phone?.message}
+                // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
                 placeholder="Phone number"
                 label="Phone number"
                 type="number"
             />
             <span className="col-span-12 flex flex-row items-center justify-start gap-2">
-                <Checkbox className="" />I am the recipient myself
+                <Checkbox
+                    disabled={
+                        lastName === null ||
+                        firstName === null ||
+                        phone === null
+                    }
+                    checked={useMyName}
+                    className=""
+                    onCheckedChange={(e) => setUseMyName(e as boolean)}
+                />
+                I am the recipient myself
             </span>
             <Button
                 type="submit"

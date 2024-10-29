@@ -19,7 +19,6 @@ import {
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
-    const dispatch = useAppDispatch()
     const { user: userData } = useUserData()
     const user = userData?.user
 
@@ -28,14 +27,6 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const handleLogout = async () => {
         await logout()
     }
-
-    useEffect(() => {
-        console.log({ userData })
-    }, [userData])
-
-    useEffect(() => {
-        dispatch(getUser())
-    }, [dispatch])
 
     if (user)
         return (

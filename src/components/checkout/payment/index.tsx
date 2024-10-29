@@ -51,7 +51,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
-                <PageTitle title="Payment Method" />
+                <PageTitle title="Payment Method" backUrl='/checkout/address' />
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
                     selectedPaymentMethodId={cart?.paymentMethodId}

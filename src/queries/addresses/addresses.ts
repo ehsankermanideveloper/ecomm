@@ -1,7 +1,10 @@
+'use client'
 const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
 import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
+import { toast } from 'react-toastify'
 
 export type Location = {
     latitude: number
@@ -24,6 +27,38 @@ export type AddressType = {
 }
 
 type Result = AddressType[]
+
+export type ResultAddress = {
+    isActive: string
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    userId: string
+    countryId: string
+    stateId: string
+    cityId: string
+    postalAddress: string
+    postalCode: string
+    location: {
+        latitude: number
+        longitude: number
+        address: string
+    }
+    name: string
+    phone: string
+    type: string
+    city: {
+        name: string
+    }
+    state: {
+        isActive: true
+        name: string
+    }
+    country: {
+        name: string
+    }
+}
 
 export type AddressListType = {
     result: Result
@@ -102,6 +137,29 @@ const addNewAddressApi = async (item: NewAddress) => {
     return response.json()
 }
 
+const updateAddressApi = async ({
+    data,
+    id,
+}: {
+    id: string
+    data: NewAddress
+}) => {
+    const response = await fetchWithAuth(`/locations/addresses/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    })
+    return response.json()
+}
+
+const deleteAddressApi = async (id: string): Promise<Response<null>> => {
+    const response = await fetchWithAuth(`/locations/addresses/${id}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+    })
+    return response.json()
+}
+
 const getAddressWithLocationApi = async (
     location: Location
 ): Promise<GetAddressWithLocationType> => {
@@ -112,7 +170,49 @@ const getAddressWithLocationApi = async (
 }
 
 export const useAddresses = () => {
-    const newAddress = useMutation({ mutationFn: addNewAddressApi })
+    const { data:addresses,refetch} = useQuery({
+        queryKey: ['AddressList'],
+        queryFn: async (): Promise<Response<ResultAddress[]>> => {
+            const response = await fetchWithAuth(
+                `/locations/addresses?size=${100}&offset=${0}`
+            )
+            return response.json()
+        },
+    })
+
+    const newAddress = useMutation({
+        mutationFn: addNewAddressApi,
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
+    })
+
+    const updateAddress = useMutation({
+        mutationFn: updateAddressApi,
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
+    })
+
+    const deleteAddress = useMutation({
+        mutationFn: deleteAddressApi,
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
+    })
+
     const { data: countries } = useQuery({
         queryKey: ['countries'],
         queryFn: async (): Promise<CountriesType> => {
@@ -141,23 +241,6 @@ export const useAddresses = () => {
         mutationFn: getAddressWithLocationApi,
     })
 
-    const getAddresses = useInfiniteQuery({
-        queryKey: ['AddressList'],
-        queryFn: async ({ pageParam }): Promise<AddressListType> => {
-            const response = await fetchWithAuth(
-                `/locations/addresses?size=${size}&offset=${pageParam}`
-            )
-            return await response.json()
-        },
-        initialPageParam: 0,
-        getPreviousPageParam: (firstPage) =>
-            firstPage?.pagination?.currentPage - 1,
-        getNextPageParam: (lastPage) =>
-            lastPage?.pagination?.currentPage != null
-                ? lastPage.pagination.currentPage + 1
-                : null,
-    })
-
     return {
         newAddress,
         countries,
@@ -165,7 +248,10 @@ export const useAddresses = () => {
         getStates,
         getCities,
         cities,
-        getAddresses,
+        addresses,
         getAddressWithLocation,
+        deleteAddress,
+        updateAddress,
+        refetch
     }
 }

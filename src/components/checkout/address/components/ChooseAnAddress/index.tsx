@@ -14,9 +14,9 @@ interface ChooseAnAddressProps {
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
     const { partialAddInfo } = useCartActions()
-    const { getAddresses } = useAddresses()
+    const { addresses:addressList } = useAddresses()
     const [selected, setSelected] = useState<string>()
-    const addresses = getAddresses?.data?.pages?.[0]?.result ?? []
+    const addresses = addressList?.result ?? []
 
     const handleSelectAddress = async (addressId: string) => {
         setSelected(addressId)

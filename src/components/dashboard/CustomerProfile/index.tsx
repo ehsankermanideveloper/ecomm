@@ -26,13 +26,13 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     value={userData?.firstName + ' ' + userData?.lastName}
                     editForm={EditFirstLastName}
                 />
-                <ShowField
+                {/* <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Id Number"
                     value={userData?.idNumber}
                     status={userData?.verifiedIdNumber}
                     editForm={EditIdNumber}
-                />
+                /> */}
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Phone Number"

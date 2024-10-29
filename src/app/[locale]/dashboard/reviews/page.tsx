@@ -1,4 +1,3 @@
-'use client'
 
 import ReviewCommentCard from '@/components/dashboard/reviews/commentCard'
 import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'

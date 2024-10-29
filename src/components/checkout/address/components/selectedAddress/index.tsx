@@ -5,14 +5,14 @@ import { Add } from 'iconsax-react'
 import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 import ChooseAnAddress from '../ChooseAnAddress'
-import NewAddress from '../NewAddress/NewAddress'
+import NewAddress from '../../../../dashboard/addresses/NewAddress/NewAddress'
 import { useAddresses } from '@/queries/addresses/addresses'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const cartData = useSelector(selectCart)
-    const { getAddresses } = useAddresses()
+    const { addresses } = useAddresses()
     const cart = cartData?.cart
 
     return (
@@ -20,18 +20,15 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
             <span className="text-sm font-medium text-[#a5a5a5]">
                 Delivery information
             </span>
-            <div className="flex flex-row items-center justify-start gap-2 w-full">
+            <div className="flex w-full flex-row items-center justify-start gap-2">
                 <Modal2
-                className='w-full'
+                    className="w-full"
                     modalName="Choose an Address"
                     trigger={
                         <Button
-                            disabled={
-                                getAddresses?.data?.pages?.[0]?.result
-                                    ?.length === 0
-                            }
+                            disabled={addresses?.result?.length === 0}
                             variant="outline"
-                            className="flex flex-row justify-between h-fit w-full min-w-[300px] gap-2 rounded-xl border-[0.0625rem] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
+                            className="flex h-fit w-full min-w-[300px] flex-row justify-between gap-2 rounded-xl border-[0.0625rem] border-[#ACC6CD] bg-[#fff] text-base font-normal text-base-black shadow-xs"
                         >
                             <span className="line-clamp-1 max-w-[70vw] lg:max-w-full">
                                 {cart?.address?.postalAddress ??
@@ -66,7 +63,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         </Button>
                     }
                     component={
-                        getAddresses?.data?.pages?.[0]?.result?.length > 0
+                        addresses?.result?.length > 0
                             ? ChooseAnAddress
                             : NewAddress
                     }

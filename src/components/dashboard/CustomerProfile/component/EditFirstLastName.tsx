@@ -2,6 +2,7 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import { useUserData } from '@/queries/user/getUserData'
+import useUser from '@/queries/auth/useUserData'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -15,7 +16,8 @@ interface IFormInput {
 }
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
-    const { updateUserData, refetchUserData, userData } = useUserData()
+    const { updateUserData, userData } = useUserData()
+    const { refetch } = useUser()
 
     const {
         register,
@@ -38,6 +40,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         updateUserData(data)
+        refetch()
         handleClose()
     }
 
@@ -63,7 +66,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 label="Last Name"
                 error={errors?.lastName?.message}
             />
-            <Button  type="submit" variant="default" className="rounded-xl">
+            <Button type="submit" variant="default" className="rounded-xl">
                 save
             </Button>
         </form>
