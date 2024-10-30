@@ -14,7 +14,6 @@ type Props = {
 } & UserReviewsResultType
 
 export default function ReviewOptionButton({ className, ...review }: Props) {
-    const queryClient = useQueryClient()
     const [isOpen, setIsOpen] = useState(false)
     const refContainer = useRef(null)
 
@@ -39,6 +38,7 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                 style={{ boxShadow: '0px 0px 40px 0px #45474533' }}
             >
                 <Modal2
+                    onClose={() => {}}
                     trigger={
                         <button className="flex items-center gap-1 text-sm text-base-black">
                             {isPending ? (
@@ -55,8 +55,9 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                         </button>
                     }
                     modalName=""
-                    component={<UpdateReview {...review} />}
+                    component={UpdateReview}
                     className="max-w-2xl p-0 lg:h-[90vh]"
+                    componentProps={review}
                 />
 
                 <Modal2

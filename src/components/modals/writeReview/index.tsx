@@ -157,7 +157,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                                 <span className="text-xl font-medium">
                                     Rate it!
                                 </span>
-                                <Rating onChange={setRating} />
+                                <Rating setCount={setRating} count={rating} />
                             </div>
 
                             <CheckBox

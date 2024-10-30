@@ -6,14 +6,13 @@ import Star from '../icons/star'
 export default function Rating({
     range = 5,
     size = '2rem',
-    onChange,
+    count,
+    setCount,
     ...rest
 }: Rating) {
-    const [count, setCount] = useState(0)
-
-    useEffect(() => {
-        if (count > 0) onChange(count)
-    }, [count])
+    // useEffect(() => {
+    //     if (count > 0) onChange(count)
+    // }, [count])
 
     return (
         <div className="flex" {...rest}>
