@@ -50,7 +50,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             header: 'Bank Name',
             cell: (info) => (
                 <span className="text-sm font-medium text-grayscale-950">
-                    ${info?.getValue()}
+                    {info?.getValue()}
                 </span>
             ),
         }),

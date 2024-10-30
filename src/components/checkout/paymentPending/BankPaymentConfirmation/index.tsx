@@ -37,18 +37,21 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
 import { useRouter } from '@/navigation'
+import { useQueryClient } from '@tanstack/react-query'
 
 type Props = {
     orderCode: string
     className?: string
     maxHeightForm?: string
+    handleClose: () => void
 }
 export default function BankPaymentConfirmation({
     className,
     orderCode,
     maxHeightForm,
+    handleClose,
 }: Props) {
-    const router = useRouter()
+    const queryClient = useQueryClient()
     const [filesID, setFilesID] = useState<FileType[]>()
     const [errorFile, setErrorFile] = useState<string | undefined>()
     const [isSubmit, setIsSubmit] = useState(false)
@@ -112,7 +115,13 @@ export default function BankPaymentConfirmation({
                         })
                         setFilesID(undefined)
                         toast.success(res?.snackbar?.message)
-                        router.refresh()
+                        handleClose()
+                        queryClient.refetchQueries({
+                            queryKey: [
+                                'bank-transfer-remaining',
+                                { orderCode },
+                            ],
+                        })
                     } else {
                         toast.warning(res?.snackbar?.message)
                     }

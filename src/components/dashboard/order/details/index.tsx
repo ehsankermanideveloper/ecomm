@@ -140,14 +140,13 @@ export default function OrderDetails() {
                                 </button>
                             }
                             modalName=""
-                            component={
-                                <BankPaymentConfirmation
-                                    orderCode={code as string}
-                                    className="h-[90vh] max-w-lg border-none"
-                                    maxHeightForm="57vh"
-                                />
-                            }
+                            component={BankPaymentConfirmation}
                             className="max-w-lg p-0 lg:h-[90vh]"
+                            componentProps={{
+                                orderCode: code as string,
+                                className: 'h-[90vh] max-w-lg border-none',
+                                maxHeightForm: '57vh',
+                            }}
                         />
                     )}
 
@@ -335,7 +334,13 @@ export default function OrderDetails() {
                     Bank Transfer Details
                 </p>
                 <div className="mt-5 overflow-hidden rounded-2xl border">
-                    <BankTransferTable data={bankTransferData?.result ?? []} />
+                    {bankTransferData?.result.length > 0 ? (
+                        <BankTransferTable
+                            data={bankTransferData?.result ?? []}
+                        />
+                    ) : (
+                        'Not found Record.'
+                    )}
                 </div>
             </div>
 

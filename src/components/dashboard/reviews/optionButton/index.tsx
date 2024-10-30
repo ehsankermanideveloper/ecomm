@@ -38,7 +38,6 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                 style={{ boxShadow: '0px 0px 40px 0px #45474533' }}
             >
                 <Modal2
-                    onClose={() => {}}
                     trigger={
                         <button className="flex items-center gap-1 text-sm text-base-black">
                             {isPending ? (
