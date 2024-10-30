@@ -7,7 +7,7 @@ import ReviewCount from '@/components/product/reviewCount'
 import { OrderItems } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 
 export type CardOrderItemProps = {
     itemData: OrderItems
@@ -30,6 +30,8 @@ export default function OrderItemOnList({
     const setReturnList = ctx?.setReturnList
     const review = productInstance?.reviews
 
+    const [checked, setChecked] = useState(false)
+
     const colors = productInstance?.fieldsValue.filter(
         (v) => v.type === 'color'
     )[0]
@@ -48,7 +50,13 @@ export default function OrderItemOnList({
     return (
         <>
             <div className="flex items-center gap-3">
-                {repurchase && <CheckBox onChange={(e) => handleCheckbox(e)} />}
+                {repurchase && (
+                    <CheckBox
+                        onChange={(e) => handleCheckbox(e)}
+                        checked={checked}
+                        setChecked={setChecked}
+                    />
+                )}
                 <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
                     <Image
                         src={product?.galleries[0]?.file?.link}

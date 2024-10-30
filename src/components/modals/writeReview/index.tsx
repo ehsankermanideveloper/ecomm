@@ -166,6 +166,8 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                                 onChange={(e) =>
                                     setIsAnonymous(e.currentTarget.checked)
                                 }
+                                checked={isAnonymous}
+                                setChecked={setIsAnonymous}
                             />
                         </div>
                     </div>
