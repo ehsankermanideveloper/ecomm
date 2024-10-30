@@ -10,59 +10,45 @@ import {
 } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 
+const statusIcons = {
+    awaitingPayment: {
+        icon: Timer,
+        color: '#3570DB',
+        label: 'Awaiting Payment',
+    },
+    current: { icon: MoreCircle, color: '#3570DB', label: 'Current' },
+    delivered: { icon: TickCircle, color: '#6DCB23', label: 'Delivered Order' },
+    canceled: { icon: CloseCircle, color: '#DF5D54', label: 'Canceled Order' },
+    returned: { icon: InfoCircle, color: '#E5C60D', label: 'Returned Order' },
+}
+
 export default function HeaderOrderCard({ ...order }: ResultOrder) {
     const { slug } = useParams()
+    const {
+        icon: StatusIcon,
+        color,
+        label,
+    } = statusIcons[String(slug)] || {
+        icon: MoreCircle,
+        color: '#3570DB',
+        label: 'Current Order',
+    }
+
     return (
-        <div
-            className={`flex flex-col gap-2 border-b border-grayscale-100 pb-4`}
-        >
+        <div className="flex flex-col gap-2 border-b border-grayscale-100 pb-4">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    {order?.status?.type === 1 &&
-                    order?.paymentMethod?.handlerName === 'BANK_TRANSFER' ? (
-                        <Timer variant="Bold" size="1.5rem" color="#3570DB" />
-                    ) : (
-                        <MoreCircle
-                            variant="Bold"
-                            size="1.5rem"
-                            color="#3570DB"
-                        />
-                    )}
-                    {slug === 'delivered' && (
-                        <TickCircle
-                            variant="Bold"
-                            size="1.5rem"
-                            color="#6DCB23"
-                        />
-                    )}
-                    {slug === 'canceled' && (
-                        <CloseCircle
-                            variant="Bold"
-                            size="1.5rem"
-                            color="#DF5D54"
-                        />
-                    )}
-                    {slug === 'returned' && (
-                        <InfoCircle
-                            variant="Bold"
-                            size="1.5rem"
-                            color="#E5C60D"
-                        />
-                    )}
+                    <StatusIcon variant="Bold" size="1.5rem" color={color} />
                     <span className="text-lg font-semibold text-[#252525]">
                         {order?.status?.type === 1 &&
                         order?.paymentMethod?.handlerName === 'BANK_TRANSFER'
                             ? 'Awaiting Payment'
-                            : 'Current Order'}
-
-                        {slug === 'delivered' && 'Delivered Order'}
-                        {slug === 'canceled' && 'Canceled Order'}
-                        {slug === 'returned' && 'Returned Order'}
+                            : label}
                     </span>
                 </div>
 
                 {/* price */}
-                <span className="ext-[#252525] text-xl font-bold">
+                <span className="text-xl font-bold text-[#252525]">
                     $ {order?.cart?.invoice?.total}
                 </span>
             </div>
@@ -70,18 +56,14 @@ export default function HeaderOrderCard({ ...order }: ResultOrder) {
             <div className="flex items-center">
                 <div className="text-sm font-medium text-[#888888]">
                     <span>Date: </span>
-
-                    {/* date delivered */}
                     <span className="text-[#252525]">
                         {order?.createdAt &&
-                            format(order?.createdAt, 'dd / mm / yyyy')}
+                            format(order.createdAt, 'dd / MM / yyyy')}
                     </span>
                 </div>
 
                 <div className="ms-6 text-sm font-medium text-[#888888]">
                     <span>Order Code: </span>
-
-                    {/* code delivered */}
                     <span className="text-[#252525]">{order?.orderCode}</span>
                 </div>
             </div>
