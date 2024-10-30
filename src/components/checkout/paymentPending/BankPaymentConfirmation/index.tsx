@@ -36,6 +36,7 @@ import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
+import { useRouter } from '@/navigation'
 
 type Props = {
     orderCode: string
@@ -47,6 +48,7 @@ export default function BankPaymentConfirmation({
     orderCode,
     maxHeightForm,
 }: Props) {
+    const router = useRouter()
     const [filesID, setFilesID] = useState<FileType[]>()
     const [errorFile, setErrorFile] = useState<string | undefined>()
     const [isSubmit, setIsSubmit] = useState(false)
@@ -84,8 +86,6 @@ export default function BankPaymentConfirmation({
             return
         }
 
-        console.log(data)
-
         mutateAsync(
             {
                 orderCode: String(orderCode),
@@ -103,7 +103,16 @@ export default function BankPaymentConfirmation({
             {
                 onSuccess: (res) => {
                     if (res?.success) {
+                        form.reset({
+                            date: undefined,
+                            bank: '',
+                            code: '',
+                            amount: '',
+                            note: '',
+                        })
+                        setFilesID(undefined)
                         toast.success(res?.snackbar?.message)
+                        router.refresh()
                     } else {
                         toast.warning(res?.snackbar?.message)
                     }
@@ -248,9 +257,7 @@ export default function BankPaymentConfirmation({
                                         <Input
                                             placeholder="Transaction Reference No."
                                             className="focus-visible:ring-0"
-                                            value={
-                                                field.value ?? String(orderCode)
-                                            }
+                                            value={field.value}
                                             onChange={field.onChange}
                                         />
                                         <FormMessage />
