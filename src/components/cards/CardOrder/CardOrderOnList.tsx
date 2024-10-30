@@ -41,10 +41,7 @@ export default function CardOrder({
                 className="w-full"
                 onClick={() => orderCode && handleClick(orderCode)}
             >
-                <HeaderOrderCard
-                    {...{ createdAt, orderCode }}
-                    price={cart?.invoice?.total}
-                />
+                <HeaderOrderCard {...{ createdAt, orderCode }} />
 
                 <section className="hidden lg:flex">
                     {status && (
@@ -78,7 +75,10 @@ export default function CardOrder({
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
                     {products?.map((item, index) => (
-                        <OrderItemOnList key={`order-list-${index}`} {...item} />
+                        <OrderItemOnList
+                            key={`order-list-${index}`}
+                            {...item}
+                        />
                     ))}
                 </div>
             </div>
