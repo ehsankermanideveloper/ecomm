@@ -10,18 +10,25 @@ import { FileType } from '@/components/form/uploadImage/type'
 import Image from '@/components/image'
 import Price from '@/components/prices/price'
 import Rating from '@/components/rating'
+import { useRouter } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
 import getReviewFetch from '@/queries/reviews/getReviewFetch'
+import useReviewUpdate from '@/queries/reviews/useReviewUpdate'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
 import useGetProduct from '@/queries/useGetProduct'
 import { useQueryClient } from '@tanstack/react-query'
 import { Loader } from 'lucide-react'
 import { FormEvent, useEffect, useState } from 'react'
+import { toast } from 'react-toastify'
 
-export default function UpdateReview(review: UserReviewsResultType) {
+export default function UpdateReview({
+    handleClose,
+    ...review
+}: UserReviewsResultType & { handleClose: () => void }) {
+    const router = useRouter()
     const [positivePoints, setPositivePoints] = useState<string[]>([])
     const [negativePoints, setNegativePoints] = useState<string[]>([])
-    const [filesID, setFilesID] = useState<FileType[]>()
+    const [filesID, setFilesID] = useState<FileType[]>(undefined)
     const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
     const [title, setTitle] = useState<string>('')
     const [content, setContent] = useState<string>('')
@@ -30,11 +37,10 @@ export default function UpdateReview(review: UserReviewsResultType) {
     const [error, setError] = useState<string>()
 
     const queryClient = useQueryClient()
-    const {} = useProductData()
+
+    const { mutateAsync, isPending } = useReviewUpdate()
 
     useEffect(() => {
-        console.log(review)
-
         if (review?.id) {
             getReviewFetch(review?.id).then((res) => {
                 if (res?.success) {
@@ -62,8 +68,35 @@ export default function UpdateReview(review: UserReviewsResultType) {
         }
 
         setError('')
-        // coding
+
+        mutateAsync(
+            {
+                reviewId: review?.id,
+                content,
+                isAnonymous,
+                negativePoints,
+                positivePoints,
+                rating,
+                title,
+            },
+            {
+                onSuccess: async (res) => {
+                    if (res.success) {
+                        await queryClient.refetchQueries({
+                            queryKey: ['user-reviews'],
+                        })
+
+                        await toast.success(res?.snackbar?.message)
+                        handleClose()
+                    } else toast.error(res?.snackbar?.message)
+                },
+                onError: (err) => {
+                    toast.error('Something went wrong!')
+                },
+            }
+        )
     }
+
     return (
         <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
             <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
@@ -128,24 +161,34 @@ export default function UpdateReview(review: UserReviewsResultType) {
                             value={content}
                             onChange={(e) => setContent(e.currentTarget.value)}
                         />
-                        <UploadImage
-                            label="Upload image (Optional)"
-                            filesID={setFilesID}
-                        />
+                        {/* <div>
+                            <UploadImage
+                                label="Upload image (Optional)"
+                                filesID={setFilesID}
+                            />
+
+                            {!filesID &&
+                                review?.galleries?.map((item) => (
+                                    <img
+                                        src={item?.file?.link}
+                                        className="aspect-auto w-20 rounded-xl"
+                                        alt=""
+                                    />
+                                ))}
+                        </div> */}
 
                         <div className="flex items-center justify-between">
                             <span className="text-xl font-medium">
                                 Rate it!
                             </span>
-                            <Rating onChange={setRating} />
+                            <Rating setCount={setRating} count={rating} />
                         </div>
 
                         <CheckBox
                             label="Post a comment anonymously"
                             name="isAnonymous"
-                            onChange={(e) =>
-                                setIsAnonymous(e.currentTarget.checked)
-                            }
+                            setChecked={setIsAnonymous}
+                            checked={isAnonymous}
                         />
                     </div>
                 </div>
@@ -156,7 +199,7 @@ export default function UpdateReview(review: UserReviewsResultType) {
                     className={`flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white ${title?.length > 3 ? '' : 'opacity-30'}`}
                     disabled={title?.length < 3}
                 >
-                    {false ? <Loader /> : 'Register a comment'}
+                    {isPending ? <Loader /> : 'Register a comment'}
                 </button>
             </div>
         </form>

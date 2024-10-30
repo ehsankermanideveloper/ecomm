@@ -46,7 +46,12 @@ export default function ReviewWaitingCard() {
                 <div className="flex flex-col gap-2">
                     <div className="flex items-center justify-between">
                         Rate it!
-                        <Rating onChange={setRating} range={5} size="1.5rem" />
+                        <Rating
+                            setCount={setRating}
+                            count={rating}
+                            range={5}
+                            size="1.5rem"
+                        />
                     </div>
                     <Modal2
                         modalName=""
