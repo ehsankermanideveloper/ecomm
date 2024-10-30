@@ -75,7 +75,10 @@ export default function page() {
                 </div>
 
                 <div className="sticky top-10 hidden lg:block">
-                    <BankPaymentConfirmation orderCode={orderCode as string} />
+                    <BankPaymentConfirmation
+                        orderCode={orderCode as string}
+                        handleClose={() => {}}
+                    />
                 </div>
 
                 <div className="flex justify-center lg:hidden">
@@ -89,12 +92,11 @@ export default function page() {
                                 Payment
                             </Button>
                         }
-                        component={
-                            <BankPaymentConfirmation
-                                orderCode={orderCode as string}
-                                maxHeightForm="40vh"
-                            />
-                        }
+                        component={BankPaymentConfirmation}
+                        componentProps={{
+                            orderCode: orderCode as string,
+                            maxHeightForm: '40vh',
+                        }}
                     />
                 </div>
             </div>
