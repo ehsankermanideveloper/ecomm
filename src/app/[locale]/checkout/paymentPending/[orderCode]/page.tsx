@@ -8,14 +8,19 @@ import BankPaymentConfirmation from '@/components/checkout/paymentPending/BankPa
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useOrderPaymentContent from '@/queries/bankTransfer/useOrderPaymentContent'
-
-const content = `<ul style='list-style-type: disc; font-weight: 500; color: #50545f; padding-left: 1rem;'><li>Account Name: XXXXX</li><li>Account Number: XXXXX</li><li>Bank Name: XXXXX</li><li>IBAN: XXXXX</li><li>SWIFT/BIC: XXXXX</li></ul>
-`
+import { useEffect } from 'react'
+import useLoading from '@/hooks/useLoading'
 
 export default function page() {
     const { orderCode } = useParams()
+    const { setLoading } = useLoading()
 
-    const { data } = useOrderPaymentContent(orderCode as string)
+    const { data, isLoading } = useOrderPaymentContent(orderCode as string)
+
+    useEffect(() => {
+        setLoading(isLoading)
+    }, [isLoading])
+
     return (
         <ContainerPrimary>
             <PageTitle title="Order Pending Payment" />
