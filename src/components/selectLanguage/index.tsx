@@ -5,25 +5,23 @@ import {
     SelectGroup,
     SelectItem,
     SelectTrigger,
-    SelectValue
+    SelectValue,
 } from '../ui/select'
+import useLocale from '@/hooks/useLocale'
 
 interface SelectLanguageProps {}
 
 const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
-    const lang = [
-        { locale: 'en', flag: 'GB', title: 'English' },
-        { locale: 'fa', flag: 'IR', title: 'Persian' },
-    ]
+    const { locales, changeLocale } = useLocale()
 
     return (
-        <Select defaultValue="en">
-            <SelectTrigger className="w-max gap-1 bg-transparent focus:outline-none focus:border-none">
+        <Select defaultValue="en" onValueChange={changeLocale}>
+            <SelectTrigger className="w-max gap-1 bg-transparent focus:border-none focus:outline-none">
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
                 <SelectGroup>
-                    {lang.map((language) => (
+                    {locales?.map((language) => (
                         <SelectItem
                             key={language.locale}
                             value={language?.locale}
@@ -33,7 +31,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                                 <img
                                     src={`https://flagsapi.com/${language?.flag}/flat/24.png`}
                                 />
-                                {language?.title}
+                                {language?.name}
                             </div>
                         </SelectItem>
                     ))}

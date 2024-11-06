@@ -111,10 +111,10 @@ export function MegaMenu() {
                         ))}
                     </NavigationMenuList>
                 </NavigationMenu>
-                {false && (
-                    <NavigationMenu className="pointer-events-none opacity-30">
+                
+                    <NavigationMenu >
                         <NavigationMenuList>
-                            {['Sell', 'Gift Cards'].map((item) => (
+                            {/* {['Sell', 'Gift Cards'].map((item) => (
                                 <NavigationMenuItem key={item}>
                                     <Link href="/" passHref>
                                         <NavigationMenuLink
@@ -127,16 +127,16 @@ export function MegaMenu() {
                                         </NavigationMenuLink>
                                     </Link>
                                 </NavigationMenuItem>
-                            ))}
-                            <NavigationMenuItem>
+                            ))} */}
+                            {/* <NavigationMenuItem>
                                 <ShowLocation />
-                            </NavigationMenuItem>
+                            </NavigationMenuItem> */}
                             <NavigationMenuItem>
                                 <SelectLanguage />
                             </NavigationMenuItem>
                         </NavigationMenuList>
                     </NavigationMenu>
-                )}
+                
             </ContainerPrimary>
         </div>
     )
