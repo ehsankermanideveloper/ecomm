@@ -63,15 +63,17 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                 esc={onClose}
             />
             <div className="flex w-full flex-row justify-start">
-                <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 pl-2 pt-8">
-                    <li className="text-base font-bold text-[#fff]">{name}</li>
+                <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 ps-4 pt-8">
+                    <li className="text-base font-bold text-base-white">
+                        {name}
+                    </li>
                     {children?.map((category) => (
                         <li
                             key={category?.id}
                             className={cn(
-                                'rounded-l-[0.5rem] py-2 pl-4 text-sm font-normal text-[#f3f3f3]',
+                                'rounded-s-[0.5rem] py-2 ps-4 text-sm font-normal text-[#f3f3f3]',
                                 isSelected(category?.id) &&
-                                    'bg-[#fff] text-[#000]'
+                                    'bg-base-white text-base-black'
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
@@ -85,7 +87,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                     ))}
                 </ul>
 
-                <ul className="flex w-full flex-col flex-wrap gap-4 pl-6 pt-8">
+                <ul className="flex w-full flex-col flex-wrap gap-4 ps-6 pt-8">
                     {showCategorySelected?.children.map((subCategory) => (
                         <li key={subCategory?.id}>
                             <ShowSubCategory {...subCategory} />

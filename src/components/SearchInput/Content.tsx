@@ -4,6 +4,7 @@ import { useRouter } from '@/navigation'
 import { useParams, useSearchParams } from 'next/navigation'
 import { FormEvent, useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
+import { useTranslations } from 'next-intl'
 
 const Icon = () => (
     <svg
@@ -41,6 +42,7 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const params = useParams()
     const q = searchParams.get('q')
+    const t = useTranslations('header.search')
 
     const [searchKey, setSearchKey] = useState<string>('')
 
@@ -73,7 +75,7 @@ const Content: FC<ContentProps> = ({
             <Icon />
             <input
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
-                placeholder="Search Any things at E-Comme online Store"
+                placeholder={t('placeholder')}
                 onFocus={() => setOpenSuggestions(true)}
                 value={searchKey}
                 onChange={(e) => {

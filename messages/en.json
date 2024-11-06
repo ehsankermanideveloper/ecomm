@@ -1,4 +1,25 @@
 {
+    "header": {
+        "cart": {
+            "title": "Cart"
+        },
+        "favorites": {
+            "title": "Favorites"
+        },
+        "user": {
+            "title": "Sign in"
+        },
+        "megaMenu": {
+            "title": "Category",
+            "all": "All Categories"
+        },
+        "search": {
+            "placeholder": "Search Any things at E-Comme online Store",
+            "trending": "Trending Search",
+            "recent": "Recent searches",
+            "remove": "Remove"
+        }
+    },
     "Error": {
         "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
         "title": "Something went wrong!"

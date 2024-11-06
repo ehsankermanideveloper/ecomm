@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import useSearchDeleteHistory from '@/queries/search/useSearchDeleteHistory'
 import { useQueryClient } from '@tanstack/react-query'
 import { Loader } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import React, { useEffect, useState } from 'react'
 
 type RecentSearchType = {
@@ -16,6 +17,8 @@ export default function RecentSearch({
 }: RecentSearchType) {
     const queryClient = useQueryClient()
     const { mutateAsync, isPending } = useSearchDeleteHistory()
+
+    const t = useTranslations('header.search')
 
     const [deleteKey, setDeleteKey] = useState<string | null>()
 
@@ -47,7 +50,7 @@ export default function RecentSearch({
                 {keyword}
             </span>
             <Button onClick={(e) => setDeleteKey(keyword)} variant="ghost">
-                {isPending ? <Loader /> : 'Remove'}
+                {isPending ? <Loader /> : t('remove')}
             </Button>
         </div>
     )
