@@ -29,7 +29,7 @@ const NavigationMenuList = React.forwardRef<
     <NavigationMenuPrimitive.List
         ref={ref}
         className={cn(
-            'group flex flex-1 list-none items-center justify-center space-x-1',
+            'group flex flex-1 list-none items-center justify-center',
             className
         )}
         {...props}
@@ -83,10 +83,7 @@ const NavigationMenuViewport = React.forwardRef<
     React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Viewport>
 >(({ className, ...props }, ref) => (
     <div
-        className={cn(
-            'absolute left-0 top-full flex justify-center',
-            className
-        )}
+        className={cn('absolute end-0 top-full flex justify-center', className)}
     >
         <NavigationMenuPrimitive.Viewport
             className={cn(

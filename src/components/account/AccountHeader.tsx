@@ -3,18 +3,18 @@ import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 
 import { Link } from '@/navigation'
 
+import useDir from '@/hooks/useDir'
 import { useLogout } from '@/hooks/useLogout'
 import useUserData from '@/queries/auth/useUserData'
-import { getUser } from '@/redux/auth/authSlice'
-import { useAppDispatch } from '@/redux/store'
-import { useEffect, type FC } from 'react'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
 import {
     NavigationMenu,
     NavigationMenuContent,
     NavigationMenuItem,
     NavigationMenuList,
     NavigationMenuTrigger,
-} from '../ui/navigation-right-menu'
+} from '../ui/navigation-menu'
 
 interface AccountHeaderProps {}
 
@@ -23,6 +23,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const user = userData?.user
 
     const { logout } = useLogout()
+    const dir = useDir()
+
+    const t = useTranslations('header.user')
 
     const handleLogout = async () => {
         await logout()
@@ -31,23 +34,20 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     if (user)
         return (
             <div className="z-30">
-                <NavigationMenu className="bg-transparent">
+                <NavigationMenu className="bg-transparent" dir={dir}>
                     <NavigationMenuList>
                         <NavigationMenuItem className="bg-transparent">
-                            <NavigationMenuTrigger className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                                <ProfileCircle size="1.5rem" color="#070707" />
-                                <span className="flex flex-col items-start gap-2 text-sm font-normal">
-                                    Account
-                                    <span className="w-[10ch] truncate text-base font-semibold">
-                                        {user?.email ?? user?.phone}
-                                    </span>
+                            <NavigationMenuTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
+                                <ProfileCircle size="1.5rem" />
+                                <span className="w-[10ch] truncate text-base font-medium">
+                                    {user?.email ?? user?.phone}
                                 </span>
                             </NavigationMenuTrigger>
 
                             <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
-                                <div className="flex w-full flex-row items-center justify-between px-[1rem] py-[0.5625rem]">
-                                    <div className="flex flex-row items-center justify-start gap-1">
-                                        <span className="flex h-10 w-10 flex-row items-center justify-center rounded-full bg-[#c4def9]">
+                                <div className="flex w-full items-center justify-between px-[1rem] py-[0.5625rem]">
+                                    <div className="flex items-center justify-start gap-1">
+                                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#c4def9]">
                                             <svg
                                                 className="h-6 w-6"
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -74,8 +74,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                                 <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
                                     <Link href={'/dashboard/profile'}>
-                                        <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
-                                            <div className="flex flex-row items-center justify-start gap-1">
+                                        <li className="flex w-full items-center justify-between px-[0.625rem] py-[0.5625rem]">
+                                            <div className="flex items-center justify-start gap-1">
                                                 <svg
                                                     className="h-4 w-4"
                                                     xmlns="http://www.w3.org/2000/svg"
@@ -211,14 +211,12 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
         )
 
     return (
-        <Link href={'/auth'} className="mt-2">
-            <div className="flex flex-row items-start gap-2 bg-transparent pl-0">
-                <ProfileCircle size="1.5rem" color="#070707" />
-                <span className="flex flex-col items-start gap-2 text-sm font-normal">
-                    Recorder
-                    <span className="text-base font-semibold">Sign in</span>
-                </span>
-            </div>
+        <Link
+            href={'/auth'}
+            className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
+        >
+            <ProfileCircle size="1.5rem" />
+            <span className="underline underline-offset-4">{t('title')}</span>
         </Link>
     )
 }

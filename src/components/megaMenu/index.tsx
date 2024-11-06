@@ -9,28 +9,31 @@ import {
     navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
 import useMegaCategories from '@/queries/categories/useMegaCategories'
 import useMenuCategories from '@/queries/categories/useMenuCategories'
 import { HambergerMenu } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
-import ShowLocation from './ShowLocation'
-
-const data = {
-    name: 'All Categories',
-    id: 'All-Categories',
-    url: '',
-    children: [],
-}
 
 export function MegaMenu() {
+    const { locale } = useParams()
+    const t = useTranslations('header.megaMenu')
+
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const categoryData = useMegaCategories()
     const { data: menuData } = useMenuCategories()
+
+    const data = {
+        name: t('all'),
+        id: 'All-Categories',
+        url: '',
+        children: [],
+    }
 
     const handleOutsideClick = (event: MouseEvent) => {
         if (
@@ -65,6 +68,8 @@ export function MegaMenu() {
         }
     }, [isMenuOpen])
 
+    const dir = locale === 'fa' || locale === 'da' ? 'rtl' : 'ltr'
+
     return (
         <div className="z-[21] w-full bg-[#F5F5F5] py-2">
             {isMenuOpen && (
@@ -81,40 +86,42 @@ export function MegaMenu() {
                     />
                 </div>
             )}
-            <ContainerPrimary className="flex flex-row items-center justify-between text-base">
+            <ContainerPrimary className="flex items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
-                    <NavigationMenuList>
+                    <NavigationMenuList dir={dir}>
                         <NavigationMenuItem className="relative bg-transparent">
-                            <div ref={menuRef}>
-                                <NavigationMenuTrigger
-                                    className="bg-transparent pl-0"
-                                    onClick={toggleMenu}
+                            <NavigationMenuTrigger
+                                onClick={toggleMenu}
+                                className="bg-transparent ps-0"
+                            >
+                                <div
+                                    className="flex items-center gap-2"
+                                    ref={menuRef}
                                 >
-                                    <HambergerMenu className="h-6 w-6" />{' '}
-                                    Category
-                                </NavigationMenuTrigger>
-                            </div>
+                                    <HambergerMenu className="h-6 w-6" />
+                                    {t('title')}
+                                </div>
+                            </NavigationMenuTrigger>
                         </NavigationMenuItem>
                         {menuData?.result?.map((item) => (
                             <NavigationMenuItem key={item.slug}>
-                                <Link href={`/search/${item.slug}`} passHref>
-                                    <NavigationMenuLink
-                                        className={cn(
-                                            navigationMenuTriggerStyle(),
-                                            'bg-transparent'
-                                        )}
-                                    >
-                                        {item.name}
-                                    </NavigationMenuLink>
-                                </Link>
+                                <NavigationMenuLink
+                                    className={cn(
+                                        navigationMenuTriggerStyle(),
+                                        'bg-transparent'
+                                    )}
+                                    href={`/search/${item.slug}`}
+                                >
+                                    {item.name}
+                                </NavigationMenuLink>
                             </NavigationMenuItem>
                         ))}
                     </NavigationMenuList>
                 </NavigationMenu>
-                
-                    <NavigationMenu >
-                        <NavigationMenuList>
-                            {/* {['Sell', 'Gift Cards'].map((item) => (
+
+                <NavigationMenu>
+                    <NavigationMenuList>
+                        {/* {['Sell', 'Gift Cards'].map((item) => (
                                 <NavigationMenuItem key={item}>
                                     <Link href="/" passHref>
                                         <NavigationMenuLink
@@ -128,15 +135,14 @@ export function MegaMenu() {
                                     </Link>
                                 </NavigationMenuItem>
                             ))} */}
-                            {/* <NavigationMenuItem>
+                        {/* <NavigationMenuItem>
                                 <ShowLocation />
                             </NavigationMenuItem> */}
-                            <NavigationMenuItem>
-                                <SelectLanguage />
-                            </NavigationMenuItem>
-                        </NavigationMenuList>
-                    </NavigationMenu>
-                
+                        <NavigationMenuItem>
+                            <SelectLanguage />
+                        </NavigationMenuItem>
+                    </NavigationMenuList>
+                </NavigationMenu>
             </ContainerPrimary>
         </div>
     )

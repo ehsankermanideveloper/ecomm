@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Props) {
     const cookieStore = cookies()
-    const lang = cookieStore.get('NEXT_LOCALE')?.value || 'da'
+    const lang = cookieStore.get('NEXT_LOCALE')?.value || 'en'
 
     return (
         <html
