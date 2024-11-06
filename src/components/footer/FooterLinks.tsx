@@ -5,93 +5,82 @@ import LogoWithText from '../logo/logoWithText'
 import { Link } from '@/navigation'
 import useWidgets from '@/queries/widgets/useWidgets'
 import ContainerPrimary from '../containers/primary'
+import { useTranslations } from 'next-intl'
 
 interface FooterLinksProps {}
-
-export const usHelp = [
-    { name: 'Your Account', link: '/dashboard/profile' },
-    { name: 'Your Orders', link: '/dashboard/order/current' },
-    // { name: 'Shipping Rates & Policies', link: '#' },
-    // { name: 'Returns & Replacements', link: '#' },
-    { name: 'Help', link: '/faq' },
-]
-
-export const gettingUs = [
-    { name: 'About E-Comme', link: '/about-us' },
-    // { name: 'Blog', link: '/blog' },
-    { name: 'Contact us', link: '/contact-us' },
-    { name: 'Seller Center', link: 'https://ecomm-dev-seller.liara.run' },
-]
-
-const socialNetworks = [
-    { name: 'Whatsapp', link: 'https://wa.me/989155706221' },
-    { name: 'Twitter', link: 'https://x.com/bsla_tech/' },
-    {
-        name: 'Linkedin',
-        link: 'https://www.linkedin.com/company/bsla-technologies',
-    },
-    { name: 'Telegram', link: 'https://t.me/bsla_technologies' },
-]
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { result } = useWidgets()
     const categories = result?.length ? result[1] : []
 
+    const socialNetworks = useTranslations('footer.socialNetworks')
+    const categoriesTitle = useTranslations('footer.categories')
+    const helpUs = useTranslations('footer.helpUs')
+    const gettingUs = useTranslations('footer.gettingUs')
+
     return (
         <div className="bg-[#f7f7f7] py-10">
             <ContainerPrimary>
                 <div className="flex w-full flex-row justify-between">
-                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                    <div>
                         <span className="text-base font-bold text-[#000]">
-                            Categories
+                            {categoriesTitle('title')}
                         </span>
-                        {categories?.data?.map((category) => (
-                            <li key={category?.id}>
-                                <Link href={`/search/${category?.slug}`}>
-                                    {category?.name}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                            {categories?.data?.map((category) => (
+                                <li key={category?.id}>
+                                    <Link href={`/search/${category?.slug}`}>
+                                        {category?.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                    <div>
                         <span className="text-base font-bold text-[#000]">
-                            Let Us Help You
+                            {helpUs('title')}
                         </span>
-                        {usHelp?.map((item, index) => (
-                            <li key={`upHelp-item-${index}`}>
-                                <Link href={item?.link}>{item?.name}</Link>
-                            </li>
-                        ))}
-                    </ul>
+                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                            {helpUs.raw('items')?.map((item, index) => (
+                                <li key={`upHelp-item-${index}`}>
+                                    <Link href={item?.link}>{item?.name}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                    <div>
                         <span className="text-base font-bold text-[#000]">
-                            Get to know us
+                            {gettingUs('title')}
                         </span>
-                        {gettingUs?.map((item, index) => (
-                            <li key={`gettingUs-item-${index}`}>
-                                <Link href={item?.link}>{item?.name}</Link>
-                            </li>
-                        ))}
-                    </ul>
+                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                            {gettingUs.raw('items')?.map((item, index) => (
+                                <li key={`gettingUs-item-${index}`}>
+                                    <Link href={item?.link}>{item?.name}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
-                    <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                    <div>
                         <span className="text-base font-bold text-[#000]">
-                            Social Networks
+                            {socialNetworks('title')}
                         </span>
-                        {socialNetworks?.map((item, index) => (
-                            <li key={`social-item-${index}`}>
-                                <Link
-                                    href={item?.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    {item?.name}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                        <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
+                            {socialNetworks.raw('items')?.map((item, index) => (
+                                <li key={`social-item-${index}`}>
+                                    <Link
+                                        href={item.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        {item.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
 
                     <div className="flex flex-col items-start justify-start gap-3">
                         <LogoWithText />

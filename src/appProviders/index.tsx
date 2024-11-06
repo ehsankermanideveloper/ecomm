@@ -13,23 +13,19 @@ import 'swiper/css/scrollbar'
 import Modal from '@/components/modals/modal'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ModalWriteReview from '@/components/modals/writeReview'
-import { Suspense } from 'react'
-import { useEffect, useState } from 'react'
-import { PersistGate } from 'redux-persist/integration/react'
+import { Suspense, useEffect } from 'react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
+import { PersistGate } from 'redux-persist/integration/react'
+import Cookies from 'js-cookie'
+import useLocale from '@/hooks/useLocale'
 
 type Props = Children
 
 export default function AppProviders({ children }: Props) {
-    const [devtool, setDevtool] = useState(false)
+    const locale = Cookies.get('NEXT_LOCALE')
 
-    useEffect(() => {
-        if (typeof window !== undefined) {
-            window.location.origin === process.env.NEXT_PUBLIC_SITE_URL &&
-                setDevtool(true)
-        }
-    }, [devtool])
+    const { currentLocale } = useLocale()
 
     const queryClient = new QueryClient({
         defaultOptions: {
@@ -41,9 +37,19 @@ export default function AppProviders({ children }: Props) {
         },
     })
 
+    useEffect(() => {
+        console.log({ currentLocale: currentLocale.locale })
+    }, [])
+
     return (
         <Suspense>
             <Provider store={store}>
+                <style jsx>
+                    {`
+                        @import url('/fonts/DM_Sans/index.css');
+                        @import url('/fonts/yekan/index.css');
+                    `}
+                </style>
                 <PersistGate persistor={persistor}>
                     <QueryClientProvider client={queryClient}>
                         {children}

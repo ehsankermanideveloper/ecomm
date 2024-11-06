@@ -5,6 +5,8 @@ import Script from 'next/script'
 import { cn } from '@/lib/utils'
 import AppProviders from '@/appProviders'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
+import { DM_Sans, Yekan } from './fonts'
+import { cookies } from 'next/headers'
 
 type Props = {
     children: ReactNode
@@ -31,15 +33,18 @@ export const metadata: Metadata = {
             url: '/favicon.png',
             sizes: '32x32',
             type: 'image/x-icon',
-        }, // Added favicon
+        },
     ],
 }
 
-// Since we have a `not-found.tsx` page on the root, a layout file
-// is required, even if it's just passing children through.
 export default function RootLayout({ children }: Props) {
+    const cookie = cookies()
+
     return (
-        <html className="h-full" lang={'en'} dir={'ltr'}>
+        <html
+            className={`h-full ${DM_Sans.variable} ${Yekan.variable}`}
+            lang={'en'}
+        >
             <body className={cn('flex h-full flex-col')}>
                 <AppProviders>
                     <SpinnerMainPage />

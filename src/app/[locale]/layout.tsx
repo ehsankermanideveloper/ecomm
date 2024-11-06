@@ -1,19 +1,12 @@
-import clsx from 'clsx'
-import { Inter } from 'next/font/google'
+import { Children } from '@/_types'
+import MainLayout from '@/components/layout/mainLayout'
+import { locales } from '@/config'
 import { NextIntlClientProvider } from 'next-intl'
 import {
     getMessages,
     getTranslations,
     unstable_setRequestLocale,
 } from 'next-intl/server'
-import { Children } from '@/_types'
-import AppProviders from '@/appProviders'
-import { locales } from '@/config'
-import MainLayout from '@/components/layout/mainLayout'
-import { Metadata } from 'next'
-import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-
-const inter = Inter({ subsets: ['latin'] })
 
 type Props = {
     params: { locale: string }

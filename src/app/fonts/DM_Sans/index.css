@@ -1,0 +1,62 @@
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 100;
+	src: url('DMSans-Thin.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 200;
+	src: url('DMSans-ExtraLight.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 300;
+	src: url('DMSans-Light.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 400;
+	src: url('DMSans-Regular.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 500;
+	src: url('DMSans-Medium.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 600;
+	src: url('DMSans-SemiBold.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 700;
+	src: url('DMSans-Bold.ttf') format('ttf');
+}
+
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 800;
+	src: url('DMSans-ExtraBold.ttf') format('ttf');
+}
+@font-face {
+	font-family: 'DM Sans';
+	font-style: normal;
+	font-weight: 900;
+	src: url('DMSans-Black.ttf') format('ttf');
+}

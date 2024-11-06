@@ -34,6 +34,7 @@ export default function SliderLanding() {
                             <img
                                 src="/images/banners/1.png"
                                 className="w-full"
+                                alt=""
                             />
                         </Link>
                     </SwiperSlide>

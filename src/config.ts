@@ -2,25 +2,29 @@ import { Pathnames, LocalePrefix } from 'next-intl/routing'
 
 export const defaultLocale = 'en' as const
 
-export const locales = ['en'] as const
+export const locales = ['en', 'fa', 'da'] as const
 
 export const pathnames: Pathnames<typeof locales> = {
     '/': '/',
     '/pathnames': {
         en: '/pathnames',
-        // ar: '/pathnames',
+        fa: '/pathnames',
+        da: '/pathnames',
     },
     '/product': {
         en: '/product',
-        // ar: '/product',
+        fa: '/product',
+        da: '/product',
     },
     '/welcome': {
         en: '/welcome',
-        // ar: '/welcome',
+        fa: '/welcome',
+        da: '/welcome',
     },
     '/search': {
         en: '/search',
-        // ar: '/search',
+        fa: '/search',
+        da: '/search',
     },
 }
 

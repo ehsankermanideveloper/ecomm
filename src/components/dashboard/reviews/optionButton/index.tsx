@@ -23,7 +23,10 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
 
     return (
         <div className={cn('relative', className)}>
-            <button onClick={() => setIsOpen(true)}>
+            <button
+                onClick={() => setIsOpen(true)}
+                aria-label="Open options menu"
+            >
                 <More
                     size={24}
                     color="#000"

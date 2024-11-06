@@ -1,10 +1,11 @@
-import { gettingUs, usHelp } from '@/components/footer/FooterLinks'
+'use client'
 import { useLogout } from '@/hooks/useLogout'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 
 import useUserData from '@/queries/auth/useUserData'
 import { Add } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
 
@@ -17,6 +18,9 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const { user } = useUserData()
     const userData = user?.user
     const { logout } = useLogout()
+
+    const helpUs = useTranslations('footer.helpUs')
+    const gettingUs = useTranslations('footer.gettingUs')
 
     const handleLogout = async () => {
         await logout()
@@ -105,8 +109,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             <HeaderInfo />
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>Let Us Help You</MenuTitleLayout>
-                    {gettingUs?.map((item) => (
+                    <MenuTitleLayout>{gettingUs('title')}</MenuTitleLayout>
+                    {gettingUs.raw('items')?.map((item) => (
                         <li>
                             <MenuItemLayout>
                                 <Link href={item?.link}>{item?.name}</Link>
@@ -117,8 +121,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             </li>
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>Get to Know Us</MenuTitleLayout>
-                    {usHelp?.map((item) => (
+                    <MenuTitleLayout>{helpUs('title')}</MenuTitleLayout>
+                    {helpUs.raw('items')?.map((item) => (
                         <li>
                             <MenuItemLayout>
                                 <Link href={item?.link}>{item?.name}</Link>
