@@ -1,10 +1,11 @@
 'use client'
+import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
 
-import type { FC } from 'react'
+import type { FC, ReactNode } from 'react'
 import { useSelector } from 'react-redux'
 
 interface OrderSummaryProps {
@@ -23,12 +24,15 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
+    const { discount, shipmentAndHandling, subTotal, total, vat, vatPercent } =
+        cart?.summary
+
     const Field = ({
         name,
         value,
     }: {
         name: string
-        value: string | number
+        value: string | number | ReactNode
     }) => (
         <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]">
             {name}
@@ -39,7 +43,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         value,
         className,
     }: {
-        value: number | string
+        value: number | string | ReactNode
         className?: string
     }) => (
         <span
@@ -96,22 +100,23 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
                         name="Subtotal"
-                        value={'$' + cart?.summary?.subTotal}
+                        value={<ShowPrice price={subTotal} />}
                     />
                     <Field
                         name="Discount"
-                        value={`${cart?.summary?.discount > 0 ? '$' : ''}${cart?.summary?.discount}`}
+                        value={<ShowPrice price={discount} />}
                     />
                     <Field
-                        name={`VAT(${cart?.summary?.vatPercent}%)`}
-                        value={`${cart?.summary?.vat > 0 ? '$' : ''}${cart?.summary?.vat}`}
+                        name={`VAT(${vatPercent?.fixed?.value}%)`}
+                        value={<ShowPrice price={vat} />}
                     />
                     <Field
                         name="Shipping And Handing"
-                        value={`${cart?.summary?.shipmentAndHandling > 0 ? '$' + cart?.summary?.shipmentAndHandling : 'Free'}`}
+                        value={<ShowPrice price={shipmentAndHandling} />}
                     />
+
                     <Total
-                        value={`${cart?.summary?.total > 0 ? '$' + cart?.summary?.total : cart?.summary?.total}`}
+                        value={<ShowPrice price={total} />}
                     />
                 </section>
 
@@ -120,7 +125,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             <div className="sticky bottom-24 flex flex-row items-center justify-center gap-2 bg-white lg:hidden">
                 <Total
                     className="m-0 flex-col items-start justify-start"
-                    value={`$${cart?.summary?.total}`}
+                    value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}
                 />
                 <ActionButton className="" />
             </div>

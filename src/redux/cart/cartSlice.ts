@@ -1,6 +1,7 @@
 import { getCartAPI } from '@/queries/cart/useCart'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
+import { FormattedPrice } from '@/queries/types'
 
 // Define the structure of a cart item
 export interface CartItem {
@@ -49,12 +50,12 @@ export interface CartItem {
 }
 
 type CartSummary = {
-    subTotal: number
-    discount: number
-    vatPercent: number
-    vat: number
-    shipmentAndHandling: number
-    total: number
+    subTotal: FormattedPrice
+    discount: FormattedPrice
+    vatPercent: FormattedPrice
+    vat: FormattedPrice
+    shipmentAndHandling: FormattedPrice
+    total: FormattedPrice
 }
 
 export type AddressCart = {
@@ -163,12 +164,20 @@ const initialState: CartState = {
         scheduleDate: null,
         cartItems: [],
         summary: {
-            subTotal: 0,
-            discount: 0,
-            vatPercent: 0,
-            vat: 0,
-            shipmentAndHandling: 0,
-            total: 0,
+            subTotal: {
+                fixed: { value: 0, currency: { symbol: '', name: '' } },
+            },
+            discount: {
+                fixed: { value: 0, currency: { symbol: '', name: '' } },
+            },
+            vatPercent: {
+                fixed: { value: 0, currency: { symbol: '', name: '' } },
+            },
+            vat: { fixed: { value: 0, currency: { symbol: '', name: '' } } },
+            shipmentAndHandling: {
+                fixed: { value: 0, currency: { symbol: '', name: '' } },
+            },
+            total: { fixed: { value: 0, currency: { symbol: '', name: '' } } },
         },
     },
     isLoading: false,

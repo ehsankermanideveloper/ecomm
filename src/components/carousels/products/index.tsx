@@ -1,7 +1,6 @@
 'use client'
 import React from 'react'
 import { SwiperSlide } from 'swiper/react'
-import dataFake from './data'
 import ContainerPrimary from '@/components/containers/primary'
 import Carousel from '@/components/carousels/carousel'
 import CardProduct from '@/components/cards/product'
@@ -24,7 +23,7 @@ export default function CarouselProducts({
     data,
     className,
 }: Props) {
-    const dataCarousel = data?.length ? data : dataFake
+   
 
     // Utility function to generate IDs
     const generateId = (base: string) =>
@@ -35,6 +34,7 @@ export default function CarouselProducts({
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
 
+console.log({data})
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
@@ -61,7 +61,7 @@ export default function CarouselProducts({
                     },
                 }}
             >
-                {dataCarousel?.map((product, index) => (
+                {data?.map((product, index) => (
                     <SwiperSlide key={`product-${index}`}>
                         <Link
                             href={`/product/${product.productId}/${product.slug}`}
@@ -74,9 +74,8 @@ export default function CarouselProducts({
                                 }
                                 colors={product.colorOptions}
                                 title={product.title}
-                                currency={product.currency ?? '$'}
-                                price={product.price}
-                                discount={product.discount}
+                                price={product?.formattedPrice}
+                                // discount={product?.discount}
                                 review={product.review}
                             />
                         </Link>

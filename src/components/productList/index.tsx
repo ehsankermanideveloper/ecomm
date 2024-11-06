@@ -33,7 +33,7 @@ export type Product = {
         avg: number
         count: number
     }
-    price: PriceRangeWithCurrencyType
+    formattedPrice: PriceRangeWithCurrencyType
 }
 
 export interface ProductsListProps {
@@ -42,6 +42,7 @@ export interface ProductsListProps {
     slug: string
     search?: string
 }
+
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     const { query, clearPriceFilter, clearAllBrandFilter, clearAllFilters } =

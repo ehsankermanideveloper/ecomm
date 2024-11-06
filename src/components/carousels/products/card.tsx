@@ -51,7 +51,13 @@ export default function Card({
                 href={`/product/${id}/${title}`}
                 className="relative flex-1 overflow-hidden rounded-2xl"
             >
-                <Image width={200} height={200}  src={image} alt="" className="aspect-square w-full" />
+                <Image
+                    width={200}
+                    height={200}
+                    src={image}
+                    alt=""
+                    className="aspect-square w-full"
+                />
 
                 <ColorBullets colors={colors} />
             </Link>

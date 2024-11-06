@@ -19,7 +19,7 @@ export type ProductTypeOnWidget = {
         avg: number
         count: number
     }
-    price: {
+    formattedPrice: {
         min: Price | null
         max: Price | null
         fixed: Price | null

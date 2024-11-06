@@ -23,3 +23,9 @@ export type Price = {
         symbol: string
     }
 }
+
+export type FormattedPrice = {
+    fixed?: Price | null
+    min?: Price | null
+    max?: Price | null
+}

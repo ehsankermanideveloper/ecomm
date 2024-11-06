@@ -1,3 +1,5 @@
+import { FormattedPrice } from "../types"
+
 export type Pagination = {
     total?: number
     currentPage?: number
@@ -133,12 +135,12 @@ export type ResultOrder = {
             createdAt: string
             updatedAt: string
             deletedAt: null
-            total: number
-            subTotal: number
-            discount: number
-            varPercent: number
-            vat: number
-            shipmentAndHandling: number
+            total: FormattedPrice
+            subTotal: FormattedPrice
+            discount: FormattedPrice
+            varPercent: FormattedPrice
+            vat: FormattedPrice
+            shipmentAndHandling: FormattedPrice
             cartId: string
         }
         address?: AddressOrder

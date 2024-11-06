@@ -27,7 +27,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         colorOptions,
         gallery,
         instanceCount,
-        price,
+        formattedPrice,
         productId,
         slug,
         title,
@@ -68,11 +68,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                             NOW {'$'}
                             {20}
                         </p>
-                        <PriceOffer
-                            price={String(price)}
-                            currency={'$'}
-                            discount={20}
-                        />
+                        <PriceOffer price={10} currency={'$'} discount={20} />
                     </div>
                 )}
 
@@ -84,28 +80,29 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     </div>
                 )} */}
 
-                {price?.fixed ? (
+                {formattedPrice?.fixed ? (
                     <div className="flex items-start gap-2">
                         <p
                             className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                         >
                             {discount && 'NOW'}{' '}
-                            {price?.fixed?.currency?.symbol ?? '$'}
-                            {price?.fixed?.value}
+                            {formattedPrice?.fixed?.currency?.symbol ?? '$'}
+                            {formattedPrice?.fixed?.value}
                         </p>
                         {discount && (
                             <PriceOffer
-                                price={price?.min?.value}
-                                currency={price?.min?.currency?.symbol}
+                                price={formattedPrice?.min?.value}
+                                currency={formattedPrice?.min?.currency?.symbol}
                                 discount={discount}
                             />
                         )}
                     </div>
                 ) : (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        From {price?.min?.currency?.symbol}
-                        {price?.min?.value} - {price?.max?.currency?.symbol}
-                        {price?.max?.value}
+                        From {formattedPrice?.min?.currency?.symbol}
+                        {formattedPrice?.min?.value} -{' '}
+                        {formattedPrice?.max?.currency?.symbol}
+                        {formattedPrice?.max?.value}
                     </div>
                 )}
 
