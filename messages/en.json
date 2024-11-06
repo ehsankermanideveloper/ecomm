@@ -3,30 +3,6 @@
         "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
         "title": "Something went wrong!"
     },
-    "landing": {
-        "slider": [
-            {
-                "image": "/images/banners/1.png",
-                "link": "/search/ec-1729344981802-Paint-Palette"
-            }
-        ],
-        "topBanner": [
-            { "image": "", "link": "" },
-            { "image": "", "link": "" }
-        ],
-        "middleBanner": [
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" },
-            { "image": "", "link": "" }
-        ],
-        "bottomBanner": [{ "image": "", "link": "" }]
-    },
     "LocaleLayout": {
         "title": "Ecomm Website"
     },

@@ -38,12 +38,13 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Props) {
-    const cookie = cookies()
+    const cookieStore = cookies()
+    const lang = cookieStore.get('NEXT_LOCALE')?.value || 'da'
 
     return (
         <html
             className={`h-full ${DM_Sans.variable} ${Yekan.variable}`}
-            lang={'en'}
+            lang={lang}
         >
             <body className={cn('flex h-full flex-col')}>
                 <AppProviders>

@@ -13,20 +13,14 @@ import 'swiper/css/scrollbar'
 import Modal from '@/components/modals/modal'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ModalWriteReview from '@/components/modals/writeReview'
-import { Suspense, useEffect } from 'react'
+import { Suspense } from 'react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { PersistGate } from 'redux-persist/integration/react'
-import Cookies from 'js-cookie'
-import useLocale from '@/hooks/useLocale'
 
 type Props = Children
 
 export default function AppProviders({ children }: Props) {
-    const locale = Cookies.get('NEXT_LOCALE')
-
-    const { currentLocale } = useLocale()
-
     const queryClient = new QueryClient({
         defaultOptions: {
             queries: {
@@ -37,19 +31,9 @@ export default function AppProviders({ children }: Props) {
         },
     })
 
-    useEffect(() => {
-        console.log({ currentLocale: currentLocale.locale })
-    }, [])
-
     return (
         <Suspense>
             <Provider store={store}>
-                <style jsx>
-                    {`
-                        @import url('/fonts/DM_Sans/index.css');
-                        @import url('/fonts/yekan/index.css');
-                    `}
-                </style>
                 <PersistGate persistor={persistor}>
                     <QueryClientProvider client={queryClient}>
                         {children}

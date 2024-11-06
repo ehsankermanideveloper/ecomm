@@ -19,6 +19,6 @@ export const config = {
 
         // Set a cookie to remember the previous locale for
         // all requests that have a locale prefix
-        '/(de|en|ar)/:path*',
+        '/(fa|en|da)/:path*',
     ],
 }
