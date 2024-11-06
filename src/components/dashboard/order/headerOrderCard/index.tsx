@@ -49,7 +49,7 @@ export default function HeaderOrderCard({ ...order }: ResultOrder) {
 
                 {/* price */}
                 <span className="text-xl font-bold text-[#252525]">
-                    $ {order?.cart?.invoice?.total}
+                    $ {order?.cart?.invoice?.total?.fixed?.value}
                 </span>
             </div>
 

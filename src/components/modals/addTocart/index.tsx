@@ -15,7 +15,7 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
             <div className="border-b border-[#DDDDDD] px-4 py-2">
                 <div className="flex items-center justify-between text-lg">
                     <span className="text-[#808080]">Subtotal</span>
-                    <span>${summary?.subTotal}</span>
+                    <span>${summary?.subTotal?.fixed?.value}</span>
                 </div>
 
                 <div className="flex items-center justify-between text-lg">
@@ -26,17 +26,17 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
 
             <div className="flex items-center justify-between px-4 py-2">
                 <span className="text-[#808080]">Estimated total</span>
-                <span>${summary.total}</span>
+                <span>${summary.total?.fixed?.value}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 px-4 py-4">
-                <Link className='flex w-full' href={'/cart'}>
+                <Link className="flex w-full" href={'/cart'}>
                     <button className="flex w-full items-center justify-center rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold">
                         View cart
                     </button>
                 </Link>
-                <Link href={'/cart'} className=' flex w-full'>
-                    <button className="flex items-center w-full justify-center rounded-xl border border-primary-600 bg-primary-600 py-2 text-base font-semibold text-white">
+                <Link href={'/cart'} className="flex w-full">
+                    <button className="flex w-full items-center justify-center rounded-xl border border-primary-600 bg-primary-600 py-2 text-base font-semibold text-white">
                         Checkout ({cartItems?.length})
                     </button>
                 </Link>

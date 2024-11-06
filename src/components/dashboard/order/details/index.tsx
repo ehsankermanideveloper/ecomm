@@ -212,7 +212,7 @@ export default function OrderDetails() {
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
                     fieldTitle=" Total Order Price:"
-                    fieldValue={result?.cart?.invoice?.total}
+                    fieldValue={result?.cart?.invoice?.total?.fixed?.value}
                 />
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
@@ -252,21 +252,28 @@ export default function OrderDetails() {
                         </span>
                         <ShowFieldValue
                             fieldTitle="Cost of Items"
-                            fieldValue={result?.cart?.invoice?.subTotal}
+                            fieldValue={
+                                result?.cart?.invoice?.subTotal?.fixed?.value
+                            }
                         />
                         <ShowFieldValue
                             fieldTitle="Shipping Cost"
                             fieldValue={
                                 result?.cart?.invoice?.shipmentAndHandling
+                                    ?.fixed?.value
                             }
                         />
                         <ShowFieldValue
                             fieldTitle={`Tax(${result?.cart?.invoice?.varPercent}%)`}
-                            fieldValue={result?.cart?.invoice?.vat}
+                            fieldValue={
+                                result?.cart?.invoice?.vat?.fixed?.value
+                            }
                         />
                         <ShowFieldValue
                             fieldTitle="Order Total"
-                            fieldValue={result?.cart?.invoice?.total}
+                            fieldValue={
+                                result?.cart?.invoice?.total?.fixed?.value
+                            }
                         />
                     </div>
                 </div>

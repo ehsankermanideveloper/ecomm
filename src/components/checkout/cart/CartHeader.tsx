@@ -222,7 +222,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             <div className="flex flex-col justify-start text-lg font-normal text-[#888]">
                                                 Total
                                                 <span className="text-xl font-bold text-[#070707]">
-                                                    {`${cart?.summary?.subTotal > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
+                                                    {`${cart?.summary?.subTotal?.fixed?.value > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
                                                 </span>
                                             </div>
                                             {cart?.cartItems?.length > 0 ? (
