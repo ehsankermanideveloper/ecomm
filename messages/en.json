@@ -12,6 +12,12 @@
         "megaMenu": {
             "title": "Category",
             "all": "All Categories"
+        },
+        "search": {
+            "placeholder": "Search Any things at E-Comme online Store",
+            "trending": "Trending Search",
+            "recent": "Recent searches",
+            "remove": "Remove"
         }
     },
     "Error": {

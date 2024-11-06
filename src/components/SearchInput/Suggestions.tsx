@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useRef, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import RecentSearch from './RecentSearch'
 import { SuggestionsProps } from './type'
+import { useTranslations } from 'next-intl'
 
 const Suggestions: FC<SuggestionsProps> = forwardRef(
     ({
@@ -14,6 +15,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
         const { data: searchData } = useSearchAutocomplete()
 
         const containerRef = useRef(null)
+        const t = useTranslations('header.search')
 
         useOnClickOutside(containerRef, () => setOpenSuggestions(false))
 
@@ -28,7 +30,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
             >
                 <section className="flex flex-col gap-3 ps-2">
                     <span className="text-base font-bold text-black">
-                        Trending Search
+                        {t('trending')}
                     </span>
                     <ul className="flex flex-row gap-2 overflow-x-auto lg:flex-wrap">
                         {searchData?.result?.trends?.map((item) => (
@@ -48,7 +50,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                 {searchData?.result?.histories?.length > 0 && (
                     <section className="flex flex-col gap-3">
                         <span className="ps-2 text-base font-bold text-black">
-                            Recent searches
+                            {t('recent')}
                         </span>
                         <ul className="flex flex-col gap-2">
                             {searchData?.result?.histories?.map(
