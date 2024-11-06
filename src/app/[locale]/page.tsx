@@ -8,23 +8,12 @@ import SliderLanding from '@/components/sliders/landing'
 // import CarouselSomeProducts from '@/components/carousels/some-products'
 // import CarouselTrendingProducts from '@/components/carousels/trending-products'
 import api from '@/lib/api'
+import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
 export default async function IndexPage() {
-    const widgetsResponse = await api('/market/widgets')
+    const widgetsData=await getWidgetsData()
 
-    const widgets = widgetsResponse?.result || []
-
-    const mostSoldProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_sold_products'
-    )
-
-    const mostPopularProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_popular_products'
-    )
-
-    const mostViewedProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_viewed_products'
-    )
+    const {mostPopularProductsWidget,mostSoldProductsWidget,mostViewedProductsWidget}=widgetsData
     return (
         <>
             <Header mobile mobileMenu />

@@ -7,23 +7,14 @@ import Carousel from '@/components/carousels/carousel'
 import CardProduct from '@/components/cards/product'
 import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
+import { ProductTypeOnWidget } from '@/queries/widgets/getWidgetsData'
 
-type Product = {
-    productId: string
-    slug: string
-    gallery: { url: string }[]
-    colorOptions?: string[]
-    title: string
-    currency?: string
-    price: number
-    discount?: number
-    review?: number
-}
+
 
 type Props = {
     title: string
     subTitle?: string
-    data?: Product[]
+    data?: ProductTypeOnWidget[]
     className?: string
 }
 

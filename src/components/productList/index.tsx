@@ -11,6 +11,13 @@ import { useEffect, useState, type FC } from 'react'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import Products from './products'
+import { Price } from '@/queries/types'
+
+type PriceRangeWithCurrencyType = {
+    max: Price | null
+    min: Price | null
+    fixed: Price | null
+}
 
 export type Product = {
     title: string
@@ -26,10 +33,7 @@ export type Product = {
         avg: number
         count: number
     }
-    price: {
-        min: number
-        max: number
-    }
+    price: PriceRangeWithCurrencyType
 }
 
 export interface ProductsListProps {

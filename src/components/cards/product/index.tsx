@@ -15,8 +15,6 @@ export default function CardProduct({
     discount,
     review,
 }: CardProduct) {
-    const priceOnly = price?.min === price?.max
-
     return (
         <div className="flex w-full flex-1 flex-col gap-3">
             <div className="relative max-w-64 overflow-hidden rounded-2xl lg:w-full">
@@ -30,27 +28,28 @@ export default function CardProduct({
                 <ColorBullets {...{ colors }} />
             </div>
             <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
-                {priceOnly ? (
+                {price?.fixed ? (
                     <div className="flex items-start gap-2">
                         <p
                             className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                         >
-                            {discount && 'NOW'} {currency ?? '$'}
-                            {price?.min}
+                            {price?.fixed?.currency?.symbol && 'NOW'}{' '}
+                            {price?.fixed?.currency?.symbol}
+                            {price?.fixed?.value}
                         </p>
                         {discount && (
                             <PriceOffer
-                                price={price?.min}
-                                currency={currency}
+                                price={price?.min?.value}
+                                currency={price?.min?.currency?.symbol}
                                 discount={discount}
                             />
                         )}
                     </div>
                 ) : (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        From {currency}
-                        {price?.min} - {currency}
-                        {price?.max}
+                        From {price?.min?.currency?.symbol}
+                        {price?.min?.value} - {price?.max?.currency?.symbol}
+                        {price?.max?.value}
                     </div>
                 )}
             </div>
