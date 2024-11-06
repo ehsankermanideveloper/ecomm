@@ -65,7 +65,8 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                         <NavigationMenuContent>
                             <div className="flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                 <div className="sticky top-0 w-full bg-white p-4 py-6 text-xl font-bold text-gray-950 shadow">
-                                    Cart ({cart?.cartItems?.length ?? 0})
+                                    {t('title')} ({cart?.cartItems?.length ?? 0}
+                                    )
                                 </div>
 
                                 {cart?.cartItems?.length > 0 && (

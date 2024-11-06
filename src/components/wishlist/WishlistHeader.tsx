@@ -44,7 +44,8 @@ const WishlistHeader = () => {
                         <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
                             <div className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                 <div className="sticky top-0 z-10 w-full bg-white p-4 py-6 text-xl font-bold text-[#070707] shadow">
-                                    Favorites ({favoriteList?.length ?? 0})
+                                    {favorites('title')} (
+                                    {favoriteList?.length ?? 0})
                                 </div>
                                 {favoriteList?.length > 0 && (
                                     <>
