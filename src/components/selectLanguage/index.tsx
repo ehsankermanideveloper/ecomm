@@ -1,3 +1,5 @@
+import useLocale, { LocaleCode } from '@/hooks/useLocale'
+import Link from 'next/link'
 import type { FC } from 'react'
 import {
     Select,
@@ -7,15 +9,24 @@ import {
     SelectTrigger,
     SelectValue,
 } from '../ui/select'
-import useLocale from '@/hooks/useLocale'
+import { useRouter } from 'next/navigation'
 
 interface SelectLanguageProps {}
 
 const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
-    const { locales, changeLocale } = useLocale()
+    const { locales, locale } = useLocale()
+    const { push } = useRouter()
+    const handleChangeLocale = async (locale: LocaleCode) => {
+        push(`/${locale}`)
+        document.documentElement.lang = locale
+    }
 
     return (
-        <Select defaultValue="en" onValueChange={changeLocale}>
+        <Select
+            defaultValue="en"
+            value={locale.locale}
+            onValueChange={handleChangeLocale}
+        >
             <SelectTrigger className="w-max gap-1 bg-transparent focus:border-none focus:outline-none">
                 <SelectValue />
             </SelectTrigger>
@@ -27,12 +38,14 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                             value={language?.locale}
                             className="flex flex-row"
                         >
-                            <div className="flex flex-row items-center gap-1">
-                                <img
-                                    src={`https://flagsapi.com/${language?.flag}/flat/24.png`}
-                                />
-                                {language?.name}
-                            </div>
+                            <Link href={`/${language.locale}`}>
+                                <div className="flex flex-row items-center gap-1">
+                                    <img
+                                        src={`https://flagsapi.com/${language?.flag}/flat/24.png`}
+                                    />
+                                    {language?.name}
+                                </div>
+                            </Link>
                         </SelectItem>
                     ))}
                 </SelectGroup>

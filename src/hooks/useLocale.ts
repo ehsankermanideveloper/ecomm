@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation'
 import Cookies from 'js-cookie'
-import { useState, useEffect } from 'react'
+import { useParams } from 'next/navigation'
 
 export enum LocaleDirection {
     RTL = 'rtl',
@@ -46,17 +45,8 @@ const DEFAULT_LOCALE: Locale = {
 const LOCALE_COOKIE_NAME = 'NEXT_LOCALE'
 
 const useLocale = () => {
-    const [currentLocale, setCurrentLocale] = useState<Locale>(DEFAULT_LOCALE)
-
-    useEffect(() => {
-        const savedLocaleCode = Cookies.get(LOCALE_COOKIE_NAME) as LocaleCode
-        if (savedLocaleCode) {
-            const locale = getLocaleByCode(savedLocaleCode)
-            if (locale) {
-                setCurrentLocale(locale)
-            }
-        }
-    }, [])
+    const params = useParams()
+    const localeCode = params?.locale ?? LocaleCode.DA
 
     const locales: Locale[] = [
         {
@@ -89,20 +79,15 @@ const useLocale = () => {
         return locales.find((loc) => loc.locale === code)
     }
 
-    const changeLocale = (localeCode: LocaleCode) => {
-        const newLocale = getLocaleByCode(localeCode)
-        if (newLocale) {
-            console.log('hello', { newLocale })
-            setCurrentLocale(newLocale)
-            Cookies.set(LOCALE_COOKIE_NAME, localeCode, { expires: 365 })
-        }
-    }
-
     const getSavedLocale = (): LocaleCode | null => {
         return Cookies.get(LOCALE_COOKIE_NAME) as LocaleCode | null
     }
 
-    return { locales, currentLocale, changeLocale, getSavedLocale }
+    return {
+        locales,
+        locale: getLocaleByCode(localeCode as LocaleCode),
+        getSavedLocale,
+    }
 }
 
 export default useLocale

@@ -13,7 +13,6 @@ import 'swiper/css/scrollbar'
 import Modal from '@/components/modals/modal'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ModalWriteReview from '@/components/modals/writeReview'
-import { Suspense } from 'react'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { PersistGate } from 'redux-persist/integration/react'
@@ -32,26 +31,24 @@ export default function AppProviders({ children }: Props) {
     })
 
     return (
-        <Suspense>
-            <Provider store={store}>
-                <PersistGate persistor={persistor}>
-                    <QueryClientProvider client={queryClient}>
-                        {children}
-                        <ToastContainer />
-                        <Modal
-                            modalName="share-social"
-                            component={<ModalShareLinkSocial />}
-                        />
-                        <Modal
-                            modalName="write-review"
-                            closeBack
-                            className="lg:max-w-xl"
-                            component={<ModalWriteReview />}
-                        />
-                        <ReactQueryDevtools initialIsOpen={false} />
-                    </QueryClientProvider>
-                </PersistGate>
-            </Provider>
-        </Suspense>
+        <Provider store={store}>
+            <PersistGate persistor={persistor}>
+                <QueryClientProvider client={queryClient}>
+                    {children}
+                    <ToastContainer />
+                    <Modal
+                        modalName="share-social"
+                        component={<ModalShareLinkSocial />}
+                    />
+                    <Modal
+                        modalName="write-review"
+                        closeBack
+                        className="lg:max-w-xl"
+                        component={<ModalWriteReview />}
+                    />
+                    <ReactQueryDevtools initialIsOpen={false} />
+                </QueryClientProvider>
+            </PersistGate>
+        </Provider>
     )
 }
