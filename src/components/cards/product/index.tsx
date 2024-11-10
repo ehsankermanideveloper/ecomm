@@ -7,17 +7,16 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import { type CardProduct } from './type'
 import { useTranslations } from 'next-intl'
 
-type Props = { params: { locale: string } } & CardProduct
 
 export default function CardProduct({
     image,
     colors,
     title,
-    currency,
     price,
+    formattedPrice,
     discount,
     review,
-}: Props) {
+}: CardProduct) {
     const t = useTranslations()
 
     return (
@@ -51,9 +50,10 @@ export default function CardProduct({
                     </div>
                 ) : (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        {t('from')} {price?.min?.currency?.symbol}
-                        {price?.min?.value} - {price?.max?.currency?.symbol}
-                        {price?.max?.value}
+                        {t('from')} {formattedPrice?.min?.currency?.symbol}
+                        {formattedPrice?.min?.value} -{' '}
+                        {formattedPrice?.max?.currency?.symbol}
+                        {formattedPrice?.max?.value}
                     </div>
                 )}
             </div>

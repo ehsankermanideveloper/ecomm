@@ -2,27 +2,26 @@ import React from 'react'
 import BadgeOffer from '../../ui/Badge.offer'
 import PriceOffer from '../offer'
 import { cn } from '@/lib/utils'
+import ShowPrice from '@/components/showPrice'
+import { FormattedPrice } from '@/queries/types'
 
 type Props = {
-    price: string
+    formattedPrice: FormattedPrice
     discount?: number
-    currency: string
     className?: string
 }
 
-export default function Price({ price, discount, currency, className }: Props) {
+export default function Price({ formattedPrice, discount, className }: Props) {
     return (
         <div className={cn('flex items-center gap-2', className)}>
             <span className="font-bold text-black">
-                {currency}
-                {price}
+                <ShowPrice price={formattedPrice} />
             </span>
             {discount && (
                 <>
                     <PriceOffer
-                        price={price}
+                        formattedPrice={formattedPrice}
                         discount={discount}
-                        currency={currency}
                     />
                     <BadgeOffer discount={discount} />
                 </>

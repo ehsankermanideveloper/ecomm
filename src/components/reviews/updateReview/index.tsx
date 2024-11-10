@@ -121,13 +121,6 @@ export default function UpdateReview({
                         <p className="mb-3 text-xl font-semibold text-black">
                             {review?.productInstance?.title}
                         </p>
-
-                        {/* <Price
-                            currency="$"
-                            // discount={35}
-                            price={String('')}
-                            className="text-xl"
-                        /> */}
                     </div>
                 </div>
 

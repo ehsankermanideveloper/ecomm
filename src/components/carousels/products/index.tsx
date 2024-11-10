@@ -67,6 +67,9 @@ console.log({data})
                             href={`/product/${product.productId}/${product.slug}`}
                         >
                             <CardProduct
+                           
+
+                            formattedPrice={product?.formattedPrice}
                                 image={
                                     product.gallery
                                         ? product.gallery[0]?.url

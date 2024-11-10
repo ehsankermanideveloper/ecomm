@@ -46,6 +46,7 @@ export default function CarouselSkinCareProducts() {
                             <Link href={`/product/${id}/${slug}`}>
                                 <CardProduct
                                     {...{
+                                        formattedPrice:{},
                                         id,
                                         slug,
                                         image,
