@@ -1,12 +1,12 @@
 import { Link } from '@/navigation'
+import { ReviewsResultType } from '@/queries/reviews/useReviews'
 import { InfoCircle, More } from 'iconsax-react'
 import ButtonLikeReview from '../../buttons/like-review'
 import Star from '../../icons/star'
-import ReadMore from '../../readMore'
 import Image from '../../image'
-import { type CardProductReview } from './type'
+import ReadMore from '../../readMore'
 
-export default function CardProductReview(props: CardProductReview) {
+export default function CardProductReview(props: ReviewsResultType) {
     const {
         id,
         title,
@@ -24,7 +24,11 @@ export default function CardProductReview(props: CardProductReview) {
     return (
         <div className="shadow-[0px 4px 40px 0px #0000001A] relative flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
             {/* option button */}
-            <button className="absolute end-4 top-5">
+            <button
+                type="button"
+                className="absolute end-4 top-5"
+                title="More options"
+            >
                 <More size="1.5rem" variant="Outline" className="rotate-90" />
             </button>
 

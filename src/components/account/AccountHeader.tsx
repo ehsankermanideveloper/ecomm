@@ -93,7 +93,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                                     />
                                                 </svg>
                                                 <span className="text-sm font-medium text-[#070707]">
-                                                    Profile
+                                                    {t('profile')}
                                                 </span>
                                             </div>
                                         </li>
@@ -127,7 +127,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Bag2 className="h-4 w-4 font-normal text-[#070707]" />
 
-                                                <span>Orders</span>
+                                                <span>{t('orders')}</span>
                                             </div>
                                         </li>
                                     </Link>
@@ -136,7 +136,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <Notification className="h-4 w-4 font-normal text-[#070707]" />
 
-                                                <span>Notifications</span>
+                                                <span>
+                                                    {t('notifications')}
+                                                </span>
                                             </div>
                                         </li>
                                     </Link>
@@ -170,7 +172,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                             <div className="flex flex-row items-center justify-start gap-1">
                                                 <TaskSquare className="h-4 w-4 font-normal text-[#070707]" />
 
-                                                <span>Tickets</span>
+                                                <span>{t('tickets')}</span>
                                             </div>
                                             {/* <Badge className="flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
                                                 2
@@ -199,7 +201,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </svg>
 
                                         <span onClick={handleLogout}>
-                                            Log out
+                                            {t('logout')}
                                         </span>
                                     </div>
                                 </div>

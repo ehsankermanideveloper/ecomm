@@ -33,7 +33,8 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     const cart = cartData?.cart
     const { updateCartItemQuantity, deleteItemFromCart } = useCartActions()
 
-    const t = useTranslations('header.cart')
+    const cartT = useTranslations('header.cart')
+    const t = useTranslations()
 
     useEffect(() => {
         dispatch(getCartData())
@@ -60,14 +61,14 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex items-start gap-2 ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
                             <ShoppingCartIcon />
-                            {t('title')}
+                            {cartT('title')}
                         </NavigationMenuTrigger>
 
                         <NavigationMenuContent>
                             <div className="flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                 <div className="sticky top-0 w-full bg-white p-4 py-6 text-xl font-bold text-gray-950 shadow">
-                                    {t('title')} ({cart?.cartItems?.length ?? 0}
-                                    )
+                                    {cartT('title')} (
+                                    {cart?.cartItems?.length ?? 0})
                                 </div>
 
                                 {cart?.cartItems?.length > 0 && (
@@ -221,14 +222,19 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
 
                                         <div className="sticky bottom-0 flex flex-row items-center justify-between bg-white p-4 shadow-xs-dark">
                                             <div className="flex flex-col justify-start text-lg font-normal text-[#888]">
-                                                Total
+                                                {t('total')}
                                                 <span className="text-xl font-bold text-[#070707]">
-                                                    <ShowPrice  price={cart?.summary?.total}  /> </span>
+                                                    <ShowPrice
+                                                        price={
+                                                            cart?.summary?.total
+                                                        }
+                                                    />{' '}
+                                                </span>
                                             </div>
                                             {cart?.cartItems?.length > 0 ? (
                                                 <Link href={'/cart'}>
                                                     <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
-                                                        Checkout
+                                                        {t('checkout')}
                                                     </Button>
                                                 </Link>
                                             ) : (
@@ -236,7 +242,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                     disabled
                                                     className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
                                                 >
-                                                    Checkout
+                                                    {t('checkout')}
                                                 </Button>
                                             )}
                                         </div>

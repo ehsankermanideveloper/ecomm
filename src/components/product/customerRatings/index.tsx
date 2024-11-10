@@ -32,25 +32,34 @@ export default function CustomerRatings({ productInstanceId }: any) {
             </h3>
             <div className="flex items-center justify-between">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
-                    <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
-                        {data?.result?.avg?.toFixed(1) ?? 0} out of 5
-                    </p>
+                    {data?.result?.avg === null ? (
+                        <p className="text-base font-normal text-base-black">
+                            New reviews yet on this product !
+                        </p>
+                    ) : (
+                        <>
+                            <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
+                                {data?.result?.avg?.toFixed(1)} out of 5
+                            </p>
 
-                    <ReviewCount
-                        rate={Number(data?.result?.avg)}
-                        number={data?.result?.total ?? 0}
-                        className="text-lg"
-                        sizeStar="24"
-                    />
+                            <ReviewCount
+                                rate={Number(data?.result?.avg)}
+                                number={data?.result?.total ?? 0}
+                                className="text-lg"
+                                sizeStar="24"
+                            />
 
-                    {!largeScreen && (
-                        <ProgressbarProductRating
-                            productInstanceSlug={productInstanceSlug}
-                        />
+                            {!largeScreen && (
+                                <ProgressbarProductRating
+                                    productInstanceSlug={productInstanceSlug}
+                                />
+                            )}
+                        </>
                     )}
 
                     <div className="mt-5 flex gap-5 text-sm font-semibold">
                         <button
+                            type="button"
                             className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
                             onClick={() => setOpen(true)}
                         >
@@ -75,6 +84,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                         )}
                         {false && (
                             <button
+                                type="button"
                                 className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
                                 onClick={handleViewAll}
                             >
@@ -84,7 +94,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     </div>
                 </div>
 
-                {largeScreen && (
+                {data?.result?.avg !== null && largeScreen && (
                     <ProgressbarProductRating
                         productInstanceSlug={productInstanceSlug}
                     />

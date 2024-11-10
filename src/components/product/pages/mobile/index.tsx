@@ -22,6 +22,8 @@ import FeatureProtection from '../../features/protection'
 import FeatureSelect from '../../features/select'
 import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
+import useReviews from '@/queries/reviews/useReviews'
+import { useParams } from 'next/navigation'
 
 const dataAllReviews = [
     {
@@ -103,7 +105,9 @@ const dataAllReviews = [
 ]
 
 export default function ProductPageMobile() {
+    const { slug } = useParams()
     const { suggestedInstance, attributes, product } = useProductData()
+    const { data: reviewsData } = useReviews(slug[1])
 
     const rating = useReviewRating()
     const avg = rating?.result?.avg?.toFixed(1)
@@ -255,26 +259,30 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             {/* comments */}
-            <ContainerPrimary className="mt-10">
-                <div className="flex items-center justify-between">
-                    <p className="text-lg font-bold">Most relative Comments</p>
-                    <Link
-                        href={'/reviews/ddd'}
-                        className="pointer-events-none underline underline-offset-1 opacity-30"
-                    >
-                        See More
-                    </Link>
-                </div>
+            {reviewsData?.result?.length > 0 && (
+                <ContainerPrimary className="mt-10">
+                    <div className="flex items-center justify-between">
+                        <p className="text-lg font-bold">
+                            Most relative Comments
+                        </p>
+                        <Link
+                            href={'/reviews/ddd'}
+                            className="pointer-events-none underline underline-offset-1 opacity-30"
+                        >
+                            See More
+                        </Link>
+                    </div>
 
-                <div className="scroll-0 flex w-full flex-nowrap gap-3 overflow-x-auto py-3">
-                    {dataAllReviews.map((item, index) => (
-                        <CardProductReview
-                            key={`card-review-${index}`}
-                            {...item}
-                        />
-                    ))}
-                </div>
-            </ContainerPrimary>
+                    <div className="scroll-0 flex w-full flex-nowrap gap-3 overflow-x-auto py-3">
+                        {reviewsData?.result?.map((item, index) => (
+                            <CardProductReview
+                                key={`card-review-${index}`}
+                                {...item}
+                            />
+                        ))}
+                    </div>
+                </ContainerPrimary>
+            )}
 
             <div className="mt-auto py-16">
                 <div

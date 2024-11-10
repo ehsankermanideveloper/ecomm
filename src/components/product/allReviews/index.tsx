@@ -2,8 +2,7 @@
 import ButtonShowMoreLess from '@/components/buttons/show-more-less'
 import CardProductReview from '@/components/cards/product-review'
 
-import getReviews from '@/queries/reviews/getReviews'
-import { useQuery } from '@tanstack/react-query'
+import useReviews from '@/queries/reviews/useReviews'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 
@@ -20,10 +19,7 @@ export default function AllReviews() {
     const { slug } = useParams()
     const [more, setMore] = useState(4)
 
-    const { status, data } = useQuery({
-        queryKey: ['get-reviews'],
-        queryFn: async () => await getReviews(slug[1]),
-    })
+    const { status, data } = useReviews(slug[1])
 
     return (
         <div>

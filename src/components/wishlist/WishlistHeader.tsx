@@ -165,7 +165,7 @@ const WishlistHeader = () => {
                                                 className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
                                                 onClick={handleAllFavorites}
                                             >
-                                                View All Favorites
+                                                {favorites('button')}
                                             </Button>
                                         </div>
                                     </>

@@ -11,7 +11,6 @@ export default function FeatureSelect({
     field,
     fieldId,
 }: AttributesProps) {
-    const router = useRouter()
     const url = useUrl()
 
     const searchParams = useSearchParams()
@@ -67,11 +66,11 @@ export default function FeatureSelect({
                         const isSelected = item?.value === fieldSuggest?.value
                         return (
                             <button
+                                type="button"
                                 aria-label={item?.value}
                                 key={`product-size-${item?.value}`}
-                                className={`rounded-lg bg-white px-10 py-2 ${!isSelected ? '' : 'shadow shadow-primary-500'}`}
+                                className={`rounded-lg border bg-white px-10 py-2 ${!isSelected ? 'border-white' : 'border-primary-500'}`}
                                 onClick={() => handleClick(item?.value)}
-                                aria-pressed={isSelected}
                             >
                                 {item?.name}
                             </button>

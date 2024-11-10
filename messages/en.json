@@ -4,10 +4,16 @@
             "title": "Cart"
         },
         "favorites": {
-            "title": "Favorites"
+            "title": "Favorites",
+            "button": "View All Favorites"
         },
         "user": {
-            "title": "Sign in"
+            "title": "Sign in",
+            "profile": "Profile",
+            "orders": "Orders",
+            "notifications": "Notifications",
+            "tickets": "Tickets",
+            "logout": "Log Out"
         },
         "megaMenu": {
             "title": "Category",
@@ -93,5 +99,8 @@
         }
     },
     "total": "Total",
-    "categories": "Categories"
+    "categories": "Categories",
+    "checkout": "Checkout",
+    "from": "From",
+    "now": "Now"
 }

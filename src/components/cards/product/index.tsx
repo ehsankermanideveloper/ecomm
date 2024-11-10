@@ -5,6 +5,9 @@ import ReviewCount from '@/components/product/reviewCount'
 import TruncateText from '@/components/truncateText'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { type CardProduct } from './type'
+import { useTranslations } from 'next-intl'
+
+type Props = { params: { locale: string } } & CardProduct
 
 export default function CardProduct({
     image,
@@ -14,7 +17,9 @@ export default function CardProduct({
     price,
     discount,
     review,
-}: CardProduct) {
+}: Props) {
+    const t = useTranslations()
+
     return (
         <div className="flex w-full flex-1 flex-col gap-3">
             <div className="relative max-w-64 overflow-hidden rounded-2xl lg:w-full">
@@ -33,7 +38,7 @@ export default function CardProduct({
                         <p
                             className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                         >
-                            {price?.fixed?.currency?.symbol && 'NOW'}{' '}
+                            {price?.fixed?.currency?.symbol && t('now')}{' '}
                             {price?.fixed?.currency?.symbol}
                             {price?.fixed?.value}
                         </p>
@@ -47,7 +52,7 @@ export default function CardProduct({
                     </div>
                 ) : (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        From {price?.min?.currency?.symbol}
+                        {t('from')} {price?.min?.currency?.symbol}
                         {price?.min?.value} - {price?.max?.currency?.symbol}
                         {price?.max?.value}
                     </div>

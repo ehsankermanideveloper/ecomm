@@ -2,7 +2,6 @@
 
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { GetColorName } from 'hex-color-to-color-name'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
@@ -75,13 +74,15 @@ export default function FeatureColors({
                     const isSelected = item?.value === fieldSuggest?.value
                     return (
                         <button
+                            type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-lg bg-white p-4 transition-colors duration-200 ${
-                                isSelected ? 'shadow shadow-primary-500' : ''
+                            className={`rounded-lg border bg-white p-4 transition-colors duration-200 ${
+                                isSelected
+                                    ? 'border-primary-600'
+                                    : 'border-white'
                             }`}
                             onClick={() => handleClick(item?.value)}
-                            aria-pressed={isSelected}
                         >
                             <div
                                 className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"

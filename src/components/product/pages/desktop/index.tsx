@@ -22,11 +22,15 @@ import CarouselProductCustomerImages from '../../../carousels/product-customer-i
 import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
+import useReviews from '@/queries/reviews/useReviews'
+import { useParams } from 'next/navigation'
 
 type Props = {}
 
 export default function ProductPage({}: Props) {
+    const { slug } = useParams()
     const { product, attributes, suggestedInstance } = useProductData()
+    const { status, data: reviewsData } = useReviews(slug[1])
     const ratings = useReviewRating()
     const total = ratings?.result?.total
     const avg = ratings?.result?.avg?.toFixed(1)
@@ -77,15 +81,19 @@ export default function ProductPage({}: Props) {
                 <ContainerProduct className="mt-10">
                     <CustomerRatings productInstanceId={productInstanceId} />
 
-                    <hr className="mt-10 hidden border-t-2 lg:block" />
+                    {reviewsData?.result?.length > 0 && (
+                        <>
+                            <hr className="mt-10 hidden border-t-2 lg:block" />
 
-                    <div className="flex flex-col gap-10">
-                        {false && <CarouselProductCustomerImages />}
+                            <div className="flex flex-col gap-10">
+                                {false && <CarouselProductCustomerImages />}
 
-                        {false && <CompareReviews />}
+                                {false && <CompareReviews />}
 
-                        <AllReviews />
-                    </div>
+                                <AllReviews />
+                            </div>
+                        </>
+                    )}
                 </ContainerProduct>
 
                 <div className="relative hidden flex-1 px-5 lg:block">
