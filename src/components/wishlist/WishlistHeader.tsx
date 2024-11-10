@@ -16,6 +16,7 @@ import useFavorites from '@/queries/wishlists/useFavorites'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
 import { useTranslations } from 'next-intl'
 import useDir from '@/hooks/useDir'
+import ShowPrice from '../showPrice'
 
 const WishlistHeader = () => {
     const { data, isSuccess } = useFavorites()
@@ -100,8 +101,11 @@ const WishlistHeader = () => {
                                                                                 </span>
                                                                             </span>
                                                                             <span>
-                                                                                {/* @ts-ignore */}
-                                                                                {`${productInstance?.currency ?? '$'}${productInstance.price}`}
+                                                                                <ShowPrice
+                                                                                    price={
+                                                                                        productInstance.formattedPrice
+                                                                                    }
+                                                                                />
                                                                             </span>
                                                                         </div>
                                                                         <div className="flex flex-row justify-between">
@@ -113,12 +117,11 @@ const WishlistHeader = () => {
                                                                                 }
                                                                             </span>
                                                                             <span className="text-xs font-medium text-[#888] line-through">
-                                                                                {/* @ts-ignore */}
-                                                                                {productInstance?.currency ??
-                                                                                    '$'}
-                                                                                {
-                                                                                    productInstance.price
-                                                                                }
+                                                                                <ShowPrice
+                                                                                    price={
+                                                                                        productInstance.formattedPrice
+                                                                                    }
+                                                                                />
                                                                             </span>
                                                                         </div>
                                                                         <div>
@@ -134,7 +137,7 @@ const WishlistHeader = () => {
                                                                                     >
                                                                                         {
                                                                                             item
-                                                                                                .field
+                                                                                                ?.field
                                                                                                 .name
                                                                                         }
 

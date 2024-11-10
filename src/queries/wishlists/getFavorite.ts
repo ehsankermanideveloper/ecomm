@@ -1,5 +1,5 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 
 export type FavoritesResultType = {
     id: string
@@ -10,6 +10,7 @@ export type FavoritesResultType = {
         uniqueSlug: string
         amount: number
         price: number
+        formattedPrice: FormattedPrice
         store: {
             id: string
             name: string
