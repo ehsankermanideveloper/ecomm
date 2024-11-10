@@ -46,7 +46,7 @@
         "description": "<p>The pathnames are internationalized too.</p><p>If you're using the default language English, you'll see <code>/en/pathnames</code> in the browser address bar on this page.</p><p>If you change the locale to German, the URL is localized accordingly (<code>/de/pfadnamen</code>).</p>",
         "title": "Pathnames"
     },
-    "WellcomePage": {
+    "welcome": {
         "title": "Welcome to",
         "description": "You are a member of E-comme and millions of different products are available to you"
     },
@@ -82,9 +82,6 @@
                 { "name": "Help", "link": "/faq" }
             ]
         },
-        "categories": {
-            "title": "Categories"
-        },
         "download": {
             "title": "Download E-Comme Applications",
             "android": "Download for Android",
@@ -94,5 +91,7 @@
             "title": "© 2024 E-Comme. All Rights Reserved.",
             "terms": "Privacy & Policy | Terms & Conditions"
         }
-    }
+    },
+    "total": "Total",
+    "categories": "Categories"
 }

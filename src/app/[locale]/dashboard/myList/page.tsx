@@ -17,7 +17,10 @@ export default function DashboardLists() {
 
             <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">
                 <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
-                    <button className="flex items-center gap-2.5 capitalize text-primary-500">
+                    <button
+                        type="button"
+                        className="flex items-center gap-2.5 capitalize text-primary-500"
+                    >
                         favorite list
                         <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
                             {data?.result?.length}
@@ -28,7 +31,7 @@ export default function DashboardLists() {
 
             {!data?.result?.length ? (
                 <div className="flex h-[60vh] flex-col items-center justify-center">
-                    <img src="/images/dashboard/no-mylist.svg" />
+                    <img src="/images/dashboard/no-mylist.svg" alt="" />
                     <p className="mt-10 text-2xl font-medium">
                         Your Wishlist is Empty.
                     </p>

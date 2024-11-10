@@ -1,5 +1,5 @@
 'use client'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 
 import { Link } from '@/navigation'
@@ -13,10 +13,11 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { result } = useWidgets()
     const categories = result?.length ? result[1] : []
 
+    const t = useTranslations()
     const socialNetworks = useTranslations('footer.socialNetworks')
-    const categoriesTitle = useTranslations('footer.categories')
-    const helpUs = useTranslations('footer.helpUs')
     const gettingUs = useTranslations('footer.gettingUs')
+
+    const helpUs = useTranslations('footer.helpUs')
 
     return (
         <div className="bg-[#f7f7f7] py-10">
@@ -24,7 +25,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                 <div className="flex w-full flex-row justify-between">
                     <div>
                         <span className="text-base font-bold text-[#000]">
-                            {categoriesTitle('title')}
+                            {t('categories')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {categories?.data?.map((category) => (

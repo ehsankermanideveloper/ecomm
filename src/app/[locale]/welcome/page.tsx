@@ -13,7 +13,7 @@ export default function Welcome({ params: { locale } }: Props) {
     // Enable static rendering
     unstable_setRequestLocale(locale)
 
-    const t = useTranslations('WellcomePage')
+    const t = useTranslations('welcome')
 
     return (
         <div className="fixed z-50 flex h-[100vh] w-full flex-col bg-[#E8F2FD]">
