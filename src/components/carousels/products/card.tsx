@@ -7,6 +7,8 @@ import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import Image from 'next/image'
+import { FormattedPrice } from '@/queries/types'
+import ShowPrice from '@/components/showPrice'
 
 type Props = {
     id: string
@@ -16,6 +18,7 @@ type Props = {
     currency?: string
     shipping?: string
     price?: number
+    formattedPrice?: FormattedPrice
     colors?: string[]
     rates?: number
     reviews?: number
@@ -33,6 +36,7 @@ export default function Card({
     discount,
     image,
     price,
+    formattedPrice,
     shipping,
     title,
     favorite,
@@ -66,12 +70,11 @@ export default function Card({
                 {discount && (
                     <div className="flex items-start gap-2">
                         <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
-                            NOW {currency}
-                            {price}
+                            NOW <ShowPrice price={formattedPrice} />
                         </p>
                         <PriceOffer
-                            price={price}
-                            currency={currency}
+                            formattedPrice={formattedPrice}
+                            
                             discount={discount}
                         />
                     </div>

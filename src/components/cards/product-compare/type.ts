@@ -1,3 +1,5 @@
+import { FormattedPrice } from "@/queries/types"
+
 export type CardProductCompare = {
     id: string
     title: string
@@ -6,6 +8,7 @@ export type CardProductCompare = {
     currency?: string
     shipping?: string
     price?: number
+    formattedPrice?:FormattedPrice
     colors?: string[]
     rates?: number
     reviews?: number

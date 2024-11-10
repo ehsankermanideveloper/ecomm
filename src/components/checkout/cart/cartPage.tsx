@@ -9,6 +9,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
 import { Trash } from 'iconsax-react'
 import ShowItemQuantity from './components/ShowItemQuantity'
+import ShowPrice from '@/components/showPrice'
 
 interface CartPageProps {
     className?: string
@@ -65,7 +66,9 @@ const CartPage: FC<CartPageProps> = ({
                                 </span>
                             </span>
                         </Link>
-                        <span>{`$${product?.productInstance.price}`}</span>
+                        <ShowPrice
+                            price={product?.productInstance?.formattedPrice}
+                        />
                     </div>
                     <div className="flex flex-row justify-between">
                         <span className="text-[0.8125rem] font-normal text-[#c69b08] lg:text-lg">

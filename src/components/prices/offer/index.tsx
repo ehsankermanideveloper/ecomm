@@ -1,20 +1,20 @@
 import { cn } from '@/lib/utils'
+import { FormattedPrice } from '@/queries/types'
 import React from 'react'
 
 type Props = {
-    price: string | number
     discount: number
-    currency: string
     className?: string
+    formattedPrice:FormattedPrice
+    
 }
 
 export default function PriceOffer({
-    price,
+    formattedPrice,
     discount,
-    currency,
     className,
 }: Props) {
-    const discountedPrice = (Number(price) * (100 - discount)) / 100
+    const discountedPrice = (Number(formattedPrice?.fixed) * (100 - discount)) / 100
     return discount ? (
         <span
             className={cn(
@@ -22,7 +22,7 @@ export default function PriceOffer({
                 className
             )}
         >
-            {currency}
+            {formattedPrice?.fixed?.currency?.symbol}
             {discountedPrice.toFixed(2)}
         </span>
     ) : (

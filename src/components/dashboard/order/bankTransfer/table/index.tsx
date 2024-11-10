@@ -1,4 +1,4 @@
-import BasicTable from '@/components/table/basic'
+import ShowPrice from '@/components/showPrice'
 import {
     BankTransferENUM,
     BankTransferResultType,
@@ -38,11 +38,11 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
                 </span>
             ),
         }),
-        columnHelper.accessor('price', {
+        columnHelper.accessor('formattedPrice', {
             header: 'Amount',
             cell: (info) => (
                 <span className="text-sm font-medium text-grayscale-950">
-                    ${info?.getValue()}
+                    <ShowPrice price={info?.getValue()} />
                 </span>
             ),
         }),

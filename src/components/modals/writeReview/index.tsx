@@ -106,9 +106,14 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                             </p>
 
                             <Price
-                                currency="$"
-                                // discount={35}
-                                price={String(suggestedInstance?.price)}
+                                currency={
+                                    suggestedInstance?.formattedPrice?.fixed
+                                        ?.currency?.symbol
+                                }
+                                price={String(
+                                    suggestedInstance?.formattedPrice?.fixed
+                                        ?.value
+                                )}
                                 className="text-xl"
                             />
                         </div>

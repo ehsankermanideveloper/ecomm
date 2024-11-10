@@ -4,9 +4,10 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
 import ButtonAddToCart from '../../buttons/addToCart'
 import SendSeller from '../../icons/sendSeller'
+import ShowPrice from '@/components/showPrice'
 
 export default function CardSeller(props: InstancesProps) {
-    const { name, price, store, id } = props
+    const { name, formattedPrice, store, id } = props
 
     const largeScreen = useLargeScreen()
 
@@ -41,7 +42,7 @@ export default function CardSeller(props: InstancesProps) {
                 {largeScreen && (
                     <>
                         <div className="ms-auto w-48 text-lg font-bold">
-                            ${price}
+                            <ShowPrice price={formattedPrice} />
                         </div>
                         <ButtonAddToCart
                             className="h-10 w-48"
@@ -77,7 +78,9 @@ export default function CardSeller(props: InstancesProps) {
 
             {!largeScreen && (
                 <div className="flex items-center justify-between border-t pt-5">
-                    <div className="w-48 text-lg font-bold">${price}</div>
+                    <div className="w-48 text-lg font-bold">
+                        <ShowPrice price={formattedPrice} />
+                    </div>
                     <ButtonAddToCart
                         className="h-10 w-48"
                         productInstanceId=""

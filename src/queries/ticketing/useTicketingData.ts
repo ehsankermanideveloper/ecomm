@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { toast } from 'react-toastify'
 
@@ -37,6 +37,7 @@ export type ProductReference = {
     uniqueSlug: string
     amount: number
     price: number
+    formattedPrice:FormattedPrice
     priceUpdatedAt: null
     keywords: string
     instanceKey: string

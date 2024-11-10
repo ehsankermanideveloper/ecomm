@@ -6,6 +6,7 @@ import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import Image from '@/components/image'
+import { FormattedPrice } from '@/queries/types'
 
 type Props = {
     id: string
@@ -16,6 +17,7 @@ type Props = {
     currency?: string
     shipping?: string
     price?: number
+    formattedPrice?:FormattedPrice
     colors?: string[]
     reviews?: { avg: number; count: number }
     favorite?: boolean
@@ -33,6 +35,7 @@ export default function Card({
     title,
     fromPrice,
     reviews,
+    formattedPrice,
     toPrice,
     slug,
 }: Props) {
@@ -63,8 +66,7 @@ export default function Card({
                             {price}
                         </p>
                         <PriceOffer
-                            price={price}
-                            currency={currency}
+                             formattedPrice={formattedPrice}
                             discount={discount}
                         />
                     </div>

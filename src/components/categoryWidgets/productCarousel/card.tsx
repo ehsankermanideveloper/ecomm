@@ -5,6 +5,7 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import { Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
 import Image from 'next/image'
+import { FormattedPrice } from '@/queries/types'
 
 export type CardProps = {
     id: string
@@ -14,6 +15,7 @@ export type CardProps = {
     currency?: string
     shipping?: string
     price?: number
+    formattedPrice?:FormattedPrice
     colors?: string[]
     rates?: number
     reviews?: number
@@ -38,6 +40,7 @@ export default function Card({
     reviews,
     toPrice,
     locale,
+    formattedPrice
 }: CardProps) {
     return (
         <div className="relative">
@@ -60,8 +63,7 @@ export default function Card({
                             {price}
                         </p>
                         <PriceOffer
-                            price={price}
-                            currency={currency}
+                            formattedPrice={formattedPrice}
                             discount={discount}
                         />
                     </div>

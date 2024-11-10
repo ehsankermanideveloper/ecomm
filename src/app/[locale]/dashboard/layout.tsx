@@ -7,7 +7,7 @@ import DashboardSidebar from '@/components/dashboard/sidebar'
 export default function layout({ children }: Children) {
     return (
         <Authorization>
-            <div className="bg-[#FAFAFA]" style={{ direction: 'rtl' }}>
+            <div className="bg-[#FAFAFA]" >
                 <ContainerPrimary className="min-h-screen p-0">
                     <div className="grid grid-cols-12 lg:gap-6 lg:py-10">
                         <div className="hidden lg:col-span-3 lg:block">

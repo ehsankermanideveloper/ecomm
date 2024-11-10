@@ -4,6 +4,7 @@ import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
+import ShowPrice from '@/components/showPrice'
 import { OrderItems } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
@@ -96,7 +97,9 @@ export default function CardOrderItemOnDetails({
                             </div>
                         </div>
                         <span className="flex flex-row items-end text-lg font-bold">
-                            {productInstance?.price}$
+                            <ShowPrice
+                                price={productInstance?.formattedPrice}
+                            />
                         </span>
                     </div>
                 </div>

@@ -12,18 +12,13 @@ export default function CardProductCompare(props: CardProductCompare) {
     const {
         id,
         colors,
-        currency,
         discount,
         image,
-        price,
-        shipping,
         title,
-        favorite,
-        fromPrice,
         rates,
         reviews,
-        toPrice,
         className,
+        formattedPrice,
     } = props
 
     return (
@@ -48,22 +43,22 @@ export default function CardProductCompare(props: CardProductCompare) {
                 {discount && (
                     <div className="flex items-start gap-2">
                         <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
-                            NOW {currency}
-                            {price}
+                            NOW {formattedPrice?.fixed?.currency?.symbol}
+                            {formattedPrice?.fixed?.value}
                         </p>
                         <PriceOffer
-                            price={price}
-                            currency={currency}
+                            formattedPrice={formattedPrice}
                             discount={discount}
                         />
                     </div>
                 )}
 
-                {fromPrice && toPrice && (
+                {formattedPrice?.max && formattedPrice?.min && (
                     <div className="text-lg font-bold text-black lg:text-2xl">
-                        From {currency}
-                        {fromPrice} - {currency}
-                        {toPrice}
+                        From {formattedPrice?.min?.currency?.symbol}
+                        {formattedPrice?.min?.value} -{' '}
+                        {formattedPrice?.max?.currency?.symbol}
+                        {formattedPrice?.max?.value}
                     </div>
                 )}
 

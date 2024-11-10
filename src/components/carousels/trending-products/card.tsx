@@ -4,6 +4,7 @@ import VideoPlayer from './videoPlayer'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import Image from '@/components/image'
+import { FormattedPrice } from '@/queries/types'
 
 type Props = {
     id: string
@@ -12,6 +13,7 @@ type Props = {
     video: string
     currency: string
     price: number
+    formattedPrice: FormattedPrice
     discount: number
     activeSlide: boolean
     locale?: string | string[]
@@ -27,6 +29,7 @@ export default function Card({
     discount,
     activeSlide,
     locale,
+    formattedPrice,
 }: Props) {
     return (
         <Link
@@ -51,22 +54,20 @@ export default function Card({
                 <div>
                     <div className="flex gap-2">
                         <span className="text-base font-bold text-[#52C96C] lg:text-xl">
-                            NOW {currency}
-                            {price}
+                            NOW {formattedPrice?.fixed?.currency?.symbol}
+                            {formattedPrice?.fixed?.value}
                         </span>
                         <PriceOffer
-                            price={price}
+                            formattedPrice={formattedPrice}
                             discount={discount}
-                            currency={currency}
                             className="me-auto hidden lg:block"
                         />
                         <BadgeOffer discount={discount} />
                     </div>
 
                     <PriceOffer
-                        price={price}
+                        formattedPrice={formattedPrice}
                         discount={discount}
-                        currency={currency}
                         className="me-auto lg:hidden"
                     />
                     <p className="text-xs font-medium text-[#A5A5A5] lg:text-sm">

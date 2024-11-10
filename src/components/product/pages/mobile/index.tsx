@@ -290,8 +290,8 @@ export default function ProductPageMobile() {
                     style={{ boxShadow: '0px -4px 4px 0px #D0D0D036' }}
                 >
                     <Price
-                        currency="$"
-                        price={String(instance?.price)}
+                        currency={instance?.formattedPrice?.fixed?.currency?.symbol}
+                        price={String(instance?.formattedPrice?.fixed?.value)}
                         // discount={30}
                         className="max-w-32 flex-wrap"
                     />
