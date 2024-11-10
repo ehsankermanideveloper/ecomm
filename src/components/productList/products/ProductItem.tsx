@@ -8,6 +8,7 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import { cn } from '@/lib/utils'
 import { Star1, TruckFast } from 'iconsax-react'
 import Image from 'next/image'
+import ShowPrice from '@/components/showPrice'
 
 interface ProductItemProps {
     product: Product
@@ -68,7 +69,15 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                             NOW {'$'}
                             {20}
                         </p>
-                        <PriceOffer price={10} currency={'$'} discount={20} />
+                        <PriceOffer
+                            formattedPrice={{
+                                fixed: {
+                                    value: 26,
+                                    currency: { symbol: '$', name: '' },
+                                },
+                            }}
+                            discount={20}
+                        />
                     </div>
                 )}
 
@@ -86,13 +95,11 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                             className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                         >
                             {discount && 'NOW'}{' '}
-                            {formattedPrice?.fixed?.currency?.symbol ?? '$'}
-                            {formattedPrice?.fixed?.value}
+                            <ShowPrice price={formattedPrice} />
                         </p>
                         {discount && (
                             <PriceOffer
-                                price={formattedPrice?.min?.value}
-                                currency={formattedPrice?.min?.currency?.symbol}
+                                formattedPrice={formattedPrice}
                                 discount={discount}
                             />
                         )}

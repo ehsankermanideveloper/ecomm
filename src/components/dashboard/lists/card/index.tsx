@@ -12,6 +12,7 @@ import TruncateText from '@/components/truncateText'
 import ReviewCount from '@/components/product/reviewCount'
 import { TruckFast } from 'iconsax-react'
 import BadgeOffer from '@/components/ui/Badge.offer'
+import ShowPrice from '@/components/showPrice'
 
 export default function MyListCard({
     id,
@@ -66,13 +67,18 @@ export default function MyListCard({
                                     <p
                                         className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                                     >
-                                        {discount && 'NOW'} {currency ?? '$'}
-                                        {price?.min}
+                                        {discount && 'NOW'} 
+                                        <ShowPrice
+                                            price={
+                                                productInstance?.formattedPrice
+                                            }
+                                        />
                                     </p>
                                     {discount && (
                                         <PriceOffer
-                                            price={price?.min}
-                                            currency={currency}
+                                            formattedPrice={
+                                                productInstance?.formattedPrice
+                                            }
                                             discount={discount}
                                         />
                                     )}

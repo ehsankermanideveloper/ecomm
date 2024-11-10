@@ -1,4 +1,4 @@
-import { Price } from '@/queries/types'
+import { FormattedPrice, Price } from '@/queries/types'
 
 export type CardProduct = {
     image?: string
@@ -10,6 +10,7 @@ export type CardProduct = {
         max: Price | null
         fixed: Price | null
     }
+    formattedPrice: FormattedPrice
     discount?: number
     review?: {
         avg: number

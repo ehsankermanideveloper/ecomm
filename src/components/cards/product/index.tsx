@@ -39,8 +39,7 @@ export default function CardProduct({
                         </p>
                         {discount && (
                             <PriceOffer
-                                price={price?.min?.value}
-                                currency={price?.min?.currency?.symbol}
+                                formattedPrice={price}
                                 discount={discount}
                             />
                         )}

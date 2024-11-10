@@ -15,6 +15,7 @@ export type OrderItems = {
         slug?: string
         uniqueSlug?: string
         price?: number
+        formattedPrice:FormattedPrice
         fieldsValue?: {
             id?: string
             fieldId?: string
@@ -228,6 +229,7 @@ export type ResultOrderDetails = {
             slug: string
             uniqueSlug: string
             price: number
+            formattedPrice:FormattedPrice
             fieldsValue: {
                 id: string
                 fieldId: string

@@ -1,3 +1,5 @@
+import { FormattedPrice } from "@/queries/types"
+
 export type WishlistHeaderProps = {
     success: boolean
     result: {
@@ -9,6 +11,7 @@ export type WishlistHeaderProps = {
             uniqueSlug: string
             amount: number
             price: number
+            formattedPrice:FormattedPrice
             store: {
                 id: string
                 name: string

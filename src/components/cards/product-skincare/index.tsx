@@ -6,6 +6,7 @@ import PriceOffer from '../../prices/offer'
 import Favorite from '../../buttons/favorite'
 import ColorBullets from '../../color__bullets'
 import Image from 'next/image'
+import { FormattedPrice } from '@/queries/types'
 
 type Props = {
     id?: string
@@ -15,6 +16,7 @@ type Props = {
     favorite?: boolean
     discount?: number
     price?: number
+    formattedPrice?:FormattedPrice
     fromPrice?: number
     toPrice?: number
     reviews?: number
@@ -38,6 +40,7 @@ export default function CardProductSkincare(props: Props) {
         shipping,
         title,
         fromPrice,
+        formattedPrice,
         toPrice,
         slug,
     } = props
@@ -72,8 +75,7 @@ export default function CardProductSkincare(props: Props) {
                             {price}
                         </p>
                         <PriceOffer
-                            price={price}
-                            currency={currency}
+                             formattedPrice={formattedPrice}
                             discount={discount}
                         />
                     </div>

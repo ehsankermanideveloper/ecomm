@@ -1,6 +1,6 @@
 import React from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 
 export type AddReceiptResultType = null
 
@@ -10,6 +10,7 @@ type Props = {
     transactionDate: string
     bankName: string
     price: number
+    formattedPrice:FormattedPrice
     documents: [
         {
             fileId: string

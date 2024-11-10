@@ -13,6 +13,7 @@ export interface CartItem {
         slug: string
         uniqueSlug: string
         amount: number
+        formattedPrice:FormattedPrice
         price: number
         store: {
             id: string

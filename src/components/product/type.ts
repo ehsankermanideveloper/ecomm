@@ -1,3 +1,5 @@
+import { FormattedPrice } from "@/queries/types"
+
 export type InstancesProps = {
     id: string
     title: string
@@ -5,6 +7,7 @@ export type InstancesProps = {
     slug: string
     uniqueSlug: string
     price: number
+    formattedPrice:FormattedPrice
     priceUpdatedAt: null
     store: {
         name: string
@@ -73,6 +76,7 @@ export type SuggestedInstanceProps = {
     slug: string
     uniqueSlug: string
     price: number
+    formattedPrice:FormattedPrice
     currency?: string
     priceUpdatedAt: null
     store: {

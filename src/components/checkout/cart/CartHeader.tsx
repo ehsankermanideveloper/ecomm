@@ -126,7 +126,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                 </span>
                                                                             </Link>
                                                                             <span>
-                                                                                {`$${product.productInstance.price}`}
+                                                                            <ShowPrice price={product?.productInstance?.formattedPrice} />
                                                                             </span>
                                                                         </div>
                                                                         <div className="flex justify-between">

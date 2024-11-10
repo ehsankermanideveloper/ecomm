@@ -1,3 +1,4 @@
+import { FormattedPrice } from "../types"
 
 
 
@@ -13,6 +14,7 @@ export type CartProductProps = {
             uniqueSlug: string
             amount: number
             price: number
+            formattedPrice:FormattedPrice
             fieldsValue: {
                 id: string
                 fieldId: string

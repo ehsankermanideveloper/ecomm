@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 
 export enum BankTransferENUM {
     'REJECT' = -1,
@@ -17,6 +17,7 @@ export type BankTransferResultType = {
     transactionDate?: string
     bankName?: string
     price?: number
+    formattedPrice?:FormattedPrice
     id?: string
     createdAt?: string
     updatedAt?: string

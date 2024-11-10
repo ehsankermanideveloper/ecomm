@@ -1,3 +1,4 @@
+import { FormattedPrice } from "@/queries/types"
 import Image from "next/image"
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
     currency?: string
     shipping?: string
     price?: number
+    formattedPrice?:FormattedPrice
     colors?: string[]
     rates?: number
     reviews?: number

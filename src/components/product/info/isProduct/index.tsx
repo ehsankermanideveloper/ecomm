@@ -6,9 +6,9 @@ import Price from '@/components/prices/price'
 
 export default function FeatureInfoIsProduct() {
     const { suggestedInstance } = useProductData()
-    const price = suggestedInstance?.price
+    const price = suggestedInstance?.formattedPrice?.fixed?.value
     const id = suggestedInstance?.id
-    const currency = suggestedInstance?.currency
+    const currency = suggestedInstance?.formattedPrice?.fixed?.currency?.symbol
     return (
         <>
             <div className="w-[26.875rem]">

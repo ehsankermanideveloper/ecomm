@@ -4,6 +4,7 @@ import { cardOrderContext } from '@/components/dashboard/order/details'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
+import ShowPrice from '@/components/showPrice'
 import { OrderItems } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useParams } from 'next/navigation'
@@ -74,8 +75,11 @@ export default function OrderItemOnList({
                                 <div className="flex items-center gap-1 text-[#888888] lg:hidden">
                                     Price:
                                     <span className="text-black">
-                                        {' '}
-                                        {productInstance?.price}$
+                                        <ShowPrice
+                                            price={
+                                                productInstance?.formattedPrice
+                                            }
+                                        />
                                     </span>
                                 </div>
                                 <div className="flex items-center gap-1 text-[#888888]">
@@ -103,7 +107,7 @@ export default function OrderItemOnList({
                         </div>
                     </div>
                     <span className="hidden text-lg font-bold text-black lg:flex">
-                        {productInstance?.price}$
+                        <ShowPrice price={productInstance?.formattedPrice} />
                     </span>
                 </div>
             </div>
