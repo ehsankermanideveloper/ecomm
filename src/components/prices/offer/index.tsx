@@ -5,8 +5,7 @@ import React from 'react'
 type Props = {
     discount: number
     className?: string
-    formattedPrice:FormattedPrice
-    
+    formattedPrice: FormattedPrice
 }
 
 export default function PriceOffer({
@@ -14,7 +13,8 @@ export default function PriceOffer({
     discount,
     className,
 }: Props) {
-    const discountedPrice = (Number(formattedPrice?.fixed) * (100 - discount)) / 100
+    const discountedPrice =
+        (Number(formattedPrice?.fixed) * (100 - discount)) / 100
     return discount ? (
         <span
             className={cn(

@@ -19,11 +19,7 @@ export default function Price({ price, discount, currency, className }: Props) {
             </span>
             {discount && (
                 <>
-                    <PriceOffer
-                        price={price}
-                        discount={discount}
-                        currency={currency}
-                    />
+                    <PriceOffer formattedPrice={price} discount={discount} />
                     <BadgeOffer discount={discount} />
                 </>
             )}

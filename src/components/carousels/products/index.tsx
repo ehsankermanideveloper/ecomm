@@ -8,8 +8,6 @@ import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
 import { ProductTypeOnWidget } from '@/queries/widgets/getWidgetsData'
 
-
-
 type Props = {
     title: string
     subTitle?: string
@@ -23,8 +21,6 @@ export default function CarouselProducts({
     data,
     className,
 }: Props) {
-   
-
     // Utility function to generate IDs
     const generateId = (base: string) =>
         base.toLocaleLowerCase().split(' ').join('-')
@@ -34,7 +30,7 @@ export default function CarouselProducts({
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
 
-console.log({data})
+    console.log({ data })
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
