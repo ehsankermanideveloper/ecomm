@@ -7,8 +7,6 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import { type CardProduct } from './type'
 import { useTranslations } from 'next-intl'
 
-type Props = { params: { locale: string } } & CardProduct
-
 export default function CardProduct({
     image,
     colors,
@@ -17,7 +15,7 @@ export default function CardProduct({
     price,
     discount,
     review,
-}: Props) {
+}: CardProduct) {
     const t = useTranslations()
 
     return (

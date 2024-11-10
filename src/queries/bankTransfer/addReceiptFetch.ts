@@ -10,7 +10,6 @@ type Props = {
     transactionDate: string
     bankName: string
     price: number
-    formattedPrice:FormattedPrice
     documents: [
         {
             fileId: string
