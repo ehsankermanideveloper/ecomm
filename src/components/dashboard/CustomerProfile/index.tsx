@@ -9,6 +9,7 @@ import EditEmail from './component/editEmail'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import EditBirthDateForm from './component/EditBirthDateForm'
 import { format, parseISO } from 'date-fns'
+import { Edit, Lock } from 'iconsax-react'
 
 interface CustomerProfileProps {}
 
@@ -19,12 +20,17 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
 
     return (
         userData && (
-            <div className="grid w-full grid-cols-12 gap-2 lg:gap-6 divide-y-2 lg:divide-y-0">
+            <div className="grid w-full grid-cols-12 gap-2 divide-y-2 lg:gap-6 lg:divide-y-0">
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="FirstName & LastName"
                     value={userData?.firstName + ' ' + userData?.lastName}
                     editForm={EditFirstLastName}
+                    modalName={
+                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                            <Edit size={20} className="text-warning-600" />
+                        </div>
+                    }
                 />
                 {/* <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -39,6 +45,11 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     value={userData?.phone}
                     status={userData?.verifiedPhone}
                     editForm={EditPhoneNumber}
+                    modalName={
+                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                            <Edit size={20} className="text-warning-600" />
+                        </div>
+                    }
                 />
                 <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -46,12 +57,22 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     value={userData?.email}
                     status={userData?.verifiedEmail}
                     editForm={EditEmail}
+                    modalName={
+                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                            <Edit size={20} className="text-warning-600" />
+                        </div>
+                    }
                 />
                 <ShowField
                     className="col-span-12 lg:col-span-6"
-                    label="Your Password"
+                    label="Change Password"
                     value={'************'}
                     editForm={ChangePasswordForm}
+                    modalName={
+                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                            <Lock size={20} className="text-warning-600" />
+                        </div>
+                    }
                 />
                 {/* <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -62,8 +83,13 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Your Birthday"
-                    value={userData?.birthDate&&format(parseISO(userData?.birthDate), 'yyyy,MMM,dd')}
+                    value={format(userData?.birthDate, 'yyyy,MMM,dd')}
                     editForm={EditBirthDateForm}
+                    modalName={
+                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                            <Edit size={20} className="text-warning-600" />
+                        </div>
+                    }
                 />
                 {/* <ShowField
                     className="col-span-12 lg:col-span-6 "

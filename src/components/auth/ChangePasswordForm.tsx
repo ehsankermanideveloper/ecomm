@@ -7,9 +7,8 @@ import { useRouter } from 'next/navigation'
 import { FC, useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
-import { InputWithActionButton } from '../form/inputWithActionButton'
-import { Button } from '../ui/button'
 import { InputPassword } from '../form/InputPassword'
+import { Button } from '../ui/button'
 
 interface ChangePasswordFormProps {}
 

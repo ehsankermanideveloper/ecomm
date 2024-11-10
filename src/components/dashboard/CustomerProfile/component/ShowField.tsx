@@ -2,7 +2,7 @@ import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { VerifyStatus } from '@/queries/user/getUserData'
-import { Add, Edit2 } from 'iconsax-react'
+import { Add, Edit2, Lock } from 'iconsax-react'
 import type { FC, ReactNode } from 'react'
 
 interface ShowFieldProps {
@@ -13,6 +13,7 @@ interface ShowFieldProps {
     status?: VerifyStatus
     value?: string
     className?: string
+    modalName?: ReactNode
 }
 
 const ShowField: FC<ShowFieldProps> = ({
@@ -21,6 +22,7 @@ const ShowField: FC<ShowFieldProps> = ({
     status,
     value,
     className,
+    modalName,
 }) => {
     const statusText = {
         3: 'Confirmed',
@@ -40,7 +42,7 @@ const ShowField: FC<ShowFieldProps> = ({
                     <span className="text-base font-medium text-[#888888]">
                         {label}
                     </span>
-                    {status&&value && (
+                    {status && value && (
                         <span
                             className={cn(
                                 'rounded-md px-4 py-[0.125rem] text-xs font-bold text-white',
@@ -63,7 +65,7 @@ const ShowField: FC<ShowFieldProps> = ({
 
             <Modal2
                 className="md:h-fit md:w-fit"
-                modalName={`Edit ${label}`}
+                modalName={modalName}
                 component={editForm}
                 trigger={
                     <Button type="button" variant="ghost">

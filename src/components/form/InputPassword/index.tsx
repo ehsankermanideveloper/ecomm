@@ -5,14 +5,15 @@ import { forwardRef, useState } from 'react'
 import { InputHTMLAttributes, ReactNode } from 'react'
 
 export type InputWithActionButton = {
-    label?: string
+    label?: ReactNode
     button?: ReactNode
     error?: string
     className?: string
+    placeholder?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
-    ({ label, button, error, className, ...rest }, ref) => {
+    ({ label, button, error, className, placeholder, ...rest }, ref) => {
         const [type, setType] = useState<'password' | 'text'>('password')
         return (
             <div
@@ -28,6 +29,9 @@ const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
                         type={type}
                         className="h-10 w-full font-normal text-[#5F8D98] focus-within:outline-none"
                         ref={ref}
+                        placeholder={
+                            type === 'password' ? '***********' : placeholder
+                        }
                         {...rest}
                     />
                     {type === 'password' ? (

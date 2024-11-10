@@ -1,13 +1,11 @@
-import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { InputPassword } from '@/components/form/InputPassword'
 import { Button } from '@/components/ui/button'
-import { Link } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import { changePasswordAPI, useUserData } from '@/queries/user/getUserData'
 import { useMutation } from '@tanstack/react-query'
-import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
-import { useRouter } from '@/navigation'
+import { CloseCircle, TickCircle } from 'iconsax-react'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { InputPassword } from '@/components/form/InputPassword'
 
 interface ChangePasswordFormProps {
     handleClose: () => void
@@ -62,15 +60,26 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const passwordNumberSpecialValid =
         /[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword)
 
+    const requiredSign = <span className="text-error-500">*</span>
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4 md:min-w-[31.25rem]"
+            className="flex flex-col items-start justify-center gap-4 md:max-w-md"
         >
+            <div>
+                <p className="text-lg font-semibold text-grayscale-950">
+                    Change Password {requiredSign}
+                </p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    This blog post has been published. Team members will be able
+                    to edit this post and republish changes.
+                </p>
+            </div>
+
             <InputPassword
                 autoFocus
-                placeholder="Enter your password"
-                label="Create a new Password"
+                placeholder="Current password"
+                label={<>Current password {requiredSign}</>}
                 {...register('password', {
                     required: 'Password is required',
                 })}
@@ -78,9 +87,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             />
             <Link href={'/auth?form=getUserNameForgetPassword'}>
                 <span className="text-base font-medium text-[#3570DB]">
-                    Change Password
+                    Forget Password ?
                 </span>
             </Link>
+
+            <p className="mt-5 text-lg font-medium text-grayscale-950">
+                Set New Password
+            </p>
 
             <InputPassword
                 autoFocus
@@ -179,13 +192,15 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                     {errors.confirmPassword.message}
                 </span>
             )}
-            <Button
-                type="submit"
-                variant="default"
-                className="w-full rounded-xl"
-            >
-                Change Password
-            </Button>
+            <div>
+                <Button
+                    type="submit"
+                    variant="default"
+                    className="w-full rounded-xl"
+                >
+                    Change Password
+                </Button>
+            </div>
         </form>
     )
 }

@@ -11,6 +11,7 @@ import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
 import { useUserData } from '@/queries/user/getUserData'
 import { phoneNumberRegex } from '@/lib/regex'
+import { CallCalling } from 'iconsax-react'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -80,8 +81,17 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className={cn('flex flex-col gap-6 md:min-w-[31.25rem]', className)}
+            className={cn('flex flex-col gap-6 md:max-w-md', className)}
         >
+            <div>
+                <p className="text-lg font-semibold text-grayscale-950">
+                    Edit Phone Number
+                </p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    This blog post has been published. Team members will be able
+                    to edit this post and republish changes.
+                </p>
+            </div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="w-full"
@@ -91,6 +101,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     {...register('PhoneNumber', {
                         validate: validateInput,
                     })}
+                    icon={<CallCalling size={20} variant="Outline" />}
                 />
                 {errors.PhoneNumber && (
                     <span className="text-red-500">
@@ -98,14 +109,16 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     </span>
                 )}
             </div>
-            <Button
-                disabled={isPending}
-                type="submit"
-                variant="default"
-                className="w-full rounded-xl"
-            >
-                Get the code
-            </Button>
+            <div>
+                <Button
+                    disabled={isPending}
+                    type="submit"
+                    variant="default"
+                    className="rounded-xl"
+                >
+                    Get the code
+                </Button>
+            </div>
         </form>
     )
 }

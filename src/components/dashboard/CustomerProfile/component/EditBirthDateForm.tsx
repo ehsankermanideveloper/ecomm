@@ -40,7 +40,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     })
 
     useEffect(() => {
-        if (userData) {
+        if (userData?.birthDate) {
             const date = parseISO(userData?.birthDate)
             setValue('day', String(getDate(date)))
             setValue('month', String(getMonth(date) + 1))
@@ -63,89 +63,103 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[31.25rem]"
+            className="flex flex-col gap-6 md:max-w-md"
         >
-            <Select
-                defaultValue={watch('day')}
-                onValueChange={(e) => setValue('day', e)}
-            >
-                <SelectTrigger
-                    label="Day"
-                    className="w-full"
-                    error={errors?.day?.message}
+            <div>
+                <p className="text-lg font-semibold text-grayscale-950">
+                    Edit Date of Birth
+                </p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    This blog post has been published. Team members will be able
+                    to edit this post and republish changes.
+                </p>
+            </div>
+
+            <div className="grid grid-cols-3 gap-5">
+                <Select
+                    defaultValue={watch('day')}
+                    onValueChange={(e) => setValue('day', e)}
                 >
-                    <SelectValue placeholder={'select day'} />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectLabel>Day</SelectLabel>
-                        {createDaysArray({ year: 2010, month: 1 }).map(
-                            (day) => (
-                                <SelectItem key={day} value={String(day)}>
-                                    {day}
+                    <SelectTrigger
+                        label="Day"
+                        className="w-full"
+                        error={errors?.day?.message}
+                    >
+                        <SelectValue placeholder={'select day'} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Day</SelectLabel>
+                            {createDaysArray({ year: 2010, month: 1 }).map(
+                                (day) => (
+                                    <SelectItem key={day} value={String(day)}>
+                                        {day}
+                                    </SelectItem>
+                                )
+                            )}
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+
+                <Select
+                    onValueChange={(e) => setValue('month', e)}
+                    defaultValue={watch('month')}
+                >
+                    <SelectTrigger
+                        label="Month"
+                        className="w-full"
+                        error={errors?.month?.message}
+                    >
+                        <SelectValue placeholder={'select month'} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Month</SelectLabel>
+                            {monthsArray.map((month) => (
+                                <SelectItem key={month} value={String(month)}>
+                                    {month}
                                 </SelectItem>
-                            )
-                        )}
-                    </SelectGroup>
-                </SelectContent>
-            </Select>
+                            ))}
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
 
-            <Select
-                onValueChange={(e) => setValue('month', e)}
-                defaultValue={watch('month')}
-            >
-                <SelectTrigger
-                    label="Month"
-                    className="w-full"
-                    error={errors?.month?.message}
+                <Select
+                    defaultValue={watch('year')}
+                    onValueChange={(e) => setValue('year', e)}
                 >
-                    <SelectValue placeholder={'select month'} />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectLabel>Month</SelectLabel>
-                        {monthsArray.map((month) => (
-                            <SelectItem key={month} value={String(month)}>
-                                {month}
-                            </SelectItem>
-                        ))}
-                    </SelectGroup>
-                </SelectContent>
-            </Select>
+                    <SelectTrigger
+                        label="Year"
+                        className="w-full"
+                        error={errors?.year?.message}
+                    >
+                        <SelectValue placeholder={'select year'} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Year</SelectLabel>
+                            {yearsArray().map((year) => (
+                                <SelectItem key={year} value={String(year)}>
+                                    {year}
+                                </SelectItem>
+                            ))}
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+            </div>
 
-            <Select
-                defaultValue={watch('year')}
-                onValueChange={(e) => setValue('year', e)}
-            >
-                <SelectTrigger
-                    label="Year"
-                    className="w-full"
-                    error={errors?.year?.message}
+            <div>
+                <Button
+                    onClick={() => {
+                        console.log('click')
+                    }}
+                    type="submit"
+                    variant="default"
+                    className="rounded-xl"
                 >
-                    <SelectValue placeholder={'select year'} />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectLabel>Year</SelectLabel>
-                        {yearsArray().map((year) => (
-                            <SelectItem key={year} value={String(year)}>
-                                {year}
-                            </SelectItem>
-                        ))}
-                    </SelectGroup>
-                </SelectContent>
-            </Select>
-
-            <Button
-                onClick={() => {
-                    console.log('click')
-                }}
-                type="submit"
-                variant="default"
-                className="rounded-xl"
-            >
-                Save Information
-            </Button>
+                    Save Information
+                </Button>
+            </div>
         </form>
     )
 }

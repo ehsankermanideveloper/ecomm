@@ -25,13 +25,13 @@ type Props = {
     open?: boolean
     onClose?: () => void
     trigger: React.ReactNode
-    modalName: string
+    modalName: React.ReactNode
     className?: string
     closeBack?: boolean
     component:
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
-    componentProps?: any 
+    componentProps?: any
 }
 
 export default function Modal2({
@@ -41,7 +41,7 @@ export default function Modal2({
     className,
     modalName,
     trigger,
-    componentProps, 
+    componentProps,
 }: Props) {
     const [open, setOpen] = React.useState(false)
     const { isDesktop } = useResponsive()
@@ -73,7 +73,10 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    <ComponentWithClose handleClose={handleClose} {...componentProps} />
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
                 </DialogContent>
             </Dialog>
         )
@@ -101,7 +104,10 @@ export default function Modal2({
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                <ComponentWithClose handleClose={handleClose} {...componentProps} />
+                <ComponentWithClose
+                    handleClose={handleClose}
+                    {...componentProps}
+                />
             </DrawerContent>
         </Drawer>
     )

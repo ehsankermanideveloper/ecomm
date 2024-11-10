@@ -47,8 +47,17 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[31.25rem]"
+            className="flex w-[28rem] flex-col gap-6"
         >
+            <div>
+                <p className="text-lg font-semibold text-grayscale-950">
+                    Edit Full Name
+                </p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    This blog post has been published. Team members will be able
+                    to edit this post and republish changes.
+                </p>
+            </div>
             <InputWithActionButton
                 placeholder="First Name"
                 label="First Name"
@@ -66,9 +75,11 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 label="Last Name"
                 error={errors?.lastName?.message}
             />
-            <Button type="submit" variant="default" className="rounded-xl">
-                save
-            </Button>
+            <div className="w-full">
+                <Button type="submit" variant="default" className="rounded-xl">
+                    save
+                </Button>
+            </div>
         </form>
     )
 }
