@@ -5,12 +5,7 @@ export type CardProduct = {
     colors?: string[]
     title?: string
     currency?: string
-    price?: {
-        min: Price | null
-        max: Price | null
-        fixed: Price | null
-    }
-    formattedPrice: FormattedPrice
+    price?: FormattedPrice
     discount?: number
     review?: {
         avg: number

@@ -31,7 +31,7 @@ export default function CarouselTrendingProducts() {
             >
                 {data.map((item, index) => (
                     <SwiperSlide key={`trending-card-${index}`}>
-                        <Card {...item} activeSlide={activeSlide === index} />
+                        {/* <Card {...item} activeSlide={activeSlide === index} /> */}
                     </SwiperSlide>
                 ))}
             </Carousel>
