@@ -1,25 +1,12 @@
-import api from '@/lib/api'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
-
-
+import getWidgetsData from './getWidgetsData'
 
 export default function useWidgets() {
-    const [result, setResult] = useState<any[]>()
-    const [status, setStatus] = useState<boolean>()
-
     const { data, error } = useQuery({
         queryKey: ['widgets'],
-        queryFn: async () => await api('/market/widgets'),
+        queryFn: async () => await getWidgetsData(),
         // initialData
     })
 
-    useEffect(() => {
-        if (data) {
-            setResult(data.result)
-            setStatus(data.status)
-        }
-    }, [data])
-
-    return { result, status, error }
+    return { data, error }
 }

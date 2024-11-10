@@ -1,5 +1,5 @@
 import api from '@/lib/api'
-import { Price } from '../types'
+import { Price,Response } from '../types'
 
 export type ProductTypeOnWidget = {
     title: string
@@ -26,26 +26,59 @@ export type ProductTypeOnWidget = {
     }
 }
 
-export type WidgetsDataType = {
-    mostPopularProductsWidget: {
-        title: string
-        typeName: string
-        data: ProductTypeOnWidget[]
-    }
-    mostSoldProductsWidget: {
-        title: string
-        typeName: string
-        data: ProductTypeOnWidget[]
-    }
-    mostViewedProductsWidget: {
-        title: string
-        typeName: string
-        data: ProductTypeOnWidget[]
-    }
+export type MainCategory = {
+    id: string
+    name: string
+    slug: string
+    description: string
+    priority: number
+    parentId: string
+    galleries: [
+        {
+            id: string
+            file: {
+                link: string
+            }
+        },
+    ]
 }
 
+type MostPopularProductsWidget = {
+    title: string
+    typeName: 'most_popular_products'
+    data: ProductTypeOnWidget[]
+}
+type MostSoldProductsWidget = {
+    title: string
+    typeName: 'most_sold_products'
+    data: ProductTypeOnWidget[]
+}
+type MostViewedProductsWidget = {
+    title: string
+    typeName: 'most_viewed_products'
+    data: ProductTypeOnWidget[]
+}
+type ProductCategoryWidget = {
+    title: string
+    typeName: 'product_categories'
+    data: MainCategory[]
+}
+export type WidgetsDataType = {
+    mostPopularProductsWidget: MostPopularProductsWidget
+    mostSoldProductsWidget: MostSoldProductsWidget
+    mostViewedProductsWidget: MostViewedProductsWidget
+    productCategoryWidget: ProductCategoryWidget
+}
+
+type ResultType = (
+    | MostPopularProductsWidget
+    | MostSoldProductsWidget
+    | MostViewedProductsWidget
+    | ProductCategoryWidget
+)[]
+
 export default async function getWidgetsData(): Promise<WidgetsDataType> {
-    const widgetsResponse = await api('/market/widgets')
+    const widgetsResponse:Response<ResultType> = await api('/market/widgets')
 
     const widgets = widgetsResponse?.result || []
 
@@ -60,10 +93,14 @@ export default async function getWidgetsData(): Promise<WidgetsDataType> {
     const mostViewedProductsWidget = widgets.find(
         (widget) => widget.typeName === 'most_viewed_products'
     )
+    const productCategoryWidget = widgets.find(
+        (widget) => widget.typeName === 'product_categories'
+    )
 
     return {
         mostPopularProductsWidget,
         mostSoldProductsWidget,
         mostViewedProductsWidget,
+        productCategoryWidget,
     }
 }
