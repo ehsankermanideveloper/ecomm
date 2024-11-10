@@ -22,6 +22,7 @@ import { useSelector } from 'react-redux'
 import ShowItemQuantity from './components/ShowItemQuantity'
 import { useTranslations } from 'next-intl'
 import useDir from '@/hooks/useDir'
+import ShowPrice from '@/components/showPrice'
 
 interface CartHeaderProps {}
 
@@ -222,8 +223,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             <div className="flex flex-col justify-start text-lg font-normal text-[#888]">
                                                 Total
                                                 <span className="text-xl font-bold text-[#070707]">
-                                                    {`${cart?.summary?.subTotal?.fixed?.value > 0 ? '$' : ''} ${cart?.summary?.subTotal}`}
-                                                </span>
+                                                    <ShowPrice  price={cart?.summary?.total}  /> </span>
                                             </div>
                                             {cart?.cartItems?.length > 0 ? (
                                                 <Link href={'/cart'}>

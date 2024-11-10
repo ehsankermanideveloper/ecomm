@@ -39,7 +39,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         <div className="flex flex-row items-center justify-start font-semibold text-[#454545]">
             <Button
                 onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
-                className="rounded-r-none border-[#b0b0b0]"
+                className="rounded-e-none border-[#b0b0b0]"
                 variant="outline"
                 size="icon"
             >
@@ -54,7 +54,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
             </Button>
 
             <Button
-                className="rounded-l-none border-[#b0b0b0]"
+                className="rounded-s-none border-[#b0b0b0]"
                 variant="outline"
                 size="icon"
                 onClick={() => setQty((lastQty) => lastQty + 1)}
