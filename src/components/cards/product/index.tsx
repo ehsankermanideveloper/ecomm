@@ -11,7 +11,6 @@ export default function CardProduct({
     image,
     colors,
     title,
-    currency,
     price,
     discount,
     review,

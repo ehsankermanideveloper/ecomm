@@ -63,6 +63,7 @@ export default function CarouselProducts({
                             href={`/product/${product.productId}/${product.slug}`}
                         >
                             <CardProduct
+                                price={product?.formattedPrice}
                                 image={
                                     product.gallery
                                         ? product.gallery[0]?.url
@@ -70,8 +71,6 @@ export default function CarouselProducts({
                                 }
                                 colors={product.colorOptions}
                                 title={product.title}
-                                price={product?.formattedPrice}
-                                // discount={product?.discount}
                                 review={product.review}
                             />
                         </Link>

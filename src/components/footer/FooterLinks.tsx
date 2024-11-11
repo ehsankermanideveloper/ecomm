@@ -1,17 +1,18 @@
 'use client'
-import { useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 
 import { Link } from '@/navigation'
 import useWidgets from '@/queries/widgets/useWidgets'
-import ContainerPrimary from '../containers/primary'
 import { useTranslations } from 'next-intl'
+import ContainerPrimary from '../containers/primary'
+import SelectLanguage from '../selectLanguage'
 
 interface FooterLinksProps {}
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
-    const { result } = useWidgets()
-    const categories = result?.length ? result[1] : []
+    const { data } = useWidgets()
+    const categories = data?.productCategoryWidget
 
     const t = useTranslations()
     const socialNetworks = useTranslations('footer.socialNetworks')
@@ -86,31 +87,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     <div className="flex flex-col items-start justify-start gap-3">
                         <LogoWithText />
 
-                        <div className="mt-3 text-grayscale-950">
-                            <p className="font-semibold">
-                                Support phone number
-                            </p>
-                            <Link
-                                href={`tel:+989155706221`}
-                                className="text-sm underline-offset-4 hover:underline"
-                            >
-                                +98-915 570 6221
-                            </Link>
-                        </div>
-
-                        <div className="text-grayscale-950">
-                            <p className="font-semibold">Support email</p>
-                            <Link
-                                href={`mailto:hi@bsla.dev`}
-                                className="text-sm underline-offset-4 hover:underline"
-                            >
-                                hi@bsla.dev
-                            </Link>
-                        </div>
-
-                        <div className="text-sm text-grayscale-950">
-                            We answer you 24 hours a day, 7 days a week
-                        </div>
+                        <SelectLanguage />
                     </div>
                 </div>
             </ContainerPrimary>

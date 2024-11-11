@@ -24,7 +24,7 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
                 <Link
                     className={cn('text-blue-400 underline text-xs lg:text-base', className)}
                     target="_blank"
-                    href={`${clientUrl}/en/product/${productRef?.id}/${productRef?.slug}`}
+                    href={`${clientUrl}/en/product/${productRef?.productId}/${productRef?.slug}`}
                 >
                     {productRef.name}
                 </Link>

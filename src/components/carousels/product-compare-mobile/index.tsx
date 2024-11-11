@@ -92,9 +92,9 @@ export default function CarouselProductCompareMobile() {
                                             ))}
                                         </div>
                                         <Price
-                                            currency="$"
-                                            price="36.00"
-                                            discount={35}
+                                          
+                                          formattedPrice={{fixed:{currency:{symbol:'$',name:''},value:36}}}
+                                          discount={35}
                                             className="flex-wrap gap-0 text-lg text-[#424242]"
                                         />
                                     </div>

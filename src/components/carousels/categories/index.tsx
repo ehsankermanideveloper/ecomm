@@ -7,9 +7,9 @@ import Card from './card'
 import { Link } from '@/navigation'
 
 export default function CarouselCategories() {
-    const { result } = useWidgets()
+    const { data } = useWidgets()
 
-    const categories = result?.length ? result[2] : null
+    const categories = data?.productCategoryWidget 
 
     return (
         <ContainerPrimary className="relative mt-10 lg:mt-20">
