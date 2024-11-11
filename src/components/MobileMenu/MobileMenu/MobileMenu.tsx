@@ -11,7 +11,7 @@ interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const { user } = useUserData()
-    const userData=user?.user
+    const userData = user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
     const toggleMenu = () => {
@@ -35,7 +35,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     }
 
     return (
-        <div className="flex flex-row items-center justify-between px-4 sticky top-0 z-[60] bg-white">
+        <div className="sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4">
             <LogoWithText />
             <div className="flex flex-row-reverse items-center justify-end gap-4">
                 <button
@@ -43,6 +43,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                     className={cn(
                         'flex h-10 w-10 flex-row items-center justify-center rounded-full bg-white shadow-sm'
                     )}
+                    title="Toggle menu"
                 >
                     <HambergerMenu className="h-6 w-6 text-gray-950" />
                 </button>

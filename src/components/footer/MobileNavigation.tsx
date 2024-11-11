@@ -1,14 +1,12 @@
 'use client'
 
+import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import getFavorite from '@/queries/wishlists/getFavorite'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
-import { useQuery } from '@tanstack/react-query'
 import { Home, ProfileCircle } from 'iconsax-react'
 import { useState, type FC } from 'react'
-import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
 
 interface MobileNavigationProps {}
@@ -16,11 +14,6 @@ interface MobileNavigationProps {}
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
-
-    const { data: dataFav } = useQuery({
-        queryKey: ['get-favorite'],
-        queryFn: getFavorite,
-    })
 
     const [selected, setSelected] = useState('Home')
 

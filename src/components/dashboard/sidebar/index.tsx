@@ -1,5 +1,3 @@
-'use client'
-import Authorization from '@/components/authorization'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 

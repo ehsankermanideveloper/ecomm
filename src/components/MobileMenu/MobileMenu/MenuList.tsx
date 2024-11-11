@@ -102,6 +102,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     className={cn(
                         'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm'
                     )}
+                    aria-label="Close menu"
                 >
                     <Add className="rotate-45" />
                 </button>
@@ -111,7 +112,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <MenuSectionLayout>
                     <MenuTitleLayout>{gettingUs('title')}</MenuTitleLayout>
                     {gettingUs.raw('items')?.map((item) => (
-                        <li>
+                        <li key={item?.name}>
                             <MenuItemLayout>
                                 <Link href={item?.link}>{item?.name}</Link>
                             </MenuItemLayout>
@@ -123,7 +124,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <MenuSectionLayout>
                     <MenuTitleLayout>{helpUs('title')}</MenuTitleLayout>
                     {helpUs.raw('items')?.map((item) => (
-                        <li>
+                        <li key={item?.name}>
                             <MenuItemLayout>
                                 <Link href={item?.link}>{item?.name}</Link>
                             </MenuItemLayout>
