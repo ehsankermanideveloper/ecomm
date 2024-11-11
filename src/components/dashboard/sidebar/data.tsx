@@ -49,11 +49,6 @@ export const menuData = [
         link: '/dashboard/tickets',
     },
     {
-        icon: <Heart size="1.5rem" variant="Outline" />,
-        name: 'My List',
-        link: '/dashboard/myList',
-    },
-    {
         icon: <Location size="1.5rem" variant="Outline" />,
         name: 'Addresses',
         link: '/dashboard/addresses',

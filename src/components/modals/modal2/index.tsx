@@ -17,9 +17,10 @@ import {
     DrawerTrigger,
 } from '@/components/ui/drawer'
 
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
-import useResponsive from '@/lib/useResponsive'
+import { usePathname, useRouter } from '@/navigation'
 
 type Props = {
     open?: boolean
@@ -43,6 +44,8 @@ export default function Modal2({
     trigger,
     componentProps,
 }: Props) {
+    const pathname = usePathname()
+    const router = useRouter()
     const [open, setOpen] = React.useState(false)
     const { isDesktop } = useResponsive()
 
@@ -58,9 +61,13 @@ export default function Modal2({
     const ComponentWithClose =
         typeof component === 'function' ? component : () => component
 
+    const handleDialog = () => {
+        setOpen(!open)
+        if (!!open) router.push(pathname)
+    }
     if (isDesktop) {
         return (
-            <Dialog open={open} onOpenChange={setOpen}>
+            <Dialog open={open} onOpenChange={handleDialog}>
                 <DialogTrigger asChild>{trigger}</DialogTrigger>
                 <DialogContent
                     className={cn(
@@ -83,7 +90,7 @@ export default function Modal2({
     }
 
     return (
-        <Drawer open={open} onOpenChange={setOpen}>
+        <Drawer open={open} onOpenChange={handleDialog}>
             <DrawerTrigger asChild>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(

@@ -81,7 +81,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 placeholder="Current password"
                 label={<>Current password {requiredSign}</>}
                 {...register('password', {
-                    required: 'Password is required',
+                    required: 'Current password is required',
                 })}
                 error={errors?.password?.message}
             />

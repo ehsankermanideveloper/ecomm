@@ -1,6 +1,8 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import useUrl from '@/hooks/useUrl'
 import { cn } from '@/lib/utils'
+import { usePathname, useRouter } from '@/navigation'
 import { VerifyStatus } from '@/queries/user/getUserData'
 import { Add, Edit2, Lock } from 'iconsax-react'
 import type { FC, ReactNode } from 'react'
