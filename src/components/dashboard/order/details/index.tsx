@@ -211,7 +211,7 @@ export default function OrderDetails() {
                 />
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle=" Total Order Price:"
+                    fieldTitle="Total Order Price:"
                     fieldValue={result?.cart?.invoice?.total?.fixed?.value}
                 />
 

@@ -70,7 +70,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         editAddress
                     </Button>
                 }
-                modalName="New Address"
+                modalName="Edit Address"
                 component={NewAddress}
                 className="top-0 max-w-2xl lg:top-[50%]"
             />
