@@ -47,20 +47,24 @@ const SelectLocation: FC<SelectLocationProps> = ({
 
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
-            <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
-                <SearchBox className="absolute z-10 ms-[5%] mt-[1.875rem] w-[90%]" />
-                <SelectLocationMap
-                initialViewPort={{...defaultLocation,zoom:15}}
-                onSelectLocation={setLocation}  />
+            <div className="flex flex-1 flex-col rounded-2xl border p-4">
+                <div className="relative w-full flex-1 overflow-hidden rounded-2xl">
+                    <SearchBox className="absolute z-10 mx-6 mt-6" />
+
+                    <SelectLocationMap
+                        initialViewPort={{ ...defaultLocation, zoom: 15 }}
+                        onSelectLocation={setLocation}
+                    />
+                </div>
+                <p className="pt-4 text-sm font-semibold text-[#515151]">
+                    Your shipments will be sent to this location.
+                </p>
             </div>
 
             <div className="hidden w-full flex-row items-center justify-between lg:flex">
-                <span className="text-sm font-semibold text-[#515151]">
-                    Your shipments will be sent to this location.
-                </span>
                 <Button
                     onClick={handleContinue}
-                    className="h-12 rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    className="rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
                 >
                     Continue
                 </Button>
@@ -69,11 +73,22 @@ const SelectLocation: FC<SelectLocationProps> = ({
                 <Button
                     disabled={getAddressWithLocation?.isPending}
                     onClick={handleContinue}
-                    className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                    className="w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:hidden lg:h-fit lg:px-7 lg:text-lg"
                 >
                     Continue
                 </Button>
             </div>
+            <style>
+                {`
+                    .mapboxgl-control-container{
+                    display:none;
+                    }
+                    .mapboxgl-canvas{
+                    width:100% !important;
+                    height:100% !important;
+                    }
+                `}
+            </style>
         </div>
     )
 }

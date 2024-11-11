@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import { ResultAddress } from '@/queries/addresses/addresses'
-import { More } from 'iconsax-react'
+import { Location, More, Trash } from 'iconsax-react'
 import Image from 'next/image'
 import { useRef, type FC } from 'react'
 import DeleteAddress from './deleteAddress'
@@ -70,9 +70,31 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         editAddress
                     </Button>
                 }
-                modalName="Edit Address"
+                modalName={
+                    <div>
+                        <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
+                            <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
+                                <Location
+                                    size={20}
+                                    className="text-primary-600"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="mt-5">
+                            <p className="text-lg font-semibold text-grayscale-950">
+                                Edit Address
+                            </p>
+                            <p className="text-sm font-medium text-grayscale-700">
+                                This blog post has been published. Team members
+                                will be able to edit this post and republish
+                                changes.
+                            </p>
+                        </div>
+                    </div>
+                }
                 component={NewAddress}
-                className="top-0 max-w-2xl lg:top-[50%]"
+                className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
             />
             <Modal2
                 onClose={refetch}
@@ -84,9 +106,26 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     ></Button>
                 }
                 componentProps={{ address }}
-                modalName="Delete Address"
+                modalName={
+                    <div className="mb-10">
+                        <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-error-50">
+                            <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-error-100">
+                                <Trash size={20} className="text-error-500" />
+                            </div>
+                        </div>
+
+                        <div className="mt-5">
+                            <p className="text-lg font-semibold text-grayscale-950">
+                                Sure you want to accept ?
+                            </p>
+                            <p className="text-sm font-medium text-grayscale-700">
+                                Are you sure you want to accept this?
+                            </p>
+                        </div>
+                    </div>
+                }
                 component={DeleteAddress}
-                className="max-h-fit max-w-2xl lg:top-[50%]"
+                className="max-h-fit max-w-lg lg:top-[50%]"
             />
             <section className="my-4 flex flex-row items-center justify-between">
                 <span className="flex flex-row items-center justify-start gap-4 text-xl font-bold text-gray-950">
