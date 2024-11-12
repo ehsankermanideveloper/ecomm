@@ -1,14 +1,12 @@
 import {
+    Bag2,
+    Heart,
     Home,
+    Location,
+    Message2,
+    Notification,
     Personalcard,
     TaskSquare,
-    Heart,
-    Message2,
-    Location,
-    Gift,
-    Notification,
-    CardPos,
-    Bag2,
 } from 'iconsax-react'
 import { Menu } from './type'
 

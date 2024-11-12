@@ -65,7 +65,7 @@ export const getUser = createAsyncThunk(
             if (!token.accessToken) return
 
             const response = await getUserDataInit()
-            if (response?.success) {
+            if (response?.success && response.result) {
                 dispatch(setUser(response.result))
             }
             return true
@@ -162,7 +162,7 @@ const authSlice = createSlice({
                     state.status = 'succeeded'
                     if (action.payload?.accessToken) {
                         state.accessToken = action.payload.accessToken
-                        state.refreshToken = action.payload.refreshToken
+                        state.refreshToken = action.payload.refreshToken ?? null
                     }
                 }
             )

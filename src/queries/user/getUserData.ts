@@ -1,13 +1,8 @@
-'use client'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { toast } from 'react-toastify'
 import { Response } from '../types'
-
-type Props = {
-    accessToken: string
-}
 
 export type InitUserResult = {
     user: {
@@ -167,8 +162,8 @@ export const useUserData = () => {
     })
 
     useEffect(() => {
-        if (data?.success && data?.result) setUserData(data.result)
-        else setUserData(null)
+        if (data?.success) setUserData(data?.result)
+        else setUserData(undefined)
     }, [data])
 
     const { mutate: updateUserData } = useMutation({

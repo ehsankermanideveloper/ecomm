@@ -19,8 +19,8 @@ import {
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
-    const { user: userData } = useUserData()
-    const user = userData?.user
+    const { userData } = useUserData()
+    const user = userData?.data?.result?.user
 
     const { logout } = useLogout()
     const dir = useDir()

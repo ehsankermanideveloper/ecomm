@@ -8,7 +8,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { NotificationsType } from '../notifications/useNotifications'
 import { Response } from '../types'
 
-type UserDataType = {
+export type UserDataType = {
     user: {
         firstName: string
         lastName: string

@@ -1,18 +1,24 @@
+'use client'
+
+import useUserData from '@/queries/auth/useUserData'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
+    const { userData: data } = useUserData()
+    const userData = data?.data?.result
+
     return (
         <div className="rounded-2xl bg-white p-6">
             {/* user information */}
             <div className="flex flex-col gap-6">
-                <UserInfo />
+                <UserInfo user={userData?.user} />
                 {/* <EcommPlusLink /> */}
             </div>
 
             <hr className="mt-5" />
 
-            <SidebarMenu />
+            <SidebarMenu userData={userData} />
 
             {/* <div className="mt-8 rounded-[1.625rem] border border-dashed border-[#9CC9F4] p-2">
                 <div className="flex flex-col items-center gap-2 rounded-[1.5rem] bg-gradient-to-r from-[#417FE6] to-[#99B5F3] py-5 text-white">

@@ -3,25 +3,23 @@ import React from 'react'
 import { menuData } from '../data'
 import { Link, usePathname, useRouter } from '@/navigation'
 import { ArrowRight2, LogoutCurve } from 'iconsax-react'
-import useUserData from '@/queries/auth/useUserData'
 import { useAppDispatch } from '@/redux/store'
 import { logout } from '@/redux/auth/authSlice'
 
-export default function SidebarMenu() {
+type Props = { userData: any }
+
+export default function SidebarMenu({ userData }: Props) {
     const router = useRouter()
     const pathname = usePathname()
-    const activeMenuItem = pathname.split('/')[2]
-    const {user: userData } = useUserData()
     const dispatch = useAppDispatch()
 
     return (
         <ul className="flex flex-col lg:mt-8 lg:gap-2">
-            {/* menuData import from ./data */}
             {menuData?.map(({ icon, name, link }) => (
                 <li key={`${name + link}`}>
                     <Link
                         href={link ?? ''}
-                        className={`group flex items-center gap-1 px-4 lg:rounded-xl lg:py-3 ${link.includes(activeMenuItem) ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white ${link === '/dashboard' ? 'hidden lg:flex' : ''}`}
+                        className={`group flex items-center gap-1 px-4 lg:rounded-xl lg:py-3 ${pathname === link ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white ${link === '/dashboard' ? 'hidden lg:flex' : ''}`}
                     >
                         {icon}
                         <div className="flex flex-1 items-center border-b py-4 group-hover:border-transparent lg:border-0 lg:py-0">
@@ -29,7 +27,10 @@ export default function SidebarMenu() {
 
                             {link == '/dashboard/notifications' && (
                                 <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-white text-xs font-semibold text-primary-500">
-                                    {userData?.notification?.count}
+                                    {
+                                        userData?.data?.result?.notification
+                                            ?.count
+                                    }
                                 </div>
                             )}
 

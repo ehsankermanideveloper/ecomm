@@ -2,7 +2,7 @@ import { Children } from '@/_types'
 import ContainerPrimary from '@/components/containers/primary'
 import DashboardSidebar from '@/components/dashboard/sidebar'
 
-export default function layout({ children }: Children) {
+export default function Layout({ children }: Children) {
     return (
         <div className="bg-[#FAFAFA]">
             <ContainerPrimary className="min-h-screen p-0">
