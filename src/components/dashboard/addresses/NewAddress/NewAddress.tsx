@@ -10,9 +10,9 @@ interface NewAddressProps {
 
 const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
     const [selectedLocation, setSelectedLocation] = useState<boolean>(false)
-    const [location, setLocation] = useState<Location & { address: string }>(
-        null
-    )
+    const [location, setLocation] = useState<
+        (Location & { address: string }) | null
+    >(null)
 
     useEffect(() => {
         if (address?.location) setLocation(address.location)
@@ -33,14 +33,14 @@ const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
         return (
             <NewAddressForm
                 postalAddress={location?.address}
-                location={location}
+                location={location as Location}
                 onClose={handleClose}
                 address={address}
             />
         )
     return (
         <SelectLocation
-            location={location}
+            location={location as Location | undefined}
             onSelectLocation={(location) => handleSelectLocation(location)}
         />
     )

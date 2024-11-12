@@ -15,7 +15,9 @@ export default function ButtonModal({
         <button
             type="button"
             onClick={(e) => {
-                addHashToUrl(activeModal)
+                if (activeModal) {
+                    addHashToUrl(activeModal)
+                }
             }}
             {...rest}
         />

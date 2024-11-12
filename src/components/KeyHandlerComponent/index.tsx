@@ -8,10 +8,9 @@ export type KeyHandlerComponent = {
 }
 
 const KeyHandlerComponent = ({ down, enter, esc, up }: KeyHandlerComponent) => {
-    const intervalRef = useRef(null)
-
+    const intervalRef = useRef<any>(null)
     useEffect(() => {
-        const handleKeyDown = (event) => {
+        const handleKeyDown = (event: KeyboardEvent) => {
             if (intervalRef.current) return
 
             getAction(event.key)
@@ -36,7 +35,7 @@ const KeyHandlerComponent = ({ down, enter, esc, up }: KeyHandlerComponent) => {
         }
     }, [up, down, enter, esc])
 
-    const getAction = (key) => {
+    const getAction = (key: string) => {
         switch (key) {
             case 'ArrowUp':
                 up && up()

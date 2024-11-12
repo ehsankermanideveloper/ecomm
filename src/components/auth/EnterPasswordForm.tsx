@@ -34,7 +34,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>
         mutate({
-            emailOrPhoneNumber: param('emailOrPhoneNumber'),
+            emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
             password: data.password,
         })
 

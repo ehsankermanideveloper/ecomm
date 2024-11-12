@@ -16,7 +16,7 @@ export function UploadImage({
 }: UploadImage) {
     const id = label.split(' ').join('-').toLocaleLowerCase()
 
-    const inputRef = useRef(null)
+    const inputRef = useRef<HTMLInputElement | null>(null)
 
     const [images, setImages] = useState<FileType[]>([])
 

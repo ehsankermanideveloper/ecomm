@@ -54,14 +54,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         mutate({
             code: data.code,
-            emailOrPhoneNumber: param('emailOrPhoneNumber'),
-            type,
+            emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
+            type: type ?? '',
         })
     }
-
     useEffect(() => {
-        setValue('code', otp)
-        clearErrors('code')
+        if (otp) {
+            setValue('code', otp)
+            clearErrors('code')
+        }
     }, [otp])
 
     useEffect(() => {
@@ -127,7 +128,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                     Type your 6 digit security code
                 </label>
                 <OtpInput
-                    value={otp}
+                    value={otp ?? ''}
                     onChange={setOtp}
                     shouldAutoFocus
                     numInputs={6}

@@ -27,14 +27,14 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
     })
 
     useEffect(() => {
-        if (userData) {
+        if (userData && userData.idNumber) {
             setValue('idNumber', userData.idNumber)
         }
     }, [userData])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         updateUserData(data)
-        handleClose()
+        handleClose?.()
     }
 
     return (
@@ -50,7 +50,12 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
                 label="ID Number"
                 error={errors?.idNumber?.message}
             />
-            <Button disabled={watch('idNumber')===userData?.idNumber} type="submit" variant="default" className="rounded-xl">
+            <Button
+                disabled={watch('idNumber') === userData?.idNumber}
+                type="submit"
+                variant="default"
+                className="rounded-xl"
+            >
                 Verify ID Number
             </Button>
         </form>

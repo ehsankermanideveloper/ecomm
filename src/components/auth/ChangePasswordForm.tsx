@@ -33,7 +33,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
         mutationFn: changePassword,
     })
 
-    const decoded = jwtDecode<{ exp: number }>(token)
+    const decoded = jwtDecode<{ exp: number }>(token ?? '')
     const [timeLeft, setTimeLeft] = useState<number>(
         decoded.exp - Math.floor(Date.now() / 1000)
     )
@@ -54,10 +54,12 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     }, [timeLeft, router])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        mutate({
-            password: data.password,
-            token,
-        })
+        if (token) {
+            mutate({
+                password: data.password,
+                token,
+            })
+        }
     }
 
     useEffect(() => {

@@ -17,10 +17,7 @@ import { getLocale } from 'next-intl/server'
 import Header from '@/components/headers/header'
 import ContainerPrimary from '@/components/containers/primary'
 
-export default function Category(props) {
-    const { params } = props
-    const locale = getLocale()
-
+export default function Category() {
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
         { title: 'Sub page', url: '/product/saving-3/kkkk' },

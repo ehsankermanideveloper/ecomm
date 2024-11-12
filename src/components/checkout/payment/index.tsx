@@ -25,7 +25,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         await placeOrderAPI().then(async (placeOrderData) => {
@@ -51,10 +51,10 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
-                <PageTitle title="Payment Method" backUrl='/checkout/address' />
+                <PageTitle title="Payment Method" backUrl="/checkout/address" />
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
-                    selectedPaymentMethodId={cart?.paymentMethodId}
+                    selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}
                     onSelect={(paymentMethodId) =>
                         partialAddInfo({ paymentMethodId })
                     }

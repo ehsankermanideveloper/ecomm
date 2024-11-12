@@ -48,7 +48,7 @@ export default function ReviewWaitingCard() {
                         Rate it!
                         <Rating
                             setCount={setRating}
-                            count={rating}
+                            count={rating ?? 0}
                             range={5}
                             size="1.5rem"
                         />

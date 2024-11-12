@@ -1,11 +1,16 @@
+'use client'
+
 import ListsDashboard from '@/components/dashboard/lists/dashboard'
 import OrderDashboard from '@/components/dashboard/order/dashboard'
 // import EcommPlusLink from '@/components/dashboard/sidebar/ecommPlusLink'
 import SidebarMenu from '@/components/dashboard/sidebar/menu'
 import UserInfo from '@/components/dashboard/sidebar/userInfo'
+import useUserData from '@/queries/auth/useUserData'
 // import dynamic from 'next/dynamic'
 
 export default function Dashboard() {
+    const { userData } = useUserData()
+    const user = userData?.data?.result?.user
     // const OrderDashboard = dynamic(() => import('@/components/dashboard/order/dashboard'), {
     //     ssr: false, // Disable server-side rendering for the component
     //   });
@@ -29,7 +34,7 @@ export default function Dashboard() {
     return (
         <div className="flex flex-col gap-3 lg:gap-6">
             <div className="flex flex-col gap-3 bg-white p-6 lg:hidden">
-                <UserInfo />
+                <UserInfo user={user} />
                 {/* <EcommPlusLink /> */}
             </div>
 
@@ -40,7 +45,7 @@ export default function Dashboard() {
             </div>
 
             <div className="lg:hidden">
-                <SidebarMenu />
+                <SidebarMenu userData={userData?.data?.result} />
             </div>
         </div>
     )

@@ -40,7 +40,7 @@ export default function ReviewCommentCard({
             <div className="flex gap-5">
                 <div>
                     <Image
-                        src={product?.galleries?.[0]?.file?.link}
+                        src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         className="aspect-auto w-40"
                         width={160}
@@ -89,9 +89,10 @@ export default function ReviewCommentCard({
                     ))}
                 </ul>
             </div>
-
             <p className="text-sm text-grayscale-300">
-                {format(createdAt, 'dd MMM - yyyy')}
+                {createdAt
+                    ? format(new Date(createdAt), 'dd MMM - yyyy')
+                    : 'تاریخ نامعلوم'}
             </p>
         </div>
     )

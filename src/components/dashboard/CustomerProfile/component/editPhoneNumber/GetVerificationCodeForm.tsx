@@ -49,19 +49,20 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         mutate({
             code: data.code,
-            emailOrPhoneNumber: param('PhoneNumber'),
+            emailOrPhoneNumber: param('PhoneNumber') || '',
         })
     }
-
     useEffect(() => {
-        setValue('code', otp)
-        clearErrors('code')
+        if (otp) {
+            setValue('code', otp)
+            clearErrors('code')
+        }
     }, [otp])
 
     useEffect(() => {
         if (isSuccess && data?.success) {
             refetchUserData()
-            handleClose()
+            handleClose?.()
             push('/dashboard/profile')
         } else if (isError && error.message)
             setError('code', { message: error.message, type: 'manual' })
@@ -86,7 +87,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     Type your 6 digit security code
                 </label>
                 <OtpInput
-                    value={otp}
+                    value={otp || ''}
                     onChange={setOtp}
                     shouldAutoFocus
                     numInputs={6}

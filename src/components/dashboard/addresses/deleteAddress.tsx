@@ -3,17 +3,18 @@ import { ResultAddress, useAddresses } from '@/queries/addresses/addresses'
 import type { FC } from 'react'
 
 interface deleteAddressProps {
-    handleClose: () => void
-    address: ResultAddress
+    handleClose?: () => void
+    address?: ResultAddress
 }
 
 const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {
     const { deleteAddress, refetch } = useAddresses()
-
     const handleDelete = async () => {
-        deleteAddress.mutate(address.id)
-        await refetch()
-        handleClose()
+        if (address && handleClose) {
+            deleteAddress.mutate(address.id)
+            await refetch()
+            handleClose()
+        }
     }
 
     return (

@@ -28,7 +28,7 @@ export default function HeaderOrderCard({ ...order }: ResultOrder) {
         icon: StatusIcon,
         color,
         label,
-    } = statusIcons[String(slug)] || {
+    } = statusIcons[String(slug) as keyof typeof statusIcons] || {
         icon: MoreCircle,
         color: '#3570DB',
         label: 'Current Order',

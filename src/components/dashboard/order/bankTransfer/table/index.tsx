@@ -26,7 +26,12 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             header: 'Date & Time',
             cell: (info) => (
                 <span className="text-xs text-grayscale-600">
-                    {format(info?.getValue(), 'dd/MMM/yyyy - hh:mmaa')}
+                    {info?.getValue()
+                        ? format(
+                              new Date(String(info?.getValue())),
+                              'dd/MMM/yyyy - hh:mmaa'
+                          )
+                        : 'N/A'}
                 </span>
             ),
         }),
@@ -88,9 +93,8 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             ),
         }),
     ]
-
     const table = useReactTable({
-        data,
+        data: data || [],
         columns,
         getCoreRowModel: getCoreRowModel(),
     })

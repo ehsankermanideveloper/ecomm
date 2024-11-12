@@ -16,7 +16,7 @@ type Props = {
     favorite?: boolean
     discount?: number
     price?: number
-    formattedPrice?:FormattedPrice
+    formattedPrice?: FormattedPrice
     fromPrice?: number
     toPrice?: number
     reviews?: number
@@ -56,9 +56,13 @@ export default function CardProductSkincare(props: Props) {
                 href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <Image src={image} alt="" className="aspect-square w-full" />
+                <Image
+                    src={image || ''}
+                    alt=""
+                    className="aspect-square w-full"
+                />
 
-                <ColorBullets colors={colors} />
+                <ColorBullets colors={colors || []} />
 
                 {discount && (
                     <div className="absolute bottom-4 end-4">
@@ -74,10 +78,12 @@ export default function CardProductSkincare(props: Props) {
                             NOW {currency}
                             {price}
                         </p>
-                        <PriceOffer
-                             formattedPrice={formattedPrice}
-                            discount={discount}
-                        />
+                        {formattedPrice && (
+                            <PriceOffer
+                                formattedPrice={formattedPrice}
+                                discount={discount}
+                            />
+                        )}
                     </div>
                 )}
 

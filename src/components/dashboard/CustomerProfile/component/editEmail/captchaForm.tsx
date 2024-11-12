@@ -36,7 +36,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
                         { name: 'form', value: FormType.getVerificationCode },
                         {
                             name: 'email',
-                            value: param('email'),
+                            value: param('email') || '',
                         },
                     ])
                 })
@@ -60,8 +60,8 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         sendOTPCode.mutate({
             captchaCode: data.captchaCode,
-            captchaKey: uid,
-            emailOrPhoneNumber: param('email'),
+            captchaKey: uid || '',
+            emailOrPhoneNumber: param('email') || '',
         })
     }
 

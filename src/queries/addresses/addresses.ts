@@ -7,8 +7,8 @@ import { Response } from '../types'
 import { toast } from 'react-toastify'
 
 export type Location = {
-    latitude: number
-    longitude: number
+    latitude?: number | null
+    longitude?: number | null
 }
 
 export type AddressType = {
@@ -170,7 +170,7 @@ const getAddressWithLocationApi = async (
 }
 
 export const useAddresses = () => {
-    const { data:addresses,refetch} = useQuery({
+    const { data: addresses, refetch } = useQuery({
         queryKey: ['AddressList'],
         queryFn: async (): Promise<Response<ResultAddress[]>> => {
             const response = await fetchWithAuth(
@@ -252,6 +252,6 @@ export const useAddresses = () => {
         getAddressWithLocation,
         deleteAddress,
         updateAddress,
-        refetch
+        refetch,
     }
 }

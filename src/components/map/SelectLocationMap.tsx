@@ -32,10 +32,9 @@ const SelectLocationMap: React.FC<Props> = ({
     const [zoom, setZoom] = useState<number>(9)
     const mapContainer = useRef(null)
     const mapRef = useRef(null)
-
     useEffect(() => {
-        onSelectLocation(marker)
-    }, [marker, zoom])
+        if (marker && onSelectLocation) onSelectLocation(marker)
+    }, [marker, zoom, onSelectLocation])
 
     const {
         error: getLocationError,
@@ -52,8 +51,8 @@ const SelectLocationMap: React.FC<Props> = ({
             setZoom(14)
         } else if (!initialViewPort?.latitude && getLocationError === null)
             setMarker({
-                latitude: userLocation.latitude,
-                longitude: userLocation.longitude,
+                latitude: userLocation?.latitude,
+                longitude: userLocation?.longitude,
             })
         else
             setMarker({

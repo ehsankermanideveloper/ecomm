@@ -63,7 +63,7 @@ export default function Card({
                     className="aspect-square w-full"
                 />
 
-                <ColorBullets colors={colors} />
+                <ColorBullets colors={colors || []} />
             </Link>
 
             <div className="flex flex-col gap-2.5 py-4">
@@ -72,11 +72,12 @@ export default function Card({
                         <p className="truncate text-lg font-bold text-[#52C96C] lg:text-2xl">
                             NOW <ShowPrice price={formattedPrice} />
                         </p>
-                        <PriceOffer
-                            formattedPrice={formattedPrice}
-                            
-                            discount={discount}
-                        />
+                        {formattedPrice && (
+                            <PriceOffer
+                                formattedPrice={formattedPrice}
+                                discount={discount}
+                            />
+                        )}
                     </div>
                 )}
 

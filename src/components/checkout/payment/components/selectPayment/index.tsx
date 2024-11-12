@@ -20,7 +20,9 @@ const SelectPayment: FC<SelectPaymentProps> = ({
             value={selectedPaymentMethodId}
             className="flex flex-col justify-start gap-3"
             onValueChange={(e) => {
-                onSelect(e)
+                if (onSelect) {
+                    onSelect(e)
+                }
             }}
         >
             {availablePaymentMethods.map((payment) => (

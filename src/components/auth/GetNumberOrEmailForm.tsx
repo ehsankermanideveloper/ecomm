@@ -44,7 +44,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     }
 
     useEffect(() => {
-        if (isSuccess && data.success) {
+        if (isSuccess && data.success && data.result) {
             data.result.available === false
                 ? setParam([
                       { name: 'form', value: FormType.captchaCode },
@@ -86,7 +86,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    defaultValue={emailOrPhoneNumber}
+                    defaultValue={emailOrPhoneNumber || ''}
                     placeholder="test@gmail.com"
                     label="Email or Phone number"
                     autoFocus

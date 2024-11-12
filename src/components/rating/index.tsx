@@ -20,6 +20,7 @@ export default function Rating({
                 <button
                     key={index}
                     type="button"
+                    title={`Rate ${index + 1}`}
                     onClick={() => {
                         setCount(index + 1)
                     }}

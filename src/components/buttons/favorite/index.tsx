@@ -56,7 +56,10 @@ export default function ButtonFavorite({
 
     const deleteFav = useMutation({
         mutationKey: ['delete-favorite', productInstanceId],
-        mutationFn: () => deleteFavorite(productInstanceId),
+        mutationFn: () =>
+            productInstanceId
+                ? deleteFavorite(productInstanceId)
+                : Promise.resolve(),
         onSuccess: () => handleMutationSuccess(false),
     })
 

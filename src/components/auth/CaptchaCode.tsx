@@ -39,7 +39,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                         { name: 'form', value: FormType.getVerificationCode },
                         {
                             name: 'emailOrPhoneNumber',
-                            value: param('emailOrPhoneNumber'),
+                            value: param('emailOrPhoneNumber') || '',
                         },
                     ])
                 })
@@ -63,8 +63,8 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         sendOTPCode.mutate({
             captchaCode: data.captchaCode,
-            captchaKey: uid,
-            emailOrPhoneNumber: param('emailOrPhoneNumber'),
+            captchaKey: uid || '',
+            emailOrPhoneNumber: param('emailOrPhoneNumber') || '',
         })
     }
 
@@ -97,9 +97,8 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                 Verify
             </Button>
 
-
             <span
-                className="flex cursor-pointer mt-14 mx-auto flex-row justify-center gap-1 text-primary-600 underline"
+                className="mx-auto mt-14 flex cursor-pointer flex-row justify-center gap-1 text-primary-600 underline"
                 onClick={() => {
                     setParam([{ name: 'form', value: FormType.getUserName }])
                 }}

@@ -21,13 +21,13 @@ export default function CardProduct({
         <div className="flex w-full flex-1 flex-col gap-3">
             <div className="relative max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
-                    src={image}
+                    src={image || ''}
                     alt=""
                     width={360}
                     height={360}
                     className="aspect-square w-full"
                 />
-                <ColorBullets {...{ colors }} />
+                <ColorBullets colors={colors || []} />
             </div>
             <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
                 {price?.fixed ? (
@@ -54,13 +54,15 @@ export default function CardProduct({
                     </div>
                 )}
             </div>
-
             <p className="font-medium text-[#666465] lg:text-lg">
-                <TruncateText text={title} maxLength={50} />
+                <TruncateText text={title || ''} maxLength={50} />
             </p>
 
             <div className="mt-auto">
-                <ReviewCount number={review?.count} rate={review?.avg} />
+                <ReviewCount
+                    number={review?.count ?? 0}
+                    rate={review?.avg ?? 0}
+                />
 
                 <div className="mt-2 flex items-center gap-5">
                     {/* <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">

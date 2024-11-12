@@ -55,7 +55,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 })
 
 export default function OrderDetails() {
-    const createTicketRef = useRef(null)
+    const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
     const { slug, code } = useParams()
 
@@ -109,7 +109,7 @@ export default function OrderDetails() {
         },
     })
 
-    const handleCreateTicket = (e) => {
+    const handleCreateTicket = () => {
         if (createTicketRef.current) {
             createTicketRef.current.click()
         }
@@ -140,10 +140,14 @@ export default function OrderDetails() {
                                 </button>
                             }
                             modalName=""
-                            component={BankPaymentConfirmation}
+                            component={(props) => (
+                                <BankPaymentConfirmation
+                                    {...props}
+                                    orderCode={code as string}
+                                />
+                            )}
                             className="max-w-lg p-0 lg:h-[90vh]"
                             componentProps={{
-                                orderCode: code as string,
                                 className: 'h-[90vh] max-w-lg border-none',
                                 maxHeightForm: '57vh',
                             }}
@@ -300,7 +304,8 @@ export default function OrderDetails() {
                     />
                     {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                         <div className="mt-10 flex items-center gap-6">
-                            {status?.type >= OrderStatusTypeEnum.DELIVERED &&
+                            {status?.type &&
+                                status.type >= OrderStatusTypeEnum.DELIVERED &&
                                 !repurchase && (
                                     <button
                                         type="button"
@@ -341,10 +346,9 @@ export default function OrderDetails() {
                     Bank Transfer Details
                 </p>
                 <div className="mt-5 overflow-hidden rounded-2xl border">
-                    {bankTransferData?.result.length > 0 ? (
-                        <BankTransferTable
-                            data={bankTransferData?.result ?? []}
-                        />
+                    {bankTransferData?.result &&
+                    bankTransferData?.result?.length > 0 ? (
+                        <BankTransferTable data={bankTransferData.result} />
                     ) : (
                         'Not found Record.'
                     )}
@@ -354,24 +358,25 @@ export default function OrderDetails() {
             {/* buttons */}
             {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                 <div className="flex items-center gap-6">
-                    {status?.type < OrderStatusTypeEnum.SHIPPED && (
-                        <button
-                            type="button"
-                            className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
-                            style={{
-                                boxShadow: `0px 1px 2px 0px #1018280D`,
-                            }}
-                            onClick={handleCancel}
-                        >
-                            Cancel Order
-                        </button>
-                    )}
+                    {status?.type &&
+                        status?.type < OrderStatusTypeEnum.SHIPPED && (
+                            <button
+                                type="button"
+                                className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
+                                style={{
+                                    boxShadow: `0px 1px 2px 0px #1018280D`,
+                                }}
+                                onClick={handleCancel}
+                            >
+                                Cancel Order
+                            </button>
+                        )}
                 </div>
             )}
 
             <Modal
                 modalName="returnOrderModal"
-                component={<ModalOrderReturn id={result?.id} />}
+                component={<ModalOrderReturn id={result?.id || ''} />}
                 className="lg:max-w-xl"
             />
             {orderHistory?.result && (

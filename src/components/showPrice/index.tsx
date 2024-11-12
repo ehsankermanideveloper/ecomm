@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
 type ShowPriceType = {
-    price: FormattedPrice
+    price?: FormattedPrice
     className?: string
 }
 
@@ -27,5 +27,5 @@ export default function ShowPrice({ price, className }: ShowPriceType) {
                 {price?.max?.value}
             </div>
         )
-    return <p className="text-red-500 text-xs">not find Price Value</p>
+    return <p className="text-xs text-red-500">not find Price Value</p>
 }

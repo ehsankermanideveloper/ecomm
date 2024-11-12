@@ -27,6 +27,7 @@ import ProgressbarProductRating from '@/components/progress/product-rating'
 import React from 'react'
 import Modal2 from '@/components/modals/modal2'
 import ModalWriteReview from '@/components/modals/writeReview'
+import useReviews from '@/queries/reviews/useReviews'
 
 const data = Array.from({ length: 9 })
 
@@ -271,9 +272,8 @@ export default function ProductReviews() {
                         </section>
                     </div>
                 </div>
-
                 <div className="mt-5 columns-1 gap-5 space-y-5 lg:columns-3">
-                    {dataAllReviews?.result?.map((item, index) => (
+                    {dataAllReviews?.result?.map((item: any, index: number) => (
                         <CardProductReview
                             key={`product-all-review-${index}`}
                             {...item}

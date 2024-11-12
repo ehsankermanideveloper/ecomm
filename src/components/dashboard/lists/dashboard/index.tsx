@@ -29,7 +29,14 @@ export default function ListsDashboard() {
 
             <div className="relative mt-7 grid grid-cols-3 gap-x-5 gap-y-8">
                 {result?.map(
-                    ({ product, productInstance, id }, index) =>
+                    (
+                        {
+                            product,
+                            productInstance,
+                            id,
+                        }: { product: any; productInstance: any; id: string },
+                        index: number
+                    ) =>
                         index < 3 && (
                             <MyListCard
                                 {...{ product, productInstance, id }}

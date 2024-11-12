@@ -33,11 +33,11 @@ export default function OrderItemOnList({
 
     const [checked, setChecked] = useState(false)
 
-    const colors = productInstance?.fieldsValue.filter(
+    const colors = productInstance?.fieldsValue?.filter(
         (v) => v.type === 'color'
     )[0]
 
-    const handleCheckbox = (e: any) => {
+    const handleCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.currentTarget.checked) {
             setReturnList([
                 ...returnList,
@@ -60,7 +60,7 @@ export default function OrderItemOnList({
                 )}
                 <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
                     <Image
-                        src={product?.galleries[0]?.file?.link}
+                        src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}
                         height={200}

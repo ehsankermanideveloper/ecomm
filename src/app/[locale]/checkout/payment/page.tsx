@@ -14,7 +14,7 @@ export default function Payment() {
                 urlLink={`/checkout/address`}
                 title="Payment Method"
             />
-            <PaymentPage className="w-full" cart={cart} />
+            <PaymentPage className="w-full" cart={cart || {}} />
         </ContainerPrimary>
     )
 }

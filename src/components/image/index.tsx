@@ -24,9 +24,9 @@ export default function ({ src, alt, width, height, ...props }: ImageProps) {
         <Image
             src={src}
             alt={alt}
-            width={width}
-            height={height}
-            placeholder={`data:image/svg+xml;base64,${toBase64(shimmer(width, height))}`}
+            width={width ?? '100'}
+            height={height ?? '100'}
+            placeholder={`data:image/svg+xml;base64,${toBase64(shimmer(width ?? '100', height ?? '100'))}`}
             {...props}
         />
     )

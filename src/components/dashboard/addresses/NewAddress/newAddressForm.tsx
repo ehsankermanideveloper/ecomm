@@ -73,12 +73,12 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         if (address?.id) updateAddress.mutate({ data, id: address?.id })
         else partialAddInfo({ address: data })
         await refetch()
-        onClose()
+        onClose?.()
     }
     useEffect(() => {
         if (useMyName) {
-            setValue('name', firstName + ' ' + lastName)
-            setValue('phone', phone)
+            setValue('name', `${firstName} ${lastName}`)
+            setValue('phone', phone || '')
         } else {
             setValue('name', '')
             setValue('phone', '')

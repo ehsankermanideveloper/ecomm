@@ -2,7 +2,7 @@ import BasicTable from '@/components/table/basic'
 import { cn } from '@/lib/utils'
 import { OrderTrackingType } from '@/queries/order/getOrderHistory'
 
-import { createColumnHelper } from '@tanstack/react-table'
+import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
 import { format } from 'date-fns'
 import type { FC } from 'react'
 
@@ -22,9 +22,11 @@ const TrackingHistory: FC<TrackingHistoryProps> = ({ data, className }) => {
                 format(new Date(info?.getValue()), 'dd / MMM / yyyy'),
         }),
         columnHelper.accessor('title', {
+            header: 'Title',
             cell: (info) => info?.getValue(),
         }),
         columnHelper.accessor('description', {
+            header: 'Description',
             cell: (info) => info?.getValue()?.content,
         }),
     ]
@@ -34,10 +36,10 @@ const TrackingHistory: FC<TrackingHistoryProps> = ({ data, className }) => {
             <p className="text-lg font-semibold text-black">Order History:</p>
             {data && (
                 <BasicTable
-                    columns={columns}
-                    data={data ?? []}
+                    columns={columns as ColumnDef<OrderTrackingType>[]}
+                    data={data}
                     currentPage={1}
-                    itemsPerPage={data?.length}
+                    itemsPerPage={data.length}
                     onPageChange={() => {}}
                     totalItems={data?.length}
                 />

@@ -26,22 +26,22 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
-            firstName: userData?.firstName,
-            lastName: userData?.lastName,
+            firstName: userData?.firstName ?? '',
+            lastName: userData?.lastName ?? '',
         },
     })
 
     useEffect(() => {
         if (userData) {
-            setValue('firstName', userData.firstName)
-            setValue('lastName', userData.lastName)
+            setValue('firstName', userData.firstName ?? '')
+            setValue('lastName', userData.lastName ?? '')
         }
     }, [userData])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         updateUserData(data)
         refetch()
-        handleClose()
+        handleClose?.()
     }
 
     return (

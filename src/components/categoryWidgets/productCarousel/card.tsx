@@ -15,7 +15,7 @@ export type CardProps = {
     currency?: string
     shipping?: string
     price?: number
-    formattedPrice?:FormattedPrice
+    formattedPrice?: FormattedPrice
     colors?: string[]
     rates?: number
     reviews?: number
@@ -40,7 +40,7 @@ export default function Card({
     reviews,
     toPrice,
     locale,
-    formattedPrice
+    formattedPrice,
 }: CardProps) {
     return (
         <div className="relative">
@@ -50,9 +50,15 @@ export default function Card({
                 href={`/${locale}/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <Image width={200} height={200} src={image} alt="" className="aspect-square w-full" />
+                <Image
+                    width={200}
+                    height={200}
+                    src={image}
+                    alt=""
+                    className="aspect-square w-full"
+                />
 
-                <ColorBullets colors={colors} />
+                <ColorBullets colors={colors || []} />
             </Link>
 
             <div className="flex flex-col gap-2.5 py-4">
@@ -63,8 +69,8 @@ export default function Card({
                             {price}
                         </p>
                         <PriceOffer
-                            formattedPrice={formattedPrice}
-                            discount={discount}
+                            formattedPrice={formattedPrice!}
+                            discount={discount!}
                         />
                     </div>
                 )}

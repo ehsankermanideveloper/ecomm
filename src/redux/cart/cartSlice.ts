@@ -13,7 +13,7 @@ export interface CartItem {
         slug: string
         uniqueSlug: string
         amount: number
-        formattedPrice:FormattedPrice
+        formattedPrice: FormattedPrice
         price: number
         store: {
             id: string
@@ -123,18 +123,18 @@ export type AvailablePaymentMethod = {
 }
 
 export interface CartData {
-    id: string
-    status: number
-    userId: string
-    invoiceId: null | string
-    shipmentMethodId: null | string
-    address: null | AddressCart
-    paymentMethodId: null | string
-    scheduleDate: null | string
-    cartItems: CartItem[]
-    summary: CartSummary
-    availableShipmentMethods: AvailableShipmentMethod[]
-    availablePaymentMethods: AvailablePaymentMethod[]
+    id?: string
+    status?: number
+    userId?: string
+    invoiceId?: null | string
+    shipmentMethodId?: null | string
+    address?: null | AddressCart
+    paymentMethodId?: null | string
+    scheduleDate?: null | string
+    cartItems?: CartItem[]
+    summary?: CartSummary
+    availableShipmentMethods?: AvailableShipmentMethod[]
+    availablePaymentMethods?: AvailablePaymentMethod[]
 }
 
 // Define the structure of the response from the API
@@ -153,16 +153,8 @@ interface CartState {
 // Initial state
 const initialState: CartState = {
     cart: {
-        id: null,
         availableShipmentMethods: [],
         availablePaymentMethods: [],
-        status: null,
-        userId: null,
-        invoiceId: null,
-        shipmentMethodId: null,
-        address: null,
-        paymentMethodId: null,
-        scheduleDate: null,
         cartItems: [],
         summary: {
             subTotal: {

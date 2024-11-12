@@ -2,21 +2,29 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from 'usehooks-ts'
 
-const VideoPlayer = ({ src, poster, activeSlide }) => {
-    const videoRef = useRef(null)
+const VideoPlayer: React.FC<{
+    src: string
+    poster?: string
+    activeSlide: boolean
+}> = ({ src, poster, activeSlide }) => {
+    const videoRef = useRef<HTMLVideoElement | null>(null)
     const [play, setPlay] = useState(false)
 
     const screen = useMediaQuery(`(min-width: 1024px)`)
 
     const handlePlay = () => {
-        setPlay(true)
-        videoRef.current.loop = true
-        videoRef.current.play()
+        if (videoRef.current) {
+            setPlay(true)
+            videoRef.current.loop = true
+            videoRef.current.play()
+        }
     }
 
     const handlePause = () => {
-        setPlay(false)
-        videoRef.current.pause()
+        if (videoRef.current) {
+            setPlay(false)
+            videoRef.current.pause()
+        }
     }
 
     useEffect(() => {

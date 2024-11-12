@@ -33,11 +33,11 @@ export default function CardOrderItemOnDetails({
 
     const [checked, setChecked] = useState(false)
 
-    const colors = productInstance?.fieldsValue.filter(
+    const colors = productInstance?.fieldsValue?.filter(
         (v) => v.type === 'color'
     )[0]
 
-    const handleCheckbox = (e: any) => {
+    const handleCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.currentTarget.checked) {
             setReturnList([
                 ...returnList,
@@ -60,7 +60,7 @@ export default function CardOrderItemOnDetails({
                 )}
                 <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
                     <Image
-                        src={product?.galleries[0]?.file?.link}
+                        src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}
                         height={200}
@@ -97,9 +97,11 @@ export default function CardOrderItemOnDetails({
                             </div>
                         </div>
                         <span className="flex flex-row items-end text-lg font-bold">
-                            <ShowPrice
-                                price={productInstance?.formattedPrice}
-                            />
+                            {productInstance?.formattedPrice && (
+                                <ShowPrice
+                                    price={productInstance.formattedPrice}
+                                />
+                            )}
                         </span>
                     </div>
                 </div>

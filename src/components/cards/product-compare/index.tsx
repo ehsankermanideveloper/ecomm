@@ -37,7 +37,7 @@ export default function CardProductCompare(props: CardProductCompare) {
                     className="aspect-square w-full"
                 />
 
-                <ColorBullets colors={colors} />
+                <ColorBullets colors={colors || []} />
             </Link>
             <div className="flex flex-col gap-2.5 py-4">
                 {discount && (
@@ -46,10 +46,12 @@ export default function CardProductCompare(props: CardProductCompare) {
                             NOW {formattedPrice?.fixed?.currency?.symbol}
                             {formattedPrice?.fixed?.value}
                         </p>
-                        <PriceOffer
-                            formattedPrice={formattedPrice}
-                            discount={discount}
-                        />
+                        {formattedPrice && (
+                            <PriceOffer
+                                formattedPrice={formattedPrice}
+                                discount={discount}
+                            />
+                        )}
                     </div>
                 )}
 

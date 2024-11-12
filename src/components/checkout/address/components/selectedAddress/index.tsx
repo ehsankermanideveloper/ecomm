@@ -6,7 +6,7 @@ import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 import ChooseAnAddress from '../ChooseAnAddress'
 import NewAddress from '../../../../dashboard/addresses/NewAddress/NewAddress'
-import { useAddresses } from '@/queries/addresses/addresses'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 
 interface SelectedAddressProps {}
 
@@ -14,6 +14,8 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const cartData = useSelector(selectCart)
     const { addresses } = useAddresses()
     const cart = cartData?.cart
+    const addressComponent = () =>
+        addresses?.result ? ChooseAnAddress : NewAddress
 
     return (
         <section className="flex flex-col items-start justify-start gap-1">
@@ -62,11 +64,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             </svg>
                         </Button>
                     }
-                    component={
-                        addresses?.result?.length > 0
-                            ? ChooseAnAddress
-                            : NewAddress
-                    }
+                    component={addresses?.result ? ChooseAnAddress : NewAddress}
                 />
 
                 <Modal2

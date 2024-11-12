@@ -22,15 +22,15 @@ interface ShowAddressProps {
 }
 
 const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
-    const editAddressRef = useRef(null)
-    const deleteAddressRef = useRef(null)
+    const editAddressRef = useRef<HTMLButtonElement | null>(null)
+    const deleteAddressRef = useRef<HTMLButtonElement | null>(null)
 
-    const handleEditAddress = (e) => {
+    const handleEditAddress = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (editAddressRef?.current) {
             editAddressRef.current.click()
         }
     }
-    const handleDeleteAddress = (e) => {
+    const handleDeleteAddress = (e: React.MouseEvent<HTMLButtonElement>) => {
         if (deleteAddressRef?.current) {
             deleteAddressRef.current.click()
         }
@@ -124,7 +124,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         </div>
                     </div>
                 }
-                component={DeleteAddress}
+                component={() => <DeleteAddress address={address} />}
                 className="max-h-fit max-w-lg lg:top-[50%]"
             />
             <section className="my-4 flex flex-row items-center justify-between">

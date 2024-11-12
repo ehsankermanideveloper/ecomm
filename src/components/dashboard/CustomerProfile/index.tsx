@@ -42,7 +42,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Phone Number"
-                    value={userData?.phone}
+                    value={userData?.phone ?? ''}
                     status={userData?.verifiedPhone}
                     editForm={EditPhoneNumber}
                     modalName={
@@ -54,7 +54,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Email"
-                    value={userData?.email}
+                    value={userData?.email ?? ''}
                     status={userData?.verifiedEmail}
                     editForm={EditEmail}
                     modalName={
@@ -83,7 +83,11 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label="Your Birthday"
-                    value={format(userData?.birthDate, 'yyyy,MMM,dd')}
+                    value={
+                        userData?.birthDate
+                            ? format(userData?.birthDate, 'yyyy,MMM,dd')
+                            : ''
+                    }
                     editForm={EditBirthDateForm}
                     modalName={
                         <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">

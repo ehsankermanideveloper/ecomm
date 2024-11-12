@@ -15,7 +15,7 @@ export default function CarouselProductCompareMobile() {
     const [activeSlide, setActiveSlide] = useState<number>(0)
     const [more, setMore] = useState(0)
 
-    const displayFeature = useRef(null)
+    const displayFeature = useRef<HTMLDivElement | null>(null)
 
     return (
         <div>
@@ -53,7 +53,12 @@ export default function CarouselProductCompareMobile() {
                                     </div>
 
                                     <div>
-                                        <Image width={100} height={100} alt='' src="/images/product/phone-2.png" />
+                                        <Image
+                                            width={100}
+                                            height={100}
+                                            alt=""
+                                            src="/images/product/phone-2.png"
+                                        />
                                     </div>
 
                                     <div className="flex flex-col items-start gap-3 self-start">
@@ -92,9 +97,16 @@ export default function CarouselProductCompareMobile() {
                                             ))}
                                         </div>
                                         <Price
-                                          
-                                          formattedPrice={{fixed:{currency:{symbol:'$',name:''},value:36}}}
-                                          discount={35}
+                                            formattedPrice={{
+                                                fixed: {
+                                                    currency: {
+                                                        symbol: '$',
+                                                        name: '',
+                                                    },
+                                                    value: 36,
+                                                },
+                                            }}
+                                            discount={35}
                                             className="flex-wrap gap-0 text-lg text-[#424242]"
                                         />
                                     </div>
@@ -148,7 +160,10 @@ export default function CarouselProductCompareMobile() {
                                 className={cn('overflow-hidden duration-300')}
                                 style={{
                                     maxHeight: more
-                                        ? displayFeature.current.clientHeight
+                                        ? Number(
+                                              displayFeature.current
+                                                  ?.clientHeight
+                                          )
                                         : 0,
                                 }}
                             >

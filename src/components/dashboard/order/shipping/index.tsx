@@ -5,9 +5,9 @@ import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import React, { useEffect, useState } from 'react'
 
-type Props = { status: ResultOrder['status'],cart:ResultOrder['cart'] }
+type Props = { status: ResultOrder['status']; cart: ResultOrder['cart'] }
 
-export default function CardOrderShipping({ status,cart }: Props) {
+export default function CardOrderShipping({ status, cart }: Props) {
     const [color, setColor] = useState<string>()
     const [statusName, setStatusName] = useState<string>()
     const [nextStep, setNextStep] = useState<string>()
@@ -60,7 +60,7 @@ export default function CardOrderShipping({ status,cart }: Props) {
     }
 
     useEffect(() => {
-        const statusInfo = statusMap[status?.type] || {
+        const statusInfo = statusMap[status?.type!] || {
             color: '#888888',
             name: 'Unknown Status',
             next: '',
@@ -73,8 +73,8 @@ export default function CardOrderShipping({ status,cart }: Props) {
     }, [status])
 
     return (
-        <div className="mt-5 grid grid-cols-12 w-full items-start justify-between">
-            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6 ">
+        <div className="mt-5 grid w-full grid-cols-12 items-start justify-between">
+            <div className="col-span-12 flex flex-col gap-1 lg:col-span-6">
                 <div className="flex flex-row items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>Shipping: </span>
@@ -83,7 +83,7 @@ export default function CardOrderShipping({ status,cart }: Props) {
                     </span>
                 </div>
 
-                <div className="text-[#888888] flex flex-row items-start">
+                <div className="flex flex-row items-start text-[#888888]">
                     Deliver in:
                     {status?.createAt && (
                         <span className="ms-1 text-[#252525]">

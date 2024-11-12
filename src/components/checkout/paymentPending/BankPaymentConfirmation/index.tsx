@@ -52,7 +52,7 @@ export default function BankPaymentConfirmation({
     handleClose,
 }: Props) {
     const queryClient = useQueryClient()
-    const [filesID, setFilesID] = useState<FileType[]>()
+    const [filesID, setFilesID] = useState<FileType[]>([])
     const [errorFile, setErrorFile] = useState<string | undefined>()
     const [isSubmit, setIsSubmit] = useState(false)
 
@@ -113,7 +113,7 @@ export default function BankPaymentConfirmation({
                             amount: '',
                             note: '',
                         })
-                        setFilesID(undefined)
+                        setFilesID([])
                         toast.success(res?.snackbar?.message)
                         handleClose()
                         queryClient.refetchQueries({

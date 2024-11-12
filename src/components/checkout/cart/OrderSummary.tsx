@@ -24,8 +24,12 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
-    const { discount, shipmentAndHandling, subTotal, total, vat, vatPercent } =
-        cart?.summary
+    const discount = cart?.summary?.discount
+    const shipmentAndHandling = cart?.summary?.shipmentAndHandling
+    const subTotal = cart?.summary?.subTotal
+    const total = cart?.summary?.total
+    const vat = cart?.summary?.vat
+    const vatPercent = cart?.summary?.vatPercent
 
     const Field = ({
         name,
@@ -115,9 +119,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         value={<ShowPrice price={shipmentAndHandling} />}
                     />
 
-                    <Total
-                        value={<ShowPrice price={total} />}
-                    />
+                    <Total value={<ShowPrice price={total} />} />
                 </section>
 
                 <ActionButton className="mb-4 hidden lg:inline-block" />

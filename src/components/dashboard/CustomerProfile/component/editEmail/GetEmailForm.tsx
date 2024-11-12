@@ -34,8 +34,8 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const { setParam } = useQueryParams()
 
     useEffect(() => {
-        if (userData) {
-            setValue('email', userData?.email)
+        if (userData && userData.email) {
+            setValue('email', userData.email)
         }
     }, [userData])
 
@@ -54,8 +54,8 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }
 
     useEffect(() => {
-        if (isSuccess && data.success) {
-            data.result.available === false
+        if (isSuccess && data?.success) {
+            data?.result?.available === false
                 ? setParam([
                       { name: 'form', value: FormType.captchaCode },
                       {

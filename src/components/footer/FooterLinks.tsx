@@ -44,11 +44,20 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             {helpUs('title')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {helpUs.raw('items')?.map((item, index) => (
-                                <li key={`upHelp-item-${index}`}>
-                                    <Link href={item?.link}>{item?.name}</Link>
-                                </li>
-                            ))}
+                            {helpUs
+                                .raw('items')
+                                ?.map(
+                                    (
+                                        item: { link: string; name: string },
+                                        index: number
+                                    ) => (
+                                        <li key={`upHelp-item-${index}`}>
+                                            <Link href={item.link}>
+                                                {item.name}
+                                            </Link>
+                                        </li>
+                                    )
+                                )}
                         </ul>
                     </div>
 
@@ -57,11 +66,20 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             {gettingUs('title')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {gettingUs.raw('items')?.map((item, index) => (
-                                <li key={`gettingUs-item-${index}`}>
-                                    <Link href={item?.link}>{item?.name}</Link>
-                                </li>
-                            ))}
+                            {gettingUs
+                                .raw('items')
+                                ?.map(
+                                    (
+                                        item: { link: string; name: string },
+                                        index: number
+                                    ) => (
+                                        <li key={`gettingUs-item-${index}`}>
+                                            <Link href={item.link}>
+                                                {item.name}
+                                            </Link>
+                                        </li>
+                                    )
+                                )}
                         </ul>
                     </div>
 
@@ -70,17 +88,24 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             {socialNetworks('title')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {socialNetworks.raw('items')?.map((item, index) => (
-                                <li key={`social-item-${index}`}>
-                                    <Link
-                                        href={item.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </li>
-                            ))}
+                            {socialNetworks
+                                .raw('items')
+                                ?.map(
+                                    (
+                                        item: { link: string; name: string },
+                                        index: number
+                                    ) => (
+                                        <li key={`social-item-${index}`}>
+                                            <Link
+                                                href={item.link}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                            >
+                                                {item.name}
+                                            </Link>
+                                        </li>
+                                    )
+                                )}
                         </ul>
                     </div>
 

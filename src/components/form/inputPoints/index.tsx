@@ -20,10 +20,9 @@ export function InputPoints({ label, data }: InputPoints) {
     const handleRemove = (index: number) => {
         setPoints(points.filter((_, i) => i != index))
     }
-
     useEffect(() => {
-        if (points.length) data(points)
-    }, [points])
+        if (points.length && data) data(points)
+    }, [points, data])
 
     return (
         <div className="relative">

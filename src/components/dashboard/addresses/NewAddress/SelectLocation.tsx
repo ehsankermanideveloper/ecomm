@@ -50,9 +50,13 @@ const SelectLocation: FC<SelectLocationProps> = ({
             <div className="flex flex-1 flex-col rounded-2xl border p-4">
                 <div className="relative w-full flex-1 overflow-hidden rounded-2xl">
                     <SearchBox className="absolute z-10 mx-6 mt-6" />
-
                     <SelectLocationMap
-                        initialViewPort={{ ...defaultLocation, zoom: 15 }}
+                        initialViewPort={{
+                            ...defaultLocation,
+                            zoom: 15,
+                            latitude: defaultLocation?.latitude || 0,
+                            longitude: defaultLocation?.longitude || 0,
+                        }}
                         onSelectLocation={setLocation}
                     />
                 </div>

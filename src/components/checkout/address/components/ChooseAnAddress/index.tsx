@@ -8,23 +8,22 @@ import { useEffect, useState, type FC } from 'react'
 
 interface ChooseAnAddressProps {
     onSelectAddress?: (addressId: string) => void
-    addresses: AddressType[]
-    handleClose: () => void
+    addresses?: AddressType[]
+    handleClose?: () => void
 }
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
     const { partialAddInfo } = useCartActions()
-    const { addresses:addressList } = useAddresses()
+    const { addresses: addressList } = useAddresses()
     const [selected, setSelected] = useState<string>()
     const addresses = addressList?.result ?? []
 
     const handleSelectAddress = async (addressId: string) => {
         setSelected(addressId)
         await partialAddInfo({ addressId })
-        handleClose()
+        handleClose?.()
     }
 
-  
     return (
         <div className="p-6">
             <RadioGroup

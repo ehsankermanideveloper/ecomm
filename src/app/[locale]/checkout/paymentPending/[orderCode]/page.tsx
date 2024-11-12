@@ -43,7 +43,8 @@ export default function page() {
                             <div
                                 className="pl-5"
                                 dangerouslySetInnerHTML={{
-                                    __html: data?.result?.description?.html,
+                                    __html:
+                                        data?.result?.description?.html || '',
                                 }}
                             />
                         </li>
@@ -92,11 +93,15 @@ export default function page() {
                                 Payment
                             </Button>
                         }
-                        component={BankPaymentConfirmation}
-                        componentProps={{
-                            orderCode: orderCode as string,
-                            maxHeightForm: '40vh',
-                        }}
+                        component={
+                            <BankPaymentConfirmation
+                                {...{
+                                    orderCode: orderCode as string,
+                                    maxHeightForm: '40vh',
+                                    handleClose: () => {},
+                                }}
+                            />
+                        }
                     />
                 </div>
             </div>

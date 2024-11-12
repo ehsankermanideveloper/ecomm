@@ -56,8 +56,8 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
         })
         const birthDate = format(date, 'yyyy-MM-dd')
         updateUserData({ birthDate })
-        handleClose()
-        refetchUserData()
+        handleClose && handleClose()
+        refetchUserData && refetchUserData()
     }
 
     return (
