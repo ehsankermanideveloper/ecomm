@@ -170,7 +170,7 @@ const authSlice = createSlice({
                 (action) => action.type.endsWith('/rejected'),
                 (state, action: PayloadAction<{ message?: string }>) => {
                     state.status = 'failed'
-                    state.error = action.payload.message || 'Operation failed'
+                    state.error = action?.payload?.message || 'Operation failed'
                 }
             )
     },

@@ -25,17 +25,17 @@ export type PartialDataType = {
     shipmentMethodId?: string
     addressId?: string
     address?: {
-        countryId: string
-        cityId: string
-        stateId: string
-        postalAddress: string
-        name: string
-        phone: string
-        location: {
+        countryId?: string
+        cityId?: string
+        stateId?: string
+        postalAddress?: string
+        name?: string
+        phone?: string
+        location?: {
             latitude: number
             longitude: number
         }
-        postalCode: string
+        postalCode?: string
     }
     saveAddress?: true
     scheduleDate?: string
