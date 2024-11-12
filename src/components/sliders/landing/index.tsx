@@ -10,8 +10,10 @@ import data from './data'
 import CarouselPagination from '../../carousels/carousel/Pagination'
 import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
 import { Link } from '@/navigation'
+import { useTranslations } from 'next-intl'
 
 export default function SliderLanding() {
+    const banner = useTranslations('banners')
     return (
         <ContainerPrimary className="relative mt-5">
             <Swiper
@@ -30,9 +32,9 @@ export default function SliderLanding() {
                 {data?.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
                         {/* <Slide {...item} /> */}
-                        <Link href={`/search/ec-1729344981802-Paint-Palette`}>
+                        <Link href={banner('1.link')}>
                             <img
-                                src="/images/banners/1.png"
+                                src={banner('1.image')}
                                 className="w-full"
                                 alt=""
                             />

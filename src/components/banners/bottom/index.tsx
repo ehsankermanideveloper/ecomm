@@ -5,15 +5,17 @@ import ContainerPrimary from '../../containers/primary'
 import ButtonShop from '../../ui/button.shop'
 import Image from 'next/image'
 import { Link } from '@/navigation'
+import { useTranslations } from 'next-intl'
 
 export default function BannersBottom() {
+    const banner = useTranslations('banners')
     return (
         <ContainerPrimary className="mt-10">
             <Link
-                href={`/search/ec-1729343081480-Postel-and-Crayon`}
+                href={banner('9.link')}
                 className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
-                    backgroundImage: `url(/images/banners/9.png)`,
+                    backgroundImage: `url(${banner('9.image')})`,
                     backgroundPositionX: '30%',
                     backgroundPositionY: 'center',
                 }}

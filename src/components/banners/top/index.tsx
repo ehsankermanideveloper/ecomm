@@ -2,22 +2,24 @@
 import React from 'react'
 import Banner from '../banner'
 import ContainerPrimary from '../../containers/primary'
+import { useTranslations } from 'next-intl'
 
 export default function BannersTop() {
+    const banner = useTranslations('banners')
     return (
         <ContainerPrimary className="mt-5 flex w-full gap-3 lg:gap-5">
             <Banner
-                image="/images/banners/2.png"
+                image={banner('2.image')}
                 title-content=""
-                url="/search/ec-1728468778629-Non-Persian-Printed-Books"
+                url={banner('1.link')}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
             />
             <Banner
-                image="/images/banners/3.png"
+                image={banner('3.image')}
                 title-content=""
-                url="/search/ec-1725102717982-Marker"
+                url={banner('3.link')}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
