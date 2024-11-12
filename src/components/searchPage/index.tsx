@@ -23,9 +23,10 @@ export default function Search() {
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
 
-    const { data, refetch, fetchNextPage, isLoading } = useProductSearch(
-        `${searchKey ? `q=${searchKey}` : ''}${query ? '&' : ''}${query}`
-    )
+    const { data, refetch, fetchNextPage, isLoading, hasNextPage } =
+        useProductSearch(
+            `${searchKey ? `q=${searchKey}` : ''}${query ? `&${query}` : ''}`
+        )
 
     useEffect(() => {
         refetch()
@@ -76,9 +77,9 @@ export default function Search() {
                 <Products
                     productCount={total}
                     className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                    items={data?.pages}
+                    items={data?.pages ?? []}
                     description={''}
-                    title={searchKey}
+                    title={searchKey ?? ''}
                     fetchNextPage={fetchNextPage}
                 />
             </div>

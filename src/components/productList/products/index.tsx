@@ -1,18 +1,17 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import Image from 'next/image'
 import { useEffect, useState, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
-import { Product } from '..'
 import ChangeProductDirectionItem, {
     ProductDirection,
 } from './ChangeProductDirectionItem'
 import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
-import { ResultPLP } from '@/queries/productList/getProductList'
-import { Response } from '@/queries/types'
-import Image from 'next/image'
-import { pages } from 'next/dist/build/templates/app-page'
+const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
     items: Response<ResultPLP>[]
@@ -35,7 +34,7 @@ const Products: FC<ProductsProps> = ({
     const { ref, inView } = useInView()
 
     useEffect(() => {
-        if (inView) {
+        if (inView && fetchNextPage) {
             fetchNextPage()
         }
     }, [fetchNextPage, inView])
@@ -65,29 +64,35 @@ const Products: FC<ProductsProps> = ({
                     </div>
                 )}
                 {items?.map((page) => {
-                    return page?.result?.products?.map((item) => (
-                        <ProductItem
-                            key={item.slug}
-                            className={cn(
-                                direction == 'horizontal'
-                                    ? 'col-span-6 lg:col-span-4'
-                                    : 'col-span-12 lg:col-span-6'
-                            )}
-                            product={item}
-                            locale="en"
-                            direction={direction}
-                        />
-                    ))
+                    return (
+                        <>
+                            {page?.result?.products?.map((item) => (
+                                <ProductItem
+                                    key={item.slug}
+                                    className={cn(
+                                        direction == 'horizontal'
+                                            ? 'col-span-6 lg:col-span-4'
+                                            : 'col-span-12 lg:col-span-6'
+                                    )}
+                                    product={item}
+                                    locale="en"
+                                    direction={direction}
+                                />
+                            ))}
+                        </>
+                    )
                 })}
             </div>
-            <Button
-                variant="ghost"
-                className="mx-auto"
-                ref={ref}
-                onClick={fetchNextPage}
-            >
-                load More...
-            </Button>
+            {size && items?.length * Number(size) < productCount && (
+                <Button
+                    variant="ghost"
+                    className="mx-auto"
+                    ref={ref}
+                    onClick={fetchNextPage}
+                >
+                    load More...
+                </Button>
+            )}
         </div>
     )
 }

@@ -18,6 +18,7 @@ import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
+import { Link } from '@/navigation'
 
 export function MegaMenu() {
     const { locale } = useParams()
@@ -82,7 +83,7 @@ export function MegaMenu() {
                     <ShowCategory
                         {...data}
                         onClose={toggleMenu}
-                        children={categoryData?.data?.result}
+                        children={categoryData?.data?.result || []}
                     />
                 </div>
             )}
@@ -105,7 +106,7 @@ export function MegaMenu() {
                         </NavigationMenuItem>
                         {menuData?.result?.map((item) => (
                             <NavigationMenuItem key={item.slug}>
-                                <NavigationMenuLink
+                                <Link
                                     className={cn(
                                         navigationMenuTriggerStyle(),
                                         'bg-transparent'
@@ -113,7 +114,7 @@ export function MegaMenu() {
                                     href={`/search/${item.slug}`}
                                 >
                                     {item.name}
-                                </NavigationMenuLink>
+                                </Link>
                             </NavigationMenuItem>
                         ))}
                     </NavigationMenuList>

@@ -26,7 +26,7 @@ export default function BannersMiddle() {
             <Banner
                 title-content="Buy from E-comme + for getting more Sale and stuff"
                 classTitle="lg:text-base"
-                image="/images/banners/banner6.png"
+                image="/images/banners/6.png"
                 classBtn="lg:text-xs hidden"
                 url="/search/ec-1729344981802-Paint-Palette"
                 classContent="w-[13ch] text-white lg:inset-x-6 "

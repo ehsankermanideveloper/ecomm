@@ -20,13 +20,13 @@ const ShowCategory: FC<ShowCategoryProps> = ({
     onClose,
 }) => {
     const [showCategorySelected, setShowCategorySelected] =
-        useState<MenuTreeCategoriesItemType>(null)
+        useState<MenuTreeCategoriesItemType | null>(null)
 
     useEffect(() => {
         setShowCategorySelected(children?.[0])
     }, [])
 
-    const handelSelectCategory = (category) => {
+    const handelSelectCategory = (category: MenuTreeCategoriesItemType) => {
         setTimeout(() => {
             if (category.id !== showCategorySelected?.id)
                 setShowCategorySelected(category)
