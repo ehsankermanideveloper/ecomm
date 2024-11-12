@@ -1,4 +1,4 @@
-import { showNameOfUser } from '@/lib/showNameOfUser'
+'use client'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
@@ -6,13 +6,15 @@ import { useState, type FC } from 'react'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
 import useUserData from '@/queries/auth/useUserData'
+import { useTranslations } from 'next-intl'
 
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
-    const { user } = useUserData()
-    const userData = user?.user
+    const { userData: data } = useUserData()
+    const userData = data?.data?.result?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
+    const userTranslate = useTranslations('header.user')
 
     const toggleMenu = () => {
         setIsOpen(!isOpen)
@@ -24,8 +26,10 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                 <MenuList open={isOpen} onClose={toggleMenu} />
                 <span className="flex flex-row justify-start gap-1">
                     <span className="max-w-[8ch] truncate">
-                        {showNameOfUser(userData) ?? (
-                            <Link href={'/auth'}>Sing in</Link>
+                        {userData ? (
+                            (userData?.email ?? userData?.phone)
+                        ) : (
+                            <Link href={'/auth'}>{userTranslate('title')}</Link>
                         )}
                     </span>
                     <ProfileCircle className="h-6 w-6 text-gray-950" />

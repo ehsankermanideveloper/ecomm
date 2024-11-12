@@ -1,17 +1,12 @@
-type UserInfo = {
-    firstName: string
-    lastName: string
-    email: string
-    phone: string
-}
+import { UserDataType } from '@/queries/auth/useUserData'
 
-export const showNameOfUser = (user: UserInfo): string | null => {
-    if (user === null) return null
+export const showNameOfUser = (user: UserDataType['user']): string | null => {
+    if (!user) return null
 
-    const nameOfUser = `${user?.firstName} ${user?.lastName}`
+    const { firstName, lastName, email, phone } = user
 
-    if (user?.firstName && user?.lastName) return nameOfUser
-    if (user?.email) return user.email
-    if (user?.phone) return user.phone
+    if (firstName && lastName) return `${firstName} ${lastName}`
+    if (email) return email
+    if (phone) return phone
     return null
 }

@@ -1,9 +1,11 @@
 'use client'
-import { useLogout } from '@/hooks/useLogout'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 
 import useUserData from '@/queries/auth/useUserData'
+import { logout } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
+import { useQueryClient } from '@tanstack/react-query'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
@@ -15,38 +17,22 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const { user } = useUserData()
-    const userData = user?.user
-    const { logout } = useLogout()
+    const { userData: data } = useUserData()
+    const userData = data?.data?.result?.user
+
+    const dispatch = useAppDispatch()
+    const queryClient = useQueryClient()
 
     const helpUs = useTranslations('footer.helpUs')
     const gettingUs = useTranslations('footer.gettingUs')
 
     const handleLogout = async () => {
-        await logout()
+        await dispatch(logout())
+        queryClient.removeQueries({ queryKey: ['userData'] })
+        window.location.reload()
     }
 
     const HeaderInfo = () => {
-        if (userData)
-            return (
-                <li className="flex flex-row justify-start gap-4 rounded-2xl bg-primary-50 p-6">
-                    <Image
-                        className="h-16 w-16"
-                        height={64}
-                        width={64}
-                        alt="user"
-                        src={'/images/icons/user.svg'}
-                    />
-                    <div className="flex flex-col items-start justify-around">
-                        <span className="text-xl text-gray-950">
-                            {userData?.firstName} {userData?.lastName}
-                        </span>
-                        <span className="text-base text-grayscale-600">
-                            {userData?.email ?? userData?.phone}
-                        </span>
-                    </div>
-                </li>
-            )
         return (
             <li className="flex flex-row justify-start gap-4 rounded-2xl bg-primary-50 p-6">
                 <Image
@@ -57,16 +43,29 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     src={'/images/icons/user.svg'}
                 />
                 <div className="flex flex-col items-start justify-around">
-                    <span className="text-xl text-gray-950">
-                        Welcome to E-Comme
-                    </span>
-                    <Link
-                        onClick={onClose}
-                        href={'/auth'}
-                        className="text-primary-600 underline"
-                    >
-                        Sign in Or Sign up
-                    </Link>
+                    {userData ? (
+                        <>
+                            <span className="text-xl text-gray-950">
+                                {userData.firstName} {userData.lastName}
+                            </span>
+                            <span className="text-base text-grayscale-600">
+                                {userData.email ?? userData.phone}
+                            </span>
+                        </>
+                    ) : (
+                        <>
+                            <span className="text-xl text-gray-950">
+                                Welcome to E-Comme
+                            </span>
+                            <Link
+                                onClick={onClose}
+                                href={'/auth'}
+                                className="text-primary-600 underline"
+                            >
+                                Sign in Or Sign up
+                            </Link>
+                        </>
+                    )}
                 </div>
             </li>
         )
@@ -111,25 +110,29 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             <li>
                 <MenuSectionLayout>
                     <MenuTitleLayout>{gettingUs('title')}</MenuTitleLayout>
-                    {gettingUs.raw('items')?.map((item) => (
-                        <li key={item?.name}>
-                            <MenuItemLayout>
-                                <Link href={item?.link}>{item?.name}</Link>
-                            </MenuItemLayout>
-                        </li>
-                    ))}
+                    {gettingUs
+                        .raw('items')
+                        ?.map((item: { name: string; link: string }) => (
+                            <li key={item.name}>
+                                <MenuItemLayout>
+                                    <Link href={item.link}>{item.name}</Link>
+                                </MenuItemLayout>
+                            </li>
+                        ))}
                 </MenuSectionLayout>
             </li>
             <li>
                 <MenuSectionLayout>
                     <MenuTitleLayout>{helpUs('title')}</MenuTitleLayout>
-                    {helpUs.raw('items')?.map((item) => (
-                        <li key={item?.name}>
-                            <MenuItemLayout>
-                                <Link href={item?.link}>{item?.name}</Link>
-                            </MenuItemLayout>
-                        </li>
-                    ))}
+                    {helpUs
+                        .raw('items')
+                        ?.map((item: { name: string; link: string }) => (
+                            <li key={item.name}>
+                                <MenuItemLayout>
+                                    <Link href={item.link}>{item.name}</Link>
+                                </MenuItemLayout>
+                            </li>
+                        ))}
                 </MenuSectionLayout>
             </li>
 
