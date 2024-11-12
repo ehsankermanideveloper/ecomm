@@ -1,4 +1,3 @@
-import Header from '@/components/headers/header'
 import LogoWithText from '@/components/logo/logoWithText'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
@@ -17,7 +16,6 @@ export default function Welcome({ params: { locale } }: Props) {
 
     return (
         <div className="fixed z-50 flex h-[100vh] w-full flex-col bg-[#E8F2FD]">
-            <Header lg />
             <div className="m-auto flex h-full w-full flex-col gap-16 rounded-3xl bg-white px-8 py-10 lg:h-fit lg:max-w-[26.875rem]">
                 <LogoWithText />
                 <section className="flex flex-col justify-center gap-4">

@@ -38,6 +38,8 @@ import { toast } from 'react-toastify'
 import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
 import { useRouter } from '@/navigation'
 import { useQueryClient } from '@tanstack/react-query'
+import Modal2 from '@/components/modals/modal2'
+import BankPaymentModal from '../modal'
 
 type Props = {
     orderCode: string
@@ -55,9 +57,12 @@ export default function BankPaymentConfirmation({
     const [filesID, setFilesID] = useState<FileType[]>([])
     const [errorFile, setErrorFile] = useState<string | undefined>()
     const [isSubmit, setIsSubmit] = useState(false)
+    const [referenceCode, setReferenceCode] = useState<string | undefined>()
+    const [amount, setAmount] = useState<string | undefined>()
 
     const { data: countryData } = useOrderCountry(orderCode)
     const { mutateAsync, isPending } = useAddReceipt()
+    const [isModal, setIsModal] = useState<boolean>(false)
 
     const FormSchema = z.object({
         date: z.date({
@@ -88,6 +93,9 @@ export default function BankPaymentConfirmation({
             setErrorFile('Please enter your receipt image.')
             return
         }
+
+        setReferenceCode(data?.code)
+        setAmount(data?.amount)
 
         mutateAsync(
             {
@@ -122,6 +130,7 @@ export default function BankPaymentConfirmation({
                                 { orderCode },
                             ],
                         })
+                        setIsModal(true)
                     } else {
                         toast.warning(res?.snackbar?.message)
                     }
@@ -347,6 +356,15 @@ export default function BankPaymentConfirmation({
                     </div>
                 </form>
             </Form>
+
+            <Modal2
+                modalName=""
+                component={BankPaymentModal}
+                componentProps={{ amount, referenceCode }}
+                trigger={''}
+                className="h-auto max-w-md"
+                open={isModal}
+            />
         </div>
     )
 }

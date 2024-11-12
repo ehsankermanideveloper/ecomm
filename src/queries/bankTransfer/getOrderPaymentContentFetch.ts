@@ -1,10 +1,11 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { Price, Response } from '../types'
 
 export type PaymentContentResultType = {
     description: {
         html: string
     }
+    totalPrice: { fixed: Price }
 }
 
 export default async function getOrderPaymentContentFetch(

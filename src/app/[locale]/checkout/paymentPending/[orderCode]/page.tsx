@@ -38,8 +38,10 @@ export default function page() {
                     </p>
                     <ul className="list-inside list-decimal text-lg font-semibold text-grayscale-950">
                         <li>
-                            Please transfer the total amount of [$XXXXXXXX] to
-                            the following bank account:
+                            Please transfer the total amount of [
+                            {data?.result?.totalPrice?.fixed?.currency?.symbol}
+                            {data?.result?.totalPrice?.fixed?.value}] to the
+                            following bank account:
                             <div
                                 className="pl-5"
                                 dangerouslySetInnerHTML={{
