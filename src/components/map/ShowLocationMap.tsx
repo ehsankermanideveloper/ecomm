@@ -11,7 +11,8 @@ interface Props {
     zoom?: number
 }
 
-mapboxgl.accessToken = 'pk.eyJ1IjoiZHJ0YWxlYiIsImEiOiJjbHZhb21mNmgwMDk2MmtvMzNzcTNiNWl6In0.U74BtLQtTZ_rjTUL4eBKjw'
+mapboxgl.accessToken =
+    'pk.eyJ1IjoiZHJ0YWxlYiIsImEiOiJjbHZhb21mNmgwMDk2MmtvMzNzcTNiNWl6In0.U74BtLQtTZ_rjTUL4eBKjw'
 
 const ShowLocationMap: React.FC<Props> = ({ marker, className, zoom = 9 }) => {
     const mapContainer = useRef<HTMLDivElement | null>(null)
@@ -25,7 +26,9 @@ const ShowLocationMap: React.FC<Props> = ({ marker, className, zoom = 9 }) => {
         mapRef.current = new mapboxgl.Map({
             container: mapContainer.current,
             style: 'mapbox://styles/mapbox/streets-v9',
-            center: marker ? [marker.longitude, marker.latitude] : [59.495423, 36.25279],
+            center: marker
+                ? [marker.longitude, marker.latitude]
+                : [59.495423, 36.25279],
             zoom,
         })
 
@@ -40,7 +43,7 @@ const ShowLocationMap: React.FC<Props> = ({ marker, className, zoom = 9 }) => {
 
         // Update map center and zoom when `marker` or `zoom` changes
         mapRef.current.flyTo({
-            center: [marker.longitude, marker.latitude],
+            center: [marker?.longitude, marker?.latitude],
             zoom,
         })
 
@@ -49,12 +52,11 @@ const ShowLocationMap: React.FC<Props> = ({ marker, className, zoom = 9 }) => {
 
         // Add a new marker and update lastMarkerRef
         const newMarker = new mapboxgl.Marker()
-            .setLngLat([marker.longitude, marker.latitude])
+            .setLngLat([marker?.longitude, marker?.latitude])
             .setPopup(new mapboxgl.Popup().setHTML('<BiHome/>'))
             .addTo(mapRef.current)
 
         lastMarkerRef.current = newMarker
-
     }, [marker, zoom])
 
     return (

@@ -1,11 +1,49 @@
+import Loading from '@/components/loading/Loading'
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import useSearchMap from '@/queries/addresses/useSearchMap'
+import searchMap, { SearchMapResult } from '@/queries/addresses/useSearchMap'
+import { useQueryClient } from '@tanstack/react-query'
+import { CloseCircle, Location, PenClose } from 'iconsax-react'
+import { useEffect, useState, type FC } from 'react'
+import { toast } from 'react-toastify'
 
 interface SearchBoxProps {
     className?: string
+    callbackLocation?: (item: SearchMapResult) => void
 }
 
-const SearchBox: FC<SearchBoxProps> = ({ className }) => {
+const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
+    const queryClient = useQueryClient()
+    const [search, setSearch] = useState<string>('')
+    const [result, setResult] = useState<SearchMapResult[] | undefined>([])
+    const [isOpen, setIsOpen] = useState(false)
+    const { data, isPending } = useSearchMap(search)
+    const [error, setError] = useState<string | undefined>()
+
+    useEffect(() => {
+        if (data?.success) {
+            setResult(data?.result)
+            setIsOpen(true)
+        } else {
+            if (data?.snackbar?.message) {
+                setError(data?.snackbar?.message)
+                setIsOpen(true)
+            }
+        }
+    }, [data])
+
+    useEffect(() => {
+        if (search === '') {
+            setIsOpen(false)
+        }
+    }, [search])
+
+    useEffect(() => {
+        if (!isOpen) {
+            queryClient.removeQueries({ queryKey: ['search map', { search }] })
+        }
+    }, [isOpen])
+
     return (
         <div
             className={cn(
@@ -33,7 +71,44 @@ const SearchBox: FC<SearchBoxProps> = ({ className }) => {
             <input
                 className="w-full bg-transparent placeholder:text-sm hover:bg-transparent focus:outline-none"
                 placeholder="Search Any things at E-Comme online Store "
+                value={search}
+                onChange={(e) => {
+                    setSearch(e.currentTarget.value)
+                }}
             />
+            {search !== '' && (
+                <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    className="text-grayscale-950"
+                >
+                    <CloseCircle variant="Outline" size={16} />
+                </button>
+            )}
+            <div
+                className={`absolute end-0 start-0 top-full mt-2 rounded-xl bg-white ${isOpen ? 'visible p-5' : 'invisible'}`}
+            >
+                {isPending ? (
+                    <Loading />
+                ) : result?.length! > 0 ? (
+                    result?.map((item, index) => (
+                        <button
+                            type="button"
+                            className="flex w-full items-center gap-3 border-b border-grayscale-100 py-2.5 text-sm text-gray-950"
+                            key={`location-${index}`}
+                            onClick={() => {
+                                callbackLocation?.(item)
+                                setSearch(item?.address!)
+                                setIsOpen(false)
+                            }}
+                        >
+                            <Location size={20} /> {item?.address}
+                        </button>
+                    ))
+                ) : (
+                    <>{error}</>
+                )}
+            </div>
         </div>
     )
 }

@@ -49,7 +49,12 @@ const SelectLocation: FC<SelectLocationProps> = ({
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="flex flex-1 flex-col rounded-2xl border p-4">
                 <div className="relative w-full flex-1 overflow-hidden rounded-2xl">
-                    <SearchBox className="absolute z-10 mx-6 mt-6" />
+                    <SearchBox
+                        className="absolute z-10 mx-6 mt-6"
+                        callbackLocation={(item) => {
+                            console.log({ item })
+                        }}
+                    />
                     <SelectLocationMap
                         initialViewPort={{
                             ...defaultLocation,
