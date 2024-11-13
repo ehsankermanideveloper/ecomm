@@ -7,7 +7,7 @@ import useLoading from '@/hooks/useLoading'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
-import { Add, LocationAdd } from 'iconsax-react'
+import { Add, Location, LocationAdd } from 'iconsax-react'
 import { useEffect } from 'react'
 import ShowAddress from './ShowAddress'
 
@@ -58,9 +58,31 @@ export default function Addresses({ className }: Props) {
                                 </Button>
                             )
                         }
-                        modalName="New Address"
+                        modalName={
+                            <div>
+                                <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
+                                    <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
+                                        <Location
+                                            size={20}
+                                            className="text-primary-600"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="mt-5">
+                                    <p className="text-lg font-semibold text-grayscale-950">
+                                        Address Details
+                                    </p>
+                                    <p className="text-sm font-medium text-grayscale-700">
+                                        This blog post has been published. Team
+                                        members will be able to edit this post
+                                        and republish changes.
+                                    </p>
+                                </div>
+                            </div>
+                        }
                         component={NewAddress}
-                        className="top-0 max-w-2xl lg:top-[50%]"
+                        className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
                     />
                 </li>
             </ul>
@@ -81,9 +103,31 @@ export default function Addresses({ className }: Props) {
                                 Add New address
                             </Button>
                         }
-                        modalName="New Address"
+                        modalName={
+                            <div>
+                                <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
+                                    <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
+                                        <Location
+                                            size={20}
+                                            className="text-primary-600"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="mt-5">
+                                    <p className="text-lg font-semibold text-grayscale-950">
+                                        Edit Address
+                                    </p>
+                                    <p className="text-sm font-medium text-grayscale-700">
+                                        This blog post has been published. Team
+                                        members will be able to edit this post
+                                        and republish changes.
+                                    </p>
+                                </div>
+                            </div>
+                        }
                         component={NewAddress}
-                        className="top-0 max-w-2xl lg:top-[50%]"
+                        className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
                     />
                 </div>
             ) : (

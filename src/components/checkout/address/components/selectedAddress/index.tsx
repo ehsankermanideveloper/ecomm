@@ -1,7 +1,7 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { selectCart } from '@/redux/cart/cartSlice'
-import { Add } from 'iconsax-react'
+import { Add, Location } from 'iconsax-react'
 import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 import ChooseAnAddress from '../ChooseAnAddress'
@@ -14,8 +14,6 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const cartData = useSelector(selectCart)
     const { addresses } = useAddresses()
     const cart = cartData?.cart
-    const addressComponent = () =>
-        addresses?.result ? ChooseAnAddress : NewAddress
 
     return (
         <section className="flex flex-col items-start justify-start gap-1">
@@ -73,7 +71,29 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             <Add size="1.25rem" />
                         </Button>
                     }
-                    modalName="New Address"
+                    modalName={
+                        <div>
+                            <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
+                                <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
+                                    <Location
+                                        size={20}
+                                        className="text-primary-600"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="mt-5">
+                                <p className="text-lg font-semibold text-grayscale-950">
+                                    Edit Address
+                                </p>
+                                <p className="text-sm font-medium text-grayscale-700">
+                                    This blog post has been published. Team
+                                    members will be able to edit this post and
+                                    republish changes.
+                                </p>
+                            </div>
+                        </div>
+                    }
                     component={NewAddress}
                     className="top-0 max-w-2xl lg:top-[50%]"
                 />

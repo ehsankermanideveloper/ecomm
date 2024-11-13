@@ -1,11 +1,9 @@
 import Loading from '@/components/loading/Loading'
 import { cn } from '@/lib/utils'
-import useSearchMap from '@/queries/addresses/useSearchMap'
-import searchMap, { SearchMapResult } from '@/queries/addresses/useSearchMap'
-import { useQueryClient } from '@tanstack/react-query'
-import { CloseCircle, Location, PenClose } from 'iconsax-react'
+import useSearchMap, { SearchMapResult } from '@/queries/addresses/useSearchMap'
+import { CloseCircle, Location } from 'iconsax-react'
+import { Loader2 } from 'lucide-react'
 import { useEffect, useState, type FC } from 'react'
-import { toast } from 'react-toastify'
 
 interface SearchBoxProps {
     className?: string
@@ -13,7 +11,6 @@ interface SearchBoxProps {
 }
 
 const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
-    const queryClient = useQueryClient()
     const [search, setSearch] = useState<string>('')
     const [result, setResult] = useState<SearchMapResult[] | undefined>([])
     const [isOpen, setIsOpen] = useState(false)
@@ -37,12 +34,6 @@ const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
             setIsOpen(false)
         }
     }, [search])
-
-    useEffect(() => {
-        if (!isOpen) {
-            queryClient.removeQueries({ queryKey: ['search map', { search }] })
-        }
-    }, [isOpen])
 
     return (
         <div
@@ -82,15 +73,17 @@ const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
                     onClick={() => setSearch('')}
                     className="text-grayscale-950"
                 >
-                    <CloseCircle variant="Outline" size={16} />
+                    {isPending ? (
+                        <Loader2 size={16} className="animate-spin" />
+                    ) : (
+                        <CloseCircle variant="Outline" size={16} />
+                    )}
                 </button>
             )}
             <div
                 className={`absolute end-0 start-0 top-full mt-2 rounded-xl bg-white ${isOpen ? 'visible p-5' : 'invisible'}`}
             >
-                {isPending ? (
-                    <Loading />
-                ) : result?.length! > 0 ? (
+                {result?.length! > 0 ? (
                     result?.map((item, index) => (
                         <button
                             type="button"
@@ -98,8 +91,8 @@ const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
                             key={`location-${index}`}
                             onClick={() => {
                                 callbackLocation?.(item)
-                                setSearch(item?.address!)
                                 setIsOpen(false)
+                                setSearch('')
                             }}
                         >
                             <Location size={20} /> {item?.address}

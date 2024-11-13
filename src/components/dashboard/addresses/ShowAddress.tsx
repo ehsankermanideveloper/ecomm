@@ -83,7 +83,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
 
                         <div className="mt-5">
                             <p className="text-lg font-semibold text-grayscale-950">
-                                Edit Address
+                                Address Details
                             </p>
                             <p className="text-sm font-medium text-grayscale-700">
                                 This blog post has been published. Team members
@@ -103,7 +103,9 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         ref={deleteAddressRef}
                         variant="outline"
                         className="hidden rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
-                    ></Button>
+                    >
+                        delete
+                    </Button>
                 }
                 componentProps={{ address }}
                 modalName={
@@ -124,7 +126,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         </div>
                     </div>
                 }
-                component={() => <DeleteAddress address={address} />}
+                component={DeleteAddress}
                 className="max-h-fit max-w-lg lg:top-[50%]"
             />
             <section className="my-4 flex flex-row items-center justify-between">

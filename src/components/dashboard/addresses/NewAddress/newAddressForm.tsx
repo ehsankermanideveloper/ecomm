@@ -1,3 +1,4 @@
+'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import {
     Select,
@@ -7,7 +8,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/form/select/SelectWithActionButton'
-import HelpCircle from '@/components/icons/helpCircle'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -18,9 +18,9 @@ import {
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useUserData } from '@/queries/user/getUserData'
+import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { validate } from 'uuid'
 
 interface NewAddressFormProps {
     postalAddress?: string
@@ -69,10 +69,18 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         }
     }, [address])
 
-    const onSubmit: SubmitHandler<NewAddress> = async (data) => {
-        if (address?.id) updateAddress.mutate({ data, id: address?.id })
+    const onSubmit: SubmitHandler<NewAddress> = (data) => {
+        if (address?.id)
+            updateAddress.mutate(
+                { data, id: address?.id },
+                {
+                    onSuccess: async () => {
+                        await refetch()
+                    },
+                }
+            )
         else partialAddInfo({ address: data })
-        await refetch()
+
         onClose?.()
     }
     useEffect(() => {
@@ -111,18 +119,23 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="grid grid-cols-12 gap-x-5 gap-y-8"
         >
-            <InputWithActionButton
-                defaultValue={getValues('postalAddress')}
-                // button={<HelpCircle height={20} width={20} />}
-                className="col-span-12 w-full"
-                placeholder="enter your Address"
-                label="Delivery information"
-                autoFocus
-                {...register('postalAddress')}
-            />
-            <span className="col-span-12 text-sm text-[#3E5D66]">
-                The above address is entered based on your selected location
-            </span>
+            <div className="col-span-12">
+                <div className="relative flex flex-col gap-1">
+                    <label className="text-sm font-medium text-[#3E5D66]">
+                        Delivery information
+                    </label>
+                    <textarea
+                        defaultValue={getValues('postalAddress')}
+                        // button={<HelpCircle height={20} width={20} />}
+                        placeholder="enter your Address"
+                        {...register('postalAddress')}
+                        className="flex w-full resize-none flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] p-3 font-normal text-[#5F8D98] focus-within:outline-none"
+                    />
+                </div>
+                <p className="mt-3 text-lg text-[#3E5D66]">
+                    The above address is entered based on your selected location
+                </p>
+            </div>
             <Select
                 value={getValues('countryId')}
                 onValueChange={(e) => setValue('countryId', e)}
@@ -204,49 +217,56 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 })}
                 error={errors?.postalCode?.message}
             />
-            <span className="col-span-12 text-xl font-bold text-[#212121]">
-                Details of the Recipient
-            </span>
-            <InputWithActionButton
-                defaultValue={getValues('name')}
-                disabled={useMyName}
-                {...register('name', { required: 'Name is required' })}
-                error={errors?.name?.message}
-                // button={<HelpCircle height={20} width={20} />}
-                className="col-span-6"
-                placeholder="Enter your full name"
-                label="Name"
-            />
-            <InputWithActionButton
-                defaultValue={getValues('phone')}
-                disabled={useMyName}
-                {...register('phone', { required: 'Phone number is required' })}
-                error={errors?.phone?.message}
-                // button={<HelpCircle height={20} width={20} />}
-                className="col-span-6"
-                placeholder="Phone number"
-                label="Phone number"
-                type="number"
-            />
-            <span className="col-span-12 flex flex-row items-center justify-start gap-2">
-                <Checkbox
-                    disabled={
-                        lastName === null ||
-                        firstName === null ||
-                        phone === null
-                    }
-                    checked={useMyName}
-                    className=""
-                    onCheckedChange={(e) => setUseMyName(e as boolean)}
-                />
-                I am the recipient myself
-            </span>
-            <Button
-                type="submit"
-                className="col-span-12 h-12 rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
-            >
-                Confirm Address
-            </Button>
+            <div className="col-span-12 flex flex-col gap-2">
+                <span className="col-span-2 text-xl font-bold text-[#212121]">
+                    Details of the Recipient
+                </span>
+                <span className="col-span-2 flex flex-row items-center justify-start gap-2">
+                    <Checkbox
+                        disabled={
+                            lastName === null ||
+                            firstName === null ||
+                            phone === null
+                        }
+                        checked={useMyName}
+                        className=""
+                        onCheckedChange={(e) => setUseMyName(e as boolean)}
+                    />
+                    I am the recipient myself
+                </span>
+                <div className="grid grid-cols-2 gap-5">
+                    <InputWithActionButton
+                        defaultValue={getValues('name')}
+                        disabled={useMyName}
+                        {...register('name', { required: 'Name is required' })}
+                        error={errors?.name?.message}
+                        // button={<HelpCircle height={20} width={20} />}
+                        placeholder="Enter your full name"
+                        label="Name"
+                    />
+                    <InputWithActionButton
+                        defaultValue={getValues('phone')}
+                        disabled={useMyName}
+                        {...register('phone', {
+                            required: 'Phone number is required',
+                        })}
+                        error={errors?.phone?.message}
+                        // button={<HelpCircle height={20} width={20} />}
+                        placeholder="Phone number"
+                        label="Phone number"
+                        type="number"
+                    />
+                </div>
+            </div>
+
+            <div>
+                <Button
+                    type="submit"
+                    className="h-12 rounded-[0.75rem] bg-primary-600 px-4 py-3 text-base font-semibold text-[#fff]"
+                >
+                    Confirm Address
+                </Button>
+            </div>
         </form>
     )
 }

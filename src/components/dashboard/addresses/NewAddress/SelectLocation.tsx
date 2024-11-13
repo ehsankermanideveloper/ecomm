@@ -4,10 +4,9 @@ import { useEffect, useState, type FC } from 'react'
 
 import SelectLocationMap from '@/components/map/SelectLocationMap'
 import { Button } from '@/components/ui/button'
+import useLoading from '@/hooks/useLoading'
 import { Location, useAddresses } from '@/queries/addresses/addresses'
 import SearchBox from './SearchBox'
-import Loading from '@/components/loading/Loading'
-import useLoading from '@/hooks/useLoading'
 
 interface SelectLocationProps {
     location?: Location
@@ -20,11 +19,16 @@ interface SelectLocationProps {
     }) => void
 }
 
+const heratLocation = {
+    latitude: 34.352865,
+    longitude: 62.20402869999999,
+}
+
 const SelectLocation: FC<SelectLocationProps> = ({
     onSelectLocation,
     location: defaultLocation,
 }) => {
-    const [location, setLocation] = useState<Location>()
+    const [location, setLocation] = useState<Location>(heratLocation)
     const { setLoading } = useLoading()
     const { getAddressWithLocation } = useAddresses()
     const handleContinue = async () => {
@@ -45,6 +49,10 @@ const SelectLocation: FC<SelectLocationProps> = ({
             })
     }, [getAddressWithLocation?.data])
 
+    useEffect(() => {
+        console.log('location: ', location)
+    }, [location])
+
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="flex flex-1 flex-col rounded-2xl border p-4">
@@ -52,15 +60,18 @@ const SelectLocation: FC<SelectLocationProps> = ({
                     <SearchBox
                         className="absolute z-10 mx-6 mt-6"
                         callbackLocation={(item) => {
-                            console.log({ item })
+                            setLocation({
+                                latitude: item?.lat,
+                                longitude: item?.lng,
+                            })
                         }}
                     />
                     <SelectLocationMap
                         initialViewPort={{
                             ...defaultLocation,
-                            zoom: 15,
-                            latitude: defaultLocation?.latitude || 0,
-                            longitude: defaultLocation?.longitude || 0,
+                            zoom: 5,
+                            latitude: location?.latitude!,
+                            longitude: location?.longitude!,
                         }}
                         onSelectLocation={setLocation}
                     />

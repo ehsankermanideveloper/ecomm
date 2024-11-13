@@ -19,13 +19,14 @@ const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {
 
     return (
         <div className="grid grid-cols-12 gap-10">
-            {/* <Button
+            <Button
                 variant="outline"
                 className="col-span-6"
                 onClick={handleClose}
             >
                 Cancel
-            </Button> */}
+            </Button>
+
             <Button
                 variant="destructive"
                 className="col-span-6"

@@ -56,8 +56,10 @@ const SelectLocationMap: React.FC<Props> = ({
             })
         else
             setMarker({
-                latitude: 36.25279,
-                longitude: 59.495423,
+                latitude: 34.2269289,
+                longitude: 62.6894919,
+                // latitude: 36.25279,
+                // longitude: 59.495423,
             })
     }, [getLocationError, userLocation])
 
@@ -116,6 +118,13 @@ const SelectLocationMap: React.FC<Props> = ({
         }
     }, [])
 
+    useEffect(() => {
+        if (initialViewPort?.latitude)
+            setMarker({
+                latitude: initialViewPort?.latitude,
+                longitude: initialViewPort?.longitude,
+            })
+    }, [initialViewPort?.latitude])
     return (
         <div className={cn('relative h-full w-full', className)}>
             <Button
