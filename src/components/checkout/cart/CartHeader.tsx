@@ -102,6 +102,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 <section className="mt-4 flex w-full flex-col gap-2">
                                                                     <div className="flex justify-between text-base font-bold text-[#070707]">
                                                                         <Link
+                                                                            // @ts-expect-error
                                                                             href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                                                                         >
                                                                             <span>

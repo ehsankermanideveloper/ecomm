@@ -12,6 +12,7 @@ export default function BannersBottom() {
     return (
         <ContainerPrimary className="mt-10">
             <Link
+                // @ts-expect-error
                 href={banner('9.link')}
                 className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{

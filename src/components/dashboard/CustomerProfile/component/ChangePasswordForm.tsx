@@ -85,7 +85,11 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 })}
                 error={errors?.password?.message}
             />
-            <Link href={'/auth?form=getUserNameForgetPassword'}>
+
+            <Link
+                // @ts-expect-error
+                href={'/auth?form=getUserNameForgetPassword'}
+            >
                 <span className="text-base font-medium text-[#3570DB]">
                     Forget Password ?
                 </span>

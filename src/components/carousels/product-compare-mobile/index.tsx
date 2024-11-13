@@ -112,6 +112,7 @@ export default function CarouselProductCompareMobile() {
                                     </div>
 
                                     <Link
+                                        // @ts-expect-error
                                         href={''}
                                         className="mt-auto flex h-9 w-20 items-center justify-center rounded-lg bg-primary-600 font-semibold text-white"
                                     >

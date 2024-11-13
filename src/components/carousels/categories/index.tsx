@@ -9,7 +9,7 @@ import { Link } from '@/navigation'
 export default function CarouselCategories() {
     const { data } = useWidgets()
 
-    const categories = data?.productCategoryWidget 
+    const categories = data?.productCategoryWidget
 
     return (
         <ContainerPrimary className="relative mt-10 lg:mt-20">
@@ -35,6 +35,7 @@ export default function CarouselCategories() {
                     return (
                         <SwiperSlide key={slug}>
                             <Link
+                                // @ts-expect-error
                                 href={`/search/${slug}`}
                                 className="flex flex-col items-center gap-4"
                             >

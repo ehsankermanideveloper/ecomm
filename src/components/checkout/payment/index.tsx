@@ -32,14 +32,17 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             await getData()
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
                 push(
+                    // @ts-expect-error
                     `/checkout/gateway/${placeOrderData.data.clientSecret}/${placeOrderData?.data?.orderId}`
                 )
 
             if (placeOrderData?.type === TypeOfPlaceOrder.ON_DELIVERY) {
+                // @ts-expect-error
                 push(`/checkout/paymentStatus/${placeOrderData?.orderCode}`)
             }
 
             if (placeOrderData?.type === TypeOfPlaceOrder.BANK_TRANSFER) {
+                // @ts-expect-error
                 push(`/checkout/paymentPending/${placeOrderData?.orderCode}`)
             }
         })

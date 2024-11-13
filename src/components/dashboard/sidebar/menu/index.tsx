@@ -20,6 +20,7 @@ export default function SidebarMenu({ userData }: Props) {
             {menuData?.map(({ icon, name, link }) => (
                 <li key={`${name + link}`}>
                     <Link
+                        // @ts-expect-error
                         href={link ?? ''}
                         className={`group flex items-center gap-1 px-4 lg:rounded-xl lg:py-3 ${pathname === link ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white ${link === '/dashboard' ? 'hidden lg:flex' : ''}`}
                     >

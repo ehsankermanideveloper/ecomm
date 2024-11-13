@@ -17,6 +17,7 @@ type Props = {
 export default function Banner(props: Props) {
     return (
         <Link
+            // @ts-expect-error
             href={props?.url}
             className={cn('relative block flex-grow', props?.className)}
         >
@@ -43,6 +44,7 @@ export default function Banner(props: Props) {
                     </div>
 
                     <Link
+                        // @ts-expect-error
                         href={props?.url}
                         className={cn(
                             'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',

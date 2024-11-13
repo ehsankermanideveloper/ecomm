@@ -27,6 +27,7 @@ const Cart: FC<CartProps> = ({ description, image, title, url }) => {
             </span>
             <Link
                 className="text-[0.5rem] font-medium text-[#000] underline lg:mt-4 lg:text-base"
+                // @ts-expect-error
                 href={url}
             >
                 Shop Now

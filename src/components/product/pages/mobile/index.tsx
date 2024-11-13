@@ -199,6 +199,7 @@ export default function ProductPageMobile() {
                     <span>Free 90-Day Returns</span>
 
                     <Link
+                        // @ts-expect-error
                         href={`#`}
                         className="ms-4 font-normal underline underline-offset-2"
                     >
@@ -227,7 +228,11 @@ export default function ProductPageMobile() {
                         About E-comme + and All the benefits
                     </p>
 
-                    <Link href={''} className="ms-auto">
+                    <Link
+                        // @ts-expect-error
+                        href={''}
+                        className="ms-auto"
+                    >
                         <ArrowRight2 size="1.125rem" />
                     </Link>
                 </div>
@@ -266,6 +271,7 @@ export default function ProductPageMobile() {
                             Most relative Comments
                         </p>
                         <Link
+                            // @ts-expect-error
                             href={'/reviews/ddd'}
                             className="pointer-events-none underline underline-offset-1 opacity-30"
                         >

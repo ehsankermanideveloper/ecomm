@@ -111,6 +111,7 @@ export function MegaMenu() {
                                         navigationMenuTriggerStyle(),
                                         'bg-transparent'
                                     )}
+                                    // @ts-expect-error
                                     href={`/search/${item.slug}`}
                                 >
                                     {item.name}

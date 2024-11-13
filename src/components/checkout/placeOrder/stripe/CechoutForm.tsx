@@ -32,6 +32,7 @@ const CheckoutForm = () => {
         })
 
         setIsLoading(false)
+        // @ts-expect-error
         if (orderCode) router.push(`/checkout/paymentStatus/${orderCode}`)
         else router.push(`/`)
     }

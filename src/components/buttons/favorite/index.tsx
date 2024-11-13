@@ -66,7 +66,10 @@ export default function ButtonFavorite({
     const handleFavoriteClick = () => {
         const accessToken = Cookies.get('accessToken')
         if (!accessToken) {
-            router.push(`/auth?backUrl=${pathname}`)
+            router.push({
+                pathname: '/auth',
+                query: { backUrl: pathname },
+            })
         }
         if (status) {
             deleteFav.mutate()

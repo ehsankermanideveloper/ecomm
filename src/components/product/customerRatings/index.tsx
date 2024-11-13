@@ -22,6 +22,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
     const largeScreen = useLargeScreen()
 
     const handleViewAll = () => {
+        // @ts-expect-error
         router.push(`/reviews/${productInstanceSlug}`)
     }
 

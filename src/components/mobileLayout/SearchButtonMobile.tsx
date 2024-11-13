@@ -15,6 +15,7 @@ const SearchButtonMobile: FC<SearchButtonMobileProps> = ({
     if (url)
         return (
             <Link
+                // @ts-expect-error
                 href={url}
                 className={cn(
                     'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm',

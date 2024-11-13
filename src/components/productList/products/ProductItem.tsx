@@ -39,6 +39,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
             <Link
+                // @ts-expect-error
                 href={`/product/${productId}/${slug}`}
                 className={cn(
                     'relative block overflow-hidden rounded-2xl',

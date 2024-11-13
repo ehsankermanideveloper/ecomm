@@ -1,5 +1,5 @@
 import api from '@/lib/api'
-import { Price,Response } from '../types'
+import { Price, Response } from '../types'
 
 export type ProductTypeOnWidget = {
     title: string
@@ -78,24 +78,38 @@ type ResultType = (
 )[]
 
 export default async function getWidgetsData(): Promise<WidgetsDataType> {
-    const widgetsResponse:Response<ResultType> = await api('/market/widgets')
+    const widgetsResponse: Response<ResultType> = await api('/market/widgets')
 
     const widgets = widgetsResponse?.result || []
 
     const mostSoldProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_sold_products'
+        (widget): widget is MostSoldProductsWidget =>
+            widget.typeName === 'most_sold_products'
     )
 
     const mostPopularProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_popular_products'
+        (widget): widget is MostPopularProductsWidget =>
+            widget.typeName === 'most_popular_products'
     )
 
     const mostViewedProductsWidget = widgets.find(
-        (widget) => widget.typeName === 'most_viewed_products'
+        (widget): widget is MostViewedProductsWidget =>
+            widget.typeName === 'most_viewed_products'
     )
+
     const productCategoryWidget = widgets.find(
-        (widget) => widget.typeName === 'product_categories'
+        (widget): widget is ProductCategoryWidget =>
+            widget.typeName === 'product_categories'
     )
+
+    if (
+        !mostPopularProductsWidget ||
+        !mostSoldProductsWidget ||
+        !mostViewedProductsWidget ||
+        !productCategoryWidget
+    ) {
+        throw new Error('Some widgets are missing in the response.')
+    }
 
     return {
         mostPopularProductsWidget,

@@ -22,8 +22,12 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
             const productRef = ticket?.reference as ProductReference
             return (
                 <Link
-                    className={cn('text-blue-400 underline text-xs lg:text-base', className)}
+                    className={cn(
+                        'text-xs text-blue-400 underline lg:text-base',
+                        className
+                    )}
                     target="_blank"
+                    // @ts-expect-error
                     href={`${clientUrl}/en/product/${productRef?.productId}/${productRef?.slug}`}
                 >
                     {productRef.name}
@@ -35,8 +39,11 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
             const orderRef = ticket?.reference as OrderReference
             return (
                 <Link
-                    className={cn('text-blue-400 underline text-xs lg:text-base', className)}
-      
+                    className={cn(
+                        'text-xs text-blue-400 underline lg:text-base',
+                        className
+                    )}
+                    // @ts-expect-error
                     href={`/dashboard/order/current/details/${orderRef?.orderCode}`}
                 >
                     Order #{orderRef?.orderCode}

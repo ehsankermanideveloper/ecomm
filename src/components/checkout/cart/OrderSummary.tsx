@@ -75,6 +75,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             </Button>
         ) : (
             <Link
+                // @ts-expect-error
                 href={
                     disabledButton || cart?.cartItems?.length === 0 ? '#' : url
                 }

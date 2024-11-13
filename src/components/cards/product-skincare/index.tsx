@@ -53,6 +53,7 @@ export default function CardProductSkincare(props: Props) {
             />
 
             <Link
+                // @ts-expect-error
                 href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >

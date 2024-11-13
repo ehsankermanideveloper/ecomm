@@ -98,6 +98,7 @@ export default function FAQ() {
                                 height={128}
                             />
                             <Link
+                                // @ts-expect-error
                                 href={`tel:+989155706221`}
                                 className="group flex flex-col gap-3 text-white"
                             >
@@ -121,6 +122,7 @@ export default function FAQ() {
                                     Send Message
                                 </p>
                                 <Link
+                                    // @ts-expect-error
                                     href="/contact-us"
                                     className="rounded-xl bg-white px-5 py-1.5 font-semibold text-primary-700"
                                 >

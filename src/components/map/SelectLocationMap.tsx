@@ -27,7 +27,7 @@ const SelectLocationMap: React.FC<Props> = ({
     className,
     onSelectLocation,
 }) => {
-    const [marker, setMarker] = useState<Location>()
+    const [marker, setMarker] = useState<Location | any>()
     const lastMarkerRef = useRef<mapboxgl.Marker | null>(null)
     const [zoom, setZoom] = useState<number>(9)
     const mapContainer = useRef(null)
@@ -102,7 +102,7 @@ const SelectLocationMap: React.FC<Props> = ({
             zoom,
         })
 
-        mapRef.current.on('click', (event) => {
+        mapRef.current.on('click', (event: any) => {
             const { lng, lat } = event.lngLat
             setMarker({
                 longitude: lng,

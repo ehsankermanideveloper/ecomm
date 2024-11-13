@@ -1,13 +1,9 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { localePrefix, defaultLocale, locales, pathnames } from './config'
+import { routing } from './i18n/routing'
 
-const intlMiddleware = createMiddleware({
-    defaultLocale,
-    locales,
-    localePrefix,
-    pathnames,
-})
+const intlMiddleware = createMiddleware(routing)
 
 export default async function middleware(request: NextRequest) {
     try {

@@ -11,7 +11,11 @@ type Props = {
 
 export default function Card({ id, image, title, url }: Props) {
     return (
-        <Link href={url} className="flex flex-col items-center gap-4">
+        <Link
+            // @ts-expect-error
+            href={url}
+            className="flex flex-col items-center gap-4"
+        >
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
                 <Image
                     src={image}

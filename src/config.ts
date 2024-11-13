@@ -26,6 +26,42 @@ export const pathnames: Pathnames<typeof locales> = {
         fa: '/search',
         da: '/search',
     },
+    // '/dashboard': '/dashboard',
+    // '/dashboard/addresses': {
+    //     en: '/dashboard/addresses',
+    //     fa: '/fa/dashboard/addresses',
+    //     da: '/da/dashboard/addresses',
+    // },
+    // '/dashboard/ecomm-plus': {
+    //     en: '/dashboard/ecomm-plus',
+    //     fa: '/fa/dashboard/ecomm-plus',
+    //     da: '/da/dashboard/ecomm-plus',
+    // },
+    // '/dashboard/notifications': {
+    //     en: '/dashboard/notifications',
+    //     fa: '/fa/dashboard/notifications',
+    //     da: '/da/dashboard/notifications',
+    // },
+    // '/dashboard/order': {
+    //     en: '/dashboard/order',
+    //     fa: '/fa/dashboard/order',
+    //     da: '/da/dashboard/order',
+    // },
+    // '/dashboard/profile': {
+    //     en: '/dashboard/profile',
+    //     fa: '/fa/dashboard/profile',
+    //     da: '/da/dashboard/profile',
+    // },
+    // '/dashboard/reviews': {
+    //     en: '/dashboard/reviews',
+    //     fa: '/fa/dashboard/reviews',
+    //     da: '/da/dashboard/reviews',
+    // },
+    // '/dashboard/tickets': {
+    //     en: '/dashboard/tickets',
+    //     fa: '/fa/dashboard/tickets',
+    //     da: '/da/dashboard/tickets',
+    // },
 }
 
 export const localePrefix: LocalePrefix<typeof locales> = 'always'

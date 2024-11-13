@@ -1,8 +1,10 @@
-
+'use client'
 import PaymentStatus from '@/components/checkout/placeOrder/paymentStatus'
 import { redirect } from '@/navigation'
+import { useParams } from 'next/navigation'
 
 export default function Page({ params }: { params: { orderCode: string } }) {
+    const { locale } = useParams()
     const orderCode = params?.orderCode
     if (orderCode)
         return (
@@ -11,5 +13,5 @@ export default function Page({ params }: { params: { orderCode: string } }) {
             </div>
         )
 
-    redirect('/')
+    redirect({ href: '/', locale: locale as string })
 }

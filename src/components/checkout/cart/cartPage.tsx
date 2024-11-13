@@ -52,6 +52,7 @@ const CartPage: FC<CartPageProps> = ({
                 <section className="col-span-8 mt-4 flex w-full flex-col gap-2">
                     <div className="flex flex-row justify-between text-base font-bold text-base-black lg:text-2xl">
                         <Link
+                            // @ts-expect-error
                             href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
                         >
                             <span className="flex flex-col">

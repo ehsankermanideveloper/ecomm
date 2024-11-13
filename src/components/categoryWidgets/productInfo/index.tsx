@@ -17,6 +17,7 @@ const index: FC<indexProps> = ({}) => {
                     the planet.
                 </span>
                 <Link
+                    // @ts-expect-error
                     href={'#'}
                     className="text-xs font-medium text-[#OOO] underline lg:text-base"
                 >

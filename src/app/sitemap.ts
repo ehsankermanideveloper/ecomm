@@ -1,24 +1,25 @@
-import {MetadataRoute} from 'next';
-import {locales, pathnames, defaultLocale, host} from '@/config';
-import {getPathname} from '@/navigation';
+import { MetadataRoute } from 'next'
+import { host } from '@/config'
+import { Locale, getPathname, routing } from '@/i18n/routing'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const keys = Object.keys(pathnames) as Array<keyof typeof pathnames>;
+    return [getEntry('/'), getEntry('/pathnames')]
+}
 
-  function getUrl(
-    key: keyof typeof pathnames,
-    locale: (typeof locales)[number]
-  ) {
-    const pathname = getPathname({locale, href: key});
-    return `${host}/${locale}${pathname === '/' ? '' : pathname}`;
-  }
+type Href = Parameters<typeof getPathname>[0]['href']
 
-  return keys.map((key) => ({
-    url: getUrl(key, defaultLocale),
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((locale) => [locale, getUrl(key, locale)])
-      )
+function getEntry(href: Href) {
+    return {
+        url: getUrl(href, routing.defaultLocale),
+        alternates: {
+            languages: Object.fromEntries(
+                routing.locales.map((locale) => [locale, getUrl(href, locale)])
+            ),
+        },
     }
-  }));
+}
+
+function getUrl(href: Href, locale: Locale) {
+    const pathname = getPathname({ locale, href })
+    return host + pathname
 }

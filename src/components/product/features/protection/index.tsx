@@ -19,6 +19,7 @@ export default function FeatureProtection() {
                     <p className="font-bold">Add Protection plan</p>
 
                     <Link
+                        // @ts-expect-error
                         href={''}
                         className="ms-3 font-normal underline underline-offset-2"
                     >

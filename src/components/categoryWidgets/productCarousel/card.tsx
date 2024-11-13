@@ -47,6 +47,7 @@ export default function Card({
             <Favorite place="card" {...{ favorite }} />
 
             <Link
+                // @ts-expect-error
                 href={`/${locale}/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >

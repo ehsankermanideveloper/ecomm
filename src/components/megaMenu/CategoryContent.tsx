@@ -6,9 +6,9 @@ interface CategoryContentProps {}
 
 const CategoryContent: FC<CategoryContentProps> = ({}) => {
     return (
-        <div className="flex w-full flex-col gap-4 pt-8 px-6 items-start">
+        <div className="flex w-full flex-col items-start gap-4 px-6 pt-8">
             <Image
-            className='m-auto'
+                className="m-auto"
                 src="/category/category1.png"
                 alt=""
                 width={182}
@@ -17,8 +17,16 @@ const CategoryContent: FC<CategoryContentProps> = ({}) => {
             <span className="flex flex-wrap items-start text-base font-semibold text-[#000]">
                 1,000s of summer savings
             </span>
-            <span className='text-[#46474a] font-normal text-sm'>Get low prices on what you love!</span>
-            <Link href={'#'} className='text-[#000] font-medium text-sm underline'>Shop Now</Link>
+            <span className="text-sm font-normal text-[#46474a]">
+                Get low prices on what you love!
+            </span>
+            <Link
+                // @ts-expect-error
+                href={'#'}
+                className="text-sm font-medium text-[#000] underline"
+            >
+                Shop Now
+            </Link>
         </div>
     )
 }

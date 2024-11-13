@@ -1,7 +1,8 @@
 'use client'
 import { ReactNode, useEffect } from 'react'
-import { usePathname, useRouter } from '@/navigation'
+import { usePathname } from '@/navigation'
 import Cookies from 'js-cookie'
+import { useParams, useRouter } from 'next/navigation'
 
 interface AuthorizationProps {
     children: ReactNode
@@ -9,13 +10,14 @@ interface AuthorizationProps {
 
 export default function Authorization({ children }: AuthorizationProps) {
     const router = useRouter()
+    const { locale } = useParams()
     const pathname = usePathname()
 
     const accessToken = Cookies.get('accessToken')
 
     useEffect(() => {
         if (!accessToken) {
-            router.replace(`/auth?backUrl=${pathname}`)
+            router.replace(`${locale}/auth?backUrl=${pathname}`)
         }
     }, [accessToken, router])
 

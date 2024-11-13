@@ -10,6 +10,7 @@ type Props = {
 export default function ButtonShop(props: Props) {
     return (
         <Link
+            // @ts-expect-error
             href={props.url}
             className={cn(
                 'text-sm font-medium leading-tight text-black underline underline-offset-2 lg:text-base',

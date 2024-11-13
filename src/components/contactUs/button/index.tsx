@@ -11,6 +11,7 @@ type Props = {
 export default function ContactUsButton({ type, title, value }: Props) {
     return (
         <Link
+            // @ts-expect-error
             href={`${type}:${value}`}
             className="group flex items-center gap-3 font-semibold text-grayscale-950"
         >

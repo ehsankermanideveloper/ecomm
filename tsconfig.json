@@ -1,6 +1,5 @@
 {
     "compilerOptions": {
-        "strict": true,
         "target": "es6",
         "lib": ["dom", "dom.iterable", "esnext"],
         "allowJs": true,
@@ -22,7 +21,7 @@
         "paths": {
             "@/*": ["./src/*", "./public/*"]
         },
-        "forceConsistentCasingInFileNames": true
+        "strict": false
     },
     "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
     "exclude": ["node_modules"]

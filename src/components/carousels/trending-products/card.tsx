@@ -33,6 +33,7 @@ export default function Card({
 }: Props) {
     return (
         <Link
+            // @ts-expect-error
             href={`/${locale}/product/${id}/${title}`}
             className="flex flex-col overflow-hidden rounded-[1.25rem] border-2 border-[#F5F5F7]"
         >

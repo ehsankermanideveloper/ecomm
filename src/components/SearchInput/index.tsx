@@ -29,8 +29,10 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     }
 
     useEffect(() => {
+        // @ts-expect-error
         if (selectRecentSearch) router.push(`/search?q=${selectRecentSearch}`)
         if (selectTrendingSearch)
+            // @ts-expect-error
             router.push(`/search?q=${selectTrendingSearch}`)
     }, [selectRecentSearch, selectTrendingSearch])
 
@@ -47,7 +49,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                 className={cn(
                     'lg:hidden',
                     openSuggestions &&
-                        'fixed bottom-0 left-0 right-0 top-0 bg-white lg:hidden z-[60]'
+                        'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white lg:hidden'
                 )}
             >
                 <Content

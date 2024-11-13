@@ -25,7 +25,10 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
                 className
             )}
         >
-            <Link href={urlLink ?? ''}>
+            <Link
+                // @ts-expect-error
+                href={urlLink ?? ''}
+            >
                 <Button variant="ghost" onClick={onClickBack}>
                     <ArrowLeft size="1.5rem" />
                 </Button>

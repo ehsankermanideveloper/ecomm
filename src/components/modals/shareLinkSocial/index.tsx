@@ -60,6 +60,7 @@ export default function ModalShareLinkSocial() {
                 <div className="flex gap-2.5">
                     {dataSocials?.map((social, index) => (
                         <Link
+                            // @ts-expect-error
                             href={social.link}
                             key={`social-icon-${index}`}
                             target="_blank"

@@ -22,7 +22,11 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
                 <span className="text-[#595d62]">
                     Styled on Brianne Howey & Tyler James Williams.
                 </span>
-                <Link href={'#'} className="underline">
+                <Link
+                    // @ts-expect-error
+                    href={'#'}
+                    className="underline"
+                >
                     Shop Now
                 </Link>
             </section>

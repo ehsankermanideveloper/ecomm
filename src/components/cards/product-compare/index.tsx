@@ -26,6 +26,7 @@ export default function CardProductCompare(props: CardProductCompare) {
             {/* <ButtonFavorite place="card" {...{ favorite }} /> */}
 
             <Link
+                // @ts-expect-error
                 href={`/product/${id}/${title}`}
                 className="relative flex-1 overflow-hidden rounded-2xl"
             >

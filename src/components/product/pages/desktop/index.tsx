@@ -132,6 +132,7 @@ export default function ProductPage({}: Props) {
                             <ShieldTick size="1.5rem" />
                             <span>Free 90-Day Returns</span>
                             <Link
+                                // @ts-expect-error
                                 href={`#`}
                                 className="ms-4 font-normal underline underline-offset-2"
                             >

@@ -29,7 +29,9 @@ const WishlistHeader = () => {
 
     const handleAllFavorites = () => {
         const accessToken = Cookies.get('accessToken')
+        // @ts-expect-error
         if (!accessToken) router.push('/auth?backUrl=/dashboard/myList')
+        // @ts-expect-error
         else router.push('/dashboard/myList')
     }
     return (

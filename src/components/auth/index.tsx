@@ -1,7 +1,7 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import Image from 'next/image'
-import { useRouter } from '@/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 import CaptchaCode from './CaptchaCode'
@@ -28,6 +28,7 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
+    const { locale } = useParams()
     const userData = useUserData()
     const user = userData?.user?.user
     const { param } = useQueryParams()
@@ -43,7 +44,7 @@ const SignIn: FC<SignInProps> = ({}) => {
             formType !== FormType.changePassword &&
             formType !== FormType.getVerificationCode
         )
-            router.push(backUrl ?? '/')
+            router.push(`${locale}/${backUrl ?? '/'}`)
     }, [user, backUrl, formType])
 
     useEffect(() => {

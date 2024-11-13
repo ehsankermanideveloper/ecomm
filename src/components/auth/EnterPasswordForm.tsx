@@ -5,7 +5,7 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
-import { useRouter } from '@/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
@@ -24,6 +24,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         formState: { errors },
     } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
+    const { locale } = useParams()
     const dispatch = useAppDispatch()
     const router = useRouter()
     const backUrl = param('backUrl')
@@ -41,7 +42,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(async () => {
-                router.push(backUrl ?? '/')
+                router.push(`${locale}/${backUrl ?? '/'}`)
             })
         }
         if (isError && error?.message) {

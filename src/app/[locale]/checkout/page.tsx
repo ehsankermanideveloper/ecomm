@@ -1,6 +1,8 @@
 'use client'
 import { redirect } from '@/navigation'
+import { useParams } from 'next/navigation'
 
 export default function Page() {
-    redirect('/checkout/address')
+    const { locale } = useParams()
+    redirect({ href: '/checkout/address', locale: locale as string })
 }

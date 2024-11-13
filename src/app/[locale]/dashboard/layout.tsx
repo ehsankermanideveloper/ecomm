@@ -1,3 +1,4 @@
+'use client'
 import { Children } from '@/_types'
 import ContainerPrimary from '@/components/containers/primary'
 import DashboardSidebar from '@/components/dashboard/sidebar'

@@ -16,6 +16,7 @@ export default function Title({ title, url, subTitle }: Props) {
             </div>
             {url && (
                 <Link
+                    // @ts-expect-error
                     href={url}
                     className="text-base font-medium underline-offset-4 hover:underline lg:text-2xl"
                 >

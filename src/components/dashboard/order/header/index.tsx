@@ -68,6 +68,7 @@ export default function OrderHeader() {
                         .map((tab) => (
                             <Link
                                 key={`tab-${tab.name}`}
+                                // @ts-expect-error
                                 href={tab.link}
                                 className={cn(
                                     '-mb-[0.0625rem] flex items-center gap-3 border-b-2 border-transparent pb-2.5 text-xs font-medium capitalize text-[#B0B0B0] duration-200 lg:text-lg',

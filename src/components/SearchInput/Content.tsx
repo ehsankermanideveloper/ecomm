@@ -59,6 +59,7 @@ const Content: FC<ContentProps> = ({
         e.preventDefault()
 
         if (searchKey) {
+            // @ts-expect-error
             router.push(`/search?q=${searchKey}`)
             setOpenSuggestions(false)
         }

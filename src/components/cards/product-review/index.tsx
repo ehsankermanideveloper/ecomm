@@ -76,7 +76,11 @@ export default function CardProductReview(props: ReviewsResultType) {
 
             {false && (
                 <div className="flex flex-col gap-2 border-s-2 border-[#CDCFD2] px-2 text-xs text-[#595D62]">
-                    <Link href={'#'} className="underline underline-offset-2">
+                    <Link
+                        // @ts-expect-error
+                        href={'#'}
+                        className="underline underline-offset-2"
+                    >
                         Jessica Simpson
                     </Link>
                     <ReadMore

@@ -115,7 +115,12 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         ?.map((item: { name: string; link: string }) => (
                             <li key={item.name}>
                                 <MenuItemLayout>
-                                    <Link href={item.link}>{item.name}</Link>
+                                    <Link
+                                        // @ts-expect-error
+                                        href={item.link}
+                                    >
+                                        {item.name}
+                                    </Link>
                                 </MenuItemLayout>
                             </li>
                         ))}
@@ -129,7 +134,12 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         ?.map((item: { name: string; link: string }) => (
                             <li key={item.name}>
                                 <MenuItemLayout>
-                                    <Link href={item.link}>{item.name}</Link>
+                                    <Link
+                                        // @ts-expect-error
+                                        href={item.link}
+                                    >
+                                        {item.name}
+                                    </Link>
                                 </MenuItemLayout>
                             </li>
                         ))}

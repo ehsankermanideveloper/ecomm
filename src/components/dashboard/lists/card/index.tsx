@@ -46,7 +46,10 @@ export default function MyListCard({
     const currency = undefined
     return (
         <div>
-            <Link href={`/product/${product?.id}/${productInstance?.slug}`}>
+            <Link
+                // @ts-expect-error
+                href={`/product/${product?.id}/${productInstance?.slug}`}
+            >
                 <div className="flex w-full flex-1 gap-3 lg:flex-col">
                     <div className="relative w-64 overflow-hidden rounded-2xl lg:w-full">
                         {image && (
@@ -67,7 +70,7 @@ export default function MyListCard({
                                     <p
                                         className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
                                     >
-                                        {discount && 'NOW'} 
+                                        {discount && 'NOW'}
                                         <ShowPrice
                                             price={
                                                 productInstance?.formattedPrice

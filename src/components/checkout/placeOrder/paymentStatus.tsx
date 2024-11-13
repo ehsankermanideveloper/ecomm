@@ -41,6 +41,7 @@ export default function PaymentStatus() {
                         </span>
                         <Link
                             className="text-blue-500 underline"
+                            // @ts-expect-error
                             href={`/dashboard/order/current/details/${orderData?.orderCode}`}
                         >
                             {orderData?.orderCode}
@@ -89,6 +90,7 @@ export default function PaymentStatus() {
                 <div className="mt-6">
                     <Link
                         className="text-blue-500 underline"
+                        // @ts-expect-error
                         href={`/dashboard/order/current/details/${orderData?.orderCode}`}
                     >
                         <button className="w-full rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700">

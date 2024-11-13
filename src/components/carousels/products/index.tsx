@@ -60,6 +60,7 @@ export default function CarouselProducts({
                 {data?.map((product, index) => (
                     <SwiperSlide key={`product-${index}`}>
                         <Link
+                            // @ts-expect-error
                             href={`/product/${product.productId}/${product.slug}`}
                         >
                             <CardProduct

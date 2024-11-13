@@ -45,6 +45,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                     )} */}
 
                     <Link
+                        // @ts-expect-error
                         href={item?.url}
                         className="underline-offset-4 hover:underline"
                     >

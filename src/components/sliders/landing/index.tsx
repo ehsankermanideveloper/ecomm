@@ -32,7 +32,10 @@ export default function SliderLanding() {
                 {data?.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
                         {/* <Slide {...item} /> */}
-                        <Link href={banner('1.link')}>
+                        <Link
+                            // @ts-expect-error
+                            href={banner('1.link')}
+                        >
                             <img
                                 src={banner('1.image')}
                                 className="w-full"

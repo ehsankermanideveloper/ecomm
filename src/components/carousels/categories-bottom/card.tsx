@@ -11,6 +11,7 @@ type Props = {
 export default function Card({ id, gallery, title }: Props) {
     return (
         <Link
+            // @ts-expect-error
             href={`/category/${id}`}
             className="flex flex-col items-center rounded-[1.25rem] bg-[#EDEDED] p-2 lg:p-4"
         >

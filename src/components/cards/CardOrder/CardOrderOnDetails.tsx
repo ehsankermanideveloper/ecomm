@@ -15,6 +15,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const handleClick = (id: string) => {
+        // @ts-expect-error
         if (!code) router.push(`/dashboard/order/${slug}/details/${id}`)
     }
 

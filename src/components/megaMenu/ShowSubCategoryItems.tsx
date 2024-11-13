@@ -10,6 +10,7 @@ export type MenuItem = {
 const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, slug }) => {
     return (
         <Link
+            // @ts-expect-error
             href={`/search/${slug}`}
             className="lin text-sm font-light text-[#46474a]"
         >

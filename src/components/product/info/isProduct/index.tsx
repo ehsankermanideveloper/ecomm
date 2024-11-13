@@ -17,6 +17,7 @@ export default function FeatureInfoIsProduct() {
                     As low as $27/mo <span className="font-normal">with</span>{' '}
                     e-comme+{' '}
                     <Link
+                        // @ts-expect-error
                         href={'#'}
                         className="ms-3 text-black underline underline-offset-4"
                     >

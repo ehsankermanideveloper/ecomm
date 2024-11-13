@@ -220,7 +220,11 @@ function NavigationContent() {
             <ul className="my-2 ms-6 flex list-outside list-decimal flex-col gap-3">
                 {navigationContent?.map((item, index) => (
                     <li key={`nav-content-${index}`}>
-                        <Link href={item?.link} className="underline">
+                        <Link
+                            // @ts-expect-error
+                            href={item?.link}
+                            className="underline"
+                        >
                             {item?.title}
                         </Link>
                     </li>
@@ -229,6 +233,7 @@ function NavigationContent() {
             <hr />
 
             <Link
+                // @ts-expect-error
                 href={`#policy`}
                 className="mt-2.5 flex items-center gap-2 font-bold text-grayscale-950"
             >

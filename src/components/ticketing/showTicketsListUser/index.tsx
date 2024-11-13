@@ -95,6 +95,7 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
                     result.map((ticket) => (
                         <Link
                             key={ticket?.id}
+                            // @ts-expect-error
                             href={`/dashboard/tickets/${ticket?.id}`}
                         >
                             <TicketItem

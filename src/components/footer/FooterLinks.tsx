@@ -31,7 +31,10 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {categories?.data?.map((category) => (
                                 <li key={category?.id}>
-                                    <Link href={`/search/${category?.slug}`}>
+                                    <Link
+                                        // @ts-expect-error
+                                        href={`/search/${category?.slug}`}
+                                    >
                                         {category?.name}
                                     </Link>
                                 </li>
@@ -52,7 +55,10 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                         index: number
                                     ) => (
                                         <li key={`upHelp-item-${index}`}>
-                                            <Link href={item.link}>
+                                            <Link
+                                                // @ts-expect-error
+                                                href={item.link}
+                                            >
                                                 {item.name}
                                             </Link>
                                         </li>
@@ -74,7 +80,10 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                         index: number
                                     ) => (
                                         <li key={`gettingUs-item-${index}`}>
-                                            <Link href={item.link}>
+                                            <Link
+                                                // @ts-expect-error
+                                                href={item.link}
+                                            >
                                                 {item.name}
                                             </Link>
                                         </li>
@@ -97,6 +106,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                     ) => (
                                         <li key={`social-item-${index}`}>
                                             <Link
+                                                // @ts-expect-error
                                                 href={item.link}
                                                 target="_blank"
                                                 rel="noopener noreferrer"

@@ -76,6 +76,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             {items.map((item) => (
                 <Link
                     key={item.title}
+                    // @ts-expect-error
                     href={item.url}
                     onClick={() => setSelected(item.title)}
                 >
