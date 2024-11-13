@@ -67,7 +67,17 @@ export type AddressListType = {
 }
 
 export type GetAddressWithLocationType = {
-    result: string
+    result: {
+        address: string
+        location: {
+            country: {
+                name: string
+                id: string
+            }
+            state: string
+            city: string
+        }
+    }
     success: boolean
 }
 

@@ -31,7 +31,7 @@ const SelectLocationMap: React.FC<Props> = ({
     const lastMarkerRef = useRef<mapboxgl.Marker | null>(null)
     const [zoom, setZoom] = useState<number>(9)
     const mapContainer = useRef(null)
-    const mapRef = useRef(null)
+    const mapRef = useRef<any>(null)
     useEffect(() => {
         if (marker && onSelectLocation) onSelectLocation(marker)
     }, [marker, zoom, onSelectLocation])
@@ -80,7 +80,7 @@ const SelectLocationMap: React.FC<Props> = ({
             // Add the new marker and update the lastMarkerRef
             if (marker) {
                 const newMarker = new mapboxgl.Marker()
-                    .setLngLat([marker.longitude, marker.latitude])
+                    .setLngLat([marker.longitude!, marker.latitude!])
                     .setPopup(new mapboxgl.Popup().setHTML(`<BiHome/>`))
                     .addTo(mapRef.current)
 
@@ -94,7 +94,7 @@ const SelectLocationMap: React.FC<Props> = ({
 
     useEffect(() => {
         mapRef.current = new mapboxgl.Map({
-            container: mapContainer.current,
+            container: mapContainer.current!,
             style: 'mapbox://styles/mapbox/streets-v9',
             center: marker
                 ? [marker.longitude, marker.latitude]

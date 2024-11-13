@@ -18,7 +18,6 @@ import {
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useUserData } from '@/queries/user/getUserData'
-import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 

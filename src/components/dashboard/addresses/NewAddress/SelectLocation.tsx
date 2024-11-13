@@ -15,7 +15,7 @@ interface SelectLocationProps {
         location,
     }: {
         location: Location
-        address: string
+        address: any
     }) => void
 }
 

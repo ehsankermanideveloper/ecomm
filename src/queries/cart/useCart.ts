@@ -20,26 +20,28 @@ export interface CartItem {
     productInstanceId: string
 }
 
-export type PartialDataType = {
-    paymentMethodId?: string
-    shipmentMethodId?: string
-    addressId?: string
-    address?: {
-        countryId?: string
-        cityId?: string
-        stateId?: string
-        postalAddress?: string
-        name?: string
-        phone?: string
-        location?: {
-            latitude: number
-            longitude: number
-        }
-        postalCode?: string
-    }
-    saveAddress?: true
-    scheduleDate?: string
-}
+export type PartialDataType =
+    | {
+          paymentMethodId?: string
+          shipmentMethodId?: string
+          addressId?: string
+          address?: {
+              countryId?: string
+              cityId?: string
+              stateId?: string
+              postalAddress?: string
+              name?: string
+              phone?: string
+              location?: {
+                  latitude: number
+                  longitude: number
+              }
+              postalCode?: string
+          }
+          saveAddress?: true
+          scheduleDate?: string
+      }
+    | {}
 
 const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
     const cartId = await getCartId()
