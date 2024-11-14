@@ -5,12 +5,13 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
+import { useRouter } from '@/navigation'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
@@ -42,7 +43,8 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(async () => {
-                router.push(`${locale}/${backUrl ?? '/'}`)
+                // @ts-expect-error
+                router.push(`/${backUrl ?? '/'}`)
             })
         }
         if (isError && error?.message) {
@@ -102,7 +104,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Sign
+                Sign in
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"

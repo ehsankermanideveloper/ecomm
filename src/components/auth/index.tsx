@@ -1,7 +1,6 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import Image from 'next/image'
-import { useParams, useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 import CaptchaCode from './CaptchaCode'
@@ -13,6 +12,7 @@ import GetVerificationCodeForm from './GetOTPCodeForm'
 
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
 import useUserData from '@/queries/auth/useUserData'
+import { useRouter } from '@/navigation'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -28,7 +28,6 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const { locale } = useParams()
     const userData = useUserData()
     const user = userData?.user?.user
     const { param } = useQueryParams()
@@ -44,7 +43,8 @@ const SignIn: FC<SignInProps> = ({}) => {
             formType !== FormType.changePassword &&
             formType !== FormType.getVerificationCode
         )
-            router.push(`${locale}/${backUrl ?? '/'}`)
+            // @ts-expect-error
+            router.push(`/${backUrl ?? '/'}`)
     }, [user, backUrl, formType])
 
     useEffect(() => {

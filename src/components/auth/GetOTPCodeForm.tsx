@@ -7,13 +7,13 @@ import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
 import useLoading from '@/hooks/useLoading'
-import { useRouter } from 'next/navigation'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
 import { useParams } from 'next/navigation'
+import { useRouter } from '@/navigation'
 
 interface GetVerificationCodeFormProps {}
 
@@ -24,7 +24,6 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
-    const { locale } = useParams()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
@@ -78,8 +77,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             type === typeOfAction.SIGNIN
         )
             dispatch(login(data?.result?.token)).then(async () => {
-                router.refresh()
-                router.push(`${locale}/${backUrl ?? '/'}`)
+                // router.refresh()
+                // @ts-expect-error
+                router.push(`/${backUrl ?? '/'}`)
             })
         else if (
             isSuccess &&
