@@ -1,6 +1,6 @@
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import Link from 'next/link'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import {
     Select,
     SelectContent,
@@ -10,14 +10,17 @@ import {
     SelectValue,
 } from '../ui/select'
 import { useRouter } from 'next/navigation'
+import { usePathname } from '@/navigation'
 
 interface SelectLanguageProps {}
 
 const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
     const { locales, locale } = useLocale()
     const { push } = useRouter()
+    const pathname = usePathname()
+
     const handleChangeLocale = async (locale: LocaleCode) => {
-        push(`/${locale}`)
+        push(`/${locale}/${pathname}`)
         document.documentElement.lang = locale
     }
 
@@ -42,6 +45,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                                 <div className="flex flex-row items-center gap-1">
                                     <img
                                         src={`https://flagsapi.com/${language?.flag}/flat/24.png`}
+                                        alt=""
                                     />
                                     {language?.name}
                                 </div>
