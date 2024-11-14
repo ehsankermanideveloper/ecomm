@@ -12,6 +12,7 @@ export default function PaymentStatus() {
     const { data, isSuccess, isLoading } = usePaymentStatus(orderCode as string)
 
     const orderData = data?.result
+
     if (isLoading) return <SkeletonCard />
     if (isSuccess)
         return (

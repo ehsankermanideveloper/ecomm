@@ -1,14 +1,13 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useUserData } from '@/queries/user/getUserData'
 import PageTitle from '../pageTitle'
 import CartPage from './cartPage'
 import OrderSummary from './OrderSummary'
+import useUserData from '@/queries/auth/useUserData'
 
 export default function Cart() {
-    const { userData } = useUserData()
-    const user = userData
+    const { user } = useUserData()
     const cartData = useCartActions()
     const cart = cartData?.cart?.result
 

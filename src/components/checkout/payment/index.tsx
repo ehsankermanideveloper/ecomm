@@ -7,11 +7,9 @@ import {
     useCartActions,
 } from '@/queries/cart/useCart'
 import { CartData } from '@/redux/cart/cartSlice'
-import type { FC } from 'react'
+import { useEffect, type FC } from 'react'
 import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
-import AddDiscount from './components/addDiscount'
-import AddGiftCard from './components/addGiftCard'
 import SelectPayment from './components/selectPayment'
 
 interface PaymentPageProps {
@@ -25,11 +23,16 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const { partialAddInfo } = useCartActions()
     if (cart?.cartItems?.length === 0) push('/cart')
 
+    useEffect(() => {
+        console.log({ availablePaymentMethods: cart.availablePaymentMethods })
+    }, [cart])
+
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         await placeOrderAPI().then(async (placeOrderData) => {
             await getData()
+
             if (placeOrderData.type === TypeOfPlaceOrder.STRIPE)
                 push(
                     // @ts-expect-error

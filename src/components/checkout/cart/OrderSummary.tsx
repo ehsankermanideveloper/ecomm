@@ -2,7 +2,7 @@
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
 
 import type { FC, ReactNode } from 'react'
@@ -21,6 +21,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     submit = false,
     disabledButton = false,
 }) => {
+    const router = useRouter()
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
@@ -60,37 +61,27 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             <span className="text-xl font-bold text-[#000]">{value}</span>
         </span>
     )
-    const ActionButton = ({ className }: { className?: string }) =>
-        submit ? (
-            <Button
-                type="submit"
-                disabled={disabledButton || cart?.cartItems?.length === 0}
-                className={cn(
-                    'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg',
-                    className
-                )}
-            >
-                <span className="mx-1 hidden lg:inline">Continue to </span>
-                Checkout
-            </Button>
-        ) : (
-            <Link
-                // @ts-expect-error
-                href={
-                    disabledButton || cart?.cartItems?.length === 0 ? '#' : url
-                }
-                className={cn('h-12 w-full', className)}
-            >
-                <Button
-                    type="button"
-                    disabled={disabledButton || cart?.cartItems?.length === 0}
-                    className="float-right h-full w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
-                >
-                    <span className="mx-1 hidden lg:inline">Continue to </span>
-                    Checkout
-                </Button>
-            </Link>
-        )
+
+    const handleBtn = () => {
+        if (!submit) {
+            // @ts-expect-error
+            router?.push(url)
+        }
+    }
+    const commonButtonClasses =
+        'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg'
+
+    const ActionButton = ({ className }: { className?: string }) => (
+        <Button
+            type="submit"
+            disabled={disabledButton || cart?.cartItems?.length === 0}
+            className={cn(commonButtonClasses, className)}
+            onClick={handleBtn}
+        >
+            <span className="mx-1 hidden lg:inline">Continue to </span>
+            Checkout
+        </Button>
+    )
     return (
         <>
             <div

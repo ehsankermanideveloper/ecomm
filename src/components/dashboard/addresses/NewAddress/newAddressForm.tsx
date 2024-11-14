@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
+    GetAddressWithLocationType,
     Location,
     NewAddress,
     ResultAddress,
@@ -22,10 +23,10 @@ import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface NewAddressFormProps {
-    postalAddress?: string
+    postalAddress?: GetAddressWithLocationType
     location?: Location
     onClose?: () => void
-    address?: ResultAddress
+    address?: GetAddressWithLocationType
 }
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
@@ -93,7 +94,10 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     }, [useMyName])
 
     useEffect(() => {
-        if (postalAddress) setValue('postalAddress', postalAddress)
+        console.log('postalAddress: ', postalAddress)
+
+        if (postalAddress)
+            setValue('postalAddress', postalAddress?.address?.address)
         if (location) setValue('location', location)
     }, [postalAddress])
 

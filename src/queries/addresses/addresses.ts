@@ -1,10 +1,10 @@
 'use client'
 const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
-import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
-import { toast } from 'react-toastify'
 
 export type Location = {
     latitude?: number | null
@@ -67,18 +67,15 @@ export type AddressListType = {
 }
 
 export type GetAddressWithLocationType = {
-    result: {
-        address: string
-        location: {
-            country: {
-                name: string
-                id: string
-            }
-            state: string
-            city: string
+    address: string
+    location: {
+        country: {
+            name: string
+            id: string
         }
+        state: string
+        city: string
     }
-    success: boolean
 }
 
 export type NewAddress = {
@@ -172,7 +169,7 @@ const deleteAddressApi = async (id: string): Promise<Response<null>> => {
 
 const getAddressWithLocationApi = async (
     location: Location
-): Promise<GetAddressWithLocationType> => {
+): Promise<Response<GetAddressWithLocationType>> => {
     const response = await fetchWithAuth(
         `/locations/maps/lat-lng?lat=${location?.latitude}&long=${location?.longitude}`
     )

@@ -3,12 +3,10 @@ import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import useLoading from '@/hooks/useLoading'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
 import { Add, Location, LocationAdd } from 'iconsax-react'
-import { useEffect } from 'react'
 import ShowAddress from './ShowAddress'
 
 type Props = {
@@ -29,7 +27,10 @@ export default function Addresses({ className }: Props) {
 
             <ul className="mb-10 flex w-full justify-between text-lg font-medium">
                 <li className="-mb-[1px] hidden border-b-4 border-primary-500 pb-2 lg:flex">
-                    <button className="flex items-center gap-2.5 capitalize text-primary-500">
+                    <button
+                        type="button"
+                        className="flex items-center gap-2.5 capitalize text-primary-500"
+                    >
                         My Addresses
                         <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
                             {addresses?.length}
