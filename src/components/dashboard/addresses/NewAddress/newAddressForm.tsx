@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
+    EditAddress,
     GetAddressWithLocationType,
     Location,
     NewAddress,
@@ -26,7 +27,7 @@ interface NewAddressFormProps {
     postalAddress?: GetAddressWithLocationType
     location?: Location
     onClose?: () => void
-    address?: GetAddressWithLocationType
+    address?: EditAddress
 }
 const NewAddressForm: FC<NewAddressFormProps> = ({
     postalAddress,
@@ -59,20 +60,20 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     } = useForm<NewAddress>()
 
     useEffect(() => {
-        if (address?.id) {
-            setValue('cityId', address.cityId)
-            setValue('countryId', address.countryId)
-            setValue('stateId', address.stateId)
-            setValue('postalCode', address.postalCode)
-            setValue('name', address.name)
-            setValue('phone', address.phone)
+        if (address?.address?.id) {
+            setValue('cityId', address.address?.cityId)
+            setValue('countryId', address.address?.countryId)
+            setValue('stateId', address.address?.stateId)
+            setValue('postalCode', address.address?.postalCode)
+            setValue('name', address.address?.name)
+            setValue('phone', address.address?.phone)
         }
     }, [address])
 
     const onSubmit: SubmitHandler<NewAddress> = (data) => {
-        if (address?.id)
+        if (address?.address?.id)
             updateAddress.mutate(
-                { data, id: address?.id },
+                { data, id: address?.address?.id },
                 {
                     onSuccess: async () => {
                         await refetch()
@@ -94,10 +95,13 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     }, [useMyName])
 
     useEffect(() => {
-        console.log('postalAddress: ', postalAddress)
-
-        if (postalAddress)
+        if (postalAddress) {
             setValue('postalAddress', postalAddress?.address?.address)
+            setValue('countryId', postalAddress?.address?.location?.country?.id)
+            setValue('stateId', postalAddress?.address?.location?.state?.id)
+            setValue('cityId', postalAddress?.address?.location?.city?.id)
+        }
+
         if (location) setValue('location', location)
     }, [postalAddress])
 
@@ -140,6 +144,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </p>
             </div>
             <Select
+                defaultValue={
+                    postalAddress?.address?.location?.country?.id ?? ''
+                }
                 value={getValues('countryId')}
                 onValueChange={(e) => setValue('countryId', e)}
             >
@@ -164,6 +171,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <Select
+                defaultValue={postalAddress?.address?.location?.state?.id ?? ''}
                 value={getValues('stateId')}
                 onValueChange={(e) => setValue('stateId', e)}
             >
@@ -186,6 +194,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectContent>
             </Select>
             <Select
+                defaultValue={postalAddress?.address?.location?.city?.id ?? ''}
                 value={getValues('cityId')}
                 onValueChange={(e) => setValue('cityId', e)}
             >

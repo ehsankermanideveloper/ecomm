@@ -1,26 +1,20 @@
+import {
+    EditAddress,
+    GetAddressWithLocationType,
+    Location,
+} from '@/queries/addresses/addresses'
 import { useEffect, useState, type FC } from 'react'
 import NewAddressForm from './newAddressForm'
 import SelectLocation from './SelectLocation'
-import {
-    GetAddressWithLocationType,
-    Location,
-    ResultAddress,
-} from '@/queries/addresses/addresses'
 
 interface NewAddressProps {
     handleClose: () => void
-    address?: GetAddressWithLocationType
+    address?: EditAddress
 }
 
 const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
     const [selectedLocation, setSelectedLocation] = useState<boolean>(false)
-    const [location, setLocation] = useState<GetAddressWithLocationType>()
-
-    useEffect(() => {
-        console.log('address:  ', address)
-
-        if (address?.location) setLocation(address)
-    }, [address])
+    const [location, setLocation] = useState<any>()
 
     const handleSelectLocation = ({
         address,
@@ -45,6 +39,7 @@ const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
     return (
         <SelectLocation
             location={location as Location | undefined}
+            // @ts-expect-error
             onSelectLocation={(location) => handleSelectLocation(location)}
         />
     )

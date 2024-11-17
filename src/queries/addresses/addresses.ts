@@ -67,18 +67,28 @@ export type AddressListType = {
 }
 
 export type GetAddressWithLocationType = {
-    address: string
-    location: {
-        country: {
-            name: string
-            id: string
+    address: {
+        address: string
+        location: {
+            country?: {
+                name: string
+                id: string
+            }
+            state?: {
+                name: string
+                id: string
+            }
+            city?: {
+                name: string
+                id: string
+            }
         }
-        state: string
-        city: string
     }
+    location: Location
 }
 
 export type NewAddress = {
+    id: string
     countryId: string
     cityId: string
     stateId: string
@@ -89,6 +99,7 @@ export type NewAddress = {
     phone: string
     type: 'user' | 'store'
 }
+
 export type CountryType = {
     id: string
     createdAt: string
@@ -113,6 +124,40 @@ export type StateType = {
     name: string
     countryId: string
     location: {}
+}
+
+export interface EditAddress {
+    address: {
+        isActive: boolean
+        id: string
+        createdAt: string
+        updatedAt: string
+        deletedAt: string
+        userId: string
+        countryId: string
+        stateId: string
+        cityId: string
+        postalAddress: string
+        postalCode: string
+        location: {
+            latitude: number
+            longitude: number
+            address: string
+        }
+        name: string
+        phone: string
+        type: 'user'
+        city: {
+            name: string
+        }
+        state: {
+            isActive: boolean
+            name: string
+        }
+        country: {
+            name: string
+        }
+    }
 }
 
 export type StatesType = {

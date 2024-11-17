@@ -1,6 +1,8 @@
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
+import { usePathname } from '@/navigation'
 import Link from 'next/link'
-import { useEffect, type FC } from 'react'
+import { useRouter } from 'next/navigation'
+import { type FC } from 'react'
 import {
     Select,
     SelectContent,
@@ -9,8 +11,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '../ui/select'
-import { useRouter } from 'next/navigation'
-import { usePathname } from '@/navigation'
 
 interface SelectLanguageProps {}
 
