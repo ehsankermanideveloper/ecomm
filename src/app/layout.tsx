@@ -5,7 +5,7 @@ import Script from 'next/script'
 import { cn } from '@/lib/utils'
 import AppProviders from '@/appProviders'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import { DM_Sans, Yekan } from './fonts'
+import { DM_Sans, Yekan, Vazirmatn } from './fonts'
 import { cookies } from 'next/headers'
 
 type Props = {
@@ -43,7 +43,7 @@ export default function RootLayout({ children }: Props) {
 
     return (
         <html
-            className={`h-full ${DM_Sans.variable} ${Yekan.variable}`}
+            className={`h-full ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
             lang={lang}
         >
             <body className={cn('flex h-full flex-col')}>

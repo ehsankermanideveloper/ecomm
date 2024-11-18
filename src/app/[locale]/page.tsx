@@ -18,8 +18,6 @@ export default async function IndexPage() {
         mostViewedProductsWidget,
     } = widgetsData
 
-    
-
     return (
         <>
             <Header mobile mobileMenu />

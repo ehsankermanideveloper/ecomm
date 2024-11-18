@@ -1,3 +1,6 @@
+import useLanguages, {
+    LanguagesResultType,
+} from '@/queries/languages/useLanguages'
 import Cookies from 'js-cookie'
 import { useParams } from 'next/navigation'
 
@@ -48,35 +51,39 @@ const useLocale = () => {
     const params = useParams()
     const localeCode = params?.locale ?? LocaleCode.DA
 
-    const locales: Locale[] = [
-        {
-            direction: LocaleDirection.LTR,
-            locale: LocaleCode.EN,
-            name: LocaleName.ENGLISH,
-            status: true,
-            isDefault: true,
-            flag: Flag.GB,
-        },
-        {
-            direction: LocaleDirection.RTL,
-            locale: LocaleCode.FA,
-            name: LocaleName.PERSIAN,
-            status: true,
-            isDefault: false,
-            flag: Flag.IR,
-        },
-        {
-            direction: LocaleDirection.RTL,
-            locale: LocaleCode.DA,
-            name: LocaleName.DARI,
-            status: true,
-            isDefault: false,
-            flag: Flag.AF,
-        },
-    ]
+    const { data } = useLanguages()
 
-    const getLocaleByCode = (code: LocaleCode): Locale | undefined => {
-        return locales.find((loc) => loc.locale === code)
+    // const locales: Locale[] = [
+    //     {
+    //         direction: LocaleDirection.LTR,
+    //         locale: LocaleCode.EN,
+    //         name: LocaleName.ENGLISH,
+    //         status: true,
+    //         isDefault: true,
+    //         flag: Flag.GB,
+    //     },
+    //     {
+    //         direction: LocaleDirection.RTL,
+    //         locale: LocaleCode.FA,
+    //         name: LocaleName.PERSIAN,
+    //         status: true,
+    //         isDefault: false,
+    //         flag: Flag.IR,
+    //     },
+    //     {
+    //         direction: LocaleDirection.RTL,
+    //         locale: LocaleCode.DA,
+    //         name: LocaleName.DARI,
+    //         status: true,
+    //         isDefault: false,
+    //         flag: Flag.AF,
+    //     },
+    // ]
+
+    const locales: LanguagesResultType[] = data?.result
+
+    const getLocaleByCode = (code: string): LanguagesResultType | undefined => {
+        return locales?.find((loc) => loc.localeCode === code)
     }
 
     const getSavedLocale = (): LocaleCode | null => {

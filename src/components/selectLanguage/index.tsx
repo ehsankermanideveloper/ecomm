@@ -1,3 +1,4 @@
+'use client'
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { usePathname } from '@/navigation'
 import Link from 'next/link'
@@ -27,7 +28,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
     return (
         <Select
             defaultValue="en"
-            value={locale.locale}
+            value={locale?.localeCode}
             onValueChange={handleChangeLocale}
         >
             <SelectTrigger className="w-max gap-1 bg-transparent focus:border-none focus:outline-none">
@@ -37,17 +38,17 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                 <SelectGroup>
                     {locales?.map((language) => (
                         <SelectItem
-                            key={language.locale}
-                            value={language?.locale}
+                            key={language?.localeCode}
+                            value={language?.localeCode}
                             className="flex flex-row"
                         >
-                            <Link href={`/${language.locale}`}>
-                                <div className="flex flex-row items-center gap-1">
+                            <Link href={`/${language?.localeCode}`}>
+                                <div className="flex items-center gap-1">
                                     <img
-                                        src={`https://flagsapi.com/${language?.flag}/flat/24.png`}
+                                        src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
                                         alt=""
                                     />
-                                    {language?.name}
+                                    {language?.localeName}
                                 </div>
                             </Link>
                         </SelectItem>

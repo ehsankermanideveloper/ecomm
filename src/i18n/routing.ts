@@ -1,7 +1,6 @@
 import { createNavigation } from 'next-intl/navigation'
 import { defineRouting } from 'next-intl/routing'
-
-export const locales = ['en', 'fa', 'da'] as const
+import { locales } from '../config'
 
 export const routing = defineRouting({
     locales,
@@ -11,69 +10,69 @@ export const routing = defineRouting({
         '/auth': '/auth',
         '/pathnames': {
             en: '/pathnames',
-            fa: '/pathnames',
+            'fa-AF': '/pathnames',
             da: '/pathnames',
         },
         '/product': {
             en: '/product',
-            fa: '/product',
+            'fa-AF': '/product',
             da: '/product',
         },
         '/welcome': {
             en: '/welcome',
-            fa: '/welcome',
+            'fa-AF': '/welcome',
             da: '/welcome',
         },
         '/search': {
             en: '/search',
-            fa: '/search',
+            'fa-AF': '/search',
             da: '/search',
         },
         '/cart': {
             en: '/cart',
-            fa: '/cart',
+            'fa-AF': '/cart',
             da: '/cart',
         },
         '/checkout/address': '/checkout/address',
         '/dashboard/order/current': '/dashboard/order/current',
         '/dashboard': {
             en: '/dashboard',
-            fa: '/dashboard',
+            'fa-AF': '/dashboard',
             da: '/dashboard',
         },
         '/dashboard/addresses': {
             en: '/dashboard/addresses',
-            fa: '/dashboard/addresses',
+            'fa-AF': '/dashboard/addresses',
             da: '/dashboard/addresses',
         },
         '/dashboard/ecomm-plus': {
             en: '/dashboard/ecomm-plus',
-            fa: '/dashboard/ecomm-plus',
+            'fa-AF': '/dashboard/ecomm-plus',
             da: '/dashboard/ecomm-plus',
         },
         '/dashboard/notifications': {
             en: '/dashboard/notifications',
-            fa: '/dashboard/notifications',
+            'fa-AF': '/dashboard/notifications',
             da: '/dashboard/notifications',
         },
         '/dashboard/order': {
             en: '/dashboard/order',
-            fa: '/dashboard/order',
+            'fa-AF': '/dashboard/order',
             da: '/dashboard/order',
         },
         '/dashboard/profile': {
             en: '/dashboard/profile',
-            fa: '/dashboard/profile',
+            'fa-AF': '/dashboard/profile',
             da: '/dashboard/profile',
         },
         '/dashboard/reviews': {
             en: '/dashboard/reviews',
-            fa: '/dashboard/reviews',
+            'fa-AF': '/dashboard/reviews',
             da: '/dashboard/reviews',
         },
         '/dashboard/tickets': {
             en: '/dashboard/tickets',
-            fa: '/dashboard/tickets',
+            'fa-AF': '/dashboard/tickets',
             da: '/dashboard/tickets',
         },
     },
