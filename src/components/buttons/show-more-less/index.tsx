@@ -3,8 +3,10 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useState } from 'react'
 import { type ButtonShowMoreLess } from './type'
+import { useTranslations } from 'next-intl'
 
 export default function ButtonShowMoreLess(props: ButtonShowMoreLess) {
+    const t = useTranslations()
     const { setter, moreCount, lessCount } = props
 
     const largeScreen = useLargeScreen()
@@ -23,7 +25,7 @@ export default function ButtonShowMoreLess(props: ButtonShowMoreLess) {
         >
             {showMore ? (
                 <>
-                    Show More
+                    {t('showMore')}
                     <ArrowDown2
                         size={largeScreen ? '1.5rem' : '0.875rem'}
                         variant="Outline"
@@ -31,7 +33,7 @@ export default function ButtonShowMoreLess(props: ButtonShowMoreLess) {
                 </>
             ) : (
                 <>
-                    Show Less
+                    {t('showLess')}
                     <ArrowUp2
                         size={largeScreen ? '1.5rem' : '0.875rem'}
                         variant="Outline"

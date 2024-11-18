@@ -24,10 +24,13 @@ import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
 import useReviews from '@/queries/reviews/useReviews'
 import { useParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 
 type Props = {}
 
 export default function ProductPage({}: Props) {
+    const t = useTranslations()
+    const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
     const { product, attributes, suggestedInstance } = useProductData()
     const { status, data: reviewsData } = useReviews(slug[1])
@@ -122,21 +125,18 @@ export default function ProductPage({}: Props) {
 
                         <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
                             <Profile2User size="1.5rem" />
-                            <span>
-                                Members with Plus status get free online
-                                Shipping.
-                            </span>
+                            <span>{translateProduct('shipping-message')}</span>
                         </div>
 
                         <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
                             <ShieldTick size="1.5rem" />
-                            <span>Free 90-Day Returns</span>
+                            <span>{translateProduct('90-day')}</span>
                             <Link
                                 // @ts-expect-error
                                 href={`#`}
                                 className="ms-4 font-normal underline underline-offset-2"
                             >
-                                Details
+                                {t('details')}
                             </Link>
                         </div>
                     </div>

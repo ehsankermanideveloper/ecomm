@@ -1,3 +1,4 @@
+'use  client'
 import { Heart, Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
 import React from 'react'
@@ -9,6 +10,7 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import Image from 'next/image'
 import { FormattedPrice } from '@/queries/types'
 import ShowPrice from '@/components/showPrice'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     id: string
@@ -47,6 +49,7 @@ export default function Card({
     locale,
     className,
 }: Props) {
+    const t = useTranslations()
     return (
         <div className={cn('relative h-full', className)}>
             {/* <ButtonFavorite place="card" {...{ favorite }} /> */}
@@ -97,7 +100,9 @@ export default function Card({
                 <div className="mt-auto flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-[#847379]">
+                        ({reviews} {t('reviews')})
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

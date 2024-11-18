@@ -8,6 +8,7 @@ import BadgeOffer from '@/components/ui/Badge.offer'
 import Image from 'next/image'
 import { FormattedPrice } from '@/queries/types'
 import ShowPrice from '@/components/showPrice'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     id: string
@@ -44,6 +45,7 @@ export default function Card({
     toPrice,
     locale,
 }: Props) {
+    const t = useTranslations()
     return (
         <div className="relative block">
             {/* favorite */}
@@ -95,7 +97,9 @@ export default function Card({
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-[#847379]">
+                        ({reviews} {t('reviews')})
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

@@ -6,12 +6,13 @@ import {
     TicketTypeEnum,
     useTicketingData,
 } from '@/queries/ticketing/useTicketingData'
+import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface CreateTicketFormProps {
     handleClose?: () => void
-    title?:string
+    title?: string
     refId?: string
     refType?: TicketTypeEnum
     refSubject?: ReactNode | string
@@ -30,6 +31,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
     refType,
     refSubject,
 }) => {
+    const t = useTranslations()
     const {
         reset,
         register,
@@ -63,10 +65,10 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
         >
             <InputWithActionButton
                 autoFocus
-                placeholder="Enter Title"
-                value={title??null}
+                placeholder={t('title-placeholder')}
+                value={title ?? null}
                 type="text"
-                label="Title"
+                label={t('title')}
                 {...register('title', {
                     required: 'Title is required',
                 })}
@@ -74,13 +76,14 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             />
             {refType !== TicketTypeEnum.OTHER ? (
                 <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
-                    About <span className="text-black">{refSubject}</span>
+                    {t('about')}{' '}
+                    <span className="text-black">{refSubject}</span>
                 </span>
             ) : (
                 <InputWithActionButton
-                    placeholder="Enter About"
+                    placeholder={t('about-placeholder')}
                     type="text"
-                    label="About"
+                    label={t('about')}
                     readOnly={refType !== TicketTypeEnum.OTHER}
                     {...register('about', {
                         required: 'About is required',
@@ -91,14 +94,15 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             )}
             <div className="flex w-full flex-col justify-start">
                 <span className="text-sm font-medium text-[#3E5D66]">
-                    Enter Your Message
+                    {t('message-title')}
                 </span>
                 <Textarea
                     {...register('message', {
                         required: 'Message is required',
                     })}
                     rows={10}
-                    placeholder="Type your message here."
+                    placeholder={t('message-placeholder')}
+                    className="resize-none"
                 />
                 {errors?.message?.message && (
                     <span className="text-red-500">
@@ -106,14 +110,18 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                     </span>
                 )}
             </div>
-            <UploadImage label="add images" className='w-full' filesID={setFileIds} />
+            <UploadImage
+                label={t('upload-title-3')}
+                className="w-full"
+                filesID={setFileIds}
+            />
 
             <Button
                 disabled={createTicket?.isPending}
                 type="submit"
                 className="float-right h-6 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-2 lg:text-lg"
             >
-                Create
+                {t('create')}
             </Button>
         </form>
     )

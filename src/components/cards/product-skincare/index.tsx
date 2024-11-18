@@ -7,6 +7,7 @@ import Favorite from '../../buttons/favorite'
 import ColorBullets from '../../color__bullets'
 import Image from 'next/image'
 import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     id?: string
@@ -44,6 +45,8 @@ export default function CardProductSkincare(props: Props) {
         toPrice,
         slug,
     } = props
+
+    const t = useTranslations()
 
     return (
         <div className="relative">
@@ -103,7 +106,9 @@ export default function CardProductSkincare(props: Props) {
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-[#847379]">
+                        ({reviews} {t('reviews')})
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

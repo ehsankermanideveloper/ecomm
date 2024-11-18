@@ -12,14 +12,17 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
+import { useTranslations } from 'next-intl'
 
 export default function AboutProduct() {
+    const t = useTranslations()
+    const translateProduct = useTranslations('productPage')
     const { product, suggestedInstance } = useProductData()
 
     return (
         <div>
             <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
-                About This item
+                {translateProduct('about-item')}
             </p>
 
             <Accordion
@@ -32,12 +35,11 @@ export default function AboutProduct() {
                         className="text-xs font-bold text-black lg:text-lg"
                         aria-label="Description"
                     >
-                        Description
+                        {t('descriptions')}
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
                         {product?.description?.html ? (
                             <div className="editor-output ql-editor">
-                                <h3>Editor Output:</h3>
                                 {/* Render the output with the correct Quill styles */}
                                 <div
                                     dangerouslySetInnerHTML={{
@@ -46,14 +48,14 @@ export default function AboutProduct() {
                                 />
                             </div>
                         ) : (
-                            <p>No description available.</p>
+                            <p>{translateProduct('not-descriptions')}</p>
                         )}
                     </AccordionContent>
                 </AccordionItem>
 
                 <AccordionItem value="item-2">
                     <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
-                        Specification
+                        {t('specification')}
                     </AccordionTrigger>
                     <AccordionContent aria-label="Specification">
                         {suggestedInstance?.fieldsValue?.length ? (
@@ -75,7 +77,7 @@ export default function AboutProduct() {
                                 )}
                             </ul>
                         ) : (
-                            <p>No specifications available.</p>
+                            <p>{translateProduct('not-specification')}</p>
                         )}
                     </AccordionContent>
                 </AccordionItem>

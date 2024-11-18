@@ -24,6 +24,7 @@ import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
 import useReviews from '@/queries/reviews/useReviews'
 import { useParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 
 const dataAllReviews = [
     {
@@ -105,6 +106,7 @@ const dataAllReviews = [
 ]
 
 export default function ProductPageMobile() {
+    const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
     const { suggestedInstance, attributes, product } = useProductData()
     const { data: reviewsData } = useReviews(slug[1])
@@ -157,7 +159,7 @@ export default function ProductPageMobile() {
                     {instance?.title}
                 </h1>
 
-                <p className="font-normal">Price when purchased Online !</p>
+                <p className="font-normal">{translateProduct('purchased')}</p>
 
                 <hr className="mt-5 border-t-2" />
 
@@ -188,9 +190,7 @@ export default function ProductPageMobile() {
                 <div className="mt-5 flex items-start gap-2 text-black">
                     <Profile2User size="1.5rem" />
 
-                    <span>
-                        Members with Plus status get free online Shipping.
-                    </span>
+                    <span>{translateProduct('shipping-message')}</span>
                 </div>
 
                 <div className="my-3 flex items-start gap-2 font-bold text-black">

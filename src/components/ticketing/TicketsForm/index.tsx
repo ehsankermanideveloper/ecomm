@@ -1,9 +1,10 @@
+'use client'
 import Modal2 from '@/components/modals/modal2'
 import { cn } from '@/lib/utils'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 import CreateTicketForm from './CreateTicketForm'
-import Authorization from '@/components/authorization'
 
 interface indexProps {
     handleClose?: () => void
@@ -24,17 +25,16 @@ const CreateTicket: FC<indexProps> = ({
     trigger,
     className,
 }) => {
+    const t = useTranslations()
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
-            <Authorization>
-                <CreateTicketForm
-                    title={title}
-                    refSubject={refSubject}
-                    handleClose={handleClose}
-                    refId={refId}
-                    refType={refType}
-                />
-            </Authorization>
+            <CreateTicketForm
+                title={title}
+                refSubject={refSubject}
+                handleClose={handleClose}
+                refId={refId}
+                refType={refType}
+            />
         )
     }
 
@@ -44,7 +44,8 @@ const CreateTicket: FC<indexProps> = ({
             trigger={trigger}
             onClose={handleClose}
             component={Component}
-            modalName="Create Ticket"
+            modalName={t('createTicket')}
+            authCheck
         />
     )
 }

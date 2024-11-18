@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 import { Star1, TruckFast } from 'iconsax-react'
 import Image from 'next/image'
 import ShowPrice from '@/components/showPrice'
+import { useTranslations } from 'next-intl'
 
 interface ProductItemProps {
     product: Product
@@ -35,6 +36,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
     } = product
 
     const discount = undefined
+    const t = useTranslations()
 
     return (
         <div className={cn('grid grid-cols-12 gap-4', className)}>
@@ -122,7 +124,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{review?.avg}</span>{' '}
                     <span className="text-[#847379]">
-                        ({review?.count} Reviews)
+                        ({review?.count} {t('reviews')})
                     </span>
                 </div>
 

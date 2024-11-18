@@ -1,9 +1,11 @@
 'use client'
 import { Link } from '@/navigation'
 import { Copy } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 export default function ModalShareLinkSocial() {
+    const t = useTranslations()
     const currentURL = window.location.href
     const [isCopy, setIsCopy] = useState(false)
 
@@ -53,9 +55,7 @@ export default function ModalShareLinkSocial() {
             </div> */}
 
             <div className="flex flex-col gap-3 border-b border-[#DDDDDD] px-4 py-4">
-                <span className="text-black">
-                    Share this product with your friends!
-                </span>
+                <span className="text-black">{t('share-title')}</span>
 
                 <div className="flex gap-2.5">
                     {dataSocials?.map((social, index) => (
@@ -83,7 +83,8 @@ export default function ModalShareLinkSocial() {
                 >
                     {!isCopy ? (
                         <>
-                            <Copy size="1.25rem" /> <span>Copy Link</span>
+                            <Copy size="1.25rem" />{' '}
+                            <span>{t('copy-link')}</span>
                         </>
                     ) : (
                         'The site address was copied!'
