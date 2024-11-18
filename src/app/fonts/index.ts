@@ -99,3 +99,52 @@ export const Yekan = localFont({
     ],
     variable: '--Yekan',
 })
+
+export const Vazirmatn = localFont({
+    src: [
+        {
+            path: './Vazirmatn/static/Vazirmatn-Thin.ttf',
+            weight: '100',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-Light.ttf',
+            weight: '300',
+            style: 'normal',
+        },
+
+        {
+            path: './Vazirmatn/static/Vazirmatn-Regular.ttf',
+            weight: '400',
+            style: 'normal',
+        },
+
+        {
+            path: './Vazirmatn/static/Vazirmatn-Medium.ttf',
+            weight: '500',
+            style: 'normal',
+        },
+
+        {
+            path: './Vazirmatn/static/Vazirmatn-SemiBold.ttf',
+            weight: '600',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-Bold.ttf',
+            weight: '700',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-ExtraBold.ttf',
+            weight: '800',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-Black.ttf',
+            weight: '900',
+            style: 'normal',
+        },
+    ],
+    variable: '--Vazirmatn',
+})

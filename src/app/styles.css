@@ -75,14 +75,17 @@
         font-family: var(--DM_Sans);
         direction: ltr;
     }
-    html[lang='da'],
-    html[lang='fa'] {
+    html[lang='fa-AF'] {
         font-family: var(--Yekan);
+        direction: rtl;
+    }
+    html[lang='fa'] {
+        font-family: var(--Vazirmatn);
         direction: rtl;
     }
 
     html[lang='ps'] {
-        font-family: var(--Yekan);
+        font-family: var(--Vazirmatn);
         direction: rtl;
     }
     body {
