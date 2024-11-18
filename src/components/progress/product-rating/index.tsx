@@ -2,6 +2,7 @@
 import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
 import ProgressBar from '../bar'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     className?: string
@@ -12,6 +13,7 @@ export default function ProgressbarProductRating({
     className,
     productInstanceSlug,
 }: Props) {
+    const t = useTranslations()
     const data = useReviewRating(productInstanceSlug)
 
     return (
@@ -20,7 +22,7 @@ export default function ProgressbarProductRating({
                 data?.result.ratings.map(({ rate, percent }, index) => (
                     <ProgressBar
                         key={`percent-${index}`}
-                        title={`${rate} star`}
+                        title={`${rate} ${t('star')}`}
                         percent={percent}
                     />
                 ))}

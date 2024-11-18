@@ -6,6 +6,7 @@ import { Star1, TruckFast } from 'iconsax-react'
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 
 export type CardProps = {
     id: string
@@ -42,6 +43,7 @@ export default function Card({
     locale,
     formattedPrice,
 }: CardProps) {
+    const t = useTranslations()
     return (
         <div className="relative">
             <Favorite place="card" {...{ favorite }} />
@@ -91,7 +93,9 @@ export default function Card({
                 <div className="flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-[#847379]">
+                        ({reviews} {t('reviews')})
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

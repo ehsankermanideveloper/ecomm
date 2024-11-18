@@ -5,15 +5,17 @@ import { type Sellers } from './type'
 import CardSeller from '@/components/cards/sellers'
 import { Seller } from '@/components/cards/sellers/type'
 import useProductData from '@/queries/product/useProductData'
+import { useTranslations } from 'next-intl'
 
 export default function Sellers() {
+    const translateProduct = useTranslations('productPage')
     const { instances } = useProductData()
     const [previewSellers, setPreviewSellers] = useState(3)
 
     return (
         <>
             <p className="mt-10 text-lg font-bold text-black">
-                Sellers of this product
+                {translateProduct('seller-list-title')}
             </p>
             {instances?.map(
                 (item, index) =>

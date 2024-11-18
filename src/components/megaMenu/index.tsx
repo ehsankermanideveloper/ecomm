@@ -19,6 +19,7 @@ import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
 import { Link } from '@/navigation'
+import useDir from '@/hooks/useDir'
 
 export function MegaMenu() {
     const { locale } = useParams()
@@ -69,7 +70,7 @@ export function MegaMenu() {
         }
     }, [isMenuOpen])
 
-    const dir = locale === 'fa' || locale === 'da' ? 'rtl' : 'ltr'
+    const dir = useDir()
 
     return (
         <div className="z-[21] w-full bg-[#F5F5F5] py-2">

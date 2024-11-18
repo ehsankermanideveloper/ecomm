@@ -1,12 +1,12 @@
-import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
-import { Star1, TruckFast } from 'iconsax-react'
-import { type CardProductCompare } from './type'
-import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
+import Image from '@/components/image'
 import PriceOffer from '@/components/prices/offer'
 import BadgeOffer from '@/components/ui/Badge.offer'
-import Image from '@/components/image'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { Star1 } from 'iconsax-react'
+import { type CardProductCompare } from './type'
+import { useTranslations } from 'next-intl'
 
 export default function CardProductCompare(props: CardProductCompare) {
     const {
@@ -20,6 +20,8 @@ export default function CardProductCompare(props: CardProductCompare) {
         className,
         formattedPrice,
     } = props
+
+    const t = useTranslations()
 
     return (
         <div className={cn('relative h-full', className)}>
@@ -72,7 +74,9 @@ export default function CardProductCompare(props: CardProductCompare) {
                 <div className="mt-auto flex items-center gap-1.5 text-xs font-bold">
                     <Star1 color="#FFC700" size="1rem" />{' '}
                     <span className="text-black">{rates}</span>{' '}
-                    <span className="text-[#847379]">({reviews} Reviews)</span>
+                    <span className="text-[#847379]">
+                        ({reviews} {t('reviews')})
+                    </span>
                 </div>
 
                 <div className="flex items-center gap-5">

@@ -5,16 +5,19 @@ import { type ButtonAddToCart } from './type'
 import ModalAddToCart from '@/components/modals/addTocart'
 import Modal2 from '@/components/modals/modal2'
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 export default function ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
+    const translateProduct = useTranslations('productPage')
+    const t = useTranslations()
     const [open, setOpen] = useState<boolean>(false)
     const { addToCart, cart } = useCartActions()
 
     const handleAddToCart = () => {
-        const result = addToCart.mutate({
+        addToCart.mutate({
             productInstanceId: productInstanceId,
             qty: 1,
         })
@@ -28,7 +31,7 @@ export default function ButtonAddToCart({
     return (
         <>
             <Modal2
-                className="h-auto w-full rounded-t-3xl lg:max-w-[400px] "
+                className="h-auto w-full rounded-t-3xl lg:max-w-[400px]"
                 open={open}
                 modalName=""
                 trigger={''}
@@ -42,9 +45,9 @@ export default function ButtonAddToCart({
                     className
                 )}
                 style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
-                aria-label="add to cart"
+                aria-label={t('addToCart')}
             >
-                Add to cart
+                {t('addToCart')}
             </ButtonModal>
         </>
     )

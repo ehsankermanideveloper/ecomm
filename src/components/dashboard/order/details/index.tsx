@@ -40,6 +40,7 @@ import TrackingHistory from '../TrackingHistory'
 import ShowFieldValue from './ShowFieldValue'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import BankTransferTable from '../bankTransfer/table'
+import { useTranslations } from 'next-intl'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -55,6 +56,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 })
 
 export default function OrderDetails() {
+    const t = useTranslations()
     const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
     const { slug, code } = useParams()
@@ -162,7 +164,7 @@ export default function OrderDetails() {
                             className="hidden"
                             variant="ghost"
                         >
-                            create ticket
+                            {t('createTicket')}
                         </Button>
                     }
                     refSubject={`create ticket for order: ${result?.orderCode}`}
@@ -181,7 +183,7 @@ export default function OrderDetails() {
                                 variant="ghost"
                                 onClick={handleCreateTicket}
                             >
-                                create ticket
+                                {t('createTicket')}
                             </Button>
                         </DropdownMenuItem>
                     </DropdownMenuContent>

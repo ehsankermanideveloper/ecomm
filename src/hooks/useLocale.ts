@@ -11,8 +11,8 @@ export enum LocaleDirection {
 
 export enum LocaleCode {
     EN = 'en',
-    FA = 'fa',
-    DA = 'da',
+    DA = 'fa-AF',
+    PS = 'ps',
 }
 
 export enum Flag {

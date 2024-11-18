@@ -28,6 +28,7 @@ import React from 'react'
 import Modal2 from '@/components/modals/modal2'
 import ModalWriteReview from '@/components/modals/writeReview'
 import useReviews from '@/queries/reviews/useReviews'
+import { useTranslations } from 'next-intl'
 
 const data = Array.from({ length: 9 })
 
@@ -46,6 +47,8 @@ const dataTags = [
 ]
 
 export default function ProductReviews() {
+    const t = useTranslations()
+    const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
 
     const rating = useReviewRating()
@@ -81,7 +84,7 @@ export default function ProductReviews() {
                     <div className="w-full">
                         {largeScreen && (
                             <h3 className="mb-5 text-2xl font-bold text-black">
-                                Customer Ratings & Reviews
+                                {translateProduct('customer-review')}
                             </h3>
                         )}
 
@@ -118,7 +121,7 @@ export default function ProductReviews() {
                                         <Modal2
                                             trigger={
                                                 <button className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white">
-                                                    Write a review
+                                                    {t('writeAReview')}
                                                 </button>
                                             }
                                             component={<ModalWriteReview />}
@@ -137,7 +140,7 @@ export default function ProductReviews() {
                                         <Modal2
                                             trigger={
                                                 <button className="flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white">
-                                                    Write a review
+                                                    {t('writeAReview')}
                                                 </button>
                                             }
                                             component={<ModalWriteReview />}
@@ -225,7 +228,7 @@ export default function ProductReviews() {
 
                 <div className="mt-10 flex flex-col gap-3 lg:flex-row lg:items-center">
                     <p className="text-xl font-bold text-black">
-                        {total ?? 0} Reviews
+                        {total ?? 0} {t('reviews')}
                     </p>
 
                     <div className="ms-auto flex gap-5 lg:gap-10">

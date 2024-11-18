@@ -11,12 +11,14 @@ import { FormEvent, useState } from 'react'
 import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../../form'
 import { FileType } from '../../form/uploadImage/type'
 import Rating from '../../rating'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     productInstanceId?: string
 }
 
 export default function ModalWriteReview({ productInstanceId }: Props) {
+    const t = useTranslations()
     const searchParams = useSearchParams()
     const field = searchParams.get('attributes[0][f]') || ''
     const value = searchParams.get('attributes[0][v]') || ''
@@ -84,7 +86,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
             <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
                 <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                     <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
-                        Write a review
+                        {t('writeAReview')}
                     </p>
                 </div>
 
@@ -116,14 +118,14 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
 
                     <div className="px-4 py-5">
                         <p className="font-xl text-xl font-semibold text-black">
-                            Describe your point of view
+                            {t('review-title')}
                         </p>
 
                         {error && <p className="text-error-600">{error}</p>}
 
                         <div className="mt-5 flex flex-col gap-4">
                             <Input
-                                label="Comment Title"
+                                label={t('comment-title')}
                                 name="title"
                                 value={title}
                                 onChange={(e) =>
@@ -132,16 +134,16 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                             />
 
                             <InputPoints
-                                label="Positive Points"
+                                label={t('positive-points')}
                                 data={setPositivePoints}
                             />
                             <InputPoints
-                                label="Negative Points"
+                                label={t('negative-points')}
                                 data={setNegativePoints}
                             />
                             <TextArea
-                                label="Comment text"
-                                placeholder="Enter a description..."
+                                label={t('comment-text')}
+                                placeholder={t('description-placeholder')}
                                 name="content"
                                 value={content}
                                 onChange={(e) =>
@@ -149,19 +151,19 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                                 }
                             />
                             <UploadImage
-                                label="Upload image (Optional)"
+                                label={t('upload-title-1')}
                                 filesID={setFilesID}
                             />
 
                             <div className="flex items-center justify-between">
                                 <span className="text-xl font-medium">
-                                    Rate it!
+                                    {t('rate-it')}
                                 </span>
                                 <Rating setCount={setRating} count={rating} />
                             </div>
 
                             <CheckBox
-                                label="Post a comment anonymously"
+                                label={t('review-anonymously')}
                                 name="isAnonymous"
                                 onChange={(e) =>
                                     setIsAnonymous(e.currentTarget.checked)
@@ -181,7 +183,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                         {addReviewMutation.isPending ? (
                             <Loader />
                         ) : (
-                            'Register a comment'
+                            t('review-register')
                         )}
                     </button>
                 </div>

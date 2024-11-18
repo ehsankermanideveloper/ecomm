@@ -1,23 +1,15 @@
 'use client'
-import {
-    CheckBox,
-    Input,
-    InputPoints,
-    TextArea,
-    UploadImage,
-} from '@/components/form'
+import { CheckBox, Input, InputPoints, TextArea } from '@/components/form'
 import { FileType } from '@/components/form/uploadImage/type'
 import Image from '@/components/image'
-import Price from '@/components/prices/price'
 import Rating from '@/components/rating'
 import { useRouter } from '@/navigation'
-import useProductData from '@/queries/product/useProductData'
 import getReviewFetch from '@/queries/reviews/getReviewFetch'
 import useReviewUpdate from '@/queries/reviews/useReviewUpdate'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
-import useGetProduct from '@/queries/useGetProduct'
 import { useQueryClient } from '@tanstack/react-query'
 import { Loader } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { FormEvent, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 
@@ -25,6 +17,7 @@ export default function UpdateReview({
     handleClose,
     ...review
 }: UserReviewsResultType & { handleClose: () => void }) {
+    const t = useTranslations()
     const router = useRouter()
     const [positivePoints, setPositivePoints] = useState<string[]>([])
     const [negativePoints, setNegativePoints] = useState<string[]>([])
@@ -101,7 +94,7 @@ export default function UpdateReview({
         <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
             <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
-                    Write a review
+                    {t('writeAReview')}
                 </p>
             </div>
 
@@ -126,7 +119,7 @@ export default function UpdateReview({
 
                 <div className="px-4 py-5">
                     <p className="font-xl text-xl font-semibold text-black">
-                        Describe your point of view
+                        {t('review-title')}
                     </p>
 
                     {error && <p className="text-error-600">{error}</p>}

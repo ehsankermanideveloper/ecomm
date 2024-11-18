@@ -3,6 +3,7 @@ import ButtonShowMoreLess from '@/components/buttons/show-more-less'
 import CardProductReview from '@/components/cards/product-review'
 
 import useReviews from '@/queries/reviews/useReviews'
+import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 
@@ -16,6 +17,7 @@ const dataTags = [
 ]
 
 export default function AllReviews() {
+    const t = useTranslations()
     const { slug } = useParams()
     const [more, setMore] = useState(4)
 
@@ -23,7 +25,7 @@ export default function AllReviews() {
 
     return (
         <div>
-            <p className="mt-5 text-2xl font-bold text-black">Reviews</p>
+            <p className="mt-5 text-2xl font-bold text-black">{t('reviews')}</p>
             {false && (
                 <div className="opacity-30">
                     <div className="mt-5 flex items-center gap-2">

@@ -1,6 +1,7 @@
 import React from 'react'
 import { cn } from '@/lib/utils'
 import Star from '@/components/icons/star'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     rate: number
@@ -17,6 +18,7 @@ export default function ReviewCount({
     sizeStar,
     title,
 }: Props) {
+    const t = useTranslations()
     return (
         number !== 0 && (
             <div
@@ -28,7 +30,9 @@ export default function ReviewCount({
                 <Star color="#FFC700" size={sizeStar ?? '1rem'} />
                 {rate?.toFixed(1) ?? 0}{' '}
                 {number && (
-                    <span className="text-font-dark">({number} Reviews)</span>
+                    <span className="text-font-dark">
+                        ({number} {t('review')})
+                    </span>
                 )}
                 {title && <span className="text-font-dark">{title}</span>}
             </div>

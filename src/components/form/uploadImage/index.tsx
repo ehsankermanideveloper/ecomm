@@ -7,6 +7,7 @@ import { ExportCurve } from 'iconsax-react'
 import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
 import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
 
 export function UploadImage({
     filesID,
@@ -14,6 +15,7 @@ export function UploadImage({
     label,
     ...rest
 }: UploadImage) {
+    const t = useTranslations()
     const id = label.split(' ').join('-').toLocaleLowerCase()
 
     const inputRef = useRef<HTMLInputElement | null>(null)
@@ -86,7 +88,7 @@ export function UploadImage({
                 onClick={uploadHandle}
             >
                 <ExportCurve variant="Outline" size="2rem" />
-                <p>Upload image (JPG, PNG)</p>
+                <p>{t('upload-title-2')}</p>
             </button>
 
             {/* hidden element */}

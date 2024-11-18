@@ -3,8 +3,10 @@ import { Link } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
+import { useTranslations } from 'next-intl'
 
 export default function FeatureInfoIsProduct() {
+    const translateProduct = useTranslations('productPage')
     const { suggestedInstance } = useProductData()
     const price = suggestedInstance?.formattedPrice
     const id = suggestedInstance?.id
@@ -25,7 +27,7 @@ export default function FeatureInfoIsProduct() {
                     </Link>
                 </div>
                 <p className="mt-2 text-base text-black">
-                    Price when purchased Online !
+                    {translateProduct('purchased')}
                 </p>
             </div>
 

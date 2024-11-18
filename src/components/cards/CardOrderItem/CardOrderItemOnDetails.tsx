@@ -7,6 +7,7 @@ import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
 import { OrderItems } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useContext, useState } from 'react'
 
@@ -23,6 +24,7 @@ export default function CardOrderItemOnDetails({
     status,
     store,
 }: OrderItems) {
+    const t = useTranslations()
     const { slug, code } = useParams()
     const ctx = useContext(cardOrderContext)
     const repurchase = ctx?.repurchase
@@ -135,7 +137,7 @@ export default function CardOrderItemOnDetails({
                                     className="text-primary-600"
                                 />
                                 <span className="hidden lg:flex">
-                                    Write a Review
+                                    {t('writeAReview')}
                                 </span>
                             </span>
                         )}

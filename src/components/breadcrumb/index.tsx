@@ -2,8 +2,10 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { Fragment, type FC } from 'react'
 import { type Breadcrumb } from './type'
+import { useTranslations } from 'next-intl'
 
 const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
+    const t = useTranslations()
     const isLast = (index: number) => (data.length === index + 1 ? true : false)
 
     return (
@@ -14,7 +16,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
             )}
         >
             <Link href={'/'} className="underline-offset-4 hover:underline">
-                Home page
+                {t('home-title')}
             </Link>
 
             {data?.map((item, index) => (
@@ -25,6 +27,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                         height="16"
                         viewBox="0 0 16 16"
                         fill="none"
+                        className="rtl:rotate-180"
                     >
                         <path
                             d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"

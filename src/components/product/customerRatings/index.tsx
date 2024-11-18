@@ -9,8 +9,11 @@ import { useParams } from 'next/navigation'
 import ReviewCount from '../reviewCount'
 import { useState } from 'react'
 import Authorization from '@/components/authorization'
+import { useTranslations } from 'next-intl'
 
 export default function CustomerRatings({ productInstanceId }: any) {
+    const t = useTranslations()
+    const translateProduct = useTranslations('productPage')
     const router = useRouter()
     const { slug } = useParams()
     const [open, setOpen] = useState(false)
@@ -29,7 +32,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
     return (
         <>
             <h3 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
-                Customer Ratings & Reviews
+                {translateProduct('customer-review')}
             </h3>
             <div className="flex items-center justify-between">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
@@ -40,7 +43,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                     ) : (
                         <>
                             <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
-                                {data?.result?.avg?.toFixed(1)} out of 5
+                                {data?.result?.avg?.toFixed(1)} {t('outOf')} 5
                             </p>
 
                             <ReviewCount
@@ -64,7 +67,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                             className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
                             onClick={() => setOpen(true)}
                         >
-                            Write a review
+                            {t('writeAReview')}
                         </button>
                         {open && (
                             <Authorization>

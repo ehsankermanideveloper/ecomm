@@ -1,5 +1,6 @@
 'use client'
 import * as React from 'react'
+import Cookies from 'js-cookie'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -21,6 +22,7 @@ import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import { usePathname, useRouter } from '@/navigation'
+import useDir from '@/hooks/useDir'
 
 type Props = {
     open?: boolean
@@ -33,6 +35,7 @@ type Props = {
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     componentProps?: any
+    authCheck?: boolean
 }
 
 export default function Modal2({
@@ -43,10 +46,13 @@ export default function Modal2({
     modalName,
     trigger,
     componentProps,
+    authCheck,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
+    const dir = useDir()
     const [open, setOpen] = React.useState(false)
+
     const { isDesktop } = useResponsive()
 
     const handleClose = () => {
@@ -62,21 +68,36 @@ export default function Modal2({
         typeof component === 'function' ? component : () => component
 
     const handleDialog = () => {
+        if (authCheck) {
+            const token = Cookies.get('accessToken')
+
+            if (!token)
+                router.push({
+                    pathname: '/auth',
+                    query: { backUrl: pathname },
+                })
+        }
         setOpen(!open)
         if (!!open) router.push(pathname)
     }
     if (isDesktop) {
         return (
             <Dialog open={open} onOpenChange={handleDialog}>
-                <DialogTrigger asChild>{trigger}</DialogTrigger>
+                <DialogTrigger asChild dir={dir}>
+                    {trigger}
+                </DialogTrigger>
                 <DialogContent
+                    dir={dir}
                     className={cn(
                         'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
                         className
                     )}
                 >
-                    <DialogHeader>
-                        <DialogTitle className="text-2xl font-bold text-black">
+                    <DialogHeader dir={dir}>
+                        <DialogTitle
+                            className="text-start text-2xl font-bold text-black"
+                            dir={dir}
+                        >
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
@@ -94,19 +115,26 @@ export default function Modal2({
             <DrawerTrigger asChild>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(
-                    'left-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',
+                    'start-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',
                     className
                 )}
+                dir={dir}
             >
-                <DrawerHeader className="flex flex-row justify-between text-left">
+                <DrawerHeader
+                    className="flex flex-row justify-between text-start"
+                    dir={dir}
+                >
                     <Button
                         variant="ghost"
                         onClick={handleClose}
-                        className="hidden"
+                        className="hidden rtl:rotate-180"
                     >
                         <ArrowLeft />
                     </Button>
-                    <DrawerTitle className="text-2xl font-bold text-black">
+                    <DrawerTitle
+                        className="text-2xl font-bold text-black"
+                        dir={dir}
+                    >
                         {modalName}
                     </DrawerTitle>
                     <div />
