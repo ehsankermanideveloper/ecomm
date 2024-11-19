@@ -23,8 +23,6 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
     const handleChangeLocale = async (locale: LocaleCode) => {
         push(`/${locale}/${pathname}`)
         document.documentElement.lang = locale
-        document.documentElement.dir =
-            locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'
     }
 
     return (

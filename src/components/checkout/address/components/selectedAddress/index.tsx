@@ -1,16 +1,18 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import { useAddresses } from '@/queries/addresses/addresses'
 import { selectCart } from '@/redux/cart/cartSlice'
 import { Add, Location } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import { useSelector } from 'react-redux'
-import ChooseAnAddress from '../ChooseAnAddress'
 import NewAddress from '../../../../dashboard/addresses/NewAddress/NewAddress'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
+import ChooseAnAddress from '../ChooseAnAddress'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
+    const t = useTranslations()
     const cartData = useSelector(selectCart)
     const { addresses } = useAddresses()
     const cart = cartData?.cart
@@ -18,12 +20,12 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     return (
         <section className="flex flex-col items-start justify-start gap-1">
             <span className="text-sm font-medium text-[#a5a5a5]">
-                Delivery information
+                {t('delivery-information')}
             </span>
             <div className="flex w-full flex-row items-center justify-start gap-2">
                 <Modal2
                     className="w-full"
-                    modalName="Choose an Address"
+                    modalName={t('address-choose')}
                     trigger={
                         <Button
                             disabled={addresses?.result?.length === 0}
@@ -32,7 +34,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         >
                             <span className="line-clamp-1 max-w-[70vw] lg:max-w-full">
                                 {cart?.address?.postalAddress ??
-                                    'select address'}
+                                    t('address-select')}
                             </span>
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +86,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
 
                             <div className="mt-5">
                                 <p className="text-lg font-semibold text-grayscale-950">
-                                    Edit Address
+                                    {t('address-edit')}
                                 </p>
                                 <p className="text-sm font-medium text-grayscale-700">
                                     This blog post has been published. Team

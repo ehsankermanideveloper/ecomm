@@ -1,10 +1,10 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
-import { useUserData } from '@/queries/user/getUserData'
 import type { FC } from 'react'
 import CaptchaForm from './captchaForm'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
 import GetVerificationCodeForm from './GetVerificationCodeForm'
+import useUserData from '@/queries/user/useUserData'
 
 interface EditPhoneNumberProps {
     handleClose?: () => void

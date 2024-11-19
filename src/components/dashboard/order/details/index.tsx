@@ -57,6 +57,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 
 export default function OrderDetails() {
     const t = useTranslations()
+    const translateCheckout = useTranslations('checkoutProduct')
     const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
     const { slug, code } = useParams()
@@ -254,7 +255,7 @@ export default function OrderDetails() {
 
                     <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6 lg:ps-4">
                         <span className="py-3 text-base font-bold text-gray-950">
-                            Order Summary
+                            {t('order-summary')}
                         </span>
                         <ShowFieldValue
                             fieldTitle="Cost of Items"

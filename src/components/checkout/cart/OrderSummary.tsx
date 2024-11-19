@@ -2,8 +2,9 @@
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Link, useRouter } from '@/navigation'
+import { useRouter } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
+import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
 import { useSelector } from 'react-redux'
@@ -22,6 +23,8 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     disabledButton = false,
 }) => {
     const router = useRouter()
+    const t = useTranslations()
+    const translateCheckout = useTranslations('checkoutProduct')
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
@@ -57,7 +60,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 className
             )}
         >
-            Total
+            {t('total')}
             <span className="text-xl font-bold text-[#000]">{value}</span>
         </span>
     )
@@ -78,8 +81,13 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             className={cn(commonButtonClasses, className)}
             onClick={handleBtn}
         >
-            <span className="mx-1 hidden lg:inline">Continue to </span>
-            Checkout
+            {translateCheckout.rich('continue-checkout', {
+                span: (chunks) => (
+                    <span className="mx-1 hidden lg:inline">{chunks}</span>
+                ),
+            })}
+            {/* <span className="mx-1 hidden lg:inline">Continue to </span>
+            Checkout */}
         </Button>
     )
     return (
@@ -91,23 +99,23 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 )}
             >
                 <span className="text-2xl font-bold text-[#212121]">
-                    Order summary
+                    {t('order-summary')}
                 </span>
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
-                        name="Subtotal"
+                        name={t('subtotal')}
                         value={<ShowPrice price={subTotal} />}
                     />
                     <Field
-                        name="Discount"
+                        name={t('discount')}
                         value={<ShowPrice price={discount} />}
                     />
                     <Field
-                        name={`VAT(${vatPercent?.fixed?.value}%)`}
+                        name={`${t('vat')}(${vatPercent?.fixed?.value}%)`}
                         value={<ShowPrice price={vat} />}
                     />
                     <Field
-                        name="Shipping And Handing"
+                        name={translateCheckout('price-shipping')}
                         value={<ShowPrice price={shipmentAndHandling} />}
                     />
 

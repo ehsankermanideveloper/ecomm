@@ -1,5 +1,5 @@
 'use client'
-import { useUserData, VerifyStatus } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 import { useEffect, type FC } from 'react'
 import ShowField from './component/ShowField'
 import EditFirstLastName from './component/EditFirstLastName'

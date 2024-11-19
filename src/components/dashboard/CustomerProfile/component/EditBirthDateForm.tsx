@@ -11,7 +11,7 @@ import {
 } from '@/components/form/select/SelectWithActionButton'
 import { Button } from '@/components/ui/button'
 import { createDaysArray, monthsArray, yearsArray } from '@/lib/CreateDaysArray'
-import { useUserData } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 import { format, getDate, getMonth, getYear, parseISO, set } from 'date-fns'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'

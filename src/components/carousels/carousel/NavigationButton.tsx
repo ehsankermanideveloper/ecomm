@@ -1,3 +1,5 @@
+'use client'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import React from 'react'
@@ -12,6 +14,7 @@ export default function CarouselNavigationButton({
     prevID,
     className,
 }: Props) {
+    const dir = useDir()
     const classBtn =
         '-mb-5  -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg'
 
@@ -21,6 +24,7 @@ export default function CarouselNavigationButton({
                 'absolute top-1/2 z-10 hidden w-full -translate-y-1/2 justify-between lg:flex',
                 className
             )}
+            dir={dir}
         >
             <button
                 type="button"

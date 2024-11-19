@@ -1,13 +1,14 @@
 import useQueryParams from '@/hooks/useQueryParams'
 
 import { Button } from '@/components/ui/button'
-import { useUserData, verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
+import { verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from '@/navigation'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void

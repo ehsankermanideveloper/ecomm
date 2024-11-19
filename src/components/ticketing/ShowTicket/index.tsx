@@ -9,14 +9,14 @@ import { cn } from '@/lib/utils'
 import { showNameOfUser } from '../lib/showNameOfUser'
 import { useTicketId } from '../lib/useTicketId'
 import ShowTextMessage from './ShowTextMessage'
-import { useUserData } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 
 interface ShowTicketProps {
     className?: string
 }
 
 const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
-    const{userData}= useUserData()
+    const { userData } = useUserData()
     const layoutRef = useRef<HTMLDivElement>(null)
     const { ticketId } = useTicketId()
     const { messages } = useMessages(ticketId)

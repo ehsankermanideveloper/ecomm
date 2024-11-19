@@ -109,7 +109,8 @@
         "about-item": "در مورد این جنس",
         "not-descriptions": "هیچ توضیحات موجود نیست.",
         "not-specification": "هیچ مشخصات موجود نیست.",
-        "customer-review": "رتبه بندی ها و نظرات مشتریان"
+        "customer-review": "رتبه بندی ها و نظرات مشتریان",
+        "products-related": "محصولات مرتبط"
     },
     "auth": {
         "title": "ورود | ثبت نام",
@@ -133,6 +134,11 @@
         "verify-description": "لطفاً کد تأیید 6 رقمی را که برای <bold>{user}</bold> فرستادیم وارد کنید",
         "otp-label": "کد امنیتی 6 رقمی خود را تایپ کنید",
         "otp-time": "زمان باقیمانده: <bold>{time}</bold>"
+    },
+    "checkoutProduct": {
+        "price-shipping": "حمل و نقل و جابجایی",
+        "continue-checkout": "ادامه پرداخت",
+        "delivery-shipping": "تحویل و ارسال"
     },
     "total": "جمع",
     "categories": "دسته‌بندی‌ها",
@@ -191,6 +197,17 @@
     "confirm": "تایید",
     "verify": "تأیید کنید",
     "resend": "ارسال مجدد",
+    "subtotal": "قیمت",
+    "discount": "تخفیف",
+    "vat": "مالیات بر ارزش افزوده",
+    "shipping-cart": "سبد حمل و نقل",
+    "order-summary": "خلاصه سفارش",
+    "address": "آدرس",
+    "delivery-information": "معلومات تحویل",
+    "address-choose": "انتخاب آدرس",
+    "address-select": "انتخاب آدرس",
+    "address-edit": "ویرایش آدرس",
+
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

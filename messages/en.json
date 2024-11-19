@@ -109,7 +109,8 @@
         "about-item": "About This item",
         "not-descriptions": "No description available.",
         "not-specification": "No specifications available.",
-        "customer-review": "Customer Ratings & Reviews"
+        "customer-review": "Customer Ratings & Reviews",
+        "products-related": "Related products"
     },
     "auth": {
         "title": "Sign in | Sign up",
@@ -133,6 +134,11 @@
         "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
         "otp-label": "Type your 6 digit security code",
         "otp-time": "Remaining time: <bold>{time}</bold>"
+    },
+    "checkoutProduct": {
+        "price-shipping": "Shipping And Handing",
+        "continue-checkout": "<span>Continue to</span> Checkout",
+        "delivery-shipping": "Delivery & Shipping"
     },
     "total": "Total",
     "categories": "Categories",
@@ -189,9 +195,19 @@
     "time-left": "Time left",
     "time-expired": "Your time has expired.",
     "confirm": "Confirm",
-
     "verify": "Verify",
     "resend": "Resend",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "vat": "VAT",
+    "shipping-cart": "Shipping Cart",
+    "order-summary": "Order summary",
+    "address": "Address",
+    "address-choose": "Choose an Address",
+    "address-select": "Select Address",
+    "address-edit": "Edit Address",
+
+    "delivery-information": "Delivery information",
 
     "banners": {
         "1": {

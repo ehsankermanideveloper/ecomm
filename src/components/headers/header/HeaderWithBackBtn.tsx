@@ -30,7 +30,7 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
                 href={urlLink ?? ''}
             >
                 <Button variant="ghost" onClick={onClickBack}>
-                    <ArrowLeft size="1.5rem" />
+                    <ArrowLeft size="1.5rem" className="rtl:-rotate-180" />
                 </Button>
             </Link>
             <span className="text-xl font-semibold text-[#000]">{title}</span>

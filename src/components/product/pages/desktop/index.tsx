@@ -72,7 +72,7 @@ export default function ProductPage({}: Props) {
             {/* suggestion */}
             <ContainerPrimary>
                 <CarouselProducts
-                    title="Related products"
+                    title={translateProduct('products-related')}
                     data={relatedProduct ? relatedProduct : []}
                 />
 
