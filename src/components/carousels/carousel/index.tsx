@@ -5,6 +5,7 @@ import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import Title from './Title'
 import CarouselNavigationButton from './NavigationButton'
+import useDir from '@/hooks/useDir'
 
 type Props = Children & {
     title?: string
@@ -21,6 +22,7 @@ export default function Carousel(props: Props) {
     const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
         props
 
+    const dir = useDir()
     return (
         <div className="relative">
             {title && <Title {...{ title, url, subTitle }} />}
@@ -38,6 +40,7 @@ export default function Carousel(props: Props) {
                     disableOnInteraction: false,
                 }}
                 onSlideChange={onSlideChange}
+                dir={dir}
             >
                 {props.children}
             </Swiper>

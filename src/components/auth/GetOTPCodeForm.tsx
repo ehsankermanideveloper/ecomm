@@ -7,13 +7,13 @@ import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
 import useLoading from '@/hooks/useLoading'
+import { useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
-import { useParams } from 'next/navigation'
-import { useRouter } from '@/navigation'
 
 interface GetVerificationCodeFormProps {}
 
@@ -24,6 +24,8 @@ interface IFormInput {
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
     const [otp, setOtp] = useState<string | null>()
@@ -108,12 +110,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">Enter verification code</span>
+            <span className="text-3xl font-bold">
+                {translateAuth('verify-title')}
+            </span>
             <span className="text-lg font-normal text-[#4B737E]">
-                Please enter the 6-digit verification code we sent to{' '}
-                <strong className="text-black">
-                    {param('emailOrPhoneNumber')}
-                </strong>
+                {translateAuth.rich('verify-description', {
+                    bold: (chunks) => (
+                        <strong className="text-black">{chunks}</strong>
+                    ),
+                    user: param('emailOrPhoneNumber'),
+                })}
             </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
@@ -122,44 +128,47 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                 }}
             >
                 <Edit size="1.5rem" variant="Outline" />
-                Change email or phone number
+                {t('change-email-phone')}
             </span>
 
             <div className="mx-auto w-fit justify-center">
                 <label className="text-sm font-medium text-[#3E5D66]">
-                    Type your 6 digit security code
+                    {translateAuth('otp-label')}
                 </label>
-                <OtpInput
-                    value={otp ?? ''}
-                    onChange={setOtp}
-                    shouldAutoFocus
-                    numInputs={6}
-                    renderSeparator={<span className="w-2"></span>}
-                    inputType="number"
-                    renderInput={(props, index) => (
-                        <input
-                            {...props}
-                            className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
-                                otp?.length === 6
-                                    ? isError
-                                        ? '!border-error !text-error'
+                <div dir="ltr">
+                    <OtpInput
+                        value={otp ?? ''}
+                        onChange={setOtp}
+                        shouldAutoFocus
+                        numInputs={6}
+                        renderSeparator={<span className="w-2"></span>}
+                        inputType="number"
+                        renderInput={(props, index) => (
+                            <input
+                                {...props}
+                                className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                                    otp?.length === 6
+                                        ? isError
+                                            ? '!border-error !text-error'
+                                            : ''
                                         : ''
-                                    : ''
-                            }`}
-                            placeholder="-"
-                            onInput={(e) => {
-                                e.currentTarget.style.borderColor = '#3570DB'
-                                e.currentTarget.style.color = '#3570DB'
-                            }}
-                        />
-                    )}
-                    inputStyle={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: 12,
-                        fontSize: 20,
-                    }}
-                />
+                                }`}
+                                placeholder="-"
+                                onInput={(e) => {
+                                    e.currentTarget.style.borderColor =
+                                        '#3570DB'
+                                    e.currentTarget.style.color = '#3570DB'
+                                }}
+                            />
+                        )}
+                        inputStyle={{
+                            width: 48,
+                            height: 48,
+                            borderRadius: 12,
+                            fontSize: 20,
+                        }}
+                    />
+                </div>
                 {errors.code && (
                     <span className="text-red-500">{errors.code.message}</span>
                 )}
@@ -169,7 +178,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Verify
+                {t('verify')}
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
@@ -177,7 +186,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                     setParam([{ name: 'form', value: FormType.enterPassword }])
                 }
             >
-                Sign in with Password
+                {t('sign-password')}
             </span>
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
@@ -190,15 +199,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
                             ])
                         }
                     >
-                        Resend
+                        {t('resend')}
                     </strong>
                 </span>
             ) : (
                 <span className="mx-auto text-[#6D6D6D]">
-                    Remaining time:{' '}
-                    <strong className="text-black">
-                        {formatTime(timeLeft)}
-                    </strong>
+                    {translateAuth.rich('otp-time', {
+                        bold: (chunks) => (
+                            <strong className="text-grayscale-950">
+                                {chunks}
+                            </strong>
+                        ),
+                        time: formatTime(timeLeft),
+                    })}
                 </span>
             )}
         </form>

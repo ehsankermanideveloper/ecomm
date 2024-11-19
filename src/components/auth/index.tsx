@@ -12,7 +12,8 @@ import GetVerificationCodeForm from './GetOTPCodeForm'
 
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
 import useUserData from '@/queries/auth/useUserData'
-import { useRouter } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -31,6 +32,7 @@ const SignIn: FC<SignInProps> = ({}) => {
     const userData = useUserData()
     const user = userData?.user?.user
     const { param } = useQueryParams()
+    const translateAuth = useTranslations('auth')
 
     const backUrl = param('backUrl')
     const formType = param('form')
@@ -80,12 +82,22 @@ const SignIn: FC<SignInProps> = ({}) => {
                 <div className="h-fit">
                     <ShowForm />
                 </div>
-                <p className="mx-auto w-60 text-sm font-normal text-[#4b737e]">
-                    By signing up, you confirm our{' '}
-                    <strong className="mx-1 text-[#000]">Terms of Use</strong>
-                    and
-                    <strong className="mx-1 text-[#000]">Privacy policy</strong>
-                </p>
+                <div className="flex flex-col items-center">
+                    <p className="text-sm font-normal text-[#4b737e]">
+                        {translateAuth('terms-1')}
+                    </p>
+                    <Link
+                        // @ts-expect-error
+                        href={'/terms'}
+                        className="flex gap-1 text-grayscale-950"
+                    >
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: translateAuth.raw('terms-2'),
+                            }}
+                        />
+                    </Link>
+                </div>
             </div>
             <div className="relative hidden h-full w-full grid-cols-3 grid-rows-3 divide-x-[0.0625rem] divide-y-[0.0625rem] divide-[#C0DAFD] p-4 lg:grid">
                 <div className="absolute bottom-0 start-5 z-[100] h-fit w-fit max-w-[37.5rem]">

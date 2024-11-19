@@ -9,6 +9,7 @@ import { useMutation } from '@tanstack/react-query'
 import { checkUser } from '@/queries/auth'
 import useQueryParams from '@/hooks/useQueryParams'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
+import { useTranslations } from 'next-intl'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -19,6 +20,9 @@ interface IFormInput {
 }
 
 const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
+
     const {
         register,
         getValues,
@@ -67,9 +71,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
-        if (!value) return 'Email or phone is required'
+        if (!value) return translateAuth('message-email-required')
         if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
-        return 'Please enter a valid email address.'
+        return translateAuth('message-email-valid')
     }
 
     return (
@@ -80,15 +84,15 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 className
             )}
         >
-            <span className="text-3xl font-bold">Sign in | Sign up</span>
+            <span className="text-3xl font-bold">{translateAuth('title')}</span>
             <span className="text-lg font-normal text-[#4B737E]">
-                Enter your email or phone number to log in or register
+                {translateAuth('description')}
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     defaultValue={emailOrPhoneNumber || ''}
                     placeholder="test@gmail.com"
-                    label="Email or Phone number"
+                    label={translateAuth('label')}
                     autoFocus
                     {...register('emailOrPhoneNumber', {
                         validate: validateInput,
@@ -105,7 +109,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Sign in
+                {t('sign-in')}
             </Button>
         </form>
     )

@@ -12,12 +12,15 @@ import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
 import { useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 
 interface EnterPasswordFormProps {}
 interface IFormInput {
     password: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const {
         register,
         handleSubmit,
@@ -60,7 +63,9 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">Enter your Password</span>
+            <span className="text-3xl font-bold">
+                {translateAuth('password-title')}
+            </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
                 onClick={() =>
@@ -68,16 +73,16 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                 }
             >
                 <Edit size="1.5rem" variant="Outline" />
-                Change email or phone number
+                {t('change-email-phone')}
             </span>
 
             <div className="flex w-full flex-col">
                 <InputPassword
                     autoFocus
-                    placeholder="Enter your password"
-                    label="Password"
+                    placeholder={translateAuth('password-title')}
+                    label={t('password')}
                     {...register('password', {
-                        required: 'Password is required',
+                        required: translateAuth('password-required'),
                     })}
                 />
                 {errors.password && (
@@ -97,14 +102,14 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                     ])
                 }
             >
-                Forget password?
+                {t('password-forget')}
             </span>
             <Button
                 disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Sign in
+                {t('sign-in')}
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
@@ -115,7 +120,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
                     ])
                 }
             >
-                Sign in with OTP Code
+                {t('sign-otp')}
             </span>
         </form>
     )

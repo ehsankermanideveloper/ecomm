@@ -8,6 +8,7 @@ import { useMutation } from '@tanstack/react-query'
 import { checkUser, typeOfAction } from '@/queries/auth'
 import useLoading from '@/hooks/useLoading'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
+import { useTranslations } from 'next-intl'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -19,6 +20,8 @@ interface IFormInput {
 const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     className,
 }) => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const {
         register,
         handleSubmit,
@@ -76,16 +79,16 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">Change Password</span>
+            <span className="text-3xl font-bold">{t('password-change')}</span>
             <span className="text-lg font-normal text-[#4B737E]">
-                Enter your mobile number or email to change the password
+                {translateAuth('password-change-description')}
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     defaultValue={emailOrPhoneNumber || ''}
                     autoFocus
                     placeholder="test@gmail.com"
-                    label="Email or Phone number"
+                    label={translateAuth('label')}
                     {...register('emailOrPhoneNumber', {
                         validate: validateInput,
                     })}
@@ -99,9 +102,9 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Confirm
+                {t('confirm')}
             </Button>
         </form>
     )
