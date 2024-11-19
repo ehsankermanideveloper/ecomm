@@ -16,15 +16,15 @@ import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
 import useProductRelated from '@/queries/product/useProductRelated'
+import useReviews from '@/queries/reviews/useReviews'
 import { Profile2User, ShieldTick } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
 import CarouselProducts from '../../../carousels/products'
 import CarouselTrendingProducts from '../../../carousels/trending-products'
 import FeatureColors from '../../features/colors'
-import useReviews from '@/queries/reviews/useReviews'
-import { useParams } from 'next/navigation'
-import { useTranslations } from 'next-intl'
 
 type Props = {}
 
@@ -33,7 +33,7 @@ export default function ProductPage({}: Props) {
     const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
     const { product, attributes, suggestedInstance } = useProductData()
-    const { status, data: reviewsData } = useReviews(slug[1])
+    const { data: reviewsData } = useReviews(slug[1])
     const ratings = useReviewRating()
     const total = ratings?.result?.total
     const avg = ratings?.result?.avg?.toFixed(1)

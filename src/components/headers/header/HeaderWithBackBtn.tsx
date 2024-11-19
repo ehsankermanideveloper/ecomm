@@ -4,6 +4,7 @@ import { ArrowLeft } from 'iconsax-react'
 import type { FC } from 'react'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
+import useDir from '@/hooks/useDir'
 
 interface HeaderWithBackBtnProps {
     className?: string
@@ -18,19 +19,21 @@ const HeaderWithBackBtn: FC<HeaderWithBackBtnProps> = ({
     className,
     title,
 }) => {
+    const dir = useDir()
     return (
         <div
             className={cn(
                 'flex flex-row items-center justify-between pt-6 lg:hidden',
                 className
             )}
+            dir={dir}
         >
             <Link
                 // @ts-expect-error
                 href={urlLink ?? ''}
             >
                 <Button variant="ghost" onClick={onClickBack}>
-                    <ArrowLeft size="1.5rem" className="rtl:-rotate-180" />
+                    <ArrowLeft size="1.5rem" className="rtl:rotate-180" />
                 </Button>
             </Link>
             <span className="text-xl font-semibold text-[#000]">{title}</span>

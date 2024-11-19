@@ -1,18 +1,19 @@
 'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
-import { useState, type FC } from 'react'
-import SelectTimes from '../selectTimes'
-import { useSelector } from 'react-redux'
-import { selectCart } from '@/redux/cart/cartSlice'
 import { useCartActions } from '@/queries/cart/useCart'
-import ShippingDetails from '../ShippingDetails'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
+import SelectTimes from '../selectTimes'
+import useDir from '@/hooks/useDir'
 
 interface DeliveryShippingProps {
     className?: string
 }
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
+    const t = useTranslations()
+    const dir = useDir()
     const { partialAddInfo } = useCartActions()
 
     const { cart: cartData } = useCartActions()
@@ -28,6 +29,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
             value={selected}
             className="flex w-full flex-col justify-start gap-5"
             onValueChange={handleSelect}
+            dir={dir}
         >
             {cart?.availableShipmentMethods?.map((shippingMethod) => (
                 <div className="flex w-full flex-col items-start justify-start">
@@ -35,10 +37,10 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         onClick={() => handleSelect(shippingMethod.id)}
                         key={shippingMethod.id}
                         className={cn(
-                            'flex w-full flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
+                            'flex w-full flex-row gap-3 rounded-2xl border border-[#D3E0E4] p-4',
                             !shippingMethod.active && 'text-[#ACC6CD]',
                             selected === shippingMethod.id &&
-                                'border-[0.125rem] border-[#3570DB]'
+                                'border-2 border-[#3570DB]'
                         )}
                     >
                         <RadioGroupItem
@@ -55,7 +57,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                         'text-[#2A4BA3]'
                                 )}
                             >
-                                {shippingMethod.title}{' '}
+                                {shippingMethod.title}
                                 <span
                                     className={cn(
                                         'font-normal',
@@ -83,7 +85,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                     {selected === shippingMethod.id && (
                         <>
                             {/* <ShippingDetails /> */}
-                            <SelectTimes  className='my-4' />
+                            <SelectTimes className="my-4" />
                         </>
                     )}
                 </div>

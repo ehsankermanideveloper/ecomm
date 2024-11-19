@@ -3,9 +3,11 @@ import { SkeletonCard } from '@/components/loading/skeleton'
 import { Link } from '@/navigation'
 import { usePaymentStatus } from '@/queries/order/orderStatus'
 import { format } from 'date-fns'
+import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 
 export default function PaymentStatus() {
+    const t = useTranslations()
     const params = useParams()
     const orderCode = params?.orderCode
 
@@ -38,7 +40,7 @@ export default function PaymentStatus() {
                 <div className="mt-6 space-y-4 text-sm">
                     <div className="flex justify-between">
                         <span className="font-medium text-grayscale-400">
-                            Order Number:
+                            {t('order-number')}:
                         </span>
                         <Link
                             className="text-blue-500 underline"
@@ -51,7 +53,7 @@ export default function PaymentStatus() {
 
                     <div className="flex justify-between">
                         <span className="font-medium text-grayscale-400">
-                            Date:
+                            {t('date')}:
                         </span>
                         <span className="font-medium text-grayscale-950">
                             {orderData?.createdAt &&
@@ -64,16 +66,16 @@ export default function PaymentStatus() {
 
                     <div className="flex justify-between">
                         <span className="font-medium text-grayscale-400">
-                            Status:
+                            {t('status')}:
                         </span>
                         <span className="font-medium text-green-600">
-                            Successful
+                            {t('successful')}
                         </span>
                     </div>
 
                     <div className="flex justify-between">
                         <span className="font-medium text-grayscale-400">
-                            Method:
+                            {t('method')}:
                         </span>
                         <span className="font-medium text-black">
                             {orderData?.cart?.paymentMethod?.name}
@@ -82,7 +84,7 @@ export default function PaymentStatus() {
 
                     <div className="flex justify-between">
                         <span className="font-medium text-grayscale-400">
-                            Payment Amount:
+                            {t('payment-amount')}:
                         </span>
                         <span className="font-medium text-black">{`$${orderData?.cart?.invoice?.total}`}</span>
                     </div>
@@ -95,7 +97,7 @@ export default function PaymentStatus() {
                         href={`/dashboard/order/current/details/${orderData?.orderCode}`}
                     >
                         <button className="w-full rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700">
-                            Visit Order
+                            {t('order-visit')}
                         </button>
                     </Link>
                 </div>

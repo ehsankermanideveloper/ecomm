@@ -138,7 +138,9 @@
     "checkoutProduct": {
         "price-shipping": "حمل و نقل و جابجایی",
         "continue-checkout": "ادامه پرداخت",
-        "delivery-shipping": "تحویل و ارسال"
+        "delivery-shipping": "تحویل و ارسال",
+        "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
+        "delivery-time": "ساعت {timeStart} تا {timeEnd}"
     },
     "total": "جمع",
     "categories": "دسته‌بندی‌ها",
@@ -207,6 +209,20 @@
     "address-choose": "انتخاب آدرس",
     "address-select": "انتخاب آدرس",
     "address-edit": "ویرایش آدرس",
+    "new": "جدید",
+    "payment-method": "روش پرداخت",
+    "order-visit": "مراجعه به سفارش",
+    "order-number": "شماره سفارش",
+    "date": "تاریخ",
+    "status": "وضعیت",
+    "method": "روش",
+    "payment-amount": "مقدار سفارش",
+    "successful": "کامیاب",
+    "taxes": "مالیات",
+    "cart-view": "مشاهده سبد خرید",
+    "addedToCart": "به سبد خرید اضافه شد",
+    "checkout-calculated": "در زمان پرداخت محاسبه میشود",
+    "total-estimated": "مجموع تخمینی",
 
     "banners": {
         "1": {

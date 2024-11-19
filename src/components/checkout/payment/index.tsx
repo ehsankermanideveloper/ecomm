@@ -11,6 +11,7 @@ import { useEffect, type FC } from 'react'
 import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import SelectPayment from './components/selectPayment'
+import { useTranslations } from 'next-intl'
 
 interface PaymentPageProps {
     className?: string
@@ -18,6 +19,7 @@ interface PaymentPageProps {
 }
 
 const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
+    const t = useTranslations()
     const { push } = useRouter()
     const { getData } = useCartActions()
     const { partialAddInfo } = useCartActions()
@@ -57,7 +59,10 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
-                <PageTitle title="Payment Method" backUrl="/checkout/address" />
+                <PageTitle
+                    title={t('payment-method')}
+                    backUrl="/checkout/address"
+                />
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
                     selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}

@@ -16,6 +16,7 @@ const PageTitle: FC<PageTitleProps> = ({ title, className, backUrl }) => {
                 <Link
                     // @ts-expect-error
                     href={backUrl}
+                    className="rtl:rotate-180"
                 >
                     <ArrowLeft className="h-8 w-8 text-gray-950" />
                 </Link>

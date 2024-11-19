@@ -138,7 +138,9 @@
     "checkoutProduct": {
         "price-shipping": "Shipping And Handing",
         "continue-checkout": "<span>Continue to</span> Checkout",
-        "delivery-shipping": "Delivery & Shipping"
+        "delivery-shipping": "Delivery & Shipping",
+        "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
+        "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
     "total": "Total",
     "categories": "Categories",
@@ -206,8 +208,21 @@
     "address-choose": "Choose an Address",
     "address-select": "Select Address",
     "address-edit": "Edit Address",
-
     "delivery-information": "Delivery information",
+    "new": "new",
+    "payment-method": "Payment Method",
+    "order-visit": "Visit Order",
+    "order-number": "Order Number",
+    "date": "Date",
+    "status": "Status",
+    "method": "Method",
+    "payment-amount": "Payment Amount",
+    "successful": "Successful",
+    "addedToCart": "Added To Cart",
+    "taxes": "Taxes",
+    "cart-view": "View cart",
+    "checkout-calculated": "Calculated at checkout",
+    "total-estimated": "Estimated total",
 
     "banners": {
         "1": {

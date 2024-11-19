@@ -1,3 +1,4 @@
+'use client'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { useAddresses } from '@/queries/addresses/addresses'
@@ -8,11 +9,14 @@ import type { FC } from 'react'
 import { useSelector } from 'react-redux'
 import NewAddress from '../../../../dashboard/addresses/NewAddress/NewAddress'
 import ChooseAnAddress from '../ChooseAnAddress'
+import useDir from '@/hooks/useDir'
 
 interface SelectedAddressProps {}
 
 const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     const t = useTranslations()
+    const translateCheckout = useTranslations('checkoutProduct')
+    const dir = useDir()
     const cartData = useSelector(selectCart)
     const { addresses } = useAddresses()
     const cart = cartData?.cart
@@ -89,9 +93,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                                     {t('address-edit')}
                                 </p>
                                 <p className="text-sm font-medium text-grayscale-700">
-                                    This blog post has been published. Team
-                                    members will be able to edit this post and
-                                    republish changes.
+                                    {translateCheckout('address-message')}
                                 </p>
                             </div>
                         </div>

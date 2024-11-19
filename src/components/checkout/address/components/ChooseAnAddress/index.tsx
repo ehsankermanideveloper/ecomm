@@ -1,6 +1,7 @@
 'use client'
 import PageTitle from '@/components/checkout/pageTitle'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
@@ -13,6 +14,7 @@ interface ChooseAnAddressProps {
 }
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
+    const dir = useDir()
     const { partialAddInfo } = useCartActions()
     const { addresses: addressList } = useAddresses()
     const [selected, setSelected] = useState<string>()
@@ -30,6 +32,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
                 value={selected}
                 className="flex flex-col justify-start gap-3"
                 onValueChange={(e) => handleSelectAddress(e)}
+                dir={dir}
             >
                 {addresses &&
                     addresses?.map((address) => (
