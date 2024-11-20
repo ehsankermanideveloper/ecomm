@@ -51,12 +51,12 @@ export default function UpdateReview({
         e.preventDefault()
 
         if (!title) {
-            setError('Please write a title for your review.')
+            setError(t('message-review-title'))
             return
         }
 
         if (!content) {
-            setError('Please write the content for your review.')
+            setError(t('message-review-content'))
             return
         }
 
@@ -84,7 +84,7 @@ export default function UpdateReview({
                     } else toast.error(res?.snackbar?.message)
                 },
                 onError: (err) => {
-                    toast.error('Something went wrong!')
+                    toast.error(t('message-wrong'))
                 },
             }
         )
@@ -126,23 +126,23 @@ export default function UpdateReview({
 
                     <div className="mt-5 flex flex-col gap-4">
                         <Input
-                            label="Comment Title"
+                            label={t('comment-title')}
                             name="title"
                             value={title}
                             onChange={(e) => setTitle(e.currentTarget.value)}
                         />
 
                         <InputPoints
-                            label="Positive Points"
+                            label={t('positive-points')}
                             data={setPositivePoints}
                         />
                         <InputPoints
-                            label="Negative Points"
+                            label={t('negative-points')}
                             data={setNegativePoints}
                         />
                         <TextArea
-                            label="Comment text"
-                            placeholder="Enter a description..."
+                            label={t('comment-text')}
+                            placeholder={t('description-placeholder')}
                             name="content"
                             value={content}
                             onChange={(e) => setContent(e.currentTarget.value)}
@@ -165,13 +165,13 @@ export default function UpdateReview({
 
                         <div className="flex items-center justify-between">
                             <span className="text-xl font-medium">
-                                Rate it!
+                                {t('rate-it')}
                             </span>
                             <Rating setCount={setRating} count={rating} />
                         </div>
 
                         <CheckBox
-                            label="Post a comment anonymously"
+                            label={t('review-anonymously')}
                             name="isAnonymous"
                             setChecked={setIsAnonymous}
                             checked={isAnonymous}
@@ -185,7 +185,7 @@ export default function UpdateReview({
                     className={`flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white ${title?.length > 3 ? '' : 'opacity-30'}`}
                     disabled={title?.length < 3}
                 >
-                    {isPending ? <Loader /> : 'Register a comment'}
+                    {isPending ? <Loader /> : t('review-register')}
                 </button>
             </div>
         </form>

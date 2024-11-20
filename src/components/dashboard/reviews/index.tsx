@@ -2,35 +2,40 @@
 import ReviewCommentCard from '@/components/dashboard/reviews/commentCard'
 import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import useLocale from '@/hooks/useLocale'
 import useUserReviews from '@/queries/reviews/useUserReviews'
+import { useTranslations } from 'next-intl'
 
 const TabsEnum = {
     WAITING_COMMENT: 'waitingComment',
     COMMENTS: 'comments',
 }
 
-const tabs = [
-    {
-        name: 'Waiting for a comment',
-        value: TabsEnum.WAITING_COMMENT,
-    },
-    {
-        name: 'My Comments',
-        value: TabsEnum.COMMENTS,
-    },
-]
-
 export default function ReviewPage() {
+    const t = useTranslations()
+    const { locale } = useLocale()
     const { data: userReviewsData, isLoading } = useUserReviews()
+
+    const tabs = [
+        {
+            name: t('comments-waiting'),
+            value: TabsEnum.WAITING_COMMENT,
+        },
+        {
+            name: t('my-comments'),
+            value: TabsEnum.COMMENTS,
+        },
+    ]
 
     return (
         <div className="rounded-2xl bg-white p-6">
             <p className="mb-4 text-2xl font-bold text-base-black">
-                Write & Reviews
+                {t('write-review')}
             </p>
             <Tabs
                 defaultValue={TabsEnum.COMMENTS}
                 className="flex flex-col gap-5"
+                dir={locale?.direction}
             >
                 <TabsList className="gap flex w-full justify-start rounded-none border-b bg-transparent">
                     {tabs.map((item) => (
@@ -54,7 +59,7 @@ export default function ReviewPage() {
 
                 <TabsContent value={TabsEnum.COMMENTS}>
                     {isLoading ? (
-                        <p>Loading...</p>
+                        <p>{t('loading')}</p>
                     ) : userReviewsData?.result?.length ? (
                         <div className="grid grid-cols-1 gap-10">
                             {userReviewsData.result.map((item) => (
@@ -63,7 +68,7 @@ export default function ReviewPage() {
                         </div>
                     ) : (
                         <p className="text-center text-gray-500">
-                            No comments available.
+                            {t('no-comments')}
                         </p>
                     )}
                 </TabsContent>

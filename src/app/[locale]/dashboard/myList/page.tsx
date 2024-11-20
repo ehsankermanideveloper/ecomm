@@ -2,15 +2,17 @@
 import MyListCard from '@/components/dashboard/lists/card'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import useFavorites from '@/queries/wishlists/useFavorites'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 export default function DashboardLists() {
+    const t = useTranslations()
     const { data } = useFavorites()
 
     return (
         <div className="flex h-full flex-col rounded-2xl bg-white px-6 py-7">
             <HeaderMobile
-                title="My Lists"
+                title={t('my-list')}
                 className="mb-8 lg:hidden"
                 backLink="/dashboard"
             />
@@ -21,7 +23,7 @@ export default function DashboardLists() {
                         type="button"
                         className="flex items-center gap-2.5 capitalize text-primary-500"
                     >
-                        favorite list
+                        {t('favorite-list')}
                         <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
                             {data?.result?.length}
                         </div>
@@ -33,7 +35,7 @@ export default function DashboardLists() {
                 <div className="flex h-[60vh] flex-col items-center justify-center">
                     <img src="/images/dashboard/no-mylist.svg" alt="" />
                     <p className="mt-10 text-2xl font-medium">
-                        Your Wishlist is Empty.
+                        {t('wishlist-empty')}
                     </p>
                 </div>
             ) : (
