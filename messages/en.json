@@ -262,6 +262,13 @@
     "characters": "Characters",
     "letter-upper-lower": "Upper & lowercase letters",
     "character-special": "At least one number or special character",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "save-information": "Save Information",
+    "select-day": "select day",
+    "select-month": "select month",
+    "select-year": "select year",
 
     "banners": {
         "1": {

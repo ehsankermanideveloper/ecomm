@@ -10,9 +10,11 @@ import {
     SelectValue,
 } from '@/components/form/select/SelectWithActionButton'
 import { Button } from '@/components/ui/button'
+import useLocale from '@/hooks/useLocale'
 import { createDaysArray, monthsArray, yearsArray } from '@/lib/CreateDaysArray'
 import useUserData from '@/queries/user/useUserData'
 import { format, getDate, getMonth, getYear, parseISO, set } from 'date-fns'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
@@ -27,6 +29,8 @@ interface IFormInput {
 }
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
+    const t = useTranslations()
+    const { locale } = useLocale()
     const { updateUserData, refetchUserData, userData } = useUserData()
 
     const {
@@ -67,11 +71,10 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Edit Date of Birth
+                    {t('birthday-your')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
+                    {t('edit-description')}
                 </p>
             </div>
 
@@ -79,17 +82,18 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <Select
                     defaultValue={watch('day')}
                     onValueChange={(e) => setValue('day', e)}
+                    dir={locale?.direction}
                 >
                     <SelectTrigger
-                        label="Day"
+                        label={t('day')}
                         className="w-full"
                         error={errors?.day?.message}
                     >
-                        <SelectValue placeholder={'select day'} />
+                        <SelectValue placeholder={t('select-day')} />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectGroup>
-                            <SelectLabel>Day</SelectLabel>
+                            <SelectLabel>{t('day')}</SelectLabel>
                             {createDaysArray({ year: 2010, month: 1 }).map(
                                 (day) => (
                                     <SelectItem key={day} value={String(day)}>
@@ -104,17 +108,18 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <Select
                     onValueChange={(e) => setValue('month', e)}
                     defaultValue={watch('month')}
+                    dir={locale?.direction}
                 >
                     <SelectTrigger
-                        label="Month"
+                        label={t('month')}
                         className="w-full"
                         error={errors?.month?.message}
                     >
-                        <SelectValue placeholder={'select month'} />
+                        <SelectValue placeholder={t('select-month')} />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectGroup>
-                            <SelectLabel>Month</SelectLabel>
+                            <SelectLabel>{t('month')}</SelectLabel>
                             {monthsArray.map((month) => (
                                 <SelectItem key={month} value={String(month)}>
                                     {month}
@@ -127,17 +132,18 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <Select
                     defaultValue={watch('year')}
                     onValueChange={(e) => setValue('year', e)}
+                    dir={locale?.direction}
                 >
                     <SelectTrigger
-                        label="Year"
+                        label={t('year')}
                         className="w-full"
                         error={errors?.year?.message}
                     >
-                        <SelectValue placeholder={'select year'} />
+                        <SelectValue placeholder={t('select-year')} />
                     </SelectTrigger>
                     <SelectContent>
                         <SelectGroup>
-                            <SelectLabel>Year</SelectLabel>
+                            <SelectLabel>{t('year')}</SelectLabel>
                             {yearsArray().map((year) => (
                                 <SelectItem key={year} value={String(year)}>
                                     {year}
@@ -157,7 +163,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                     variant="default"
                     className="rounded-xl"
                 >
-                    Save Information
+                    {t('save-information')}
                 </Button>
             </div>
         </form>

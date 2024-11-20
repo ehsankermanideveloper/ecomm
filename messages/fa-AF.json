@@ -260,6 +260,13 @@
     "characters": "حرف",
     "letter-upper-lower": "حروف بزرگ و کوچک",
     "character-special": "حداقل یک عدد یا حرف خاص",
+    "day": "روز",
+    "month": "ماه",
+    "year": "سال",
+    "save-information": "ذخیره معلومات",
+    "select-day": "انتخاب روز",
+    "select-month": "انتخاب ماه",
+    "select-year": "انتخاب سال",
 
     "banners": {
         "1": {
