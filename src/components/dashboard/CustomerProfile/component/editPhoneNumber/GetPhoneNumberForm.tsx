@@ -66,7 +66,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                       },
                   ])
                 : setError('PhoneNumber', {
-                      message: 'this number already used!',
+                      message: t('phone-used'),
                   })
         }
 
@@ -75,9 +75,9 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
-        if (!value) return 'Email or phone is required'
+        if (!value) return t('auth.message-email-required')
         if (phoneNumberRegex.test(value)) return true
-        return 'Please enter a valid phone number.'
+        return t('phone-valid')
     }
 
     return (

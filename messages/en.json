@@ -269,6 +269,10 @@
     "select-day": "select day",
     "select-month": "select month",
     "select-year": "select year",
+    "phone-used": "this number already used!",
+    "phone-valid": "Please enter a valid phone number.",
+    "confirmed": "Confirmed",
+    "rejected": "Rejected",
 
     "banners": {
         "1": {
