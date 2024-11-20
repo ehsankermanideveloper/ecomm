@@ -313,7 +313,6 @@
     "order-returned": "Returned Order",
     "current": "Current",
     "bank-details": "Bank Transfer Details",
-
     "date-time": "Date & Time",
     "transaction-id": "Transaction ID",
     "amount": "Amount",
@@ -340,6 +339,13 @@
     "message-wrong": "Something went wrong!",
     "message-review-title": "Please write a title for your review.",
     "message-review-content": "Please write the content for your review.",
+    "ticket-select": "Select Ticket",
+    "ticket-not": "not find any ticket",
+    "support-team": "Support Team",
+    "message-required": "Message is required",
+    "message-type": "Type your message here.",
+    "photo-send": "send photo",
+    "send": "Send",
     "": "",
 
     "banners": {

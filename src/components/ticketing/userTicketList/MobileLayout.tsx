@@ -10,34 +10,39 @@ import Input from '../ShowTicket/Input'
 import Modal2 from '@/components/modals/modal2'
 import UploadFileComponent from '../ShowTicket/UploadFileComponent'
 import { AttachSquare } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 
 interface MobileLayoutProps {
     className?: string
 }
 
 const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
+    const t = useTranslations()
     const { ticketId } = useTicketId()
 
     if (ticketId)
         return (
             <div
-                className={cn('fixed flex flex-col bottom-96 left-0 right-0 top-0 z-[51] gap-0 ', className)}
+                className={cn(
+                    'fixed bottom-96 left-0 right-0 top-0 z-[51] flex flex-col gap-0',
+                    className
+                )}
             >
-                <div className="flex flex-row items-center justify-between gap-2 px-4 mt-2 py-2 relative">
+                <div className="relative mt-2 flex flex-row items-center justify-between gap-2 px-4 py-2">
                     <BackButtonMobile className="w-16" />
-                    <ShowTitlePageMobile className="h-12 w-full  rounded-2xl bg-grayscale-100 px-2 text-xl font-semibold leading-7 text-gray-950">
-                        <UserInfo  />
+                    <ShowTitlePageMobile className="h-12 w-full rounded-2xl bg-grayscale-100 px-2 text-xl font-semibold leading-7 text-gray-950">
+                        <UserInfo />
                     </ShowTitlePageMobile>
                     <div />
                 </div>
 
-                <ShowTicket className='h-full' />
-                <div className=" flex w-full flex-row  sticky pb-5 bg-white">
+                <ShowTicket className="h-full" />
+                <div className="sticky flex w-full flex-row bg-white pb-5">
                     <Input className="flex w-full flex-row items-center justify-between gap-2 p-2" />
                     <Modal2
                         className="h-fit w-full max-w-[500px]"
                         component={UploadFileComponent}
-                        modalName="send Photo"
+                        modalName={t('photo-send')}
                         trigger={
                             <button>
                                 <AttachSquare size="50" color="#FF8A65" />
@@ -52,7 +57,7 @@ const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
             <div className="flex flex-row items-center justify-between px-4 py-6">
                 <BackButtonMobile />
                 <ShowTitlePageMobile className="text-xl font-semibold leading-7 text-gray-950">
-                    Tickets
+                    {t('header.user.tickets')}
                 </ShowTitlePageMobile>
                 <div />
             </div>

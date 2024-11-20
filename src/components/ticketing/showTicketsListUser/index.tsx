@@ -1,17 +1,16 @@
-import { Fragment, useState, type FC } from 'react'
-import TicketItem from './TicketItem'
-import {
-    TicketStatusEnum,
-    useTicketingData,
-} from '@/queries/ticketing/useTicketingData'
-import { useTicketId } from '../lib/useTicketId'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
+import { useTicketingData } from '@/queries/ticketing/useTicketingData'
+import { useTranslations } from 'next-intl'
+import { useState, type FC } from 'react'
+import { useTicketId } from '../lib/useTicketId'
 import SearchBox from '../searchBox'
+import TicketItem from './TicketItem'
 
 interface TicketsListProps {}
 
 const TicketsList: FC<TicketsListProps> = ({}) => {
+    const t = useTranslations()
     const [status, setStatus] = useState([])
     const { tickets } = useTicketingData()
     const { ticketId } = useTicketId()
@@ -88,7 +87,7 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
             <div className="h-full overflow-y-scroll rounded-md border-none border-black lg:border-2">
                 {result && result.length === 0 && (
                     <span className="flex w-full flex-row items-center justify-center text-gray-400">
-                        not find any ticket
+                        {t('ticket-not')}
                     </span>
                 )}
                 {result &&

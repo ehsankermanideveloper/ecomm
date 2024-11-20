@@ -69,6 +69,7 @@ export default function Notifications() {
                     <img
                         src="/images/dashboard/empty-error.svg"
                         className="w-[15em]"
+                        alt=""
                     />
                 </div>
             )}

@@ -337,6 +337,13 @@
     "message-wrong": "چیزی اشتباه شد!",
     "message-review-title": "لطفاً یک عنوان برای بررسی تان بنویسید.",
     "message-review-content": "لطفاً محتوا را برای بررسی خود بنویسید.",
+    "ticket-select": "انتخاب تکت",
+    "ticket-not": "هیچ تکت پیدا نشد",
+    "support-team": "تیم پشتیبانی",
+    "message-required": "مسج لازم است",
+    "message-type": "پیام خود را اینجا تایپ کنید.",
+    "photo-send": "ارسال عکس",
+    "send": "ارسال",
 
     "banners": {
         "1": {
