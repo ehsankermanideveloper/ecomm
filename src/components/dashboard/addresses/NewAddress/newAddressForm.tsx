@@ -19,7 +19,7 @@ import {
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useUserData } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 

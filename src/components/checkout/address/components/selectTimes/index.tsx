@@ -1,6 +1,9 @@
+'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 
 interface SelectTimesProps {
@@ -8,6 +11,10 @@ interface SelectTimesProps {
 }
 
 const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
+    const dir = useDir()
+    const t = useTranslations()
+    const translateCheckout = useTranslations('checkoutProduct')
+
     const { getDeliveryDates, deliveryDates, partialAddInfo, cart } =
         useCartActions()
     const selected = cart?.result?.scheduleDate ?? ''
@@ -30,6 +37,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
                     className
                 )}
                 onValueChange={handleSelect}
+                dir={dir}
             >
                 {deliveryDates?.result?.map((time) => (
                     <div
@@ -53,7 +61,10 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
                             {time?.dayOfMonth}
                         </span>
                         <span className="text-sm font-medium text-[#787878]">
-                            {`Time at ${time?.timeStart} until ${time?.timeEnd}`}
+                            {translateCheckout('delivery-time', {
+                                timeStart: time?.timeStart,
+                                timeEnd: time?.timeEnd,
+                            })}
                         </span>
                     </div>
                 ))}

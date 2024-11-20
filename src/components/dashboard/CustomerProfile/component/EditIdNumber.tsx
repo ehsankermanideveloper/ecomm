@@ -1,7 +1,7 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import { useUserData } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 

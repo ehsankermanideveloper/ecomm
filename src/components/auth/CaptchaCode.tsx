@@ -10,6 +10,7 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import useQueryParams from '@/hooks/useQueryParams'
 import { useMutation } from '@tanstack/react-query'
 import { sendOTP } from '@/queries/auth'
+import { useTranslations } from 'next-intl'
 
 interface CaptchaCodeProps {}
 
@@ -19,6 +20,8 @@ interface IFormInput {
     captchaKey: string
 }
 const CaptchaCode: FC<CaptchaCodeProps> = () => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const [otp, setOtp] = useState<string | null>()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
@@ -73,14 +76,16 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">Enter captcha code</span>
+            <span className="text-3xl font-bold">
+                {translateAuth('captcha-title')}
+            </span>
 
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     autoFocus
                     placeholder="----"
-                    label="Enter Captcha Code"
+                    label={translateAuth('captcha-title')}
                     {...register('captchaCode')}
                 />
                 {errors.captchaCode && (
@@ -94,7 +99,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Verify
+                {t('verify')}
             </Button>
 
             <span
@@ -104,7 +109,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                 }}
             >
                 <Edit size="1.5rem" variant="Outline" />
-                Change email or phone number
+                {t('change-email-phone')}
             </span>
             <span
                 className="mx-auto mt-8 cursor-pointer text-[#3570DB]"
@@ -112,7 +117,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                     setParam([{ name: 'form', value: FormType.enterPassword }])
                 }
             >
-                Sign in with Password
+                {t('sign-password')}
             </span>
         </form>
     )

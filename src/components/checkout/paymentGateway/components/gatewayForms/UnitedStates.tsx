@@ -1,23 +1,23 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import type { FC } from 'react'
-import { CardIcon } from '../svg/card'
 import {
     Select,
     SelectContent,
     SelectGroup,
     SelectItem,
-    SelectLabel,
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import { FormLabel } from '@/components/ui/form'
+import { useTranslations } from 'next-intl'
+import type { FC } from 'react'
+import { CardIcon } from '../svg/card'
 
 interface UnitedStatesProps {
     className?: string
 }
 
 const UnitedStates: FC<UnitedStatesProps> = ({ className }) => {
+    const t = useTranslations()
     const ActionButton = () => (
         <Button variant="ghost">
             <svg
@@ -90,14 +90,14 @@ const UnitedStates: FC<UnitedStatesProps> = ({ className }) => {
                 </Select>
             </section>
             <InputWithActionButton
-                label="Address"
+                label={t('address')}
                 className="col-span-12"
-                placeholder="Address"
+                placeholder={t('address')}
                 value={'Street Address 1'}
             />
             <InputWithActionButton
                 className="col-span-12"
-                placeholder="Address"
+                placeholder={t('address')}
                 value={'Apt or Floor etc'}
             />
             <section className="col-span-6">

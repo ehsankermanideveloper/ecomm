@@ -7,17 +7,28 @@ import ContainerPrimary from '@/components/containers/primary'
 import 'swiper/css/effect-fade'
 
 import CarouselPagination from '../../carousels/carousel/Pagination'
-import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
+import { useParams } from 'next/navigation'
 
 export default function TextSwiper() {
-    const data = [
-        'Create an account and start saving money1',
-        'Create an account and start saving money2',
-        'Create an account and start saving money3',
-        'Create an account and start saving money4',
-        'Create an account and start saving money5',
-        'Create an account and start saving money6',
-    ]
+    const { local } = useParams()
+    const data =
+        local === 'en'
+            ? [
+                  'Create an account and start saving money 1',
+                  'Create an account and start saving money 2',
+                  'Create an account and start saving money 3',
+                  'Create an account and start saving money 4',
+                  'Create an account and start saving money 5',
+                  'Create an account and start saving money 6',
+              ]
+            : [
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 1',
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 2',
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 3',
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 4',
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 5',
+                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 6',
+              ]
 
     return (
         <ContainerPrimary className="mt-5 w-[90rem]">

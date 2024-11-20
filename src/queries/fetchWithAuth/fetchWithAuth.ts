@@ -1,16 +1,8 @@
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import { getSession } from '@/utils/session'
+import Cookies from 'js-cookie'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
-
-function getCookieValue(name: string) {
-    const value = `; ${document.cookie}`
-    const parts = value.split(`; ${name}=`)
-    if (parts.length === 2) {
-        return parts.pop().split(';').shift()
-    }
-    return null
-}
 
 export default async function fetchWithAuth(
     url: string,
@@ -18,7 +10,7 @@ export default async function fetchWithAuth(
 ): Promise<Response> {
     const { store } = await import('@/redux/store')
 
-    const language = getCookieValue('NEXT_LOCALE') || 'en'
+    const language = Cookies.get('NEXT_LOCALE') || 'en'
 
     // const state = store.getState()
     // const accessToken = state.auth.accessToken

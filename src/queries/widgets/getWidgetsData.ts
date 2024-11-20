@@ -1,5 +1,6 @@
 import api from '@/lib/api'
 import { Price, Response } from '../types'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export type ProductTypeOnWidget = {
     title: string
@@ -78,7 +79,9 @@ type ResultType = (
 )[]
 
 export default async function getWidgetsData(): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<ResultType> = await api('/market/widgets')
+    const widgetsResponse: Response<ResultType> = await fetchWithAuth(
+        '/market/widgets'
+    ).then((r) => r.json())
 
     const widgets = widgetsResponse?.result || []
 

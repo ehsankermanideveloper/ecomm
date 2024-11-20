@@ -9,6 +9,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
+import { useTranslations } from 'next-intl'
 
 interface ChangePasswordFormProps {}
 
@@ -18,6 +19,8 @@ interface IFormInput {
 }
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const {
         register,
         handleSubmit,
@@ -48,7 +51,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
 
     useEffect(() => {
         if (timeLeft <= 0) {
-            alert('Your time has expired.')
+            alert(t('time-expired'))
             setParam([{ name: 'form', value: FormType.captchaCode }])
         }
     }, [timeLeft, router])
@@ -84,12 +87,19 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">Change Password</span>
+            <span className="text-3xl font-bold">{t('password-change')}</span>
 
             <div className="text-red-500">
-                Time left: {Math.floor(timeLeft / 60)}:
+                {t('time-left', {
+                    minutes: Math.floor(timeLeft / 60),
+                    seconds:
+                        timeLeft % 60 < 10
+                            ? `0${timeLeft % 60}`
+                            : timeLeft % 60,
+                })}
+                {/* Time left: {Math.floor(timeLeft / 60)}:
                 {timeLeft % 60 < 10 ? `0${timeLeft % 60}` : timeLeft % 60}{' '}
-                minutes
+                minutes */}
             </div>
 
             <InputPassword
@@ -98,18 +108,18 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 button={<Eye className="cursor-pointer" />}
                 label="Enter Current Password"
                 {...register('password', {
-                    required: 'Password is required',
+                    required: translateAuth('password-required'),
                     validate: {
                         length: (value) =>
                             (value.length >= 8 && value.length <= 100) ||
-                            'Password must be 8-100 characters',
+                            translateAuth('password-character'),
                         upperLower: (value) =>
                             (/[A-Z]/.test(value) && /[a-z]/.test(value)) ||
-                            'Password must include both upper and lowercase letters',
+                            translateAuth('password-include'),
                         numberSpecial: (value) =>
                             /[0-9]/.test(value) ||
                             /[^A-Za-z0-9]/.test(value) ||
-                            'Password must include at least one number or special character',
+                            translateAuth('password-special'),
                     },
                 })}
             />
@@ -193,7 +203,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                Change Password
+                {t('password-change')}
             </Button>
         </form>
     )

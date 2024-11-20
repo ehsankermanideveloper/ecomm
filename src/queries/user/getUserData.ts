@@ -39,7 +39,7 @@ export type InitUserResult = {
 }
 
 export const getUserDataInit = async (): Promise<Response<InitUserResult>> => {
-    const res = await fetchWithAuth(`/user/init?lang=en`, {
+    const res = await fetchWithAuth(`/user/init`, {
         headers: {
             'Content-Type': 'application/json',
         },
@@ -69,7 +69,7 @@ export type LargeUserDataResult = {
         avatarUrl: string | null
     }
 }
-const getUserDataAPI = async (): Promise<LargeUserDataResult> => {
+export const getUserDataAPI = async (): Promise<LargeUserDataResult> => {
     const response = await fetchWithAuth(`/user/profile?type=LARGE`, {
         method: 'GET',
     })
@@ -91,7 +91,7 @@ export type UpdateUserDataResultProps = {
     }
 }
 
-const updateUserDataAPI = async (
+export const updateUserDataAPI = async (
     userData: UpdateUserDataProps
 ): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/user/profile`, {
@@ -147,41 +147,4 @@ export const changePasswordAPI = async (
         body: JSON.stringify(data),
     })
     return await response.json()
-}
-
-export const useUserData = () => {
-    const [userData, setUserData] = useState<LargeUserDataResult['result']>()
-
-    const {
-        data,
-        refetch: refetchUserData,
-        isLoading,
-    } = useQuery({
-        queryKey: ['userDataLarge'],
-        queryFn: getUserDataAPI,
-    })
-
-    useEffect(() => {
-        if (data?.success) setUserData(data?.result)
-        else setUserData(undefined)
-    }, [data])
-
-    const { mutate: updateUserData } = useMutation({
-        mutationFn: updateUserDataAPI,
-        onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
-            refetchUserData()
-        },
-        onError: (error) => {
-            toast.error('Something went wrong!')
-        },
-    })
-
-    return {
-        userData,
-        refetchUserData,
-        updateUserData,
-        isLoading,
-    }
 }

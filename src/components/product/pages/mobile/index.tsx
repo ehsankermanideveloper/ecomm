@@ -243,7 +243,7 @@ export default function ProductPageMobile() {
             {/* Related products */}
             <ContainerPrimary className="pb-10">
                 <CarouselProducts
-                    title="Related products"
+                    title={translateProduct('products-related')}
                     data={relatedProduct ? relatedProduct : []}
                 />
             </ContainerPrimary>

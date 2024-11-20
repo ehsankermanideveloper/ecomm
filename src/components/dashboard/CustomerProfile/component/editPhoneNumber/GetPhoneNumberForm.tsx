@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils'
 import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
-import { useUserData } from '@/queries/user/getUserData'
 import { phoneNumberRegex } from '@/lib/regex'
 import { CallCalling } from 'iconsax-react'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetPhoneNumberFormProps {
     className?: string
