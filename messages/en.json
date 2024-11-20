@@ -133,7 +133,8 @@
         "verify-title": "Enter verification code",
         "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
         "otp-label": "Type your 6 digit security code",
-        "otp-time": "Remaining time: <bold>{time}</bold>"
+        "otp-time": "Remaining time: <bold>{time}</bold>",
+        "otp-resend": "Didn’t get the code? <button>Resend</button>"
     },
     "checkoutProduct": {
         "price-shipping": "Shipping And Handing",
@@ -223,8 +224,44 @@
     "cart-view": "View cart",
     "checkout-calculated": "Calculated at checkout",
     "total-estimated": "Estimated total",
-
     "logout": "LogOut",
+    "order-my": "Order My",
+    "order-canceled": "Order Canceled",
+    "order-delivered": "Order Delivered",
+    "order-progress": "Order Progress",
+    "order": "Order",
+    "orders": "Orders",
+    "favorite-my-list": "My Favorite List",
+    "show-all": "Show all",
+
+    "firstName-lastName": "FirstName & LastName",
+    "birthday-your": "Your Birthday",
+    "phone-number": "Phone Number",
+    "email": "Email",
+
+    "edit-full-name": "Edit Full Name",
+    "edit-phone-number": "Edit Phone Number",
+    "edit-email": "Edit Email",
+    "edit-description": "Be careful when entering your information.",
+    "get-code": "Get the code",
+    "password-current": "Current Password",
+    "password-new": "Set New Password",
+    "password-create": "Create a new Password",
+    "password-repeat": "Repeat the new Password",
+    "first-name": "First Name",
+    "last-name": "Last Name",
+    "pending": "Pending",
+    "first-name-required": "Firs Name is required",
+    "last-name-required": "Last Name is required",
+    "save": "Save",
+
+    "captcha-code": "Enter Captcha Code",
+    "email-used": "this email already used!",
+    "verify-code-number": "Type your 6 digit security code",
+    "password-placeholder": "Enter your new Password",
+    "characters": "Characters",
+    "letter-upper-lower": "Upper & lowercase letters",
+    "character-special": "At least one number or special character",
 
     "banners": {
         "1": {

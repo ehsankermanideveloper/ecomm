@@ -9,6 +9,7 @@ import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from '@/navigation'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -22,6 +23,8 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
+    const t = useTranslations()
+    const translateAuth = useTranslations('auth')
     const { refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
@@ -85,7 +88,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         >
             <div className="mx-auto w-fit justify-center">
                 <label className="text-sm font-medium text-[#3E5D66]">
-                    Type your 6 digit security code
+                    {t('verify-code-number')}
                 </label>
                 <OtpInput
                     value={otp || ''}
@@ -127,29 +130,39 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 variant="default"
                 className="w-full rounded-xl"
             >
-                Verify
+                {t('verify')}
             </Button>
 
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
-                    Didn’t get the code?
-                    <strong
-                        className="cursor-pointer text-[#3570DB]"
-                        onClick={() =>
-                            setParam([
-                                { name: 'form', value: FormType.captchaCode },
-                            ])
-                        }
-                    >
-                        Resend
-                    </strong>
+                    {translateAuth.rich('otp-resend', {
+                        button: (chunks) => (
+                            <button
+                                type="button"
+                                className="cursor-pointer text-[#3570DB]"
+                                onClick={() =>
+                                    setParam([
+                                        {
+                                            name: 'form',
+                                            value: FormType.captchaCode,
+                                        },
+                                    ])
+                                }
+                            >
+                                {chunks}
+                            </button>
+                        ),
+                        time: formatTime(timeLeft),
+                    })}
                 </span>
             ) : (
                 <span className="mx-auto text-[#6D6D6D]">
-                    Remaining time:{' '}
-                    <strong className="text-black">
-                        {formatTime(timeLeft)}
-                    </strong>
+                    {translateAuth.rich('otp-time', {
+                        bold: (chunks) => (
+                            <strong className="text-black">{chunks}</strong>
+                        ),
+                        time: formatTime(timeLeft),
+                    })}
                 </span>
             )}
         </form>

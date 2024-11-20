@@ -12,6 +12,7 @@ import { FormType } from '.'
 import { phoneNumberRegex } from '@/lib/regex'
 import { CallCalling } from 'iconsax-react'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -22,6 +23,7 @@ interface IFormInput {
 }
 
 const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
+    const t = useTranslations()
     const { userData } = useUserData()
     const {
         register,
@@ -85,18 +87,17 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Edit Phone Number
+                    {t('edit-phone-number')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
+                    {t('edit-description')}
                 </p>
             </div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="w-full"
-                    placeholder="Phone number"
-                    label="Phone number"
+                    placeholder={t('phone-number')}
+                    label={t('phone-number')}
                     autoFocus
                     {...register('PhoneNumber', {
                         validate: validateInput,
@@ -116,7 +117,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     variant="default"
                     className="rounded-xl"
                 >
-                    Get the code
+                    {t('get-code')}
                 </Button>
             </div>
         </form>

@@ -66,7 +66,7 @@ const ShowField: FC<ShowFieldProps> = ({
             </div>
 
             <Modal2
-                className="md:h-fit md:w-fit"
+                className="h-auto w-full md:max-w-md"
                 modalName={modalName}
                 component={editForm}
                 trigger={

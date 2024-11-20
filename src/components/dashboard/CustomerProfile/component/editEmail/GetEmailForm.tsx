@@ -12,6 +12,7 @@ import { FormType } from '.'
 import { emailRegex } from '@/lib/regex'
 import { Sms } from 'iconsax-react'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -22,6 +23,7 @@ interface IFormInput {
 }
 
 const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
+    const t = useTranslations()
     const { userData } = useUserData()
     const {
         register,
@@ -64,7 +66,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                       },
                   ])
                 : setError('email', {
-                      message: 'this email already used!',
+                      message: t('email-used'),
                   })
         }
         if (data?.snackbar?.message)
@@ -72,9 +74,9 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
-        if (!value) return 'Email is required'
+        if (!value) return t('auth.message-email-required')
         if (emailRegex.test(value)) return true
-        return 'Please enter a valid email.'
+        return t('auth.message-email-valid')
     }
 
     return (
@@ -84,11 +86,10 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Edit Email
+                    {t('edit-email')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
+                    {t('edit-description')}
                 </p>
             </div>
 
@@ -96,7 +97,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                 <InputWithActionButton
                     className="w-full"
                     placeholder="taet@email.com"
-                    label="Email"
+                    label={t('email')}
                     autoFocus
                     {...register('email', {
                         validate: validateInput,
@@ -114,7 +115,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     variant="default"
                     className="rounded-xl"
                 >
-                    Get the code
+                    {t('get-code')}
                 </Button>
             </div>
         </form>

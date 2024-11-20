@@ -3,6 +3,7 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import useUser from '@/queries/auth/useUserData'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -16,6 +17,7 @@ interface IFormInput {
 }
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
+    const t = useTranslations()
     const { updateUserData, userData } = useUserData()
     const { refetch } = useUser()
 
@@ -47,37 +49,36 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex w-[28rem] flex-col gap-6"
+            className="flex w-full max-w-md flex-col gap-6"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Edit Full Name
+                    {t('edit-full-name')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
+                    {t('edit-description')}
                 </p>
             </div>
             <InputWithActionButton
-                placeholder="First Name"
-                label="First Name"
+                placeholder={t('first-name')}
+                label={t('first-name')}
                 {...register('firstName', {
-                    required: 'Firs Name is required',
+                    required: t('first-name-required'),
                 })}
                 error={errors?.firstName?.message}
             />
 
             <InputWithActionButton
                 {...register('lastName', {
-                    required: 'Last Name is required',
+                    required: t('last-name-required'),
                 })}
-                placeholder="Last Name"
-                label="Last Name"
+                placeholder={t('last-name')}
+                label={t('last-name')}
                 error={errors?.lastName?.message}
             />
             <div className="w-full">
                 <Button type="submit" variant="default" className="rounded-xl">
-                    save
+                    {t('save')}
                 </Button>
             </div>
         </form>

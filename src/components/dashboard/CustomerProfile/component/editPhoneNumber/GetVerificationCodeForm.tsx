@@ -9,6 +9,7 @@ import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from '@/navigation'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -22,6 +23,7 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
+    const t = useTranslations()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
     const { param, setParam, clear } = useQueryParams()

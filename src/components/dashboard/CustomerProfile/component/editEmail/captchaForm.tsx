@@ -8,6 +8,7 @@ import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 import { FormType } from '.'
+import { useTranslations } from 'next-intl'
 
 interface CaptchaFormProps {}
 
@@ -17,6 +18,7 @@ interface IFormInput {
     captchaKey: string
 }
 const CaptchaForm: FC<CaptchaFormProps> = () => {
+    const t = useTranslations()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
     const { param, setParam } = useQueryParams()
@@ -68,14 +70,14 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[31.25rem]"
+            className="md:min-w-md flex flex-col gap-6"
         >
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     autoFocus
                     placeholder="----"
-                    label="Enter Captcha Code"
+                    label={t('captcha-code')}
                     {...register('captchaCode')}
                 />
                 {errors.captchaCode && (
@@ -90,7 +92,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
                 variant="default"
                 className="w-full rounded-xl"
             >
-                Get the code
+                {t('get-code')}
             </Button>
         </form>
     )

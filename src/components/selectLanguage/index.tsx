@@ -3,7 +3,7 @@ import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { usePathname } from '@/navigation'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import {
     Select,
     SelectContent,
@@ -22,8 +22,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
 
     const handleChangeLocale = async (locale: LocaleCode) => {
         push(`/${locale}/${pathname}`)
-        document.documentElement.lang = locale
     }
+
+    useEffect(() => {
+        document.documentElement.lang = locale?.localeCode ?? 'en'
+        document.documentElement.dir = locale?.direction ?? 'ltr'
+    }, [locale])
 
     return (
         <Select
