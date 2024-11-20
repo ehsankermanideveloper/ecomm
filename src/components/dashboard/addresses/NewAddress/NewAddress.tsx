@@ -3,7 +3,7 @@ import {
     GetAddressWithLocationType,
     Location,
 } from '@/queries/addresses/addresses'
-import { useEffect, useState, type FC } from 'react'
+import { useState, type FC } from 'react'
 import NewAddressForm from './newAddressForm'
 import SelectLocation from './SelectLocation'
 

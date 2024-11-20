@@ -1,5 +1,8 @@
+'use client'
 import { Button } from '@/components/ui/button'
+
 import { ResultAddress, useAddresses } from '@/queries/addresses/addresses'
+import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface deleteAddressProps {
@@ -8,6 +11,7 @@ interface deleteAddressProps {
 }
 
 const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {
+    const t = useTranslations()
     const { deleteAddress, refetch } = useAddresses()
     const handleDelete = async () => {
         if (address && handleClose) {
@@ -24,7 +28,7 @@ const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {
                 className="col-span-6"
                 onClick={handleClose}
             >
-                Cancel
+                {t('cancel')}
             </Button>
 
             <Button
@@ -32,7 +36,7 @@ const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {
                 className="col-span-6"
                 onClick={handleDelete}
             >
-                Delete
+                {t('delete')}
             </Button>
         </div>
     )
