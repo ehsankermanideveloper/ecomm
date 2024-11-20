@@ -51,29 +51,47 @@ export const menuData = [
         name: 'Addresses',
         link: '/dashboard/addresses',
     },
-    // {
-    //     icon: <Message2 size="1.5rem" variant="Outline" />,
-    //     name: 'Write & Reviews',
-    //     link: '/dashboard/reviews',
-    // },
-    // {
-    //     icon: <Location size="1.5rem" variant="Outline" />,
-    //     name: 'Addresses',
-    //     link: '/dashboard/addresses',
-    // },
-    // {
-    //     icon: <Gift size="1.5rem" variant="Outline" />,
-    //     name: 'Gift Cards',
-    //     link: '/dashboard/gift',
-    // },
-    // {
-    //     icon: <Notification size="1.5rem" variant="Outline" />,
-    //     name: 'Support & Message',
-    //     link: '/dashboard/support',
-    // },
-    // {
-    //     icon: <CardPos size="1.5rem" variant="Outline" />,
-    //     name: 'Payment Methods',
-    //     link: '/dashboard/payment',
-    // },
+] satisfies Menu[]
+
+export const menuData_fa = [
+    {
+        icon: <Home size="1.5rem" variant="Outline" />,
+        name: 'داشبورد',
+        link: '/dashboard',
+    },
+    {
+        icon: <Personalcard size="1.5rem" variant="Outline" />,
+        name: 'مدیریت پروفایل',
+        link: '/dashboard/profile',
+    },
+    {
+        icon: <Bag2 size="1.5rem" variant="Outline" />,
+        name: 'سفارش و بازگشت',
+        link: '/dashboard/order/current',
+    },
+    {
+        icon: <Heart size="1.5rem" variant="Outline" />,
+        name: 'فهرست من',
+        link: '/dashboard/myList',
+    },
+    {
+        icon: <Message2 size="1.5rem" variant="Outline" />,
+        name: 'نوشتن و نظرات',
+        link: '/dashboard/reviews',
+    },
+    {
+        icon: <Notification size="1.5rem" variant="Outline" />,
+        name: 'پشتیبانی و پیام ها',
+        link: '/dashboard/notifications',
+    },
+    {
+        icon: <TaskSquare size="1.5rem" variant="Outline" />,
+        name: 'تیکت‌ها',
+        link: '/dashboard/tickets',
+    },
+    {
+        icon: <Location size="1.5rem" variant="Outline" />,
+        name: 'آدرس‌ها',
+        link: '/dashboard/addresses',
+    },
 ] satisfies Menu[]

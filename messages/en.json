@@ -224,6 +224,8 @@
     "checkout-calculated": "Calculated at checkout",
     "total-estimated": "Estimated total",
 
+    "logout": "LogOut",
+
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

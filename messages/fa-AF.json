@@ -223,6 +223,7 @@
     "addedToCart": "به سبد خرید اضافه شد",
     "checkout-calculated": "در زمان پرداخت محاسبه میشود",
     "total-estimated": "مجموع تخمینی",
+    "logout": "خروج",
 
     "banners": {
         "1": {

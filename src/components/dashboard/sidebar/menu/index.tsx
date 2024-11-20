@@ -1,26 +1,43 @@
 'use client'
-import React from 'react'
-import { menuData } from '../data'
+import React, { useEffect, useState } from 'react'
+import { menuData, menuData_fa } from '../data'
 import { Link, usePathname, useRouter } from '@/navigation'
 import { ArrowRight2, LogoutCurve } from 'iconsax-react'
 import { useAppDispatch } from '@/redux/store'
 import { logout } from '@/redux/auth/authSlice'
 import { useQueryClient } from '@tanstack/react-query'
+import useLocale from '@/hooks/useLocale'
+import { useTranslations } from 'next-intl'
 
 type Props = { userData: any }
 
 export default function SidebarMenu({ userData }: Props) {
+    const t = useTranslations()
     const router = useRouter()
     const pathname = usePathname()
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
+    const { locale } = useLocale()
+
+    const [menu, setMenu] = useState([])
+
+    useEffect(() => {
+        switch (locale?.localeCode) {
+            case 'fa-AF':
+                setMenu(menuData_fa)
+                break
+
+            default:
+                setMenu(menuData)
+                break
+        }
+    }, [locale])
 
     return (
         <ul className="flex flex-col lg:mt-8 lg:gap-2">
-            {menuData?.map(({ icon, name, link }) => (
+            {menu?.map(({ icon, name, link }) => (
                 <li key={`${name + link}`}>
                     <Link
-                        // @ts-expect-error
                         href={link ?? ''}
                         className={`group flex items-center gap-1 px-4 lg:rounded-xl lg:py-3 ${pathname === link ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white ${link === '/dashboard' ? 'hidden lg:flex' : ''}`}
                     >
@@ -64,9 +81,9 @@ export default function SidebarMenu({ userData }: Props) {
                     <LogoutCurve
                         size="1.5rem"
                         variant="Outline"
-                        className="rotate-180"
+                        className="rotate-180 rtl:rotate-0"
                     />
-                    LogOut
+                    {t('logout')}
                 </button>
             </li>
         </ul>
