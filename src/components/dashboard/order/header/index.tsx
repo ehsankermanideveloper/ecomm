@@ -4,10 +4,12 @@ import SearchButtonMobile from '@/components/mobileLayout/SearchButtonMobile'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import useOrderCount from '@/queries/order/useOrderCount'
+import { useTranslations } from 'next-intl'
 import { useParams, usePathname } from 'next/navigation'
 import { useMemo } from 'react'
 
 export default function OrderHeader() {
+    const t = useTranslations()
     const pathname = usePathname()
     const { slug } = useParams()
 
@@ -16,25 +18,25 @@ export default function OrderHeader() {
     const tabs = useMemo(
         () => [
             {
-                name: 'Current Order',
+                name: t('order-current'),
                 link: '/dashboard/order/current',
                 count: current,
                 key: 'current',
             },
             {
-                name: 'Delivered',
+                name: t('delivered'),
                 link: '/dashboard/order/delivered',
                 count: delivered,
                 key: 'delivered',
             },
             {
-                name: 'Canceled',
+                name: t('canceled'),
                 link: '/dashboard/order/canceled',
                 count: canceled,
                 key: 'canceled',
             },
             {
-                name: 'Returned',
+                name: t('returned'),
                 link: '/dashboard/order/returned',
                 count: returned,
                 key: 'returned',
@@ -49,27 +51,24 @@ export default function OrderHeader() {
                 <div className="flex w-full items-center justify-between lg:hidden">
                     <BackButtonMobile url="/dashboard/" />
                     <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
-                        Order History
+                        {t('order-history')}
                     </span>
                     <SearchButtonMobile url="/search" />
                 </div>
                 <div className="hidden w-full items-center justify-between lg:flex">
                     <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
-                        Order History
+                        {t('order-history')}
                     </span>
                 </div>
 
-                <nav
-                    className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]"
-                    aria-label="Order Tabs"
-                >
+                <nav className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]">
                     {tabs
                         .filter((tab) => tab.count !== 0)
                         .map((tab) => (
                             <Link
                                 key={`tab-${tab.name}`}
                                 // @ts-expect-error
-                                href={tab.link}
+                                href={tab?.link}
                                 className={cn(
                                     '-mb-[0.0625rem] flex items-center gap-3 border-b-2 border-transparent pb-2.5 text-xs font-medium capitalize text-[#B0B0B0] duration-200 lg:text-lg',
 

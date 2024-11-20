@@ -1,0 +1,313 @@
+{
+    "header": {
+        "cart": {
+            "title": "سبد خرید"
+        },
+        "favorites": {
+            "title": "علاقه‌مندی ها",
+            "button": "مشاهده همه علاقه‌مندی‌ها"
+        },
+        "user": {
+            "title": "ورود به حساب",
+            "profile": "پروفایل",
+            "orders": "سفارشات",
+            "notifications": "اطلاعیه‌ها",
+            "tickets": "پیام‌ها",
+            "logout": "خروج"
+        },
+        "megaMenu": {
+            "title": "دسته‌بندی",
+            "all": "همه دسته‌بندی ‌ها"
+        },
+        "search": {
+            "placeholder": "هر چیزی را در فروشگاه آنلاین E-Comme جستجو کنید",
+            "trending": "جستجوی پرطرفدار",
+            "recent": "جستجوهای اخیر",
+            "remove": "حذف"
+        }
+    },
+    "Error": {
+        "description": "<p>متاسفانه با خطایی مواجه شدیم.</p><p>می‌توانید تلاش کنید <retry>صفحه را مجدداً بارگذاری کنید</retry> که در حال بازدید از آن بودید.</p>",
+        "title": "مشکلی پیش آمد!"
+    },
+    "LocaleLayout": {
+        "title": "وب‌سایت Ecomm"
+    },
+    "LocaleSwitcher": {
+        "label": "تغییر زبان",
+        "locale": "{locale, select, de {🇩🇪 آلمانی} en {🇺🇸 انگلیسی} ar {su عربی} other {نامشخص}}"
+    },
+    "Manifest": {
+        "name": "وب‌سایت Ecomm"
+    },
+    "Navigation": {
+        "home": "خانه",
+        "pathnames": "نام مسیرها"
+    },
+    "NotFoundPage": {
+        "description": "لطفاً نوار آدرس مرورگر را دوباره بررسی کنید یا از ناوبری برای رفتن به یک صفحه شناخته شده استفاده کنید.",
+        "title": "صفحه پیدا نشد"
+    },
+    "PathnamesPage": {
+        "description": "<p>نام مسیرها نیز بین‌المللی شده‌اند.</p><p>اگر از زبان پیش‌فرض انگلیسی استفاده می‌کنید، در نوار آدرس مرورگر <code>/en/pathnames</code> را مشاهده خواهید کرد.</p><p>اگر زبان را به آلمانی تغییر دهید، URL به‌طور مناسب محلی‌سازی می‌شود (<code>/de/pfadnamen</code>).</p>",
+        "title": "نام مسیرها"
+    },
+    "welcome": {
+        "title": "به خوش آمدید",
+        "description": "شما عضو E-comm هستید و میلیون‌ها محصول مختلف در دسترس شما است"
+    },
+    "footer": {
+        "gettingUs": {
+            "title": "با ما آشنا شوید",
+            "items": [
+                { "name": "درباره E-Comme", "link": "/about-us" },
+                { "name": "تماس با ما", "link": "/contact-us" },
+                {
+                    "name": "مرکز فروشندگان",
+                    "link": "https://ecomm-dev-seller.liara.run"
+                }
+            ]
+        },
+        "socialNetworks": {
+            "title": "شبکه‌های اجتماعی",
+            "items": [
+                { "name": "واتس‌اپ", "link": "https://wa.me/989155706221" },
+                { "name": "توییتر", "link": "https://x.com/bsla_tech/" },
+                {
+                    "name": "لینکدین",
+                    "link": "https://www.linkedin.com/company/bsla-technologies"
+                },
+                { "name": "تلگرام", "link": "https://t.me/bsla_technologies" }
+            ]
+        },
+        "helpUs": {
+            "title": "بگذارید کمکتان کنیم",
+            "items": [
+                { "name": "حساب شما", "link": "/dashboard/profile" },
+                { "name": "سفارش‌های شما", "link": "/dashboard/order/current" },
+                { "name": "راهنما", "link": "/faq" }
+            ]
+        },
+        "download": {
+            "title": "دانلود نرم افزار E-Comme",
+            "android": "دانلود برای اندروید",
+            "ios": "دانلود برای اپل"
+        },
+        "copyright": {
+            "title": "© 2024 E-Comme. تمامی حقوق محفوظ است.",
+            "terms": "حریم خصوصی و سیاست | شرایط و ضوابط"
+        }
+    },
+    "productPage": {
+        "shipping-message": "اعضای دارای وضعیت پلاس ارسال آنلاین رایگان دریافت میکنند.",
+        "90-day": "برگشت رایگان 90 روزه",
+        "purchased": "قیمت هنگام خرید آنلاین!",
+        "seller-warranty": "18 ماه ضمانت پردازش رسانه + 12 ماه بیمه سرقت، شکستن و خوردگی",
+        "seller-deliver": "ارسال E-Comme",
+        "seller-send": "ارسال کننده فروشنده",
+        "seller-list-title": "فروشندگان این محصول",
+        "about-item": "در مورد این جنس",
+        "not-descriptions": "هیچ توضیحات موجود نیست.",
+        "not-specification": "هیچ مشخصات موجود نیست.",
+        "customer-review": "رتبه بندی ها و نظرات مشتریان",
+        "products-related": "محصولات مرتبط"
+    },
+    "auth": {
+        "title": "ورود | ثبت نام",
+        "description": "برای ورود یا ثبت نام ایمیل یا شماره تلفن خود را وارد کنید",
+        "label": "ایمیل یا شماره تلفن",
+        "terms-1": "با ثبت نام، شما ما را تایید میکنید",
+        "terms-2": "<strong>شرایط استفاده</strong> و <strong>پالیسی حریم خصوصی</strong>",
+        "message-email-required": "ایمیل یا تلفن لازم است",
+        "message-email-valid": "لطفاً یک ایمیل آدرس معتبر را وارد کنید.",
+        "password-title": "رمز عبور خود را وارد کنید",
+        "password-required": "رمز عبور لازم است",
+        "password-character": "رمز عبور باید 8 تا 100 کاراکتر باشد",
+        "password-include": "رمز عبور باید شامل حروف بزرگ و کوچک باشد",
+        "password-special": "رمز عبور باید حداقل شامل یک عدد یا کاراکتر خاص باشد",
+        "password-confirm": "لطفا رمز عبور خود را تایید کنید",
+        "password-match": "رمزهای عبور مطابقت ندارند",
+        "time-left": "زمان باقی مانده: {minutes}:{seconds} دقیقه",
+        "password-change-description": "برای تغییر رمز عبور، شماره موبایل یا ایمیل خود را وارد کنید",
+        "captcha-title": "کد کپچا را وارد کنید",
+        "verify-title": "کد تایید را وارد کنید",
+        "verify-description": "لطفاً کد تأیید 6 رقمی را که برای <bold>{user}</bold> فرستادیم وارد کنید",
+        "otp-label": "کد امنیتی 6 رقمی خود را تایپ کنید",
+        "otp-time": "زمان باقیمانده: <bold>{time}</bold>",
+        "otp-resend": "کد را دریافت نکردید؟ <button>ارسال مجدد</button>"
+    },
+    "checkoutProduct": {
+        "price-shipping": "حمل و نقل و جابجایی",
+        "continue-checkout": "ادامه پرداخت",
+        "delivery-shipping": "تحویل و ارسال",
+        "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
+        "delivery-time": "ساعت {timeStart} تا {timeEnd}"
+    },
+    "total": "جمع",
+    "categories": "دسته‌بندی‌ها",
+    "checkout": "تسویه حساب",
+    "from": "از",
+    "now": "اکنون",
+    "review": "نظر",
+    "reviews": "نظرات",
+    "review-title": "دیدگاه خود را بیان کنید",
+    "details": "جزئیات",
+    "addToCart": "افزودن به سبد خرید",
+    "satisfaction": "رضایت",
+    "excellent": "بسیار عالی",
+    "performance": "عملکرد",
+    "showMore": "نمایش بیشتر",
+    "showLess": "نمایش کمتر",
+    "descriptions": "توضیحات",
+    "specification": "مشخصات",
+    "star": "ستاره",
+    "writeAReview": "نوشتن یک نظر",
+    "outOf": "از",
+    "verifiedPurchase": "خرید تایید شده",
+    "home-title": "صفحه اصلی",
+    "review-anonymously": "یک نظر را بشکل ناشناس نشر کنید",
+    "review-register": "ثبت نظر",
+    "comment-title": "عنوان نظر",
+    "comment-text": "متن نظر",
+    "positive-points": "نکات مثبت",
+    "negative-points": "نکات منفی",
+    "upload-title-1": "آپلود تصویر (اختیاری)",
+    "upload-title-2": "آپلود تصویر (JPG، PNG)",
+    "upload-title-3": "افزودن تصویر",
+    "rate-it": "امتیاز دهید",
+    "description-placeholder": "یک توضیحات وارد کنید...",
+    "share": "اشتراک گذاری",
+    "share-title": "این محصول را با دوستان تان به اشتراک بگذارید!",
+    "copy-link": "کاپی لینک",
+    "createTicket": "ایجاد تکت",
+    "title": "عنوان",
+    "title-placeholder": "عنوان را وارد کنید",
+    "message-title": "پیام خود را وارد کنید",
+    "message-placeholder": "پیام خود را اینجا تایپ کنید.",
+    "create": "ایجاد کردن",
+    "about": "درباره",
+    "about-placeholder": "موضوع را وارد کنید",
+    "sign-in": "ورود",
+    "sign-otp": "ورود با کد OTP",
+    "sign-password": "ورود با رمز عبور",
+    "change-email-phone": "تغییر ایمیل و شماره تلفن",
+    "password": "رمز عبور",
+    "password-forget": "رمز عبور را فراموش کرده اید؟",
+    "password-change": "تغییر رمز عبور",
+    "minutes": "minutes",
+    "time-left": "زمان باقی مانده",
+    "time-expired": "زمان شما تمام شده است.",
+    "confirm": "تایید",
+    "verify": "تأیید کنید",
+    "resend": "ارسال مجدد",
+    "subtotal": "قیمت",
+    "discount": "تخفیف",
+    "vat": "مالیات بر ارزش افزوده",
+    "shipping-cart": "سبد حمل و نقل",
+    "order-summary": "خلاصه سفارش",
+    "address": "آدرس",
+    "delivery-information": "معلومات تحویل",
+    "address-choose": "انتخاب آدرس",
+    "address-select": "انتخاب آدرس",
+    "address-edit": "ویرایش آدرس",
+    "new": "جدید",
+    "payment-method": "روش پرداخت",
+    "order-visit": "مراجعه به سفارش",
+    "order-number": "شماره سفارش",
+    "date": "تاریخ",
+    "status": "وضعیت",
+    "method": "روش",
+    "payment-amount": "مقدار سفارش",
+    "successful": "کامیاب",
+    "taxes": "مالیات",
+    "cart-view": "مشاهده سبد خرید",
+    "addedToCart": "به سبد خرید اضافه شد",
+    "checkout-calculated": "در زمان پرداخت محاسبه میشود",
+    "total-estimated": "مجموع تخمینی",
+    "logout": "خروج",
+    "order-my": "سفارش من",
+    "order-canceled": "سفارش لغو شد",
+    "order-delivered": "سفارش تحویل شد",
+    "order-progress": "پیشرفت سفارش",
+    "order": "سفارش",
+    "orders": "سفارشات",
+    "favorite-my-list": "لیست مورد علاقه من",
+    "show-all": "نمایش همه",
+    "firstName-lastName": "نام و نام خانوادگی",
+    "birthday-your": "روز تولد شما",
+    "phone-number": "شماره تلفن",
+    "email": "ایمیل",
+
+    "edit-full-name": "ویرایش نام کامل",
+    "edit-phone-number": "ویرایش شماره تلفن",
+    "edit-email": "ویرایش ایمیل",
+    "edit-description": "هنگام وارد کردن معلومات تان دقت کنید.",
+    "get-code": "دریافت کد",
+    "password-current": "رمز فعلی",
+    "password-new": "رمز عبور جدید تنظیم کنید",
+    "password-create": "ایجاد یک رمز عبور جدید",
+    "password-repeat": "رمز عبور جدید را تکرار کنید",
+    "first-name": "نام",
+    "last-name": "نام خانوادگی",
+    "pending": "در انتظار",
+    "first-name-required": "نام اول لازم است",
+    "last-name-required": "نام خانوادگی لازم است",
+    "save": "ذخیره",
+    "captcha-code": "کد کپچا را وارد کنید",
+    "email-used": "این ایمیل قبلاً استفاده شده است!",
+    "verify-code-number": "کد امنیتی 6 رقمی خود را تایپ کنید",
+    "password-placeholder": "رمز عبور جدید خود را وارد کنید",
+    "characters": "حرف",
+    "letter-upper-lower": "حروف بزرگ و کوچک",
+    "character-special": "حداقل یک عدد یا حرف خاص",
+    "day": "روز",
+    "month": "ماه",
+    "year": "سال",
+    "save-information": "ذخیره معلومات",
+    "select-day": "انتخاب روز",
+    "select-month": "انتخاب ماه",
+    "select-year": "انتخاب سال",
+    "phone-used": "این شماره قبلاً استفاده شده است!",
+    "phone-valid": "لطفا یک شماره تلفن معتبر وارد کنید.",
+    "confirmed": "تایید شد",
+    "rejected": "رد شد",
+
+    "banners": {
+        "1": {
+            "image": "/images/banners-fa/1.png",
+            "link": "/search/ec-1729344981802-Paint-Palette"
+        },
+        "2": {
+            "image": "/images/banners-fa/2.png",
+            "link": "/search/ec-1728468778629-Non-Persian-Printed-Books"
+        },
+        "3": {
+            "image": "/images/banners-fa/3.png",
+            "link": "/search/ec-1725102717982-Marker"
+        },
+        "4": {
+            "image": "/images/banners-fa/4.png",
+            "link": "/search/ec-1725102717982-Marker"
+        },
+        "5": {
+            "image": "/images/banners-fa/5.png",
+            "link": "/search/ec-1725102717982-Marker"
+        },
+        "6": {
+            "image": "/images/banners-fa/6.png",
+            "link": "/search/ec-1729344981802-Paint-Palette"
+        },
+        "7": {
+            "image": "/images/banners-fa/7.png",
+            "link": "/search/ec-1729344981802-Paint-Palette"
+        },
+        "8": {
+            "image": "/images/banners-fa/8.png",
+            "link": "/search/ec-1728468778629-Non-Persian-Printed-Books"
+        },
+        "9": {
+            "image": "/images/banners-fa/9.png",
+            "link": "/search/ec-1729343081480-Postel-and-Crayon"
+        }
+    }
+}

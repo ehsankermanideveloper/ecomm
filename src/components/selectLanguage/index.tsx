@@ -44,17 +44,14 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                         <SelectItem
                             key={language?.localeCode}
                             value={language?.localeCode}
-                            className="flex flex-row"
                         >
-                            <Link href={`/${language?.localeCode}`}>
-                                <div className="flex items-center gap-1">
-                                    <img
-                                        src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
-                                        alt=""
-                                    />
-                                    {language?.localeName}
-                                </div>
-                            </Link>
+                            <div className="flex items-center gap-1">
+                                <img
+                                    src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
+                                    alt=""
+                                />
+                                {language?.localeName}
+                            </div>
                         </SelectItem>
                     ))}
                 </SelectGroup>
