@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation, Pagination, EffectFade, Autoplay } from 'swiper/modules'
 import ContainerPrimary from '@/components/containers/primary'
@@ -8,28 +8,48 @@ import 'swiper/css/effect-fade'
 
 import CarouselPagination from '../../carousels/carousel/Pagination'
 import { useParams } from 'next/navigation'
+import useLocale from '@/hooks/useLocale'
 
 export default function TextSwiper() {
-    const { local } = useParams()
-    const data =
-        local === 'en'
-            ? [
-                  'Create an account and start saving money 1',
-                  'Create an account and start saving money 2',
-                  'Create an account and start saving money 3',
-                  'Create an account and start saving money 4',
-                  'Create an account and start saving money 5',
-                  'Create an account and start saving money 6',
-              ]
-            : [
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 1',
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 2',
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 3',
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 4',
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 5',
-                  'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 6',
-              ]
+    const { locale } = useLocale()
+    const [data, setData] = useState([])
 
+    useEffect(() => {
+        switch (locale?.localeCode) {
+            case 'en':
+                setData([
+                    'Create an account and start saving money 1',
+                    'Create an account and start saving money 2',
+                    'Create an account and start saving money 3',
+                    'Create an account and start saving money 4',
+                    'Create an account and start saving money 5',
+                    'Create an account and start saving money 6',
+                ])
+                break
+
+            case 'fa-AF':
+                setData([
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 1',
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 2',
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 3',
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 4',
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 5',
+                    'یک حساب ایجاد کنید و شروع به پس انداز پول کنید 6',
+                ])
+                break
+
+            case 'ps':
+                setData([
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 1',
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 2',
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 3',
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 4',
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 5',
+                    'یو حساب جوړ کړئ او د پیسو خوندي کول پیل کړئ 6',
+                ])
+                break
+        }
+    }, [locale])
     return (
         <ContainerPrimary className="mt-5 w-[90rem]">
             <Swiper
