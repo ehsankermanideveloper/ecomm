@@ -1,16 +1,17 @@
 'use client'
 
-import React, { FormEvent } from 'react'
+import { FormEvent } from 'react'
 import ContainerPrimary from '../containers/primary'
-import Image from '../image'
 import { Input, TextArea } from '../form'
-import { Call } from 'iconsax-react'
-import { Link } from '@/navigation'
-import ContactUsButton from './button'
-import { divide } from 'lodash'
+import Image from '../image'
 import HeaderMobile from '../mobileLayout/headerMobile'
+import ContactUsButton from './button'
+import useContactUs from '@/queries/contact-us/useContactUs'
+import { useTranslations } from 'next-intl'
 
 export default function ContactUs() {
+    const t = useTranslations()
+    const data = useContactUs()
     const cardData = [
         {
             title: 'Need Help?',
@@ -45,13 +46,14 @@ export default function ContactUs() {
 
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 text-center">
                         <h2 className="text-5xl font-bold">
-                            Lets Get in{' '}
-                            <span className="text-primary-500">Touch!</span>
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: data?.title,
+                                }}
+                            />
                         </h2>
                         <p className="text-lg font-medium text-grayscale-950">
-                            Have a question or need assistance? Reach out to us
-                            via email, phone, or the contact form below. We're
-                            eager to assist you.
+                            {data?.description}
                         </p>
                     </div>
                 </div>
@@ -62,11 +64,11 @@ export default function ContactUs() {
                             className="grid grid-cols-2 gap-6"
                             onSubmit={handleSubmit}
                         >
-                            <Input label="Full Name" />
-                            <Input label="Phone Number" />
+                            <Input label={t('name-full')} />
+                            <Input label={t('phone-number')} />
 
                             <div className="col-span-2">
-                                <TextArea label="Message" />
+                                <TextArea label={t('message')} />
                             </div>
 
                             <div className="col-span-2 flex justify-end">
@@ -74,7 +76,7 @@ export default function ContactUs() {
                                     type="submit"
                                     className="rounded-lg bg-primary-600 px-10 py-1.5 text-white duration-200 hover:bg-primary-700"
                                 >
-                                    Send
+                                    {t('send')}
                                 </button>
                             </div>
                         </form>
@@ -82,13 +84,13 @@ export default function ContactUs() {
                         <div className="mt-10 flex gap-10">
                             <ContactUsButton
                                 type="tel"
-                                title="Call"
+                                title={t('call')}
                                 value="123 356 897"
                             />
 
                             <ContactUsButton
                                 type="mailto"
-                                title="Email"
+                                title={t('email')}
                                 value="hi@bsla.dev"
                             />
                         </div>
@@ -103,16 +105,15 @@ export default function ContactUs() {
                 <div className="mt-10 flex flex-col gap-10">
                     <div className="flex flex-col items-center gap-5">
                         <h2 className="text-5xl font-bold">
-                            Popular Inquiries
+                            {data?.popularInquiries}
                         </h2>
                         <p className="text-xl text-grayscale-950">
-                            We're constantly trying to express ourselves and
-                            actualize our dreams.
+                            {data?.popularInquiriesDescription}
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                        {cardData?.map((item, index) => (
+                        {data?.popularInquiriesItem?.map((item, index) => (
                             <div
                                 key={`info-card-${index}`}
                                 className="rounded-lg bg-grayscale-50 p-5"

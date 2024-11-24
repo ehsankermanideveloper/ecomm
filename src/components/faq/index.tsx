@@ -9,55 +9,22 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion'
 import { Link } from '@/navigation'
+import useFAQ from '@/queries/faq/useFAQ'
 import React from 'react'
 
-const questions = [
-    {
-        title: 'Payment on the spot',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-    {
-        title: 'Rhoncus nullam aliquam nam proin',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-    {
-        title: 'Duis enim bibendum dui ut fringilla suspendisse vel sed ultricies',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-    {
-        title: 'Lectus fringilla volutpat egestas nisi, viverra mauris',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-    {
-        title: 'Vitae sollicitudin vitae libero tincidunt',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-    {
-        title: 'Tellus velit vitae arcu lacinia pharetra, ut lectus pulvinar facilisis',
-        description:
-            'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
-    },
-]
-
 export default function FAQ() {
+    const data = useFAQ()
     return (
         <>
             <HeaderMobile title="AFQ" className="lg:hidden" />
             <ContainerPrimary className="py-20">
                 <div className="flex flex-col items-center gap-5">
                     <h2 className="text-5xl font-bold text-primary-600">
-                        Frequently Questions
+                        {data?.title}
                     </h2>
 
                     <p className="text-xl text-grayscale-950">
-                        Please report problems related to your order through the
-                        contact form. Order problems will not be handled in the
-                        form below.
+                        {data?.description}
                     </p>
 
                     <div className="mt-10 w-full rounded-2xl bg-[#F3F5F6] p-5 lg:p-10">
@@ -66,7 +33,7 @@ export default function FAQ() {
                             collapsible
                             defaultValue="item-0"
                         >
-                            {questions?.map((item, index) => (
+                            {data?.faq?.map((item, index) => (
                                 <AccordionItem
                                     value={`item-${index}`}
                                     className="mb-4 rounded-2xl bg-white px-5"
@@ -85,7 +52,7 @@ export default function FAQ() {
 
                 <div className="mt-20 flex flex-col items-center gap-8">
                     <h2 className="text-4xl font-medium">
-                        Did not find your answer or question?
+                        {data?.answerQuestion}
                     </h2>
 
                     <div className="flex w-full flex-col justify-evenly gap-5 rounded-2xl bg-primary-700 p-5 lg:flex-row">
@@ -102,8 +69,13 @@ export default function FAQ() {
                                 href={`tel:+989155706221`}
                                 className="group flex flex-col gap-3 text-white"
                             >
-                                <p className="text-2xl font-bold">Call</p>
-                                <p className="text-2xl font-bold underline-offset-4 group-hover:underline">
+                                <p className="text-2xl font-bold">
+                                    {data?.call}
+                                </p>
+                                <p
+                                    className="text-2xl font-bold underline-offset-4 group-hover:underline"
+                                    dir="ltr"
+                                >
                                     +98-915 570 6221
                                 </p>
                             </Link>
@@ -119,14 +91,14 @@ export default function FAQ() {
                             />
                             <div className="flex flex-col gap-3 text-white">
                                 <p className="text-2xl font-bold">
-                                    Send Message
+                                    {data?.sendMessage}
                                 </p>
                                 <Link
                                     // @ts-expect-error
                                     href="/contact-us"
                                     className="rounded-xl bg-white px-5 py-1.5 font-semibold text-primary-700"
                                 >
-                                    Contact us form
+                                    {data?.contactUsForm}
                                 </Link>
                             </div>
                         </div>
