@@ -5,6 +5,7 @@ import { changePasswordAPI } from '@/queries/user/getUserData'
 import useUserData from '@/queries/user/useUserData'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, TickCircle } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
@@ -19,6 +20,7 @@ interface IFormInput {
 }
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
+    const t = useTranslations()
     const {
         register,
         handleSubmit,
@@ -69,20 +71,23 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Change Password {requiredSign}
+                    {t('password-change')} {requiredSign}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    This blog post has been published. Team members will be able
-                    to edit this post and republish changes.
+                    {t('edit-description')}
                 </p>
             </div>
 
             <InputPassword
                 autoFocus
-                placeholder="Current password"
-                label={<>Current password {requiredSign}</>}
+                placeholder={t('password-current')}
+                label={
+                    <>
+                        {t('password-current')} {requiredSign}
+                    </>
+                }
                 {...register('password', {
-                    required: 'Current password is required',
+                    required: t('auth.password-required'),
                 })}
                 error={errors?.password?.message}
             />
@@ -92,31 +97,31 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 href={'/auth?form=getUserNameForgetPassword'}
             >
                 <span className="text-base font-medium text-[#3570DB]">
-                    Forget Password ?
+                    {t('password-forget')}
                 </span>
             </Link>
 
             <p className="mt-5 text-lg font-medium text-grayscale-950">
-                Set New Password
+                {t('password-new')}
             </p>
 
             <InputPassword
                 autoFocus
-                placeholder="Enter your new Password"
-                label="Create a new Password"
+                placeholder={t('password-placeholder')}
+                label={t('password-create')}
                 {...register('newPassword', {
-                    required: 'new Password is required',
+                    required: t('auth.password-required'),
                     validate: {
                         length: (value) =>
                             (value.length >= 8 && value.length <= 100) ||
-                            'Password must be 8-100 characters',
+                            t('auth.password-character'),
                         upperLower: (value) =>
                             (/[A-Z]/.test(value) && /[a-z]/.test(value)) ||
-                            'Password must include both upper and lowercase letters',
+                            t('auth.password-include'),
                         numberSpecial: (value) =>
                             /[0-9]/.test(value) ||
                             /[^A-Za-z0-9]/.test(value) ||
-                            'Password must include at least one number or special character',
+                            t('auth.password-special'),
                     },
                 })}
             />
@@ -137,7 +142,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                             size="1rem"
                         />
                     )}
-                    8-100 characters
+                    8-100 {t('characters')}
                 </span>
                 <span
                     className={`flex flex-row gap-1 text-sm font-normal ${passwordUpperLowerValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
@@ -155,7 +160,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                             size="1rem"
                         />
                     )}
-                    Upper & lowercase letters
+                    {t('letter-upper-lower')}
                 </span>
                 <span
                     className={`flex flex-row gap-1 text-sm font-normal ${passwordNumberSpecialValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
@@ -173,18 +178,18 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                             size="1rem"
                         />
                     )}
-                    At least one number or special character
+                    {t('character-special')}
                 </span>
             </section>
 
             <InputPassword
-                placeholder="Enter your new password"
-                label="Repeat the new Password"
+                placeholder={t('password-placeholder')}
+                label={t('password-repeat')}
                 {...register('confirmPassword', {
-                    required: 'Please confirm your password',
+                    required: t('auth.password-required'),
                     validate: (value) =>
                         value === watch('newPassword') ||
-                        'Passwords do not match',
+                        t('auth.password-match'),
                 })}
             />
             {errors.newPassword && (
@@ -203,7 +208,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                     variant="default"
                     className="w-full rounded-xl"
                 >
-                    Change Password
+                    {t('password-change')}
                 </Button>
             </div>
         </form>

@@ -3,8 +3,10 @@ import { Link } from '@/navigation'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useEffect, useState } from 'react'
 import MyListCard from '../card'
+import { useTranslations } from 'next-intl'
 
 export default function ListsDashboard() {
+    const t = useTranslations()
     const [result, setResult] = useState<any>()
     const { data } = useFavorites()
 
@@ -16,7 +18,7 @@ export default function ListsDashboard() {
         <div className="relative rounded-2xl bg-white p-6">
             <div className="flex items-center justify-between">
                 <p className="text-2xl font-semibold text-[#252525] underline underline-offset-8">
-                    My Favorite List
+                    {t('favorite-my-list')}
                 </p>
 
                 <Link
@@ -24,7 +26,7 @@ export default function ListsDashboard() {
                     href={'/dashboard/myList'}
                     className="font-semibold text-[#4A8CE7] underline underline-offset-2"
                 >
-                    Show all
+                    {t('show-all')}
                 </Link>
             </div>
 

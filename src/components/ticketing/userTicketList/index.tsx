@@ -15,10 +15,12 @@ import Input from '../ShowTicket/Input'
 import Modal2 from '@/components/modals/modal2'
 import UploadFileComponent from '../ShowTicket/UploadFileComponent'
 import { AttachSquare } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 
 interface AdminTicketsListProps {}
 
 const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
+    const t = useTranslations()
     const { tickets } = useTicketingData()
     const { ticketId } = useTicketId()
 
@@ -27,7 +29,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
     if (!result || result?.length === 0)
         return (
             <span className="flex w-full flex-row items-center justify-center text-gray-400">
-                not find any ticket
+                {t('ticket-not')}
             </span>
         )
     return (
@@ -50,13 +52,13 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                         <ResizablePanelGroup direction="vertical">
                             <ResizablePanel
                                 defaultSize={10}
-                                className="bg-primary-100 flex flex-col h-full justify-center items-center"
+                                className="flex h-full flex-col items-center justify-center bg-primary-100"
                             >
                                 {ticketId ? (
                                     <UserInfo />
                                 ) : (
                                     <span className="flex w-full flex-row items-center justify-center text-gray-400">
-                                        select ticket
+                                        {t('ticket-select')}
                                     </span>
                                 )}
                             </ResizablePanel>
@@ -66,7 +68,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                                     defaultSize={90}
                                     className="flex flex-col gap-5 px-4"
                                 >
-                                    <ShowTicket className='h-full' />
+                                    <ShowTicket className="h-full" />
                                     <div className="sticky bottom-5 flex w-full flex-row">
                                         <Input className="flex w-full flex-row items-center justify-between gap-2" />
                                         <Modal2

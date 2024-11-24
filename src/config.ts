@@ -1,8 +1,8 @@
-import { Pathnames, LocalePrefix } from 'next-intl/routing'
+import { LocalePrefix } from 'next-intl/routing'
 
 export const defaultLocale = 'en' as const
 
-export const locales = ['en', 'fa-AF'] as const
+export const locales = ['en', 'fa-AF', 'ps'] as const
 
 export const localePrefix: LocalePrefix<typeof locales> = 'always'
 

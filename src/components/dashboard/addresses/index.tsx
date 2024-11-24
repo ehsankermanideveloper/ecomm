@@ -8,11 +8,13 @@ import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
 import { Add, Location, LocationAdd } from 'iconsax-react'
 import ShowAddress from './ShowAddress'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     className?: string
 }
 export default function Addresses({ className }: Props) {
+    const t = useTranslations()
     const { addresses: addressList, refetch } = useAddresses()
     const { isDesktop } = useResponsive()
     const addresses = addressList?.result
@@ -20,7 +22,7 @@ export default function Addresses({ className }: Props) {
     return (
         <div className={cn('', className)}>
             <HeaderMobile
-                title="Locations"
+                title={t('locations')}
                 className="mb-8 lg:hidden"
                 backLink="/dashboard"
             />
@@ -31,7 +33,7 @@ export default function Addresses({ className }: Props) {
                         type="button"
                         className="flex items-center gap-2.5 capitalize text-primary-500"
                     >
-                        My Addresses
+                        {t('my-addresses')}
                         <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
                             {addresses?.length}
                         </div>
@@ -47,7 +49,7 @@ export default function Addresses({ className }: Props) {
                                 >
                                     <span className="hidden flex-row justify-start gap-1 lg:flex">
                                         <LocationAdd size="1.25rem" />
-                                        Add New address
+                                        {t('address-add-new')}
                                     </span>
                                 </Button>
                             ) : (
@@ -72,12 +74,10 @@ export default function Addresses({ className }: Props) {
 
                                 <div className="mt-5">
                                     <p className="text-lg font-semibold text-grayscale-950">
-                                        Address Details
+                                        {t('address-details')}
                                     </p>
                                     <p className="text-sm font-medium text-grayscale-700">
-                                        This blog post has been published. Team
-                                        members will be able to edit this post
-                                        and republish changes.
+                                        {t('edit-description')}
                                     </p>
                                 </div>
                             </div>
@@ -92,7 +92,7 @@ export default function Addresses({ className }: Props) {
                 <div className="flex h-[60vh] flex-col items-center justify-center">
                     <img src="/images/dashboard/noAddress.png" alt="" />
                     <p className="mt-10 text-2xl font-medium">
-                        You haven't Registered an Address yet.
+                        {t('address-not-register')}
                     </p>
                     <Modal2
                         trigger={
@@ -101,7 +101,7 @@ export default function Addresses({ className }: Props) {
                                 className="mt-4 rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
                             >
                                 <LocationAdd size="1.25rem" />
-                                Add New address
+                                {t('address-add-new')}
                             </Button>
                         }
                         modalName={
@@ -117,12 +117,10 @@ export default function Addresses({ className }: Props) {
 
                                 <div className="mt-5">
                                     <p className="text-lg font-semibold text-grayscale-950">
-                                        Edit Address
+                                        {t('address-edit')}
                                     </p>
                                     <p className="text-sm font-medium text-grayscale-700">
-                                        This blog post has been published. Team
-                                        members will be able to edit this post
-                                        and republish changes.
+                                        {t('edit-description')}
                                     </p>
                                 </div>
                             </div>

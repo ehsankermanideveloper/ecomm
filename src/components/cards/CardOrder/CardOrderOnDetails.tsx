@@ -7,8 +7,10 @@ import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
+import { useTranslations } from 'next-intl'
 
 export default function CardOrder({ ...order }: ResultOrder) {
+    const t = useTranslations()
     const router = useRouter()
     const { slug, code } = useParams()
 
@@ -39,7 +41,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
             <div className="border-b border-grayscale-100 py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
                     <span className="text-sm font-semibold lg:text-lg">
-                        Item ({order?.items?.length})
+                        {t('item')} ({order?.items?.length})
                     </span>
 
                     <button

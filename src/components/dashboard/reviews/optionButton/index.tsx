@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
 import { useQueryClient } from '@tanstack/react-query'
 import { Edit2, I3DRotate, More, Trash } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 
@@ -14,6 +15,7 @@ type Props = {
 } & UserReviewsResultType
 
 export default function ReviewOptionButton({ className, ...review }: Props) {
+    const t = useTranslations()
     const [isOpen, setIsOpen] = useState(false)
     const refContainer = useRef(null)
 
@@ -23,10 +25,7 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
 
     return (
         <div className={cn('relative', className)}>
-            <button
-                onClick={() => setIsOpen(true)}
-                aria-label="Open options menu"
-            >
+            <button onClick={() => setIsOpen(true)}>
                 <More
                     size={24}
                     color="#000"
@@ -53,7 +52,7 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                             ) : (
                                 <Edit2 size={16} />
                             )}
-                            Edit Comment
+                            {t('comment-edit')}
                         </button>
                     }
                     modalName=""
@@ -66,20 +65,23 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                     trigger={
                         <button className="flex items-center gap-1 text-sm text-error-600">
                             <Trash size={16} />
-                            Delete Comment
+                            {t('comment-delete')}
                         </button>
                     }
                     modalName=""
                     component={
                         <div className="flex flex-col items-start gap-2">
                             <p className="text-xl font-semibold text-grayscale-950">
-                                Delete Review
+                                {t('review-delete')}
                             </p>
                             <p className="text-lg font-light text-grayscale-400">
-                                Are you sure you want to delete this?
+                                {t('review-delete-message')}
                             </p>
-                            <button className="mt-4 flex h-11 w-44 items-center justify-center rounded-lg bg-error-500 text-white">
-                                Delete
+                            <button
+                                type="button"
+                                className="mt-4 flex h-11 w-44 items-center justify-center rounded-lg bg-error-500 text-white"
+                            >
+                                {t('delete')}
                             </button>
                         </div>
                     }

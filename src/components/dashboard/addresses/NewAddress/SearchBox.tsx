@@ -1,8 +1,8 @@
-import Loading from '@/components/loading/Loading'
 import { cn } from '@/lib/utils'
 import useSearchMap, { SearchMapResult } from '@/queries/addresses/useSearchMap'
 import { CloseCircle, Location } from 'iconsax-react'
 import { Loader2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 
 interface SearchBoxProps {
@@ -11,6 +11,7 @@ interface SearchBoxProps {
 }
 
 const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
+    const t = useTranslations()
     const [search, setSearch] = useState<string>('')
     const [result, setResult] = useState<SearchMapResult[] | undefined>([])
     const [isOpen, setIsOpen] = useState(false)
@@ -61,7 +62,7 @@ const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
             </svg>
             <input
                 className="w-full bg-transparent placeholder:text-sm hover:bg-transparent focus:outline-none"
-                placeholder="Search Any things at E-Comme online Store "
+                placeholder={t('address-search-placeholder')}
                 value={search}
                 onChange={(e) => {
                     setSearch(e.currentTarget.value)

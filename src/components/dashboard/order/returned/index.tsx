@@ -4,8 +4,10 @@ import { ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, InfoCircle, TickCircle } from 'iconsax-react'
 import { useState } from 'react'
 import HeaderOrderCard from '../headerOrderCard'
+import { useTranslations } from 'next-intl'
 
 export default function CardOrderReturned({ ...order }: ResultOrder) {
+    const t = useTranslations()
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const data = Array.from({ length: 4 })
@@ -20,7 +22,9 @@ export default function CardOrderReturned({ ...order }: ResultOrder) {
             {/* items */}
             <div className="pt-4">
                 <div className="flex items-center justify-between text-[#252525]">
-                    <span className="text-lg font-semibold">Item (8)</span>
+                    <span className="text-lg font-semibold">
+                        {t('item')} (8)
+                    </span>
 
                     <button
                         type="button"

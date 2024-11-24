@@ -11,6 +11,7 @@ import {
     useReactTable,
 } from '@tanstack/react-table'
 import { format } from 'date-fns'
+import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface BankTransferTableProps {
@@ -19,11 +20,12 @@ interface BankTransferTableProps {
 }
 
 const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
+    const t = useTranslations()
     const columnHelper = createColumnHelper<BankTransferResultType>()
 
     const columns = [
         columnHelper.accessor('createdAt', {
-            header: 'Date & Time',
+            header: t('date-time'),
             cell: (info) => (
                 <span className="text-xs text-grayscale-600">
                     {info?.getValue()
@@ -36,7 +38,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             ),
         }),
         columnHelper.accessor('transactionCode', {
-            header: 'Transaction ID',
+            header: t('transaction-id'),
             cell: (info) => (
                 <span className="text-sm text-primary-600 underline underline-offset-4">
                     {info?.getValue()}
@@ -44,7 +46,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             ),
         }),
         columnHelper.accessor('formattedPrice', {
-            header: 'Amount',
+            header: t('amount'),
             cell: (info) => (
                 <span className="text-sm font-medium text-grayscale-950">
                     <ShowPrice price={info?.getValue()} />
@@ -52,7 +54,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             ),
         }),
         columnHelper.accessor('bankName', {
-            header: 'Bank Name',
+            header: t('bank-name'),
             cell: (info) => (
                 <span className="text-sm font-medium text-grayscale-950">
                     {info?.getValue()}
@@ -60,24 +62,24 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             ),
         }),
         columnHelper.accessor('status', {
-            header: 'Status',
+            header: t('status'),
             cell: (info) => (
                 <>
                     {info?.getValue() == BankTransferENUM.CONFIRM && (
                         <span className="rounded-md bg-success-50 px-1.5 text-xs font-medium text-success-700">
-                            verify
+                            {t('verify')}
                         </span>
                     )}
 
                     {info?.getValue() == BankTransferENUM.PENDING && (
                         <span className="rounded-md bg-primary-50 px-1.5 text-xs font-medium text-primary-700">
-                            Pending Verification
+                            {t('pending-verification')}
                         </span>
                     )}
 
                     {info?.getValue() == BankTransferENUM.REJECT && (
                         <span className="rounded-md bg-error-50 px-1.5 text-xs font-medium text-error-700">
-                            Reject
+                            {t('reject')}
                         </span>
                     )}
                 </>
@@ -85,7 +87,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
         }),
 
         columnHelper.accessor('documents', {
-            header: 'Note',
+            header: t('note'),
             cell: (info) => (
                 <span className="text-sm font-medium text-grayscale-950">
                     {info?.getValue()?.[0]?.description}

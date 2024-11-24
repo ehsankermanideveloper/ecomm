@@ -1,10 +1,9 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import useUrl from '@/hooks/useUrl'
 import { cn } from '@/lib/utils'
-import { usePathname, useRouter } from '@/navigation'
 import { VerifyStatus } from '@/queries/user/getUserData'
-import { Add, Edit2, Lock } from 'iconsax-react'
+import { Add, Edit2 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 
 interface ShowFieldProps {
@@ -26,10 +25,11 @@ const ShowField: FC<ShowFieldProps> = ({
     className,
     modalName,
 }) => {
+    const t = useTranslations()
     const statusText = {
-        3: 'Confirmed',
-        2: 'Pending',
-        1: 'Rejected',
+        3: t('confirmed'),
+        2: t('pending'),
+        1: t('rejected'),
     }
 
     return (
@@ -66,7 +66,7 @@ const ShowField: FC<ShowFieldProps> = ({
             </div>
 
             <Modal2
-                className="md:h-fit md:w-fit"
+                className="h-auto w-full md:max-w-md"
                 modalName={modalName}
                 component={editForm}
                 trigger={

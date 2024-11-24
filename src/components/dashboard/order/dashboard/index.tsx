@@ -2,26 +2,28 @@
 import { Link } from '@/navigation'
 import useOrderCount from '@/queries/order/useOrderCount'
 import { BoxTick, Convert3DCube } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { Fragment, ReactNode } from 'react'
 
 export default function OrderDashboard() {
+    const t = useTranslations()
     const counts = useOrderCount()
 
     const cards = [
         {
-            name: 'In Progress',
+            name: t('order-progress'),
             color: '#417FE6',
             count: counts.current,
             icon: <Convert3DCube size="3rem" variant="Outline" />,
         },
         {
-            name: 'Delivered',
+            name: t('order-delivered'),
             color: '#7CCE56',
             count: counts.delivered,
             icon: <BoxTick size="3rem" variant="Outline" />,
         },
         {
-            name: 'Canceled',
+            name: t('order-canceled'),
             color: '#FF4747',
             count: counts.canceled,
             icon: <BoxTick size="3rem" variant="Outline" />,
@@ -32,14 +34,14 @@ export default function OrderDashboard() {
         <div className="bg-white p-6 lg:rounded-2xl">
             <div className="flex items-center justify-between">
                 <p className="text-2xl font-semibold text-[#252525] underline underline-offset-8">
-                    My Order
+                    {t('order-my')}
                 </p>
 
                 <Link
                     href={'/dashboard/order'}
                     className="font-semibold text-[#4A8CE7] underline underline-offset-2"
                 >
-                    Show all
+                    {t('show-all')}
                 </Link>
             </div>
 
@@ -67,6 +69,7 @@ type CardProps = {
     name: string
 }
 function Card({ color, count, icon, name }: CardProps) {
+    const t = useTranslations()
     return (
         <div className="flex flex-col items-center justify-between gap-3 lg:flex-row">
             <div
@@ -81,11 +84,11 @@ function Card({ color, count, icon, name }: CardProps) {
 
             <div className="flex flex-col items-center gap-1 lg:items-start">
                 <p className="text-lg font-semibold text-[#252525] lg:text-2xl">
-                    {count} Orders
+                    {count} {t('order')}
                 </p>
 
                 <p className="text-xs font-medium text-[#888] lg:text-base">
-                    Orders {name}
+                    {name}
                 </p>
             </div>
         </div>

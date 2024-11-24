@@ -75,7 +75,7 @@ export default function OrderItemOnList({
                         <div className="flex w-full flex-col gap-1.5 lg:flex-row">
                             <div className="flex flex-row justify-start gap-3">
                                 <div className="flex items-center gap-1 text-[#888888] lg:hidden">
-                                    Price:
+                                    {t('price')}:
                                     <span className="text-black">
                                         <ShowPrice
                                             price={
@@ -93,7 +93,7 @@ export default function OrderItemOnList({
 
                             <div className="flex flex-row items-start gap-2 text-sm font-medium">
                                 <div className="flex items-center gap-1 text-[#888888]">
-                                    Color:
+                                    {t('color')}:
                                     <span
                                         className="ms-1 aspect-square w-4 rounded-full"
                                         style={{
@@ -104,7 +104,7 @@ export default function OrderItemOnList({
                                         {colors?.option?.name}
                                     </span>
                                 </div>
-                                <span>12 Month Warranty</span>
+                                <span>{t('warranty-12')}</span>
                             </div>
                         </div>
                     </div>
@@ -115,7 +115,7 @@ export default function OrderItemOnList({
             </div>
             {slug === 'delivered' && code && (
                 <div className="flex items-center">
-                    <ReviewCount rate={4.6} title="Your Review Point" />
+                    <ReviewCount rate={4.6} title={t('review-point')} />
 
                     <ButtonModal
                         activeModal="write-review"
@@ -132,7 +132,7 @@ export default function OrderItemOnList({
                                     className="text-primary-600"
                                 />
                                 <span className="hidden lg:flex">
-                                    Edit a Review
+                                    {t('review-edit')}
                                 </span>
                             </span>
                         ) : (

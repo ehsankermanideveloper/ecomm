@@ -14,6 +14,8 @@ import { Location, More, Trash } from 'iconsax-react'
 import Image from 'next/image'
 import { useRef, type FC } from 'react'
 import DeleteAddress from './deleteAddress'
+import { useTranslations } from 'next-intl'
+import useLocale from '@/hooks/useLocale'
 
 interface ShowAddressProps {
     address: ResultAddress
@@ -22,6 +24,8 @@ interface ShowAddressProps {
 }
 
 const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
+    const t = useTranslations()
+    const { locale } = useLocale()
     const editAddressRef = useRef<HTMLButtonElement | null>(null)
     const deleteAddressRef = useRef<HTMLButtonElement | null>(null)
 
@@ -67,7 +71,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         variant="outline"
                         className="hidden rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
                     >
-                        editAddress
+                        {t('address-details')}
                     </Button>
                 }
                 modalName={
@@ -83,12 +87,10 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
 
                         <div className="mt-5">
                             <p className="text-lg font-semibold text-grayscale-950">
-                                Address Details
+                                {t('address-details')}
                             </p>
                             <p className="text-sm font-medium text-grayscale-700">
-                                This blog post has been published. Team members
-                                will be able to edit this post and republish
-                                changes.
+                                {t('edit-description')}
                             </p>
                         </div>
                     </div>
@@ -118,10 +120,10 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
 
                         <div className="mt-5">
                             <p className="text-lg font-semibold text-grayscale-950">
-                                Sure you want to accept ?
+                                {t('accept-sure')}
                             </p>
                             <p className="text-sm font-medium text-grayscale-700">
-                                Are you sure you want to accept this?
+                                {t('accept-want')}
                             </p>
                         </div>
                     </div>
@@ -140,7 +142,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     />
                     {address?.name}
                 </span>
-                <DropdownMenu>
+                <DropdownMenu dir={locale?.direction}>
                     <DropdownMenuTrigger>
                         <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
                             <More className="rotate-90 text-gray-950" />
@@ -149,7 +151,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     <DropdownMenuContent>
                         <DropdownMenuItem>
                             <Button variant="ghost" onClick={handleEditAddress}>
-                                Edit Address
+                                {t('address-edit')}
                             </Button>
                         </DropdownMenuItem>
                         <DropdownMenuItem>
@@ -157,7 +159,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                                 variant="ghost"
                                 onClick={handleDeleteAddress}
                             >
-                                Delete Address
+                                {t('address-delete')}
                             </Button>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -176,18 +178,18 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                 )}
                 <div className="col-span-12 grid grid-cols-2 grid-rows-2 lg:col-span-3 lg:grid-rows-6">
                     <ShowField
-                        title="City"
+                        title={t('city')}
                         className="col-span-1 lg:col-span-2"
                         value={address?.city?.name}
                     />
                     <ShowField
                         className="col-span-1 lg:col-span-2"
-                        title="ZipCode"
+                        title={t('zip-code')}
                         value={address?.postalCode}
                     />
                     <ShowField
                         className="col-span-1 lg:col-span-2"
-                        title="Phone Number"
+                        title={t('phone-number')}
                         value={address?.phone}
                     />
                 </div>

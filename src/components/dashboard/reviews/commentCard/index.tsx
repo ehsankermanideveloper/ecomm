@@ -6,6 +6,7 @@ import { Clock, TickCircle } from 'iconsax-react'
 import { useState } from 'react'
 import ReviewOptionButton from '../optionButton'
 import { format } from 'date-fns'
+import { useTranslations } from 'next-intl'
 
 export default function ReviewCommentCard({
     id,
@@ -18,7 +19,7 @@ export default function ReviewCommentCard({
     negativePoints,
     createdAt,
 }: UserReviewsResultType) {
-    const [rating, setRating] = useState<number | undefined>()
+    const t = useTranslations()
 
     return (
         <div className="relative flex flex-col gap-5 p-4">
@@ -54,13 +55,13 @@ export default function ReviewCommentCard({
 
                     {status === 0 && (
                         <div className="flex h-7 w-28 items-center justify-center gap-1 rounded-lg bg-grayscale-100 text-xs font-bold text-grayscale-400">
-                            <Clock size={16} /> in checking
+                            <Clock size={16} /> {t('checking-in')}
                         </div>
                     )}
 
                     {status === 1 && (
                         <div className="flex h-7 w-28 items-center justify-center gap-1 rounded-lg bg-success-500 text-xs font-bold text-white">
-                            <TickCircle size={16} /> confirmed
+                            <TickCircle size={16} /> {t('confirmed')}
                         </div>
                     )}
                 </div>
@@ -92,7 +93,7 @@ export default function ReviewCommentCard({
             <p className="text-sm text-grayscale-300">
                 {createdAt
                     ? format(new Date(createdAt), 'dd MMM - yyyy')
-                    : 'تاریخ نامعلوم'}
+                    : t('date-unknown')}
             </p>
         </div>
     )

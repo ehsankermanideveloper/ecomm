@@ -3,11 +3,13 @@ import ProgressBar from '@/components/progress/bar'
 import { ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import React, { useEffect, useState } from 'react'
 
 type Props = { status: ResultOrder['status']; cart: ResultOrder['cart'] }
 
 export default function CardOrderShipping({ status, cart }: Props) {
+    const t = useTranslations()
     const [color, setColor] = useState<string>()
     const [statusName, setStatusName] = useState<string>()
     const [nextStep, setNextStep] = useState<string>()
@@ -25,35 +27,35 @@ export default function CardOrderShipping({ status, cart }: Props) {
     const statusMap = {
         1: {
             color: '#3570DB',
-            name: 'order placed',
-            next: 'Processing',
+            name: t('order-placed'),
+            next: t('processing'),
             percent: 15,
         },
         2: { color: '#EF233C', name: 'Payment Failed', next: '', percent: 0 },
         3: {
             color: '#3570DB',
-            name: 'Processing',
-            next: 'In Progress',
+            name: t('processing'),
+            next: t('progress-in'),
             percent: 35,
         },
 
         4: {
             color: '#3570DB',
-            name: 'In Progress',
-            next: 'Shipping',
+            name: t('progress-in'),
+            next: t('shipping'),
             percent: 50,
         },
-        6: { color: '#EF233C', name: 'Rejected', next: '', percent: 100 },
-        5: { color: '#EF233C', name: 'Canceled', next: '', percent: 100 },
+        6: { color: '#EF233C', name: t('rejected'), next: '', percent: 100 },
+        5: { color: '#EF233C', name: t('canceled'), next: '', percent: 100 },
         7: {
             color: '#3570DB',
-            name: 'Shipping',
-            next: 'Delivered to Customer',
+            name: t('shipping'),
+            next: t('delivered-customer'),
             percent: 75,
         },
         8: {
             color: '#40C792',
-            name: 'Delivered to Customer',
+            name: t('delivered-customer'),
             next: '',
             percent: 100,
         },
@@ -62,7 +64,7 @@ export default function CardOrderShipping({ status, cart }: Props) {
     useEffect(() => {
         const statusInfo = statusMap[status?.type!] || {
             color: '#888888',
-            name: 'Unknown Status',
+            name: t('status-unknown'),
             next: '',
             percent: 0,
         }
@@ -77,14 +79,14 @@ export default function CardOrderShipping({ status, cart }: Props) {
             <div className="col-span-12 flex flex-col gap-1 lg:col-span-6">
                 <div className="flex flex-row items-center gap-1 font-bold text-[#252525]">
                     <TruckFast size="1.5rem" variant="Outline" />
-                    <span>Shipping: </span>
+                    <span>{t('shipping')}: </span>
                     <span className="font-semibold text-[#FF334C]">
                         {cart?.shipmentMethod?.title}
                     </span>
                 </div>
 
                 <div className="flex flex-row items-start text-[#888888]">
-                    Deliver in:
+                    {t('deliver-in')}:
                     {status?.createAt && (
                         <span className="ms-1 text-[#252525]">
                             {format(
@@ -102,7 +104,7 @@ export default function CardOrderShipping({ status, cart }: Props) {
                     {nextStep && (
                         <>
                             <span className="ms-auto text-[#888]">
-                                Next Step:
+                                {t('step-next')}:
                             </span>
                             <span className="ms-1 text-[#070707]">
                                 {nextStep}

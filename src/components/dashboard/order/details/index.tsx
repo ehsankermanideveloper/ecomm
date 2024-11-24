@@ -57,7 +57,6 @@ export const cardOrderContext = createContext<CardOrderContext>({
 
 export default function OrderDetails() {
     const t = useTranslations()
-    const translateCheckout = useTranslations('checkoutProduct')
     const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
     const { slug, code } = useParams()
@@ -127,8 +126,8 @@ export default function OrderDetails() {
                 />
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
                     {slug && !code
-                        ? ` ${toCamelCaseCase(slug as string)} Order`
-                        : 'Order details'}
+                        ? ` ${toCamelCaseCase(slug as string)} ${t('order')}`
+                        : t('order-details')}
                 </span>
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
@@ -137,9 +136,11 @@ export default function OrderDetails() {
                             trigger={
                                 <button className="absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5">
                                     <span className="hidden lg:inline">
-                                        Submit Bank Transfer Receipt
+                                        {t('bank-submit')}
                                     </span>
-                                    <span className="lg:hidden">Transfer</span>
+                                    <span className="lg:hidden">
+                                        {t('transfer')}
+                                    </span>
                                 </button>
                             }
                             modalName=""
@@ -168,7 +169,7 @@ export default function OrderDetails() {
                             {t('createTicket')}
                         </Button>
                     }
-                    refSubject={`create ticket for order: ${result?.orderCode}`}
+                    refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                     refId={result?.id}
                     refType={TicketTypeEnum.ORDER}
                 />
@@ -205,7 +206,7 @@ export default function OrderDetails() {
             <div className="flex flex-col items-start gap-2 py-2 text-lg font-medium text-[#888888] lg:flex-row lg:items-center lg:gap-6 lg:py-6">
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle={'Date add:'}
+                    fieldTitle={`${t('date-add')}:`}
                     fieldValue={
                         result?.createdAt &&
                         format(new Date(result?.createdAt), 'dd / MMM / yyyy')
@@ -213,19 +214,19 @@ export default function OrderDetails() {
                 />
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle="Order code:"
+                    fieldTitle={`${t('order-code')}:`}
                     fieldValue={result?.orderCode}
                 />
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle="Total Order Price:"
+                    fieldTitle={`${t('order-total')}:`}
                     fieldValue={result?.cart?.invoice?.total?.fixed?.value}
                 />
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
                     status?.type === 1 && (
                         <div className="ms-auto text-sm text-error-500">
-                            Balance Due:{' '}
+                            {t('order-balance')}:{' '}
                             <span className="font-bold">
                                 ${remainingData?.result?.remaining?.confirmed}
                             </span>
@@ -233,21 +234,21 @@ export default function OrderDetails() {
                     )}
             </div>
             <div className="flex flex-col-reverse lg:flex-col">
-                <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0">
+                <div className="grid w-full grid-cols-12 justify-between gap-4 divide-y-2 py-4 lg:divide-x-2 lg:divide-y-0 rtl:lg:divide-x-reverse">
                     <div className="col-span-12 flex flex-col justify-start gap-4 lg:col-span-6">
                         <span className="py-3 text-base font-bold text-gray-950">
-                            Delivery Details
+                            {t('delivered-details')}
                         </span>
                         <ShowFieldValue
-                            fieldTitle="Receiver delivery:"
+                            fieldTitle={`${t('delivery-receiver')}:`}
                             fieldValue={address?.name}
                         />
                         <ShowFieldValue
-                            fieldTitle="Phone Number:"
+                            fieldTitle={`${t('phone-number')}:`}
                             fieldValue={address?.phone}
                         />
                         <ShowFieldValue
-                            fieldTitle="Address:"
+                            fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
                             fieldValue={address?.postalAddress}
                         />
@@ -258,26 +259,26 @@ export default function OrderDetails() {
                             {t('order-summary')}
                         </span>
                         <ShowFieldValue
-                            fieldTitle="Cost of Items"
+                            fieldTitle={t('cost-item')}
                             fieldValue={
                                 result?.cart?.invoice?.subTotal?.fixed?.value
                             }
                         />
                         <ShowFieldValue
-                            fieldTitle="Shipping Cost"
+                            fieldTitle={t('shipping-cost')}
                             fieldValue={
                                 result?.cart?.invoice?.shipmentAndHandling
                                     ?.fixed?.value
                             }
                         />
                         <ShowFieldValue
-                            fieldTitle={`Tax(${result?.cart?.invoice?.varPercent}%)`}
+                            fieldTitle={`${t('tax')}(${result?.cart?.invoice?.varPercent}%)`}
                             fieldValue={
                                 result?.cart?.invoice?.vat?.fixed?.value
                             }
                         />
                         <ShowFieldValue
-                            fieldTitle="Order Total"
+                            fieldTitle={t('order-total')}
                             fieldValue={
                                 result?.cart?.invoice?.total?.fixed?.value
                             }
@@ -318,7 +319,7 @@ export default function OrderDetails() {
                                         }}
                                         onClick={handleReturn}
                                     >
-                                        Repurchase goods
+                                        {t('repurchase-goods')}
                                     </button>
                                 )}
 
@@ -336,7 +337,7 @@ export default function OrderDetails() {
                                         boxShadow: `0px 1px 2px 0px #1018280D`,
                                     }}
                                 >
-                                    Returning
+                                    {t('returning')}
                                 </ButtonModal>
                             )}
                         </div>
@@ -346,14 +347,14 @@ export default function OrderDetails() {
 
             <div className="mb-5 rounded-2xl border p-4">
                 <p className="text-lg font-bold text-grayscale-950">
-                    Bank Transfer Details
+                    {t('bank-details')}
                 </p>
                 <div className="mt-5 overflow-hidden rounded-2xl border">
                     {bankTransferData?.result &&
                     bankTransferData?.result?.length > 0 ? (
                         <BankTransferTable data={bankTransferData.result} />
                     ) : (
-                        'Not found Record.'
+                        <p className="p-5">{t('notfound-record')}</p>
                     )}
                 </div>
             </div>
@@ -371,7 +372,7 @@ export default function OrderDetails() {
                                 }}
                                 onClick={handleCancel}
                             >
-                                Cancel Order
+                                {t('order-cancel')}
                             </button>
                         )}
                 </div>

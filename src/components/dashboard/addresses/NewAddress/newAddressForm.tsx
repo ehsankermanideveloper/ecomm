@@ -20,6 +20,7 @@ import {
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
@@ -35,6 +36,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     onClose,
     address,
 }) => {
+    const t = useTranslations()
     const [useMyName, setUseMyName] = useState<boolean>(false)
     const {
         cities,
@@ -116,9 +118,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     }, [watch('stateId')])
 
     useEffect(() => {
-        register('countryId', { required: 'Country is required' })
-        register('cityId', { required: 'City is required' })
-        register('stateId', { required: 'State is required' })
+        register('countryId', { required: t('country-require') })
+        register('cityId', { required: t('city-require') })
+        register('stateId', { required: t('state-require') })
     }, [register])
 
     return (
@@ -129,7 +131,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <div className="col-span-12">
                 <div className="relative flex flex-col gap-1">
                     <label className="text-sm font-medium text-[#3E5D66]">
-                        Delivery information
+                        {t('delivery-information')}
                     </label>
                     <textarea
                         defaultValue={getValues('postalAddress')}
@@ -140,7 +142,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     />
                 </div>
                 <p className="mt-3 text-lg text-[#3E5D66]">
-                    The above address is entered based on your selected location
+                    {t('address-select-location')}
                 </p>
             </div>
             <Select
@@ -151,14 +153,14 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 onValueChange={(e) => setValue('countryId', e)}
             >
                 <SelectTrigger
-                    label="Country"
+                    label={t('country')}
                     className="col-span-6 w-full"
                     // icon={<HelpCircle height={20} width={20} />}
                     error={errors?.countryId?.message}
                 >
                     <SelectValue
                         className="placeholder:text-red-500"
-                        placeholder="Country"
+                        placeholder={t('country')}
                     />
                 </SelectTrigger>
                 <SelectContent>
@@ -177,11 +179,11 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             >
                 <SelectTrigger
                     error={errors?.stateId?.message}
-                    label="State"
+                    label={t('state')}
                     className="col-span-6 w-full"
                     // icon={<HelpCircle height={20} width={20} />}
                 >
-                    <SelectValue placeholder="State" />
+                    <SelectValue placeholder={t('state')} />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
@@ -200,11 +202,11 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             >
                 <SelectTrigger
                     error={errors?.cityId?.message}
-                    label="City"
+                    label={t('city')}
                     className="col-span-6 w-full"
                     // icon={<HelpCircle height={20} width={20} />}
                 >
-                    <SelectValue placeholder="City" />
+                    <SelectValue placeholder={t('city')} />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
@@ -220,18 +222,18 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <InputWithActionButton
                 // button={<HelpCircle height={20} width={20} />}
                 className="col-span-6"
-                placeholder="ZIP Code"
-                label="ZIP Code"
+                placeholder={t('zip-code')}
+                label={t('zip-code')}
                 defaultValue={getValues('postalCode')}
                 type="number"
                 {...register('postalCode', {
-                    required: 'ZIP Code is required',
+                    required: t('zip-code-required'),
                 })}
                 error={errors?.postalCode?.message}
             />
             <div className="col-span-12 flex flex-col gap-2">
                 <span className="col-span-2 text-xl font-bold text-[#212121]">
-                    Details of the Recipient
+                    {t('recipient-details')}
                 </span>
                 <span className="col-span-2 flex flex-row items-center justify-start gap-2">
                     <Checkbox
@@ -244,28 +246,28 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         className=""
                         onCheckedChange={(e) => setUseMyName(e as boolean)}
                     />
-                    I am the recipient myself
+                    {t('recipient-myself')}
                 </span>
                 <div className="grid grid-cols-2 gap-5">
                     <InputWithActionButton
                         defaultValue={getValues('name')}
                         disabled={useMyName}
-                        {...register('name', { required: 'Name is required' })}
+                        {...register('name', { required: t('name-required') })}
                         error={errors?.name?.message}
                         // button={<HelpCircle height={20} width={20} />}
-                        placeholder="Enter your full name"
-                        label="Name"
+                        placeholder={t('name-full')}
+                        label={t('name')}
                     />
                     <InputWithActionButton
                         defaultValue={getValues('phone')}
                         disabled={useMyName}
                         {...register('phone', {
-                            required: 'Phone number is required',
+                            required: t('phone-require'),
                         })}
                         error={errors?.phone?.message}
                         // button={<HelpCircle height={20} width={20} />}
-                        placeholder="Phone number"
-                        label="Phone number"
+                        placeholder={t('phone-number')}
+                        label={t('phone-number')}
                         type="number"
                     />
                 </div>
@@ -276,7 +278,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     type="submit"
                     className="h-12 rounded-[0.75rem] bg-primary-600 px-4 py-3 text-base font-semibold text-[#fff]"
                 >
-                    Confirm Address
+                    {t('address-confirm')}
                 </Button>
             </div>
         </form>
