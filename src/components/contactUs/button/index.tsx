@@ -22,7 +22,10 @@ export default function ContactUsButton({ type, title, value }: Props) {
             )}
             <div className="flex flex-col items-start gap-1">
                 <span>{title}</span>
-                <span className="underline-offset-4 group-hover:underline">
+                <span
+                    className="underline-offset-4 group-hover:underline"
+                    dir="ltr"
+                >
                     {value}
                 </span>
             </div>
