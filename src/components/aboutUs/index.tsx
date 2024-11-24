@@ -8,12 +8,12 @@ import {
     I3Dcube,
     Profile,
 } from 'iconsax-react'
-import ContainerPrimary from '../containers/primary'
-import Carousel from '../carousels/carousel'
+import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, EffectFade, Navigation } from 'swiper/modules'
+import ContainerPrimary from '../containers/primary'
 import Image from '../image'
 import HeaderMobile from '../mobileLayout/headerMobile'
+import useAboutUs from '@/queries/about-us/useAboutUs'
 
 const dataCardOffer = [
     {
@@ -80,47 +80,36 @@ const dataSlide = [
     },
 ]
 export default function AboutUs() {
+    const data = useAboutUs()
     return (
         <>
             <HeaderMobile title="About Us" className="lg:hidden" />
             <ContainerPrimary className="flex flex-col gap-16 py-20">
                 <div className="flex flex-col items-center gap-5">
                     <h2 className="text-5xl font-bold text-primary-600">
-                        About E-com!
+                        {data?.title}
                     </h2>
 
                     <p className="text-xl text-grayscale-950">
-                        We’re constantly trying to express ourselves and
-                        actualize our dreams.
+                        {data?.description}
                     </p>
                 </div>
 
                 <div className="flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
                         <h3 className="text-2xl font-bold text-grayscale-950">
-                            Welcome to E-Com!
+                            {data?.welcome?.title}
                         </h3>
                         <p className="text-lg font-medium text-grayscale-950">
-                            At E-Comme, we believe that shopping should be a
-                            delightful experience, connecting you with unique
-                            products and passionate sellers from around the
-                            world. Founded in [Year], our mission is to create a
-                            vibrant online marketplace that offers not just a
-                            wide selection of items, but also a platform for
-                            artisans, creators, and small businesses to thrive.
+                            {data?.welcome?.description}
                         </p>
                     </div>
                     <div className="flex flex-col gap-4">
                         <h3 className="text-2xl font-bold text-grayscale-950">
-                            Our Vision
+                            {data?.ourVision?.title}
                         </h3>
                         <p className="text-lg font-medium text-grayscale-950">
-                            We envision a world where consumers have access to a
-                            diverse range of products that reflect their values
-                            and tastes. Our goal is to make it easy for you to
-                            discover and purchase high-quality goods while
-                            supporting independent sellers and sustainable
-                            practices.
+                            {data?.ourVision?.description}
                         </p>
                     </div>
                 </div>
@@ -128,16 +117,15 @@ export default function AboutUs() {
                 <div className="flex flex-col gap-10">
                     <div className="flex flex-col items-center gap-4">
                         <h2 className="text-5xl font-bold text-black">
-                            What We Offer
+                            {data?.weOffer?.title}
                         </h2>
                         <p className="text-xl text-grayscale-950">
-                            We’re constantly trying to express ourselves and
-                            actualize our dreams.
+                            {data?.weOffer?.description}
                         </p>
                     </div>
 
                     <div className="grid gap-6 lg:grid-cols-4">
-                        {dataCardOffer?.map((item, index) => (
+                        {data?.weOffer?.items?.map((item, index) => (
                             <div
                                 key={`offer-item-${index}`}
                                 className="flex flex-col gap-4 rounded-2xl bg-primary-600 p-5 font-medium text-white"
@@ -157,16 +145,15 @@ export default function AboutUs() {
                 <div className="flex flex-col gap-10">
                     <div className="flex flex-col items-center gap-4">
                         <h2 className="text-5xl font-bold text-black">
-                            Our Values
+                            {data?.ourValues?.title}
                         </h2>
                         <p className="text-xl text-grayscale-950">
-                            We’re constantly trying to express ourselves and
-                            actualize our dreams.
+                            {data?.ourValues?.description}
                         </p>
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-4">
-                        {dataCardValues?.map((item, index) => (
+                        {data?.ourValues?.items?.map((item, index) => (
                             <div
                                 key={`info-item-${index}`}
                                 className="flex flex-col gap-4 p-5 font-medium"
@@ -186,33 +173,15 @@ export default function AboutUs() {
                 <div className="flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
                         <h3 className="text-2xl font-bold text-grayscale-950">
-                            Join Us
+                            {data?.joinUs?.title}
                         </h3>
                         <p className="text-lg font-medium text-grayscale-950">
-                            We invite you to explore our marketplace, discover
-                            new favorites, and support the talented sellers
-                            behind each product. Whether you’re looking for a
-                            one-of-a-kind gift, home décor, or the latest
-                            trends, we are here to help you find exactly what
-                            you need.
+                            {data?.joinUs?.description}
                         </p>
                     </div>
                     <div className="flex flex-col gap-2">
                         <p className="text-lg font-medium text-grayscale-950">
-                            Thank you for being a part of the [Your Marketplace
-                            Name] family. Together, let’s celebrate creativity,
-                            craftsmanship, and community!
-                        </p>
-
-                        <p className="text-lg font-medium text-grayscale-950">
-                            For any inquiries, feel free to contact us at
-                            [contact information]. Follow us on [social media
-                            links] to stay updated on new arrivals, promotions,
-                            and more.
-                        </p>
-
-                        <p className="text-lg font-medium text-grayscale-950">
-                            Happy shopping!
+                            {data?.descriptionFooter}
                         </p>
                     </div>
                 </div>
