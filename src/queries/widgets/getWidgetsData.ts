@@ -1,6 +1,5 @@
-import api from '@/lib/api'
-import { Price, Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Price, Response } from '../types'
 
 export type ProductTypeOnWidget = {
     title: string
