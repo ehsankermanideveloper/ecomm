@@ -23,6 +23,8 @@ import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import { usePathname, useRouter } from '@/navigation'
 import useDir from '@/hooks/useDir'
+import AuthModal from '@/components/auth/AuthModal'
+import { useSearchParams } from 'next/navigation'
 
 type Props = {
     open?: boolean
@@ -49,12 +51,21 @@ export default function Modal2({
     authCheck,
 }: Props) {
     const pathname = usePathname()
+    const searchParams = useSearchParams()
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
+    const [token, setToken] = React.useState(true)
 
     const { isDesktop } = useResponsive()
 
+    const checkUser = () => {
+        if (authCheck) {
+            const token = Cookies.get('accessToken')
+            if (token) setToken(true)
+            else setToken(false)
+        }
+    }
     const handleClose = () => {
         setOpen(false)
         if (onClose) onClose()
@@ -68,18 +79,14 @@ export default function Modal2({
         typeof component === 'function' ? component : () => component
 
     const handleDialog = () => {
-        if (authCheck) {
-            const token = Cookies.get('accessToken')
-
-            if (!token)
-                router.push({
-                    pathname: '/auth',
-                    query: { backUrl: pathname },
-                })
-        }
+        checkUser()
         setOpen(!open)
         if (!!open) router.push(pathname)
     }
+
+    React.useEffect(() => {
+        checkUser()
+    }, [searchParams])
     if (isDesktop) {
         return (
             <Dialog open={open} onOpenChange={handleDialog}>
@@ -98,13 +105,17 @@ export default function Modal2({
                             className="text-start text-2xl font-bold text-black"
                             dir={dir}
                         >
-                            {modalName}
+                            {token ? modalName : ''}
                         </DialogTitle>
                     </DialogHeader>
-                    <ComponentWithClose
-                        handleClose={handleClose}
-                        {...componentProps}
-                    />
+                    {token ? (
+                        <ComponentWithClose
+                            handleClose={handleClose}
+                            {...componentProps}
+                        />
+                    ) : (
+                        <AuthModal />
+                    )}
                 </DialogContent>
             </Dialog>
         )
@@ -135,14 +146,18 @@ export default function Modal2({
                         className="text-2xl font-bold text-black"
                         dir={dir}
                     >
-                        {modalName}
+                        {token ? modalName : ''}
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                <ComponentWithClose
-                    handleClose={handleClose}
-                    {...componentProps}
-                />
+                {token ? (
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
+                ) : (
+                    <AuthModal />
+                )}
             </DrawerContent>
         </Drawer>
     )

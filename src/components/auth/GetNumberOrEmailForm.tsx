@@ -1,15 +1,15 @@
 'use client'
-import { useEffect, useRef, type FC } from 'react'
+import useQueryParams from '@/hooks/useQueryParams'
+import { emailRegex, phoneNumberRegex } from '@/lib/regex'
+import { cn } from '@/lib/utils'
+import { checkUser } from '@/queries/auth'
+import { useMutation } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
-import { cn } from '@/lib/utils'
-import { useMutation } from '@tanstack/react-query'
-import { checkUser } from '@/queries/auth'
-import useQueryParams from '@/hooks/useQueryParams'
-import { emailRegex, phoneNumberRegex } from '@/lib/regex'
-import { useTranslations } from 'next-intl'
 
 interface GetNumberOrEmailFormProps {
     className?: string

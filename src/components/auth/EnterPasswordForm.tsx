@@ -11,15 +11,18 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
-import { useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
 
-interface EnterPasswordFormProps {}
+interface EnterPasswordFormProps {
+    redirect?: boolean
+}
 interface IFormInput {
     password: string
 }
-const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
+const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
+    const pathname = usePathname()
     const translateAuth = useTranslations('auth')
     const {
         register,
@@ -28,7 +31,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         formState: { errors },
     } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
-    const { locale } = useParams()
     const dispatch = useAppDispatch()
     const router = useRouter()
     const backUrl = param('backUrl')
@@ -46,8 +48,14 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(async () => {
-                // @ts-expect-error
-                router.push(`/${backUrl ?? '/'}`)
+                redirect
+                    ? // @ts-expect-error
+                      router.push(`/${backUrl ?? '/'}`)
+                    : router.push(pathname)
+                // if (redirect)
+                //     // @ts-expect-error
+                //     router.push(`/${backUrl ?? '/'}`)
+                // else router.refresh()
             })
         }
         if (isError && error?.message) {
