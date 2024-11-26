@@ -30,7 +30,6 @@ export default function CarouselProducts({
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
 
-    console.log({ data })
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel

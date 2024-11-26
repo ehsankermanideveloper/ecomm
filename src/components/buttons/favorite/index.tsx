@@ -9,11 +9,9 @@ import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
 import IsAuth from '@/components/auth/AuthModal'
-import { usePathname } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Loader2 } from 'lucide-react'
-import { useSearchParams } from 'next/navigation'
 import { ButtonFavoriteProps } from './type'
 
 export default function ButtonFavorite({
@@ -26,8 +24,10 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const queryClient = useQueryClient()
-    const searchParams = useSearchParams()
-    const { user, status: authStatus } = useAppSelector(selectAuth)
+    const authData = useAppSelector(selectAuth)
+
+    const user = authData?.user
+    const authStatus = authData?.status
 
     const [status, setStatus] = useState(false)
     const [openAuth, setOpenAuth] = useState(false)

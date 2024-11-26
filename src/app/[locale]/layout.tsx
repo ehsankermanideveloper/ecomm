@@ -1,19 +1,20 @@
 import { Children } from '@/_types'
 import MainLayout from '@/components/layout/mainLayout'
-import { locales } from '@/config'
+import { routing } from '@/i18n/routing'
 import { NextIntlClientProvider } from 'next-intl'
 import {
     getMessages,
     getTranslations,
-    unstable_setRequestLocale,
+    setRequestLocale,
 } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 
 type Props = {
     params: { locale: string }
 } & Children
 
 export function generateStaticParams() {
-    return locales.map((locale) => ({ locale }))
+    return routing.locales.map((locale) => ({ locale }))
 }
 
 export async function generateMetadata({
@@ -30,8 +31,13 @@ export default async function LocaleLayout({
     children,
     params: { locale },
 }: Props) {
+    // Ensure that the incoming `locale` is valid
+    if (!routing.locales.includes(locale as any)) {
+        notFound()
+    }
+
     // Enable static rendering
-    unstable_setRequestLocale(locale)
+    setRequestLocale(locale)
 
     // Providing all messages to the client
     // side is the easiest way to get started

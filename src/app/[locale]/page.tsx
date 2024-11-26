@@ -8,8 +8,10 @@ import SliderLanding from '@/components/sliders/landing'
 // import CarouselSomeProducts from '@/components/carousels/some-products'
 // import CarouselTrendingProducts from '@/components/carousels/trending-products'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import { setRequestLocale } from 'next-intl/server'
 
-export default async function IndexPage() {
+export default async function IndexPage({ params: { locale } }) {
+    setRequestLocale(locale)
     const widgetsData = await getWidgetsData()
 
     const {

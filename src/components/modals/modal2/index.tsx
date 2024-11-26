@@ -1,5 +1,4 @@
 'use client'
-import * as React from 'react'
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -15,15 +14,16 @@ import {
     DrawerTitle,
     DrawerTrigger,
 } from '@/components/ui/drawer'
+import * as React from 'react'
 
+import { AuthModal } from '@/components/auth/AuthModal'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { usePathname, useRouter } from '@/navigation'
-import { ArrowLeft } from 'iconsax-react'
-import IsAuth, { AuthModal } from '@/components/auth/AuthModal'
-import { useAppSelector } from '@/redux/store'
 import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
+import { ArrowLeft } from 'iconsax-react'
 
 type Props = {
     open?: boolean
@@ -53,8 +53,8 @@ export default function Modal2({
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
-    const { user } = useAppSelector(selectAuth)
-
+    const authData = useAppSelector(selectAuth)
+    const user = authData?.user
     const { isDesktop } = useResponsive()
 
     const handleClose = () => {
