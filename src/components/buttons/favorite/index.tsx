@@ -6,12 +6,15 @@ import deleteFavorite from '@/queries/wishlists/deleteFavorite'
 import getFavorite from '@/queries/wishlists/getFavorite'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
-import { usePathname, useRouter } from '@/navigation'
-import Cookies from 'js-cookie'
-import { ButtonFavoriteProps } from './type'
+import IsAuth from '@/components/auth/AuthModal'
+import { usePathname } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
 import { Loader2 } from 'lucide-react'
+import { useSearchParams } from 'next/navigation'
+import { ButtonFavoriteProps } from './type'
 
 export default function ButtonFavorite({
     place,
@@ -22,10 +25,12 @@ export default function ButtonFavorite({
     style,
     ...rest
 }: ButtonFavoriteProps) {
-    const router = useRouter()
-    const pathname = usePathname()
     const queryClient = useQueryClient()
+    const searchParams = useSearchParams()
+    const { user, status: authStatus } = useAppSelector(selectAuth)
+
     const [status, setStatus] = useState(false)
+    const [openAuth, setOpenAuth] = useState(false)
 
     const { data: dataFav } = useQuery({
         queryKey: ['get-favorite'],
@@ -39,18 +44,21 @@ export default function ButtonFavorite({
         setStatus(!!favoriteItem)
     }, [dataFav, productInstanceId])
 
-    const handleMutationSuccess = (newStatus: boolean) => {
-        setStatus(newStatus)
-        queryClient.refetchQueries({
+    const handleMutationSuccess = async (newStatus: boolean) => {
+        await queryClient.refetchQueries({
             queryKey: ['get-favorite'],
-            type: 'active',
         })
+        setStatus(newStatus)
     }
 
     const addFav = useMutation({
         mutationKey: ['add-favorite', productInstanceId],
         mutationFn: addFavorite,
-        onSuccess: () => handleMutationSuccess(true),
+        onSuccess: (res) => {
+            if (res?.success) {
+                handleMutationSuccess(true)
+            }
+        },
     })
 
     const deleteFav = useMutation({
@@ -59,31 +67,36 @@ export default function ButtonFavorite({
             productInstanceId
                 ? deleteFavorite(productInstanceId)
                 : Promise.resolve(),
-        onSuccess: () => handleMutationSuccess(false),
+        onSuccess: (res) => {
+            if (res?.success) {
+                handleMutationSuccess(false)
+            }
+        },
     })
 
-    const handleFavoriteClick = () => {
-        const accessToken = Cookies.get('accessToken')
-        if (!accessToken) {
-            router.push({
-                pathname: '/auth',
-                query: { backUrl: pathname },
-            })
+    const handleFavoriteClick = useCallback(() => {
+        if (!user?.user) {
+            setOpenAuth(true)
+            return
         }
-        if (status) {
-            deleteFav.mutate()
-        } else {
-            const mutationData =
-                place === 'page'
-                    ? { productInstanceId }
-                    : { productId, productInstanceSlug }
 
-            addFav.mutate(mutationData)
+        const mutationData =
+            place === 'page'
+                ? { productInstanceId }
+                : { productId, productInstanceSlug }
+
+        status ? deleteFav.mutate() : addFav.mutate(mutationData)
+    }, [status, place, productInstanceId, productId, productInstanceSlug, user])
+
+    useEffect(() => {
+        if (authStatus === 'succeeded' && user?.user) {
+            setOpenAuth(false)
         }
-    }
+    }, [authStatus, user?.user])
 
     return (
         <>
+            <IsAuth open={openAuth} onClose={() => setOpenAuth(false)} />
             {style == 1 ||
                 (!style && (
                     <button
@@ -98,7 +111,9 @@ export default function ButtonFavorite({
                     >
                         <div
                             className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
-                            style={{ boxShadow: '0px 4px 24px 0px #0000001A' }}
+                            style={{
+                                boxShadow: '0px 4px 24px 0px #0000001A',
+                            }}
                             onClick={handleFavoriteClick}
                         >
                             <Heart

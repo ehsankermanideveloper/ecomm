@@ -15,7 +15,9 @@ import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
 
-interface GetVerificationCodeFormProps {}
+interface GetVerificationCodeFormProps {
+    redirect?: boolean
+}
 
 interface IFormInput {
     emailOrPhoneNumber: string
@@ -23,7 +25,9 @@ interface IFormInput {
     type: typeOfAction
 }
 
-const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
+const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
+    redirect = true,
+}) => {
     const t = useTranslations()
     const translateAuth = useTranslations('auth')
     const { setLoading } = useLoading()
@@ -80,8 +84,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({}) => {
         )
             dispatch(login(data?.result?.token)).then(async () => {
                 // router.refresh()
-                // @ts-expect-error
-                router.push(`/${backUrl ?? '/'}`)
+                if (redirect)
+                    // @ts-expect-error
+                    router.push(`/${backUrl ?? '/'}`)
             })
         else if (
             isSuccess &&

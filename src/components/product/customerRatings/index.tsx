@@ -8,7 +8,6 @@ import { useRouter } from '@/navigation'
 import { useParams } from 'next/navigation'
 import ReviewCount from '../reviewCount'
 import { useState } from 'react'
-import Authorization from '@/components/authorization'
 import { useTranslations } from 'next-intl'
 
 export default function CustomerRatings({ productInstanceId }: any) {
@@ -70,21 +69,18 @@ export default function CustomerRatings({ productInstanceId }: any) {
                             {t('writeAReview')}
                         </button>
                         {open && (
-                            <Authorization>
-                                <Modal2
-                                    trigger={''}
-                                    open={open}
-                                    component={
-                                        <ModalWriteReview
-                                            productInstanceId={
-                                                productInstanceId
-                                            }
-                                        />
-                                    }
-                                    modalName=""
-                                    className="max-w-2xl p-0 lg:h-[90vh]"
-                                />
-                            </Authorization>
+                            <Modal2
+                                trigger={''}
+                                open={open}
+                                component={
+                                    <ModalWriteReview
+                                        productInstanceId={productInstanceId}
+                                    />
+                                }
+                                modalName=""
+                                className="max-w-md p-0 lg:h-[90vh]"
+                                isAuth
+                            />
                         )}
                         {false && (
                             <button

@@ -1,3 +1,4 @@
+'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import { loginByPassword } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
@@ -5,21 +6,23 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
-import { useParams } from 'next/navigation'
+import { usePathname, useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
-import { useRouter } from '@/navigation'
-import { useTranslations } from 'next-intl'
 
-interface EnterPasswordFormProps {}
+interface EnterPasswordFormProps {
+    redirect?: boolean
+}
 interface IFormInput {
     password: string
 }
-const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
+const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
+    const pathname = usePathname()
     const translateAuth = useTranslations('auth')
     const {
         register,
@@ -28,7 +31,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
         formState: { errors },
     } = useForm<IFormInput>()
     const { param, setParam } = useQueryParams()
-    const { locale } = useParams()
     const dispatch = useAppDispatch()
     const router = useRouter()
     const backUrl = param('backUrl')
@@ -46,8 +48,15 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = () => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(async () => {
-                // @ts-expect-error
-                router.push(`/${backUrl ?? '/'}`)
+                if (redirect) {
+                    // @ts-expect-error
+                    router.push(`/${backUrl ?? '/'}`)
+                } else {
+                    router.replace(pathname)
+                    setTimeout(() => {
+                        window.location.reload()
+                    }, 10)
+                }
             })
         }
         if (isError && error?.message) {

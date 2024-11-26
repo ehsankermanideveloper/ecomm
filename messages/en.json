@@ -117,7 +117,7 @@
         "description": "Enter your email or phone number to log in or register",
         "label": "Email or Phone number",
         "terms-1": "By signing up, you confirm our",
-        "terms-2": "strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
+        "terms-2": "<strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
         "message-email-required": "Email or phone is required",
         "message-email-valid": "Please enter a valid email address.",
         "password-title": "Enter your Password",

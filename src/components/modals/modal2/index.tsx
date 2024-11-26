@@ -1,7 +1,5 @@
 'use client'
 import * as React from 'react'
-import Cookies from 'js-cookie'
-
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -18,11 +16,14 @@ import {
     DrawerTrigger,
 } from '@/components/ui/drawer'
 
+import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { ArrowLeft } from 'iconsax-react'
 import { usePathname, useRouter } from '@/navigation'
-import useDir from '@/hooks/useDir'
+import { ArrowLeft } from 'iconsax-react'
+import IsAuth, { AuthModal } from '@/components/auth/AuthModal'
+import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
 
 type Props = {
     open?: boolean
@@ -35,7 +36,7 @@ type Props = {
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     componentProps?: any
-    authCheck?: boolean
+    isAuth?: boolean
 }
 
 export default function Modal2({
@@ -46,12 +47,13 @@ export default function Modal2({
     modalName,
     trigger,
     componentProps,
-    authCheck,
+    isAuth,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
+    const { user } = useAppSelector(selectAuth)
 
     const { isDesktop } = useResponsive()
 
@@ -68,18 +70,14 @@ export default function Modal2({
         typeof component === 'function' ? component : () => component
 
     const handleDialog = () => {
-        if (authCheck) {
-            const token = Cookies.get('accessToken')
-
-            if (!token)
-                router.push({
-                    pathname: '/auth',
-                    query: { backUrl: pathname },
-                })
-        }
         setOpen(!open)
         if (!!open) router.push(pathname)
     }
+
+    React.useEffect(() => {
+        if (!open) if (onClose) onClose()
+    }, [open])
+
     if (isDesktop) {
         return (
             <Dialog open={open} onOpenChange={handleDialog}>
@@ -101,10 +99,14 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    <ComponentWithClose
-                        handleClose={handleClose}
-                        {...componentProps}
-                    />
+                    {isAuth && !user?.user ? (
+                        <AuthModal />
+                    ) : (
+                        <ComponentWithClose
+                            handleClose={handleClose}
+                            {...componentProps}
+                        />
+                    )}
                 </DialogContent>
             </Dialog>
         )
@@ -139,10 +141,14 @@ export default function Modal2({
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                <ComponentWithClose
-                    handleClose={handleClose}
-                    {...componentProps}
-                />
+                {isAuth && !user?.user ? (
+                    <AuthModal />
+                ) : (
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
+                )}
             </DrawerContent>
         </Drawer>
     )

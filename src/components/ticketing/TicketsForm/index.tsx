@@ -40,12 +40,12 @@ const CreateTicket: FC<indexProps> = ({
 
     return (
         <Modal2
-            className={cn('h-auto max-w-[500px]', className)}
+            className={cn('h-[80vh] max-w-lg', className)}
             trigger={trigger}
             onClose={handleClose}
             component={Component}
             modalName={t('createTicket')}
-            authCheck
+            isAuth
         />
     )
 }
