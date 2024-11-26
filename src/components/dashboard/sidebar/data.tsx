@@ -53,6 +53,48 @@ export const menuData = [
     },
 ] satisfies Menu[]
 
+export const menuData_ps = [
+    {
+        icon: <Home size="1.5rem" variant="Outline" />,
+        name: 'ډشبورډ',
+        link: '/dashboard',
+    },
+    {
+        icon: <Personalcard size="1.5rem" variant="Outline" />,
+        name: 'د پروفایل مدیریت',
+        link: '/dashboard/profile',
+    },
+    {
+        icon: <Bag2 size="1.5rem" variant="Outline" />,
+        name: 'امر وکړئ او بیرته راشئ',
+        link: '/dashboard/order/current',
+    },
+    {
+        icon: <Heart size="1.5rem" variant="Outline" />,
+        name: 'زما لیست',
+        link: '/dashboard/myList',
+    },
+    {
+        icon: <Message2 size="1.5rem" variant="Outline" />,
+        name: 'ولیکئ او بیاکتنې وکړئ',
+        link: '/dashboard/reviews',
+    },
+    {
+        icon: <Notification size="1.5rem" variant="Outline" />,
+        name: 'ملاتړ او پیغامونه',
+        link: '/dashboard/notifications',
+    },
+    {
+        icon: <TaskSquare size="1.5rem" variant="Outline" />,
+        name: 'ټکټونه',
+        link: '/dashboard/tickets',
+    },
+    {
+        icon: <Location size="1.5rem" variant="Outline" />,
+        name: 'ادرسونه',
+        link: '/dashboard/addresses',
+    },
+] satisfies Menu[]
 export const menuData_fa = [
     {
         icon: <Home size="1.5rem" variant="Outline" />,

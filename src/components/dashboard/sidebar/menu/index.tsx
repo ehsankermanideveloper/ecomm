@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react'
-import { menuData, menuData_fa } from '../data'
+import { menuData, menuData_fa, menuData_ps } from '../data'
 import { Link, usePathname, useRouter } from '@/navigation'
 import { ArrowRight2, LogoutCurve } from 'iconsax-react'
 import { useAppDispatch } from '@/redux/store'
@@ -26,8 +26,10 @@ export default function SidebarMenu({ userData }: Props) {
             case 'fa-AF':
                 setMenu(menuData_fa)
                 break
-
-            default:
+            case 'ps':
+                setMenu(menuData_ps)
+                break
+            case 'en':
                 setMenu(menuData)
                 break
         }

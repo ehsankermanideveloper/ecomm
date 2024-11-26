@@ -3,11 +3,14 @@
 import Modal2 from '@/components/modals/modal2'
 import UpdateReview from '@/components/reviews/updateReview'
 import { cn } from '@/lib/utils'
+import deleteReview from '@/queries/reviews/deleteReview'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Edit2, I3DRotate, More, Trash } from 'iconsax-react'
+import { Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
+import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 
 type Props = {
@@ -16,13 +19,31 @@ type Props = {
 
 export default function ReviewOptionButton({ className, ...review }: Props) {
     const t = useTranslations()
+    const queryClient = useQueryClient()
     const [isOpen, setIsOpen] = useState(false)
+    const [isModalDelete, setIsModalDelete] = useState(false)
+    const [isModalEdit, setIsModalEdit] = useState(false)
     const refContainer = useRef(null)
-
-    const isPending = false
 
     useOnClickOutside(refContainer, () => setIsOpen(false))
 
+    const { mutateAsync, isPending } = useMutation({
+        mutationFn: deleteReview,
+    })
+
+    const handleDelete = useCallback(() => {
+        mutateAsync(review?.id, {
+            onSuccess(data, variables, context) {
+                if (data?.success) {
+                    queryClient
+                        .refetchQueries({
+                            queryKey: ['user-reviews'],
+                        })
+                        .then(() => setIsModalDelete(false))
+                } else toast.warning(data?.snackbar?.message)
+            },
+        })
+    }, [])
     return (
         <div className={cn('relative', className)}>
             <button onClick={() => setIsOpen(true)}>
@@ -40,6 +61,8 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                 style={{ boxShadow: '0px 0px 40px 0px #45474533' }}
             >
                 <Modal2
+                    open={isModalEdit}
+                    onClose={() => setIsModalEdit(false)}
                     trigger={
                         <button className="flex items-center gap-1 text-sm text-base-black">
                             {isPending ? (
@@ -62,6 +85,8 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                 />
 
                 <Modal2
+                    open={isModalDelete}
+                    onClose={() => setIsModalDelete(false)}
                     trigger={
                         <button className="flex items-center gap-1 text-sm text-error-600">
                             <Trash size={16} />
@@ -80,8 +105,13 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                             <button
                                 type="button"
                                 className="mt-4 flex h-11 w-44 items-center justify-center rounded-lg bg-error-500 text-white"
+                                onClick={handleDelete}
                             >
-                                {t('delete')}
+                                {isPending ? (
+                                    <Loader2 className="animate-spin" />
+                                ) : (
+                                    t('delete')
+                                )}
                             </button>
                         </div>
                     }
