@@ -1,12 +1,12 @@
-import React, { ReactNode } from 'react'
-import './styles.css'
-import { Metadata, Viewport } from 'next'
-import Script from 'next/script'
-import { cn } from '@/lib/utils'
 import AppProviders from '@/appProviders'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import { DM_Sans, Yekan, Vazirmatn } from './fonts'
+import { cn } from '@/lib/utils'
+import { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
+import Script from 'next/script'
+import { ReactNode } from 'react'
+import { DM_Sans, Vazirmatn, Yekan } from './fonts'
+import './styles.css'
 
 type Props = {
     children: ReactNode

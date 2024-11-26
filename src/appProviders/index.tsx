@@ -10,9 +10,6 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 
-import Modal from '@/components/modals/modal'
-import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
-import ModalWriteReview from '@/components/modals/writeReview'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { PersistGate } from 'redux-persist/integration/react'
@@ -35,17 +32,9 @@ export default function AppProviders({ children }: Props) {
             <PersistGate persistor={persistor}>
                 <QueryClientProvider client={queryClient}>
                     {children}
+
                     <ToastContainer />
-                    <Modal
-                        modalName="share-social"
-                        component={<ModalShareLinkSocial />}
-                    />
-                    <Modal
-                        modalName="write-review"
-                        closeBack
-                        className="lg:max-w-xl"
-                        component={<ModalWriteReview />}
-                    />
+
                     <ReactQueryDevtools initialIsOpen={false} />
                 </QueryClientProvider>
             </PersistGate>

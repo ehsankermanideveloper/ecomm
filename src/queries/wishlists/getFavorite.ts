@@ -1,3 +1,4 @@
+import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { FormattedPrice, Response } from '../types'
 
@@ -56,9 +57,13 @@ export type FavoritesResultType = {
 }
 
 export default async (): Promise<Response<FavoritesResultType[]>> => {
-    return await fetchWithAuth('/wishlists/items', {
-        headers: {
-            'Content-Type': 'application/json',
-        },
-    }).then((r) => r.json())
+    const { accessToken } = await getSession()
+    return (
+        accessToken &&
+        (await fetchWithAuth('/wishlists/items', {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        }).then((r) => r.json()))
+    )
 }

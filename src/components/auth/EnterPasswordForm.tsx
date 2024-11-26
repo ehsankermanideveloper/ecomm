@@ -1,3 +1,4 @@
+'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 import { loginByPassword } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
@@ -5,14 +6,13 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
-import { useParams } from 'next/navigation'
+import { usePathname, useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
-import { usePathname, useRouter } from '@/navigation'
-import { useTranslations } from 'next-intl'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -48,14 +48,15 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     useEffect(() => {
         if (isSuccess && data?.result?.token) {
             dispatch(login(data?.result?.token)).then(async () => {
-                redirect
-                    ? // @ts-expect-error
-                      router.push(`/${backUrl ?? '/'}`)
-                    : router.push(pathname)
-                // if (redirect)
-                //     // @ts-expect-error
-                //     router.push(`/${backUrl ?? '/'}`)
-                // else router.refresh()
+                if (redirect) {
+                    // @ts-expect-error
+                    router.push(`/${backUrl ?? '/'}`)
+                } else {
+                    router.replace(pathname)
+                    setTimeout(() => {
+                        window.location.reload()
+                    }, 10)
+                }
             })
         }
         if (isError && error?.message) {

@@ -61,7 +61,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex w-full flex-col items-start justify-center gap-4"
+            className="flex h-full w-full flex-col items-start justify-center gap-4"
         >
             <InputWithActionButton
                 autoFocus
@@ -119,7 +119,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             <Button
                 disabled={createTicket?.isPending}
                 type="submit"
-                className="float-right h-6 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-2 lg:text-lg"
+                className="float-right mt-auto h-6 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-2 lg:text-lg"
             >
                 {t('create')}
             </Button>

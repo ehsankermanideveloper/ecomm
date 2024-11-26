@@ -1,4 +1,5 @@
 'use client'
+
 import useQueryParams from '@/hooks/useQueryParams'
 import { useEffect, useState } from 'react'
 import CaptchaCode from './CaptchaCode'
@@ -11,6 +12,7 @@ import GetVerificationCodeForm from './GetOTPCodeForm'
 import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import LogoWithText from '../logo/logoWithText'
+import Modal2 from '../modals/modal2'
 import Welcome from '../welcome'
 
 export enum FormType {
@@ -23,8 +25,7 @@ export enum FormType {
     welcome = 'welcome',
 }
 
-type AuthModalType = {}
-export default function AuthModal({}: AuthModalType) {
+export function AuthModal() {
     const { param } = useQueryParams()
     const translateAuth = useTranslations('auth')
     const [welcome, setWelcome] = useState(false)
@@ -57,8 +58,9 @@ export default function AuthModal({}: AuthModalType) {
     if (welcome) {
         return <Welcome />
     }
+
     return (
-        <div className="flex h-[80vh] max-w-md flex-col justify-between bg-white">
+        <div className="flex h-full w-full flex-col justify-between bg-white p-5">
             <div className="">
                 <LogoWithText />
             </div>
@@ -84,5 +86,23 @@ export default function AuthModal({}: AuthModalType) {
                 </Link>
             </div>
         </div>
+    )
+}
+
+type IsAuthType = {
+    open?: boolean
+    onClose?: () => void
+}
+
+export default function IsAuth({ open, onClose }: IsAuthType) {
+    return (
+        <Modal2
+            open={open}
+            trigger=""
+            component={AuthModal}
+            modalName=""
+            className="h-[80vh] max-w-md p-0"
+            onClose={onClose}
+        />
     )
 }

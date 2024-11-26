@@ -78,8 +78,8 @@ export default function CustomerRatings({ productInstanceId }: any) {
                                     />
                                 }
                                 modalName=""
-                                className="max-w-2xl p-0 lg:h-[90vh]"
-                                authCheck={true}
+                                className="max-w-md p-0 lg:h-[90vh]"
+                                isAuth
                             />
                         )}
                         {false && (
