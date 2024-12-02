@@ -1,4 +1,3 @@
-import { productCtx } from '@/components/product/context'
 import {
     AttributesProps,
     InstancesProps,
@@ -7,7 +6,7 @@ import {
 } from '@/components/product/type'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'next/navigation'
-import { useContext, useMemo } from 'react'
+import { useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {

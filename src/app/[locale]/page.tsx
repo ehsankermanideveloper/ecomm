@@ -13,9 +13,8 @@ const baseUrl = process.env.NEXT_PUBLIC_API_URL
 const getData = async (locale: string) =>
     await fetch(`${baseUrl}/market/widgets`, {
         headers: { 'Accept-Language': locale || 'en' },
+        next: { revalidate: 600 },
     }).then((r) => r.json())
-
-export const revalidate = 60
 
 export default async function IndexPage({ params: { locale } }) {
     const data = await getData(locale)

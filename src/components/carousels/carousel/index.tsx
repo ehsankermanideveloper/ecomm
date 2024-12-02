@@ -1,3 +1,4 @@
+'use client'
 import { Children } from '@/_types'
 import React from 'react'
 import { Autoplay, Navigation } from 'swiper/modules'
@@ -22,7 +23,6 @@ export default function Carousel(props: Props) {
     const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
         props
 
-    const dir = useDir()
     return (
         <div className="relative">
             {title && <Title {...{ title, url, subTitle }} />}
@@ -40,7 +40,7 @@ export default function Carousel(props: Props) {
                     disableOnInteraction: false,
                 }}
                 onSlideChange={onSlideChange}
-                dir={dir}
+                dir={'ltr'}
             >
                 {props.children}
             </Swiper>
