@@ -70,7 +70,7 @@ export type WidgetsDataType = {
     productCategoryWidget: ProductCategoryWidget
 }
 
-type ResultType = (
+export type WidgetsResultType = (
     | MostPopularProductsWidget
     | MostSoldProductsWidget
     | MostViewedProductsWidget
@@ -78,8 +78,11 @@ type ResultType = (
 )[]
 
 export default async function getWidgetsData(): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<ResultType> = await fetchWithAuth(
-        '/market/widgets'
+    const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
+        '/market/widgets',
+        {
+            next: { revalidate: 60 },
+        }
     ).then((r) => r.json())
 
     const widgets = widgetsResponse?.result || []

@@ -7,18 +7,36 @@ import Header from '@/components/headers/header'
 import SliderLanding from '@/components/sliders/landing'
 // import CarouselSomeProducts from '@/components/carousels/some-products'
 // import CarouselTrendingProducts from '@/components/carousels/trending-products'
-import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import { setRequestLocale } from 'next-intl/server'
+
+const baseUrl = process.env.NEXT_PUBLIC_API_URL
+
+const getData = async (locale: string) =>
+    await fetch(`${baseUrl}/market/widgets`, {
+        headers: { 'Accept-Language': locale || 'en' },
+    }).then((r) => r.json())
+
+export const revalidate = 60
 
 export default async function IndexPage({ params: { locale } }) {
-    setRequestLocale(locale)
-    const widgetsData = await getWidgetsData()
+    const data = await getData(locale)
 
-    const {
-        mostPopularProductsWidget,
-        mostSoldProductsWidget,
-        mostViewedProductsWidget,
-    } = widgetsData
+    const widgets = data?.result || []
+
+    const mostSoldProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_sold_products'
+    )
+
+    const mostPopularProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_popular_products'
+    )
+
+    const mostViewedProductsWidget = widgets.find(
+        (widget) => widget.typeName === 'most_viewed_products'
+    )
+
+    // const productCategoryWidget = widgets.find(
+    //     (widget) => widget.typeName === 'product_categories'
+    // )
 
     return (
         <>

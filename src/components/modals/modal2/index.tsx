@@ -99,7 +99,7 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    {isAuth && !user?.user ? (
+                    {isAuth && user === null ? (
                         <AuthModal />
                     ) : (
                         <ComponentWithClose
@@ -141,7 +141,7 @@ export default function Modal2({
                     </DrawerTitle>
                     <div />
                 </DrawerHeader>
-                {isAuth && !user?.user ? (
+                {isAuth && user === null ? (
                     <AuthModal />
                 ) : (
                     <ComponentWithClose

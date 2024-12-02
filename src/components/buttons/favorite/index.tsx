@@ -57,6 +57,7 @@ export default function ButtonFavorite({
         onSuccess: (res) => {
             if (res?.success) {
                 handleMutationSuccess(true)
+                setOpenAuth(false)
             }
         },
     })
@@ -70,12 +71,13 @@ export default function ButtonFavorite({
         onSuccess: (res) => {
             if (res?.success) {
                 handleMutationSuccess(false)
+                setOpenAuth(false)
             }
         },
     })
 
     const handleFavoriteClick = useCallback(() => {
-        if (!user?.user) {
+        if (user === null) {
             setOpenAuth(true)
             return
         }
@@ -89,10 +91,10 @@ export default function ButtonFavorite({
     }, [status, place, productInstanceId, productId, productInstanceSlug, user])
 
     useEffect(() => {
-        if (authStatus === 'succeeded' && user?.user) {
+        if (authStatus === 'succeeded' && user !== null) {
             setOpenAuth(false)
         }
-    }, [authStatus, user?.user])
+    }, [authStatus, user])
 
     return (
         <>
