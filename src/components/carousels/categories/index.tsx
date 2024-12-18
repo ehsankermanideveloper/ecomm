@@ -29,7 +29,7 @@ export default function CarouselCategories() {
             >
                 {categories?.data?.map((category: any) => {
                     const slug = category?.slug
-                    const image = category?.galleries[0]?.file.link
+                    const image = category?.galleries?.[0]?.file.link
                     const title = category?.name
 
                     return (

@@ -106,7 +106,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                 autoFocus
                 placeholder="Enter your password"
                 button={<Eye className="cursor-pointer" />}
-                label="Enter Current Password"
+                label="Enter New Password"
                 {...register('password', {
                     required: translateAuth('password-required'),
                     validate: {

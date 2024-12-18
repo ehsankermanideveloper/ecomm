@@ -52,7 +52,7 @@ const Products: FC<ProductsProps> = ({
             </div>
 
             <div className={cn('grid w-full grid-cols-12 gap-6')}>
-                {items?.[0].result?.products?.length === 0 && (
+                {items?.[0]?.result?.products?.length === 0 && (
                     <div className="col-span-12 row-span-12 flex h-full w-full flex-row items-center justify-center lg:col-span-8">
                         <Image
                             src={'/images/dashboard/NotFoundProduct.svg'}
