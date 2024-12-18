@@ -1,3 +1,4 @@
+'use client'
 import { cn } from '@/lib/utils'
 import useSearchMap, { SearchMapResult } from '@/queries/addresses/useSearchMap'
 import { CloseCircle, Location } from 'iconsax-react'

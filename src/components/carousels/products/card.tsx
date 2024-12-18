@@ -1,16 +1,14 @@
 'use  client'
-import { Heart, Star1, TruckFast } from 'iconsax-react'
-import { Link } from '@/navigation'
-import React from 'react'
-import { cn } from '@/lib/utils'
-import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import PriceOffer from '@/components/prices/offer'
-import BadgeOffer from '@/components/ui/Badge.offer'
-import Image from 'next/image'
-import { FormattedPrice } from '@/queries/types'
 import ShowPrice from '@/components/showPrice'
+import BadgeOffer from '@/components/ui/Badge.offer'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { FormattedPrice } from '@/queries/types'
+import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 type Props = {
     id: string

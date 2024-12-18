@@ -3,11 +3,11 @@ import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { combineReducers } from 'redux'
 import { persistReducer, persistStore } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
-import themeSlice from './themeSlice'
 import authReducer from './auth/authSlice'
 import cartReducer from './cart/cartSlice'
 import loadingReducer from './loading/loadingSlice'
 import orderReducer from './order/orderSlice'
+import themeSlice from './themeSlice'
 
 const rootReducer = combineReducers({
     theme: themeSlice,

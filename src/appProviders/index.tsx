@@ -29,7 +29,7 @@ export default function AppProviders({ children }: Props) {
 
     return (
         <Provider store={store}>
-            <PersistGate persistor={persistor}>
+            <PersistGate persistor={persistor} loading={null}>
                 <QueryClientProvider client={queryClient}>
                     {children}
 

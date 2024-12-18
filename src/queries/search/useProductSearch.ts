@@ -3,6 +3,7 @@ const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 import { Product } from '@/components/productList'
 import searchProduct from '@/queries/search/searchProduct'
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import { Response } from '../types'
 
 type Result = {
     category: any
@@ -21,7 +22,7 @@ export type ProductListDataType = {
 export default function useProductSearch(q: string) {
     return useInfiniteQuery({
         queryKey: ['productSearch', q],
-        queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
+        queryFn: async ({ pageParam }): Promise<Response<Result>> => {
             const offset = pageParam
             return await searchProduct({ q, offset, size })
         },
