@@ -1,5 +1,12 @@
 import AddressPage from '@/components/checkout/address'
+import AuthLayout from '@/layout/AuthLayout'
 
 export default function Address() {
-    return <AddressPage />
+    return (
+        <>
+            <AuthLayout>
+                <AddressPage />
+            </AuthLayout>
+        </>
+    )
 }

@@ -377,6 +377,7 @@
     "cancel": "Cancel",
     "message": "Message",
     "call": "Call",
+    "quantity":"Quantity",
     "": "",
 
     "banners": {
