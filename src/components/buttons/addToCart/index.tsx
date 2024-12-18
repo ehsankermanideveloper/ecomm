@@ -1,8 +1,9 @@
+'use client'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import ModalAddToCart from '@/components/modals/addTocart'
+import ModalAddToCart from '@/components/checkout/addTocartModal'
 import Modal2 from '@/components/modals/modal2'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -31,7 +32,7 @@ export default function ButtonAddToCart({
     return (
         <>
             <Modal2
-                className="h-auto w-full rounded-t-3xl lg:max-w-[400px]"
+                className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                 open={open}
                 modalName=""
                 trigger={''}

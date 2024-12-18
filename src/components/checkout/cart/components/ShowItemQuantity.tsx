@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { CartItem } from '@/redux/cart/cartSlice'
-import { Add, Minus } from 'iconsax-react'
+import { Add, Minus, Trash } from 'iconsax-react'
 import { useEffect, useState, type FC } from 'react'
 
 type ChangeQuantityActionType = {
@@ -10,22 +11,26 @@ type ChangeQuantityActionType = {
 
 interface ShowItemQuantityProps {
     handleUpdateQuantity: (value: ChangeQuantityActionType) => void
+    handleDeleteItem?: (itemId: string) => void
     product: CartItem
+    className?: string
 }
 
 const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     handleUpdateQuantity,
+    handleDeleteItem = () => {},
     product,
+    className,
 }) => {
     const [qty, setQty] = useState(0)
 
     useEffect(() => {
-        setQty(product.qty)
-    }, [product.qty])
+        setQty(product?.qty)
+    }, [product?.qty])
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
-            if (product.qty !== qty)
+            if (product?.qty !== qty)
                 handleUpdateQuantity({
                     itemId: product?.id,
                     qty,
@@ -36,15 +41,32 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     }, [qty])
 
     return (
-        <div className="flex flex-row items-center justify-start font-semibold text-[#454545]">
-            <Button
-                onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
-                className="rounded-e-none border-[#b0b0b0]"
-                variant="outline"
-                size="icon"
-            >
-                <Minus className="h-5 w-5" />
-            </Button>
+        <div
+            className={cn(
+                'flex flex-row items-center justify-start font-semibold text-[#454545]',
+                className
+            )}
+        >
+            {qty > 1 ? (
+                <Button
+                    onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
+                    className="rounded-e-none border-[#b0b0b0]"
+                    variant="outline"
+                    size="icon"
+                >
+                    <Minus className="h-5 w-5" />
+                </Button>
+            ) : (
+                <Button
+                    data-testid="trash"
+                    className="border-[#b0b0b0]"
+                    variant="outline"
+                    size="icon"
+                    onClick={() => handleDeleteItem(product?.id)}
+                >
+                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                </Button>
+            )}
             <Button
                 variant="outline"
                 size="icon"
