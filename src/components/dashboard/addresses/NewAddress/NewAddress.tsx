@@ -20,8 +20,8 @@ const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
         address,
         location,
     }: {
-        location: GetAddressWithLocationType
-        address: string
+        location: Location
+        address: GetAddressWithLocationType
     }) => {
         setLocation({ ...location, address })
         setSelectedLocation(true)
@@ -31,15 +31,15 @@ const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
         return (
             <NewAddressForm
                 postalAddress={location}
-                location={location as Location}
+                location={location}
                 onClose={handleClose}
                 address={address}
             />
         )
     return (
         <SelectLocation
+            isNew={address ? false : true}
             location={location as Location | undefined}
-            // @ts-expect-error
             onSelectLocation={(location) => handleSelectLocation(location)}
         />
     )

@@ -18,6 +18,7 @@ export type AddressType = {
     stateId: string
     cityId: string
     postalAddress: string
+    additionalForAddress:string
     postalCode: string
     location: Location
     name: string
@@ -39,6 +40,7 @@ export type ResultAddress = {
     stateId: string
     cityId: string
     postalAddress: string
+    additionalForAddress:string
     postalCode: string
     location: {
         latitude: number
@@ -81,6 +83,7 @@ export type GetAddressWithLocationType = {
             city?: {
                 name: string
                 id: string
+                zipCode:string
             }
         }
     }
@@ -93,6 +96,7 @@ export type NewAddress = {
     cityId: string
     stateId: string
     postalAddress: string
+    additionalForAddress:string
     location: Location
     postalCode: string
     name: string
@@ -138,6 +142,7 @@ export interface EditAddress {
         stateId: string
         cityId: string
         postalAddress: string
+        additionalForAddress:string
         postalCode: string
         location: {
             latitude: number

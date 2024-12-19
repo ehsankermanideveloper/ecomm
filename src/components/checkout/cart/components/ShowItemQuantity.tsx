@@ -59,7 +59,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
             ) : (
                 <Button
                     data-testid="trash"
-                    className="border-[#b0b0b0]"
+                    className="rounded-e-none border-[#b0b0b0]"
                     variant="outline"
                     size="icon"
                     onClick={() => handleDeleteItem(product?.id)}

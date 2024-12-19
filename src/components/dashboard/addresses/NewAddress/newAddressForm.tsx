@@ -10,6 +10,7 @@ import {
 } from '@/components/form/select/SelectWithActionButton'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { Location as LocationIcon } from 'iconsax-react'
 import {
     EditAddress,
     GetAddressWithLocationType,
@@ -69,6 +70,10 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             setValue('postalCode', address.address?.postalCode)
             setValue('name', address.address?.name)
             setValue('phone', address.address?.phone)
+            setValue(
+                'additionalForAddress',
+                address.address?.additionalForAddress
+            )
         }
     }, [address])
 
@@ -102,8 +107,11 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             setValue('countryId', postalAddress?.address?.location?.country?.id)
             setValue('stateId', postalAddress?.address?.location?.state?.id)
             setValue('cityId', postalAddress?.address?.location?.city?.id)
+            setValue(
+                'postalCode',
+                postalAddress?.address?.location?.city?.zipCode
+            )
         }
-
         if (location) setValue('location', location)
     }, [postalAddress])
 
@@ -126,26 +134,61 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="grid grid-cols-12 gap-x-5 gap-y-8"
+            className="grid grid-cols-12 gap-4 -mt-5"
         >
-            <div className="col-span-12">
-                <div className="relative flex flex-col gap-1">
-                    <label className="text-sm font-medium text-[#3E5D66]">
-                        {t('delivery-information')}
-                    </label>
-                    <textarea
-                        defaultValue={getValues('postalAddress')}
-                        // button={<HelpCircle height={20} width={20} />}
-                        placeholder="enter your Address"
-                        {...register('postalAddress')}
-                        className="flex w-full resize-none flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] p-3 font-normal text-[#5F8D98] focus-within:outline-none"
-                    />
+            <div className='col-span-12'>
+                <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
+                    <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
+                        <LocationIcon size={20} className="text-primary-600" />
+                    </div>
                 </div>
-                <p className="mt-3 text-lg text-[#3E5D66]">
-                    {t('address-select-location')}
-                </p>
+
+                <div className="mt-5">
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t('address-details')}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('CompleteYourAddressDetails')}
+                    </p>
+                </div>
             </div>
+            <div className="col-span-12 flex flex-col items-start justify-start gap-1">
+                <InputWithActionButton
+                    readOnly
+                    defaultValue={getValues('postalAddress')}
+                    disabled={useMyName}
+                    {...register('postalAddress', {
+                        required: t('ThisFieldIsRequired'),
+                    })}
+                    error={errors?.postalAddress?.message}
+                    // button={<HelpCircle height={20} width={20} />}
+                    placeholder={t('EnterPostalAddress')}
+                    label={t('DeliveryInformation')}
+                />
+                <span className="text-sm font-medium text-[#3E5D66]">
+                    {t(
+                        'The-above-address-is-entered-based-on-your-selected-location'
+                    )}
+                </span>
+            </div>
+            <InputWithActionButton
+                className="col-span-12"
+                defaultValue={getValues('additionalForAddress')}
+                disabled={useMyName}
+                {...register('additionalForAddress', {
+                    required: t('ThisFieldIsRequired'),
+                })}
+                error={errors?.additionalForAddress?.message}
+                // button={<HelpCircle height={20} width={20} />}
+                placeholder={t('EnterAdditional')}
+                label={
+                    t(
+                        'Additional-Information-like-House-Number-Floor-Apartment-Number-etc'
+                    ) + '...'
+                }
+            />
             <Select
+                disabled
                 defaultValue={
                     postalAddress?.address?.location?.country?.id ?? ''
                 }
@@ -155,7 +198,6 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 <SelectTrigger
                     label={t('country')}
                     className="col-span-6 w-full"
-                    // icon={<HelpCircle height={20} width={20} />}
                     error={errors?.countryId?.message}
                 >
                     <SelectValue
@@ -173,6 +215,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <Select
+                disabled
                 defaultValue={postalAddress?.address?.location?.state?.id ?? ''}
                 value={getValues('stateId')}
                 onValueChange={(e) => setValue('stateId', e)}
@@ -181,7 +224,6 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     error={errors?.stateId?.message}
                     label={t('state')}
                     className="col-span-6 w-full"
-                    // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder={t('state')} />
                 </SelectTrigger>
@@ -196,6 +238,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </SelectContent>
             </Select>
             <Select
+                disabled
                 defaultValue={postalAddress?.address?.location?.city?.id ?? ''}
                 value={getValues('cityId')}
                 onValueChange={(e) => setValue('cityId', e)}
@@ -220,12 +263,11 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
 
             <InputWithActionButton
-                // button={<HelpCircle height={20} width={20} />}
+                readOnly
                 className="col-span-6"
                 placeholder={t('zip-code')}
                 label={t('zip-code')}
-                defaultValue={getValues('postalCode')}
-                type="number"
+                type="text"
                 {...register('postalCode', {
                     required: t('zip-code-required'),
                 })}

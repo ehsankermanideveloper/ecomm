@@ -16,13 +16,13 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     const dir = useDir()
     const { partialAddInfo } = useCartActions()
 
-    const { cart: cartData } = useCartActions()
-
-    const cart = cartData?.result
+    const { cart } = useCartActions()
+    const disabled = cart.address ? false : true
     const selected = cart?.shipmentMethodId ?? ''
 
-    const handleSelect = (shipmentMethodId: string) =>
-        partialAddInfo({ shipmentMethodId })
+    const handleSelect = (shipmentMethodId: string) => {
+        if (!disabled) partialAddInfo({ shipmentMethodId })
+    }
 
     return (
         <RadioGroup
@@ -30,9 +30,16 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
             className="flex w-full flex-col justify-start gap-5"
             onValueChange={handleSelect}
             dir={dir}
+            disabled={disabled}
         >
             {cart?.availableShipmentMethods?.map((shippingMethod) => (
-                <div className="flex w-full flex-col items-start justify-start">
+                <div
+                    key={shippingMethod?.id}
+                    className={cn(
+                        'flex w-full flex-col items-start justify-start',
+                        disabled && 'bg-grayscale-50'
+                    )}
+                >
                     <div
                         onClick={() => handleSelect(shippingMethod.id)}
                         key={shippingMethod.id}
@@ -44,21 +51,21 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         )}
                     >
                         <RadioGroupItem
-                            disabled={!shippingMethod.active}
-                            value={shippingMethod.id}
-                            id={shippingMethod.id}
+                            disabled={!shippingMethod?.active}
+                            value={shippingMethod?.id}
+                            id={shippingMethod?.id}
                         />
                         <div className="flex flex-col justify-start gap-1">
                             <span
                                 className={cn(
                                     'flex flex-row justify-start gap-2 text-sm font-medium',
-                                    shippingMethod.active && 'text-[#3E5D66]',
-                                    selected === shippingMethod.id &&
+                                    shippingMethod?.active && 'text-[#3E5D66]',
+                                    selected === shippingMethod?.id &&
                                         'text-[#2A4BA3]'
                                 )}
                             >
-                                {shippingMethod.title}
-                                <span
+                                {shippingMethod?.title}
+                                {/* <span
                                     className={cn(
                                         'font-normal',
                                         shippingMethod?.active &&
@@ -68,28 +75,27 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                     )}
                                 >
                                     {shippingMethod?.cost}
-                                </span>
+                                </span> */}
                             </span>
                             <span
                                 className={cn(
                                     'text-sm font-normal',
-                                    shippingMethod.active && 'text-[#4B737E]',
-                                    selected === shippingMethod.id &&
+                                    shippingMethod?.active && 'text-[#4B737E]',
+                                    selected === shippingMethod?.id &&
                                         'text-[#2B59C3]'
                                 )}
                             >
-                                {shippingMethod.description}
+                                {shippingMethod?.description}
                             </span>
                         </div>
                     </div>
-                    {selected === shippingMethod.id && (
-                        <>
-                            {/* <ShippingDetails /> */}
-                            <SelectTimes className="my-4" />
-                        </>
-                    )}
                 </div>
             ))}
+            {selected && (
+                <>
+                    <SelectTimes className="my-4" />
+                </>
+            )}
         </RadioGroup>
     )
 }

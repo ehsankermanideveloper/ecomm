@@ -69,6 +69,7 @@ export type AddressCart = {
         createdAt: string | null
         deletedAt: string | null
     }
+    additionalForAddress:string
     name: string
     type: string
     phone: string

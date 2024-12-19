@@ -1,17 +1,23 @@
 'use client'
+import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import {
     placeOrderAPI,
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
 import { CartData } from '@/redux/cart/cartSlice'
-import { useEffect, type FC } from 'react'
+import { Refresh } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
+import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
+import SelectedAddress from '../address/components/selectedAddress'
+import SelectedShippingMethod from '../address/components/selectedShippingMethod'
 import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import SelectPayment from './components/selectPayment'
-import { useTranslations } from 'next-intl'
 
 interface PaymentPageProps {
     className?: string
@@ -20,14 +26,16 @@ interface PaymentPageProps {
 
 const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
     const t = useTranslations()
-    const { push } = useRouter()
-    const { getData } = useCartActions()
-    const { partialAddInfo } = useCartActions()
-    if (cart?.cartItems?.length === 0) push('/cart')
+    const translateCheckout = useTranslations('checkoutProduct')
+    const { isDesktop } = useResponsive()
 
-    useEffect(() => {
-        console.log({ availablePaymentMethods: cart.availablePaymentMethods })
-    }, [cart])
+    const { push } = useRouter()
+
+    const { getData } = useCartActions()
+
+    const { partialAddInfo } = useCartActions()
+
+    if (cart?.cartItems?.length === 0) push('/cart')
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -59,10 +67,27 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
-                <PageTitle
-                    title={t('payment-method')}
-                    backUrl="/checkout/address"
-                />
+                <div className="flex w-full flex-row items-center justify-between">
+                    {isDesktop ? (
+                        <PageTitle title={t('address')} backUrl="/cart" />
+                    ) : (
+                        <PageTitle title={t('address')} />
+                    )}
+                    <AddNewAddressBtn />
+                </div>
+
+                <SelectedAddress />
+                <div className="flex flex-row items-center justify-between">
+                    <PageTitle title={translateCheckout('delivery-shipping')} />
+                    <Link href={'/checkout/address'}>
+                        <Button className="flex flex-row justify-start gap-2 bg-primary-50 text-sm text-primary-600">
+                            <Refresh size="1.3rem" />
+                            Change Shipping Method
+                        </Button>
+                    </Link>
+                </div>
+                <SelectedShippingMethod />
+                <PageTitle title={t('payment-method')} />
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
                     selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}

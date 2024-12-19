@@ -57,7 +57,8 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
                                             'text-[#2B59C3]'
                                     )}
                                 >
-                                    {address?.postalAddress}
+                                    {` ${address?.postalAddress} ,
+                                    ${address?.additionalForAddress}`}
                                 </span>
                                 <span
                                     className={cn(

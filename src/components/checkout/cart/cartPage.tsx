@@ -120,7 +120,7 @@ const CartPage: FC<CartPageProps> = ({
 
     return (
         <div className={cn('flex w-full flex-col gap-4', className)}>
-            {cart?.result?.cartItems?.map(renderProductItem)}
+            {cart?.cartItems?.map(renderProductItem)}
         </div>
     )
 }
