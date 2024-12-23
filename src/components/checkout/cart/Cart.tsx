@@ -10,8 +10,7 @@ import { useTranslations } from 'next-intl'
 export default function Cart() {
     const t = useTranslations()
     const { user } = useUserData()
-    const cartData = useCartActions()
-    const cart = cartData?.cart?.result
+    const {cart} = useCartActions()
 
     const link = user ? '/checkout/address' : 'auth?backUrl=/checkout/address'
 

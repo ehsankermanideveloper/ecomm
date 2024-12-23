@@ -74,27 +74,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                         {t('address-details')}
                     </Button>
                 }
-                modalName={
-                    <div>
-                        <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
-                            <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
-                                <Location
-                                    size={20}
-                                    className="text-primary-600"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="mt-5">
-                            <p className="text-lg font-semibold text-grayscale-950">
-                                {t('address-details')}
-                            </p>
-                            <p className="text-sm font-medium text-grayscale-700">
-                                {t('edit-description')}
-                            </p>
-                        </div>
-                    </div>
-                }
+                modalName={''}
                 component={NewAddress}
                 className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
             />

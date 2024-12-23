@@ -17,12 +17,12 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
 
     const { getDeliveryDates, deliveryDates, partialAddInfo, cart } =
         useCartActions()
-    const selected = cart?.result?.scheduleDate ?? ''
+    const selected = cart?.scheduleDate ?? ''
 
     useEffect(() => {
-        if (cart?.result?.shipmentMethodId)
-            getDeliveryDates(cart?.result?.shipmentMethodId)
-    }, [cart?.result?.shipmentMethodId])
+        if (cart?.shipmentMethodId)
+            getDeliveryDates(cart?.shipmentMethodId)
+    }, [cart?.shipmentMethodId])
 
     const handleSelect = (scheduleDateId: string) => {
         partialAddInfo({ scheduleDate: scheduleDateId })

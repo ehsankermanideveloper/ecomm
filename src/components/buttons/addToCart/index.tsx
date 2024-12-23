@@ -36,7 +36,7 @@ export default function ButtonAddToCart({
                 open={open}
                 modalName=""
                 trigger={''}
-                component={<ModalAddToCart {...cart?.result} />}
+                component={<ModalAddToCart {...cart} />}
             />
 
             <ButtonModal

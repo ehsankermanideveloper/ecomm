@@ -8,12 +8,11 @@ import {
 } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
-import { useEffect } from 'react'
-import { error } from 'console'
 
 export interface CartItem {
     qty: number
@@ -30,6 +29,7 @@ export type PartialDataType =
               cityId?: string
               stateId?: string
               postalAddress?: string
+              additionalForAddress?:string
               name?: string
               phone?: string
               location?: {
@@ -335,7 +335,7 @@ export const useCartActions = () => {
         deleteItemFromCart,
         clearCartItems,
         mergeCartItems,
-        cart,
+        cart:cartData?.cart,
         isCartLoading,
         isCartError,
         updateCartItemQuantity,

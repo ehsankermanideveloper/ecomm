@@ -19,6 +19,7 @@ export default function Payment() {
                     urlLink={`/checkout/address`}
                     title={t('payment-method')}
                 />
+
                 <PaymentPage className="w-full" cart={cart} />
             </ContainerPrimary>
         </AuthLayout>

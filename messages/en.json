@@ -377,9 +377,17 @@
     "cancel": "Cancel",
     "message": "Message",
     "call": "Call",
-    "quantity":"Quantity",
-    "": "",
-
+    "quantity": "Quantity",
+    "Change-Address": "Change Address",
+    "Edit-Address": "Edit Address",
+    "New-Address": "New Address",
+    "CompleteYourAddressDetails":"Complete your address details.",
+    "DeliveryInformation": "Delivery Information",
+    "The-above-address-is-entered-based-on-your-selected-location": "The above address is entered based on your selected location",
+    "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "Additional Information like House Number , Floor , Apartment Number etc",
+    "EnterPostalAddress": "Enter Postal Address",
+    "EnterAdditional":"Enter Additional",
+    "ThisFieldIsRequired":"This Field Is Required",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

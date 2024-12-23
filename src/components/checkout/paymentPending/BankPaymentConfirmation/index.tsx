@@ -1,5 +1,5 @@
 'use client'
-import { Calendar1, CardTick } from 'iconsax-react'
+import { Calendar1, CardTick, WalletCheck } from 'iconsax-react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
@@ -42,12 +42,14 @@ import Modal2 from '@/components/modals/modal2'
 import BankPaymentModal from '../modal'
 
 type Props = {
+    orderDate: string
     orderCode: string
     className?: string
     maxHeightForm?: string
     handleClose: () => void
 }
 export default function BankPaymentConfirmation({
+    orderDate,
     className,
     orderCode,
     maxHeightForm,
@@ -149,24 +151,23 @@ export default function BankPaymentConfirmation({
     return (
         <div
             className={cn(
-                'flex w-full max-w-md flex-col items-center gap-6 rounded-2xl border',
+                'flex w-full flex-col items-start lg:w-[470px]',
                 className
             )}
         >
-            <div className="p-6">
-                <div className="mx-auto flex aspect-square w-24 items-center justify-center rounded-full bg-success-100">
-                    <CardTick size={40} className="text-success-500" />
-                </div>
-                <p className="text-2xl font-bold text-base-black">
-                    Bank Payment Confirmation
-                </p>
+            <div className="flex aspect-square w-12 flex-row items-center justify-start rounded-full bg-success-100">
+                <WalletCheck className="h-8 w-8 rounded-full bg-success-200 p-1 text-success-600" />
             </div>
+
+            <p className="text-lg font-semibold text-base-black">
+                Bank Payment Confirmation
+            </p>
 
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
                     <div
                         className={cn(
-                            'relative w-full space-y-4 overflow-y-auto px-6',
+                            'relative w-full space-y-4 overflow-y-auto',
                             maxHeightForm ? 'py-4' : ''
                         )}
                         style={{ maxHeight: maxHeightForm ?? 'auto' }}
@@ -215,9 +216,7 @@ export default function BankPaymentConfirmation({
                                                 selected={field.value}
                                                 onSelect={field.onChange}
                                                 disabled={(date) =>
-                                                    date > new Date() ||
-                                                    date <
-                                                        new Date('1900-01-01')
+                                                    date <= new Date(orderDate)
                                                 }
                                                 initialFocus
                                             />

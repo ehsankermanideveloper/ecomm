@@ -86,7 +86,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     )
 
     const product =
-        cart?.result?.cartItems?.[0]
+        cart?.cartItems?.[0]
     if (product) return renderProductItem(product)
     return <div className={className} />
 }

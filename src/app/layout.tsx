@@ -43,7 +43,7 @@ export default function RootLayout({ children }: Props) {
 
     return (
         <html
-            className={`h-full ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
             lang={lang}
         >
             <body className={cn('flex h-full flex-col')}>

@@ -5,18 +5,23 @@ import { useEffect, useState, type FC } from 'react'
 import SelectLocationMap from '@/components/map/SelectLocationMap'
 import { Button } from '@/components/ui/button'
 import useLoading from '@/hooks/useLoading'
-import { Location, useAddresses } from '@/queries/addresses/addresses'
+import {
+    GetAddressWithLocationType,
+    Location,
+    useAddresses,
+} from '@/queries/addresses/addresses'
 import SearchBox from './SearchBox'
 import { useTranslations } from 'next-intl'
 
 interface SelectLocationProps {
     location?: Location
+    isNew?: boolean
     onSelectLocation?: ({
         address,
         location,
     }: {
         location: Location
-        address: any
+        address: GetAddressWithLocationType
     }) => void
 }
 
@@ -28,6 +33,7 @@ const heratLocation = {
 const SelectLocation: FC<SelectLocationProps> = ({
     onSelectLocation,
     location: defaultLocation,
+    isNew,
 }) => {
     const t = useTranslations()
     const [location, setLocation] = useState<Location>(heratLocation)
@@ -53,6 +59,9 @@ const SelectLocation: FC<SelectLocationProps> = ({
 
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
+            <span className="text-xl font-bold lg:text-2xl">
+                {isNew ? t('New-Address') : t('Edit-Address')}
+            </span>
             <div className="flex flex-1 flex-col rounded-2xl border p-4">
                 <div className="relative w-full flex-1 overflow-hidden rounded-2xl">
                     <SearchBox

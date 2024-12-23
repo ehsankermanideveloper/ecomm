@@ -29,9 +29,9 @@ interface CartHeaderProps {}
 const CartHeader: FC<CartHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
     const dir = useDir()
-    const cartData = useSelector(selectCart)
-    const cart = cartData?.cart
-    const { updateCartItemQuantity, deleteItemFromCart } = useCartActions()
+   
+    const {cart, updateCartItemQuantity, deleteItemFromCart } = useCartActions()
+
 
     const cartT = useTranslations('header.cart')
     const t = useTranslations()
