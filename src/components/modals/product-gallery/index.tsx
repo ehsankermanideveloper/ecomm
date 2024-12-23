@@ -5,7 +5,10 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import Image from '@/components/image'
 
-export default function ModalProductGallery() {
+type ModalProductGalleryProps = {
+    defaultIndex?: number
+}
+export default function ModalProductGallery({ defaultIndex = 0 }: ModalProductGalleryProps) {
     const { product } = useProductData()
 
     const galleries = product?.galleries
@@ -27,6 +30,7 @@ export default function ModalProductGallery() {
 
             <div className="relative mt-auto aspect-square rounded-2xl px-6 lg:mt-5 lg:flex-1">
                 <Swiper
+                    initialSlide={defaultIndex}
                     modules={[Navigation, EffectFade, Pagination]}
                     effect="fade"
                     slidesPerView={1}
