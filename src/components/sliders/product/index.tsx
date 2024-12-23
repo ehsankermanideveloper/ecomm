@@ -22,22 +22,36 @@ export default function SliderProduct() {
                     {galleries?.map(
                         ({ file }, index) =>
                             index < previewCountImage && (
-                                <button
-                                    type="button"
-                                    key={`product-mini-slide-${index}`}
-                                    className="relative aspect-square w-32 overflow-hidden rounded-2xl border"
-                                    onClick={() => {
-                                        setSlide(index)
-                                    }}
-                                >
-                                    <Image
-                                        src={file.link ?? 'https://example.com'}
-                                        alt=""
-                                        width={200}
-                                        height={200}
-                                        className="h-full w-full"
-                                    />
-                                </button>
+                                <Modal2
+                                    trigger={
+                                        <button
+                                            type="button"
+                                            key={`product-mini-slide-${index}`}
+                                            className="relative aspect-square w-32 overflow-hidden rounded-2xl border"
+                                            onClick={() => {
+                                                // setSlide(index)
+                                            }}
+                                        >
+                                            <Image
+                                                src={
+                                                    file.link ??
+                                                    'https://example.com'
+                                                }
+                                                alt=""
+                                                width={200}
+                                                height={200}
+                                                className="h-full w-full"
+                                            />
+                                        </button>
+                                    }
+                                    component={
+                                        <ModalProductGallery
+                                            defaultIndex={index}
+                                        />
+                                    }
+                                    modalName=""
+                                    className="!p-0 lg:h-auto lg:max-w-xl"
+                                />
                             )
                     )}
 
@@ -48,7 +62,7 @@ export default function SliderProduct() {
                                     +{galleries?.length - 4}
                                 </button>
                             }
-                            component={<ModalProductGallery />}
+                            component={<ModalProductGallery defaultIndex={3} />}
                             modalName=""
                             className="!p-0 lg:h-auto lg:max-w-xl"
                         />
