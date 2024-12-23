@@ -63,13 +63,13 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
 
     return (
         <form
-            className="flex w-full flex-col justify-between gap-20 lg:flex-row"
+            className="flex w-full flex-col justify-between gap-20 lg:flex-row mt-10"
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
                 <div className="flex w-full flex-row items-center justify-between">
                     {isDesktop ? (
-                        <PageTitle title={t('address')} backUrl="/cart" />
+                        <PageTitle title={t('address')} backUrl="/checkout/address" />
                     ) : (
                         <PageTitle title={t('address')} />
                     )}

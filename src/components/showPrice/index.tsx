@@ -27,5 +27,5 @@ export default function ShowPrice({ price, className }: ShowPriceType) {
                 {price?.max?.value}
             </div>
         )
-    return <p className="text-xs text-red-500">not find Price Value</p>
+    return <p className="text-xs">**********</p>
 }

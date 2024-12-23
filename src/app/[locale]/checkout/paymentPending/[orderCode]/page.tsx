@@ -5,121 +5,221 @@ import { ShoppingCart } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 
 import BankPaymentConfirmation from '@/components/checkout/paymentPending/BankPaymentConfirmation'
+import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
 import Modal2 from '@/components/modals/modal2'
+import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
-import useOrderPaymentContent from '@/queries/bankTransfer/useOrderPaymentContent'
-import { useEffect } from 'react'
 import useLoading from '@/hooks/useLoading'
 import AuthLayout from '@/layout/AuthLayout'
+import useOrderPaymentContent from '@/queries/bankTransfer/useOrderPaymentContent'
+import useOrderDetails from '@/queries/order/useOrderDetails'
+import { format } from 'date-fns'
+import Image from 'next/image'
+import { Fragment, useEffect, useState } from 'react'
+import Link from 'next/link'
 
 export default function page() {
-    const { orderCode } = useParams()
+    const { orderCode, locale } = useParams()
     const { setLoading } = useLoading()
+    const [showPaymentConformationForm, setShowPaymentConformationForm] =
+        useState<boolean>(false)
 
     const { data, isLoading } = useOrderPaymentContent(orderCode as string)
+    const { result } = useOrderDetails(orderCode as string)
 
     useEffect(() => {
         setLoading(isLoading)
     }, [isLoading])
 
+    const ShowBankTransferStructure = () => {
+        return (
+            <div className="-mt-6 flex max-w-lg flex-col justify-start gap-4">
+                <div className="flex aspect-square w-12 items-center justify-center rounded-full bg-primary-100">
+                    <ShoppingCart className="h-8 w-8 rounded-full bg-primary-200 p-1 text-primary-600" />
+                </div>
+                <div className="flex flex-col items-start justify-start gap-0 text-lg font-semibold text-grayscale-950">
+                    Order Pending Payment
+                    <span className="text-sm text-grayscale-700">
+                        Order{' '}
+                        <span className="text-primary-600 underline">
+                            #{orderCode}
+                        </span>{' '}
+                        is Received and Awaiting Payment Confirmation. Our bank
+                        info is as follows
+                    </span>
+                </div>
+                <div className="flex flex-row flex-wrap items-center justify-start gap-1 text-lg font-semibold leading-6 text-grayscale-950">
+                    {`1 . Please transfer the total amount of `}
+                    <ShowPrice
+                        className="w-fit"
+                        price={{ fixed: result?.cart?.invoice?.total?.fixed }}
+                    />
+                    {`to the following bank account:`}
+                </div>
+
+                <section className="flex flex-col gap-2 rounded-2xl bg-grayscale-50 p-4">
+                    <ShowFieldValue
+                        fieldTitle="Account Name : "
+                        fieldValue="BSLA Sales Account Holder"
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Account Number :"
+                        fieldValue="2123154984765141321"
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Bank Name :"
+                        fieldValue="Afghanistan International Bank (AIB)"
+                    />
+                    <ShowFieldValue
+                        fieldTitle="IBAN :"
+                        fieldValue="56431321546"
+                    />
+                    <ShowFieldValue
+                        fieldTitle="SWIFT/BIC:"
+                        fieldValue="AIBSWIFT"
+                    />
+                </section>
+                <div className="inline text-lg font-semibold leading-6 text-grayscale-950">
+                    {`2 . Please include your order number (#${orderCode}) as the payment
+reference to ensure we can match your payment to your order.`}
+                </div>
+                <div className="h-[1px] w-full bg-grayscale-300" />
+                <div className="inline text-lg leading-6 text-grayscale-300">
+                    <strong className="text-grayscale-950">Attention:</strong>{' '}
+                    After you have made the transfer, please send us the
+                    transfer details and a copy of the transfer slip through the
+                    form on the right to process your order.
+                </div>
+                <div className="flex flex-row items-center justify-start gap-3">
+                    <Link
+                        href={`/${locale}/dashboard/order/current/details/${result?.orderCode}`}
+                    >
+                        <Button variant="outline">View Order Details</Button>
+                    </Link>
+                    <Button
+                        variant="default"
+                        onClick={() => setShowPaymentConformationForm(true)}
+                    >
+                        Submit Bank Receipt
+                    </Button>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <AuthLayout>
-            <ContainerPrimary>
-                <PageTitle title="Order Pending Payment" />
-                <div className="items-start justify-between gap-10 pb-10 lg:flex">
-                    <div className="flex max-w-xl flex-col items-start gap-5 py-10">
-                        <div className="flex aspect-square w-24 items-center justify-center rounded-full bg-primary-50">
-                            <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-500">
-                                <ShoppingCart
-                                    size={32}
-                                    className="text-white"
-                                />
-                            </div>
-                        </div>
-                        <p className="text-3xl font-semibold text-base-black">
-                            Order{' '}
-                            <span className="text-primary-600">
-                                #{orderCode}
-                            </span>{' '}
-                            is Received and Awaiting Payment Confirmation
-                        </p>
-                        <ul className="list-inside list-decimal text-lg font-semibold text-grayscale-950">
-                            <li>
-                                Please transfer the total amount of [
-                                {
-                                    data?.result?.totalPrice?.fixed?.currency
-                                        ?.symbol
-                                }
-                                {data?.result?.totalPrice?.fixed?.value}] to the
-                                following bank account:
-                                <div
-                                    className="pl-5"
-                                    dangerouslySetInnerHTML={{
-                                        __html:
-                                            data?.result?.description?.html ||
-                                            '',
-                                    }}
-                                />
-                            </li>
+            <ContainerPrimary className="my-5 flex flex-col gap-6">
+                <Modal2
+                    component={
+                        showPaymentConformationForm ? (
+                            <BankPaymentConfirmation
+                                className="-mt-6"
+                                orderDate={result?.createdAt}
+                                handleClose={() => {}}
+                                orderCode={orderCode as string}
+                            />
+                        ) : (
+                            ShowBankTransferStructure
+                        )
+                    }
+                    open
+                    trigger=""
+                    modalName={''}
+                    className="h-fit max-h-[90%] max-w-fit"
+                />
+                <PageTitle title="Order Submit Successfully" />
 
-                            <li className="mt-5">
-                                Please include your order number (#{orderCode})
-                                as the payment reference to ensure we can match
-                                your payment to your order.
-                            </li>
-                        </ul>
-
-                        <hr className="w-full" />
-
-                        <p className="text-lg font-medium text-grayscale-700">
-                            <strong className="text-grayscale-950">
-                                Note:
-                            </strong>{' '}
-                            Bank transfers can take 1-3 business days to
-                            process. Your order will be processed once we
-                            receive confirmation of the payment.
-                        </p>
-
-                        <p className="text-lg font-medium text-grayscale-700">
-                            <strong className="text-grayscale-950">
-                                Notification:
-                            </strong>{' '}
-                            After you have made the transfer, please send us the
-                            transfer details and a copy of the transfer slip
-                            below to process your order.
-                        </p>
-                    </div>
-
-                    <div className="sticky top-10 hidden lg:block">
-                        <BankPaymentConfirmation
-                            orderCode={orderCode as string}
-                            handleClose={() => {}}
-                        />
-                    </div>
-
-                    <div className="flex justify-center lg:hidden">
-                        <Modal2
-                            modalName=""
-                            trigger={
-                                <Button
-                                    variant="default"
-                                    className="px-10 shadow-sm-light"
+                <section className="grid max-w-sm grid-cols-12 gap-2 overflow-hidden rounded-2xl border border-grayscale-300 p-2">
+                    <Image
+                        src={
+                            result?.items?.[0]?.product?.galleries[0]?.file
+                                ?.link
+                        }
+                        alt=""
+                        className="col-span-3 h-20 w-20 overflow-hidden rounded-2xl bg-grayscale-300"
+                    />
+                    <div className="col-span-9 flex w-full flex-col items-start justify-between">
+                        <div className="flex w-full flex-row items-center justify-between gap-2">
+                            <p className="max-w-40 truncate text-base text-grayscale-950 lg:text-xl">
+                                {result?.items?.[0]?.productInstance?.title}{' '}
+                                <Link
+                                    href={'/cart'}
+                                    className="text-primary-600 underline"
                                 >
-                                    Payment
-                                </Button>
-                            }
-                            component={
-                                <BankPaymentConfirmation
-                                    {...{
-                                        orderCode: orderCode as string,
-                                        maxHeightForm: '40vh',
-                                        handleClose: () => {},
-                                    }}
-                                />
-                            }
-                        />
+                                    {result?.items?.length > 1 &&
+                                        `+${result?.items.length - 1}More`}
+                                </Link>
+                            </p>
+                            <ShowPrice
+                                price={
+                                    result?.items?.[0]?.productInstance
+                                        ?.formattedPrice
+                                }
+                            />
+                        </div>
+                        <div className="flex flex-row flex-wrap gap-2">
+                            {result?.items?.[0]?.productInstance?.fieldsValue?.map(
+                                (field, index) =>
+                                    index > 3 ? null : (
+                                        <Fragment key={field?.id}>
+                                            {index > 0 && (
+                                                <div className="my-auto flex h-4 w-[1px] bg-grayscale-300" />
+                                            )}
+                                            <ShowFieldValue
+                                                key={field?.id}
+                                                className="text-xs"
+                                                fieldTitle={field?.field?.name}
+                                                fieldValue={field?.value}
+                                            />
+                                        </Fragment>
+                                    )
+                            )}
+                        </div>
                     </div>
-                </div>
+                </section>
+                <section className="flex w-full max-w-sm flex-col gap-4">
+                    <ShowFieldValue
+                        fieldTitle="Order Status:"
+                        fieldValue={
+                            <span className="rounded-2xl border border-success-500 bg-success-100 px-3 py-1 text-success-500">
+                                Successful
+                            </span>
+                        }
+                        className=""
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Payment Method:"
+                        fieldValue={result?.paymentMethod?.name}
+                        className=""
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Order Date:"
+                        fieldValue={
+                            result?.createdAt &&
+                            format(result?.createdAt, 'dd.MMM.yyyy')
+                        }
+                        className=""
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Order Number:"
+                        fieldValue={
+                            <Link
+                                href={`/${locale}/dashboard/order/current/details/${result?.orderCode}`}
+                            >
+                                {result?.orderCode}
+                            </Link>
+                        }
+                        className=""
+                    />
+                    <ShowFieldValue
+                        fieldTitle="Amount Payable:"
+                        fieldValue={
+                            <ShowPrice price={result?.cart?.invoice?.total} />
+                        }
+                        className=""
+                    />
+                </section>
             </ContainerPrimary>
         </AuthLayout>
     )

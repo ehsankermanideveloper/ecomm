@@ -146,6 +146,7 @@ export default function OrderDetails() {
                             modalName=""
                             component={(props) => (
                                 <BankPaymentConfirmation
+                                    orderDate={createdAt}
                                     {...props}
                                     orderCode={code as string}
                                 />
