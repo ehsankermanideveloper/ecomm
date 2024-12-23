@@ -29,7 +29,7 @@ export type PartialDataType =
               cityId?: string
               stateId?: string
               postalAddress?: string
-              additionalForAddress?:string
+              additionalForAddress?: string
               name?: string
               phone?: string
               location?: {
@@ -119,7 +119,7 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
             return null
         })
 
-    return response.json()
+    return response?.json()
 }
 
 export type GetDeliveryDate = {
@@ -335,7 +335,7 @@ export const useCartActions = () => {
         deleteItemFromCart,
         clearCartItems,
         mergeCartItems,
-        cart:cartData?.cart,
+        cart: cartData?.cart,
         isCartLoading,
         isCartError,
         updateCartItemQuantity,

@@ -42,8 +42,8 @@ import Modal2 from '@/components/modals/modal2'
 import BankPaymentModal from '../modal'
 
 type Props = {
-    orderDate: string
-    orderCode: string
+    orderDate: string|undefined
+    orderCode: string|undefined
     className?: string
     maxHeightForm?: string
     handleClose: () => void
@@ -216,6 +216,7 @@ export default function BankPaymentConfirmation({
                                                 selected={field.value}
                                                 onSelect={field.onChange}
                                                 disabled={(date) =>
+                                                    //@ts-ignore
                                                     date <= new Date(orderDate)
                                                 }
                                                 initialFocus

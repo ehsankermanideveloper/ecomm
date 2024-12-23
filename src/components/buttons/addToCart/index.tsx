@@ -18,8 +18,9 @@ export default function ButtonAddToCart({
     const { addToCart, cart } = useCartActions()
 
     const handleAddToCart = () => {
+        if (!productInstanceId) return
         addToCart.mutate({
-            productInstanceId: productInstanceId,
+            productInstanceId,
             qty: 1,
         })
     }

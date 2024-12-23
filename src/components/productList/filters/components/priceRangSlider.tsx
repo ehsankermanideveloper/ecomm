@@ -24,17 +24,17 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
 
     useEffect(() => {
         if (from !== price?.from || to !== price?.to) {
-            if (from < min) setPrice((lastData) => ({ ...lastData, from: min }))
-            else setPrice((lastData) => ({ ...lastData, from }))
-            if (to > max) setPrice((lastData) => ({ ...lastData, to: max }))
-            else setPrice((lastData) => ({ ...lastData, to }))
+            if (from&&from < min) setPrice((lastData) => ({ ...lastData, from: min }))
+            else setPrice((lastData) => ({ ...lastData, from: from ?? lastData.from }))
+            if (to&&to > max) setPrice((lastData) => ({ ...lastData, to: max }))
+            else setPrice((lastData) => ({ ...lastData, to: to ?? lastData.to }))
         }
     }, [from, to])
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(() => {
-            if (price?.from < min) onChange({ from: min, to })
-            if (price?.to > max) onChange({ from, to: max })
+            if (price?.from < min) onChange({ from: min, to: to ?? max })
+            if (price?.to > max) onChange({ from: from ?? min, to: max })
             if (
                 (price.from != min || price.to != max) &&
                 price?.from >= min &&

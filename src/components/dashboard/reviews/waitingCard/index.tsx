@@ -8,7 +8,7 @@ import React, { useState } from 'react'
 import Rating from '@/components/rating'
 
 export default function ReviewWaitingCard() {
-    const [rating, setRating] = useState<number | undefined>()
+    const [rating, setRating] = useState<number>(0)
 
     return (
         <div className="flex gap-5 rounded-3xl border border-grayscale-100 p-4">

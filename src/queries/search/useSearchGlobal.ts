@@ -3,8 +3,8 @@ import searchGlobal from './searchGlobal'
 
 type Props = {
     q?: string
-    size?: string
-    offset?: string
+    size?: number
+    offset?: number
 }
 export default function useSearchGlobal({ q, offset, size }: Props) {
     return useQuery({

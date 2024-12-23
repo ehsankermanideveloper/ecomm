@@ -24,7 +24,7 @@ export default function NotificationModal() {
     return (
         <div className="flex max-w-md flex-col gap-3 p-6">
             <p className="text-lg font-bold">{title}</p>
-            <div dangerouslySetInnerHTML={{ __html: content }} />
+            {content && <div dangerouslySetInnerHTML={{ __html: content }} />}
 
             {date && (
                 <p className="text-sm">

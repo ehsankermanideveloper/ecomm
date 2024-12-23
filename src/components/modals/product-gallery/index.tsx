@@ -8,7 +8,9 @@ import Image from '@/components/image'
 type ModalProductGalleryProps = {
     defaultIndex?: number
 }
-export default function ModalProductGallery({ defaultIndex = 0 }: ModalProductGalleryProps) {
+export default function ModalProductGallery({
+    defaultIndex = 0,
+}: ModalProductGalleryProps) {
     const { product } = useProductData()
 
     const galleries = product?.galleries
@@ -72,7 +74,7 @@ export default function ModalProductGallery({ defaultIndex = 0 }: ModalProductGa
                     id="productGallery"
                     className="mb-6 flex"
                     style={{
-                        width: galleries?.length * 112,
+                        width: galleries?.length ? galleries?.length : 0 * 112,
                     }}
                 />
             </div>

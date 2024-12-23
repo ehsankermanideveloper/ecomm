@@ -25,7 +25,7 @@ type Story = StoryObj<typeof meta>
 
 export const Component: Story = {
     args: {
-        galleries,
+        defaultIndex: 0,
     },
 
     parameters: {

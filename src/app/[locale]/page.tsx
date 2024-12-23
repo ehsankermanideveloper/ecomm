@@ -5,18 +5,20 @@ import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
 import Header from '@/components/headers/header'
 import SliderLanding from '@/components/sliders/landing'
+import { WidgetsResultType } from '@/queries/widgets/getWidgetsData'
+import { Response } from '@/queries/types'
 // import CarouselSomeProducts from '@/components/carousels/some-products'
 // import CarouselTrendingProducts from '@/components/carousels/trending-products'
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
-const getData = async (locale: string) =>
+const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
     await fetch(`${baseUrl}/market/widgets`, {
         headers: { 'Accept-Language': locale || 'en' },
         next: { revalidate: 600 },
     }).then((r) => r.json())
 
-export default async function IndexPage({ params: { locale } }) {
+export default async function IndexPage({ params: { locale = 'en' } }) {
     const data = await getData(locale)
 
     const widgets = data?.result || []
@@ -45,10 +47,8 @@ export default async function IndexPage({ params: { locale } }) {
             <CarouselCategories />
 
             {mostPopularProductsWidget && (
-                <CarouselProducts
-                    title={mostPopularProductsWidget?.title}
-                    data={mostPopularProductsWidget?.data}
-                />
+                //@ts-ignore
+                <CarouselProducts {...mostPopularProductsWidget} />
             )}
 
             {/* <CarouselSomeProducts /> */}
@@ -58,6 +58,7 @@ export default async function IndexPage({ params: { locale } }) {
             {mostViewedProductsWidget && (
                 <CarouselProducts
                     title={mostViewedProductsWidget?.title}
+                    //@ts-ignore
                     data={mostViewedProductsWidget?.data}
                     className="mt-0"
                 />
@@ -66,6 +67,7 @@ export default async function IndexPage({ params: { locale } }) {
             {mostSoldProductsWidget && (
                 <CarouselProducts
                     title={mostSoldProductsWidget?.title}
+                    //@ts-ignore
                     data={mostSoldProductsWidget?.data}
                 />
             )}

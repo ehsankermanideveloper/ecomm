@@ -10,7 +10,7 @@ interface SelectedShippingMethodProps {}
 const SelectedShippingMethod: FC<SelectedShippingMethodProps> = ({}) => {
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
-    const selectedShipmentMethod = cart?.availableShipmentMethods.filter(
+    const selectedShipmentMethod = cart?.availableShipmentMethods?.filter(
         (item) => item?.id === cart?.shipmentMethodId
     )?.[0]
 

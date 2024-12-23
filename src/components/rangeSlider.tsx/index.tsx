@@ -2,6 +2,7 @@
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import { useEffect, useRef, useState } from 'react'
+//@ts-ignore
 import Slider from 'react-range-slider-input'
 import 'react-range-slider-input/dist/style.css'
 
@@ -38,7 +39,6 @@ const RangeSlider: FC<RangeSliderProps> = ({
 
     useEffect(() => {
         setValue([from ?? min, to ?? max])
-       
     }, [from, to, min, max])
 
     useEffect(() => {

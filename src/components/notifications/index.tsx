@@ -48,7 +48,7 @@ export default function Notifications() {
                             onClick={() => setDataType('all')}
                             active={dataType}
                         />
-                        {menuData.map((item) => (
+                        {menuData?.map((item) => (
                             <NotificationMenu
                                 key={item.type}
                                 {...item}

@@ -113,7 +113,8 @@ export default function ContactUs() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                        {data?.popularInquiriesItem?.map((item, index) => (
+                        {//@ts-ignore
+                        data?.popularInquiriesItem?.map((item, index) => (
                             <div
                                 key={`info-card-${index}`}
                                 className="rounded-lg bg-grayscale-50 p-5"

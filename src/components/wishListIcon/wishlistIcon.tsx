@@ -14,7 +14,7 @@ const WishlistIcon: FC<indexProps> = ({ className, variant = 'Outline' }) => {
     const favoriteList = data?.result
     return (
         <div className={cn('relative', className)}>
-            {favoriteList?.length > 0 && (
+            {favoriteList?.length && favoriteList?.length > 0 && (
                 <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
                     {favoriteList?.length ?? 0}
                 </div>

@@ -2,8 +2,8 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { useMemo, useCallback } from 'react'
 
 interface AttributeProps {
-    f?: string
-    v?: string
+    f: string
+    v: string
 }
 
 type PriceProps = {

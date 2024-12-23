@@ -12,7 +12,7 @@ import {
 import { getCartData } from '../cart/cartSlice'
 
 interface AuthState {
-    user: InitUserResult
+    user: InitUserResult|null
     accessToken: string | null
     refreshToken: string | null
     status: 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -69,6 +69,7 @@ export const logout = createAsyncThunk(
     'auth/logout',
     async (_, { dispatch }) => {
         const { refreshToken } = await getSession()
+        if(!refreshToken) return
         await logoutUser({ refreshToken })
         await clearSession()
         dispatch(clearAuth())
@@ -178,12 +179,16 @@ const authSlice = createSlice({
                 (
                     state,
                     action: PayloadAction<{
-                        accessToken: string
-                        refreshToken: string
+                        accessToken?: string
+                        refreshToken?: string
                     }>
                 ) => {
-                    state.accessToken = action.payload.accessToken
-                    state.refreshToken = action.payload.refreshToken
+                    if (action.payload.accessToken) {
+                        state.accessToken = action.payload.accessToken
+                    }
+                    if (action.payload.refreshToken) {
+                        state.refreshToken = action.payload.refreshToken
+                    }
                 }
             )
     },

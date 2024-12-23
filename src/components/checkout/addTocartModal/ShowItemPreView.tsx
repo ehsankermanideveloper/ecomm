@@ -15,7 +15,7 @@ import { useTranslations } from 'next-intl'
 interface ShowItemPreViewProps {
     className?: string
     useActions?: typeof useCartActions
-    items: CartItem[]
+    items: CartItem[]|undefined
 }
 
 const ShowItemPreView: FC<ShowItemPreViewProps> = ({

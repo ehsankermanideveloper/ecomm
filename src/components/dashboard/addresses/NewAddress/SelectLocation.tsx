@@ -31,7 +31,7 @@ const heratLocation = {
 }
 
 const SelectLocation: FC<SelectLocationProps> = ({
-    onSelectLocation,
+    onSelectLocation = () => {},
     location: defaultLocation,
     isNew,
 }) => {
@@ -50,7 +50,12 @@ const SelectLocation: FC<SelectLocationProps> = ({
     }, [getAddressWithLocation?.isPending])
 
     useEffect(() => {
-        if (onSelectLocation && getAddressWithLocation?.isSuccess && location)
+        if (
+            onSelectLocation &&
+            getAddressWithLocation?.isSuccess &&
+            location &&
+            getAddressWithLocation?.data?.result
+        )
             onSelectLocation({
                 location,
                 address: getAddressWithLocation?.data?.result,

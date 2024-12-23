@@ -1,7 +1,7 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { Product } from '@/components/productList'
-import { useInfiniteQuery ,keepPreviousData} from '@tanstack/react-query'
+import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Price, Response } from '../types'
 
@@ -49,8 +49,6 @@ type PriceRangeType = {
     min: number
 }
 
-
-
 export type ResultPLP = {
     category: CategoryType
     filters: {
@@ -63,7 +61,13 @@ export type ResultPLP = {
     sortOptions: { id: number }[]
 }
 
-export const useGetProductList = ({ query, slug }) => {
+export const useGetProductList = ({
+    query,
+    slug,
+}: {
+    query?: string
+    slug?: string
+}) => {
     const data = useInfiniteQuery({
         queryKey: ['productList', query, slug],
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
@@ -75,10 +79,14 @@ export const useGetProductList = ({ query, slug }) => {
 
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
-            firstPage?.pagination?.currentPage - 1,
+            firstPage?.pagination?.currentPage || 1 - 1,
         getNextPageParam: (lastPage) =>
-            lastPage ? lastPage?.pagination?.currentPage + 1 : null,
-        placeholderData:keepPreviousData
+            lastPage &&
+            lastPage.pagination &&
+            lastPage.pagination.currentPage !== undefined
+                ? lastPage.pagination.currentPage + 1
+                : null,
+        placeholderData: keepPreviousData,
     })
 
     return data

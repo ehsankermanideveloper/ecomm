@@ -37,6 +37,7 @@ describe('OrderSummary', () => {
             },
         })
         ;(selectCart as jest.Mock).mockReturnValue({
+            //@ts-ignore
             cart: store.getState()?.cart,
         })
     })

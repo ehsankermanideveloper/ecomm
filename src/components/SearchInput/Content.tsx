@@ -1,10 +1,10 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 import { useParams, useSearchParams } from 'next/navigation'
 import { FormEvent, useEffect, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useTranslations } from 'next-intl'
 
 const Icon = () => (
     <svg
@@ -33,7 +33,7 @@ interface ContentProps {
 
 const Content: FC<ContentProps> = ({
     openSuggestions,
-    setOpenSuggestions,
+    setOpenSuggestions = () => {},
     setSelectTrendingSearch,
     setSelectRecentSearch,
     className,

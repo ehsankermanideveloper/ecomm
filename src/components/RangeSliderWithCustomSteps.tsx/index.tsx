@@ -2,6 +2,7 @@
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import { Fragment, useEffect, useRef, useState } from 'react'
+// @ts-ignore
 import Slider from 'react-range-slider-input'
 import 'react-range-slider-input/dist/style.css'
 

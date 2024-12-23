@@ -12,7 +12,7 @@ import useLocale from '@/hooks/useLocale'
 
 export default function TextSwiper() {
     const { locale } = useLocale()
-    const [data, setData] = useState([])
+    const [data, setData] = useState<string[]>([])
 
     useEffect(() => {
         switch (locale?.localeCode) {

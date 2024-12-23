@@ -5,7 +5,7 @@ import React from 'react'
 type Props = {
     discount: number
     className?: string
-    formattedPrice: FormattedPrice
+    formattedPrice?: FormattedPrice
 }
 
 export default function PriceOffer({

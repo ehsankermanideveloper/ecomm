@@ -8,6 +8,7 @@ import { logout } from '@/redux/auth/authSlice'
 import { useQueryClient } from '@tanstack/react-query'
 import useLocale from '@/hooks/useLocale'
 import { useTranslations } from 'next-intl'
+import { Menu } from '../type'
 
 type Props = { userData: any }
 
@@ -19,7 +20,7 @@ export default function SidebarMenu({ userData }: Props) {
     const queryClient = useQueryClient()
     const { locale } = useLocale()
 
-    const [menu, setMenu] = useState([])
+    const [menu, setMenu] = useState<Menu[]>([])
 
     useEffect(() => {
         switch (locale?.localeCode) {
@@ -40,6 +41,7 @@ export default function SidebarMenu({ userData }: Props) {
             {menu?.map(({ icon, name, link }) => (
                 <li key={`${name + link}`}>
                     <Link
+                        //@ts-ignore
                         href={link ?? ''}
                         className={`group flex items-center gap-1 px-4 lg:rounded-xl lg:py-3 ${pathname === link ? 'bg-[#417FE6] text-white' : 'bg-white text-[#3d3d3d]'} hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white ${link === '/dashboard' ? 'hidden lg:flex' : ''}`}
                     >

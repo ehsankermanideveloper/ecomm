@@ -14,8 +14,8 @@ type Result = {
 }
 
 type Data = {
-    success: boolean
-    result: Result
+    success?: boolean
+    result?: Result
 }
 
 export default function useReviewRating(productInstanceSlug?: string): Data {

@@ -57,7 +57,7 @@ export default function AllReviews() {
                     )}
             </div>
 
-            {data?.result?.length > 4 && (
+            {data?.result?.length && data?.result?.length > 4 && (
                 <ButtonShowMoreLess
                     setter={setMore}
                     lessCount={4}

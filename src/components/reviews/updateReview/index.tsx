@@ -21,7 +21,7 @@ export default function UpdateReview({
     const router = useRouter()
     const [positivePoints, setPositivePoints] = useState<string[]>([])
     const [negativePoints, setNegativePoints] = useState<string[]>([])
-    const [filesID, setFilesID] = useState<FileType[]>(undefined)
+    const [filesID, setFilesID] = useState<FileType[] | undefined>(undefined)
     const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
     const [title, setTitle] = useState<string>('')
     const [content, setContent] = useState<string>('')
@@ -37,11 +37,11 @@ export default function UpdateReview({
         if (review?.id) {
             getReviewFetch(review?.id).then((res) => {
                 if (res?.success) {
-                    setPositivePoints(res?.result?.positivePoints)
-                    setNegativePoints(res?.result?.negativePoints)
-                    setIsAnonymous(res?.result?.isVerifiedPurchase)
-                    setTitle(res?.result?.title)
-                    setContent(res?.result?.content)
+                    setPositivePoints(res?.result?.positivePoints || [])
+                    setNegativePoints(res?.result?.negativePoints || [])
+                    setIsAnonymous(res?.result?.isVerifiedPurchase || false)
+                    setTitle(res?.result?.title || '')
+                    setContent(res?.result?.content || '')
                     setRating(Number(res?.result?.rating))
                 }
             })
@@ -61,33 +61,34 @@ export default function UpdateReview({
         }
 
         setError('')
-
-        mutateAsync(
-            {
-                reviewId: review?.id,
-                content,
-                isAnonymous,
-                negativePoints,
-                positivePoints,
-                rating,
-                title,
-            },
-            {
-                onSuccess: async (res) => {
-                    if (res.success) {
-                        await queryClient.refetchQueries({
-                            queryKey: ['user-reviews'],
-                        })
-
-                        await toast.success(res?.snackbar?.message)
-                        handleClose()
-                    } else toast.error(res?.snackbar?.message)
+        if (review?.id) {
+            mutateAsync(
+                {
+                    reviewId: review?.id,
+                    content,
+                    isAnonymous,
+                    negativePoints,
+                    positivePoints,
+                    rating,
+                    title,
                 },
-                onError: (err) => {
-                    toast.error(t('message-wrong'))
-                },
-            }
-        )
+                {
+                    onSuccess: async (res) => {
+                        if (res.success) {
+                            await queryClient.refetchQueries({
+                                queryKey: ['user-reviews'],
+                            })
+
+                            await toast.success(res?.snackbar?.message)
+                            handleClose()
+                        } else toast.error(res?.snackbar?.message)
+                    },
+                    onError: (err) => {
+                        toast.error(t('message-wrong'))
+                    },
+                }
+            )
+        }
     }
 
     return (
@@ -105,7 +106,10 @@ export default function UpdateReview({
                             alt=""
                             width={100}
                             height={100}
-                            src={review?.product?.galleries?.[0]?.file?.link}
+                            src={
+                                review?.product?.galleries?.[0]?.file?.link ||
+                                ''
+                            }
                             className="w-full"
                         />
                     </div>

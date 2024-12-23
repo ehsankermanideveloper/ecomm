@@ -13,15 +13,17 @@ export const CreateNewGestCart = async (): Promise<GetResponseCart> => {
 
 export const getCartId = async (): Promise<string> => {
     const cartId = await Cookies.get('cartId')
-   
+
     if (cartId) return cartId
     const newCart = await CreateNewGestCart()
-    await addCartIdToCookies({ cartId: newCart?.result?.id })
-    return newCart?.result?.id
+    if (newCart?.result?.id) {
+        await addCartIdToCookies({ cartId: newCart?.result?.id })
+        return newCart?.result?.id
+    }
+    return ''
 }
 
 export const newCartId = async (): Promise<string> => {
-  
     await clearCartIdFromCookies()
     const cartId = await getCartId()
     return cartId
@@ -31,12 +33,13 @@ export const addCartIdToCookies = async ({ cartId }: { cartId: string }) => {
     await Cookies.set('cartId', cartId, { expires: 10, path: '/' })
 }
 
-export const getCartIdFromCookies = async (): Promise<string> => {
+export const getCartIdFromCookies = async (): Promise<string | undefined> => {
     const cartId = await Cookies.get('cartId')
+
     return cartId
 }
 
-export const clearCartIdFromCookies = async (): Promise<null> => {
+export const clearCartIdFromCookies = async (): Promise<undefined> => {
     await Cookies.remove('cartId')
     return
 }

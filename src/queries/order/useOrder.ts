@@ -25,10 +25,13 @@ export enum OrdersTypeEnum {
 export default function useOrder(type: OrdersTypeEnum): Orders {
     const orders = useQuery({
         queryKey: [type],
+        //@ts-ignore
         queryFn: async () => await getOrdersByStatusApi(OrdersTypeEnum[type]),
     })
 
-    const [pagination, setPagination] = useState<Pagination | null>(null)
+    const [pagination, setPagination] = useState<Pagination | undefined>(
+        undefined
+    )
 
     return {
         result: orders?.data?.result,

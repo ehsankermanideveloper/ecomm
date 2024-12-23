@@ -11,13 +11,13 @@ export default function useReviews({ productInstanceSlug }: Props) {
     // get all reviews
     const getAll = useQuery({
         queryKey: ['reviews', productInstanceSlug],
-        queryFn: async () => await getAllReviews(productInstanceSlug),
+        queryFn: async () => await getAllReviews(productInstanceSlug||''),
     })
 
     // get rating review
     const getRatings = useQuery({
         queryKey: ['rating review', productInstanceSlug],
-        queryFn: async () => await getRatingReviews(productInstanceSlug),
+        queryFn: async () => await getRatingReviews(productInstanceSlug||""),
     })
 
     // add a review

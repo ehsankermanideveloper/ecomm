@@ -18,5 +18,5 @@ export type SuggestionsProps = {
     setSelectRecentSearch: (value: string) => void
     setSelectTrendingSearch: (value: string) => void
     searchKey: string
-    setOpenSuggestions: Dispatch<SetStateAction<boolean>>
+    setOpenSuggestions: (value: boolean) => void
 }

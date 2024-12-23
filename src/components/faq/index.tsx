@@ -33,7 +33,9 @@ export default function FAQ() {
                             collapsible
                             defaultValue="item-0"
                         >
-                            {data?.faq?.map((item, index) => (
+                            {
+                            //@ts-ignore
+                            data?.faq?.map((item, index) => (
                                 <AccordionItem
                                     value={`item-${index}`}
                                     className="mb-4 rounded-2xl bg-white px-5"
