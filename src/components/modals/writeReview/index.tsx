@@ -67,7 +67,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
         }
 
         setError('')
-        if (filesID?.length && filesID?.length > 5 && productInstanceId)
+        if (filesID?.length > 5 && productInstanceId)
             addReviewMutation.mutate({
                 title,
                 content,

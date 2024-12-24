@@ -147,9 +147,8 @@ reference to ensure we can match your payment to your order.`}
                                     href={'/cart'}
                                     className="text-primary-600 underline"
                                 >
-                                    {result?.items?.length &&
-                                        result?.items?.length > 1 &&
-                                        `+${result?.items.length - 1}More`}
+                                    {(result?.items?.length ?? 0) > 1 &&
+                                        `+${(result?.items?.length ?? 0) - 1}More`}
                                 </Link>
                             </p>
                             <ShowPrice

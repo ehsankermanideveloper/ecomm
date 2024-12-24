@@ -1,9 +1,12 @@
 'use client'
+import useDir from '@/hooks/useDir'
 import { useRouter } from '@/navigation'
-import { Heart } from 'iconsax-react'
+import useFavorites from '@/queries/wishlists/useFavorites'
 import Cookies from 'js-cookie'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { Fragment, type FC } from 'react'
+import { Fragment } from 'react'
+import ShowPrice from '../showPrice'
 import { Button } from '../ui/button'
 import {
     NavigationMenu,
@@ -12,11 +15,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
-import useFavorites from '@/queries/wishlists/useFavorites'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
-import { useTranslations } from 'next-intl'
-import useDir from '@/hooks/useDir'
-import ShowPrice from '../showPrice'
 
 const WishlistHeader = () => {
     const { data, isSuccess } = useFavorites()
@@ -44,14 +43,14 @@ const WishlistHeader = () => {
                             {favorites('title')}
                         </NavigationMenuTrigger>
 
-                        <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
-                            <div className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
-                                <div className="sticky top-0 z-10 w-full bg-white p-4 py-6 text-xl font-bold text-[#070707] shadow">
-                                    {favorites('title')} (
-                                    {favoriteList?.length ?? 0})
-                                </div>
-                                {favoriteList?.length &&
-                                    favoriteList?.length > 0 && (
+                        {(favoriteList?.length ?? 0) > 0 && (
+                            <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
+                                <div className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
+                                    <div className="sticky top-0 z-10 w-full bg-white p-4 py-6 text-xl font-bold text-[#070707] shadow">
+                                        {favorites('title')} (
+                                        {favoriteList?.length ?? 0})
+                                    </div>
+                                    {(favoriteList?.length ?? 0) > 0 && (
                                         <>
                                             <div className="max-h-[20rem] w-full overflow-y-auto">
                                                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
@@ -80,9 +79,9 @@ const WishlistHeader = () => {
                                                                             className="h-24 w-24"
                                                                             src={
                                                                                 product
-                                                                                    .galleries[0]
-                                                                                    .file
-                                                                                    .link
+                                                                                    ?.galleries[0]
+                                                                                    ?.file
+                                                                                    ?.link
                                                                             }
                                                                             alt=""
                                                                             width={
@@ -174,8 +173,9 @@ const WishlistHeader = () => {
                                             </div>
                                         </>
                                     )}
-                            </div>
-                        </NavigationMenuContent>
+                                </div>
+                            </NavigationMenuContent>
+                        )}
                     </NavigationMenuItem>
                 </NavigationMenuList>
             </NavigationMenu>

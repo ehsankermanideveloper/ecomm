@@ -264,7 +264,7 @@ export default function ProductPageMobile() {
             </ContainerPrimary>
 
             {/* comments */}
-            {reviewsData?.result?.length && reviewsData?.result?.length > 0 && (
+            {(reviewsData?.result?.length ?? 0) > 0 && (
                 <ContainerPrimary className="mt-10">
                     <div className="flex items-center justify-between">
                         <p className="text-lg font-bold">

@@ -84,20 +84,19 @@ export default function ProductPage({}: Props) {
                 <ContainerProduct className="mt-10">
                     <CustomerRatings productInstanceId={productInstanceId} />
 
-                    {reviewsData?.result?.length &&
-                        reviewsData?.result?.length > 0 && (
-                            <>
-                                <hr className="mt-10 hidden border-t-2 lg:block" />
+                    {(reviewsData?.result?.length ?? 0) > 0 && (
+                        <>
+                            <hr className="mt-10 hidden border-t-2 lg:block" />
 
-                                <div className="flex flex-col gap-10">
-                                    {false && <CarouselProductCustomerImages />}
+                            <div className="flex flex-col gap-10">
+                                {false && <CarouselProductCustomerImages />}
 
-                                    {false && <CompareReviews />}
+                                {false && <CompareReviews />}
 
-                                    <AllReviews />
-                                </div>
-                            </>
-                        )}
+                                <AllReviews />
+                            </div>
+                        </>
+                    )}
                 </ContainerProduct>
 
                 <div className="relative hidden flex-1 px-5 lg:block">
