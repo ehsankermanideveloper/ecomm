@@ -66,7 +66,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             <InputWithActionButton
                 autoFocus
                 placeholder={t('title-placeholder')}
-                value={title ?? null}
+                value={title}
                 type="text"
                 label={t('title')}
                 {...register('title', {

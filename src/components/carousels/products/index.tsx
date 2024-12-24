@@ -6,7 +6,10 @@ import Carousel from '@/components/carousels/carousel'
 import CardProduct from '@/components/cards/product'
 import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
-import { ProductTypeOnWidget } from '@/queries/widgets/getWidgetsData'
+import {
+    MainCategory,
+    ProductTypeOnWidget,
+} from '@/queries/widgets/getWidgetsData'
 
 type Props = {
     title: string

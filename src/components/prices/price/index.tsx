@@ -6,7 +6,7 @@ import ShowPrice from '@/components/showPrice'
 import { FormattedPrice } from '@/queries/types'
 
 type Props = {
-    formattedPrice: FormattedPrice
+    formattedPrice: FormattedPrice|undefined
     discount?: number
     className?: string
 }

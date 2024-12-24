@@ -20,7 +20,7 @@ export type NotificationIDResultType = {
 };
 
 type NotificationIDProps = {
-    id: string;
+    id?: string|null;
 };
 
 export default function useNotificationId({ id }: NotificationIDProps) {

@@ -138,27 +138,30 @@ export default function FeatureCompareProducts() {
                                                 className={`mt-auto flex w-full flex-col overflow-hidden border-b-2 border-t-2 ${index == 3 ? 'rounded-e-2xl border-e-2' : ''} `}
                                                 style={{ height }}
                                             >
-                                                {item.compare.map((i, j) =>
-                                                    Array.isArray(i) ? (
-                                                        <div
-                                                            key={`product-compare-feature-${j}`}
-                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
-                                                        >
-                                                            {i.map((k) => (
-                                                                <p key={k}>
-                                                                    {k}
-                                                                </p>
-                                                            ))}
-                                                        </div>
-                                                    ) : (
-                                                        <div
-                                                            key={`product-compare-feature-${j}`}
-                                                            className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
-                                                        >
-                                                            {i}
-                                                        </div>
+                                                {
+                                                    //@ts-ignore
+                                                    item.compare.map((i, j) =>
+                                                        Array.isArray(i) ? (
+                                                            <div
+                                                                key={`product-compare-feature-${j}`}
+                                                                className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
+                                                            >
+                                                                {i.map((k) => (
+                                                                    <p key={k}>
+                                                                        {k}
+                                                                    </p>
+                                                                ))}
+                                                            </div>
+                                                        ) : (
+                                                            <div
+                                                                key={`product-compare-feature-${j}`}
+                                                                className={`flex h-[4.5rem] flex-col justify-center px-3 text-sm font-medium text-black ${j % 2 != 0 ? 'bg-bg-2' : ''}`}
+                                                            >
+                                                                {i}
+                                                            </div>
+                                                        )
                                                     )
-                                                )}
+                                                }
                                             </div>
                                         </div>
                                     </SwiperSlide>

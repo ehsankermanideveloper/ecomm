@@ -32,7 +32,7 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
     })
 
     const handleDelete = useCallback(() => {
-        mutateAsync(review?.id, {
+        mutateAsync(review?.id||'', {
             onSuccess(data, variables, context) {
                 if (data?.success) {
                     queryClient

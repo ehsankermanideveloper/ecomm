@@ -43,7 +43,6 @@ export interface ProductsListProps {
     search?: string
 }
 
-
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     const { query, clearPriceFilter, clearAllBrandFilter, clearAllFilters } =
         useFilterQuery()
@@ -56,7 +55,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
         slug,
     })
 
-    const [filters, setFilters] = useState<ResultPLP['filters']>(null)
+    const [filters, setFilters] = useState<ResultPLP['filters'] | null>(null)
 
     useEffect(() => {
         refetch()

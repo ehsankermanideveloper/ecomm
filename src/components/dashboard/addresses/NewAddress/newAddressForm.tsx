@@ -104,12 +104,18 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     useEffect(() => {
         if (postalAddress) {
             setValue('postalAddress', postalAddress?.address?.address)
-            setValue('countryId', postalAddress?.address?.location?.country?.id)
-            setValue('stateId', postalAddress?.address?.location?.state?.id)
-            setValue('cityId', postalAddress?.address?.location?.city?.id)
+            setValue(
+                'countryId',
+                postalAddress?.address?.location?.country?.id || ''
+            )
+            setValue(
+                'stateId',
+                postalAddress?.address?.location?.state?.id || ''
+            )
+            setValue('cityId', postalAddress?.address?.location?.city?.id || '')
             setValue(
                 'postalCode',
-                postalAddress?.address?.location?.city?.zipCode
+                postalAddress?.address?.location?.city?.zipCode || ''
             )
         }
         if (location) setValue('location', location)
@@ -134,9 +140,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="grid grid-cols-12 gap-4 -mt-5"
+            className="-mt-5 grid grid-cols-12 gap-4"
         >
-            <div className='col-span-12'>
+            <div className="col-span-12">
                 <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
                     <div className="flex aspect-square w-10 items-center justify-center rounded-full bg-primary-100">
                         <LocationIcon size={20} className="text-primary-600" />

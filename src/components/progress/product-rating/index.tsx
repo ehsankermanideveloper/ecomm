@@ -19,7 +19,7 @@ export default function ProgressbarProductRating({
     return (
         <div className={cn('flex flex-col items-start gap-2', className)}>
             {data?.success &&
-                data?.result.ratings.map(({ rate, percent }, index) => (
+                data?.result?.ratings?.map(({ rate, percent }, index) => (
                     <ProgressBar
                         key={`percent-${index}`}
                         title={`${rate} ${t('star')}`}

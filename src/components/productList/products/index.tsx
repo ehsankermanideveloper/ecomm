@@ -14,7 +14,7 @@ import ProductListTitle from './ProductListTitle'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
-    items: Response<ResultPLP>[]
+    items: Response<ResultPLP>[] | undefined
     description: string
     title: string
     className?: string
@@ -83,16 +83,18 @@ const Products: FC<ProductsProps> = ({
                     )
                 })}
             </div>
-            {size && items?.length * Number(size) < productCount && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={fetchNextPage}
-                >
-                    load More...
-                </Button>
-            )}
+            {size &&
+                items?.length &&
+                items?.length * Number(size) < productCount && (
+                    <Button
+                        variant="ghost"
+                        className="mx-auto"
+                        ref={ref}
+                        onClick={fetchNextPage}
+                    >
+                        load More...
+                    </Button>
+                )}
         </div>
     )
 }

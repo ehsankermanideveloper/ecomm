@@ -10,7 +10,7 @@ import { Brand, PriceRange } from './types'
 import { ResultPLP } from '@/queries/productList/getProductList'
 
 interface FilterSidebarProps {
-    filters?: ResultPLP['filters']
+    filters?: ResultPLP['filters']|null
     priceRange?: PriceRange
     brands?: Brand[]
     className?: string
@@ -77,7 +77,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     <CollapsibleLayoutItem
                         name="Brand"
                         open={
-                            brands?.length > 0 ||
+                            (brands?.length && brands?.length > 0) ||
                             selectedFilters?.brands?.length > 0
                         }
                     >

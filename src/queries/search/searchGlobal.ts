@@ -4,8 +4,12 @@ import { SearchGlobalResultType } from './type'
 
 export default async ({
     q,
-    offset,
-    size,
+    offset = 0,
+    size = 100,
+}: {
+    q?: string
+    offset?: number
+    size?: number
 }): Promise<Response<SearchGlobalResultType>> => {
     return fetchWithAuth(
         `/search/global?offset=${offset ?? 0}&size=${size ?? 20}&${q}`,

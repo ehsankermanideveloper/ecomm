@@ -24,6 +24,7 @@ it("renders", () => {
     render(
         <NextIntlClientProvider
             locale={defaultLocale}
+            //@ts-ignore
             messages={pick(messages, ["Navigation", "LocaleSwitcher"])}
         >
             <Navigation />

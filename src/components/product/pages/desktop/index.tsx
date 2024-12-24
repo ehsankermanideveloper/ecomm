@@ -84,7 +84,7 @@ export default function ProductPage({}: Props) {
                 <ContainerProduct className="mt-10">
                     <CustomerRatings productInstanceId={productInstanceId} />
 
-                    {reviewsData?.result?.length > 0 && (
+                    {(reviewsData?.result?.length ?? 0) > 0 && (
                         <>
                             <hr className="mt-10 hidden border-t-2 lg:block" />
 

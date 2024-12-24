@@ -125,7 +125,8 @@ export default function AboutUs() {
                     </div>
 
                     <div className="grid gap-6 lg:grid-cols-4">
-                        {data?.weOffer?.items?.map((item, index) => (
+                        {//@ts-ignore
+                        data?.weOffer?.items?.map((item, index) => (
                             <div
                                 key={`offer-item-${index}`}
                                 className="flex flex-col gap-4 rounded-2xl bg-primary-600 p-5 font-medium text-white"
@@ -153,7 +154,8 @@ export default function AboutUs() {
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-4">
-                        {data?.ourValues?.items?.map((item, index) => (
+                        {//@ts-ignore
+                        data?.ourValues?.items?.map((item, index) => (
                             <div
                                 key={`info-item-${index}`}
                                 className="flex flex-col gap-4 p-5 font-medium"

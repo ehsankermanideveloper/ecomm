@@ -10,7 +10,7 @@ import {
 import type { FC } from 'react'
 
 interface ShowTicketRefProps {
-    ticket: Ticket
+    ticket?: Ticket
     className: string
 }
 

@@ -55,11 +55,11 @@ export default function SliderProduct() {
                             )
                     )}
 
-                    {galleries?.length > previewCountImage && (
+                    {(galleries?.length ?? 0) > previewCountImage && (
                         <Modal2
                             trigger={
                                 <button className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white">
-                                    +{galleries?.length - 4}
+                                    +{(galleries?.length ?? 0) - 4}
                                 </button>
                             }
                             component={<ModalProductGallery defaultIndex={3} />}

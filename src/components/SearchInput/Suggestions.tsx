@@ -47,7 +47,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                     </ul>
                 </section>
 
-                {searchData?.result?.histories?.length > 0 && (
+                {(searchData?.result?.histories?.length ?? 0) > 0 && (
                     <section className="flex flex-col gap-3">
                         <span className="ps-2 text-base font-bold text-black">
                             {t('recent')}

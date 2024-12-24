@@ -84,7 +84,7 @@ export default function page() {
 reference to ensure we can match your payment to your order.`}
                 </div>
                 <div className="h-[1px] w-full bg-grayscale-300" />
-                <div className="inline text-lg leading-6 text-grayscale-300">
+                <div className="inline text-lg leading-6 text-grayscale-700">
                     <strong className="text-grayscale-950">Attention:</strong>{' '}
                     After you have made the transfer, please send us the
                     transfer details and a copy of the transfer slip through the
@@ -133,8 +133,8 @@ reference to ensure we can match your payment to your order.`}
                 <section className="grid max-w-sm grid-cols-12 gap-2 overflow-hidden rounded-2xl border border-grayscale-300 p-2">
                     <Image
                         src={
-                            result?.items?.[0]?.product?.galleries[0]?.file
-                                ?.link
+                            result?.items?.[0]?.product?.galleries?.[0]?.file
+                                ?.link ?? ''
                         }
                         alt=""
                         className="col-span-3 h-20 w-20 overflow-hidden rounded-2xl bg-grayscale-300"
@@ -147,8 +147,8 @@ reference to ensure we can match your payment to your order.`}
                                     href={'/cart'}
                                     className="text-primary-600 underline"
                                 >
-                                    {result?.items?.length > 1 &&
-                                        `+${result?.items.length - 1}More`}
+                                    {(result?.items?.length ?? 0) > 1 &&
+                                        `+${(result?.items?.length ?? 0) - 1}More`}
                                 </Link>
                             </p>
                             <ShowPrice

@@ -21,7 +21,7 @@ import SelectPayment from './components/selectPayment'
 
 interface PaymentPageProps {
     className?: string
-    cart: CartData
+    cart: CartData|null
 }
 
 const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {

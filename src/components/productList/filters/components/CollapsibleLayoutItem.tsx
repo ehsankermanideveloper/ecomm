@@ -16,7 +16,7 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
     children = '',
     open: openState,
 }) => {
-    const [open, setOpen] = useState<boolean>(openState)
+    const [open, setOpen] = useState<boolean>(openState || false)
 
     const handelClick = () => setOpen(!open)
     return (

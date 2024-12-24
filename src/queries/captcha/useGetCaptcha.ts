@@ -1,4 +1,3 @@
-
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 import { useEffect, useState } from 'react'
@@ -17,16 +16,18 @@ export default function useGetCaptcha(uid: string) {
                         captchaKey: uid,
                     }),
                 })
-                const reader = response.body.getReader()
+                const reader = response?.body?.getReader()
                 const decoder = new TextDecoder()
                 let result = ''
 
                 while (true) {
-                    const { done, value } = await reader.read()
+                    const response = await reader?.read().then((data) => data)
 
-                    if (done) break
-                    result += decoder.decode(value)
-                    setData((prevData) => prevData + decoder.decode(value))
+                    if (response?.done) break
+                    result += decoder.decode(response?.value)
+                    setData(
+                        (prevData) => prevData + decoder.decode(response?.value)
+                    )
                 }
             } catch (error) {
                 console.error('Error reading stream', error)

@@ -4,7 +4,7 @@ import Star from '@/components/icons/star'
 import { useTranslations } from 'next-intl'
 
 type Props = {
-    rate: number
+    rate?: number
     number?: number
     className?: string
     sizeStar?: string | number

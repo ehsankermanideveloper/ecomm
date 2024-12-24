@@ -8,7 +8,7 @@ export type CountriesResultType = {
 }
 
 export default async function getCountryFetch(
-    orderCode: string
+    orderCode: string | undefined
 ): Promise<Response<CountriesResultType[]>> {
     return await fetchWithAuth(`/orders/available-banks/${orderCode}`).then(
         (r) => r.json()

@@ -86,12 +86,14 @@ export default function ModalOrderReturn({ id }: { id: string }) {
                             height={200}
                             alt=""
                             className="h-10 w-10 rounded-lg"
-                            src={item?.product?.galleries?.[0]?.file?.link}
+                            src={
+                                item?.product?.galleries?.[0]?.file?.link || ''
+                            }
                         />
 
                         <div className="flex flex-col">
                             <p className="text-sm font-semibold text-black">
-                                {item.productInstance.title}
+                                {item.productInstance?.title}
                             </p>
                         </div>
                     </div>

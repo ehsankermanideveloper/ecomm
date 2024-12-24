@@ -1,10 +1,14 @@
 'use client'
-
-import { Link } from '@/navigation'
 import clsx from 'clsx'
+import Link from 'next/link'
 import { useSelectedLayoutSegment } from 'next/navigation'
+import { AnchorHTMLAttributes } from 'react'
 
-export default function NavigationLink({ href, ...rest }) {
+interface NavigationLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+    href: string
+}
+
+export default function NavigationLink({ href, ...rest }: NavigationLinkProps) {
     const selectedLayoutSegment = useSelectedLayoutSegment()
     const pathname = selectedLayoutSegment ? `/${selectedLayoutSegment}` : '/'
     const isActive = pathname === href

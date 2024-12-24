@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useTicketId } from '../lib/useTicketId'
+import { FileType } from '@/components/form/uploadImage/type'
 
 interface UploadFileComponentProps {
     handleClose?: () => void
@@ -22,7 +23,7 @@ const UploadFileComponent: FC<UploadFileComponentProps> = ({
     handleClose,
 }) => {
     const t = useTranslations()
-    const [fileIds, setFileIds] = useState<{ id: string; link: string }[]>()
+    const [fileIds, setFileIds] = useState<FileType[]>([])
     const { register, reset, handleSubmit } =
         useForm<CreateMessageRequestType>()
     const { ticketId } = useTicketId()

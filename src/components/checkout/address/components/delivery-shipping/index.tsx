@@ -17,7 +17,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     const { partialAddInfo } = useCartActions()
 
     const { cart } = useCartActions()
-    const disabled = cart.address ? false : true
+    const disabled = cart?.address ? false : true
     const selected = cart?.shipmentMethodId ?? ''
 
     const handleSelect = (shipmentMethodId: string) => {

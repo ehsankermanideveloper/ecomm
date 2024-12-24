@@ -28,9 +28,10 @@ export default function useProductSearch(q: string) {
         },
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
-            firstPage?.pagination?.currentPage - 1,
+        
+            (firstPage?.pagination?.currentPage ?? 1) - 1,
         getNextPageParam: (lastPage) =>
-            lastPage ? lastPage?.pagination?.currentPage + 1 : null,
+            lastPage && lastPage.pagination && lastPage.pagination.currentPage !== undefined ? lastPage.pagination.currentPage + 1 : null,
         placeholderData: keepPreviousData,
     })
 }

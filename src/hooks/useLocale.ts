@@ -80,7 +80,7 @@ const useLocale = () => {
     //     },
     // ]
 
-    const locales: LanguagesResultType[] = data?.result
+    const locales: LanguagesResultType[] | undefined = data?.result
 
     const getLocaleByCode = (code: string): LanguagesResultType | undefined => {
         return locales?.find((loc) => loc.localeCode === code)

@@ -31,7 +31,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
 
     const [positivePoints, setPositivePoints] = useState<string[]>([])
     const [negativePoints, setNegativePoints] = useState<string[]>([])
-    const [filesID, setFilesID] = useState<FileType[]>()
+    const [filesID, setFilesID] = useState<FileType[]>([])
     const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
     const [title, setTitle] = useState<string>('')
     const [content, setContent] = useState<string>('')
@@ -67,18 +67,18 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
         }
 
         setError('')
-
-        addReviewMutation.mutate({
-            title,
-            content,
-            rating,
-            positivePoints,
-            negativePoints,
-            tags: [],
-            isAnonymous,
-            gallery: filesID.map((file) => ({ fileId: file.id })),
-            productInstanceId,
-        })
+        if (filesID?.length > 5 && productInstanceId)
+            addReviewMutation.mutate({
+                title,
+                content,
+                rating,
+                positivePoints,
+                negativePoints,
+                tags: [],
+                isAnonymous,
+                gallery: filesID?.map((file) => ({ fileId: file?.id })),
+                productInstanceId,
+            })
     }
 
     return (
@@ -97,7 +97,7 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                                 alt=""
                                 width={100}
                                 height={100}
-                                src={product?.galleries?.[0]?.file?.link}
+                                src={product?.galleries?.[0]?.file?.link || ''}
                                 className="w-full"
                             />
                         </div>
