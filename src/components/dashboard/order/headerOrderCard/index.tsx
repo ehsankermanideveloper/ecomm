@@ -1,4 +1,5 @@
 'use client'
+import ShowPrice from '@/components/showPrice'
 import { ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import {
@@ -64,7 +65,9 @@ export default function HeaderOrderCard({ ...order }: ResultOrder) {
 
                 {/* price */}
                 <span className="text-xl font-bold text-[#252525]">
-                    $ {order?.cart?.invoice?.total?.fixed?.value}
+                    <ShowPrice
+                        price={{ fixed: order?.cart?.invoice?.total?.fixed }}
+                    />
                 </span>
             </div>
 

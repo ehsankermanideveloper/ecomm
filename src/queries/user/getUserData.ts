@@ -11,6 +11,7 @@ export type InitUserResult = {
         status: number
         avatarUrl: string | null
         roleId: string
+        hasPassword: boolean
     }
     dateTime: string
     isLoggedIn: boolean

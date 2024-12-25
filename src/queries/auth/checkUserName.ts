@@ -9,6 +9,8 @@ type Props = {
 
 type Result = {
     available: false | true
+    hasPassword: boolean
+    needCaptcha: boolean
 }
 
 // check user exist
@@ -27,7 +29,6 @@ export const checkUser = async ({
     //     const errorData = await response.json()
     //     throw new Error(errorData?.snackbar?.message || 'Login failed')
     // }
-  
 
     return await response.json()
 }

@@ -9,7 +9,7 @@ export enum typeOfAction {
 type Props = {
     emailOrPhoneNumber: string
     code: string
-    type: string
+    type: typeOfAction
 }
 // verify OTP code
 export const verifyOTP = async (data: Props) => {
