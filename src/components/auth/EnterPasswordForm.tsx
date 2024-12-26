@@ -41,12 +41,23 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
         mutationFn: loginByPassword,
     })
 
-    const { data: sendCodeData, mutate: sendCode } = useMutation({
+    const { mutate: sendCode } = useMutation({
         mutationFn: sendOTP,
+        onSuccess: () => {
+            setParam([
+                {
+                    name: 'form',
+                    value: FormType.getVerificationCode,
+                },
+                { name: 'type', value: 'SIGNIN' },
+            ])
+        },
     })
 
-    useEffect(() => {
-        if (sendCodeData?.success) {
+    const handleSendCode = () => {
+        if (captcha === 'false' && emailOrPhoneNumber)
+            sendCode({ emailOrPhoneNumber })
+        else {
             setParam([
                 {
                     name: 'form',
@@ -57,23 +68,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 { name: 'type', value: 'SIGNIN' },
             ])
         }
-    }, [sendCodeData])
-
-
-    const handleSendCode=()=>{
-      if(captcha&&emailOrPhoneNumber)
-        sendCode({emailOrPhoneNumber})
-    else 
-    setParam([
-        {
-            name: 'form',
-            value: captcha
-                ? FormType.captchaCode
-                : FormType.getVerificationCode,
-        },
-        { name: 'type', value: 'SIGNIN' },
-    ])
-
     }
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>

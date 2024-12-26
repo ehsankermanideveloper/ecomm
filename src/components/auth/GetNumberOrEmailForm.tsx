@@ -33,6 +33,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const { setParam, param } = useQueryParams()
 
     const emailOrPhoneNumber = param('emailOrPhoneNumber')
+
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: ({
             emailOrPhoneNumber,
