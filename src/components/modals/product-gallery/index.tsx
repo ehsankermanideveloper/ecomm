@@ -1,9 +1,9 @@
 'use client'
+import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
+import Image from '@/components/image'
 import useProductData from '@/queries/product/useProductData'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
-import Image from '@/components/image'
 
 type ModalProductGalleryProps = {
     defaultIndex?: number
@@ -13,7 +13,7 @@ export default function ModalProductGallery({
 }: ModalProductGalleryProps) {
     const { product } = useProductData()
 
-    const galleries = product?.galleries
+    const galleries = product?.galleries || []
 
     return (
         <div className="relative flex h-dvh flex-col overflow-y-auto rounded-2xl lg:h-full">
@@ -34,7 +34,7 @@ export default function ModalProductGallery({
                 <Swiper
                     initialSlide={defaultIndex}
                     modules={[Navigation, EffectFade, Pagination]}
-                    effect="fade"
+                    // effect="fade"
                     slidesPerView={1}
                     navigation={{
                         nextEl: '#modal-product-slide-nextID',
@@ -49,8 +49,11 @@ export default function ModalProductGallery({
                         clickable: true,
                     }}
                 >
-                    {galleries?.map(({ priority, file }, index) => (
-                        <SwiperSlide key={`modal-product-slide-${index}`}>
+                    {galleries?.map(({ priority, file }) => (
+                        <SwiperSlide
+                            className=""
+                            key={`modal-product-slide-${file.link}`}
+                        >
                             <Image
                                 src={file?.link}
                                 alt=""
@@ -74,7 +77,8 @@ export default function ModalProductGallery({
                     id="productGallery"
                     className="mb-6 flex"
                     style={{
-                        width: galleries?.length ? galleries?.length : 0 * 112,
+                        width:
+                            galleries?.length > 0 ? galleries?.length * 112 : 0,
                     }}
                 />
             </div>

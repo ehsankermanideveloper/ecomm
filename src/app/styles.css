@@ -159,10 +159,12 @@ input[type='number'] {
 }
 
 .pagination-style-1 .swiper-pagination-bullet {
+    background-color: #e0e0e0 !important;
     @apply h-2 w-2 rounded-xl bg-[#BDBDBD] duration-200 lg:h-3 lg:w-3;
 }
 
 .pagination-style-1 .swiper-pagination-bullet-active {
+    background-color: #e0e0e0 !important;
     @apply !w-6;
 }
 
@@ -171,7 +173,7 @@ input[type='number'] {
 }
 
 .pagination-style-2 .swiper-pagination-bullet-active {
-    @apply !w-6 bg-[#0079CE];
+    @apply !w-6 !bg-white shadow-md;
 }
 
 #product-slider img.swiper-pagination-bullet {

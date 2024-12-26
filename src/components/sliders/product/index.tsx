@@ -17,7 +17,7 @@ export default function SliderProduct() {
     return (
         <>
             <div className="flex items-start gap-5">
-                {/* image pagination : show on desktop  */}
+               
                 <div className="relative hidden w-32 flex-col gap-5 lg:flex">
                     {galleries?.map(
                         ({ file }, index) =>
@@ -69,7 +69,7 @@ export default function SliderProduct() {
                     )}
                 </div>
 
-                {/* SLIDE IMAGE */}
+               
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
                     <Image
                         src={
@@ -83,7 +83,7 @@ export default function SliderProduct() {
                         className="h-full w-full"
                     />
 
-                    {/* bullet : show on mobile  */}
+                    
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
                         {galleries?.map((item, index) => (
                             <button
