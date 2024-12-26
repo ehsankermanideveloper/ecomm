@@ -1,5 +1,5 @@
 'use client'
-import { Calendar1, CardTick, WalletCheck } from 'iconsax-react'
+import { WalletCheck } from 'iconsax-react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format } from 'date-fns'
@@ -8,6 +8,7 @@ import { z } from 'zod'
 
 import { UploadImage } from '@/components/form'
 import { FileType } from '@/components/form/uploadImage/type'
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import {
@@ -20,11 +21,6 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover'
-import {
     Select,
     SelectContent,
     SelectItem,
@@ -33,17 +29,17 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
+import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
+import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
+import { useQueryClient } from '@tanstack/react-query'
+import { CalendarIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
-import { useRouter } from '@/navigation'
-import { useQueryClient } from '@tanstack/react-query'
-import Modal2 from '@/components/modals/modal2'
 import BankPaymentModal from '../modal'
 
 type Props = {
-    orderDate: string|undefined
-    orderCode: string|undefined
+    orderDate: string | undefined
+    orderCode: string | undefined
     className?: string
     maxHeightForm?: string
     handleClose: () => void
@@ -61,9 +57,17 @@ export default function BankPaymentConfirmation({
     const [isSubmit, setIsSubmit] = useState(false)
     const [referenceCode, setReferenceCode] = useState<string | undefined>()
     const [amount, setAmount] = useState<string | undefined>()
+    const [date, setDate] = useState<Date>()
+    const [openCalendar, setOpenCalendar] = useState<boolean>(false)
 
     const { data: countryData } = useOrderCountry(orderCode)
+
     const { mutateAsync, isPending } = useAddReceipt()
+
+    const { data } = useBankTransferRemaining(orderCode ?? '')
+
+    const remaining = data?.result?.remaining?.pending?.fixed?.value
+
     const [isModal, setIsModal] = useState<boolean>(false)
 
     const FormSchema = z.object({
@@ -78,17 +82,57 @@ export default function BankPaymentConfirmation({
                 required_error: 'Code of transaction is required.',
             })
             .default(String(orderCode) ?? ''),
-        amount: z.string({
-            required_error: 'Amount paid is required.',
-        }),
-        note: z.string({
-            required_error: 'Note is required.',
-        }),
+        amount: z
+            .string({
+                required_error: 'Amount paid is required.',
+            })
+            .refine(
+                (val) => {
+                    const remainingAmount =
+                        data?.result?.remaining?.pending?.fixed?.value ?? 0
+                    return Number(val) > 0 && Number(val) <= remainingAmount
+                },
+                () => {
+                    return {
+                        message: `Amount paid should be less than or equal to the ${remaining} `,
+                    }
+                }
+            )
+            .refine(
+                (val) => {
+                    return Number(val) > 0
+                },
+                () => {
+                    return {
+                        message: `Amount paid should be greater than 0`,
+                    }
+                }
+            )
+            .default(
+                String(data?.result?.remaining?.pending?.fixed?.value ?? '')
+            ),
+        note: z.string().optional(),
     })
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
     })
+
+    const { setValue } = form
+
+    useEffect(() => {
+        if (data?.result?.remaining?.pending?.fixed?.value) {
+            setValue(
+                'amount',
+                String(data?.result?.remaining?.pending?.fixed?.value)
+            )
+        }
+    }, [data?.result?.remaining?.pending?.fixed?.value])
+
+    useEffect(() => {
+        setOpenCalendar(false)
+        if (date) setValue('date', date)
+    }, [date])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
         if (!filesID?.[0]?.id) {
@@ -109,7 +153,7 @@ export default function BankPaymentConfirmation({
                 documents: [
                     {
                         fileId: filesID?.[0]?.id,
-                        description: data?.note,
+                        description: data?.note ?? '',
                     },
                 ],
             },
@@ -155,7 +199,7 @@ export default function BankPaymentConfirmation({
                 className
             )}
         >
-            <div className="flex aspect-square w-12 flex-row items-center justify-start rounded-full bg-success-100">
+            <div className="flex aspect-square w-12 flex-row items-center justify-center rounded-full bg-success-100">
                 <WalletCheck className="h-8 w-8 rounded-full bg-success-200 p-1 text-success-600" />
             </div>
 
@@ -167,66 +211,55 @@ export default function BankPaymentConfirmation({
                 <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
                     <div
                         className={cn(
-                            'relative w-full space-y-4 overflow-y-auto',
+                            'relative w-full overflow-y-auto',
                             maxHeightForm ? 'py-4' : ''
                         )}
                         style={{ maxHeight: maxHeightForm ?? 'auto' }}
                     >
-                        <FormField
-                            control={form.control}
-                            name="date"
-                            render={({ field }) => (
-                                <FormItem className="flex flex-col gap-2">
-                                    <FormLabel className="text-grayscale-800">
-                                        Payment Transfer Date
-                                    </FormLabel>
-                                    <Popover>
-                                        <PopoverTrigger asChild>
-                                            <FormControl>
-                                                <Button
-                                                    variant={'outline'}
-                                                    className={cn(
-                                                        'w-full font-normal',
-                                                        !field.value &&
-                                                            'text-muted-foreground'
-                                                    )}
-                                                >
-                                                    {field.value ? (
-                                                        format(
-                                                            field.value,
-                                                            'PPP'
-                                                        )
-                                                    ) : (
-                                                        <span>Pick a date</span>
-                                                    )}
-                                                    <Calendar1
-                                                        variant="Outline"
-                                                        className="ml-auto opacity-50"
-                                                        size={20}
-                                                    />
-                                                </Button>
-                                            </FormControl>
-                                        </PopoverTrigger>
-                                        <PopoverContent
-                                            className="w-auto p-0"
-                                            align="start"
-                                        >
-                                            <Calendar
-                                                mode="single"
-                                                selected={field.value}
-                                                onSelect={field.onChange}
-                                                disabled={(date) =>
-                                                    //@ts-ignore
-                                                    date <= new Date(orderDate)
-                                                }
-                                                initialFocus
-                                            />
-                                        </PopoverContent>
-                                    </Popover>
-                                    <FormMessage />
-                                </FormItem>
+                        <FormItem className="relative col-span-12 flex flex-col">
+                            <FormLabel className="text-grayscale-800">
+                                Payment Transfer Date
+                            </FormLabel>
+                            <FormControl>
+                                <Button
+                                    type="button"
+                                    onClick={() => setOpenCalendar(true)}
+                                    variant={'outline'}
+                                    className={cn(
+                                        'w-full pl-3 text-left font-normal',
+                                        !date && 'text-muted-foreground'
+                                    )}
+                                >
+                                    {date ? (
+                                        format(date, 'PPP')
+                                    ) : (
+                                        <span>Pick a date</span>
+                                    )}
+                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                            </FormControl>
+                            {openCalendar && (
+                                <Calendar
+                                    className="absolute top-12 z-50 rounded-2xl border border-grayscale-300 bg-white"
+                                    mode="single"
+                                    selected={date}
+                                    onSelect={setDate}
+                                    disabled={(date) => {
+                                        const today = new Date()
+                                        today.setHours(0, 0, 0, 0)
+                                        const orderDateObj = new Date(
+                                            orderDate ?? ''
+                                        )
+                                        orderDateObj.setHours(0, 0, 0, 0)
+                                        return (
+                                            date < orderDateObj || date > today
+                                        )
+                                    }}
+                                    initialFocus
+                                />
                             )}
-                        />
+                            <FormMessage />
+                        </FormItem>
 
                         <FormField
                             control={form.control}

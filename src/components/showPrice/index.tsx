@@ -6,6 +6,7 @@ type ShowPriceType = {
 }
 
 export default function ShowPrice({ price, className }: ShowPriceType) {
+    console.log('price', price)
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
             <div className={cn('', className)}>

@@ -54,7 +54,12 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                     name: 'emailOrPhoneNumber',
                     value: getValues('emailOrPhoneNumber'),
                 },
-                { name: 'form', value: FormType.captchaCode },
+                {
+                    name: 'form',
+                    value: data?.result?.needCaptcha
+                        ? FormType.captchaCode
+                        : FormType.getVerificationCode,
+                },
                 { name: 'type', value: typeOfAction.FORGOTPASSWORD },
             ])
         }

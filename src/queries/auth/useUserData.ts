@@ -15,7 +15,7 @@ export type UserDataType = {
         birthDate: string
         phone: string
         email: string
-        status: 2
+        status: number
         avatarUrl: string
     }
     dateTime: string
@@ -44,5 +44,5 @@ export default function useUserData() {
             await fetchWithAuth('/user/init?lang=en').then((r) => r.json()),
     })
 
-    return { user: data?.user, userData, refetch }
+    return { user: data?.user, status: data?.status, userData, refetch }
 }

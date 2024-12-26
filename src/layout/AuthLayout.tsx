@@ -9,11 +9,13 @@ interface AuthLayoutProps {
 }
 
 const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
-    const { user } = useUserData()   
-    
+    const { status } = useUserData()
+
+    console.log({ status })
+
     return (
         <>
-            <IsAuth open={user?false:true}   />
+            {status === 'failed' && <IsAuth open />}
             {children}
         </>
     )

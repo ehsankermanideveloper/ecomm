@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 
 export type BankTransferRemainingResultType = {
     remaining: {
-        confirmed: number
-        pending: number
+        confirmed: FormattedPrice
+        pending: FormattedPrice
     }
 }
 

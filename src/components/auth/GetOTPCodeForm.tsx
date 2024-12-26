@@ -62,7 +62,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         mutate({
             code: data.code,
             emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
-            type: type ?? '',
+            type: type as typeOfAction || typeOfAction.SIGNIN,
         })
     }
     useEffect(() => {
