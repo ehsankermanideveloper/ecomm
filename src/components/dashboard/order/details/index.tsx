@@ -41,6 +41,7 @@ import ShowFieldValue from './ShowFieldValue'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import BankTransferTable from '../bankTransfer/table'
 import { useTranslations } from 'next-intl'
+import ShowPrice from '@/components/showPrice'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -73,6 +74,8 @@ export default function OrderDetails() {
 
     const { data: remainingData } = useBankTransferRemaining(code as string)
     const { data: bankTransferData } = useBankTransfer(code as string)
+
+    console.log('hello', remainingData)
 
     const cart = result?.cart
     const createdAt = result?.createdAt
@@ -134,7 +137,13 @@ export default function OrderDetails() {
                     status?.type === 1 && (
                         <Modal2
                             trigger={
-                                <button className="absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5">
+                                <button
+                                    disabled={
+                                        remainingData?.result?.remaining
+                                            ?.pending?.fixed?.value === 0
+                                    }
+                                    className="absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5"
+                                >
                                     <span className="hidden lg:inline">
                                         {t('bank-submit')}
                                     </span>
@@ -146,14 +155,14 @@ export default function OrderDetails() {
                             modalName=""
                             component={(props) => (
                                 <BankPaymentConfirmation
+                                    handleClose={props.handleClose}
                                     orderDate={createdAt}
-                                    {...props}
                                     orderCode={code as string}
                                 />
                             )}
-                            className="max-w-lg p-0 lg:h-[90vh]"
+                            className="h-full w-full lg:max-h-[90%] lg:w-fit"
                             componentProps={{
-                                className: 'h-[90vh] max-w-lg border-none',
+                                className: 'h-[100vh] max-w-lg border-none',
                                 maxHeightForm: '57vh',
                             }}
                         />
@@ -221,15 +230,26 @@ export default function OrderDetails() {
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
                     fieldTitle={`${t('order-total')}:`}
-                    fieldValue={result?.cart?.invoice?.total?.fixed?.value}
+                    fieldValue={
+                        <ShowPrice
+                            price={{
+                                fixed: result?.cart?.invoice?.total?.fixed,
+                            }}
+                        />
+                    }
                 />
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
                     status?.type === 1 && (
-                        <div className="ms-auto text-sm text-error-500">
+                        <div className="ms-auto flex flex-row justify-start gap-1 text-sm text-error-500">
                             {t('order-balance')}:{' '}
                             <span className="font-bold">
-                                ${remainingData?.result?.remaining?.confirmed}
+                                <ShowPrice
+                                    price={{
+                                        fixed: remainingData?.result?.remaining
+                                            ?.pending?.fixed,
+                                    }}
+                                />
                             </span>
                         </div>
                     )}
@@ -262,26 +282,50 @@ export default function OrderDetails() {
                         <ShowFieldValue
                             fieldTitle={t('cost-item')}
                             fieldValue={
-                                result?.cart?.invoice?.subTotal?.fixed?.value
+                                <ShowPrice
+                                    price={{
+                                        fixed: result?.cart?.invoice?.subTotal
+                                            ?.fixed,
+                                    }}
+                                />
                             }
                         />
                         <ShowFieldValue
                             fieldTitle={t('shipping-cost')}
                             fieldValue={
                                 result?.cart?.invoice?.shipmentAndHandling
-                                    ?.fixed?.value
+                                    ?.fixed?.value ? (
+                                    <ShowPrice
+                                        price={{
+                                            fixed: result?.cart?.invoice
+                                                ?.shipmentAndHandling?.fixed,
+                                        }}
+                                    />
+                                ) : (
+                                    'Free'
+                                )
                             }
                         />
                         <ShowFieldValue
                             fieldTitle={`${t('tax')}(${result?.cart?.invoice?.varPercent}%)`}
                             fieldValue={
-                                result?.cart?.invoice?.vat?.fixed?.value
+                                <ShowPrice
+                                    price={{
+                                        fixed: result?.cart?.invoice?.vat
+                                            ?.fixed,
+                                    }}
+                                />
                             }
                         />
                         <ShowFieldValue
                             fieldTitle={t('order-total')}
                             fieldValue={
-                                result?.cart?.invoice?.total?.fixed?.value
+                                <ShowPrice
+                                    price={{
+                                        fixed: result?.cart?.invoice?.total
+                                            ?.fixed,
+                                    }}
+                                />
                             }
                         />
                     </div>

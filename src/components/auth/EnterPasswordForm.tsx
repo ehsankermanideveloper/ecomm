@@ -1,6 +1,6 @@
 'use client'
 import useQueryParams from '@/hooks/useQueryParams'
-import { loginByPassword } from '@/queries/auth'
+import { loginByPassword, sendOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
@@ -34,10 +34,41 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const dispatch = useAppDispatch()
     const router = useRouter()
     const backUrl = param('backUrl')
+    const captcha = param('captcha')
+    const emailOrPhoneNumber = param('emailOrPhoneNumber')
 
     const { data, isError, isSuccess, mutate, isPending, error } = useMutation({
         mutationFn: loginByPassword,
     })
+
+    const { mutate: sendCode } = useMutation({
+        mutationFn: sendOTP,
+        onSuccess: () => {
+            setParam([
+                {
+                    name: 'form',
+                    value: FormType.getVerificationCode,
+                },
+                { name: 'type', value: 'SIGNIN' },
+            ])
+        },
+    })
+
+    const handleSendCode = () => {
+        if (captcha === 'false' && emailOrPhoneNumber)
+            sendCode({ emailOrPhoneNumber })
+        else {
+            setParam([
+                {
+                    name: 'form',
+                    value: captcha
+                        ? FormType.captchaCode
+                        : FormType.getVerificationCode,
+                },
+                { name: 'type', value: 'SIGNIN' },
+            ])
+        }
+    }
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>
         mutate({
@@ -122,12 +153,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParam([
-                        { name: 'form', value: FormType.captchaCode },
-                        { name: 'type', value: 'SIGNIN' },
-                    ])
-                }
+                onClick={handleSendCode}
             >
                 {t('sign-otp')}
             </span>

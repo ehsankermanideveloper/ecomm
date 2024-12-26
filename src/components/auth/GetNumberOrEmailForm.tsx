@@ -2,7 +2,7 @@
 import useQueryParams from '@/hooks/useQueryParams'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { checkUser } from '@/queries/auth'
+import { checkUser, typeOfAction } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
@@ -33,6 +33,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const { setParam, param } = useQueryParams()
 
     const emailOrPhoneNumber = param('emailOrPhoneNumber')
+
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: ({
             emailOrPhoneNumber,
@@ -49,16 +50,28 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
 
     useEffect(() => {
         if (isSuccess && data.success && data.result) {
-            data.result.available === false
+            data.result.available === false || !data?.result?.hasPassword
                 ? setParam([
-                      { name: 'form', value: FormType.captchaCode },
+                      { name: 'captcha', value: data?.result?.needCaptcha },
+                      {
+                          name: 'form',
+                          value: data?.result?.needCaptcha
+                              ? FormType.captchaCode
+                              : FormType.getVerificationCode,
+                      },
                       {
                           name: 'emailOrPhoneNumber',
                           value: getValues('emailOrPhoneNumber'),
                       },
-                      { name: 'type', value: 'SIGNUP' },
+                      {
+                          name: 'type',
+                          value: data.result.available
+                              ? typeOfAction.SIGNIN
+                              : typeOfAction.SIGNUP,
+                      },
                   ])
                 : setParam([
+                      { name: 'captcha', value: data?.result?.needCaptcha },
                       {
                           name: 'emailOrPhoneNumber',
                           value: getValues('emailOrPhoneNumber'),

@@ -69,8 +69,8 @@ export default function Modal2({
     const ComponentWithClose =
         typeof component === 'function' ? component : () => component
 
-    const handleDialog = () => {
-        setOpen(!open)
+    const handleDialog = (e: boolean) => {
+        setOpen(e)
         if (!!open) router.push(pathname)
     }
 
