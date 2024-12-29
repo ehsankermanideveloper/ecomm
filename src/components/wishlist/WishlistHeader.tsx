@@ -2,7 +2,6 @@
 import useDir from '@/hooks/useDir'
 import { useRouter } from '@/navigation'
 import useFavorites from '@/queries/wishlists/useFavorites'
-import Cookies from 'js-cookie'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Fragment } from 'react'
@@ -27,11 +26,8 @@ const WishlistHeader = () => {
     const favorites = useTranslations('header.favorites')
 
     const handleAllFavorites = () => {
-        const accessToken = Cookies.get('accessToken')
         // @ts-expect-error
-        if (!accessToken) router.push('/auth?backUrl=/dashboard/myList')
-        // @ts-expect-error
-        else router.push('/dashboard/myList')
+        router.push('/dashboard/myList')
     }
     return (
         <div>

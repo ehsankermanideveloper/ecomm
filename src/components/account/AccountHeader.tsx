@@ -17,13 +17,17 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
+import { Button } from '../ui/button'
+import Modal2 from '../modals/modal2'
+import { AuthModal } from '../auth/AuthModal'
+import showUserName from '@/lib/showUserName'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const router = useRouter()
-    const { userData } = useUserData()
-    const user = userData?.data?.result?.user
+    const { user: userData } = useUserData()
+    const user = userData?.user
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
@@ -40,7 +44,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
         })
     }
 
-    return !userData?.isPending && user ? (
+    return user ? (
         <div className="z-30">
             <NavigationMenu className="bg-transparent" dir={dir}>
                 <NavigationMenuList>
@@ -48,7 +52,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                         <NavigationMenuTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
                             <ProfileCircle size="1.5rem" />
                             <span className="w-[10ch] truncate text-base font-medium">
-                                {user?.email ?? user?.phone}
+                                {showUserName({ user: userData })}
                             </span>
                         </NavigationMenuTrigger>
 
@@ -75,7 +79,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </span>
 
                                     <span className="text-sm font-semibold text-[#070707]">
-                                        {user?.email ?? user?.phone}
+                                        {showUserName({ user: userData })}
                                     </span>
                                 </div>
                             </div>
@@ -217,13 +221,19 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             </NavigationMenu>
         </div>
     ) : (
-        <Link
-            href={'/auth'}
-            className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
-        >
-            <ProfileCircle size="1.5rem" />
-            <span className="underline underline-offset-4">{t('title')}</span>
-        </Link>
+        <Modal2
+            trigger={
+                <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
+                    <ProfileCircle size="1.5rem" />
+                    <span className="underline underline-offset-4">
+                        {t('title')}
+                    </span>
+                </Button>
+            }
+            component={() => <AuthModal />}
+            modalName=""
+            className="h-[80vh] max-w-md p-0"
+        />
     )
 }
 export default AccountHeader

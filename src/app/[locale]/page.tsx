@@ -16,7 +16,7 @@ const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
     await fetch(`${baseUrl}/market/widgets`, {
         headers: { 'Accept-Language': locale || 'en' },
         next: { revalidate: 600 },
-    }).then((r) => r.json())
+    }).then((r) => r?.json())
 
 export default async function IndexPage({ params: { locale = 'en' } }) {
     const data = await getData(locale)

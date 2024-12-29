@@ -10,13 +10,14 @@ import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
 import { useTranslations } from 'next-intl'
+import CreatePasswordForm from './component/CreatePasswordForm'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const t = useTranslations()
     const { userData } = useUserData()
-
+    console.log({ userData })
     return (
         userData && (
             <div className="grid w-full grid-cols-12 gap-2 divide-y-2 lg:gap-6 lg:divide-y-0">
@@ -64,9 +65,17 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                 />
                 <ShowField
                     className="col-span-12 lg:col-span-6"
-                    label={t('password-change')}
+                    label={
+                        userData?.hasPassword
+                            ? t('password-change')
+                            : t('password-create')
+                    }
                     value={'************'}
-                    editForm={ChangePasswordForm}
+                    editForm={
+                        userData?.hasPassword
+                            ? ChangePasswordForm
+                            : CreatePasswordForm
+                    }
                     modalName={
                         <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
                             <Lock size={20} className="text-warning-600" />

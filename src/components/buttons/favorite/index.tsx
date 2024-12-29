@@ -8,11 +8,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
-import IsAuth from '@/components/auth/AuthModal'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Loader2 } from 'lucide-react'
 import { ButtonFavoriteProps } from './type'
+import AuthLayout from '@/layout/AuthLayout'
 
 export default function ButtonFavorite({
     place,
@@ -97,8 +97,7 @@ export default function ButtonFavorite({
     }, [authStatus, user])
 
     return (
-        <>
-            <IsAuth open={openAuth} onClose={() => setOpenAuth(false)} />
+        <AuthLayout>
             {style == 1 ||
                 (!style && (
                     <button
@@ -142,6 +141,6 @@ export default function ButtonFavorite({
                     )}
                 </button>
             )}
-        </>
+        </AuthLayout>
     )
 }

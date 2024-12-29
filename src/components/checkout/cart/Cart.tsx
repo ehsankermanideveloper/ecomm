@@ -9,10 +9,9 @@ import { useTranslations } from 'next-intl'
 
 export default function Cart() {
     const t = useTranslations()
-    const { user } = useUserData()
-    const {cart} = useCartActions()
+    const { cart } = useCartActions()
 
-    const link = user ? '/checkout/address' : 'auth?backUrl=/checkout/address'
+    const link = '/checkout/address'
 
     return (
         <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-20">

@@ -12,8 +12,8 @@ import GetVerificationCodeForm from './GetOTPCodeForm'
 import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import LogoWithText from '../logo/logoWithText'
-import Modal2 from '../modals/modal2'
 import Welcome from '../welcome'
+
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -86,23 +86,5 @@ export function AuthModal() {
                 </Link>
             </div>
         </div>
-    )
-}
-
-type IsAuthType = {
-    open?: boolean
-    onClose?: () => void
-}
-
-export default function IsAuth({ open, onClose }: IsAuthType) {
-    return (
-        <Modal2
-            open={open}
-            trigger=""
-            component={AuthModal}
-            modalName=""
-            className="h-[80vh] max-w-md p-0"
-            onClose={onClose}
-        />
     )
 }

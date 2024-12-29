@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import { getUserDataInit, InitUserResult } from '@/queries/user/getUserData'
+import { getUserDataInit } from '@/queries/user/getUserData'
 import { clearSession, getSession, setSession } from '@/utils/session'
 import { RootState } from '../store'
 import { logoutUser } from '@/queries/auth/logout'
@@ -10,9 +10,10 @@ import {
     clearCartIdFromCookies,
 } from '@/queries/cart/cartId'
 import { getCartData } from '../cart/cartSlice'
+import { InitUserDataType } from '@/_types/user'
 
 interface AuthState {
-    user: InitUserResult|null
+    user: InitUserDataType | null
     accessToken: string | null
     refreshToken: string | null
     status: 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -69,7 +70,7 @@ export const logout = createAsyncThunk(
     'auth/logout',
     async (_, { dispatch }) => {
         const { refreshToken } = await getSession()
-        if(!refreshToken) return
+        if (!refreshToken) return
         await logoutUser({ refreshToken })
         await clearSession()
         dispatch(clearAuth())
@@ -109,10 +110,12 @@ const authSlice = createSlice({
     reducers: {
         setUser(state, action: PayloadAction<any>) {
             state.user = action.payload
+            state.status = 'succeeded'
         },
 
         clearAuth(state) {
             state.user = null
+            state.status = 'idle'
             state.accessToken = null
             state.refreshToken = null
         },
@@ -148,7 +151,7 @@ const authSlice = createSlice({
                 state.error = null
             })
             .addCase(logout.fulfilled, (state) => {
-                state.status = 'succeeded'
+                state.status = 'idle'
                 state.user = null
                 state.accessToken = null
                 state.refreshToken = null

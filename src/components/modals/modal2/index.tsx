@@ -71,12 +71,11 @@ export default function Modal2({
 
     const handleDialog = (e: boolean) => {
         setOpen(e)
+
+        if (e === false) handleClose()
+
         if (!!open) router.push(pathname)
     }
-
-    React.useEffect(() => {
-        if (!open) if (onClose) onClose()
-    }, [open])
 
     if (isDesktop) {
         return (
