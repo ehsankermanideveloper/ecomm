@@ -49,9 +49,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         updateAddress,
     } = useAddresses()
     const { userData } = useUserData()
-    const lastName = userData?.lastName
-    const firstName = userData?.firstName
-    const phone = userData?.phone
+    const lastName = userData?.user?.lastName
+    const firstName = userData?.user?.firstName
+    const phone = userData?.user?.phone
     const { partialAddInfo } = useCartActions()
     const {
         watch,

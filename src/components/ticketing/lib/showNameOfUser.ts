@@ -1,7 +1,8 @@
-import { LargeUserDataResult } from '@/queries/user/getUserData'
+import { InitUserDataType } from "@/_types/user"
+
 
 type ShowNameOfUserProps = Pick<
-    LargeUserDataResult['result'],
+    InitUserDataType['user'],
     'firstName' | 'lastName' | 'email' | 'phone'
 >
 

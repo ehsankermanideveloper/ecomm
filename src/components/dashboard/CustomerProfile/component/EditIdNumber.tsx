@@ -22,13 +22,13 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
-            idNumber: userData?.idNumber || '',
+            idNumber: userData?.user?.idNumber || '',
         },
     })
 
     useEffect(() => {
-        if (userData && userData.idNumber) {
-            setValue('idNumber', userData.idNumber)
+        if (userData && userData?.user?.idNumber) {
+            setValue('idNumber', userData?.user?.idNumber)
         }
     }, [userData])
 
@@ -51,7 +51,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
                 error={errors?.idNumber?.message}
             />
             <Button
-                disabled={watch('idNumber') === userData?.idNumber}
+                disabled={watch('idNumber') === userData?.user?.idNumber}
                 type="submit"
                 variant="default"
                 className="rounded-xl"

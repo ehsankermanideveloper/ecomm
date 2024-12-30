@@ -35,7 +35,7 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
             {messages &&
                 messages.map((message) => (
                     <ShowTextMessage
-                        name={showNameOfUser(userData)}
+                        name={showNameOfUser(userData?.user)}
                         date={message?.createdAt}
                         files={message?.files}
                         className="my-1"

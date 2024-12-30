@@ -8,11 +8,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
+import useUserData from '@/queries/auth/useUserData'
 import { Loader2 } from 'lucide-react'
 import { ButtonFavoriteProps } from './type'
-import AuthLayout from '@/layout/AuthLayout'
+import Modal2 from '@/components/modals/modal2'
+import { Button } from '@/components/ui/button'
+import { AuthModal } from '@/components/auth/AuthModal'
 
 export default function ButtonFavorite({
     place,
@@ -20,17 +21,13 @@ export default function ButtonFavorite({
     productInstanceSlug,
     productId,
     className,
-    style,
+    style = 1,
     ...rest
 }: ButtonFavoriteProps) {
     const queryClient = useQueryClient()
-    const authData = useAppSelector(selectAuth)
-
-    const user = authData?.user
-    const authStatus = authData?.status
+    const { user, status: authStatus } = useUserData()
 
     const [status, setStatus] = useState(false)
-    const [openAuth, setOpenAuth] = useState(false)
 
     const { data: dataFav } = useQuery({
         queryKey: ['get-favorite'],
@@ -57,7 +54,6 @@ export default function ButtonFavorite({
         onSuccess: (res) => {
             if (res?.success) {
                 handleMutationSuccess(true)
-                setOpenAuth(false)
             }
         },
     })
@@ -71,14 +67,12 @@ export default function ButtonFavorite({
         onSuccess: (res) => {
             if (res?.success) {
                 handleMutationSuccess(false)
-                setOpenAuth(false)
             }
         },
     })
 
     const handleFavoriteClick = useCallback(() => {
         if (user === null) {
-            setOpenAuth(true)
             return
         }
 
@@ -92,14 +86,13 @@ export default function ButtonFavorite({
 
     useEffect(() => {
         if (authStatus === 'succeeded' && user !== null) {
-            setOpenAuth(false)
         }
     }, [authStatus, user])
 
-    return (
-        <AuthLayout>
-            {style == 1 ||
-                (!style && (
+    if (user)
+        return (
+            <>
+                {style == 1 || (
                     <button
                         type="button"
                         aria-label="favorite"
@@ -124,23 +117,57 @@ export default function ButtonFavorite({
                             />
                         </div>
                     </button>
-                ))}
+                )}
 
-            {style == 2 && (
+                {style == 2 && (
+                    <button
+                        className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
+                        onClick={() => {
+                            deleteFav.mutate()
+                        }}
+                        title="Delete this product to your wish list"
+                    >
+                        {deleteFav?.isPending ? (
+                            <Loader2 className="animate-spin" />
+                        ) : (
+                            <Trash variant="Outline" size="1.5rem" />
+                        )}
+                    </button>
+                )}
+            </>
+        )
+
+    return (
+        <Modal2
+            trigger={
                 <button
-                    className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
-                    onClick={() => {
-                        deleteFav.mutate()
-                    }}
-                    title="Delete this product to your wish list"
-                >
-                    {deleteFav?.isPending ? (
-                        <Loader2 className="animate-spin" />
-                    ) : (
-                        <Trash variant="Outline" size="1.5rem" />
+                    type="button"
+                    aria-label="favorite"
+                    title="Add this product to your wish list"
+                    className={cn(
+                        'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
+                        className
                     )}
+                    {...rest}
+                >
+                    <div
+                        className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
+                        style={{
+                            boxShadow: '0px 4px 24px 0px #0000001A',
+                        }}
+                    >
+                        <Heart
+                            color={status ? '#F02D3A' : '#292D32'}
+                            variant={status ? 'Bold' : 'Outline'}
+                            className="aspect-square w-[1em] lg:w-[1.2em]"
+                        />
+                    </div>
                 </button>
-            )}
-        </AuthLayout>
+            }
+            component={() => <AuthModal />}
+            modalName=""
+            className="h-[80vh] max-w-md p-0"
+            onClose={() => {}}
+        />
     )
 }

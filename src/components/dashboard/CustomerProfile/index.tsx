@@ -1,5 +1,5 @@
 'use client'
-import useUserData from '@/queries/user/useUserData'
+
 import { format } from 'date-fns'
 import { Edit, Lock } from 'iconsax-react'
 import { type FC } from 'react'
@@ -11,13 +11,14 @@ import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
 import { useTranslations } from 'next-intl'
 import CreatePasswordForm from './component/CreatePasswordForm'
+import useUserData from '@/queries/auth/useUserData'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const t = useTranslations()
-    const { userData } = useUserData()
-    console.log({ userData })
+    const { user } = useUserData()
+    const userData = user?.user
     return (
         userData && (
             <div className="grid w-full grid-cols-12 gap-2 divide-y-2 lg:gap-6 lg:divide-y-0">

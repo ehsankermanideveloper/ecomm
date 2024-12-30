@@ -2,15 +2,15 @@ import { useMutation } from '@tanstack/react-query'
 
 import { useEffect } from 'react'
 
-import { getUserDataAPI, updateUserDataAPI } from './getUserData'
+import { getUserDataInit, updateUserDataAPI } from './getUserData'
 
+import { InitUserDataType } from '@/_types/user'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import { LargeUserDataResult } from './getUserData'
 
 export default function useUserData() {
-    const [userData, setUserData] = useState<LargeUserDataResult['result']>()
+    const [userData, setUserData] = useState<InitUserDataType>()
 
     const {
         data,
@@ -18,7 +18,7 @@ export default function useUserData() {
         isLoading,
     } = useQuery({
         queryKey: ['userDataLarge'],
-        queryFn: getUserDataAPI,
+        queryFn: getUserDataInit,
     })
 
     useEffect(() => {

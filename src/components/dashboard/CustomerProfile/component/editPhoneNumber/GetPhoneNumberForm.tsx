@@ -36,8 +36,8 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const { setParam } = useQueryParams()
 
     useEffect(() => {
-        if (userData && userData.phone) {
-            setValue('PhoneNumber', userData.phone)
+        if (userData && userData?.user?.phone) {
+            setValue('PhoneNumber', userData?.user?.phone)
         }
     }, [userData])
 

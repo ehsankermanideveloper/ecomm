@@ -1,30 +1,15 @@
-import { InitUserDataType, LargeUserDataResult } from '@/_types/user'
+import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
-
-   
-
-export const getUserDataInit = async (): Promise<Response<InitUserDataType>> => {
+export const getUserDataInit = async (): Promise<
+    Response<InitUserDataType>
+> => {
     return await fetchWithAuth(`/user/init`, {
         headers: {
             'Content-Type': 'application/json',
         },
     }).then((r) => r.json())
-}
-
-export enum VerifyStatus {
-    REJECTED = 1,
-    PENDING = 2,
-    VERIFIED = 3,
-}
-
-
-export const getUserDataAPI = async (): Promise<Response<LargeUserDataResult>> => {
-    const response = await fetchWithAuth(`/user/profile?type=LARGE`, {
-        method: 'GET',
-    })
-    return await response.json()
 }
 
 export type UpdateUserDataProps = {

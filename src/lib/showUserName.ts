@@ -1,4 +1,4 @@
-import { InitUserDataType, LargeUserDataResult } from '@/_types/user'
+import { InitUserDataType } from '@/_types/user'
 
 interface showUserNameProps {
     user: InitUserDataType

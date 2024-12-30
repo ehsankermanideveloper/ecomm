@@ -1,8 +1,10 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
+import useUserAuthData from '@/queries/auth/useUserData'
 import useUser from '@/queries/auth/useUserData'
 import useUserData from '@/queries/user/useUserData'
+
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -19,6 +21,7 @@ interface IFormInput {
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const t = useTranslations()
     const { updateUserData, userData } = useUserData()
+
     const { refetch } = useUser()
 
     const {
@@ -28,15 +31,15 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
-            firstName: userData?.firstName ?? '',
-            lastName: userData?.lastName ?? '',
+            firstName: userData?.user?.firstName ?? '',
+            lastName: userData?.user?.lastName ?? '',
         },
     })
 
     useEffect(() => {
         if (userData) {
-            setValue('firstName', userData.firstName ?? '')
-            setValue('lastName', userData.lastName ?? '')
+            setValue('firstName', userData?.user?.firstName ?? '')
+            setValue('lastName', userData?.user?.lastName ?? '')
         }
     }, [userData])
 

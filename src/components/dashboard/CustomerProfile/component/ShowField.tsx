@@ -1,7 +1,7 @@
+import { VerifyStatus } from '@/_types/user'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { VerifyStatus } from '@/queries/user/getUserData'
 import { Add, Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'

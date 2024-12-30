@@ -23,26 +23,6 @@ export default async function middleware(request: NextRequest) {
             )
         }
 
-        if (pathname.includes('/dashboard')) {
-            const token = request.cookies.get('accessToken')?.value
-
-            if (!token) {
-                const loginUrl = new URL(`/${currentLocale}/auth`, request.url)
-                loginUrl.searchParams.set(
-                    'backUrl',
-                    request.nextUrl.pathname.replace(`/${currentLocale}`, '')
-                )
-                return NextResponse.redirect(loginUrl)
-            }
-
-            try {
-            } catch (error) {
-                const loginUrl = new URL(`/${currentLocale}/auth`, request.url)
-                loginUrl.searchParams.set('backUrl', request.nextUrl.pathname)
-                return NextResponse.redirect(loginUrl)
-            }
-        }
-
         return intlMiddleware(request)
     } catch (error) {
         console.error('Middleware error:', error)
