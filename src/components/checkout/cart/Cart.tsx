@@ -1,11 +1,10 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import { useCartActions } from '@/queries/cart/useCart'
+import { useTranslations } from 'next-intl'
 import PageTitle from '../pageTitle'
 import CartPage from './cartPage'
 import OrderSummary from './OrderSummary'
-import useUserData from '@/queries/auth/useUserData'
-import { useTranslations } from 'next-intl'
 
 export default function Cart() {
     const t = useTranslations()

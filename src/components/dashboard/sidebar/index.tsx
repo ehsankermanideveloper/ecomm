@@ -1,12 +1,14 @@
 'use client'
 
-import useUserData from '@/queries/auth/useUserData'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useSelector } from 'react-redux'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-    const { userData: data } = useUserData()
-    const userData = data?.data?.result
+    const data = useSelector(selectAuth)
+
+    const userData = data?.user
 
     return (
         <div className="rounded-2xl bg-white p-6">

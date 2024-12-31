@@ -7,9 +7,10 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
-import { useRouter } from '@/navigation'
+
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
+import { useParams, useRouter } from 'next/navigation'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -24,6 +25,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
     const t = useTranslations()
+    const { locale } = useParams()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
     const { param, setParam, clear } = useQueryParams()
@@ -66,7 +68,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         if (isSuccess && data?.success) {
             refetchUserData()
             handleClose?.()
-            push('/dashboard/profile')
+            push(`/${locale}/dashboard/profile`)
         } else if (isError && error.message)
             setError('code', { message: error.message, type: 'manual' })
 

@@ -1,11 +1,11 @@
 import { InputPassword } from '@/components/form/InputPassword'
 import { Button } from '@/components/ui/button'
-import { Link, useRouter } from '@/navigation'
 import { createPasswordAPI } from '@/queries/user/getUserData'
 import useUserData from '@/queries/user/useUserData'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import { useParams, useRouter } from 'next/navigation'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
@@ -20,6 +20,7 @@ interface IFormInput {
 
 const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
+    const { locale } = useParams()
     const {
         register,
         handleSubmit,
@@ -44,7 +45,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
         if (isSuccess && data?.success) {
             refetchUserData()
             handleClose()
-            router.push('/dashboard/profile')
+            router.push(`/${locale}/dashboard/profile`)
         } else {
             setError('newPassword', {
                 message: data?.snackbar?.message,

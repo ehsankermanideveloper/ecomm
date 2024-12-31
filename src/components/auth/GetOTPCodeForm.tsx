@@ -28,16 +28,19 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     redirect = true,
 }) => {
+    const [otp, setOtp] = useState<string | null>()
+    const [timeLeft, setTimeLeft] = useState<number>(120)
+
     const t = useTranslations()
     const translateAuth = useTranslations('auth')
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
-    const [otp, setOtp] = useState<string | null>()
+
     const { param, setParam } = useQueryParams()
     const type = param('type')
     const backUrl = param('backUrl')
     const router = useRouter()
-    const [timeLeft, setTimeLeft] = useState<number>(120)
+    const codeTime = param('codeTime')
 
     const {
         handleSubmit,
@@ -53,7 +56,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     useEffect(() => {
         const timerId = setInterval(() => {
-            setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0))
+            setTimeLeft(() => {
+                const currentTime = Math.floor(Date.now())
+                const codeTimestamp = parseInt(codeTime ?? '0', 10)
+                const differenceInMilliseconds =currentTime-codeTimestamp;
+                const differenceInSeconds = Math.floor(differenceInMilliseconds / 1000);
+
+                console.log({ differenceInSeconds, currentTime, codeTimestamp })
+
+                return  differenceInSeconds > 0 ? differenceInSeconds : 0
+            })
         }, 1000)
         return () => clearInterval(timerId)
     }, [])
@@ -62,7 +74,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         mutate({
             code: data.code,
             emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
-            type: type as typeOfAction || typeOfAction.SIGNIN,
+            type: (type as typeOfAction) || typeOfAction.SIGNIN,
         })
     }
     useEffect(() => {

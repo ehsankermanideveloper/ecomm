@@ -2,14 +2,14 @@
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 
-import useUserData from '@/queries/auth/useUserData'
-import { logout } from '@/redux/auth/authSlice'
+import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
+import { useSelector } from 'react-redux'
 
 interface MenuListProps {
     open: boolean
@@ -17,8 +17,8 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const { userData: data } = useUserData()
-    const userData = data?.data?.result?.user
+    const data = useSelector(selectAuth)
+    const userData = data?.user?.user
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()

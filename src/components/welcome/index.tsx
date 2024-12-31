@@ -1,10 +1,14 @@
+'use client'
 import { useTranslations } from 'next-intl'
 import React from 'react'
 import LogoWithText from '../logo/logoWithText'
-import { Link } from '@/navigation'
+
 import { Button } from '../ui/button'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
 
 export default function Welcome() {
+    const { locale } = useParams()
     const t = useTranslations('welcome')
 
     return (
@@ -18,12 +22,12 @@ export default function Welcome() {
                     <p className="text-lg font-normal text-[#4b737e]">
                         {t('description')}
                     </p>
-                    <Link href={`/`}>
+                    <Link href={`/${locale}`}>
                         <Button className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                             Back to E-Comme
                         </Button>
                     </Link>
-                    <Link href={'/dashboard/profile'}>
+                    <Link href={`/${locale}/dashboard/profile`}>
                         <span className="mx-auto cursor-pointer text-[#3570DB]">
                             Completion of specifications
                         </span>

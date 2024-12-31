@@ -1,9 +1,9 @@
+'use client'
 import { getCartAPI } from '@/queries/cart/useCart'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 import { FormattedPrice } from '@/queries/types'
 
-// Define the structure of a cart item
 export interface CartItem {
     id: string
     qty: number
@@ -69,7 +69,7 @@ export type AddressCart = {
         createdAt: string | null
         deletedAt: string | null
     }
-    additionalForAddress:string
+    additionalForAddress: string
     name: string
     type: string
     phone: string
@@ -138,20 +138,17 @@ export interface CartData {
     availablePaymentMethods?: AvailablePaymentMethod[]
 }
 
-// Define the structure of the response from the API
 export interface GetResponseCart {
     result: CartData
     success: boolean
 }
 
-// Define the initial state of the cart
 interface CartState {
     cart: CartData | null
     isLoading: boolean
     error: string | null
 }
 
-// Initial state
 const initialState: CartState = {
     cart: {
         availableShipmentMethods: [],
@@ -177,7 +174,7 @@ const initialState: CartState = {
     isLoading: false,
     error: null,
 }
-// Async thunk to get cart data
+
 export const getCartData = createAsyncThunk(
     'cart/getCart',
     async (_, { rejectWithValue }) => {
@@ -194,7 +191,6 @@ export const getCartData = createAsyncThunk(
     }
 )
 
-// Create a slice of the store
 const cartSlice = createSlice({
     name: 'cart',
     initialState,
@@ -227,11 +223,8 @@ const cartSlice = createSlice({
     },
 })
 
-// Export actions
 export const { setLoading, setError } = cartSlice.actions
 
-// Selector to get cart state
 export const selectCart = (state: RootState) => state.cart
 
-// Export the reducer
 export default cartSlice.reducer

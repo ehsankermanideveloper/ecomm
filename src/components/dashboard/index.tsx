@@ -5,13 +5,12 @@ import OrderDashboard from '@/components/dashboard/order/dashboard'
 // import EcommPlusLink from '@/components/dashboard/sidebar/ecommPlusLink'
 import SidebarMenu from '@/components/dashboard/sidebar/menu'
 import UserInfo from '@/components/dashboard/sidebar/userInfo'
-import useUserData from '@/queries/auth/useUserData'
-// import dynamic from 'next/dynamic'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useSelector } from 'react-redux'
 
 export default function DashboardPage() {
-    const { userData } = useUserData()
-    const user = userData?.data?.result?.user
-
+    const data = useSelector(selectAuth)
+    const user = data?.user
     return (
         <div className="flex flex-col gap-3 lg:gap-6">
             <div className="flex flex-col gap-3 bg-white p-6 lg:hidden">
@@ -26,7 +25,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="lg:hidden">
-                <SidebarMenu userData={userData?.data?.result} />
+                <SidebarMenu userData={user} />
             </div>
         </div>
     )

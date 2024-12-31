@@ -1,18 +1,19 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useState, type FC } from 'react'
+import { useSelector } from 'react-redux'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
-import useUserData from '@/queries/auth/useUserData'
-import { useTranslations } from 'next-intl'
 
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
-    const { userData: data } = useUserData()
-    const userData = data?.data?.result?.user
+    const user = useSelector(selectAuth)
+    const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const userTranslate = useTranslations('header.user')
 
@@ -27,7 +28,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                 <span className="flex flex-row justify-start gap-1">
                     <span className="max-w-[8ch] truncate">
                         {userData ? (
-                            (userData?.email ?? userData?.phone)
+                            userData?.email ?? userData?.phone
                         ) : (
                             <Link href={'/auth'}>{userTranslate('title')}</Link>
                         )}

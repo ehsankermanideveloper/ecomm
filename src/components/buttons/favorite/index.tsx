@@ -8,12 +8,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
-import useUserData from '@/queries/auth/useUserData'
-import { Loader2 } from 'lucide-react'
-import { ButtonFavoriteProps } from './type'
-import Modal2 from '@/components/modals/modal2'
-import { Button } from '@/components/ui/button'
 import { AuthModal } from '@/components/auth/AuthModal'
+import Modal2 from '@/components/modals/modal2'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { Loader2 } from 'lucide-react'
+import { useSelector } from 'react-redux'
+import { ButtonFavoriteProps } from './type'
 
 export default function ButtonFavorite({
     place,
@@ -25,7 +25,9 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const queryClient = useQueryClient()
-    const { user, status: authStatus } = useUserData()
+    const userData = useSelector(selectAuth)
+    const user = userData?.user
+    const authStatus = userData?.status
 
     const [status, setStatus] = useState(false)
 

@@ -8,7 +8,7 @@ type Props = {
     captchaKey?: string
 }
 
-type Result = {}
+type Result = { ts: number }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
     const response = await fetch(`${apiUrl}/auth/send-code?lang=en`, {

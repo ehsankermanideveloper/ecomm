@@ -10,10 +10,11 @@ import ForgetPasswordGetUserNameForm from './ForgetPasswordGetUserNameForm'
 import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
-import TextSwiper from './TextSwiper.tsx/TextSwiper'
-import useUserData from '@/queries/auth/useUserData'
 import { Link, useRouter } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
 import { useTranslations } from 'next-intl'
+import { useSelector } from 'react-redux'
+import TextSwiper from './TextSwiper.tsx/TextSwiper'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -29,8 +30,8 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const userData = useUserData()
-    const user = userData?.user?.user
+    const userData = useSelector(selectAuth)
+    const user = userData?.user
     const { param } = useQueryParams()
     const translateAuth = useTranslations('auth')
 

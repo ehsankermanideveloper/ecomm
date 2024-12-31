@@ -32,46 +32,39 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     } = useForm<IFormInput>()
     const { setParam, param } = useQueryParams()
 
-    const emailOrPhoneNumber = param('emailOrPhoneNumber')
+    const emailOrPhoneNumber = param('emailOrPhoneNumber') ?? ''
 
     const sendOTPCode = useMutation({
-        mutationFn: (data: IFormInput) =>
-            sendOTP(data)
-                .then((data) => {
-                    setParam([
-                        { name: 'form', value: FormType.getVerificationCode },
-                        {
-                            name: 'emailOrPhoneNumber',
-                            value: emailOrPhoneNumber || '',
-                        },
-                    ])
-                })
-                .catch((err) => {
-                    setError('emailOrPhoneNumber', {
-                        type: 'manual',
-                        message: err.message,
-                    })
-                }),
+        mutationFn: sendOTP,
+        onSuccess: (result) => {
+            setParam([
+                {
+                    name: 'type',
+                    value: data?.result?.available
+                        ? typeOfAction.SIGNIN
+                        : typeOfAction.SIGNUP,
+                },
+                {
+                    name: 'form',
+                    value: FormType.getVerificationCode,
+                },
+                {
+                    name: 'emailOrPhoneNumber',
+                    value: getValues('emailOrPhoneNumber'),
+                },
+                { name: 'codeTime', value: String(result.result?.ts) ?? '' },
+            ])
+        },
+        onError: (err) => {
+            setError('emailOrPhoneNumber', {
+                type: 'manual',
+                message: err.message,
+            })
+        },
     })
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
-        mutationFn: ({
-            emailOrPhoneNumber,
-        }: {
-            emailOrPhoneNumber: string
-        }) => {
-            return checkUser({ emailOrPhoneNumber })
-        },
-        onSuccess: (data) => {
-            if (
-                data?.result?.available === false &&
-                !data?.result?.needCaptcha
-            ) {
-                sendOTPCode.mutate({
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                })
-            }
-        },
+        mutationFn: checkUser,
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
@@ -80,14 +73,12 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
 
     useEffect(() => {
         if (isSuccess && data.success && data.result) {
-            if (data.result.available === false || !data?.result?.hasPassword) {
+            if (data.result.available === false && data?.result?.needCaptcha) {
                 setParam([
                     { name: 'captcha', value: data?.result?.needCaptcha },
                     {
                         name: 'form',
-                        value: data?.result?.needCaptcha
-                            ? FormType.captchaCode
-                            : FormType.getVerificationCode,
+                        value: FormType.captchaCode,
                     },
                     {
                         name: 'emailOrPhoneNumber',
@@ -95,20 +86,18 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                     },
                     {
                         name: 'type',
-                        value: data.result.available
-                            ? typeOfAction.SIGNIN
-                            : typeOfAction.SIGNUP,
+                        value: typeOfAction.SIGNUP,
                     },
                 ])
-            } else {
-                setParam([
-                    { name: 'captcha', value: data?.result?.needCaptcha },
-                    {
-                        name: 'emailOrPhoneNumber',
-                        value: getValues('emailOrPhoneNumber'),
-                    },
-                    { name: 'form', value: FormType.enterPassword },
-                ])
+            }
+            if (
+                data.result.available === false &&
+                data?.result?.needCaptcha === false
+            ) {
+                sendOTPCode.mutate({ emailOrPhoneNumber })
+            }
+            if (data.result.available && data?.result?.needCaptcha === false) {
+                sendOTPCode.mutate({ emailOrPhoneNumber })
             }
         }
         if (data?.snackbar?.message)

@@ -1,3 +1,4 @@
+'use client'
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
 import { getUserDataInit } from '@/queries/user/getUserData'
@@ -54,13 +55,10 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
-        const token = await getSession()
-        if (!token.accessToken) return
         const response = await getUserDataInit()
-
         if (response.success && response?.result) {
+            console.log({ response })
             dispatch(setUser(response?.result))
-            // dispatch(setToken())
         }
         return true
     }
@@ -108,9 +106,11 @@ const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
-        setUser(state, action: PayloadAction<any>) {
-            state.user = action.payload
-            state.status = 'succeeded'
+        setUser(state, action: PayloadAction<InitUserDataType>) {
+            if (action.payload?.user) {
+                state.user = action.payload
+                state.status = 'succeeded'
+            }
         },
 
         clearAuth(state) {

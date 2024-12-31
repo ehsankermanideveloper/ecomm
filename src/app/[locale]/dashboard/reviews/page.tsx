@@ -1,5 +1,12 @@
-import ReviewPage from '@/components/dashboard/reviews'
+import React from 'react'
 
 export default function page() {
-    return <ReviewPage />
+    const ReviewPage = React.lazy(
+        () => import('@/components/dashboard/reviews')
+    )
+    return (
+        <React.Suspense fallback={<div>Loading...</div>}>
+            <ReviewPage />
+        </React.Suspense>
+    )
 }

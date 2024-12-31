@@ -1,15 +1,21 @@
 'use client'
 import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 
-import { Link, useRouter } from '@/navigation'
+import { useRouter } from '@/navigation'
 
 import useDir from '@/hooks/useDir'
-import useUserData from '@/queries/auth/useUserData'
-import { logout } from '@/redux/auth/authSlice'
+import showUserName from '@/lib/showUserName'
+import { getUser, logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
+import { useEffect, type FC } from 'react'
+import { useSelector } from 'react-redux'
+import { AuthModal } from '../auth/AuthModal'
+import Modal2 from '../modals/modal2'
+import { Button } from '../ui/button'
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -17,21 +23,23 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
-import { Button } from '../ui/button'
-import Modal2 from '../modals/modal2'
-import { AuthModal } from '../auth/AuthModal'
-import showUserName from '@/lib/showUserName'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
+    const { locale } = useParams()
     const router = useRouter()
-    const { user: userData } = useUserData()
-    const user = userData?.user
+
+    const user = useSelector(selectAuth)
+    const userData = user?.user
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
     const dir = useDir()
+
+    useEffect(() => {
+        dispatch(getUser())
+    }, [])
 
     const t = useTranslations('header.user')
 
@@ -44,7 +52,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
         })
     }
 
-    return user ? (
+    return userData ? (
         <div className="z-30">
             <NavigationMenu className="bg-transparent" dir={dir}>
                 <NavigationMenuList>
@@ -85,7 +93,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                             </div>
                             <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
                             <ul className="flex h-auto w-60 flex-col gap-0 overflow-hidden rounded-2xl bg-[#fff] p-1">
-                                <Link href={'/dashboard/profile'}>
+                                <Link href={`/${locale}/dashboard/profile`}>
                                     <li className="flex w-full items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex items-center justify-start gap-1">
                                             <svg

@@ -9,8 +9,9 @@ import { useQueryClient } from '@tanstack/react-query'
 import useLocale from '@/hooks/useLocale'
 import { useTranslations } from 'next-intl'
 import { Menu } from '../type'
+import { InitUserDataType } from '@/_types/user'
 
-type Props = { userData: any }
+type Props = { userData: InitUserDataType | null }
 
 export default function SidebarMenu({ userData }: Props) {
     const t = useTranslations()
@@ -51,8 +52,7 @@ export default function SidebarMenu({ userData }: Props) {
 
                             {link === '/dashboard/notifications' && (
                                 <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-white text-xs font-semibold text-primary-500">
-                                    {userData?.data?.result?.notification
-                                        ?.count || 0}
+                                    {userData?.notification?.count || 0}
                                 </div>
                             )}
 

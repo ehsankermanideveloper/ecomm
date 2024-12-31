@@ -1,5 +1,13 @@
-import CustomerProfile from '@/components/dashboard/CustomerProfile'
+import React from 'react'
 
 export default function Page() {
-    return <CustomerProfile />
+    const CustomerProfile = React.lazy(
+        () => import('@/components/dashboard/CustomerProfile')
+    )
+
+    return (
+        <React.Suspense fallback={<div>Loading...</div>}>
+            <CustomerProfile />
+        </React.Suspense>
+    )
 }

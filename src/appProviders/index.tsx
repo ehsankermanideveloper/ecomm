@@ -21,7 +21,7 @@ export default function AppProviders({ children }: Props) {
         defaultOptions: {
             queries: {
                 refetchOnWindowFocus: false,
-                refetchInterval: 120000,
+                // refetchInterval: 120000,
                 // staleTime: 60000,
             },
         },

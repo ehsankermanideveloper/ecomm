@@ -1,3 +1,4 @@
+'use client'
 import { UploadImage } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'

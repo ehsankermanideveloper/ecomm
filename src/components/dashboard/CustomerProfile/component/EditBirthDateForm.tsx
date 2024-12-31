@@ -1,26 +1,12 @@
 'use client'
 
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/form/select/SelectWithActionButton'
 import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
-import { FormControl, FormItem, FormLabel } from '@/components/ui/form'
 import useLocale from '@/hooks/useLocale'
-import { createDaysArray, monthsArray, yearsArray } from '@/lib/CreateDaysArray'
-import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
-import { format, getDate, getMonth, getYear, parseISO, set } from 'date-fns'
-import { on } from 'events'
-import { CalendarIcon } from 'lucide-react'
+import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FC } from 'react'
+import { useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 interface EditBirthDateFormProps {
@@ -36,7 +22,7 @@ interface IFormInput {
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const t = useTranslations()
     const { locale } = useLocale()
-    const { updateUserData, refetchUserData, userData } = useUserData()
+    const { updateUserData, refetchUserData } = useUserData()
     const [openCalendar, setOpenCalendar] = useState<boolean>(false)
     const [date, setDate] = useState<Date>()
 
@@ -50,7 +36,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-     
         const birthDate = date ? format(date, 'yyyy-MM-dd') : ''
         updateUserData({ birthDate })
         handleClose && handleClose()

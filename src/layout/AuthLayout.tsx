@@ -3,9 +3,10 @@
 import { AuthModal } from '@/components/auth/AuthModal'
 import Modal2 from '@/components/modals/modal2'
 import useLoading from '@/hooks/useLoading'
-import useUserData from '@/queries/auth/useUserData'
+import { selectAuth } from '@/redux/auth/authSlice'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, type FC, type ReactNode } from 'react'
+import { useSelector } from 'react-redux'
 
 interface AuthLayoutProps {
     children: ReactNode
@@ -13,10 +14,10 @@ interface AuthLayoutProps {
 
 const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     const { setLoading } = useLoading()
-    const { status } = useUserData()
+    const user = useSelector(selectAuth)
+    const status = user?.status
     const btnRef = useRef<HTMLButtonElement>(null)
-    const { push, back } = useRouter()
-
+    const { back } = useRouter()
 
     useEffect(() => {
         setLoading(false)

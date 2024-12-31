@@ -1,5 +1,12 @@
-import DashboardPage from '@/components/dashboard'
+'use client'
+import React from 'react'
 
 export default function Dashboard() {
-    return <DashboardPage />
+    const DashboardPage = React.lazy(() => import('@/components/dashboard'))
+
+    return (
+        <React.Suspense fallback={<div>Loading...</div>}>
+            <DashboardPage />
+        </React.Suspense>
+    )
 }

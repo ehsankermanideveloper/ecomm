@@ -1,4 +1,4 @@
-// eslint-disable-next-line import/no-unresolved
+
 import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
 
