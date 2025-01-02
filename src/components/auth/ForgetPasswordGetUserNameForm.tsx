@@ -1,6 +1,6 @@
 import useLoading from '@/hooks/useLoading'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
-import { checkUser, typeOfAction, useSendOTP } from '@/queries/auth'
+import { checkUser, TypeOfAction, useSendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
@@ -57,12 +57,12 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 setParamsFn({
                     emailOrPhoneNumber,
                     formType: FormType.captchaCode,
-                    type: typeOfAction.FORGOTPASSWORD,
+                    type: TypeOfAction.FORGOTPASSWORD,
                 })
             else {
                 setParamsFn({
                     emailOrPhoneNumber,
-                    type: typeOfAction.FORGOTPASSWORD,
+                    type: TypeOfAction.FORGOTPASSWORD,
                 })
                 sendCode({ emailOrPhoneNumber })
             }

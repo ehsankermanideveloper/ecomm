@@ -1,7 +1,7 @@
 'use client'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { checkUser } from '@/queries/auth'
+import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
@@ -45,6 +45,11 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 })
                 return
             }
+            setParamsFn({
+                type: result?.available
+                    ? TypeOfAction.SIGNIN
+                    : TypeOfAction.SIGNUP,
+            })
 
             if (result?.available && result.hasPassword) {
                 setParamsFn({

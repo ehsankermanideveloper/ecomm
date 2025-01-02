@@ -2,7 +2,7 @@
 import {
     ForgetResponseData,
     LoginResponseData,
-    typeOfAction,
+    TypeOfAction,
     verifyOTP,
 } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
@@ -27,7 +27,7 @@ interface GetVerificationCodeFormProps {
 interface IFormInput {
     emailOrPhoneNumber: string
     code: string
-    type: typeOfAction
+    type: TypeOfAction
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
@@ -67,13 +67,21 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 })
                 return
             }
-            if (result?.token && type === typeOfAction.SIGNUP) {
+            if (result?.token && type === TypeOfAction.SIGNUP) {
                 dispatch(
                     login(result.token as LoginResponseData['token'])
                 ).then(async () => {
                     setParamsFn({ formType: FormType.welcome })
                 })
-            } else if (result?.token && type === typeOfAction.SIGNIN) {
+            }
+            else if (result?.token && type === TypeOfAction.SIGNIN) {
+                dispatch(
+                    login(result.token as LoginResponseData['token'])
+                ).then(async () => {
+                    setParamsFn({ formType: FormType.welcome })
+                })
+            }
+            else if (result?.token && type === TypeOfAction.SIGNIN) {
                 clearParams()
                 if (redirect) {
                     // @ts-expect-error
@@ -105,7 +113,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         mutate({
             code: data.code,
             emailOrPhoneNumber,
-            type: (type as typeOfAction) || typeOfAction.SIGNIN,
+            type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
         })
     }
     useEffect(() => {
@@ -116,7 +124,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [otp])
 
     useEffect(() => {
-        if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
+        if (isSuccess && data?.result?.token && type === TypeOfAction.SIGNUP)
             dispatch(
                 login(data?.result?.token as LoginResponseData['token'])
             ).then(async () => {
@@ -125,7 +133,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         else if (
             isSuccess &&
             data?.result?.token &&
-            type === typeOfAction.SIGNIN
+            type === TypeOfAction.SIGNIN
         )
             dispatch(
                 login(data?.result?.token as LoginResponseData['token'])
@@ -137,7 +145,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         else if (
             isSuccess &&
             data?.result?.token &&
-            type === typeOfAction.FORGOTPASSWORD
+            type === TypeOfAction.FORGOTPASSWORD
         ) {
             setParamsFn({
                 formType: FormType.changePassword,

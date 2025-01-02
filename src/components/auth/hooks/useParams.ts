@@ -1,4 +1,4 @@
-import { typeOfAction } from '@/queries/auth'
+import { TypeOfAction } from '@/queries/auth'
 import { FormType } from '..'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -7,7 +7,7 @@ type ParamsType = {
     available?: boolean
     hasPassword?: boolean
     needCaptcha?: boolean
-    type: typeOfAction
+    type: TypeOfAction
     formType: FormType
     emailOrPhoneNumber: string
     codeTime?: string|number

@@ -2,7 +2,7 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 import { Response } from '../types'
 
-export enum typeOfAction {
+export enum TypeOfAction {
     FORGOTPASSWORD = 'FORGOTPASSWORD',
     SIGNIN = 'SIGNIN',
     SIGNUP = 'SIGNUP',
@@ -11,7 +11,7 @@ export enum typeOfAction {
 type Props = {
     emailOrPhoneNumber: string
     code: string
-    type: typeOfAction
+    type: TypeOfAction
 }
 
 export type LoginResponseData = {

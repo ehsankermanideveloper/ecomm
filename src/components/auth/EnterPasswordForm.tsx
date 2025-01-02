@@ -1,5 +1,5 @@
 'use client'
-import { loginByPassword, typeOfAction, useSendOTP } from '@/queries/auth'
+import { loginByPassword, TypeOfAction, useSendOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
@@ -16,6 +16,7 @@ import { InputPassword } from '../form/InputPassword'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import useLoading from '@/hooks/useLoading'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -29,6 +30,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
     const pathname = usePathname()
     const translateAuth = useTranslations('auth')
+    const { setLoading } = useLoading()
 
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
@@ -51,7 +53,17 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const { mutate, isPending } = useMutation({
         mutationFn: loginByPassword,
-        onSuccess: ({ result, success, snackbar }) => {
+        onMutate: () => {
+            setLoading(true)
+        },
+        onSuccess: ({ result, success, snackbar, error }) => {
+            if (error?.code === 9014) {
+                setParamsFn({ needCaptcha: true })
+                setError('password', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
+            }
             if (!success) {
                 setError('password', {
                     type: 'manual',
@@ -60,15 +72,19 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                dispatch(login(result.token)).then(async () => {
-                    clearParams()
-                    if (redirect) {
-                        // @ts-expect-error
-                        router.push(`/${backUrl ?? '/'}`)
-                    } else {
-                        router.replace(pathname)
-                    }
-                })
+                dispatch(login(result.token))
+                    .then(async () => {
+                        clearParams()
+                        if (redirect) {
+                            // @ts-expect-error
+                            router.push(`/${backUrl ?? '/'}`)
+                        } else {
+                            router.replace(pathname)
+                        }
+                    })
+                    .finally(() => {
+                        setLoading(false)
+                    })
             }
         },
         onError: (error) => {
@@ -148,7 +164,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 onClick={() =>
                     setParamsFn({
                         formType: FormType.getUserNameForgetPassword,
-                        type: typeOfAction.FORGOTPASSWORD,
+                        type: TypeOfAction.FORGOTPASSWORD,
                     })
                 }
             >
