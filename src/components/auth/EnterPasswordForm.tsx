@@ -58,6 +58,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
         },
         onSuccess: ({ result, success, snackbar, error }) => {
             if (error?.code === 9014) {
+                setLoading(false)
                 setParamsFn({ needCaptcha: true })
                 setError('password', {
                     type: 'manual',
@@ -65,6 +66,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 })
             }
             if (!success) {
+                setLoading(false)
                 setError('password', {
                     type: 'manual',
                     message: snackbar?.message,
@@ -93,6 +95,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 message: error?.message,
             })
         },
+        
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>
