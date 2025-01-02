@@ -10,6 +10,8 @@ import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
+import useParams, { ParamsEnum } from './hooks/useParams'
+import { toast } from 'react-toastify'
 
 interface ChangePasswordFormProps {}
 
@@ -28,12 +30,25 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
         formState: { errors },
         watch,
     } = useForm<IFormInput>()
-    const { param, setParam } = useQueryParams()
+    const { param, setParamsFn } = useParams()
     const router = useRouter()
-    const token = param('token')
+    const token = param(ParamsEnum.token)
 
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePassword,
+        onSuccess: ({ success, snackbar }) => {
+            if (success) {
+                toast.success(snackbar?.message)
+                setParamsFn({ formType: FormType.getUserName })
+            } else {
+                toast.error(snackbar?.message)
+            }
+        },
+        onError: (error) => {
+            if (error?.message) {
+                setError('password', { message: error.message })
+            }
+        },
     })
 
     const decoded = jwtDecode<{ exp: number }>(token ?? '')
@@ -51,8 +66,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
 
     useEffect(() => {
         if (timeLeft <= 0) {
-            alert(t('time-expired'))
-            setParam([{ name: 'form', value: FormType.captchaCode }])
+            toast.info(t('time-expired'))
+            setParamsFn({ formType: FormType.captchaCode })
         }
     }, [timeLeft, router])
 
@@ -64,15 +79,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             })
         }
     }
-
-    useEffect(() => {
-        if (isSuccess) {
-            setParam([{ name: 'form', value: FormType.getUserName }])
-        }
-        if (isError && error?.message) {
-            setError('password', { message: error.message })
-        }
-    }, [isSuccess, isError, data, error, setParam, router])
 
     const password = watch('password')
 
@@ -97,9 +103,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
                             ? `0${timeLeft % 60}`
                             : timeLeft % 60,
                 })}
-                {/* Time left: {Math.floor(timeLeft / 60)}:
+                : {Math.floor(timeLeft / 60)}:
                 {timeLeft % 60 < 10 ? `0${timeLeft % 60}` : timeLeft % 60}{' '}
-                minutes */}
             </div>
 
             <InputPassword

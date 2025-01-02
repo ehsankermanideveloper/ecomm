@@ -1,6 +1,5 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParams'
-import { loginByPassword, sendOTP } from '@/queries/auth'
+import { loginByPassword, typeOfAction, useSendOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
@@ -8,95 +7,92 @@ import { Edit } from 'iconsax-react'
 
 import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { v4 as uuidv4 } from 'uuid'
 import { FormType } from '.'
+import Captcha from '../captcha'
 import { InputPassword } from '../form/InputPassword'
+import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
 }
 interface IFormInput {
     password: string
+    captchaCode: string
+    captchaKey: string
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
     const pathname = usePathname()
     const translateAuth = useTranslations('auth')
+
+    const [uid, setUid] = useState<string>()
+    const [captcha, setCaptcha] = useState<ReactNode>()
+
+    const { data, mutate: sendCode } = useSendOTP()
+
     const {
         register,
         handleSubmit,
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
-    const { param, setParam } = useQueryParams()
+
+    const { param, setParamsFn, clearParams } = useParams()
     const dispatch = useAppDispatch()
     const router = useRouter()
-    const backUrl = param('backUrl')
-    const captcha = param('captcha')
-    const emailOrPhoneNumber = param('emailOrPhoneNumber')
 
-    const { data, isError, isSuccess, mutate, isPending, error } = useMutation({
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
+    const needCaptcha = param(ParamsEnum.needCaptcha) === 'true' ? true : false
+
+    const { mutate, isPending } = useMutation({
         mutationFn: loginByPassword,
-    })
-
-    const { mutate: sendCode } = useMutation({
-        mutationFn: sendOTP,
-        onSuccess: () => {
-            setParam([
-                {
-                    name: 'form',
-                    value: FormType.getVerificationCode,
-                },
-                { name: 'type', value: 'SIGNIN' },
-            ])
+        onSuccess: ({ result, success, snackbar }) => {
+            if (!success) {
+                setError('password', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
+                return
+            }
+            if (result?.token) {
+                dispatch(login(result.token)).then(async () => {
+                    clearParams()
+                    if (redirect) {
+                        // @ts-expect-error
+                        router.push(`/${backUrl ?? '/'}`)
+                    } else {
+                        router.replace(pathname)
+                    }
+                })
+            }
+        },
+        onError: (error) => {
+            setError('password', {
+                type: 'manual',
+                message: error?.message,
+            })
         },
     })
 
-    const handleSendCode = () => {
-        if (captcha === 'false' && emailOrPhoneNumber)
-            sendCode({ emailOrPhoneNumber })
-        else {
-            setParam([
-                {
-                    name: 'form',
-                    value: captcha
-                        ? FormType.captchaCode
-                        : FormType.getVerificationCode,
-                },
-                { name: 'type', value: 'SIGNIN' },
-            ])
-        }
+    const onSubmit: SubmitHandler<IFormInput> = (data) =>
+        mutate({ ...data, captchaKey: uid, emailOrPhoneNumber })
+
+    const generateCaptcha = async () => {
+        const newUid = await uuidv4()
+        setCaptcha(<Captcha uid={newUid} />)
+        setUid(newUid)
     }
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) =>
-        mutate({
-            emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
-            password: data.password,
-        })
-
     useEffect(() => {
-        if (isSuccess && data?.result?.token) {
-            dispatch(login(data?.result?.token)).then(async () => {
-                if (redirect) {
-                    // @ts-expect-error
-                    router.push(`/${backUrl ?? '/'}`)
-                } else {
-                    router.replace(pathname)
-                    setTimeout(() => {
-                        window.location.reload()
-                    }, 10)
-                }
-            })
+        if (needCaptcha) {
+            generateCaptcha()
         }
-        if (isError && error?.message) {
-            setError('password', {
-                type: 'pattern',
-                message: error.message,
-            })
-        }
-    }, [data, isError, isSuccess, error])
+    }, [])
 
     return (
         <form
@@ -108,14 +104,30 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
-                onClick={() =>
-                    setParam([{ name: 'form', value: FormType.getUserName }])
-                }
+                onClick={() => setParamsFn({ formType: FormType.getUserName })}
             >
                 <Edit size="1.5rem" variant="Outline" />
                 {t('change-email-phone')}
             </span>
 
+            {needCaptcha && (
+                <>
+                    {captcha}
+                    <div className="flex w-full flex-col">
+                        <InputWithActionButton
+                            autoFocus
+                            placeholder="----"
+                            label={translateAuth('captcha-title')}
+                            {...register('captchaCode')}
+                        />
+                        {errors.captchaCode && (
+                            <span className="text-red-500">
+                                {errors.captchaCode.message}
+                            </span>
+                        )}
+                    </div>
+                </>
+            )}
             <div className="flex w-full flex-col">
                 <InputPassword
                     autoFocus
@@ -134,12 +146,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             <span
                 className="cursor-pointer text-[#3570DB]"
                 onClick={() =>
-                    setParam([
-                        {
-                            name: 'form',
-                            value: FormType.getUserNameForgetPassword,
-                        },
-                    ])
+                    setParamsFn({
+                        formType: FormType.getUserNameForgetPassword,
+                        type: typeOfAction.FORGOTPASSWORD,
+                    })
                 }
             >
                 {t('password-forget')}
@@ -153,7 +163,13 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             </Button>
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={handleSendCode}
+                onClick={() =>
+                    needCaptcha
+                        ? setParamsFn({
+                              formType: FormType.captchaCode,
+                          })
+                        : sendCode({ emailOrPhoneNumber })
+                }
             >
                 {t('sign-otp')}
             </span>

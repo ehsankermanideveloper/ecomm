@@ -32,9 +32,6 @@ export function UploadImage({
                     ...img,
                     { link: res.result.link, id: res.result.id },
                 ])
-            else {
-                console.log(res)
-            }
         },
     })
 
@@ -44,7 +41,6 @@ export function UploadImage({
         mutationFn: deleteFile,
         onSuccess: (res) => {
             if (res.success) {
-                console.log(res)
             } else {
                 alert('This action not work, Please not try!')
             }

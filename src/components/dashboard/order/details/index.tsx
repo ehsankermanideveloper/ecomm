@@ -75,7 +75,6 @@ export default function OrderDetails() {
     const { data: remainingData } = useBankTransferRemaining(code as string)
     const { data: bankTransferData } = useBankTransfer(code as string)
 
-    console.log('hello', remainingData)
 
     const cart = result?.cart
     const createdAt = result?.createdAt

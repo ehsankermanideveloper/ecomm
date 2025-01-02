@@ -1,5 +1,5 @@
 import useQueryParams from '@/hooks/useQueryParams'
-import { sendOTP } from '@/queries/auth'
+import { useSendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -10,48 +10,28 @@ import { FormType } from '.'
 import Captcha from '../captcha'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface CaptchaCodeProps {}
 
 interface IFormInput {
-    emailOrPhoneNumber: string
     captchaCode: string
     captchaKey: string
 }
 const CaptchaCode: FC<CaptchaCodeProps> = () => {
     const t = useTranslations()
+    const sendOtp = useSendOTP()
     const translateAuth = useTranslations('auth')
-    const [otp, setOtp] = useState<string | null>()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
-    const { param, setParam, clear } = useQueryParams()
-
+    const { param, setParamsFn } = useParams()
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
     const {
         register,
         handleSubmit,
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
-
-    const sendOTPCode = useMutation({
-        mutationFn: (data: IFormInput) =>
-            sendOTP(data)
-                .then((data) => {
-                    setParam([
-                        { name: 'form', value: FormType.getVerificationCode },
-                        {
-                            name: 'emailOrPhoneNumber',
-                            value: param('emailOrPhoneNumber') || '',
-                        },
-                    ])
-                })
-                .catch((err) => {
-                    setError('captchaCode', {
-                        type: 'manual',
-                        message: err.message,
-                    })
-                }),
-    })
 
     useEffect(() => {
         const captcha = async () => {
@@ -63,12 +43,16 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        sendOTPCode.mutate({
-            captchaCode: data.captchaCode,
-            captchaKey: uid || '',
-            emailOrPhoneNumber: param('emailOrPhoneNumber') || '',
-        })
+        sendOtp.mutate({ ...data, emailOrPhoneNumber })
     }
+
+    useEffect(() => {
+        if (!sendOtp.data?.success)
+            setError('captchaCode', {
+                type: 'manual',
+                message: sendOtp.data?.snackbar?.message,
+            })
+    }, [sendOtp?.data])
 
     return (
         <form
@@ -94,7 +78,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                 )}
             </div>
             <Button
-                disabled={sendOTPCode.isPending}
+                disabled={sendOtp.isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
@@ -104,7 +88,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             <span
                 className="mx-auto mt-14 flex cursor-pointer flex-row justify-center gap-1 text-primary-600 underline"
                 onClick={() => {
-                    setParam([{ name: 'form', value: FormType.getUserName }])
+                    setParamsFn({ formType: FormType.getUserName })
                 }}
             >
                 <Edit size="1.5rem" variant="Outline" />
@@ -113,7 +97,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             <span
                 className="mx-auto mt-8 cursor-pointer text-[#3570DB]"
                 onClick={() =>
-                    setParam([{ name: 'form', value: FormType.enterPassword }])
+                    setParamsFn({ formType: FormType.enterPassword })
                 }
             >
                 {t('sign-password')}

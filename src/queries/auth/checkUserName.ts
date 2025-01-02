@@ -8,7 +8,7 @@ type Props = {
 }
 
 type Result = {
-    available: false | true
+    available: boolean
     hasPassword: boolean
     needCaptcha: boolean
 }

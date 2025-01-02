@@ -1,4 +1,8 @@
+import { useMutation } from '@tanstack/react-query'
 import { Response } from '../types'
+import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
+import { FormType } from '@/components/auth'
+import { toast } from 'react-toastify'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -8,7 +12,7 @@ type Props = {
     captchaKey?: string
 }
 
-type Result = { ts: number }
+type Result = { ts: number; message?: string }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
     const response = await fetch(`${apiUrl}/auth/send-code?lang=en`, {
@@ -18,4 +22,28 @@ export async function sendOTP(data: Props): Promise<Response<Result>> {
     })
 
     return await response.json()
+}
+
+export const useSendOTP = () => {
+    const { param, setParamsFn } = useParams()
+    const type = param(ParamsEnum.type)
+    const { data, mutate, error, isPending } = useMutation({
+        mutationFn: sendOTP,
+        onSuccess: ({ success, result }) => {
+            if (success) {
+                setParamsFn({
+                    codeTime: result?.ts ?? '',
+                    formType: FormType.getVerificationCode,
+                })
+            } else {
+                toast.info(result?.message)
+                setParamsFn({
+                    codeTime: result?.ts ?? '',
+                    formType: FormType.getVerificationCode,
+                })
+            }
+        },
+    })
+
+    return { data, mutate, error, isPending }
 }

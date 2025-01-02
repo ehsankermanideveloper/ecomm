@@ -1,15 +1,15 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParams'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { checkUser, sendOTP, typeOfAction } from '@/queries/auth'
+import { checkUser } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -30,79 +30,60 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-    const { setParam, param } = useQueryParams()
 
-    const emailOrPhoneNumber = param('emailOrPhoneNumber') ?? ''
+    const { param, setParamsFn } = useParams()
 
-    const sendOTPCode = useMutation({
-        mutationFn: sendOTP,
-        onSuccess: (result) => {
-            setParam([
-                {
-                    name: 'type',
-                    value: data?.result?.available
-                        ? typeOfAction.SIGNIN
-                        : typeOfAction.SIGNUP,
-                },
-                {
-                    name: 'form',
-                    value: FormType.getVerificationCode,
-                },
-                {
-                    name: 'emailOrPhoneNumber',
-                    value: getValues('emailOrPhoneNumber'),
-                },
-                { name: 'codeTime', value: String(result.result?.ts) ?? '' },
-            ])
-        },
-        onError: (err) => {
-            setError('emailOrPhoneNumber', {
-                type: 'manual',
-                message: err.message,
-            })
-        },
-    })
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
-    const { data, error, isSuccess, isPending, mutate } = useMutation({
+    const { isPending, mutate } = useMutation({
         mutationFn: checkUser,
+        onSuccess: ({ result, success, snackbar }) => {
+            if (!success) {
+                setError('emailOrPhoneNumber', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
+                return
+            }
+
+            if (result?.available && result.hasPassword) {
+                setParamsFn({
+                    ...result,
+                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                    formType: FormType.enterPassword,
+                })
+                return
+            }
+            if (result?.needCaptcha) {
+                setParamsFn({
+                    ...result,
+                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                    formType: FormType.captchaCode,
+                })
+                return
+            }
+
+            if (result?.available) {
+                setParamsFn({
+                    ...result,
+                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                    formType: FormType.getVerificationCode,
+                })
+                return
+            }
+
+            setParamsFn({
+                ...result,
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                formType: FormType.getVerificationCode,
+            })
+            return
+        },
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
-
-    useEffect(() => {
-        if (isSuccess && data.success && data.result) {
-            if (data.result.available === false && data?.result?.needCaptcha) {
-                setParam([
-                    { name: 'captcha', value: data?.result?.needCaptcha },
-                    {
-                        name: 'form',
-                        value: FormType.captchaCode,
-                    },
-                    {
-                        name: 'emailOrPhoneNumber',
-                        value: getValues('emailOrPhoneNumber'),
-                    },
-                    {
-                        name: 'type',
-                        value: typeOfAction.SIGNUP,
-                    },
-                ])
-            }
-            if (
-                data.result.available === false &&
-                data?.result?.needCaptcha === false
-            ) {
-                sendOTPCode.mutate({ emailOrPhoneNumber })
-            }
-            if (data.result.available && data?.result?.needCaptcha === false) {
-                sendOTPCode.mutate({ emailOrPhoneNumber })
-            }
-        }
-        if (data?.snackbar?.message)
-            setError('emailOrPhoneNumber', { message: data?.snackbar?.message })
-    }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
         if (!value) return translateAuth('message-email-required')

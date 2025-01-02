@@ -18,7 +18,6 @@ export default function useUserData() {
         }
     }, [dispatch, data?.user])
 
-    console.log('hello', data)
 
     return { user: data?.user, status: data?.status, userData: null, refetch }
 }

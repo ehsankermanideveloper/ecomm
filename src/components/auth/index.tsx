@@ -15,6 +15,7 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { useTranslations } from 'next-intl'
 import { useSelector } from 'react-redux'
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -32,12 +33,10 @@ const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
     const userData = useSelector(selectAuth)
     const user = userData?.user
-    const { param } = useQueryParams()
     const translateAuth = useTranslations('auth')
-
-    const backUrl = param('backUrl')
-    const formType = param('form')
-
+    const { param } = useParams()
+    const formType = param(ParamsEnum.formType)
+    const backUrl = param(ParamsEnum.backUrl)
     useEffect(() => {
         if (
             user &&

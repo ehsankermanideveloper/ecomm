@@ -1,14 +1,14 @@
-import { useEffect, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { InputWithActionButton } from '../form/inputWithActionButton'
-import { Button } from '../ui/button'
-import { FormType } from '.'
-import useQueryParams from '@/hooks/useQueryParams'
-import { useMutation } from '@tanstack/react-query'
-import { checkUser, typeOfAction } from '@/queries/auth'
 import useLoading from '@/hooks/useLoading'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
+import { checkUser, typeOfAction, useSendOTP } from '@/queries/auth'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { useEffect, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { FormType } from '.'
+import { InputWithActionButton } from '../form/inputWithActionButton'
+import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -29,11 +29,15 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
-
-    const { param, setParam } = useQueryParams()
+    const {
+        data: sendCodeResult,
+        isPending: sendingCode,
+        mutate: sendCode,
+    } = useSendOTP()
+    const { param, setParamsFn } = useParams()
     const { setLoading } = useLoading()
 
-    const emailOrPhoneNumber = param('emailOrPhoneNumber')
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: checkUser,
@@ -49,19 +53,19 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
 
     useEffect(() => {
         if (isSuccess && data?.result?.available === true) {
-            setParam([
-                {
-                    name: 'emailOrPhoneNumber',
-                    value: getValues('emailOrPhoneNumber'),
-                },
-                {
-                    name: 'form',
-                    value: data?.result?.needCaptcha
-                        ? FormType.captchaCode
-                        : FormType.getVerificationCode,
-                },
-                { name: 'type', value: typeOfAction.FORGOTPASSWORD },
-            ])
+            if (data.result.needCaptcha)
+                setParamsFn({
+                    emailOrPhoneNumber,
+                    formType: FormType.captchaCode,
+                    type: typeOfAction.FORGOTPASSWORD,
+                })
+            else {
+                setParamsFn({
+                    emailOrPhoneNumber,
+                    type: typeOfAction.FORGOTPASSWORD,
+                })
+                sendCode({ emailOrPhoneNumber })
+            }
         }
         if (isSuccess && data?.result?.available === false) {
             setError('emailOrPhoneNumber', {

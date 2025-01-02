@@ -1,5 +1,7 @@
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
+import { Response } from '../types'
+
 export enum typeOfAction {
     FORGOTPASSWORD = 'FORGOTPASSWORD',
     SIGNIN = 'SIGNIN',
@@ -11,8 +13,22 @@ type Props = {
     code: string
     type: typeOfAction
 }
-// verify OTP code
-export const verifyOTP = async (data: Props) => {
+
+export type LoginResponseData = {
+    token: {
+        accessToken: string
+        refreshToken: string
+    }
+    permissions: string[]
+}
+export type ForgetResponseData = {
+    token: string
+    permissions: string[]
+}
+
+export const verifyOTP = async (
+    data: Props
+): Promise<Response<LoginResponseData | ForgetResponseData>> => {
     const response = await fetch(`${apiUrl}/auth/verify-code?lang=en`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

@@ -13,7 +13,7 @@ import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import LogoWithText from '../logo/logoWithText'
 import Welcome from '../welcome'
-
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -26,11 +26,11 @@ export enum FormType {
 }
 
 export function AuthModal() {
-    const { param } = useQueryParams()
+    const { param } = useParams()
     const translateAuth = useTranslations('auth')
     const [welcome, setWelcome] = useState(false)
 
-    const formType = param('form')
+    const formType = param(ParamsEnum.formType)
 
     useEffect(() => {
         if (formType === FormType.welcome) {

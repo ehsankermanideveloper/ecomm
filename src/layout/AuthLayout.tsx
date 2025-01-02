@@ -30,7 +30,6 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
 
     const handleClose = () => {
         setLoading(false)
-        console.log('close')
         back()
     }
 

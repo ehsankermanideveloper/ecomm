@@ -1,19 +1,24 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParams'
-import { typeOfAction, verifyOTP } from '@/queries/auth'
+import {
+    ForgetResponseData,
+    LoginResponseData,
+    typeOfAction,
+    verifyOTP,
+} from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 
 import useLoading from '@/hooks/useLoading'
-import { useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -33,14 +38,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     const t = useTranslations()
     const translateAuth = useTranslations('auth')
+    const pathname = usePathname()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()
 
-    const { param, setParam } = useQueryParams()
-    const type = param('type')
-    const backUrl = param('backUrl')
+    const { param, setParamsFn, clearParams } = useParams()
+    const type = param(ParamsEnum.type)
+    const backUrl = param(ParamsEnum.backUrl)
     const router = useRouter()
-    const codeTime = param('codeTime')
+    const codeTime = param(ParamsEnum.codeTime)
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const {
         handleSubmit,
@@ -52,6 +59,30 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     const { mutate, isError, isSuccess, data, error, isPending } = useMutation({
         mutationFn: verifyOTP,
+        onSuccess: ({ success, result, snackbar }) => {
+            if (!success) {
+                setError('code', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
+                return
+            }
+            if (result?.token && type === typeOfAction.SIGNUP) {
+                dispatch(
+                    login(result.token as LoginResponseData['token'])
+                ).then(async () => {
+                    setParamsFn({ formType: FormType.welcome })
+                })
+            } else if (result?.token && type === typeOfAction.SIGNIN) {
+                clearParams()
+                if (redirect) {
+                    // @ts-expect-error
+                    router.push(`/${backUrl ?? '/'}`)
+                } else {
+                    router.replace(pathname)
+                }
+            }
+        },
     })
 
     useEffect(() => {
@@ -59,12 +90,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             setTimeLeft(() => {
                 const currentTime = Math.floor(Date.now())
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
-                const differenceInMilliseconds =currentTime-codeTimestamp;
-                const differenceInSeconds = Math.floor(differenceInMilliseconds / 1000);
 
-                console.log({ differenceInSeconds, currentTime, codeTimestamp })
+                const differenceInMilliseconds =
+                    120 - (currentTime - codeTimestamp) / 1000
+                const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
-                return  differenceInSeconds > 0 ? differenceInSeconds : 0
+                return differenceInSeconds > 0 ? differenceInSeconds : 0
             })
         }, 1000)
         return () => clearInterval(timerId)
@@ -73,7 +104,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         mutate({
             code: data.code,
-            emailOrPhoneNumber: param('emailOrPhoneNumber') ?? '',
+            emailOrPhoneNumber,
             type: (type as typeOfAction) || typeOfAction.SIGNIN,
         })
     }
@@ -86,16 +117,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     useEffect(() => {
         if (isSuccess && data?.result?.token && type === typeOfAction.SIGNUP)
-            dispatch(login(data?.result?.token)).then(async () => {
-                setParam([{ name: 'form', value: FormType.welcome }])
+            dispatch(
+                login(data?.result?.token as LoginResponseData['token'])
+            ).then(async () => {
+                setParamsFn({ formType: FormType.welcome })
             })
         else if (
             isSuccess &&
             data?.result?.token &&
             type === typeOfAction.SIGNIN
         )
-            dispatch(login(data?.result?.token)).then(async () => {
-                // router.refresh()
+            dispatch(
+                login(data?.result?.token as LoginResponseData['token'])
+            ).then(async () => {
                 if (redirect)
                     // @ts-expect-error
                     router.push(`/${backUrl ?? '/'}`)
@@ -105,10 +139,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             data?.result?.token &&
             type === typeOfAction.FORGOTPASSWORD
         ) {
-            setParam([
-                { name: 'form', value: FormType.changePassword },
-                { name: 'token', value: data.result.token },
-            ])
+            setParamsFn({
+                formType: FormType.changePassword,
+                token: data.result.token as ForgetResponseData['token'],
+            })
         } else if (isError && error.message) {
             setError('code', { message: error.message, type: 'manual' })
         }
@@ -135,13 +169,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     bold: (chunks) => (
                         <strong className="text-black">{chunks}</strong>
                     ),
-                    user: param('emailOrPhoneNumber'),
+                    user: emailOrPhoneNumber,
                 })}
             </span>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
                 onClick={() => {
-                    setParam([{ name: 'form', value: FormType.getUserName }])
+                    setParamsFn({ formType: FormType.getUserName })
                 }}
             >
                 <Edit size="1.5rem" variant="Outline" />
@@ -200,7 +234,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>
-                    setParam([{ name: 'form', value: FormType.enterPassword }])
+                    setParamsFn({ formType: FormType.enterPassword })
                 }
             >
                 {t('sign-password')}
@@ -211,9 +245,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <strong
                         className="cursor-pointer text-[#3570DB]"
                         onClick={() =>
-                            setParam([
-                                { name: 'form', value: FormType.captchaCode },
-                            ])
+                            setParamsFn({ formType: FormType.captchaCode })
                         }
                     >
                         {t('resend')}
