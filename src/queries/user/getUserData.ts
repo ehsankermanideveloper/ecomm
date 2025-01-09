@@ -1,16 +1,19 @@
 import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { getSession } from '@/utils/session'
 
-export const getUserDataInit = async (): Promise<
-    Response<InitUserDataType>
-> => {
-    return await fetchWithAuth(`/user/init`, {
-        headers: {
-            'Content-Type': 'application/json',
-        },
-    }).then((r) => r.json())
-}
+export const getUserDataInit =
+    async (): Promise<Response<InitUserDataType> | null> => {
+        const token = await getSession()
+        const accessToken = token?.accessToken
+        if (!accessToken) return null
+        return await fetchWithAuth(`/user/init`, {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        }).then((r) => r.json())
+    }
 
 export type UpdateUserDataProps = {
     firstName?: string
