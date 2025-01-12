@@ -142,7 +142,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </span>
                                 </li>
                             </Link> */}
-                                <Link href={'/dashboard/order'}>
+                                <Link href={`/${locale}/dashboard/order`}>
                                     <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex flex-row items-center justify-start gap-1">
                                             <Bag2 className="h-4 w-4 font-normal text-[#070707]" />
@@ -151,7 +151,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </div>
                                     </li>
                                 </Link>
-                                <Link href={'/dashboard/notifications'}>
+                                <Link href={`/${locale}/dashboard/notifications`}>
                                     <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex flex-row items-center justify-start gap-1">
                                             <Notification className="h-4 w-4 font-normal text-[#070707]" />
@@ -182,7 +182,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </div>
                                 </li>
                             </Link> */}
-                                <Link href={'/dashboard/tickets'} className="">
+                                <Link href={`/${locale}/dashboard/tickets`} className="">
                                     <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex flex-row items-center justify-start gap-1">
                                             <TaskSquare className="h-4 w-4 font-normal text-[#070707]" />

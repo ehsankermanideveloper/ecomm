@@ -86,8 +86,8 @@ export const refreshToken = createAsyncThunk(
         }
 
         const response = await refreshTokenApi({ token: refreshToken })
-        if (response.result.accessToken) {
-            const token = response.result
+        if (response?.result.accessToken) {
+            const token = response?.result
             setSession(token)
             return token.accessToken
         } else {

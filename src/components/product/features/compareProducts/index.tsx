@@ -3,6 +3,7 @@ import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import Card from '@/components/carousels/products/card'
 
+
 const dataCompare = [
     {
         id: 'saving-1',

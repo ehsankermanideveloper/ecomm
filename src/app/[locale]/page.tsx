@@ -1,3 +1,5 @@
+const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
+
 import BannersBottom from '@/components/banners/bottom'
 import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
@@ -14,11 +16,11 @@ const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
     await fetch(`${baseUrl}/market/widgets`, {
-        headers: { 'Accept-Language': locale || 'en' },
+        headers: { 'Accept-Language': locale || defaultLocale||'en' },
         next: { revalidate: 600 },
     }).then((r) => r?.json())
 
-export default async function IndexPage({ params: { locale = 'en' } }) {
+export default async function IndexPage({ params: { locale = defaultLocale||'en' } }) {
     const data = await getData(locale)
 
     const widgets = data?.result || []

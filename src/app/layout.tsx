@@ -1,3 +1,4 @@
+const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
 import AppProviders from '@/appProviders'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import { cn } from '@/lib/utils'
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Props) {
     const cookieStore = cookies()
-    const lang = cookieStore.get('NEXT_LOCALE')?.value || 'en'
+    const lang = cookieStore.get('NEXT_LOCALE')?.value || defaultLocale
 
     return (
         <html

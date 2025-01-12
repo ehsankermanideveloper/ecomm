@@ -71,7 +71,7 @@ export default function useProductData({
         instances = [],
         suggestedInstance = null,
         attributes = [],
-    } = data?.success ? data.result : {}
+    } = data?.success ? data?.result : {}
 
     return {
         product,

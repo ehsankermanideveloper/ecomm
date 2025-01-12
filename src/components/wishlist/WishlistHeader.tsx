@@ -75,7 +75,7 @@ const WishlistHeader = () => {
                                                                             className="h-24 w-24"
                                                                             src={
                                                                                 product
-                                                                                    ?.galleries[0]
+                                                                                    ?.galleries?.[0]
                                                                                     ?.file
                                                                                     ?.link
                                                                             }

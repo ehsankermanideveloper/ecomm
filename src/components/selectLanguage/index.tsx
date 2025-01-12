@@ -1,7 +1,8 @@
 'use client'
+const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
+
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { usePathname } from '@/navigation'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import {
@@ -25,7 +26,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
     }
 
     useEffect(() => {
-        document.documentElement.lang = locale?.localeCode ?? 'en'
+        document.documentElement.lang = locale?.localeCode ?? defaultLocale??'fa-Af'
         document.documentElement.dir = locale?.direction ?? 'ltr'
     }, [locale])
 
