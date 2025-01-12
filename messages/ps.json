@@ -147,6 +147,8 @@
         "delivery-time": "وخت په {timeStart} تر {timeEnd} پورې"
     },
     "total": "ټول",
+    "price":"قیمت",
+    "brand":"برند",
     "categories": "کتګورۍ",
     "checkout": "چک آوټ",
     "from": "له",

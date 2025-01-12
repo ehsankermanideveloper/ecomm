@@ -55,6 +55,8 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
         slug,
     })
 
+    console.log({ data })
+
     const [filters, setFilters] = useState<ResultPLP['filters'] | null>(null)
 
     useEffect(() => {
@@ -72,6 +74,8 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
             setFilters(data?.pages[0]?.result?.filters)
         }
     }, [data])
+
+    console.log({ filters })
 
     return (
         <div className="grid w-full grid-cols-12 gap-6">

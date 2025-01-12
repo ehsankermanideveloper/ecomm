@@ -35,6 +35,13 @@ export type AttributesType = {
         value: string
     }[]
 }
+export type FilterPrice = {
+    value: number
+    currency: {
+        name: string
+        symbol: string
+    }
+}
 
 export type BrandsType = {
     id: string
@@ -44,9 +51,9 @@ export type BrandsType = {
     code: string
     value: string
 }
-type PriceRangeType = {
-    max: number
-    min: number
+export type PriceRangeType = {
+    max: FilterPrice
+    min: FilterPrice
 }
 
 export type ResultPLP = {

@@ -7,11 +7,12 @@ import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
 import { Brand, PriceRange } from './types'
-import { ResultPLP } from '@/queries/productList/getProductList'
+import { PriceRangeType, ResultPLP } from '@/queries/productList/getProductList'
+import { useTranslations } from 'next-intl'
 
 interface FilterSidebarProps {
-    filters?: ResultPLP['filters']|null
-    priceRange?: PriceRange
+    filters?: ResultPLP['filters'] | null
+    priceRange?: PriceRangeType
     brands?: Brand[]
     className?: string
 }
@@ -22,6 +23,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     priceRange,
 }) => {
     const isFirst = (index: number) => (index === 0 ? true : false)
+    const t = useTranslations()
     const {
         setPriceFilter,
         filters: selectedFilters,
@@ -33,6 +35,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
+
+    console.log({ priceRangeData })
 
     return (
         <ul
@@ -60,13 +64,14 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
             )}
             {priceRangeData && (
                 <li key={'price'} className="w-full">
-                    <CollapsibleLayoutItem name="Price" open>
+                    <CollapsibleLayoutItem name={t('price')} open>
                         <PriceRangSlider
                             from={price?.min}
                             to={price?.max}
                             onChange={onchange}
-                            {...priceRangeData}
                             className={className}
+                            max={priceRangeData?.max}
+                            min={priceRangeData?.min}
                         />
                     </CollapsibleLayoutItem>
                 </li>
@@ -75,7 +80,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
             {brandsData && (
                 <li key={'filter'} className="w-full">
                     <CollapsibleLayoutItem
-                        name="Brand"
+                        name={t('brand')}
                         open={
                             (brands?.length && brands?.length > 0) ||
                             selectedFilters?.brands?.length > 0

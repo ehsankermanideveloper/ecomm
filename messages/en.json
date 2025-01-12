@@ -297,6 +297,7 @@
     "order-ticket": "create ticket for order",
     "item": "Item",
     "price": "Price",
+    "brand": "Brand",
     "color": "Color",
     "warranty-12": "12 Month Warranty",
     "review-point": "Your Review Point",
