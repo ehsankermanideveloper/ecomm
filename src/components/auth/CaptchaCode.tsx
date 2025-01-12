@@ -66,6 +66,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    style={{direction:'ltr'}}
                     autoFocus
                     placeholder="----"
                     label={translateAuth('captcha-title')}

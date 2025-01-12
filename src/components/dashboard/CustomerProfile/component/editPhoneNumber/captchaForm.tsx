@@ -75,6 +75,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                    style={{ direction: 'ltr' }}
                     autoFocus
                     placeholder="----"
                     label={t('captcha-code')}

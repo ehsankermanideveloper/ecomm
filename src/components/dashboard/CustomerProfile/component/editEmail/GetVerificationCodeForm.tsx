@@ -24,7 +24,7 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
-    const {locale}=useParams()
+    const { locale } = useParams()
     const t = useTranslations()
     const translateAuth = useTranslations('auth')
     const { refetchUserData } = useUserData()
@@ -88,7 +88,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <div className="mx-auto w-fit justify-center">
+            <div
+                className="mx-auto w-fit justify-center"
+                style={{ direction: 'ltr' }}
+            >
                 <label className="text-sm font-medium text-[#3E5D66]">
                     {t('verify-code-number')}
                 </label>
@@ -117,6 +120,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         />
                     )}
                     inputStyle={{
+                        direction: 'ltr',
                         width: 48,
                         height: 48,
                         borderRadius: 12,

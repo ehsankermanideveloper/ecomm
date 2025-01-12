@@ -1,7 +1,7 @@
 'use client'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { checkUser, TypeOfAction } from '@/queries/auth'
+import { checkUser, TypeOfAction, useSendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
@@ -34,6 +34,12 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const { param, setParamsFn } = useParams()
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
+
+    const {
+        data: sendCodeResult,
+        isPending: sendingCode,
+        mutate: sendCode,
+    } = useSendOTP()
 
     const { isPending, mutate } = useMutation({
         mutationFn: checkUser,
@@ -74,6 +80,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                     formType: FormType.getVerificationCode,
                 })
+                sendCode({
+                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                })
                 return
             }
 
@@ -82,6 +91,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
             })
+            sendCode({ emailOrPhoneNumber: getValues('emailOrPhoneNumber') })
             return
         },
     })
@@ -113,7 +123,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                     defaultValue={emailOrPhoneNumber || ''}
                     placeholder="test@gmail.com"
                     label={translateAuth('label')}
+                    className="direction-alternate-reverse"
                     autoFocus
+                    style={{ direction: 'ltr' }}
                     {...register('emailOrPhoneNumber', {
                         validate: validateInput,
                     })}

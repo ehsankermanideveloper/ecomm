@@ -317,6 +317,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         placeholder={t('phone-number')}
                         label={t('phone-number')}
                         type="number"
+                        style={{ direction: 'ltr' }}
                     />
                 </div>
             </div>

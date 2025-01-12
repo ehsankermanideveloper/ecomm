@@ -13,7 +13,7 @@ type Result = {
     needCaptcha: boolean
 }
 
-// check user exist
+
 export const checkUser = async ({
     emailOrPhoneNumber,
     lang = 'en',

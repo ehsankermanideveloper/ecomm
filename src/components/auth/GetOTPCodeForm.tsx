@@ -73,15 +73,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 ).then(async () => {
                     setParamsFn({ formType: FormType.welcome })
                 })
-            }
-            else if (result?.token && type === TypeOfAction.SIGNIN) {
+            } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 dispatch(
                     login(result.token as LoginResponseData['token'])
                 ).then(async () => {
                     setParamsFn({ formType: FormType.welcome })
                 })
-            }
-            else if (result?.token && type === TypeOfAction.SIGNIN) {
+            } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 clearParams()
                 if (redirect) {
                     // @ts-expect-error
@@ -194,7 +192,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 <label className="text-sm font-medium text-[#3E5D66]">
                     {translateAuth('otp-label')}
                 </label>
-                <div dir="ltr">
+                <div style={{ direction: 'ltr' }}>
                     <OtpInput
                         value={otp ?? ''}
                         onChange={setOtp}
@@ -221,6 +219,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                             />
                         )}
                         inputStyle={{
+                            direction: 'ltr',
                             width: 48,
                             height: 48,
                             borderRadius: 12,

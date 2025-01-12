@@ -95,6 +95,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     defaultValue={emailOrPhoneNumber || ''}
+                    style={{ direction: 'ltr' }}
                     autoFocus
                     placeholder="test@gmail.com"
                     label={translateAuth('label')}

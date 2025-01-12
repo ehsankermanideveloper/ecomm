@@ -304,7 +304,7 @@ export default function BankPaymentConfirmation({
                                     <FormLabel className="text-grayscale-800">
                                         Transaction Reference No.
                                     </FormLabel>
-                                    <div>
+                                    <div style={{ direction: 'ltr' }}>
                                         <Input
                                             placeholder="Transaction Reference No."
                                             className="focus-visible:ring-0"

@@ -87,7 +87,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <div className="mx-auto w-fit justify-center">
+            <div
+                className="mx-auto w-fit justify-center"
+                style={{ direction: 'ltr' }}
+            >
                 <label className="text-sm font-medium text-[#3E5D66]">
                     Type your 6 digit security code
                 </label>
@@ -116,6 +119,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         />
                     )}
                     inputStyle={{
+                        direction: 'ltr',
                         width: 48,
                         height: 48,
                         borderRadius: 12,

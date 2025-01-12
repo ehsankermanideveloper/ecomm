@@ -134,6 +134,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                     {captcha}
                     <div className="flex w-full flex-col">
                         <InputWithActionButton
+                        style={{direction:'ltr'}}
                             autoFocus
                             placeholder="----"
                             label={translateAuth('captcha-title')}

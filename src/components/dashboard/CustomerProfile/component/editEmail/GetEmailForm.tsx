@@ -96,7 +96,8 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="w-full"
-                    placeholder="taet@email.com"
+                    style={{direction:'ltr'}}
+                    placeholder="test@gmail.com"
                     label={t('email')}
                     autoFocus
                     {...register('email', {
