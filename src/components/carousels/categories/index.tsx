@@ -29,18 +29,22 @@ export default function CarouselCategories() {
             >
                 {categories?.data?.map((category: any) => {
                     const slug = category?.slug
-                    const image = category?.image?.link
+                    const image =
+                        category?.image?.link ||
+                        '/defaultImages/No_image_available.svg'
                     const title = category?.name
 
                     return (
                         <SwiperSlide key={slug}>
-                            <Link
-                                // @ts-expect-error
-                                href={`/search/${slug}`}
-                                className="flex flex-col items-center gap-4"
-                            >
-                                <Card {...{ image, title }} />
-                            </Link>
+                            {slug && (
+                                <Link
+                                    //@ts-ignore
+                                    href={`/search/${slug}`}
+                                    className="flex flex-col items-center gap-4"
+                                >
+                                    <Card {...{ image, title }} />
+                                </Link>
+                            )}
                         </SwiperSlide>
                     )
                 })}
