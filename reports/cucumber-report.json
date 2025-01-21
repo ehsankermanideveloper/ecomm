@@ -1,0 +1,236 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "user-authentication-tests;login-should-be-success",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Login should be success",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 207457132
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "User navigates to the application",
+            "match": {
+              "location": "test/login/login.steps.ts:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8274913349
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 5,
+            "name": "User click on the login link",
+            "match": {
+              "location": "test/login/login.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 62534483
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User enter the username as \"989915783567\"",
+            "match": {
+              "location": "test/login/login.steps.ts:26"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1536851644
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "User enter the password as \"1qaz!QAZ\"",
+            "match": {
+              "location": "test/login/login.steps.ts:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 307744278
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "User click on the login button",
+            "match": {
+              "location": "test/login/login.steps.ts:45"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 22139283
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "Login should be success",
+            "match": {
+              "location": "test/login/login.steps.ts:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5005116616
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2081655224
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "user-authentication-tests;login-should-not-be-success",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Login should not be success",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 214014495
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "User navigates to the application",
+            "match": {
+              "location": "test/login/login.steps.ts:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 12677540626
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 5,
+            "name": "User click on the login link",
+            "match": {
+              "location": "test/login/login.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 54152569
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "User enter the username as \"989999999999\"",
+            "match": {
+              "location": "test/login/login.steps.ts:26"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1374440148
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 15,
+            "name": "User click on Sign in with password",
+            "match": {
+              "location": "test/login/login.steps.ts:34"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 313818570
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 16,
+            "name": "User enter the password as \"Passkoushik\"",
+            "match": {
+              "location": "test/login/login.steps.ts:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 36702667
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "User click on the login button",
+            "match": {
+              "location": "test/login/login.steps.ts:45"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 23002337
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "But ",
+            "line": 18,
+            "name": "Login should fail",
+            "match": {
+              "location": "test/login/login.steps.ts:62"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2003851819
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2067020484
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "user-authentication-tests",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "User Authentication tests",
+    "tags": [],
+    "uri": "test/login/login.feature"
+  }
+]
