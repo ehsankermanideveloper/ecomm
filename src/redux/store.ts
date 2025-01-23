@@ -21,7 +21,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: [],
+    blacklist: ['auth'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)
@@ -31,10 +31,8 @@ export const store = configureStore({
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
             serializableCheck: {
-                // Ignore these action types
                 ignoredActions: ['persist/PERSIST'],
-                // Optionally ignore paths in the state
-                ignoredPaths: ['_persist.register'], // if needed
+                ignoredPaths: ['_persist.register'],
             },
             immutableCheck: true,
         }),
@@ -43,7 +41,6 @@ export const store = configureStore({
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch
 
-// Use throughout your app instead of plain useDispatch and useSelector
 export const useAppDispatch: () => AppDispatch = useDispatch
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
 

@@ -1,8 +1,10 @@
+'use client'
 import { InputPassword } from '@/components/form/InputPassword'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/navigation'
-import { changePasswordAPI } from '@/queries/user/getUserData'
 import useUserData from '@/queries/user/useUserData'
+import { changePasswordAPI } from '@/queries/user/getUserData'
+
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -31,7 +33,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         watch,
     } = useForm<IFormInput>()
     const router = useRouter()
-    const { refetchUserData } = useUserData()
+    const { refetch:refetchUserData } = useUserData()
 
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePasswordAPI,

@@ -1,20 +1,16 @@
 'use client'
 import { SkeletonCard } from '@/components/loading/skeleton'
 import { Link } from '@/navigation'
-import {
-    OrderStatusResult
-} from '@/queries/order/orderStatus'
+import { usePaymentStatus } from '@/queries/order/orderStatus'
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 
-export default function PaymentStatus({
-    orderData,
-    isLoading,
-}: {
-    orderData: OrderStatusResult
-    isLoading: boolean
-}) {
+export default function PaymentStatus({ orderCode }: { orderCode: string }) {
     const t = useTranslations()
+
+    const { data, isLoading } = usePaymentStatus(orderCode as string)
+
+    const orderData = data?.result
 
     if (isLoading) return <SkeletonCard className="mx-auto" />
 

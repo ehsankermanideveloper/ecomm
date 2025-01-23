@@ -4,7 +4,6 @@ import type { FC } from 'react'
 import CaptchaForm from './captchaForm'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
 import GetVerificationCodeForm from './GetVerificationCodeForm'
-import useUserData from '@/queries/user/useUserData'
 
 interface EditPhoneNumberProps {
     handleClose?: () => void
@@ -17,7 +16,6 @@ export enum FormType {
 }
 
 const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
-    const { userData } = useUserData()
     const { param } = useQueryParams()
     const formType = param('form')
 

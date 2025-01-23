@@ -1,3 +1,4 @@
+'use client'
 import { useRouter } from '@/navigation'
 import useUserData from '@/queries/user/useUserData'
 import { logout as logoutUser } from '@/redux/auth/authSlice'
@@ -7,7 +8,7 @@ import { useQueryClient } from '@tanstack/react-query'
 export const useLogout = () => {
     const router = useRouter()
     const dispatch = useAppDispatch()
-    const { refetchUserData } = useUserData()
+    const { refetch: refetchUserData } = useUserData()
 
     const queryClient = useQueryClient()
     const logout = async () => {

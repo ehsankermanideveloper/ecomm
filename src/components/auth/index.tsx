@@ -13,7 +13,7 @@ import GetVerificationCodeForm from './GetOTPCodeForm'
 import { Link, useRouter } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useTranslations } from 'next-intl'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 import TextSwiper from './TextSwiper.tsx/TextSwiper'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
@@ -31,7 +31,7 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const userData = useSelector(selectAuth)
+    const userData = useSelector(selectAuth,shallowEqual)
     const user = userData?.user
     const translateAuth = useTranslations('auth')
     const { param } = useParams()

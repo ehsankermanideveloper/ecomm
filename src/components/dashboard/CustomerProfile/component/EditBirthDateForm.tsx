@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import useLocale from '@/hooks/useLocale'
 import useUserData from '@/queries/user/useUserData'
+
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import { useState, type FC } from 'react'
@@ -21,17 +22,11 @@ interface IFormInput {
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const t = useTranslations()
-    const { locale } = useLocale()
-    const { updateUserData, refetchUserData } = useUserData()
-    const [openCalendar, setOpenCalendar] = useState<boolean>(false)
+    const { updateUserData, refetch: refetchUserData } = useUserData()
+
     const [date, setDate] = useState<Date>()
 
-    const {
-        handleSubmit,
-        setValue,
-        watch,
-        formState: { errors },
-    } = useForm<IFormInput>({
+    const { handleSubmit } = useForm<IFormInput>({
         defaultValues: {},
     })
 

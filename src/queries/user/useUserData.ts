@@ -1,37 +1,33 @@
+'use client'
+import { getUser, selectAuth } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-
 import { useEffect } from 'react'
-
-import { getUserDataInit, updateUserDataAPI } from './getUserData'
-
-import { InitUserDataType } from '@/_types/user'
-import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
+import { updateUserDataAPI } from './getUserData'
 
 export default function useUserData() {
-    const [userData, setUserData] = useState<InitUserDataType>()
+    console.log('hello hook')
+    const data = useSelector(selectAuth)
+    const dispatch = useAppDispatch()
 
-    const {
-        data,
-        refetch: refetchUserData,
-        isLoading,
-    } = useQuery({
-        queryKey: ['userDataLarge'],
-        queryFn: getUserDataInit,
-    })
+    const refetch = () => {
+        // if (data.user === null) dispatch(getUser())
+    }
 
-    useEffect(() => {
-        if (data?.success) setUserData(data?.result)
-        else setUserData(undefined)
-    }, [data])
+    // useEffect(() => {
+    //     if (!data?.user) {
+    //         dispatch(getUser())
+    //     }
+    // }, [data?.user, dispatch])
 
     const { mutate: updateUserData } = useMutation({
         mutationFn: updateUserDataAPI,
         onSuccess: (data) => {
             if (data?.success) toast.success(data?.snackbar?.message)
             else toast.error(data?.snackbar?.message)
-            refetchUserData()
+            refetch()
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -39,9 +35,10 @@ export default function useUserData() {
     })
 
     return {
-        userData,
-        refetchUserData,
+        user: data?.user,
+        status: data?.status,
+        userData: data?.user?.user,
+        refetch,
         updateUserData,
-        isLoading,
     }
 }

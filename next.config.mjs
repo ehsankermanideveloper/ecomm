@@ -1,11 +1,10 @@
-
 import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
 
 const withNextIntl = createNextIntlPlugin()
 const withPWAConfig = withPWA({
     dest: 'public',
-    disable: false,
+    disable: true,
     register: true,
     skipWaiting: true,
 })
@@ -15,7 +14,28 @@ const domains = sites ? sites.split(',') : []
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    images: { domains },
+    images: {
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'api-prod.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'www.pngmart.com',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'ecomm-api.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+        ],
+    },
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))

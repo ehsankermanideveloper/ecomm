@@ -8,17 +8,16 @@ import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Profile2User, Share, ShieldTick } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
-import Banner from '../../banners/banner'
 import Breadcrumb from '../../breadcrumb'
-import ButtonFavorite from '../../buttons/favorite'
 import FeatureColors from '../features/colors'
 import FeatureProtection from '../features/protection'
 import FeatureSelect from '../features/select'
 import ReviewCount from '../reviewCount'
 import FeatureInfoIsNotProduct from './isNotProduct'
 import FeatureInfoIsProduct from './isProduct'
-import { useTranslations } from 'next-intl'
+import ButtonFavorite from '@/components/buttons/favorite'
 
 export default function InformationProduct() {
     const { product, attributes, suggestedInstance } = useProductData()
@@ -48,6 +47,7 @@ export default function InformationProduct() {
             <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
                 <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                     <ButtonFavorite
+                        style={1}
                         place="page"
                         className="end-4"
                         productId={product?.id}

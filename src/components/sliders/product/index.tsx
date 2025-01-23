@@ -35,7 +35,7 @@ export default function SliderProduct() {
                                             <Image
                                                 src={
                                                     file.link ??
-                                                    'https://example.com'
+                                                    ''
                                                 }
                                                 alt=""
                                                 width={200}
@@ -75,7 +75,7 @@ export default function SliderProduct() {
                         src={
                             galleries
                                 ? galleries[slide]?.file.link
-                                : 'https://example.com'
+                                : ''
                         }
                         alt=""
                         width={605}

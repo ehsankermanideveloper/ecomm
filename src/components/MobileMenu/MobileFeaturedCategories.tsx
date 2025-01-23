@@ -1,3 +1,4 @@
+'use client'
 import { Link } from '@/navigation'
 import useMenuCategories from '@/queries/categories/useMenuCategories'
 import type { FC } from 'react'

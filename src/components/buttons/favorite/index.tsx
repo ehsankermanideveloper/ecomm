@@ -12,7 +12,7 @@ import { AuthModal } from '@/components/auth/AuthModal'
 import Modal2 from '@/components/modals/modal2'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
 
 export default function ButtonFavorite({
@@ -25,7 +25,7 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const queryClient = useQueryClient()
-    const userData = useSelector(selectAuth)
+    const userData = useSelector(selectAuth, shallowEqual);
     const user = userData?.user
     const authStatus = userData?.status
 
@@ -91,10 +91,10 @@ export default function ButtonFavorite({
         }
     }, [authStatus, user])
 
-    if (user)
+    if (authStatus === 'succeeded' && user !== null)
         return (
             <>
-                {style == 1 || (
+                {style == 1 && (
                     <button
                         type="button"
                         aria-label="favorite"

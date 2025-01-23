@@ -6,10 +6,10 @@ import OrderDashboard from '@/components/dashboard/order/dashboard'
 import SidebarMenu from '@/components/dashboard/sidebar/menu'
 import UserInfo from '@/components/dashboard/sidebar/userInfo'
 import { selectAuth } from '@/redux/auth/authSlice'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 
 export default function DashboardPage() {
-    const data = useSelector(selectAuth)
+    const data = useSelector(selectAuth,shallowEqual)
     const user = data?.user
     return (
         <div className="flex flex-col gap-3 lg:gap-6">

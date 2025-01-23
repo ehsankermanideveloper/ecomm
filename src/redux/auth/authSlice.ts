@@ -25,7 +25,7 @@ const initialState: AuthState = {
     user: null,
     accessToken: null,
     refreshToken: null,
-    status: 'idle',
+    status: 'loading',
     error: null,
 }
 
@@ -38,6 +38,7 @@ export const login = createAsyncThunk(
         }: { accessToken: string; refreshToken: string },
         { dispatch }
     ) => {
+        console.log('hello')
         await setSession({ accessToken, refreshToken })
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
@@ -55,6 +56,8 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
+        console.log('hello1')
+
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
             dispatch(setUser(response?.result))

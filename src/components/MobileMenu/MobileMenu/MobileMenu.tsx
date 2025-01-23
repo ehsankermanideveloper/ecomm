@@ -5,14 +5,14 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useState, type FC } from 'react'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
 
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
-    const user = useSelector(selectAuth)
+    const user = useSelector(selectAuth,shallowEqual)
     const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const userTranslate = useTranslations('header.user')

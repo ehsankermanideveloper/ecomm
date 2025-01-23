@@ -13,7 +13,7 @@ interface IFormInput {
 }
 
 const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
-    const { updateUserData, refetchUserData, userData } = useUserData()
+    const { updateUserData, user: userData } = useUserData()
     const {
         register,
         handleSubmit,

@@ -1,8 +1,9 @@
-'use client'
 import PaymentStatus from '@/components/checkout/placeOrder/paymentStatus'
+import { SkeletonCard } from '@/components/loading/skeleton'
 import AuthLayout from '@/layout/AuthLayout'
 import { redirect } from '@/navigation'
 import { usePaymentStatus } from '@/queries/order/orderStatus'
+import React from 'react'
 
 export default function Page({
     params,
@@ -11,19 +12,14 @@ export default function Page({
 }) {
     const orderCode = params?.orderCode
 
-    const { data, isLoading } = usePaymentStatus(orderCode as string)
-
-    const orderData = data?.result
-
-    if (orderCode && orderData)
+    if (orderCode)
         return (
             <div className="flex flex-col items-center justify-center lg:pb-10 lg:pt-24">
-                <AuthLayout>
-                    <PaymentStatus
-                        isLoading={isLoading}
-                        orderData={orderData}
-                    />
-                </AuthLayout>
+                <React.Suspense fallback={<SkeletonCard />}>
+                    <AuthLayout>
+                        <PaymentStatus orderCode={orderCode} />
+                    </AuthLayout>
+                </React.Suspense>
             </div>
         )
 
