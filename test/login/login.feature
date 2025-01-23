@@ -11,7 +11,7 @@ Feature: User Authentication tests
     Then Login should be success
 
   Scenario: Login should not be success
-    Given User enter the username as "989999999999"
+    Given User enter the username as "989915783567"
     Given User click on Sign in with password
     Given User enter the password as "Passkoushik"
     When User click on the login button

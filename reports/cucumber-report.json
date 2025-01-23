@@ -4,65 +4,121 @@
     "elements": [
       {
         "description": "",
-        "id": "add-product-to-cart-and-verify-cart-item;user-adds-a-product-to-the-cart-and-verifies-the-cart-has-1-item",
+        "id": "order-register;user-registers-an-order-successfully",
         "keyword": "Scenario",
-        "line": 6,
-        "name": "User adds a product to the cart and verifies the cart has 1 item",
+        "line": 3,
+        "name": "User registers an order successfully",
         "steps": [
           {
             "keyword": "Before",
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 218258457
-            }
-          },
-          {
-            "keyword": "Before",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 240035801
+              "duration": 289009293
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
             "line": 4,
-            "name": "User navigates to the product page",
+            "name": "I open the product page",
             "match": {
-              "location": "test/addToCart/addToCart.steps.ts:22"
+              "location": "test/checkout/orderRegister.steps.ts:15"
             },
             "result": {
               "status": "passed",
-              "duration": 7831241066
+              "duration": 631657363
             }
           },
           {
             "arguments": [],
             "keyword": "When ",
-            "line": 7,
-            "name": "User click on add to cart",
+            "line": 5,
+            "name": "I add the product to the cart",
             "match": {
-              "location": "test/addToCart/addToCart.steps.ts:29"
+              "location": "test/checkout/orderRegister.steps.ts:27"
             },
             "result": {
-              "status": "failed",
-              "duration": 30005097267,
-              "error_message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Add to cart' })\u001b[22m\n\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/addToCart/addToCart.steps.ts:32:62)\n    at fulfilled (/home/saeed/projects/ecomm-client-web-next/test/addToCart/addToCart.steps.ts:5:58)"
+              "status": "passed",
+              "duration": 3051619709
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I view the cart",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3059240033
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I continue to checkout",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3044563869
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "I log in with \"989153344782\" and password \"1qaz!QAZ\"",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5370041166
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I add an address with \"test\", \"09153344782\", and \"test address\"",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:54"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11082648456
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "I select payment and confirm the order",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:67"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10278286764
             }
           },
           {
             "arguments": [],
             "keyword": "Then ",
-            "line": 8,
-            "name": "User navigate to cart and cart should have 1 item",
+            "line": 11,
+            "name": "I should see a \"Successful\" message",
             "match": {
-              "location": "test/addToCart/addToCart.steps.ts:35"
+              "location": "test/checkout/orderRegister.steps.ts:86"
             },
             "result": {
-              "status": "skipped",
-              "duration": 0
+              "status": "passed",
+              "duration": 7442420349
             }
           },
           {
@@ -70,15 +126,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2074131227
-            }
-          },
-          {
-            "keyword": "After",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 71821
+              "duration": 2092504404
             }
           }
         ],
@@ -86,12 +134,12 @@
         "type": "scenario"
       }
     ],
-    "id": "add-product-to-cart-and-verify-cart-item",
+    "id": "order-register",
     "line": 1,
     "keyword": "Feature",
-    "name": "Add product to cart and verify cart item",
+    "name": "Order Register",
     "tags": [],
-    "uri": "test/addToCart/addToCart.feature"
+    "uri": "test/checkout/orderRegister.feature"
   },
   {
     "description": "",
@@ -108,15 +156,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 208410527
-            }
-          },
-          {
-            "keyword": "Before",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 235569495
+              "duration": 338804063
             }
           },
           {
@@ -129,7 +169,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 5763143914
+              "duration": 4397029549
             }
           },
           {
@@ -142,7 +182,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 60597809
+              "duration": 89194218
             }
           },
           {
@@ -155,7 +195,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 2311992586
+              "duration": 2267278328
             }
           },
           {
@@ -168,7 +208,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 800750664
+              "duration": 842387646
             }
           },
           {
@@ -181,7 +221,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 39281928
+              "duration": 29662726
             }
           },
           {
@@ -194,7 +234,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 5004297752
+              "duration": 5006647627
             }
           },
           {
@@ -202,15 +242,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2071045656
-            }
-          },
-          {
-            "keyword": "After",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 117174
+              "duration": 2106590815
             }
           }
         ],
@@ -229,15 +261,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 208847571
-            }
-          },
-          {
-            "keyword": "Before",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 231879346
+              "duration": 344937697
             }
           },
           {
@@ -250,7 +274,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 4691654240
+              "duration": 3003611179
             }
           },
           {
@@ -263,20 +287,20 @@
             },
             "result": {
               "status": "passed",
-              "duration": 49789448
+              "duration": 111760580
             }
           },
           {
             "arguments": [],
             "keyword": "Given ",
             "line": 14,
-            "name": "User enter the username as \"989999999999\"",
+            "name": "User enter the username as \"989915783567\"",
             "match": {
               "location": "test/login/login.steps.ts:26"
             },
             "result": {
               "status": "passed",
-              "duration": 1853853393
+              "duration": 2121302649
             }
           },
           {
@@ -288,8 +312,9 @@
               "location": "test/login/login.steps.ts:34"
             },
             "result": {
-              "status": "passed",
-              "duration": 820905858
+              "status": "failed",
+              "duration": 30001199334,
+              "error_message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('span:has-text(\"Sign in with Password\")')\u001b[22m\n\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:35:64)\n    at /home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:8:71\n    at __awaiter (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:4:12)\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:47:12)"
             }
           },
           {
@@ -301,8 +326,8 @@
               "location": "test/login/login.steps.ts:38"
             },
             "result": {
-              "status": "passed",
-              "duration": 31913472
+              "status": "skipped",
+              "duration": 0
             }
           },
           {
@@ -314,8 +339,8 @@
               "location": "test/login/login.steps.ts:45"
             },
             "result": {
-              "status": "passed",
-              "duration": 27510976
+              "status": "skipped",
+              "duration": 0
             }
           },
           {
@@ -327,8 +352,8 @@
               "location": "test/login/login.steps.ts:62"
             },
             "result": {
-              "status": "passed",
-              "duration": 2002910493
+              "status": "skipped",
+              "duration": 0
             }
           },
           {
@@ -336,15 +361,7 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2087353906
-            }
-          },
-          {
-            "keyword": "After",
-            "hidden": true,
-            "result": {
-              "status": "passed",
-              "duration": 46805
+              "duration": 2109148323
             }
           }
         ],
