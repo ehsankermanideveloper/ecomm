@@ -36,7 +36,7 @@ const SelectLocation: FC<SelectLocationProps> = ({
     isNew,
 }) => {
     const t = useTranslations()
-    const [location, setLocation] = useState<Location>(heratLocation)
+    const [location, setLocation] = useState<Location>()
     const { setLoading } = useLoading()
     const { getAddressWithLocation } = useAddresses()
     const handleContinue = async () => {

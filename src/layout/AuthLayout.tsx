@@ -40,17 +40,19 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
 
     return (
         <>
-            <Modal2
-                trigger={
-                    <button ref={btnRef} className="hidden">
-                        Open Modal
-                    </button>
-                }
-                component={() => <AuthModal />}
-                modalName=""
-                className="h-[80vh] max-w-md p-0"
-                onClose={handleClose}
-            />
+            {status !== 'succeeded' && (
+                <Modal2
+                    trigger={
+                        <button ref={btnRef} className="hidden">
+                            Open Modal
+                        </button>
+                    }
+                    component={() => <AuthModal />}
+                    modalName=""
+                    className="h-[80vh] max-w-md p-0"
+                    onClose={handleClose}
+                />
+            )}
 
             {children}
         </>

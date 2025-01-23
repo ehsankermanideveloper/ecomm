@@ -4,6 +4,100 @@
     "elements": [
       {
         "description": "",
+        "id": "add-product-to-cart-and-verify-cart-item;user-adds-a-product-to-the-cart-and-verifies-the-cart-has-1-item",
+        "keyword": "Scenario",
+        "line": 6,
+        "name": "User adds a product to the cart and verifies the cart has 1 item",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 218258457
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 240035801
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "User navigates to the product page",
+            "match": {
+              "location": "test/addToCart/addToCart.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7831241066
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 7,
+            "name": "User click on add to cart",
+            "match": {
+              "location": "test/addToCart/addToCart.steps.ts:29"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 30005097267,
+              "error_message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Add to cart' })\u001b[22m\n\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/addToCart/addToCart.steps.ts:32:62)\n    at fulfilled (/home/saeed/projects/ecomm-client-web-next/test/addToCart/addToCart.steps.ts:5:58)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 8,
+            "name": "User navigate to cart and cart should have 1 item",
+            "match": {
+              "location": "test/addToCart/addToCart.steps.ts:35"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2074131227
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 71821
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "add-product-to-cart-and-verify-cart-item",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Add product to cart and verify cart item",
+    "tags": [],
+    "uri": "test/addToCart/addToCart.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
         "id": "user-authentication-tests;login-should-be-success",
         "keyword": "Scenario",
         "line": 7,
@@ -14,7 +108,15 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 207457132
+              "duration": 208410527
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 235569495
             }
           },
           {
@@ -27,7 +129,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 8274913349
+              "duration": 5763143914
             }
           },
           {
@@ -40,7 +142,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 62534483
+              "duration": 60597809
             }
           },
           {
@@ -53,7 +155,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 1536851644
+              "duration": 2311992586
             }
           },
           {
@@ -66,7 +168,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 307744278
+              "duration": 800750664
             }
           },
           {
@@ -79,7 +181,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 22139283
+              "duration": 39281928
             }
           },
           {
@@ -92,7 +194,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 5005116616
+              "duration": 5004297752
             }
           },
           {
@@ -100,7 +202,15 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2081655224
+              "duration": 2071045656
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 117174
             }
           }
         ],
@@ -119,7 +229,15 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 214014495
+              "duration": 208847571
+            }
+          },
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 231879346
             }
           },
           {
@@ -132,7 +250,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 12677540626
+              "duration": 4691654240
             }
           },
           {
@@ -145,7 +263,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 54152569
+              "duration": 49789448
             }
           },
           {
@@ -158,7 +276,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 1374440148
+              "duration": 1853853393
             }
           },
           {
@@ -171,7 +289,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 313818570
+              "duration": 820905858
             }
           },
           {
@@ -184,7 +302,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 36702667
+              "duration": 31913472
             }
           },
           {
@@ -197,7 +315,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 23002337
+              "duration": 27510976
             }
           },
           {
@@ -210,7 +328,7 @@
             },
             "result": {
               "status": "passed",
-              "duration": 2003851819
+              "duration": 2002910493
             }
           },
           {
@@ -218,7 +336,15 @@
             "hidden": true,
             "result": {
               "status": "passed",
-              "duration": 2067020484
+              "duration": 2087353906
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 46805
             }
           }
         ],

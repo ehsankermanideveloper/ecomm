@@ -180,7 +180,6 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <InputWithActionButton
                 className="col-span-12"
                 defaultValue={getValues('additionalForAddress')}
-                disabled={useMyName}
                 {...register('additionalForAddress', {
                     required: t('ThisFieldIsRequired'),
                 })}
