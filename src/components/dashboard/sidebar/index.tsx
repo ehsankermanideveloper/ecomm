@@ -1,12 +1,12 @@
 'use client'
 
 import { selectAuth } from '@/redux/auth/authSlice'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-    const data = useSelector(selectAuth)
+    const data = useSelector(selectAuth,shallowEqual)
 
     const userData = data?.user
 

@@ -20,10 +20,11 @@ import {
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import useUserData from '@/queries/user/useUserData'
+
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import useUserData from '@/queries/user/useUserData'
 
 interface NewAddressFormProps {
     postalAddress?: GetAddressWithLocationType
@@ -49,9 +50,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         updateAddress,
     } = useAddresses()
     const { userData } = useUserData()
-    const lastName = userData?.user?.lastName
-    const firstName = userData?.user?.firstName
-    const phone = userData?.user?.phone
+    const lastName = userData?.lastName
+    const firstName = userData?.firstName
+    const phone = userData?.phone
     const { partialAddInfo } = useCartActions()
     const {
         watch,
@@ -180,7 +181,6 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <InputWithActionButton
                 className="col-span-12"
                 defaultValue={getValues('additionalForAddress')}
-                disabled={useMyName}
                 {...register('additionalForAddress', {
                     required: t('ThisFieldIsRequired'),
                 })}

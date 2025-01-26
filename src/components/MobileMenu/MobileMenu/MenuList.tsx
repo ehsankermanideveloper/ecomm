@@ -9,7 +9,7 @@ import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 
 interface MenuListProps {
     open: boolean
@@ -17,7 +17,7 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const data = useSelector(selectAuth)
+    const data = useSelector(selectAuth,shallowEqual)
     const userData = data?.user?.user
 
     const dispatch = useAppDispatch()

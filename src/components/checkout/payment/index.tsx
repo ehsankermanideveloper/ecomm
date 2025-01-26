@@ -1,5 +1,6 @@
 'use client'
 import { Button } from '@/components/ui/button'
+import useLoading from '@/hooks/useLoading'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { Link, useRouter } from '@/navigation'
@@ -8,10 +9,11 @@ import {
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { CartData } from '@/redux/cart/cartSlice'
+import { selectCart } from '@/redux/cart/cartSlice'
 import { Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
+import { useSelector } from 'react-redux'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import SelectedAddress from '../address/components/selectedAddress'
 import SelectedShippingMethod from '../address/components/selectedShippingMethod'
@@ -21,13 +23,15 @@ import SelectPayment from './components/selectPayment'
 
 interface PaymentPageProps {
     className?: string
-    cart: CartData|null
 }
 
-const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
+const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
     const t = useTranslations()
+    const { setLoading } = useLoading()
     const translateCheckout = useTranslations('checkoutProduct')
     const { isDesktop } = useResponsive()
+    const cartData = useSelector(selectCart)
+    const cart = cartData?.cart
 
     const { push } = useRouter()
 
@@ -39,7 +43,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-
+        setLoading(true)
         await placeOrderAPI().then(async (placeOrderData) => {
             await getData()
 
@@ -58,18 +62,22 @@ const PaymentPage: FC<PaymentPageProps> = ({ className, cart }) => {
                 // @ts-expect-error
                 push(`/checkout/paymentPending/${placeOrderData?.orderCode}`)
             }
+            setLoading(false)
         })
     }
 
     return (
         <form
-            className="flex w-full flex-col justify-between gap-20 lg:flex-row mt-10"
+            className="mt-10 flex w-full flex-col justify-between gap-20 lg:flex-row"
             onSubmit={handleSubmit}
         >
             <div className={cn('flex flex-col gap-5', className)}>
                 <div className="flex w-full flex-row items-center justify-between">
                     {isDesktop ? (
-                        <PageTitle title={t('address')} backUrl="/checkout/address" />
+                        <PageTitle
+                            title={t('address')}
+                            backUrl="/checkout/address"
+                        />
                     ) : (
                         <PageTitle title={t('address')} />
                     )}

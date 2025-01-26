@@ -11,8 +11,8 @@ import { useMutation } from '@tanstack/react-query'
 import { FormType } from '.'
 import { phoneNumberRegex } from '@/lib/regex'
 import { CallCalling } from 'iconsax-react'
-import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -24,7 +24,7 @@ interface IFormInput {
 
 const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const t = useTranslations()
-    const { userData } = useUserData()
+    const { user:userData } = useUserData()
     const {
         register,
         getValues,

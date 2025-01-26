@@ -1,0 +1,379 @@
+[
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "order-register;user-registers-an-order-successfully",
+        "keyword": "Scenario",
+        "line": 3,
+        "name": "User registers an order successfully",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 289009293
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "I open the product page",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:15"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 631657363
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 5,
+            "name": "I add the product to the cart",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:27"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3051619709
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 6,
+            "name": "I view the cart",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:33"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3059240033
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 7,
+            "name": "I continue to checkout",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3044563869
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "I log in with \"989153344782\" and password \"1qaz!QAZ\"",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:43"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5370041166
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "I add an address with \"test\", \"09153344782\", and \"test address\"",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:54"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 11082648456
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 10,
+            "name": "I select payment and confirm the order",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:67"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10278286764
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "I should see a \"Successful\" message",
+            "match": {
+              "location": "test/checkout/orderRegister.steps.ts:86"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7442420349
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2092504404
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "order-register",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "Order Register",
+    "tags": [],
+    "uri": "test/checkout/orderRegister.feature"
+  },
+  {
+    "description": "",
+    "elements": [
+      {
+        "description": "",
+        "id": "user-authentication-tests;login-should-be-success",
+        "keyword": "Scenario",
+        "line": 7,
+        "name": "Login should be success",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 338804063
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "User navigates to the application",
+            "match": {
+              "location": "test/login/login.steps.ts:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4397029549
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 5,
+            "name": "User click on the login link",
+            "match": {
+              "location": "test/login/login.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 89194218
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 8,
+            "name": "User enter the username as \"989915783567\"",
+            "match": {
+              "location": "test/login/login.steps.ts:26"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2267278328
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 9,
+            "name": "User enter the password as \"1qaz!QAZ\"",
+            "match": {
+              "location": "test/login/login.steps.ts:38"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 842387646
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 10,
+            "name": "User click on the login button",
+            "match": {
+              "location": "test/login/login.steps.ts:45"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 29662726
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 11,
+            "name": "Login should be success",
+            "match": {
+              "location": "test/login/login.steps.ts:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5006647627
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2106590815
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "user-authentication-tests;login-should-not-be-success",
+        "keyword": "Scenario",
+        "line": 13,
+        "name": "Login should not be success",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 344937697
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 4,
+            "name": "User navigates to the application",
+            "match": {
+              "location": "test/login/login.steps.ts:18"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3003611179
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 5,
+            "name": "User click on the login link",
+            "match": {
+              "location": "test/login/login.steps.ts:22"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 111760580
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 14,
+            "name": "User enter the username as \"989915783567\"",
+            "match": {
+              "location": "test/login/login.steps.ts:26"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2121302649
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 15,
+            "name": "User click on Sign in with password",
+            "match": {
+              "location": "test/login/login.steps.ts:34"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 30001199334,
+              "error_message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('span:has-text(\"Sign in with Password\")')\u001b[22m\n\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:35:64)\n    at /home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:8:71\n    at __awaiter (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:4:12)\n    at World.<anonymous> (/home/saeed/projects/ecomm-client-web-next/test/login/login.steps.ts:47:12)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 16,
+            "name": "User enter the password as \"Passkoushik\"",
+            "match": {
+              "location": "test/login/login.steps.ts:38"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 17,
+            "name": "User click on the login button",
+            "match": {
+              "location": "test/login/login.steps.ts:45"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "But ",
+            "line": 18,
+            "name": "Login should fail",
+            "match": {
+              "location": "test/login/login.steps.ts:62"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2109148323
+            }
+          }
+        ],
+        "tags": [],
+        "type": "scenario"
+      }
+    ],
+    "id": "user-authentication-tests",
+    "line": 1,
+    "keyword": "Feature",
+    "name": "User Authentication tests",
+    "tags": [],
+    "uri": "test/login/login.feature"
+  }
+]

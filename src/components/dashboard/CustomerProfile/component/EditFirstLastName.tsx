@@ -1,9 +1,8 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import useUserAuthData from '@/queries/auth/useUserData'
-import useUser from '@/queries/auth/useUserData'
 import useUserData from '@/queries/user/useUserData'
+import useUser from '@/queries/user/useUserData'
 
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
@@ -20,7 +19,7 @@ interface IFormInput {
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const t = useTranslations()
-    const { updateUserData, userData } = useUserData()
+    const { updateUserData, user:userData } = useUserData()
 
     const { refetch } = useUser()
 

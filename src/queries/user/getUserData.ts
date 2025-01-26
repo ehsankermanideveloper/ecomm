@@ -96,7 +96,7 @@ export const createPasswordAPI = async (
     data: CreatePasswordProps
 ): Promise<ChangePasswordResponseType> => {
     const response = await fetchWithAuth('/user/set-password', {
-        method: 'POST',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })

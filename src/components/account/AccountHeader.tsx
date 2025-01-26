@@ -12,7 +12,7 @@ import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
-import { useSelector } from 'react-redux'
+import { shallowEqual, useSelector } from 'react-redux'
 import { AuthModal } from '../auth/AuthModal'
 import Modal2 from '../modals/modal2'
 import { Button } from '../ui/button'
@@ -23,6 +23,7 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
+import useUserData from '@/queries/user/useUserData'
 
 interface AccountHeaderProps {}
 
@@ -30,8 +31,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const { locale } = useParams()
     const router = useRouter()
 
-    const user = useSelector(selectAuth)
-    const userData = user?.user
+    const { userData, user } = useUserData()
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
@@ -60,7 +60,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                         <NavigationMenuTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
                             <ProfileCircle size="1.5rem" />
                             <span className="w-[10ch] truncate text-base font-medium">
-                                {showUserName({ user: userData })}
+                                {showUserName({ user })}
                             </span>
                         </NavigationMenuTrigger>
 
@@ -87,7 +87,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </span>
 
                                     <span className="text-sm font-semibold text-[#070707]">
-                                        {showUserName({ user: userData })}
+                                        {showUserName({ user })}
                                     </span>
                                 </div>
                             </div>
@@ -151,7 +151,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                         </div>
                                     </li>
                                 </Link>
-                                <Link href={`/${locale}/dashboard/notifications`}>
+                                <Link
+                                    href={`/${locale}/dashboard/notifications`}
+                                >
                                     <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex flex-row items-center justify-start gap-1">
                                             <Notification className="h-4 w-4 font-normal text-[#070707]" />
@@ -182,7 +184,10 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     </div>
                                 </li>
                             </Link> */}
-                                <Link href={`/${locale}/dashboard/tickets`} className="">
+                                <Link
+                                    href={`/${locale}/dashboard/tickets`}
+                                    className=""
+                                >
                                     <li className="flex w-full flex-row items-center justify-between px-[0.625rem] py-[0.5625rem]">
                                         <div className="flex flex-row items-center justify-start gap-1">
                                             <TaskSquare className="h-4 w-4 font-normal text-[#070707]" />

@@ -77,6 +77,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const ActionButton = ({ className }: { className?: string }) => (
         <Button
             type="submit"
+            name='checkout'
             disabled={disabledButton || cart?.cartItems?.length === 0}
             className={cn(commonButtonClasses, className)}
             onClick={handleBtn}

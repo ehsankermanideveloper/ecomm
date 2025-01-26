@@ -1,13 +1,10 @@
-'use client'
+import { MegaMenu } from '@/components/megaMenu'
+import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
+import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
+import SearchInput from '@/components/SearchInput'
 import { cn } from '@/lib/utils'
-import { usePathname } from 'next/navigation'
 import type { FC } from 'react'
 import HeadUp from './HeadUp'
-import { MegaMenu } from '@/components/megaMenu'
-import SearchInput from '@/components/SearchInput'
-import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
-import React from 'react'
-import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 
 interface indexProps {
     mobile?: boolean

@@ -70,7 +70,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[31.25rem]"
+            className="flex flex-col gap-6 w-full"
         >
             {captcha}
             <div className="flex w-full flex-col">

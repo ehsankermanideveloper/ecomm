@@ -17,7 +17,7 @@ interface ShowTicketProps {
 }
 
 const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
-    const { userData } = useUserData()
+    const { user:userData } = useUserData()
     const layoutRef = useRef<HTMLDivElement>(null)
     const { ticketId } = useTicketId()
     const { messages } = useMessages(ticketId)

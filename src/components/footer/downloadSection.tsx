@@ -21,7 +21,7 @@ const DownloadSection: FC<DownloadSectionProps> = ({}) => {
                     {/* <Button>Download for ios</Button> */}
                     <Button>
                         <a
-                            href="https://expo.dev/artifacts/eas/uBsFnfKik5nwESFrVJy8NA.apk"
+                            href="https://lian.storage.c2.liara.space/application_release/android/BSLA%20web%200.0.1.apk"
                             target="_blank"
                             rel="noopener noreferrer"
                             download={true}

@@ -34,6 +34,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
         >
             {cart?.availableShipmentMethods?.map((shippingMethod) => (
                 <div
+                  
                     key={shippingMethod?.id}
                     className={cn(
                         'flex w-full flex-col items-start justify-start',

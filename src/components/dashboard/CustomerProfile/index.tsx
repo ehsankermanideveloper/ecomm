@@ -11,7 +11,7 @@ import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
 import { useTranslations } from 'next-intl'
 import CreatePasswordForm from './component/CreatePasswordForm'
-import useUserData from '@/queries/auth/useUserData'
+import useUserData from '@/queries/user/useUserData'
 
 interface CustomerProfileProps {}
 

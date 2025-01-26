@@ -1,3 +1,4 @@
+'use client'
 import useQueryParams from '@/hooks/useQueryParams'
 
 import { Button } from '@/components/ui/button'
@@ -8,9 +9,9 @@ import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
 
-import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -27,7 +28,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { locale } = useParams()
     const t = useTranslations()
     const translateAuth = useTranslations('auth')
-    const { refetchUserData } = useUserData()
+    const { refetch:refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
     const { param, setParam } = useQueryParams()
