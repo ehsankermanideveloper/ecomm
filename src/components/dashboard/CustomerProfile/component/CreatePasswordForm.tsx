@@ -79,9 +79,9 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <p className="mt-5 text-lg font-medium text-grayscale-950">
+            {/* <p className="mt-5 text-lg font-medium text-grayscale-950">
                 {t('password-new')}
-            </p>
+            </p> */}
 
             <InputPassword
                 autoFocus

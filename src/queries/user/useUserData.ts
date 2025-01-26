@@ -13,7 +13,7 @@ export default function useUserData() {
     const dispatch = useAppDispatch()
 
     const refetch = () => {
-        // if (data.user === null) dispatch(getUser())
+        dispatch(getUser())
     }
 
     // useEffect(() => {
