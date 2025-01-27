@@ -16,6 +16,11 @@ import { useRef, type FC } from 'react'
 import DeleteAddress from './deleteAddress'
 import { useTranslations } from 'next-intl'
 import useLocale from '@/hooks/useLocale'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
 
 interface ShowAddressProps {
     address: ResultAddress
@@ -122,28 +127,26 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     />
                     {address?.name}
                 </span>
-                <DropdownMenu dir={locale?.direction}>
-                    <DropdownMenuTrigger>
+                <Popover>
+                    <PopoverTrigger asChild>
                         <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
                             <More className="rotate-90 text-gray-950" />
                         </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuItem>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" className="w-[10.5rem] p-1">
+                        <div className="grid">
                             <Button variant="ghost" onClick={handleEditAddress}>
                                 {t('address-edit')}
                             </Button>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem>
                             <Button
                                 variant="ghost"
                                 onClick={handleDeleteAddress}
                             >
                                 {t('address-delete')}
                             </Button>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                        </div>
+                    </PopoverContent>
+                </Popover>
             </section>
             <span className="w-full py-4 text-xl font-semibold text-gray-950">
                 {address?.postalAddress}

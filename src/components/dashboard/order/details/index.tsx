@@ -42,6 +42,11 @@ import useBankTransfer from '@/queries/order/useBankTransfer'
 import BankTransferTable from '../bankTransfer/table'
 import { useTranslations } from 'next-intl'
 import ShowPrice from '@/components/showPrice'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -74,7 +79,6 @@ export default function OrderDetails() {
 
     const { data: remainingData } = useBankTransferRemaining(code as string)
     const { data: bankTransferData } = useBankTransfer(code as string)
-
 
     const cart = result?.cart
     const createdAt = result?.createdAt
@@ -121,11 +125,27 @@ export default function OrderDetails() {
 
     return (
         <cardOrderContext.Provider value={valueContext}>
+            <CreateTicket
+                trigger={
+                    <Button
+                        id="createTicket"
+                        ref={createTicketRef}
+                        className="hidden"
+                        variant="ghost"
+                    >
+                        {t('createTicket')}
+                    </Button>
+                }
+                refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
+                refId={result?.id}
+                refType={TicketTypeEnum.ORDER}
+            />
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
                     className="lg:hidden"
                     url={`/dashboard/order/${slug}`}
                 />
+
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
                     {slug && !code
                         ? ` ${toCamelCaseCase(slug as string)} ${t('order')}`
@@ -167,38 +187,23 @@ export default function OrderDetails() {
                         />
                     )}
 
-                <CreateTicket
-                    trigger={
-                        <Button
-                            id="createTicket"
-                            ref={createTicketRef}
-                            className="hidden"
-                            variant="ghost"
-                        >
-                            {t('createTicket')}
-                        </Button>
-                    }
-                    refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
-                    refId={result?.id}
-                    refType={TicketTypeEnum.ORDER}
-                />
-                <DropdownMenu>
-                    <DropdownMenuTrigger>
+                <Popover>
+                    <PopoverTrigger asChild>
                         <Button className="h-12 w-12 rounded-full bg-white p-0 shadow-sm lg:rounded-lg lg:bg-gray-100">
                             <More className="rotate-90 text-gray-950" />
                         </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                        <DropdownMenuItem>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" className="w-[10.5rem] p-1">
+                        <div className="grid">
                             <Button
                                 variant="ghost"
                                 onClick={handleCreateTicket}
                             >
                                 {t('createTicket')}
                             </Button>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                        </div>
+                    </PopoverContent>
+                </Popover>
             </div>
 
             {/* <div className="flex items-center justify-between border-b border-grayscale-100 py-4 text-lg font-medium text-[#888888]">
