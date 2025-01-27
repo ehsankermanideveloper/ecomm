@@ -36,6 +36,7 @@ import { CalendarIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import BankPaymentModal from '../modal'
+import disableOnWheel from '@/lib/disableOnWheel'
 
 type Props = {
     orderDate: string | undefined
@@ -332,6 +333,7 @@ export default function BankPaymentConfirmation({
                                             value={field.value}
                                             onChange={field.onChange}
                                             type="number"
+                                            onFocus={disableOnWheel}
                                         />
                                         <FormMessage />
                                     </div>

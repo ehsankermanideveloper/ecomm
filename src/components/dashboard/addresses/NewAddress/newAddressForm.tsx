@@ -25,6 +25,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import useUserData from '@/queries/user/useUserData'
+import disableOnWheel from '@/lib/disableOnWheel'
 
 interface NewAddressFormProps {
     postalAddress?: GetAddressWithLocationType
@@ -317,6 +318,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         placeholder={t('phone-number')}
                         label={t('phone-number')}
                         type="number"
+                        onFocus={disableOnWheel}
                         style={{ direction: 'ltr' }}
                     />
                 </div>
