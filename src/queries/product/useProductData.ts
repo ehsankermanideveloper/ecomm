@@ -1,3 +1,4 @@
+'use client'
 import {
     AttributesProps,
     InstancesProps,
@@ -10,7 +11,7 @@ import { useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {
-    product: ProductProps | null
+    product: ProductProps
     instances: InstancesProps[]
     attributes: AttributesProps[]
     suggestedInstance: SuggestedInstanceProps | null
