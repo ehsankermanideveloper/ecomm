@@ -47,7 +47,10 @@ export default function ProductPage({}: Props) {
     )[0]
     const [relatedProduct, setRelatedProduct] = useState()
 
-    const { data } = useProductRelated(product?.category?.slug)
+    const { data } = useProductRelated({
+        productId: product?.id,
+        slug: product?.category?.slug ?? '',
+    })
 
     useEffect(() => {
         if (data?.result?.length) {
@@ -76,7 +79,7 @@ export default function ProductPage({}: Props) {
                     data={relatedProduct ? relatedProduct : []}
                 />
 
-                {false && <CarouselTrendingProducts />}
+                {/* {false && <CarouselTrendingProducts />} */}
             </ContainerPrimary>
 
             {/* reviews */}
@@ -143,12 +146,12 @@ export default function ProductPage({}: Props) {
                 </div>
             </ContainerPrimary>
 
-            <ContainerPrimary className="">
-                {/* <CarouselProducts title="Similar items you might like" /> */}
-                {/* <CarouselProducts title="Recently viewed items" /> */}
+            {/* <ContainerPrimary className=""> */}
+            {/* <CarouselProducts title="Similar items you might like" /> */}
+            {/* <CarouselProducts title="Recently viewed items" /> */}
 
-                <div className="py-10" />
-            </ContainerPrimary>
+            <div className="py-10" />
+            {/* </ContainerPrimary> */}
 
             {/* <Modal
                 modalName="customer-images"

@@ -1,5 +1,6 @@
-import ProductPage from '@/components/product/pages/desktop'
+'use client'
 import ProductPageMobile from '@/components/product/pages/mobile'
+import React, { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -24,19 +25,24 @@ type DataResultType = {
     currencyId: string
 }
 
-export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
+// export async function generateStaticParams() {
+//     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
 
-    return await res?.result?.map((product: DataResultType) => ({
-        slug: [product?.slug, product?.productId],
-    }))
-}
+//     return await res?.result?.map((product: DataResultType) => ({
+//         slug: [product?.slug, product?.productId],
+//     }))
+// }
 
 export default function Product() {
+    const ProductPage = React.lazy(
+        () => import('@/components/product/pages/desktop')
+    )
     return (
         <>
             <div className="hidden lg:block">
-                <ProductPage />
+                <Suspense>
+                    <ProductPage />
+                </Suspense>
             </div>
             <div className="lg:hidden">
                 <ProductPageMobile />

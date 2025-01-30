@@ -62,6 +62,10 @@ const SelectLocation: FC<SelectLocationProps> = ({
             })
     }, [getAddressWithLocation?.data])
 
+    useEffect(() => {
+        setLocation(defaultLocation)
+    }, [defaultLocation])
+
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <span className="text-xl font-bold lg:text-2xl">
@@ -80,7 +84,6 @@ const SelectLocation: FC<SelectLocationProps> = ({
                     />
                     <SelectLocationMap
                         initialViewPort={{
-                            ...defaultLocation,
                             zoom: 5,
                             latitude: location?.latitude!,
                             longitude: location?.longitude!,

@@ -77,7 +77,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const ActionButton = ({ className }: { className?: string }) => (
         <Button
             type="submit"
-            name='checkout'
+            name="checkout"
             disabled={disabledButton || cart?.cartItems?.length === 0}
             className={cn(commonButtonClasses, className)}
             onClick={handleBtn}
@@ -105,22 +105,39 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
                         name={t('subtotal')}
-                        value={<ShowPrice price={subTotal} />}
+                        value={
+                            <ShowPrice
+                                data-testId="subtotal"
+                                price={subTotal}
+                            />
+                        }
                     />
                     <Field
                         name={t('discount')}
-                        value={<ShowPrice price={discount} />}
+                        value={
+                            <ShowPrice
+                                data-testId="discount"
+                                price={discount}
+                            />
+                        }
                     />
                     <Field
                         name={`${t('vat')}(${vatPercent?.fixed?.value}%)`}
-                        value={<ShowPrice price={vat} />}
+                        value={<ShowPrice data-testId="vat" price={vat} />}
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
-                        value={<ShowPrice price={shipmentAndHandling} />}
+                        value={
+                            <ShowPrice
+                                data-testId="shipping-price"
+                                price={shipmentAndHandling}
+                            />
+                        }
                     />
 
-                    <Total value={<ShowPrice price={total} />} />
+                    <Total
+                        value={<ShowPrice data-testId="total" price={total} />}
+                    />
                 </section>
 
                 <ActionButton className="mb-4 hidden lg:inline-block" />

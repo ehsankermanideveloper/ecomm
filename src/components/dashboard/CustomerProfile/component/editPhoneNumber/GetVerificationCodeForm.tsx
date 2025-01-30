@@ -12,6 +12,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import useUserData from '@/queries/user/useUserData'
+import { toast } from 'react-toastify'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -30,7 +31,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
     const { param, setParam, clear } = useQueryParams()
-    const { refetch:refetchUserData } = useUserData()
+    const { refetch: refetchUserData } = useUserData()
     const [timeLeft, setTimeLeft] = useState<number>(120)
 
     const {
@@ -50,6 +51,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {

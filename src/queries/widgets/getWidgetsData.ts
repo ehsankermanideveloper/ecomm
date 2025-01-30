@@ -81,30 +81,36 @@ export default async function getWidgetsData(): Promise<WidgetsDataType> {
     const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
         '/market/widgets',
         {
-            next: { revalidate: 60 },
+            next: { revalidate: 60*60*1000 },
         }
-    ).then((r) => r.json())
+    ).then((r) => r?.json())
+
+    // const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
+    //     await fetch(`${baseUrl}/market/widgets`, {
+    //         headers: { 'Accept-Language': locale || defaultLocale || 'en' },
+    //         next: { revalidate: 600 },
+    //     }).then((r) => r?.json())
 
     const widgets = widgetsResponse?.result || []
 
     const mostSoldProductsWidget = widgets.find(
         (widget): widget is MostSoldProductsWidget =>
-            widget.typeName === 'most_sold_products'
+            widget?.typeName === 'most_sold_products'
     )
 
     const mostPopularProductsWidget = widgets.find(
         (widget): widget is MostPopularProductsWidget =>
-            widget.typeName === 'most_popular_products'
+            widget?.typeName === 'most_popular_products'
     )
 
     const mostViewedProductsWidget = widgets.find(
         (widget): widget is MostViewedProductsWidget =>
-            widget.typeName === 'most_viewed_products'
+            widget?.typeName === 'most_viewed_products'
     )
 
     const productCategoryWidget = widgets.find(
         (widget): widget is ProductCategoryWidget =>
-            widget.typeName === 'product_categories'
+            widget?.typeName === 'product_categories'
     )
 
     if (

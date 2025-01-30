@@ -58,8 +58,6 @@ const SelectLocationMap: React.FC<Props> = ({
             setMarker({
                 latitude: 34.2269289,
                 longitude: 62.6894919,
-                // latitude: 36.25279,
-                // longitude: 59.495423,
             })
     }, [getLocationError, userLocation])
 
@@ -72,7 +70,6 @@ const SelectLocationMap: React.FC<Props> = ({
                 zoom,
             })
 
-            // Remove the last marker if it exists
             if (lastMarkerRef.current) {
                 lastMarkerRef.current.remove()
             }

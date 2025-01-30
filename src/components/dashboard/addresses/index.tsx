@@ -62,7 +62,13 @@ export default function Addresses({ className }: Props) {
                             )
                         }
                         modalName={''}
-                        component={NewAddress}
+                        component={(props) => (
+                            <NewAddress
+                                handleClose={() => {
+                                    props.handleClose()
+                                }}
+                            />
+                        )}
                         className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
                     />
                 </li>
@@ -85,7 +91,13 @@ export default function Addresses({ className }: Props) {
                             </Button>
                         }
                         modalName={''}
-                        component={NewAddress}
+                        component={(props) => (
+                            <NewAddress
+                                handleClose={() => {
+                                    props.handleClose()
+                                }}
+                            />
+                        )}
                         className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
                     />
                 </div>

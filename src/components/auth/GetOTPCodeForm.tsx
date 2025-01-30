@@ -19,6 +19,7 @@ import OtpInput from 'react-otp-input'
 import { FormType } from '.'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import { InputWithActionButton } from '../form/inputWithActionButton'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -26,6 +27,8 @@ interface GetVerificationCodeFormProps {
 
 interface IFormInput {
     emailOrPhoneNumber: string
+    firstName: string
+    lastName: string
     code: string
     type: TypeOfAction
 }
@@ -53,6 +56,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         handleSubmit,
         setValue,
         setError,
+        register,
         clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -108,7 +112,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        mutate({
+        mutate({...data,
             code: data.code,
             emailOrPhoneNumber,
             type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
@@ -189,9 +193,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             </span>
 
             <div className="mx-auto w-fit justify-center">
-                <label className="text-sm font-medium text-[#3E5D66]">
-                    {translateAuth('otp-label')}
-                </label>
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
                         value={otp ?? ''}
@@ -231,6 +232,30 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <span className="text-red-500">{errors.code.message}</span>
                 )}
             </div>
+            {type === TypeOfAction.SIGNUP && (
+                <>
+                    <label className="text-sm font-medium text-[#3E5D66]">
+                        {translateAuth('otp-label')}
+                    </label>
+                    <InputWithActionButton
+                        placeholder={t('first-name')}
+                        label={t('first-name')}
+                        {...register('firstName', {
+                            required: t('first-name-required'),
+                        })}
+                        error={errors?.firstName?.message}
+                    />
+
+                    <InputWithActionButton
+                        {...register('lastName', {
+                            required: t('last-name-required'),
+                        })}
+                        placeholder={t('last-name')}
+                        label={t('last-name')}
+                        error={errors?.lastName?.message}
+                    />
+                </>
+            )}
             <Button
                 disabled={isPending}
                 type="submit"

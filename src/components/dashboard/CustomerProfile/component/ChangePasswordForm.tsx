@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 
 interface ChangePasswordFormProps {
     handleClose: () => void
@@ -33,10 +34,17 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         watch,
     } = useForm<IFormInput>()
     const router = useRouter()
-    const { refetch:refetchUserData } = useUserData()
+    const { refetch: refetchUserData } = useUserData()
 
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePasswordAPI,
+        onSuccess: (data) => {
+            if (data?.success) toast.success(data?.snackbar?.message)
+            else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {

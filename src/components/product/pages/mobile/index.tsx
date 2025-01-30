@@ -119,7 +119,7 @@ export default function ProductPageMobile() {
 
     const [relatedProduct, setRelatedProduct] = useState()
 
-    const { data } = useProductRelated(product?.category?.slug)
+    const { data } = useProductRelated({slug:product?.category?.slug,productId:product?.id})
 
     useEffect(() => {
         if (data?.result?.length) {
