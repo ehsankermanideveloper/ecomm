@@ -12,11 +12,10 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Location as LocationIcon } from 'iconsax-react'
 import {
-    EditAddress,
+    AddressType,
     GetAddressWithLocationType,
     Location,
     NewAddress,
-    ResultAddress,
     useAddresses,
 } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
@@ -28,16 +27,20 @@ import useUserData from '@/queries/user/useUserData'
 import disableOnWheel from '@/lib/disableOnWheel'
 
 interface NewAddressFormProps {
-    postalAddress?: GetAddressWithLocationType
-    location?: Location
+    location?: {
+        address?: GetAddressWithLocationType
+        latitude?: number | null
+        longitude?: number | null
+    }
     onClose?: () => void
-    address?: EditAddress
+    address?: AddressType | null
+    addToCart?: boolean
 }
 const NewAddressForm: FC<NewAddressFormProps> = ({
-    postalAddress,
     location,
     onClose,
     address,
+    addToCart,
 }) => {
     const t = useTranslations()
     const [useMyName, setUseMyName] = useState<boolean>(false)
@@ -49,6 +52,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         getCities,
         refetch,
         updateAddress,
+        newAddress,
     } = useAddresses()
     const { userData } = useUserData()
     const lastName = userData?.lastName
@@ -65,32 +69,62 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     } = useForm<NewAddress>()
 
     useEffect(() => {
-        if (address?.address?.id) {
-            setValue('cityId', address.address?.cityId)
-            setValue('countryId', address.address?.countryId)
-            setValue('stateId', address.address?.stateId)
-            setValue('postalCode', address.address?.postalCode)
-            setValue('name', address.address?.name)
-            setValue('phone', address.address?.phone)
-            setValue(
-                'additionalForAddress',
-                address.address?.additionalForAddress
-            )
-        }
-    }, [address])
+        setValue('cityId', location?.address?.location?.city?.id ?? '')
+        setValue('postalAddress', location?.address?.address ?? '')
+        setValue('countryId', location?.address?.location?.country?.id ?? '')
+        setValue('stateId', location?.address?.location?.state?.id ?? '')
+        setValue(
+            'postalCode',
+            String(location?.address?.location?.city?.zipCode) ?? ''
+        )
+        setValue('name', address?.name ?? '')
+        setValue('phone', address?.phone ?? '')
+        setValue('additionalForAddress', address?.additionalForAddress ?? '')
+    }, [address, location])
+
+
+    console.log('address',addToCart, address) 
 
     const onSubmit: SubmitHandler<NewAddress> = (data) => {
-        if (address?.address?.id)
+        
+        if (address?.id && addToCart)
             updateAddress.mutate(
-                { data, id: address?.address?.id },
+                {
+                    data: {
+                        ...data,
+                        location: {
+                            latitude: location?.latitude,
+                            longitude: location?.longitude,
+                        },
+                    },
+                    id: address?.id,
+                },
                 {
                     onSuccess: async () => {
                         await refetch()
                     },
                 }
             )
-        else partialAddInfo({ address: data })
-
+        else if (!address?.id && addToCart) {
+            partialAddInfo({
+                address: {
+                    ...data,
+                    location: {
+                        latitude: location?.latitude,
+                        longitude: location?.longitude,
+                    },
+                },
+            })
+        } else {
+            newAddress.mutate({
+                ...data,
+                type: 'user',
+                location: {
+                    latitude: location?.latitude,
+                    longitude: location?.longitude,
+                },
+            })
+        }
         onClose?.()
     }
     useEffect(() => {
@@ -102,26 +136,6 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             setValue('phone', '')
         }
     }, [useMyName])
-
-    useEffect(() => {
-        if (postalAddress) {
-            setValue('postalAddress', postalAddress?.address?.address)
-            setValue(
-                'countryId',
-                postalAddress?.address?.location?.country?.id || ''
-            )
-            setValue(
-                'stateId',
-                postalAddress?.address?.location?.state?.id || ''
-            )
-            setValue('cityId', postalAddress?.address?.location?.city?.id || '')
-            setValue(
-                'postalCode',
-                postalAddress?.address?.location?.city?.zipCode || ''
-            )
-        }
-        if (location) setValue('location', location)
-    }, [postalAddress])
 
     useEffect(() => {
         const countryId = getValues('countryId')
@@ -163,7 +177,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             <div className="col-span-12 flex flex-col items-start justify-start gap-1">
                 <InputWithActionButton
                     readOnly
-                    defaultValue={getValues('postalAddress')}
+                    defaultValue={watch('postalAddress')}
                     disabled={useMyName}
                     {...register('postalAddress', {
                         required: t('ThisFieldIsRequired'),
@@ -196,10 +210,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             />
             <Select
                 disabled
-                defaultValue={
-                    postalAddress?.address?.location?.country?.id ?? ''
-                }
-                value={getValues('countryId')}
+                value={location?.address?.location?.country?.id}
                 onValueChange={(e) => setValue('countryId', e)}
             >
                 <SelectTrigger
@@ -223,8 +234,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
 
             <Select
                 disabled
-                defaultValue={postalAddress?.address?.location?.state?.id ?? ''}
-                value={getValues('stateId')}
+                value={location?.address?.location?.state?.id}
                 onValueChange={(e) => setValue('stateId', e)}
             >
                 <SelectTrigger
@@ -246,8 +256,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             </Select>
             <Select
                 disabled
-                defaultValue={postalAddress?.address?.location?.city?.id ?? ''}
-                value={getValues('cityId')}
+                value={location?.address?.location?.city?.id}
                 onValueChange={(e) => setValue('cityId', e)}
             >
                 <SelectTrigger

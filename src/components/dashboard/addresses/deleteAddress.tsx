@@ -1,13 +1,13 @@
 'use client'
 import { Button } from '@/components/ui/button'
 
-import { ResultAddress, useAddresses } from '@/queries/addresses/addresses'
+import {  AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface deleteAddressProps {
     handleClose?: () => void
-    address?: ResultAddress
+    address?: AddressType
 }
 
 const DeleteAddress: FC<deleteAddressProps> = ({ address, handleClose }) => {

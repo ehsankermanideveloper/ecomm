@@ -1,20 +1,29 @@
 import {
-    EditAddress,
-    GetAddressWithLocationType,
+    AddressType,
+        GetAddressWithLocationType,
     Location,
 } from '@/queries/addresses/addresses'
-import { useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import NewAddressForm from './newAddressForm'
 import SelectLocation from './SelectLocation'
 
 interface NewAddressProps {
     handleClose: () => void
-    address?: EditAddress
+    address?: AddressType|null
+    addToCart?: boolean
 }
 
-const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
+const NewAddress: FC<NewAddressProps> = ({
+    handleClose,
+    address,
+    addToCart = false,
+}) => {
     const [selectedLocation, setSelectedLocation] = useState<boolean>(false)
-    const [location, setLocation] = useState<any>()
+    const [location, setLocation] = useState<{
+        address?: GetAddressWithLocationType
+        latitude?: number | null
+        longitude?: number | null
+    }>()
 
     const handleSelectLocation = ({
         address,
@@ -27,10 +36,20 @@ const NewAddress: FC<NewAddressProps> = ({ handleClose, address }) => {
         setSelectedLocation(true)
     }
 
+    useEffect(() => {
+        if (address?.location)
+            setLocation({
+                latitude: address?.location?.latitude,
+                longitude: address?.location?.longitude,
+            })
+    }, [address])
+
+   
+
     if (selectedLocation)
         return (
             <NewAddressForm
-                postalAddress={location}
+                addToCart={addToCart}
                 location={location}
                 onClose={handleClose}
                 address={address}

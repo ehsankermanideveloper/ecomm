@@ -12,82 +12,58 @@ export type Location = {
 }
 
 export type AddressType = {
-    id: string
-    userId: string
-    countryId: string
-    stateId: string
-    cityId: string
-    postalAddress: string
-    additionalForAddress:string
-    postalCode: string
-    location: Location
-    name: string
-    phone: string
-    type: string
     isActive: boolean
-}
-
-type Result = AddressType[]
-
-export type ResultAddress = {
-    isActive: string
     id: string
     createdAt: string
-    updatedAt: string
-    deletedAt: string
-    userId: string
-    countryId: string
-    stateId: string
-    cityId: string
     postalAddress: string
     additionalForAddress:string
     postalCode: string
     location: {
         latitude: number
         longitude: number
-        address: string
     }
-    name: string
-    phone: string
+    name:string
+    phone:string
     type: string
     city: {
+        id: string
+        name: string
+        zipCode: string
+    }
+    country: {
+        id: string
         name: string
     }
     state: {
-        isActive: true
-        name: string
-    }
-    country: {
+        isActive: boolean
+        id: string
         name: string
     }
 }
 
-export type AddressListType = {
-    result: Result
-    pagination: { total: number; currentPage: number }
-    success: boolean
-}
+
+
+
+
+
 
 export type GetAddressWithLocationType = {
-    address: {
-        address: string
-        location: {
-            country?: {
-                name: string
-                id: string
-            }
-            state?: {
-                name: string
-                id: string
-            }
-            city?: {
-                name: string
-                id: string
-                zipCode:string
-            }
+    address: string
+    location: {
+        country?: {
+            name: string
+            id: string
+        }
+        state?: {
+            name: string
+            id: string
+        }
+        city?: {
+            name: string
+            id: string
+            zipCode: string
         }
     }
-    location: Location
 }
 
 export type NewAddress = {
@@ -96,7 +72,7 @@ export type NewAddress = {
     cityId: string
     stateId: string
     postalAddress: string
-    additionalForAddress:string
+    additionalForAddress: string
     location: Location
     postalCode: string
     name: string
@@ -130,40 +106,7 @@ export type StateType = {
     location: {}
 }
 
-export interface EditAddress {
-    address: {
-        isActive: boolean
-        id: string
-        createdAt: string
-        updatedAt: string
-        deletedAt: string
-        userId: string
-        countryId: string
-        stateId: string
-        cityId: string
-        postalAddress: string
-        additionalForAddress:string
-        postalCode: string
-        location: {
-            latitude: number
-            longitude: number
-            address: string
-        }
-        name: string
-        phone: string
-        type: 'user'
-        city: {
-            name: string
-        }
-        state: {
-            isActive: boolean
-            name: string
-        }
-        country: {
-            name: string
-        }
-    }
-}
+
 
 export type StatesType = {
     success: boolean
@@ -229,7 +172,7 @@ const getAddressWithLocationApi = async (
 export const useAddresses = () => {
     const { data: addresses, refetch } = useQuery({
         queryKey: ['AddressList'],
-        queryFn: async (): Promise<Response<ResultAddress[]>> => {
+        queryFn: async (): Promise<Response<AddressType[]>> => {
             const response = await fetchWithAuth(
                 `/locations/addresses?size=${100}&offset=${0}`
             )
@@ -240,8 +183,10 @@ export const useAddresses = () => {
     const newAddress = useMutation({
         mutationFn: addNewAddressApi,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+                refetch()
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -251,8 +196,10 @@ export const useAddresses = () => {
     const updateAddress = useMutation({
         mutationFn: updateAddressApi,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+                refetch()
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -262,8 +209,10 @@ export const useAddresses = () => {
     const deleteAddress = useMutation({
         mutationFn: deleteAddressApi,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+                refetch()
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -296,6 +245,14 @@ export const useAddresses = () => {
 
     const getAddressWithLocation = useMutation({
         mutationFn: getAddressWithLocationApi,
+        onSuccess: (data) => {
+            if (data?.success) {
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
+        },
+        onError: (error) => {
+            toast.error('Something went wrong!')
+        },
     })
 
     return {

@@ -49,9 +49,20 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                                     {t('Change-Address')}
                                 </Button>
                             }
-                            component={
-                                addresses?.result ? ChooseAnAddress : NewAddress
-                            }
+                            component={(props) => {
+                                if (addresses?.result)
+                                    return (
+                                        <ChooseAnAddress
+                                            handleClose={props?.handleClose}
+                                        />
+                                    )
+                                return (
+                                    <NewAddress
+                                        handleClose={props.handleClose}
+                                        addToCart
+                                    />
+                                )
+                            }}
                         />
                         <div className="h-[70%] w-[2px] bg-grayscale-300" />
                         <Modal2
@@ -66,7 +77,13 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                                 </Button>
                             }
                             modalName={''}
-                            component={NewAddress}
+                            component={(props) => (
+                                <NewAddress
+                                    handleClose={props.handleClose}
+                                    address={cart?.address}
+                                    addToCart
+                                />
+                            )}
                             className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
                         />
                     </div>

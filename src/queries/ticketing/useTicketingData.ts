@@ -123,7 +123,7 @@ export const useTicketingData = () => {
         refetchInterval: 10000,
         queryFn: async (): Promise<Response<Ticket[]>> => {
             const response = await fetchWithAuth(
-                `/ticket/by-role/customer?size=${100}&offset=${0}`
+                `/ticket?size=${100}&offset=${0}`
             )
             return await response.json()
         },

@@ -2,28 +2,23 @@ import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import ShowLocationMap from '@/components/map/ShowLocationMap'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
-import { ResultAddress } from '@/queries/addresses/addresses'
-import { Location, More, Trash } from 'iconsax-react'
-import Image from 'next/image'
-import { useRef, type FC } from 'react'
-import DeleteAddress from './deleteAddress'
-import { useTranslations } from 'next-intl'
-import useLocale from '@/hooks/useLocale'
+
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover'
+import useLocale from '@/hooks/useLocale'
+import { More, Trash } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useRef, type FC } from 'react'
+import DeleteAddress from './deleteAddress'
+import { AddressType } from '@/queries/addresses/addresses'
 
 interface ShowAddressProps {
-    address: ResultAddress
+    address: AddressType
     className?: string
     refetch?: () => void
 }

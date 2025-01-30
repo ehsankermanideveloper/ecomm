@@ -3,6 +3,7 @@ import { getCartAPI } from '@/queries/cart/useCart'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 import { FormattedPrice } from '@/queries/types'
+import { AddressType } from '@/queries/addresses/addresses'
 
 export interface CartItem {
     id: string
@@ -59,52 +60,6 @@ type CartSummary = {
     total: FormattedPrice
 }
 
-export type AddressCart = {
-    city: {
-        id: string
-        tz: string
-        name: string
-        stateId: string
-        isActive: boolean
-        createdAt: string | null
-        deletedAt: string | null
-    }
-    additionalForAddress: string
-    name: string
-    type: string
-    phone: string
-    state: {
-        id: string
-        name: string
-        isActive: boolean
-        location: {}
-        countryId: string
-        createdAt: string
-        deletedAt: null
-    }
-    cityId: string
-    userId: string
-    country: {
-        id: string
-        name: string
-        isActive: boolean
-        createdAt: string
-        deletedAt: null
-        phoneCode: string
-    }
-    stateId: string
-    isActive: boolean
-    location: {
-        address: string
-        latitude: number
-        longitude: number
-    }
-    countryId: string
-    oneTimeUse: boolean
-    postalCode: string
-    postalAddress: string
-}
-
 export type AvailableShipmentMethod = {
     id: string
     title: string
@@ -129,7 +84,7 @@ export interface CartData {
     userId?: string
     invoiceId?: null | string
     shipmentMethodId?: null | string
-    address?: null | AddressCart
+    address?: null | AddressType
     paymentMethodId?: null | string
     scheduleDate?: null | string
     cartItems?: CartItem[]
