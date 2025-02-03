@@ -12,6 +12,7 @@
         "deploy:liara": "liara deploy --app=\"$LIARA_APP_NAME\" --api-token=\"$LIARA_API_KEY\""
     },
     "dependencies": {
+        "@amir04lm26/react-modern-calendar-date-picker": "^1.0.1",
         "@cucumber/pretty-formatter": "^1.0.1",
         "@hookform/resolvers": "3.9.0",
         "@radix-ui/react-accordion": "1.2.0",
@@ -55,6 +56,7 @@
         "react-hook-form": "7.52.1",
         "react-intersection-observer": "9.13.0",
         "react-map-gl": "7.1.7",
+        "react-modern-calendar-datepicker": "^3.1.6",
         "react-otp-input": "3.1.1",
         "react-quill": "2.0.0",
         "react-range-slider-input": "^3.0.7",

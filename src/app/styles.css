@@ -230,3 +230,13 @@ table tr:nth-child(even) {
     font-weight: bold;
     margin: 0.75em 0;
 }
+.calendarSelectedDay {
+    background-color: black !important;
+    color: #fff !important;
+    font-weight: 700;
+
+}
+.calendarToday{
+    background-color: #EDF0F2 !important;
+    
+}

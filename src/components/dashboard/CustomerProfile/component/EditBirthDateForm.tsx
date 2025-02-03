@@ -1,14 +1,15 @@
 'use client'
 
+import { DateType } from '@/_types/date'
 import { Button } from '@/components/ui/button'
-import { Calendar } from '@/components/ui/calendar'
-import useLocale from '@/hooks/useLocale'
 import useUserData from '@/queries/user/useUserData'
 
+import { Calendar } from '@amir04lm26/react-modern-calendar-date-picker'
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
-import { useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -22,17 +23,45 @@ interface IFormInput {
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const t = useTranslations()
-    const { updateUserData, refetch: refetchUserData } = useUserData()
+    const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
-    const [date, setDate] = useState<Date>()
+    const [date, setDate] = useState<DateType>()
 
     const { handleSubmit } = useForm<IFormInput>({
         defaultValues: {},
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        const birthDate = date ? format(date, 'yyyy-MM-dd') : ''
-        updateUserData({ birthDate })
+    useEffect(() => {
+        if (userData?.birthDate)
+            setDate({
+                day: new Date(userData?.birthDate).getDate(),
+                month: new Date(userData?.birthDate).getMonth(),
+                year: new Date(userData?.birthDate).getFullYear(),
+            })
+    }, [userData?.birthDate])
+
+    const today = new Date()
+    const minYears = new Date()
+    const maxYears = new Date()
+    minYears.setFullYear(today.getFullYear() - 100)
+    maxYears.setFullYear(today.getFullYear() - 6)
+    const maxDate: DateType = {
+        day: maxYears.getDate(),
+        month: maxYears.getMonth(),
+        year: maxYears.getFullYear(),
+    }
+    const minDate: DateType = {
+        day: minYears.getDate(),
+        month: minYears.getMonth(),
+        year: minYears.getFullYear(),
+    }
+
+    const onSubmit: SubmitHandler<IFormInput> = async () => {
+        const birthDate = new Date()
+        birthDate.setDate(date?.day ?? 0)
+        birthDate.setUTCFullYear(date?.year ?? 0)
+        birthDate.setMonth(date?.month ?? 0)
+        updateUserData({ birthDate: birthDate.toISOString() })
         handleClose && handleClose()
         refetchUserData && refetchUserData()
     }
@@ -40,7 +69,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:max-w-md"
+            className="flex h-fit flex-col gap-6 md:max-w-md"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
@@ -50,14 +79,26 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                     {t('edit-description')}
                 </p>
             </div>
-
-            <Calendar
-                className="mx-auto rounded-2xl border border-grayscale-300 bg-white"
-                mode="single"
-                selected={date}
-                onSelect={setDate}
-                initialFocus
-            />
+            <div className="m-auto flex flex-row items-center justify-center">
+                <Calendar
+                calendarTodayClassName='calendarToday'
+                    calendarSelectedDayClassName="calendarSelectedDay"
+                    value={
+                        date
+                            ? {
+                                  year: date.year!,
+                                  month: date.month!,
+                                  day: date.day!,
+                              }
+                            : null
+                    }
+                    onChange={(e) => {
+                        if (e) setDate(e)
+                    }}
+                    // minimumDate={minDate}
+                    maximumDate={maxDate}
+                />
+            </div>
 
             <div>
                 <Button
