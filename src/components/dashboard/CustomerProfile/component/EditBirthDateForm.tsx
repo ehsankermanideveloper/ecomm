@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 
 import { Calendar } from '@amir04lm26/react-modern-calendar-date-picker'
-import { format } from 'date-fns'
+import { format, parse } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -57,11 +57,16 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     }
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
-        const birthDate = new Date()
-        birthDate.setDate(date?.day ?? 0)
-        birthDate.setUTCFullYear(date?.year ?? 0)
-        birthDate.setMonth(date?.month ?? 0)
-        updateUserData({ birthDate: birthDate.toISOString() })
+        updateUserData({
+            birthDate: format(
+                parse(
+                    `${date?.year}-${date?.month}-${date?.day}`,
+                    'y-m-d',
+                    new Date()
+                ),
+                'yyyy-mm-dd'
+            ),
+        })
         handleClose && handleClose()
         refetchUserData && refetchUserData()
     }
@@ -81,7 +86,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
             </div>
             <div className="m-auto flex flex-row items-center justify-center">
                 <Calendar
-                calendarTodayClassName='calendarToday'
+                    calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     value={
                         date
