@@ -118,6 +118,7 @@ const RangeSliderWithCustomSteps: FC<RangeSliderWithCustomStepsProps> = ({
                     min={0}
                     max={steps.length - 1}
                     steps={1}
+                    //@ts-ignore
                     value={value}
                     onInput={setValue}
                 />

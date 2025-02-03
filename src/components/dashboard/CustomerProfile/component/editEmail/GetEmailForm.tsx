@@ -5,14 +5,14 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import useQueryParams from '@/hooks/useQueryParams'
-import { cn } from '@/lib/utils'
-import { checkUser } from '@/queries/auth'
-import { useMutation } from '@tanstack/react-query'
-import { FormType } from '.'
 import { emailRegex } from '@/lib/regex'
+import { cn } from '@/lib/utils'
+import { userCheck } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
+import { useMutation } from '@tanstack/react-query'
 import { Sms } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import useUserData from '@/queries/user/useUserData'
+import { FormType } from '.'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -24,7 +24,7 @@ interface IFormInput {
 
 const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const t = useTranslations()
-    const { user:userData } = useUserData()
+    const { user: userData } = useUserData()
     const {
         register,
         getValues,
@@ -47,7 +47,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         }: {
             emailOrPhoneNumber: string
         }) => {
-            return checkUser({ emailOrPhoneNumber })
+            return userCheck({ emailOrPhoneNumber })
         },
     })
 
@@ -96,7 +96,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="w-full"
-                    style={{direction:'ltr'}}
+                    style={{ direction: 'ltr' }}
                     placeholder="test@gmail.com"
                     label={t('email')}
                     autoFocus

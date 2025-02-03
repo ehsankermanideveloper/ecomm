@@ -88,6 +88,8 @@ export const changePasswordAPI = async (
     return await response.json()
 }
 
+
+
 export type CreatePasswordProps = {
     password: string
 }
@@ -100,5 +102,33 @@ export const createPasswordAPI = async (
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })
+    return await response.json()
+}
+
+type Props = {
+    emailOrPhoneNumber?: string
+    lang?: string
+}
+
+type UserCheckResult = {
+    available: boolean
+    hasPassword: boolean
+    needCaptcha: boolean
+}
+
+
+export const userCheck = async ({
+    emailOrPhoneNumber,
+    lang = 'en',
+}: Props): Promise<Response<UserCheckResult>> => {
+    const response = await fetchWithAuth(`/user/check/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            emailOrPhoneNumber,
+        }),
+    })
+ 
+
     return await response.json()
 }

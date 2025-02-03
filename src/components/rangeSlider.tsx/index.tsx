@@ -79,6 +79,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
                     id="price-range-slider"
                     min={min}
                     max={max}
+                    //@ts-ignore
                     value={value}
                     onInput={setValue}
                 />
