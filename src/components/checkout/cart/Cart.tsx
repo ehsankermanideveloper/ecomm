@@ -15,7 +15,7 @@ export default function Cart() {
     return (
         <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-20">
             <PageTitle
-                title={`${t('shipping-cart')} (${cart?.cartItems?.length})`}
+                title={`${t('shopping-cart')} (${cart?.cartItems?.length})`}
             />
             <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
                 <CartPage className="w-full" />
