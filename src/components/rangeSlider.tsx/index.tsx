@@ -37,7 +37,6 @@ const RangeSlider: FC<RangeSliderProps> = ({
     const price2 = useRef<HTMLSpanElement>(null)
     const sliderRef = useRef<HTMLDivElement>(null)
 
-    console.log(max,min)
 
     useEffect(() => {
         setValue([from ?? min, to ?? max])

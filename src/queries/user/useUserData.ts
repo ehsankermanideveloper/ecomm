@@ -8,7 +8,6 @@ import { toast } from 'react-toastify'
 import { updateUserDataAPI } from './getUserData'
 
 export default function useUserData() {
-    console.log('hello hook')
     const data = useSelector(selectAuth)
     const dispatch = useAppDispatch()
 

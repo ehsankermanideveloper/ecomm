@@ -82,11 +82,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         setValue('additionalForAddress', address?.additionalForAddress ?? '')
     }, [address, location])
 
-
-    console.log('address',addToCart, address) 
-
     const onSubmit: SubmitHandler<NewAddress> = (data) => {
-        
         if (address?.id && addToCart)
             updateAddress.mutate(
                 {

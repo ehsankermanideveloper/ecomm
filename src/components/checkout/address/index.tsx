@@ -47,7 +47,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                         ) : (
                             <PageTitle title={t('address')} />
                         )}
-                        <AddNewAddressBtn />
+                        <AddNewAddressBtn addToCart />
                     </div>
                     <SelectedAddress />
                     <PageTitle title={translateCheckout('delivery-shipping')} />

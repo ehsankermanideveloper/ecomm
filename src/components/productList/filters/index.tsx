@@ -36,7 +36,6 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         setPriceFilter({ max: to, min: from })
     }
 
-    console.log({ priceRangeData })
 
     return (
         <ul
