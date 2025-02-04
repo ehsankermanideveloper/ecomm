@@ -85,7 +85,7 @@ export default function CardSeller(props: InstancesProps) {
                     </div>
                     <ButtonAddToCart
                         className="h-10 w-48"
-                        productInstanceId=""
+                        productInstanceId={id}
                     />
                 </div>
             )}
