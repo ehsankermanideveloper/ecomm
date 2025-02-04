@@ -124,7 +124,7 @@ export type ResultOrder = {
     shippedAt?: string
     instanceStatusType?: number
     status?: {
-        type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
+        type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 
         title?: string
         createAt?: string
     }
@@ -179,16 +179,14 @@ export type Orders = {
 }
 
 export enum OrderStatusTypeEnum {
-    PLACED = 1,
-    PAYMENT_FAILED = 2,
-    PROCESSING = 3,
-    IN_PROGRESS = 4,
-    CANCELLED = 5,
-    REJECTED = 6,
-    SHIPPED = 7,
-    DELIVERED = 8,
-    RETURNED = 9,
-}
+    PENDING = 1,
+    PROCESSING = 2,
+    CANCELLED = 3,
+    REJECTED = 4,
+    SHIPPED = 5,
+    DELIVERED = 6,
+    RETURNED = 7,
+  }
 
 export type OrderCountResult = {
     count: string
