@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils'
-import { Link, useRouter } from '@/navigation'
+import { useRouter } from '@/navigation'
 import { ArrowLeft } from 'iconsax-react'
+import Link from 'next/link'
 import type { FC } from 'react'
 
 interface BackButtonMobileProps {
@@ -13,7 +14,6 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
     if (url)
         return (
             <Link
-                // @ts-expect-error
                 href={url}
                 className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
             >

@@ -1,8 +1,8 @@
 'use client'
-import { redirect } from '@/navigation'
-import { useParams } from 'next/navigation'
 
-export default function Order() {
-    const { locale } = useParams()
-    redirect({ href: '/dashboard/order/current', locale: locale as string })
+import { redirect } from 'next/navigation'
+
+export default function Order({ params }: { params: { locale: string } }) {
+    console.log({ params })
+    redirect(`/${params?.locale}/dashboard/order/1`)
 }

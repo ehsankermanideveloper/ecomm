@@ -91,7 +91,7 @@ export default function BankPaymentConfirmation({
                 (val) => {
                     const remainingAmount =
                         data?.result?.remaining?.pending?.fixed?.value ?? 0
-                    return Number(val) > 0 && Number(val) <= remainingAmount
+                    return Number(val) > 0 && Number(val) <= Number(remainingAmount)
                 },
                 () => {
                     return {

@@ -18,7 +18,7 @@ export type MenuTreeCategoriesItemType = {
             }
         },
     ]
-    children: MenuTreeCategoriesItemType[]
+    children?: MenuTreeCategoriesItemType[]
 }
 
 export default function useMegaCategories() {

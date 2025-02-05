@@ -12,7 +12,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 
-export default function HeaderOrderCard({ ...order }: ResultOrder) {
+export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
     const { slug } = useParams()
 

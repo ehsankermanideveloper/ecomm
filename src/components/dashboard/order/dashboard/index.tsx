@@ -7,25 +7,26 @@ import { Fragment, ReactNode } from 'react'
 
 export default function OrderDashboard() {
     const t = useTranslations()
-    const counts = useOrderCount()
+    const {orderCounts} = useOrderCount()
+
 
     const cards = [
         {
             name: t('order-progress'),
             color: '#417FE6',
-            count: counts.current,
+            count: orderCounts?.data?.result?.filter(item=>item.type===1)?.[0]?.count??0,
             icon: <Convert3DCube size="3rem" variant="Outline" />,
         },
         {
             name: t('order-delivered'),
             color: '#7CCE56',
-            count: counts.delivered,
+            count: orderCounts?.data?.result?.filter(item=>item.type===6)?.[0]?.count??0,
             icon: <BoxTick size="3rem" variant="Outline" />,
         },
         {
             name: t('order-canceled'),
             color: '#FF4747',
-            count: counts.canceled,
+            count: orderCounts?.data?.result?.filter(item=>item.type===3)?.[0]?.count??0,
             icon: <BoxTick size="3rem" variant="Outline" />,
         },
     ]
@@ -64,7 +65,7 @@ export default function OrderDashboard() {
 
 type CardProps = {
     color: string
-    count: number
+    count: string|number
     icon: ReactNode
     name: string
 }

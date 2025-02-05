@@ -10,23 +10,15 @@ import CardOrderItem from '../CardOrderItem/CardOrderItemOnDetails'
 import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 
-export default function CardOrder({
-    status,
-    items: products,
-    orderCode,
-    trackingCode,
-    deliveredAt,
-    id,
-    instanceStatusType,
-    cart,
-    createdAt,
-    sentAt,
-    shippedAt,
-}: ResultOrder) {
+export default function CardOrder(order: ResultOrder) {
     const router = useRouter()
-    const pathname = usePathname()
     const { slug, code } = useParams()
-
+    const {
+        status,
+        items: products,
+        orderCode,
+        cart,
+    } = order
     const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const handleClick = (id: string) => {
@@ -42,7 +34,7 @@ export default function CardOrder({
                 className="w-full"
                 onClick={() => orderCode && handleClick(orderCode)}
             >
-                <HeaderOrderCard {...{ createdAt, orderCode }} />
+                <HeaderOrderCard {...order} />
 
                 <section className="hidden lg:flex">
                     {status && (
@@ -75,11 +67,8 @@ export default function CardOrder({
                     className={`relative flex w-full flex-col gap-3 duration-200 ${!code ? 'cursor-pointer' : ''}`}
                     onClick={() => orderCode && handleClick(orderCode)}
                 >
-                    {products?.map((item, index) => (
-                        <OrderItemOnList
-                            key={`order-list-${index}`}
-                            {...item}
-                        />
+                    {products?.map((item) => (
+                        <OrderItemOnList key={item?.id} {...item} />
                     ))}
                 </div>
             </div>

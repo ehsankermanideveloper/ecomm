@@ -1,71 +1,62 @@
-import { useEffect, useMemo, useState } from 'react'
+const size = process.env.NEXT_PUBLIC_ORDER_LIST_SIZE
+import arrayToQueryString from '@/lib/arrayToQueryString'
+import {
+    keepPreviousData,
+    useInfiniteQuery,
+    useQuery,
+} from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { OrderCountResult } from './type'
+import { Response } from '../types'
+import { ResultOrder } from './type'
 
 type OrderCount = {
-    current: number
-    delivered: number
-    canceled: number
-    returned: number
-    placed: number
+    count: string
+    type: 1 | 2 | 3 | 4 | 5 | 6
+    title: string
 }
 
-export default function useOrderCount(): OrderCount {
-    const [result, setResult] = useState<OrderCountResult[]>([])
-    const [success, setSuccess] = useState<boolean>(false)
+export const getOrdersCountApi = async (): Promise<Response<OrderCount[]>> => {
+    const res = await fetchWithAuth('/orders/status')
+    return res.json()
+}
 
-    useEffect(() => {
-        fetchWithAuth('/orders/status')
-            .then((r) => r.json())
-            .then((res) => {
-                if (res?.success) {
-                    setSuccess(true)
-                    setResult(res.result)
-                } else {
-                    setSuccess(false)
-                }
-            })
-            .catch((error) => {
-                console.error('Error fetching order count:', error)
-                setSuccess(false)
-            })
-    }, [])
+export const getOrdersApi = async (
+    status?: number[]
+): Promise<Response<OrderCount[]>> => {
+    const res = await fetchWithAuth(
+        `/orders/status?${status && arrayToQueryString({ name: 'status', value: status })}`
+    )
+    return res.json()
+}
 
-    const counts = useMemo(() => {
-        if (!success || !result)
-            return {
-                inProgress: 0,
-                delivered: 0,
-                canceled: 0,
-                returned: 0,
-                placed: 0,
-            }
+export default function useOrderList(
+    status?: string | number | (number | string)[]
+) {
+    const orderCounts = useQuery({
+        queryKey: ['orders-Status'],
+        queryFn: getOrdersCountApi,
+    })
 
-        const counts = {
-            inProgress: 0,
-            delivered: 0,
-            canceled: 0,
-            returned: 0,
-            placed: 0,
-        }
+    const orders = useInfiniteQuery({
+        queryKey: ['Orders', status],
+        queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
+            const response = await fetchWithAuth(
+                `/orders?size=${size}&offset=${pageParam}&${status && arrayToQueryString({ name: 'status', value: status })}`
+            )
+            return await response.json()
+        },
 
-        result.forEach((item) => {
-            if ([1, 3, 4, 7].includes(item.type))
-                counts.inProgress += Number(item.count)
-            if (item.type === 8) counts.delivered = Number(item.count)
-            if (item.type === 5) counts.canceled = Number(item.count)
-            if (item.type === 1) counts.placed = Number(item.count)
-            // if (item.type === 'returned') counts.canceled = Number(item.count)
-        })
+        initialPageParam: 0,
+        getPreviousPageParam: (firstPage) =>
+            firstPage?.pagination?.currentPage || 1 - 1,
+        getNextPageParam: (lastPage) =>
+            lastPage &&
+            lastPage.pagination &&
+            lastPage.pagination.currentPage !== undefined
+                ? lastPage.pagination.currentPage + 1
+                : null,
+        placeholderData: keepPreviousData,
+    })
 
-        return counts
-    }, [success, result])
-
-    return {
-        current: counts?.inProgress,
-        delivered: counts?.delivered,
-        canceled: counts?.canceled,
-        returned: counts?.returned,
-        placed: counts?.placed,
-    }
+    return { orderCounts, orders }
 }
