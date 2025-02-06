@@ -1,4 +1,4 @@
-import { FormattedPrice } from "../types"
+import { FormattedPrice } from '../types'
 
 export type Pagination = {
     total?: number
@@ -15,7 +15,7 @@ export type OrderItems = {
         slug?: string
         uniqueSlug?: string
         price?: number
-        formattedPrice:FormattedPrice
+        formattedPrice: FormattedPrice
         fieldsValue?: {
             id?: string
             fieldId?: string
@@ -114,61 +114,72 @@ export type AddressOrder = {
     postalAddress: string
 }
 
-export type ResultOrder = {
-    id?: string
-    createdAt?: string
-    sentAt?: null
-    deliveredAt?: null
-    trackingCode?: null
-    orderCode?: string
-    shippedAt?: string
-    instanceStatusType?: number
-    status?: {
-        type?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
-        title?: string
-        createAt?: string
-    }
-    cart?: {
-        id?: string
-        scheduleDate?: string
-        invoice?: {
-            id: string
-            createdAt: string
-            updatedAt: string
-            deletedAt: null
-            total: FormattedPrice
-            subTotal: FormattedPrice
-            discount: FormattedPrice
-            varPercent: FormattedPrice
-            vat: FormattedPrice
-            shipmentAndHandling: FormattedPrice
-            cartId: string
-        }
-        address?: AddressOrder
-        shipmentMethod?: {
-            id: string
-            title: string
-            description: string
-            duration: {
-                days: number
-                hours: number
-            }
-            cost: number
-        }
-    }
-    items?: OrderItems[]
-    paymentMethod?: {
+type Invoice = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: null
+    total: FormattedPrice
+    subTotal: FormattedPrice
+    discount: FormattedPrice
+    varPercent: FormattedPrice
+    vat: FormattedPrice
+    shipmentAndHandling: FormattedPrice
+    cartId: string
+}
+
+type Cart = {
+    id: string
+    scheduleDate: string
+    invoice: Invoice
+    address?: AddressOrder
+    shipmentMethod?: {
         id: string
-        name: string
+        title: string
         description: string
-        handlerName: 'BANK_TRANSFER'
+        duration: {
+            days: number
+            hours: number
+        }
+        cost: number
     }
-    user?: {
-        firstName: string
-        lastName: string
-        phone: string
-        email: string
-    }
+}
+
+type OrderStatus = {
+    type: 1 | 2 | 3 | 4 | 5 | 6
+    title: string
+    createAt: string
+}
+
+type PaymentMethod = {
+    id: string
+    name: string
+    description: string
+    handlerName: string
+}
+
+type User = {
+    firstName: string
+    lastName: string
+    phone: string
+    email: string | null
+}
+
+export type ResultOrder = {
+    sentAt?: null
+    trackingCode?: null
+    id: string
+    createdAt: string
+    shippedAt: string | null
+    deliveredAt: string | null
+    orderCode: string
+    paymentStatus: string
+    instanceStatusType: number
+    status: OrderStatus
+    cart?: Cart
+    paymentMethod: PaymentMethod
+    user: User
+    items: OrderItems[]
 }
 
 export type Orders = {
@@ -179,15 +190,13 @@ export type Orders = {
 }
 
 export enum OrderStatusTypeEnum {
-    PLACED = 1,
-    PAYMENT_FAILED = 2,
-    PROCESSING = 3,
-    IN_PROGRESS = 4,
-    CANCELLED = 5,
-    REJECTED = 6,
-    SHIPPED = 7,
-    DELIVERED = 8,
-    RETURNED = 9,
+    PENDING = 1,
+    PROCESSING = 2,
+    CANCELLED = 3,
+    REJECTED = 4,
+    SHIPPED = 5,
+    DELIVERED = 6,
+    RETURNED = 7,
 }
 
 export type OrderCountResult = {
@@ -229,7 +238,7 @@ export type ResultOrderDetails = {
             slug: string
             uniqueSlug: string
             price: number
-            formattedPrice:FormattedPrice
+            formattedPrice: FormattedPrice
             fieldsValue: {
                 id: string
                 fieldId: string

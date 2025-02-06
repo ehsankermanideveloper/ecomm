@@ -322,7 +322,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         // button={<HelpCircle height={20} width={20} />}
                         placeholder={t('phone-number')}
                         label={t('phone-number')}
-                        type="number"
+                        type={useMyName ? 'text' : 'number'}
                         onFocus={disableOnWheel}
                         style={{ direction: 'ltr' }}
                     />

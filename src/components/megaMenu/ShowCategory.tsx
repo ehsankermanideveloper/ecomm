@@ -8,7 +8,7 @@ interface ShowCategoryProps {
     name: string
     url: string
     id: string
-    children: [] | MenuTreeCategoriesItemType[]
+    children?: [] | MenuTreeCategoriesItemType[]
     onClose: () => void
 }
 
@@ -23,7 +23,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({
         useState<MenuTreeCategoriesItemType | null>(null)
 
     useEffect(() => {
-        setShowCategorySelected(children?.[0])
+        if (children?.[0]) setShowCategorySelected(children?.[0])
     }, [])
 
     const handelSelectCategory = (category: MenuTreeCategoriesItemType) => {
@@ -37,23 +37,26 @@ const ShowCategory: FC<ShowCategoryProps> = ({
     }
 
     const handlePrevious = () => {
-        const index = children.findIndex(
+        const index = children?.findIndex(
             (item: MenuTreeCategoriesItemType) =>
                 item?.id === showCategorySelected?.id
         )
         if (index && children?.[index - 1])
             setShowCategorySelected(children?.[index - 1])
-        else setShowCategorySelected(children?.[0])
+        else children?.[0] ? setShowCategorySelected(children?.[0]) : null
     }
 
     const handleNext = () => {
-        const index = children.findIndex(
+        const index = children?.findIndex(
             (item: MenuTreeCategoriesItemType) =>
                 item?.id === showCategorySelected?.id
         )
-        if (index >= 0 && children?.[index + 1])
+        if (index && index >= 0 && children?.[index + 1])
             setShowCategorySelected(children?.[index + 1])
-        else setShowCategorySelected(children?.[children.length - 1])
+        else
+            children
+                ? setShowCategorySelected(children?.[children?.length - 1])
+                : null
     }
     return (
         <div className="m-auto flex h-[calc(100vh-250px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
@@ -88,7 +91,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                 </ul>
 
                 <ul className="flex w-full flex-col flex-wrap gap-4 ps-6 pt-8">
-                    {showCategorySelected?.children.map((subCategory) => (
+                    {showCategorySelected?.children?.map((subCategory) => (
                         <li key={subCategory?.id}>
                             <ShowSubCategory {...subCategory} />
                         </li>

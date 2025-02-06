@@ -23,30 +23,24 @@ import {
 import BankPaymentConfirmation from '@/components/checkout/paymentPending/BankPaymentConfirmation'
 import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
 import Modal2 from '@/components/modals/modal2'
-import { Button } from '@/components/ui/button'
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import toCamelCaseCase from '@/lib/toCamelCaseCase'
-import { getOrderHistory } from '@/queries/order/getOrderHistory'
-import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
-import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import CardOrderShipping from '../shipping'
-import TrackingHistory from '../TrackingHistory'
-import ShowFieldValue from './ShowFieldValue'
-import useBankTransfer from '@/queries/order/useBankTransfer'
-import BankTransferTable from '../bankTransfer/table'
-import { useTranslations } from 'next-intl'
 import ShowPrice from '@/components/showPrice'
+import { Button } from '@/components/ui/button'
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '@/components/ui/popover'
+import toCamelCaseCase from '@/lib/toCamelCaseCase'
+import { getOrderHistory } from '@/queries/order/getOrderHistory'
+import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
+import useBankTransfer from '@/queries/order/useBankTransfer'
+import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { useTranslations } from 'next-intl'
+import BankTransferTable from '../bankTransfer/table'
+import CardOrderShipping from '../shipping'
+import TrackingHistory from '../TrackingHistory'
+import ShowFieldValue from './ShowFieldValue'
 
 type CardOrderContext = {
     repurchase: boolean

@@ -5,14 +5,14 @@ import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
-import { OrderItems } from '@/queries/order/type'
+import {  OrderItems, ResultOrder } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useContext, useState } from 'react'
 
 export type CardOrderItemProps = {
-    itemData: OrderItems
+    itemData: ResultOrder['items']
     orderIs: string
 }
 
@@ -28,7 +28,6 @@ export default function OrderItemOnList({
     const { slug, code } = useParams()
     const ctx = useContext(cardOrderContext)
     const repurchase = ctx?.repurchase
-    const setRepurchase = ctx?.setRepurchase
     const returnList = ctx?.returnList
     const setReturnList = ctx?.setReturnList
     const review = productInstance?.reviews
