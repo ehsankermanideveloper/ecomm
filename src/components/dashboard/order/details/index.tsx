@@ -352,7 +352,7 @@ export default function OrderDetails() {
                     {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                         <div className="mt-10 flex items-center gap-6">
                             {status?.type &&
-                                status.type >= OrderStatusTypeEnum.DELIVERED &&
+                                status.type === OrderStatusTypeEnum.DELIVERED &&
                                 !repurchase && (
                                     <button
                                         type="button"
@@ -406,7 +406,7 @@ export default function OrderDetails() {
             {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                 <div className="flex items-center gap-6">
                     {status?.type &&
-                        status?.type < OrderStatusTypeEnum.SHIPPED && (
+                        status?.type == OrderStatusTypeEnum.PENDING && (
                             <button
                                 type="button"
                                 className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
