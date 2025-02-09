@@ -219,6 +219,7 @@ export default function ProductPageMobile() {
                 <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
                     <Image
                         width={200}
+                        priority={false}
                         height={200}
                         src="/images/icons/logo-1.svg"
                         alt=""

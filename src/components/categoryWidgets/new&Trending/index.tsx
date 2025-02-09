@@ -10,6 +10,7 @@ const NewTrending: FC<NewTrendingProps> = ({}) => {
                 className="col-span-12 row-span-4 h-full w-full rounded-xl lg:col-span-8 lg:row-span-4"
                 src={'/images/category/new1.png'}
                 alt=""
+                priority={false}
                 width={880}
                 height={432}
             />
@@ -18,6 +19,7 @@ const NewTrending: FC<NewTrendingProps> = ({}) => {
                 className="col-span-9 row-span-4 h-full w-full rounded-xl lg:col-span-4 lg:row-span-3"
                 src={'/images/category/new2.png'}
                 alt=""
+                priority={false}
                 width={384}
                 height={320}
             />

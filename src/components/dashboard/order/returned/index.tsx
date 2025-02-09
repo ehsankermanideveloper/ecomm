@@ -61,6 +61,7 @@ export default function CardOrderReturned({ ...order }: ResultOrder) {
                                     <Image
                                         src={'/images/dashboard/shoes.png'}
                                         width={72}
+                                        priority={false}
                                         height={72}
                                         alt=""
                                     />

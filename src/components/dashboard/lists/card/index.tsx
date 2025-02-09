@@ -56,7 +56,8 @@ export default function MyListCard({
                             <Image
                                 src={image}
                                 alt=""
-                                width={360}
+                                        priority={false}
+                                        width={360}
                                 height={360}
                                 className="aspect-square w-full"
                             />

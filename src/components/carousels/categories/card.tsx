@@ -14,6 +14,7 @@ export default function Card({ image, title }: Props) {
                 <Image
                     src={image}
                     alt={title??''}
+                    priority={false}
                     width={96}
                     height={96}
                     className="aspect-square w-16 duration-200 lg:w-36 lg:p-7"

@@ -15,6 +15,7 @@ const Cart: FC<CartProps> = ({ description, image, title, url }) => {
             <Image
                 alt={title}
                 src={image}
+                priority={false}
                 width={612}
                 height={314}
                 className="h-full w-full rounded-xl"

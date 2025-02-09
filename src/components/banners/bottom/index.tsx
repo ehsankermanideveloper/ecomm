@@ -41,7 +41,8 @@ export default function BannersBottom() {
                         <div className="relative ms-auto h-auto w-36 lg:w-72">
                             <Image
                                 width={200}
-                                height={200}
+                                        priority={false}
+                                        height={200}
                                 src="/images/landing/banner-9-1.png"
                                 alt=""
                             />

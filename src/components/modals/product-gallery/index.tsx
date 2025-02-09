@@ -56,6 +56,7 @@ export default function ModalProductGallery({
                         >
                             <Image
                                 src={file?.link}
+                                        priority={false}
                                 alt=""
                                 width={605}
                                 height={605}

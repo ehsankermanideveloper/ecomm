@@ -10,6 +10,7 @@ const CategoryContent: FC<CategoryContentProps> = ({}) => {
             <Image
                 className="m-auto"
                 src="/category/category1.png"
+                                        priority={false}
                 alt=""
                 width={182}
                 height={182}

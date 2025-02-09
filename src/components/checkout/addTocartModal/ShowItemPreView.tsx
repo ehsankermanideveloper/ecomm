@@ -54,6 +54,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
                         ?.link
                 }
                 alt={product?.productInstance?.product?.name || ''}
+                priority={false}
                 width={200}
                 height={200}
             />

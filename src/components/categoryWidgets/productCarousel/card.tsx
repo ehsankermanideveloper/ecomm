@@ -56,6 +56,7 @@ export default function Card({
                 <Image
                     width={200}
                     height={200}
+                    priority={false}
                     src={image}
                     alt=""
                     className="aspect-square w-full"

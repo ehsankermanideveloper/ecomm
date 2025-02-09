@@ -39,6 +39,7 @@ export default function ContactUs() {
                 <div className="relative mx-auto flex max-w-[39rem] items-center justify-center">
                     <Image
                         src={'/images/map-pattern.png'}
+                        priority={false}
                         width={613}
                         height={322}
                         alt=""

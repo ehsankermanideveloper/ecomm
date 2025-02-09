@@ -115,6 +115,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                 <span className="flex flex-row items-center justify-start gap-4 text-xl font-bold text-gray-950">
                     <Image
                         width={100}
+                        priority={false}
                         height={100}
                         className="h-12 w-12"
                         alt=""

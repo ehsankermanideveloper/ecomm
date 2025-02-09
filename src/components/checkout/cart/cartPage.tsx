@@ -40,6 +40,7 @@ const CartPage: FC<CartPageProps> = ({
         <Fragment key={product.id}>
             <div className="grid w-full grid-cols-12 gap-2 rounded-3xl border border-[#ECECEC] p-4 lg:gap-6">
                 <Image
+                    priority={false}
                     className="col-span-4 h-auto w-full"
                     src={
                         product?.productInstance?.product?.galleries?.[0]?.file

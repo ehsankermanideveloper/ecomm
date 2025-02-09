@@ -38,6 +38,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <Image
                     className="h-16 w-16"
                     height={64}
+                    priority={false}
                     width={64}
                     alt="user"
                     src={'/images/icons/user.svg'}

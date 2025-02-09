@@ -43,6 +43,7 @@ export default function RecentSearch({
                 <Image
                     alt="time"
                     width={14}
+                    priority={false}
                     height={14}
                     className="h-[0.875rem] w-[0.875rem]"
                     src={'/icons/time.svg'}

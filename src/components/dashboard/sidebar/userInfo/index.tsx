@@ -10,6 +10,7 @@ export default function UserInfo({ user }: Props) {
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">
             <Image
                 src={user?.avatarUrl ?? '/images/dashboard/user.jpg'}
+                priority={false}
                 alt={''}
                 width={48}
                 height={48}

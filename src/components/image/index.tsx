@@ -23,6 +23,7 @@ export default function ({ src, alt, width, height, ...props }: ImageProps) {
     return (
         <Image
             src={src}
+            priority={false}
             alt={alt}
             width={width ?? '100'}
             height={height ?? '100'}

@@ -61,6 +61,7 @@ export default function FAQ() {
                         <div className="flex items-center gap-7">
                             <Image
                                 src={'/images/icons/email.png'}
+                                        priority={false}
                                 alt=""
                                 className="aspect-square w-32"
                                 width={128}
@@ -86,6 +87,7 @@ export default function FAQ() {
                         <div className="flex items-center gap-7">
                             <Image
                                 src={'/images/icons/support.png'}
+                                        priority={false}
                                 alt=""
                                 className="aspect-square w-32"
                                 width={128}

@@ -132,6 +132,7 @@ reference to ensure we can match your payment to your order.`}
 
                 <section className="grid max-w-sm grid-cols-12 gap-2 overflow-hidden rounded-2xl border border-grayscale-300 p-2">
                     <Image
+                        priority={false}
                         width={100}
                         height={100}
                         src={

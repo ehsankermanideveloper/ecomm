@@ -105,6 +105,7 @@ export default function UpdateReview({
                         <Image
                             alt=""
                             width={100}
+                            priority={false}
                             height={100}
                             src={
                                 review?.product?.galleries?.[0]?.file?.link ||

@@ -10,6 +10,7 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
             <Image
                 className="col-span-3 row-span-3 hidden w-full rounded-xl lg:inline-block"
                 src={'/images/category/image1.png'}
+                                        priority={false}
                 alt=""
                 width={310}
                 height={370}
@@ -33,6 +34,7 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
             <Image
                 className="col-span-6 row-span-6 w-full rounded-xl lg:hidden"
                 src={'/images/category/image1.png'}
+                                        priority={false}
                 alt=""
                 width={310}
                 height={370}
@@ -41,6 +43,7 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
             <Image
                 src={'/images/category/image2.png'}
                 className="col-span-6 row-span-6 w-full rounded-xl lg:col-span-3 lg:row-span-3"
+                                        priority={false}
                 alt=""
                 width={310}
                 height={370}
