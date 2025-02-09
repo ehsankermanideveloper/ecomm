@@ -24,6 +24,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'api.bsla.shop',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'www.pngmart.com',
                 port: '',
                 pathname: '/**',

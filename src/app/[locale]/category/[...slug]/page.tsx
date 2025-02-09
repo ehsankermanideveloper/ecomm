@@ -14,14 +14,16 @@ import ShopByPrice from '@/components/categoryWidgets/shopByPrice'
 // import TopBanner from '@/components/categoryWidgets/topBanner'
 import TopTechBrands from '@/components/categoryWidgets/topTechBrands'
 import { getLocale } from 'next-intl/server'
-import Header from '@/components/headers/header'
+
 import ContainerPrimary from '@/components/containers/primary'
+import dynamic from 'next/dynamic'
 
 export default function Category() {
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
+    const Header = dynamic(() => import('@/components/headers/header'))
 
     return (
         <ContainerPrimary className="flex flex-col gap-4 px-6 pb-24 text-center">

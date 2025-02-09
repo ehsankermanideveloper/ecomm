@@ -3,6 +3,8 @@ import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategori
 import { useEffect, useState, type FC } from 'react'
 import KeyHandlerComponent from '../KeyHandlerComponent'
 import ShowSubCategory from './ShowSubCategory'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
 
 interface ShowCategoryProps {
     name: string
@@ -21,6 +23,8 @@ const ShowCategory: FC<ShowCategoryProps> = ({
 }) => {
     const [showCategorySelected, setShowCategorySelected] =
         useState<MenuTreeCategoriesItemType | null>(null)
+
+    const { locale } = useParams()
 
     useEffect(() => {
         if (children?.[0]) setShowCategorySelected(children?.[0])
@@ -80,12 +84,9 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            {/* <Link
-                                href={`/category/${category?.slug}`}
-                                onClick={() => onclose}
-                            > */}
-                            {category.name}
-                            {/* </Link> */}
+                            <Link className='w-full h-full' href={`/${locale}/search/${category?.slug}`}>
+                                {category.name}
+                            </Link>
                         </li>
                     ))}
                 </ul>

@@ -1,7 +1,8 @@
 import type { FC } from 'react'
 import ShowSubCategoryItems, { MenuItem } from './ShowSubCategoryItems'
-import { Link } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
 
 const ShowSubCategory: FC<MenuTreeCategoriesItemType> = ({
     children,
@@ -9,11 +10,14 @@ const ShowSubCategory: FC<MenuTreeCategoriesItemType> = ({
     name,
     slug,
 }) => {
+    const { locale } = useParams()
     return (
         <ul key={id} className="flex w-full flex-col gap-3">
-            <li key={name} className="text-base font-semibold text-[#000]">
-                {name}
-            </li>
+                <li key={name} className="text-base font-semibold text-[#000]">
+            <Link className='h-full w-full' href={`/${locale}/search/${slug}`}>
+                    {name}
+            </Link>
+                </li>
 
             {children?.map((item) => (
                 <li key={item?.id}>

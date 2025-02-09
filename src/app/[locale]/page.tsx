@@ -5,10 +5,10 @@ import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
-import Header from '@/components/headers/header'
 import SliderLanding from '@/components/sliders/landing'
-import { WidgetsResultType } from '@/queries/widgets/getWidgetsData'
 import { Response } from '@/queries/types'
+import { WidgetsResultType } from '@/queries/widgets/getWidgetsData'
+import dynamic from 'next/dynamic'
 // import CarouselSomeProducts from '@/components/carousels/some-products'
 // import CarouselTrendingProducts from '@/components/carousels/trending-products'
 
@@ -16,11 +16,13 @@ const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
     await fetch(`${baseUrl}/market/widgets`, {
-        headers: { 'Accept-Language': locale || defaultLocale||'en' },
+        headers: { 'Accept-Language': locale || defaultLocale || 'en' },
         next: { revalidate: 600 },
     }).then((r) => r?.json())
 
-export default async function IndexPage({ params: { locale = defaultLocale||'en' } }) {
+export default async function IndexPage({
+    params: { locale = defaultLocale || 'en' },
+}) {
     const data = await getData(locale)
 
     const widgets = data?.result || []
@@ -40,6 +42,8 @@ export default async function IndexPage({ params: { locale = defaultLocale||'en'
     // const productCategoryWidget = widgets.find(
     //     (widget) => widget.typeName === 'product_categories'
     // )
+
+    const Header = dynamic(() => import('@/components/headers/header'))
 
     return (
         <>

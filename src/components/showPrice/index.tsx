@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
+import Loading from '../loading/Loading'
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
@@ -8,7 +9,7 @@ type ShowPriceType = {
 export default function ShowPrice({ price, className }: ShowPriceType) {
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
-            <div className={cn('', className)}>
+            <div className={cn('flex flex-row justify-start gap-1 items-center', className)}>
                 <span>{price?.fixed?.currency?.symbol}</span>
                 {price?.fixed?.value}
             </div>
@@ -27,5 +28,5 @@ export default function ShowPrice({ price, className }: ShowPriceType) {
                 {price?.max?.value}
             </div>
         )
-    return <p className="text-xs">**********</p>
+    return <p className="text-xs"><Loading/></p>
 }

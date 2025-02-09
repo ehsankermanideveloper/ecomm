@@ -32,9 +32,7 @@ export default function AppProviders({ children }: Props) {
             <PersistGate persistor={persistor} loading={null}>
                 <QueryClientProvider client={queryClient}>
                     {children}
-
-                    <ToastContainer />
-
+                    <ToastContainer position='top-center' />
                     <ReactQueryDevtools initialIsOpen={false} />
                 </QueryClientProvider>
             </PersistGate>

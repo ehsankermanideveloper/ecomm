@@ -1,6 +1,7 @@
 import ContainerPrimary from '@/components/containers/primary'
-import Header from '@/components/headers/header'
+
 import ProductsList from '@/components/productList'
+import dynamic from 'next/dynamic'
 
 export const revalidate = 3600
 
@@ -14,6 +15,8 @@ export default async function ProductListPage({
     searchParams,
 }: CategoryPageProps) {
     const slug = params.slug[0]
+        const Header = dynamic(() => import('@/components/headers/header'))
+    
 
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },

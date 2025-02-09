@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import Footer from '../footer'
-import Header from '../headers/header'
+import dynamic from 'next/dynamic'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -9,6 +9,9 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
+
+        const Header = dynamic(() => import('@/components/headers/header'))
+    
     return (
         <div
             className={cn(
