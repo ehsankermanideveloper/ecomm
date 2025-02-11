@@ -4,6 +4,8 @@ import { CreateTicket } from '@/components/ticketing'
 import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
 import 'quill/dist/quill.core.css'
 import 'react-quill/dist/quill.snow.css'
 import {
@@ -12,12 +14,13 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import { useTranslations } from 'next-intl'
 
 export default function AboutProduct() {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const { product, suggestedInstance } = useProductData()
+
+    const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 
     return (
         <div>
@@ -39,14 +42,10 @@ export default function AboutProduct() {
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
                         {product?.description?.html ? (
-                            <div className="editor-output ql-editor">
-                                {/* Render the output with the correct Quill styles */}
-                                <div
-                                    dangerouslySetInnerHTML={{
-                                        __html: product?.description?.html,
-                                    }}
-                                />
-                            </div>
+                            <ReactQuill
+                                modules={{ toolbar: false }}
+                                value={product?.description?.html}
+                            />
                         ) : (
                             <p>{translateProduct('not-descriptions')}</p>
                         )}

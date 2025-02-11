@@ -123,7 +123,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <Medal className="h-4 w-4 font-normal text-[#070707]" />
 
-                                        <span>E-Comme Club</span>
+                                        <span>4Souq Club</span>
                                     </div>
                                     <span className="text-xs font-normal text-[#070707]">
                                         2 Point
@@ -135,7 +135,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <MagicStar className="h-4 w-4 font-normal text-[#070707]" />
 
-                                        <span>E-Comme Plus</span>
+                                        <span>4Souq Plus</span>
                                     </div>
                                     <span className="text-xs font-semibold text-[#3570DB]">
                                         Buy

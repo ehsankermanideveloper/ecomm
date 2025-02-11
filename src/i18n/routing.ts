@@ -36,8 +36,8 @@ export const routing = defineRouting({
             ps: '/cart',
         },
         '/checkout/address': '/checkout/address',
-        '/dashboard/order/current': '/dashboard/order/current',
-        '/dashboard/order/current/details/:orderCode': 'dashboard/order/current/details/:orderCode',
+        '/dashboard/order/1': '/dashboard/order/1',
+        '/dashboard/order/1/details/:orderCode': 'dashboard/order/1/details/:orderCode',
         '/dashboard': {
             en: '/dashboard',
             'fa-AF': '/dashboard',

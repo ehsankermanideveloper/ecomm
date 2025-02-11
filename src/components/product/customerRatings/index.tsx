@@ -37,7 +37,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
                         <p className="text-base font-normal text-base-black">
-                            New reviews yet on this product !
+                            {t('New reviews yet on this product !')}
                         </p>
                     ) : (
                         <>

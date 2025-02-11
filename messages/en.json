@@ -20,7 +20,7 @@
             "all": "All Categories"
         },
         "search": {
-            "placeholder": "Search Any things at E-Comme online Store",
+            "placeholder": "Search Any things at 4Souq online Store",
             "trending": "Trending Search",
             "recent": "Recent searches",
             "remove": "Remove"
@@ -60,7 +60,7 @@
         "gettingUs": {
             "title": "Get to know us",
             "items": [
-                { "name": "About E-Comme", "link": "/about-us" },
+                { "name": "About 4Souq", "link": "/about-us" },
                 { "name": "Contact us", "link": "/contact-us" },
                 {
                     "name": "Seller Center",
@@ -89,12 +89,12 @@
             ]
         },
         "download": {
-            "title": "Download E-Comme Applications",
+            "title": "Download 4Souq Applications",
             "android": "Download for Android",
             "ios": "Download for iOS"
         },
         "copyright": {
-            "title": "© 2024 E-Comme. All Rights Reserved.",
+            "title": "© 2024 4Souq. All Rights Reserved.",
             "terms": "Privacy & Policy | Terms & Conditions"
         }
     },
@@ -103,7 +103,7 @@
         "90-day": "Free 90-Day Return",
         "purchased": "Price when purchased Online !",
         "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
-        "seller-deliver": "Send E-Comme",
+        "seller-deliver": "Send 4Souq",
         "seller-send": "Send seller",
         "seller-list-title": "Sellers of this product",
         "about-item": "About This item",
@@ -374,7 +374,7 @@
     "address-delete": "Delete Address",
     "accept-sure": "Sure you want to accept ?",
     "accept-want": "Are you sure you want to accept this?",
-    "address-search-placeholder": "Search Any things at E-Comme online Store ",
+    "address-search-placeholder": "Search Any things at 4Souq online Store ",
     "cancel": "Cancel",
     "message": "Message",
     "call": "Call",
@@ -389,6 +389,7 @@
     "EnterPostalAddress": "Enter Postal Address",
     "EnterAdditional":"Enter Additional",
     "ThisFieldIsRequired":"This Field Is Required",
+    "New reviews yet on this product !":"New reviews yet on this product !",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

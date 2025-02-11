@@ -42,7 +42,7 @@ export default function PaymentStatus({ orderCode }: { orderCode: string }) {
                     <Link
                         className="text-blue-500 underline"
                         // @ts-expect-error
-                        href={`/dashboard/order/current/details/${orderData?.orderCode}`}
+                        href={`/dashboard/order/1/details/${orderData?.orderCode}`}
                     >
                         {orderData?.orderCode}
                     </Link>
@@ -91,7 +91,7 @@ export default function PaymentStatus({ orderCode }: { orderCode: string }) {
                 <Link
                     className="text-blue-500 underline"
                     // @ts-expect-error
-                    href={`/dashboard/order/current/details/${orderData?.orderCode}`}
+                    href={`/dashboard/order/1/details/${orderData?.orderCode}`}
                 >
                     <button className="w-full rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700">
                         {t('order-visit')}
