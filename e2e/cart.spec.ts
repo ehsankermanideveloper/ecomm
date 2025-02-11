@@ -1,12 +1,40 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test'
 
-test('test', async ({ page }) => {
-  await page.goto('http://localhost:3000/en/product/bcb4d31e-e4e5-47d3-861e-4cd1440ddcd4/Apple-Iphone-13-pro-single-sim-128GB-And-16GB-Mobile-Phone');
-  await page.getByLabel('Add to cart').nth(1).click();
-  await page.getByTestId('', { exact: true }).locator('span').filter({ hasText: '$120' }).click();
-  await page.locator('div').filter({ hasText: /^Quantity1$/ }).getByRole('button').nth(2).click();
-  await page.getByText('$240').click();
-  await expect(page.getByLabel('', { exact: true })).toContainText('$240');
-  await page.locator('div').filter({ hasText: /^2$/ }).getByRole('button').first().click();
-  await page.getByRole('button', { name: 'Close' }).click();
-});
+test.describe('Cart Actions', () => {
+    test('change quantity and check subtotal', async ({ page }) => {
+        await page.goto('http://localhost:3000/en')
+        await page
+            .getByRole('link', { name: 'Now $120 Apple Iphone 13 pro' })
+            .first()
+            .click()
+        await page.getByTestId('addToCart').nth(1).click()
+        await page.getByRole('button', { name: 'View cart' }).click()
+        await page.waitForTimeout(3000)
+        await page.getByTestId('add').click()
+
+        await page.waitForTimeout(3000)
+        await page.getByTestId('add').click()
+
+        await page.waitForTimeout(3000)
+        await page.getByTestId('minus').click()
+        await page.waitForTimeout(3000)
+
+        const productPriceText = await page
+            .getByTestId('productPrice')
+            .nth(0)
+            .textContent()
+        const subtotalPriceText = await page
+            .getByTestId('subtotal')
+            .nth(0)
+            .textContent()
+        const qtyText = await page.getByTestId('qty').nth(0).textContent()
+
+        console.log({ productPriceText, subtotalPriceText })
+
+        const productPrice = Number(productPriceText?.trim())
+        const subtotalPrice = Number(subtotalPriceText?.trim())
+        const qty = Number(qtyText?.trim())
+
+        expect(productPrice * qty).toEqual(subtotalPrice)
+    })
+})

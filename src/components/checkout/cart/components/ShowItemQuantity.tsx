@@ -49,6 +49,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         >
             {qty > 1 ? (
                 <Button
+                    data-testid="minus"
                     onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
                     className="rounded-e-none border-[#b0b0b0]"
                     variant="outline"
@@ -68,6 +69,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 </Button>
             )}
             <Button
+                data-testid="qty"
                 variant="outline"
                 size="icon"
                 className="cursor-default rounded-none border-l-0 border-r-0 border-[#b0b0b0] text-sm hover:bg-white"
@@ -80,6 +82,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 variant="outline"
                 size="icon"
                 onClick={() => setQty((lastQty) => lastQty + 1)}
+                data-testid="add"
             >
                 <Add className="h-5 w-5" />
             </Button>

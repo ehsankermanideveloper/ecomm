@@ -69,6 +69,7 @@ const CartPage: FC<CartPageProps> = ({
                             </span>
                         </Link>
                         <ShowPrice
+                            data-testid="productPrice"
                             price={product?.productInstance?.formattedPrice}
                         />
                     </div>

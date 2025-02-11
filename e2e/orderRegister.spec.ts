@@ -27,7 +27,7 @@ test.describe('Order Register', () => {
 
     test('register order', async ({}) => {
         await page.goto(
-            'localhost:3000/en/product/b10f9fe0-989b-4c3e-aef9-3314ec3e84b2/Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone'
+            'https://ecomm-dev-client.liara.run/en/product/b10f9fe0-989b-4c3e-aef9-3314ec3e84b2/Apple-iPhone-13-CH-dual-sim-512GB-And-4GB-Mobile-Phone'
         )
         await page.waitForTimeout(3000)
         await page.getByRole('button', { name: 'Add to cart' }).nth(0).click()

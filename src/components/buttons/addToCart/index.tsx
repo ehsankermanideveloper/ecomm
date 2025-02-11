@@ -42,6 +42,7 @@ export default function ButtonAddToCart({
 
             <ButtonModal
                 onClick={handleAddToCart}
+                data-testid='addToCart'
                 className={cn(
                     'flex h-12 w-60 items-center justify-center rounded-xl bg-primary-600 text-lg font-semibold text-white',
                     className
