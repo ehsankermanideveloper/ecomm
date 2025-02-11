@@ -14,6 +14,7 @@ interface ShowItemQuantityProps {
     handleDeleteItem?: (itemId: string) => void
     product: CartItem
     className?: string
+    isLoading?: boolean
 }
 
 const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
@@ -21,6 +22,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     handleDeleteItem = () => {},
     product,
     className,
+    isLoading = false,
 }) => {
     const [qty, setQty] = useState(0)
 
@@ -69,6 +71,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 </Button>
             )}
             <Button
+                loading={isLoading}
                 data-testid="qty"
                 variant="outline"
                 size="icon"

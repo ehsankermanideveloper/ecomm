@@ -1,12 +1,10 @@
 'use client'
-import { Fragment, type FC } from 'react'
 import Image from 'next/image'
+import { type FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
-import ShowItemQuantity from '../cart/components/ShowItemQuantity'
-import { Button } from '@/components/ui/button'
-import { Trash } from 'iconsax-react'
 import { useCartActions } from '@/queries/cart/useCart'
+import ShowItemQuantity from '../cart/components/ShowItemQuantity'
 
 import { cn } from '@/lib/utils'
 import { CartItem } from '@/redux/cart/cartSlice'
@@ -15,7 +13,7 @@ import { useTranslations } from 'next-intl'
 interface ShowItemPreViewProps {
     className?: string
     useActions?: typeof useCartActions
-    items: CartItem[]|undefined
+    items: CartItem[] | undefined
 }
 
 const ShowItemPreView: FC<ShowItemPreViewProps> = ({
@@ -32,7 +30,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         itemId: string
         qty: number
     }) => {
-        updateCartItemQuantity({ itemId, qty })
+        updateCartItemQuantity.mutate({ itemId, qty })
     }
 
     const handleDeleteItem = (itemId: string) => {
@@ -77,6 +75,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
             <div className="col-span-12 flex w-full items-center justify-between text-lg">
                 <span className="text-[#808080]">{t('quantity')}</span>
                 <ShowItemQuantity
+                    isLoading={updateCartItemQuantity.isPending}
                     className="w-auto"
                     handleUpdateQuantity={handleUpdateQuantity}
                     product={product}
@@ -86,8 +85,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         </div>
     )
 
-    const product =
-        cart?.cartItems?.[0]
+    const product = cart?.cartItems?.[0]
     if (product) return renderProductItem(product)
     return <div className={className} />
 }

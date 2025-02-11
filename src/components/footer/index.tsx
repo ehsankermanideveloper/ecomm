@@ -19,7 +19,7 @@ const Footer: FC<indexProps> = ({}) => {
             <div className="mt-auto hidden lg:block">
                 {/* <FeedbackSection /> */}
                 <FooterLinks />
-                <DownloadSection />
+                {/* <DownloadSection /> */}
                 <CopyRight />
             </div>
             {(!largeScreen && pathname.includes('/product')) ||

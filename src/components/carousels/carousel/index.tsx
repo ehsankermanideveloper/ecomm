@@ -8,6 +8,7 @@ import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import Title from './Title'
 import CarouselNavigationButton from './NavigationButton'
 import useDir from '@/hooks/useDir'
+import useLocale from '@/hooks/useLocale'
 
 type Props = Children & {
     title?: string
@@ -23,7 +24,7 @@ type Props = Children & {
 export default function Carousel(props: Props) {
     const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
         props
-    const dir = useDir()
+    const { locale } = useLocale()
 
     return (
         <div className="relative">
@@ -42,7 +43,7 @@ export default function Carousel(props: Props) {
                     disableOnInteraction: false,
                 }}
                 onSlideChange={onSlideChange}
-                dir={dir}
+                dir={locale?.direction}
             >
                 {props.children}
             </Swiper>

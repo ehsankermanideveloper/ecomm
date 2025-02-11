@@ -43,7 +43,7 @@ const Content: FC<ContentProps> = ({
     const params = useParams()
     const q = searchParams.get('q')
     const t = useTranslations('header.search')
-
+    
     const [searchKey, setSearchKey] = useState<string>('')
 
     useEffect(() => {
@@ -64,6 +64,10 @@ const Content: FC<ContentProps> = ({
             setOpenSuggestions(false)
         }
     }
+
+    useEffect(() => {
+       
+    }, [searchKey])
 
     return (
         <form

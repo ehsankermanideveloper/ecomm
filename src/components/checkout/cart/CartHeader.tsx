@@ -47,7 +47,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
         itemId: string
         qty: number
     }) => {
-        updateCartItemQuantity({ itemId, qty })
+        updateCartItemQuantity.mutate({ itemId, qty })
     }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
@@ -87,7 +87,9 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 )}
                                                                 <div className="flex w-full justify-start gap-2 p-4">
                                                                     <Image
-                                        priority={false}
+                                                                        priority={
+                                                                            false
+                                                                        }
                                                                         className="h-24 w-24"
                                                                         src={
                                                                             product
@@ -195,6 +197,9 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                         </div>
                                                                         <div className="flex w-full flex-row justify-between">
                                                                             <ShowItemQuantity
+                                                                                isLoading={
+                                                                                    updateCartItemQuantity.isPending
+                                                                                }
                                                                                 product={
                                                                                     product
                                                                                 }
