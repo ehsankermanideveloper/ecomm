@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
 import { Add, Minus, Trash } from 'iconsax-react'
 import { useEffect, useState, type FC } from 'react'
@@ -10,21 +11,28 @@ type ChangeQuantityActionType = {
 }
 
 interface ShowItemQuantityProps {
-    handleUpdateQuantity: (value: ChangeQuantityActionType) => void
     handleDeleteItem?: (itemId: string) => void
     product: CartItem
     className?: string
-    isLoading?: boolean
 }
 
 const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
-    handleUpdateQuantity,
     handleDeleteItem = () => {},
     product,
     className,
-    isLoading = false,
 }) => {
     const [qty, setQty] = useState(0)
+    const { updateCartItemQuantity } = useCartActions()
+
+    const handleUpdateQuantity = ({
+        itemId,
+        qty,
+    }: {
+        itemId: string
+        qty: number
+    }) => {
+        updateCartItemQuantity.mutate({ itemId, qty })
+    }
 
     useEffect(() => {
         setQty(product?.qty)
@@ -71,7 +79,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 </Button>
             )}
             <Button
-                loading={isLoading}
+                loading={updateCartItemQuantity.isPending}
                 data-testid="qty"
                 variant="outline"
                 size="icon"

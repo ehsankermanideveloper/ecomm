@@ -22,16 +22,7 @@ const CartPage: FC<CartPageProps> = ({
 }) => {
     const { cart, updateCartItemQuantity, deleteItemFromCart } = useActions()
 
-    const handleUpdateQuantity = ({
-        itemId,
-        qty,
-    }: {
-        itemId: string
-        qty: number
-    }) => {
-        updateCartItemQuantity.mutate({ itemId, qty })
-    }
-
+ 
     const handleDeleteItem = (itemId: string) => {
         deleteItemFromCart(itemId)
     }
@@ -100,8 +91,7 @@ const CartPage: FC<CartPageProps> = ({
                     </div>
                     <div className="flex w-full flex-row justify-between">
                         <ShowItemQuantity
-                            isLoading={updateCartItemQuantity.isPending}
-                            handleUpdateQuantity={handleUpdateQuantity}
+                          
                             product={product}
                         />
                         <div>

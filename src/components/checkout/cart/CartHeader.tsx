@@ -197,14 +197,8 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                         </div>
                                                                         <div className="flex w-full flex-row justify-between">
                                                                             <ShowItemQuantity
-                                                                                isLoading={
-                                                                                    updateCartItemQuantity.isPending
-                                                                                }
                                                                                 product={
                                                                                     product
-                                                                                }
-                                                                                handleUpdateQuantity={
-                                                                                    handleUpdateQuantity
                                                                                 }
                                                                             />
                                                                             <div>

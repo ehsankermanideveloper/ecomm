@@ -258,7 +258,7 @@ export const useCartActions = () => {
             console.log(error.message)
         },
     })
-    const  updateCartItemQuantity  = useMutation({
+    const updateCartItemQuantity = useMutation({
         mutationFn: updateCartItemQuantityAPI,
         onMutate: () => {
             // setLoading(true)

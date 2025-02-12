@@ -21,17 +21,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     useActions = useCartActions,
 }) => {
     const t = useTranslations()
-    const { cart, updateCartItemQuantity, deleteItemFromCart } = useActions()
-
-    const handleUpdateQuantity = ({
-        itemId,
-        qty,
-    }: {
-        itemId: string
-        qty: number
-    }) => {
-        updateCartItemQuantity.mutate({ itemId, qty })
-    }
+    const { cart, deleteItemFromCart } = useActions()
 
     const handleDeleteItem = (itemId: string) => {
         deleteItemFromCart(itemId)
@@ -75,9 +65,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
             <div className="col-span-12 flex w-full items-center justify-between text-lg">
                 <span className="text-[#808080]">{t('quantity')}</span>
                 <ShowItemQuantity
-                    isLoading={updateCartItemQuantity.isPending}
                     className="w-auto"
-                    handleUpdateQuantity={handleUpdateQuantity}
                     product={product}
                     handleDeleteItem={handleDeleteItem}
                 />
