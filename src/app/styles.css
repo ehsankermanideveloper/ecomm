@@ -91,6 +91,9 @@
     body {
         @apply bg-white;
     }
+    p {
+        text-align: start;
+    }
 
     /* width */
     ::-webkit-scrollbar {
@@ -234,9 +237,11 @@ table tr:nth-child(even) {
     background-color: black !important;
     color: #fff !important;
     font-weight: 700;
-
 }
-.calendarToday{
-    background-color: #EDF0F2 !important;
-    
+.calendarToday {
+    background-color: #edf0f2 !important;
+}
+
+.ql-container.ql-snow {
+    border: none !important;
 }

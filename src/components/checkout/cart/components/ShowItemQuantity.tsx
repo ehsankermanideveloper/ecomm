@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
 import { Add, Minus, Trash } from 'iconsax-react'
 import { useEffect, useState, type FC } from 'react'
@@ -10,19 +11,28 @@ type ChangeQuantityActionType = {
 }
 
 interface ShowItemQuantityProps {
-    handleUpdateQuantity: (value: ChangeQuantityActionType) => void
     handleDeleteItem?: (itemId: string) => void
     product: CartItem
     className?: string
 }
 
 const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
-    handleUpdateQuantity,
     handleDeleteItem = () => {},
     product,
     className,
 }) => {
     const [qty, setQty] = useState(0)
+    const { updateCartItemQuantity } = useCartActions()
+
+    const handleUpdateQuantity = ({
+        itemId,
+        qty,
+    }: {
+        itemId: string
+        qty: number
+    }) => {
+        updateCartItemQuantity.mutate({ itemId, qty })
+    }
 
     useEffect(() => {
         setQty(product?.qty)
@@ -49,6 +59,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         >
             {qty > 1 ? (
                 <Button
+                    data-testid="minus"
                     onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
                     className="rounded-e-none border-[#b0b0b0]"
                     variant="outline"
@@ -68,6 +79,8 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 </Button>
             )}
             <Button
+                loading={updateCartItemQuantity.isPending}
+                data-testid="qty"
                 variant="outline"
                 size="icon"
                 className="cursor-default rounded-none border-l-0 border-r-0 border-[#b0b0b0] text-sm hover:bg-white"
@@ -80,6 +93,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 variant="outline"
                 size="icon"
                 onClick={() => setQty((lastQty) => lastQty + 1)}
+                data-testid="add"
             >
                 <Add className="h-5 w-5" />
             </Button>

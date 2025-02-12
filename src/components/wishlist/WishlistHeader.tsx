@@ -72,6 +72,7 @@ const WishlistHeader = () => {
 
                                                                     <div className="flex w-full justify-start gap-2 p-4">
                                                                         <Image
+                                        priority={false}
                                                                             className="h-24 w-24"
                                                                             src={
                                                                                 product
@@ -91,11 +92,11 @@ const WishlistHeader = () => {
                                                                             <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
                                                                                 <span>
                                                                                     {
-                                                                                        product.name
+                                                                                        product?.name
                                                                                     }
                                                                                     <span className="ms-2 text-base font-light text-[#101622]">
                                                                                         {
-                                                                                            product.modelName
+                                                                                            product?.modelName
                                                                                         }
                                                                                     </span>
                                                                                 </span>

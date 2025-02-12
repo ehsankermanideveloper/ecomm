@@ -31,7 +31,7 @@ const dataAllReviews = [
         name: 'Darcy',
         title: 'Great material, Come the next Day, Good Price',
         description:
-            'Not usually an E-comme clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         image: '/images/product/product-5.png',
         rate: 4,
         reply: {
@@ -44,7 +44,7 @@ const dataAllReviews = [
     {
         name: 'Lisa',
         description:
-            'Not usually an E-comme clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         rate: 1,
     },
     {
@@ -69,7 +69,7 @@ const dataAllReviews = [
         name: 'Darcy',
         title: 'Great material, Come the next Day, Good Price',
         description:
-            'Not usually an E-comme clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         image: '/images/product/product-5.png',
         rate: 4,
         reply: {
@@ -82,7 +82,7 @@ const dataAllReviews = [
     {
         name: 'Lisa',
         description:
-            'Not usually an E-comme clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         rate: 1,
     },
     {
@@ -219,13 +219,14 @@ export default function ProductPageMobile() {
                 <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
                     <Image
                         width={200}
+                        priority={false}
                         height={200}
                         src="/images/icons/logo-1.svg"
                         alt=""
                     />
 
                     <p className="text-xs font-black">
-                        About E-comme + and All the benefits
+                        About 4Souq + and All the benefits
                     </p>
 
                     <Link

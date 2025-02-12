@@ -26,7 +26,7 @@ export default function BannersMiddle() {
                 classContent="hidden"
             />
             <Banner
-                title-content="Buy from E-comme + for getting more Sale and stuff"
+                title-content="Buy from 4Souq + for getting more Sale and stuff"
                 classTitle="lg:text-base"
                 image={banner('6.image')}
                 classBtn="lg:text-xs hidden"

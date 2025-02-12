@@ -38,6 +38,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <Image
                     className="h-16 w-16"
                     height={64}
+                    priority={false}
                     width={64}
                     alt="user"
                     src={'/images/icons/user.svg'}
@@ -55,7 +56,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     ) : (
                         <>
                             <span className="text-xl text-gray-950">
-                                Welcome to E-Comme
+                                Welcome to 4Souq
                             </span>
                             <Link
                                 onClick={onClose}

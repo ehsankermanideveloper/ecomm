@@ -16,6 +16,7 @@ export default function CarouselCategories() {
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
+                
                 responsive={{
                     320: {
                         slidesPerView: 3.5,

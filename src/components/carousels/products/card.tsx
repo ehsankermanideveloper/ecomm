@@ -59,6 +59,7 @@ export default function Card({
             >
                 <Image
                     width={200}
+                    priority={false}
                     height={200}
                     src={image}
                     alt=""

@@ -52,6 +52,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                 <Image
                     src={gallery[0]?.url ?? ''}
                     width={230}
+                    priority={false}
                     height={230}
                     alt=""
                     className="aspect-square h-full w-full"

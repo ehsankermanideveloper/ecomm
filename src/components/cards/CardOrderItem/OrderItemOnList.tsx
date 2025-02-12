@@ -60,7 +60,8 @@ export default function OrderItemOnList({
                     />
                 )}
                 <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
-                    <Image
+                priority={false}
+                <Image
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}

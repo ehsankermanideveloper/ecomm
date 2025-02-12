@@ -73,7 +73,8 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                                         <button key={file?.fileId}>
                                             <Image
                                                 alt=""
-                                                width={190}
+                                        priority={false}
+                                        width={190}
                                                 height={190}
                                                 className="h-20 w-20 rounded-md"
                                                 src={file?.url}
@@ -84,7 +85,8 @@ const ShowTextMessage: FC<ShowTextMessageProps> = ({
                                         <Image
                                             alt=""
                                             width={1000}
-                                            height={1000}
+                                        priority={false}
+                                        height={1000}
                                             src={file?.url}
                                         />
                                     }

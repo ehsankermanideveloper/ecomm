@@ -22,7 +22,8 @@ export default function Card({ id, gallery, title }: Props) {
                         className={`bg-[#EDEDED] ${j <= 1 ? 'pb-2 lg:pb-4' : 'pt-2 lg:pt-4'} ${(j + 1) % 2 == 0 ? 'ps-2 lg:ps-4' : 'pe-2 lg:pe-4'}`}
                     >
                         <Image
-                            src={image}
+                                        priority={false}
+                                        src={image}
                             alt={``}
                             width={320}
                             height={320}

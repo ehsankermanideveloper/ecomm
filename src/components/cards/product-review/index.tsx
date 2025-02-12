@@ -75,6 +75,7 @@ export default function CardProductReview(props: ReviewsResultType) {
                             width={300}
                             height={300}
                             src={image.file.link}
+                                        priority={false}
                             alt=""
                             className="h-full w-full"
                         />

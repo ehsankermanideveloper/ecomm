@@ -44,6 +44,7 @@ export default function ReviewCommentCard({
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         className="aspect-auto w-40"
+                        priority={false}
                         width={160}
                         height={220}
                     />

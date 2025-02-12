@@ -1,12 +1,10 @@
 'use client'
-import { Fragment, type FC } from 'react'
 import Image from 'next/image'
+import { type FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
-import ShowItemQuantity from '../cart/components/ShowItemQuantity'
-import { Button } from '@/components/ui/button'
-import { Trash } from 'iconsax-react'
 import { useCartActions } from '@/queries/cart/useCart'
+import ShowItemQuantity from '../cart/components/ShowItemQuantity'
 
 import { cn } from '@/lib/utils'
 import { CartItem } from '@/redux/cart/cartSlice'
@@ -15,7 +13,7 @@ import { useTranslations } from 'next-intl'
 interface ShowItemPreViewProps {
     className?: string
     useActions?: typeof useCartActions
-    items: CartItem[]|undefined
+    items: CartItem[] | undefined
 }
 
 const ShowItemPreView: FC<ShowItemPreViewProps> = ({
@@ -23,17 +21,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     useActions = useCartActions,
 }) => {
     const t = useTranslations()
-    const { cart, updateCartItemQuantity, deleteItemFromCart } = useActions()
-
-    const handleUpdateQuantity = ({
-        itemId,
-        qty,
-    }: {
-        itemId: string
-        qty: number
-    }) => {
-        updateCartItemQuantity({ itemId, qty })
-    }
+    const { cart, deleteItemFromCart } = useActions()
 
     const handleDeleteItem = (itemId: string) => {
         deleteItemFromCart(itemId)
@@ -54,6 +42,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
                         ?.link
                 }
                 alt={product?.productInstance?.product?.name || ''}
+                priority={false}
                 width={200}
                 height={200}
             />
@@ -77,7 +66,6 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
                 <span className="text-[#808080]">{t('quantity')}</span>
                 <ShowItemQuantity
                     className="w-auto"
-                    handleUpdateQuantity={handleUpdateQuantity}
                     product={product}
                     handleDeleteItem={handleDeleteItem}
                 />
@@ -85,8 +73,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         </div>
     )
 
-    const product =
-        cart?.cartItems?.[0]
+    const product = cart?.cartItems?.[0]
     if (product) return renderProductItem(product)
     return <div className={className} />
 }

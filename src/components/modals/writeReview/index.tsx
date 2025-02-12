@@ -96,7 +96,8 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                             <Image
                                 alt=""
                                 width={100}
-                                height={100}
+                                        priority={false}
+                                        height={100}
                                 src={product?.galleries?.[0]?.file?.link || ''}
                                 className="w-full"
                             />

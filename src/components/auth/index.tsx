@@ -31,7 +31,7 @@ interface SignInProps {}
 
 const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
-    const userData = useSelector(selectAuth,shallowEqual)
+    const userData = useSelector(selectAuth, shallowEqual)
     const user = userData?.user
     const translateAuth = useTranslations('auth')
     const { param } = useParams()
@@ -108,6 +108,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                     <Image
                         alt=""
                         src={'/images/auth/1.svg'}
+                        priority={false}
                         width={200}
                         height={200}
                         className="animate-spin1 h-full w-full"
@@ -120,6 +121,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                     <Image
                         alt=""
                         src={'/images/auth/2.svg'}
+                        priority={false}
                         width={200}
                         height={200}
                         className="h-full w-full"
@@ -130,6 +132,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                         alt=""
                         src={'/images/auth/3.svg'}
                         width={200}
+                        priority={false}
                         height={200}
                         className="h-full w-full"
                     />
@@ -139,6 +142,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                         alt=""
                         src={'/images/auth/4.svg'}
                         width={200}
+                        priority={false}
                         height={200}
                         className="h-full w-full"
                     />
@@ -148,6 +152,7 @@ const SignIn: FC<SignInProps> = ({}) => {
                     <Image
                         alt=""
                         src={'/images/auth/5.svg'}
+                        priority={false}
                         width={200}
                         height={200}
                         className="h-full w-full"

@@ -20,7 +20,7 @@
             "all": "همه دسته‌بندی ‌ها"
         },
         "search": {
-            "placeholder": "هر چیزی را در فروشگاه آنلاین E-Comme جستجو کنید",
+            "placeholder": "هر چیزی را در فروشگاه آنلاین چهارسوق جستجو کنید",
             "trending": "جستجوی پرطرفدار",
             "recent": "جستجوهای اخیر",
             "remove": "حذف"
@@ -60,7 +60,7 @@
         "gettingUs": {
             "title": "با ما آشنا شوید",
             "items": [
-                { "name": "درباره E-Comme", "link": "/about-us" },
+                { "name": "درباره چهارسوق", "link": "/about-us" },
                 { "name": "تماس با ما", "link": "/contact-us" },
                 {
                     "name": "مرکز فروشندگان",
@@ -89,12 +89,12 @@
             ]
         },
         "download": {
-            "title": "دانلود نرم افزار E-Comme",
+            "title": "دانلود نرم افزار چهارسوق",
             "android": "دانلود برای اندروید",
             "ios": "دانلود برای اپل"
         },
         "copyright": {
-            "title": "© 2024 E-Comme. تمامی حقوق محفوظ است.",
+            "title": "© 2024 4Souq. تمامی حقوق محفوظ است.",
             "terms": "حریم خصوصی و سیاست | شرایط و ضوابط"
         }
     },
@@ -103,7 +103,7 @@
         "90-day": "برگشت رایگان 90 روزه",
         "purchased": "قیمت هنگام خرید آنلاین!",
         "seller-warranty": "18 ماه ضمانت پردازش رسانه + 12 ماه بیمه سرقت، شکستن و خوردگی",
-        "seller-deliver": "ارسال E-Comme",
+        "seller-deliver": "ارسال چهارسوق",
         "seller-send": "ارسال کننده فروشنده",
         "seller-list-title": "فروشندگان این محصول",
         "about-item": "در مورد این جنس",
@@ -179,7 +179,7 @@
     "share": "اشتراک گذاری",
     "share-title": "این محصول را با دوستان تان به اشتراک بگذارید!",
     "copy-link": "کاپی لینک",
-    "createTicket": "ایجاد تکت",
+    "createTicket": "ایجاد تیکت",
     "title": "عنوان",
     "title-placeholder": "عنوان را وارد کنید",
     "message-title": "پیام خود را وارد کنید",
@@ -292,8 +292,9 @@
     "delivery-receiver": "تحویل گیرنده",
     "date-add": "افزودن تاریخ",
     "order-code": "کد سفارش",
-    "order-ticket": "برای سفارش تکت ایجاد کنید",
+    "order-ticket": "برای سفارش تیکت ایجاد کنید",
     "item": "اقلام",
+    "items": "کالا",
     "price": "قیمت",
     "brand": "برند",
     "color": "رنگ",
@@ -338,8 +339,8 @@
     "message-wrong": "چیزی اشتباه شد!",
     "message-review-title": "لطفاً یک عنوان برای بررسی تان بنویسید.",
     "message-review-content": "لطفاً محتوا را برای بررسی خود بنویسید.",
-    "ticket-select": "انتخاب تکت",
-    "ticket-not": "هیچ تکت پیدا نشد",
+    "ticket-select": "انتخاب تیکت",
+    "ticket-not": "هیچ تیکت پیدا نشد",
     "support-team": "تیم پشتیبانی",
     "message-required": "مسج لازم است",
     "message-type": "پیام خود را اینجا تایپ کنید.",
@@ -375,6 +376,7 @@
     "cancel": "لغو",
     "message": "پیام",
     "call": "تلفن",
+    "New reviews yet on this product !":"هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
 
     "banners": {
         "1": {

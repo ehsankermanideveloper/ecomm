@@ -83,6 +83,7 @@ export default function ModalOrderReturn({ id }: { id: string }) {
                     >
                         <Image
                             width={200}
+                            priority={false}
                             height={200}
                             alt=""
                             className="h-10 w-10 rounded-lg"

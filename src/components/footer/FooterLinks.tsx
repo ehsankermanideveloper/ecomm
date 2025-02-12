@@ -29,16 +29,19 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             {t('categories')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {categories?.data?.map((category) => (
-                                <li key={category?.id}>
-                                    <Link
-                                        // @ts-expect-error
-                                        href={`/search/${category?.slug}`}
-                                    >
-                                        {category?.name}
-                                    </Link>
-                                </li>
-                            ))}
+                            {categories?.data?.map((category, index) => {
+                                if (index > 4) return null
+                                return (
+                                    <li key={category?.id}>
+                                        <Link
+                                            // @ts-expect-error
+                                            href={`/search/${category?.slug}`}
+                                        >
+                                            {category?.name}
+                                        </Link>
+                                    </li>
+                                )
+                            })}
                         </ul>
                     </div>
 

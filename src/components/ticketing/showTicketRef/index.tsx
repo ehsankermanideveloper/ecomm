@@ -44,7 +44,7 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
                         className
                     )}
                     // @ts-expect-error
-                    href={`/dashboard/order/current/details/${orderRef?.orderCode}`}
+                    href={`/dashboard/order/1/details/${orderRef?.orderCode}`}
                 >
                     Order #{orderRef?.orderCode}
                 </Link>

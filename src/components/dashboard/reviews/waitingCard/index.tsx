@@ -15,6 +15,7 @@ export default function ReviewWaitingCard() {
             <div>
                 <Image
                     src={'/images/landing/cate-2.png'}
+                                        priority={false}
                     alt=""
                     className="aspect-auto w-40"
                     width={160}

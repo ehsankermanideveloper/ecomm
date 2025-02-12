@@ -36,6 +36,7 @@ export default function CardProductCompare(props: CardProductCompare) {
                     width={360}
                     height={360}
                     src={image}
+                                        priority={false}
                     alt=""
                     className="aspect-square w-full"
                 />

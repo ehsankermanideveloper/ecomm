@@ -116,6 +116,7 @@ export function UploadImage({
                             </button>
                             <Image
                                 src={image.link}
+                                        priority={false}
                                 alt=""
                                 width={300}
                                 height={300}

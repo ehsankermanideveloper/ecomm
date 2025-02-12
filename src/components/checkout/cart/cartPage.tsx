@@ -22,16 +22,7 @@ const CartPage: FC<CartPageProps> = ({
 }) => {
     const { cart, updateCartItemQuantity, deleteItemFromCart } = useActions()
 
-    const handleUpdateQuantity = ({
-        itemId,
-        qty,
-    }: {
-        itemId: string
-        qty: number
-    }) => {
-        updateCartItemQuantity({ itemId, qty })
-    }
-
+ 
     const handleDeleteItem = (itemId: string) => {
         deleteItemFromCart(itemId)
     }
@@ -40,6 +31,7 @@ const CartPage: FC<CartPageProps> = ({
         <Fragment key={product.id}>
             <div className="grid w-full grid-cols-12 gap-2 rounded-3xl border border-[#ECECEC] p-4 lg:gap-6">
                 <Image
+                    priority={false}
                     className="col-span-4 h-auto w-full"
                     src={
                         product?.productInstance?.product?.galleries?.[0]?.file
@@ -68,6 +60,7 @@ const CartPage: FC<CartPageProps> = ({
                             </span>
                         </Link>
                         <ShowPrice
+                            data-testid="productPrice"
                             price={product?.productInstance?.formattedPrice}
                         />
                     </div>
@@ -98,7 +91,7 @@ const CartPage: FC<CartPageProps> = ({
                     </div>
                     <div className="flex w-full flex-row justify-between">
                         <ShowItemQuantity
-                            handleUpdateQuantity={handleUpdateQuantity}
+                          
                             product={product}
                         />
                         <div>

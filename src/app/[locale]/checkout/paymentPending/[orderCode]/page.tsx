@@ -92,7 +92,7 @@ reference to ensure we can match your payment to your order.`}
                 </div>
                 <div className="flex flex-row items-center justify-start gap-3">
                     <Link
-                        href={`/${locale}/dashboard/order/current/details/${result?.orderCode}`}
+                        href={`/${locale}/dashboard/order/1/details/${result?.orderCode}`}
                     >
                         <Button variant="outline">View Order Details</Button>
                     </Link>
@@ -132,6 +132,7 @@ reference to ensure we can match your payment to your order.`}
 
                 <section className="grid max-w-sm grid-cols-12 gap-2 overflow-hidden rounded-2xl border border-grayscale-300 p-2">
                     <Image
+                        priority={false}
                         width={100}
                         height={100}
                         src={
@@ -207,7 +208,7 @@ reference to ensure we can match your payment to your order.`}
                         fieldTitle="Order Number:"
                         fieldValue={
                             <Link
-                                href={`/${locale}/dashboard/order/current/details/${result?.orderCode}`}
+                                href={`/${locale}/dashboard/order/1/details/${result?.orderCode}`}
                             >
                                 {result?.orderCode}
                             </Link>

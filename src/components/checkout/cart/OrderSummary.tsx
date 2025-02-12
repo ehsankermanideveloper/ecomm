@@ -107,7 +107,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         name={t('subtotal')}
                         value={
                             <ShowPrice
-                                data-testId="subtotal"
+                                data-testid="subtotal"
                                 price={subTotal}
                             />
                         }
@@ -116,27 +116,27 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         name={t('discount')}
                         value={
                             <ShowPrice
-                                data-testId="discount"
+                                data-testid="discount"
                                 price={discount}
                             />
                         }
                     />
                     <Field
                         name={`${t('vat')}(${vatPercent?.fixed?.value}%)`}
-                        value={<ShowPrice data-testId="vat" price={vat} />}
+                        value={<ShowPrice data-testid="vat" price={vat} />}
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
                         value={
                             <ShowPrice
-                                data-testId="shipping-price"
+                                data-testid="shipping-price"
                                 price={shipmentAndHandling}
                             />
                         }
                     />
 
                     <Total
-                        value={<ShowPrice data-testId="total" price={total} />}
+                        value={<ShowPrice data-testid="total" price={total} />}
                     />
                 </section>
 

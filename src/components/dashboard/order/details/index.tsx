@@ -5,13 +5,13 @@ import Modal from '@/components/modals/modal'
 import ModalOrderReturn from '@/components/modals/order-return'
 import { CreateTicket } from '@/components/ticketing'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+
 import cancelOrder from '@/queries/order/cancelOrder'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { More } from 'iconsax-react'
-import { useParams } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import {
     createContext,
     Dispatch,
@@ -31,7 +31,6 @@ import {
     PopoverTrigger,
 } from '@/components/ui/popover'
 import toCamelCaseCase from '@/lib/toCamelCaseCase'
-import { getOrderHistory } from '@/queries/order/getOrderHistory'
 import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
@@ -39,7 +38,6 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { useTranslations } from 'next-intl'
 import BankTransferTable from '../bankTransfer/table'
 import CardOrderShipping from '../shipping'
-import TrackingHistory from '../TrackingHistory'
 import ShowFieldValue from './ShowFieldValue'
 
 type CardOrderContext = {
@@ -59,13 +57,13 @@ export default function OrderDetails() {
     const t = useTranslations()
     const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
-    const { slug, code } = useParams()
+    const { locale, slug, code } = useParams()
 
     const cancelMutation = useMutation({
         mutationKey: ['cancel order'],
         mutationFn: cancelOrder,
         onSuccess: (res) => {
-            if (res?.success) router.push('/dashboard/order/current')
+            if (res?.success) router.push(`/${locale}/dashboard/order/1`)
         },
     })
 
@@ -103,13 +101,13 @@ export default function OrderDetails() {
         setReturnList,
     }
 
-    const { data: orderHistory, refetch } = useQuery({
-        queryKey: ['getOrderHistory', id],
-        queryFn: async ({ queryKey }) => {
-            const id = queryKey[1]
-            return await getOrderHistory((id as string) ?? '')
-        },
-    })
+    // const { data: orderHistory, refetch } = useQuery({
+    //     queryKey: ['getOrderHistory', id],
+    //     queryFn: async ({ queryKey }) => {
+    //         const id = queryKey[1]
+    //         return await getOrderHistory((id as string) ?? '')
+    //     },
+    // })
 
     const handleCreateTicket = () => {
         if (createTicketRef.current) {
@@ -426,12 +424,12 @@ export default function OrderDetails() {
                 component={<ModalOrderReturn id={result?.id || ''} />}
                 className="lg:max-w-xl"
             />
-            {orderHistory?.result && (
+            {/* {orderHistory?.result && (
                 <TrackingHistory
                     className="hidden rounded-xl bg-white p-4 lg:flex"
                     data={orderHistory?.result}
                 />
-            )}
+            )} */}
         </cardOrderContext.Provider>
     )
 }

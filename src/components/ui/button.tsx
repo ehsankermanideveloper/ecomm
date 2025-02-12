@@ -8,8 +8,7 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default:
-                    'bg-primary-600 text-white',
+                default: 'bg-primary-600 text-white',
                 destructive:
                     'bg-destructive text-destructive-foreground hover:bg-destructive/90',
                 outline:
@@ -37,17 +36,57 @@ export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement>,
         VariantProps<typeof buttonVariants> {
     asChild?: boolean
+    loading?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ asChild = false, className, size, variant, ...props }, ref) => {
+    (
+        {
+            asChild = false,
+            className,
+            loading,
+            size,
+            children,
+            variant,
+            ...props
+        },
+        ref
+    ) => {
         const Comp = asChild ? Slot : 'button'
         return (
             <Comp
+                disabled={loading || props.disabled}
                 ref={ref}
                 className={cn(buttonVariants({ variant, size, className }))}
                 {...props}
-            />
+            >
+                {loading ? (
+                    <span className="inset-0 flex items-center justify-center">
+                        <svg
+                            className="h-5 w-5 animate-spin text-primary-600"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <circle
+                                className="opacity-25"
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                            ></circle>
+                            <path
+                                className="opacity-75"
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8v8H4z"
+                            ></path>
+                        </svg>
+                    </span>
+                ) : (
+                    children
+                )}
+            </Comp>
         )
     }
 )

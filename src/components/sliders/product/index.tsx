@@ -37,7 +37,8 @@ export default function SliderProduct() {
                                                     file.link ??
                                                     ''
                                                 }
-                                                alt=""
+                                        priority={false}
+                                        alt=""
                                                 width={200}
                                                 height={200}
                                                 className="h-full w-full"
@@ -77,6 +78,7 @@ export default function SliderProduct() {
                                 ? galleries[slide]?.file.link
                                 : ''
                         }
+                                        priority={false}
                         alt=""
                         width={605}
                         height={605}

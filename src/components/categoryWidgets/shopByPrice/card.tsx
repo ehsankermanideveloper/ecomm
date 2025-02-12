@@ -29,6 +29,7 @@ export default function Card({ id, image, discount, name, price }: Props) {
                 <Image
                     src={image}
                     alt={name}
+                    priority={false}
                     width={96}
                     height={96}
                     className="aspect-square w-16 duration-200 lg:w-24"

@@ -6,12 +6,18 @@ type ShowPriceType = {
     className?: string
 }
 
-export default function ShowPrice({ price, className }: ShowPriceType) {
+export default function ShowPrice(props: ShowPriceType) {
+    const { price, className }=props
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
-            <div className={cn('flex flex-row justify-start gap-1 items-center', className)}>
-                <span>{price?.fixed?.currency?.symbol}</span>
-                {price?.fixed?.value}
+            <div
+                className={cn(
+                    'flex flex-row items-center justify-start gap-1',
+                    className
+                )}
+            >
+                <span >{price?.fixed?.currency?.symbol}</span>
+                <span  {...props} >{price?.fixed?.value}</span>
             </div>
         )
 
@@ -28,5 +34,9 @@ export default function ShowPrice({ price, className }: ShowPriceType) {
                 {price?.max?.value}
             </div>
         )
-    return <p className="text-xs"><Loading/></p>
+    return (
+        <p className="text-xs">
+            <Loading />
+        </p>
+    )
 }

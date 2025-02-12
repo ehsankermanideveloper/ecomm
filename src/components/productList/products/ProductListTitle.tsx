@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface ProductListTitleProps {
@@ -14,11 +15,12 @@ const ProductListTitle: FC<ProductListTitleProps> = ({
     title,
     className,
 }) => {
+    const t=useTranslations()
     return (
         <div className={cn('flex flex-col justify-start gap-2', className)}>
             <span className="flex flex-row items-center justify-start gap-1 text-xl font-bold text-[#000] lg:text-2xl">
                 {title}
-                <span className="font-normal text-[#666465]">{`(${productCount} items)`}</span>
+                <span className="font-normal text-[#666465]">{`(${productCount} ${t('items')})`}</span>
             </span>
             <span className="hidden text-lg font-normal text-[#595d62] lg:inline">
                 {description}

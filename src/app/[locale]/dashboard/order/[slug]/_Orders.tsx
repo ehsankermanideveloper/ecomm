@@ -32,7 +32,7 @@ export default function Orders() {
                     </div>
                 ) : (
                     page?.result?.map((item) =>
-                        slug === '6' ? (
+                        slug === '7' ? (
                             <CardOrderReturned key={item.id} {...item} />
                         ) : (
                             <CardOrder key={item?.id} {...item} />
@@ -43,3 +43,4 @@ export default function Orders() {
         </div>
     )
 }
+

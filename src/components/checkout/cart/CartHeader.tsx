@@ -47,7 +47,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
         itemId: string
         qty: number
     }) => {
-        updateCartItemQuantity({ itemId, qty })
+        updateCartItemQuantity.mutate({ itemId, qty })
     }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
@@ -87,6 +87,9 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 )}
                                                                 <div className="flex w-full justify-start gap-2 p-4">
                                                                     <Image
+                                                                        priority={
+                                                                            false
+                                                                        }
                                                                         className="h-24 w-24"
                                                                         src={
                                                                             product
@@ -196,9 +199,6 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                             <ShowItemQuantity
                                                                                 product={
                                                                                     product
-                                                                                }
-                                                                                handleUpdateQuantity={
-                                                                                    handleUpdateQuantity
                                                                                 }
                                                                             />
                                                                             <div>

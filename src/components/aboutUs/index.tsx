@@ -194,6 +194,7 @@ export default function AboutUs() {
                 <Image
                     src={'/images/about-us.png'}
                     alt=""
+                    priority={false}
                     width={518}
                     height={439}
                     className="hidden lg:block"
@@ -218,6 +219,7 @@ export default function AboutUs() {
                                 <div className="relative flex h-full flex-col justify-center gap-10 px-5 lg:px-0">
                                     <Image
                                         src={item?.image}
+                                        priority={false}
                                         className="aspect-square w-40 rounded-full"
                                         alt=""
                                         width={500}

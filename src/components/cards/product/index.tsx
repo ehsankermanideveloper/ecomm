@@ -23,6 +23,7 @@ export default function CardProduct({
                 <Image
                     src={image || ''}
                     alt=""
+                    priority={false}
                     width={360}
                     height={360}
                     className="aspect-square w-full"

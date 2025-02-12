@@ -18,6 +18,7 @@ export default function Base64File({ mimeType, link, type }: Props) {
                 src={`data:${mimeType};base64,${data}`}
                 alt=""
                 width={200}
+                priority={false}
                 height={200}
                 className="h-full w-full"
             />

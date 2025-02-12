@@ -28,6 +28,7 @@ const index: FC<indexProps> = ({}) => {
             <Image
                 className="h-[5.875rem] w-[8.875rem] lg:h-[23.125rem] lg:w-[550.5rem]"
                 src={'/images/category/productInfo.png'}
+                priority={false}
                 width={558}
                 height={370}
                 alt=""

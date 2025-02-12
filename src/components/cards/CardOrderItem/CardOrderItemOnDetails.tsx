@@ -65,6 +65,7 @@ export default function CardOrderItemOnDetails({
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}
+                        priority={false}
                         height={200}
                         className="h-[50%] w-[50%] rounded-md lg:h-16 lg:w-16"
                     />

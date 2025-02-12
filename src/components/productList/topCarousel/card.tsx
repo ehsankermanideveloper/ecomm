@@ -19,6 +19,7 @@ export default function Card({ id, image, title }: CardProps) {
                 <Image
                     src={image}
                     alt={title}
+                    priority={false}
                     width={96}
                     height={96}
                     className="aspect-square w-16 duration-200 lg:w-24"
