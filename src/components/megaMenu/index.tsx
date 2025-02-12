@@ -3,32 +3,29 @@
 import {
     NavigationMenu,
     NavigationMenuItem,
-    NavigationMenuLink,
     NavigationMenuList,
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import useMegaCategories from '@/queries/categories/useMegaCategories'
-import useMenuCategories from '@/queries/categories/useMenuCategories'
+import useFeaturedCategories from '@/queries/categories/useMenuCategories'
 import { HambergerMenu } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import ShowCategory from './ShowCategory'
-import { Link } from '@/navigation'
-import useDir from '@/hooks/useDir'
 
 export function MegaMenu() {
-    const { locale } = useParams()
     const t = useTranslations('header.megaMenu')
 
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const categoryData = useMegaCategories()
-    const { data: menuData } = useMenuCategories()
+    const { data: menuData } = useFeaturedCategories()
 
     const data = {
         name: t('all'),

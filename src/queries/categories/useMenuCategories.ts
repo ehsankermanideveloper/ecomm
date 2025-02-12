@@ -18,7 +18,7 @@ export type MenuCategoriesResultType = {
     maxPrice: number
 }
 
-export default function useMenuCategories() {
+export default function useFeaturedCategories() {
     return useQuery({
         queryKey: ['Menu Categories'],
         queryFn: async (): Promise<Response<MenuCategoriesResultType[]>> => {
