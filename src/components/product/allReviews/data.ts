@@ -3,7 +3,7 @@ export default [
         name: 'Darcy',
         title: 'Great material, Come the next Day, Good Price',
         description:
-            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an Chaharsouq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         image: '/images/product/product-5.png',
         rate: 4,
         reply: {
@@ -16,7 +16,7 @@ export default [
     {
         name: 'Lisa',
         description:
-            'Not usually an 4Souq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
+            'Not usually an Chaharsouq clothes shopper, but with all the prices going up I need affordable options. These run tts, long and have great stretch for comfort. The fabric is thick so no lines and dimples show. So glad I got these. I saw them from The Chic on the Cheap girl on YT',
         rate: 1,
     },
     {

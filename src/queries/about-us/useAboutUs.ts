@@ -163,7 +163,7 @@ const en = {
     welcome: {
         title: 'Welcome to E-Com!',
         description:
-            'At 4Souq, we believe that shopping should be a delightful experience, connecting you with unique products and passionate sellers from around the world. Founded in [Year], our mission is to create a vibrant online marketplace that offers not just a wide selection of items, but also a platform for artisans, creators, and small businesses to thrive.',
+            'At Chaharsouq, we believe that shopping should be a delightful experience, connecting you with unique products and passionate sellers from around the world. Founded in [Year], our mission is to create a vibrant online marketplace that offers not just a wide selection of items, but also a platform for artisans, creators, and small businesses to thrive.',
     },
     ourVision: {
         title: 'Our Vision',

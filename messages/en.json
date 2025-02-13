@@ -20,7 +20,7 @@
             "all": "All Categories"
         },
         "search": {
-            "placeholder": "Search Any things at 4Souq online Store",
+            "placeholder": "Search Any things at Chaharsouq online Store",
             "trending": "Trending Search",
             "recent": "Recent searches",
             "remove": "Remove"
@@ -54,13 +54,13 @@
     },
     "welcome": {
         "title": "Welcome to",
-        "description": "You are a member of 4Souq and millions of different products are available to you"
+        "description": "You are a member of Chaharsouq and millions of different products are available to you"
     },
     "footer": {
         "gettingUs": {
             "title": "Get to know us",
             "items": [
-                { "name": "About 4Souq", "link": "/about-us" },
+                { "name": "About Chaharsouq", "link": "/about-us" },
                 { "name": "Contact us", "link": "/contact-us" },
                 {
                     "name": "Seller Center",
@@ -89,12 +89,12 @@
             ]
         },
         "download": {
-            "title": "Download 4Souq Applications",
+            "title": "Download Chaharsouq Applications",
             "android": "Download for Android",
             "ios": "Download for iOS"
         },
         "copyright": {
-            "title": "© 2024 4Souq. All Rights Reserved.",
+            "title": "© 2024 Chaharsouq. All Rights Reserved.",
             "terms": "Privacy & Policy | Terms & Conditions"
         }
     },
@@ -103,7 +103,7 @@
         "90-day": "Free 90-Day Return",
         "purchased": "Price when purchased Online !",
         "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
-        "seller-deliver": "Send 4Souq",
+        "seller-deliver": "Send Chaharsouq",
         "seller-send": "Send seller",
         "seller-list-title": "Sellers of this product",
         "about-item": "About This item",
@@ -375,7 +375,7 @@
     "address-delete": "Delete Address",
     "accept-sure": "Sure you want to accept ?",
     "accept-want": "Are you sure you want to accept this?",
-    "address-search-placeholder": "Search Any things at 4Souq online Store ",
+    "address-search-placeholder": "Search Any things at Chaharsouq online Store ",
     "cancel": "Cancel",
     "message": "Message",
     "call": "Call",

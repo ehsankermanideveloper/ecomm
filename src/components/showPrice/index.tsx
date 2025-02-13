@@ -16,8 +16,8 @@ export default function ShowPrice(props: ShowPriceType) {
                     className
                 )}
             >
-                <span >{price?.fixed?.currency?.symbol}</span>
                 <span  {...props} >{price?.fixed?.value}</span>
+                <span >{price?.fixed?.currency?.symbol}</span>
             </div>
         )
 
