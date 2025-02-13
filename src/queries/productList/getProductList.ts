@@ -1,6 +1,5 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
-import { Product } from '@/components/productList'
 import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Price, Response } from '../types'
@@ -16,6 +15,29 @@ export enum FieldTypeEnum {
     REAL_NUMBER = 'realNumber',
     IMAGE = 'image',
     RADIO = 'radio',
+}
+
+export type ProductPLP = {
+    title: string
+    productId: string
+    slug: string
+    instanceCount: string
+    salesCount: string
+    colorOptions: string[]
+    gallery: {
+        url: string
+        fileId: string
+    }[]
+    viewsCount: string
+    review: {
+        avg: number
+        count: number
+    }
+    formattedPrice: {
+        min: Price
+        max: Price
+        fixed: Price
+    }
 }
 
 export type CategoryType = {
@@ -63,7 +85,7 @@ export type ResultPLP = {
         attributes: AttributesType[]
         priceRange: PriceRangeType
     }
-    products: Product[]
+    products: ProductPLP[]
     sort: {}
     sortOptions: { id: number }[]
 }

@@ -11,6 +11,7 @@ export default function Sellers() {
     const translateProduct = useTranslations('productPage')
     const { instances } = useProductData()
     const [previewSellers, setPreviewSellers] = useState(3)
+    if (instances?.length === 0) return null
 
     return (
         <>

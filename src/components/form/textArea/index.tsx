@@ -1,11 +1,19 @@
 import { type TextArea } from './type'
 
-export function TextArea({ label, ...rest }: TextArea) {
+export function TextArea({ label, required, error, ...rest }: TextArea) {
     const id = label.split(' ').join('-').toLocaleLowerCase()
     return (
         <div className="relative flex flex-col gap-1.5">
-            <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
+            <label
+                htmlFor={id}
+                className="relative text-sm font-medium text-[#3E5D66]"
+            >
                 {label}
+                {required && (
+                    <span className="absolute text-error-600">
+                        *
+                    </span>
+                )}
             </label>
             <textarea
                 id={id}
@@ -15,6 +23,7 @@ export function TextArea({ label, ...rest }: TextArea) {
                 }}
                 {...rest}
             />
+            {error && <span className="text-red-500">{error}</span>}
         </div>
     )
 }

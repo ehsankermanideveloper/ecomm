@@ -1,30 +1,6 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { ProductPLP } from '../productList/getProductList'
 import { Price, Response } from '../types'
-
-export type ProductTypeOnWidget = {
-    title: string
-    productId: string
-    slug: string
-    instanceCount: string
-    salesCount: string
-    colorOptions: string[]
-    gallery: [
-        {
-            url: string
-            fileId: string
-        },
-    ]
-    viewsCount: string
-    review: {
-        avg: number
-        count: number
-    }
-    formattedPrice: {
-        min: Price | null
-        max: Price | null
-        fixed: Price | null
-    }
-}
 
 export type MainCategory = {
     id: string
@@ -46,17 +22,17 @@ export type MainCategory = {
 type MostPopularProductsWidget = {
     title: string
     typeName: 'most_popular_products'
-    data: ProductTypeOnWidget[]
+    data: ProductPLP[]
 }
 type MostSoldProductsWidget = {
     title: string
     typeName: 'most_sold_products'
-    data: ProductTypeOnWidget[]
+    data: ProductPLP[]
 }
 type MostViewedProductsWidget = {
     title: string
     typeName: 'most_viewed_products'
-    data: ProductTypeOnWidget[]
+    data: ProductPLP[]
 }
 type ProductCategoryWidget = {
     title: string
@@ -81,7 +57,7 @@ export default async function getWidgetsData(): Promise<WidgetsDataType> {
     const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
         '/market/widgets',
         {
-            next: { revalidate: 60*60*1000 },
+            next: { revalidate: 60 * 60 * 1000 },
         }
     ).then((r) => r?.json())
 

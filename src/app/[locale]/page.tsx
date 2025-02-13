@@ -45,6 +45,8 @@ export default async function IndexPage({
 
     const Header = dynamic(() => import('@/components/headers/header'))
 
+   
+
     return (
         <>
             <Header mobile mobileMenu />

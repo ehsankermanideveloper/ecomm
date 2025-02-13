@@ -124,17 +124,17 @@ export default function InformationProduct() {
 
                 {false && <FeatureProtection />}
 
-                <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
+                {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
                     <Profile2User size="1.5rem" />
                     <span>{translateProduct('shipping-message')}</span>
-                </div>
+                </div> */}
 
                 <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
                     <ShieldTick size="1.5rem" />
                     <span>{translateProduct('90-day')}</span>
                     <Link
                         // @ts-expect-error
-                        href={`#`}
+                        href={`/terms`}
                         className="ms-4 font-normal underline underline-offset-2"
                     >
                         {t('details')}

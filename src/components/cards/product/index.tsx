@@ -3,29 +3,28 @@ import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
 import TruncateText from '@/components/truncateText'
-import BadgeOffer from '@/components/ui/Badge.offer'
 import { type CardProduct } from './type'
+import { ProductPLP } from '@/queries/productList/getProductList'
 
 export default function CardProduct({
-    image,
-    colors,
-    title,
-    price,
-    discount,
+    gallery,
+    colorOptions,
+    formattedPrice,
     review,
-}: CardProduct) {
+    title,
+}: ProductPLP) {
     return (
-        <div className="flex w-full flex-1 flex-col gap-3 rounded-md shadow-xs">
+        <div className="flex w-full flex-1 flex-col gap-3 rounded-md shadow-xs ">
             <div className="relative max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
-                    src={image || ''}
+                    src={gallery?.[0]?.url || ''}
                     alt=""
                     priority={false}
                     width={360}
                     height={360}
                     className="aspect-square w-full"
                 />
-                <ColorBullets colors={colors || []} />
+                <ColorBullets colors={colorOptions || []} />
             </div>
 
             <p className="font-medium text-grayscale-950 lg:text-base">
@@ -41,8 +40,11 @@ export default function CardProduct({
                     />
                 </div>
 
-                <div className="flex w-full flex-row items-center justify-end gap-1.5 text-xl font-bold text-[#40C792] p-2">
-                    <ShowPrice price={price} className="text-grayscale-700" />
+                <div className="flex w-full flex-row items-center justify-end gap-1.5 p-2 text-xl font-bold text-[#40C792]">
+                    <ShowPrice
+                        price={formattedPrice}
+                        className="text-grayscale-700"
+                    />
                 </div>
                 <div className="mt-2 flex items-center gap-5">
                     {/* <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
@@ -50,7 +52,7 @@ export default function CardProduct({
                         Free Shipping
                     </div> */}
 
-                    {discount && <BadgeOffer discount={discount} />}
+                    {/* {discount && <BadgeOffer discount={discount} />} */}
                 </div>
             </div>
         </div>

@@ -5,12 +5,15 @@ import { type InputWithActionButton } from './type'
 const InputWithActionButton = forwardRef<
     HTMLInputElement,
     InputWithActionButton
->(({ icon, label, button,error, className, ...rest }, ref) => {
+>(({ icon, required, label, button, error, className, ...rest }, ref) => {
     return (
         <div className={cn('relative flex w-full flex-col gap-1', className)}>
             {label && (
                 <label className="text-sm font-medium text-[#3E5D66]">
                     {label}
+                    {required && (
+                        <span className=" text-error-600">*</span>
+                    )}
                 </label>
             )}
             <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] px-3">
@@ -22,11 +25,7 @@ const InputWithActionButton = forwardRef<
                 />
                 {button}
             </div>
-            {error && (
-                    <span className="text-red-500">
-                        {error}
-                    </span>
-                )}
+            {error && <span className="text-red-500">{error}</span>}
         </div>
     )
 })

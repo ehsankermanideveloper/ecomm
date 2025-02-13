@@ -107,6 +107,7 @@ const dataAllReviews = [
 
 export default function ProductPageMobile() {
     const translateProduct = useTranslations('productPage')
+    const t = useTranslations()
     const { slug } = useParams()
     const { suggestedInstance, attributes, product } = useProductData()
     const { data: reviewsData } = useReviews(slug[1])
@@ -119,7 +120,10 @@ export default function ProductPageMobile() {
 
     const [relatedProduct, setRelatedProduct] = useState()
 
-    const { data } = useProductRelated({slug:product?.category?.slug,productId:product?.id})
+    const { data } = useProductRelated({
+        slug: product?.category?.slug,
+        productId: product?.id,
+    })
 
     useEffect(() => {
         if (data?.result?.length) {
@@ -187,23 +191,23 @@ export default function ProductPageMobile() {
 
             {/* members shiping */}
             <ContainerPrimary className="bg-white">
-                <div className="mt-5 flex items-start gap-2 text-black">
+                {/* <div className="mt-5 flex items-start gap-2 text-black">
                     <Profile2User size="1.5rem" />
 
                     <span>{translateProduct('shipping-message')}</span>
-                </div>
+                </div> */}
 
                 <div className="my-3 flex items-start gap-2 font-bold text-black">
                     <ShieldTick size="1.5rem" />
 
-                    <span>Free 90-Day Returns</span>
+                    <span>{translateProduct('90-day')}</span>
 
                     <Link
                         // @ts-expect-error
-                        href={`#`}
+                        href={`/terms`}
                         className="ms-4 font-normal underline underline-offset-2"
                     >
-                        Details
+                        {t('details')}
                     </Link>
                 </div>
             </ContainerPrimary>

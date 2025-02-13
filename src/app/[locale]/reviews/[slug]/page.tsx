@@ -5,8 +5,8 @@ import ButtonModal from '@/components/buttons/modal'
 import CardProductReview from '@/components/cards/product-review'
 import CompareReviews from '@/components/compares/reviews'
 import ContainerPrimary from '@/components/containers/primary'
-import Modal from '@/components/modals/modal'
 import ModalCustomerImages from '@/components/modals/customer-images'
+import Modal from '@/components/modals/modal'
 import ModalProductGallery from '@/components/modals/product-gallery'
 import ReviewCount from '@/components/product/reviewCount'
 import {
@@ -21,14 +21,13 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import getReviews from '@/queries/reviews/getReviews'
 // import getReviewsRating from '@/queries/reviews/getReviewsRating'
-import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'next/navigation'
-import ProgressbarProductRating from '@/components/progress/product-rating'
-import React from 'react'
 import Modal2 from '@/components/modals/modal2'
 import ModalWriteReview from '@/components/modals/writeReview'
-import useReviews from '@/queries/reviews/useReviews'
+import ProgressbarProductRating from '@/components/progress/product-rating'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
+import useProductData from '@/queries/product/useProductData'
 
 const data = Array.from({ length: 9 })
 
@@ -58,6 +57,7 @@ export default function ProductReviews() {
         queryKey: ['get-reviews'],
         queryFn: async () => await getReviews(slug as string),
     })
+    const { product } = useProductData()
 
     const countCustomerImages = largeScreen ? 8 : 4
     const avg = rating?.result?.avg
@@ -124,7 +124,14 @@ export default function ProductReviews() {
                                                     {t('writeAReview')}
                                                 </button>
                                             }
-                                            component={<ModalWriteReview />}
+                                            component={(props) => (
+                                                <ModalWriteReview
+                                                    onClose={props?.handleClose}
+                                                    productInstanceId={
+                                                        product?.id
+                                                    }
+                                                />
+                                            )}
                                             modalName=""
                                             className="max-w-2xl p-0 lg:h-[90vh]"
                                         />
@@ -143,7 +150,14 @@ export default function ProductReviews() {
                                                     {t('writeAReview')}
                                                 </button>
                                             }
-                                            component={<ModalWriteReview />}
+                                            component={(props)=>
+                                                <ModalWriteReview
+                                                onClose={props.handleClose}
+                                                    productInstanceId={
+                                                        product?.id
+                                                    }
+                                                />
+                                            }
                                             modalName=""
                                             className="max-w-2xl p-0 lg:h-[90vh]"
                                         />

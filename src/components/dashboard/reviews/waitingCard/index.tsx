@@ -15,7 +15,7 @@ export default function ReviewWaitingCard() {
             <div>
                 <Image
                     src={'/images/landing/cate-2.png'}
-                                        priority={false}
+                    priority={false}
                     alt=""
                     className="aspect-auto w-40"
                     width={160}
@@ -61,7 +61,12 @@ export default function ReviewWaitingCard() {
                                 <Messages2 /> Write Review
                             </button>
                         }
-                        component={<ModalWriteReview productInstanceId="" />}
+                        component={(props) => (
+                            <ModalWriteReview
+                                onClose={props.handleClose}
+                                productInstanceId=""
+                            />
+                        )}
                         className="max-w-2xl p-0 lg:h-[90vh]"
                     />
                 </div>

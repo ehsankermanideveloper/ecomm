@@ -8,6 +8,7 @@ export default function Rating({
     size = '2rem',
     count,
     setCount,
+    error,
     ...rest
 }: Rating) {
     // useEffect(() => {
@@ -15,23 +16,28 @@ export default function Rating({
     // }, [count])
 
     return (
-        <div className="flex" {...rest}>
-            {Array.from({ length: range }).map((_, index) => (
-                <button
-                    key={index}
-                    type="button"
-                    title={`Rate ${index + 1}`}
-                    onClick={() => {
-                        setCount(index + 1)
-                    }}
-                >
-                    <Star
-                        type={count >= index + 1 ? 'solid' : 'outline'}
-                        color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
-                        size={size}
-                    />
-                </button>
-            ))}
+        <div className="flex flex-col justify-end">
+            <div className="flex" {...rest}>
+                {Array.from({ length: range }).map((_, index) => (
+                    <button
+                        key={index}
+                        type="button"
+                        title={`Rate ${index + 1}`}
+                        onClick={() => {
+                            setCount(index + 1)
+                        }}
+                    >
+                        <Star
+                            type={count >= index + 1 ? 'solid' : 'outline'}
+                            color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
+                            size={size}
+                        />
+                    </button>
+                ))}
+            </div>
+            {error && (
+                <span className="w-full text-start text-red-500">{error}</span>
+            )}
         </div>
     )
 }

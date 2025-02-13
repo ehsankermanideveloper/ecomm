@@ -6,7 +6,7 @@ export type FileType = {
 }
 
 export type UploadImage = {
-    filesID: Dispatch<SetStateAction<FileType[]>>
+    filesID: (ids:FileType[])=>void
     label: string
     className?: string
 } & InputHTMLAttributes<HTMLInputElement>

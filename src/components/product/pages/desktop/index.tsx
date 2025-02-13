@@ -35,10 +35,6 @@ export default function ProductPage({}: Props) {
     const { product, attributes, suggestedInstance } = useProductData()
     const { data: reviewsData } = useReviews(slug[1])
     const ratings = useReviewRating()
-    const total = ratings?.result?.total
-    const avg = ratings?.result?.avg?.toFixed(1)
-    const title = suggestedInstance?.title
-    const name = suggestedInstance?.store.name
 
     const productInstanceId = suggestedInstance?.id
 
@@ -102,7 +98,7 @@ export default function ProductPage({}: Props) {
                     )}
                 </ContainerProduct>
 
-                <div className="relative hidden flex-1 px-5 lg:block">
+                {/* <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-primary-50 py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                             <ReviewCount rate={Number(avg)} number={total} />
@@ -143,7 +139,7 @@ export default function ProductPage({}: Props) {
                             </Link>
                         </div>
                     </div>
-                </div>
+                </div> */}
             </ContainerPrimary>
 
             {/* <ContainerPrimary className=""> */}
