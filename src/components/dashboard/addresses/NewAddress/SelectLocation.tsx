@@ -67,7 +67,7 @@ const SelectLocation: FC<SelectLocationProps> = ({
     }, [defaultLocation])
 
     return (
-        <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
+        <div className=" flex w-full flex-col justify-between gap-4 overflow-hidden bg-white relative h-dvh lg:h-full">
             <span className="text-xl font-bold lg:text-2xl">
                 {isNew ? t('New-Address') : t('Edit-Address')}
             </span>

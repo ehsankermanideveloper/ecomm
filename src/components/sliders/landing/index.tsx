@@ -34,7 +34,7 @@ export default function SliderLanding() {
                         {/* <Slide {...item} /> */}
                         <Link
                             // @ts-expect-error
-                            href={banner('1.link')}
+                            href={item?.url}
                         >
                             <img
                                 src={banner('1.image')}

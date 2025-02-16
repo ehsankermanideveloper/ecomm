@@ -37,7 +37,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         <Link
             // @ts-expect-error
             href={`/product/${productId}/${slug}`}
-            className={cn('grid grid-cols-12 gap-4', className)}
+            className={cn('grid grid-cols-12 gap-4 border-[1px] rounded-md border-gray-300 p-5 hover:shadow-2xl', className)}
         >
             <div
                 className={cn(
@@ -60,7 +60,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    'col-span-6 flex flex-col gap-2.5 py-4',
+                    'col-span-6 flex flex-col gap-6',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
@@ -68,7 +68,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     {title}
                 </p>
 
-                <div className="flex flex-row justify-between px-2">
+                <div className="flex flex-row justify-between">
                     <div className="flex flex-col items-end justify-center">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
                             <Star1 color="#FFC700" size="1rem" />{' '}

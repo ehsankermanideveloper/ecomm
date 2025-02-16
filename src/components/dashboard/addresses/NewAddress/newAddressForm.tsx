@@ -152,7 +152,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="-mt-5 grid grid-cols-12 gap-4"
+            className="-mt-5 grid grid-cols-12 gap-4 relative h-dvh lg:h-full"
         >
             <div className="col-span-12">
                 <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">

@@ -139,11 +139,11 @@ export default function UpdateReview({
 
                         <InputPoints
                             label={t('positive-points')}
-                            data={setPositivePoints}
+                            onChange={setPositivePoints}
                         />
                         <InputPoints
                             label={t('negative-points')}
-                            data={setNegativePoints}
+                            onChange={setNegativePoints}
                         />
                         <TextArea
                             label={t('comment-text')}

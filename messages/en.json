@@ -397,7 +397,7 @@
     "banners": {
         "1": {
             "image": "/images/banners/1.png",
-            "link": "/search/ec-1729344981802-Paint-Palette"
+            "link": "/search?q=notebook"
         },
         "2": {
             "image": "/images/banners/2.png",

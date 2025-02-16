@@ -1,7 +1,8 @@
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
-import { Link } from '@/navigation'
-import React, { ReactNode } from 'react'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
+
+import { ReactNode } from 'react'
 
 type Props = {
     image: string
@@ -15,10 +16,10 @@ type Props = {
     classContent?: string
 }
 export default function Banner(props: Props) {
+    const { locale } = useParams()
     return (
         <Link
-            // @ts-expect-error
-            href={props?.url}
+            href={`/${locale}/${props?.url}`}
             className={cn('relative block flex-grow', props?.className)}
         >
             <img
@@ -44,8 +45,7 @@ export default function Banner(props: Props) {
                     </div>
 
                     <Link
-                        // @ts-expect-error
-                        href={props?.url}
+                        href={`/${locale}/${props?.url}`}
                         className={cn(
                             'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
                             props?.classBtn

@@ -9,8 +9,7 @@ import SliderLanding from '@/components/sliders/landing'
 import { Response } from '@/queries/types'
 import { WidgetsResultType } from '@/queries/widgets/getWidgetsData'
 import dynamic from 'next/dynamic'
-// import CarouselSomeProducts from '@/components/carousels/some-products'
-// import CarouselTrendingProducts from '@/components/carousels/trending-products'
+
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
