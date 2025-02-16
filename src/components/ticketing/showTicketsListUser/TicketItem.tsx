@@ -20,7 +20,7 @@ const TicketItem: FC<TicketItemProps> = ({ className, data }) => {
       <ProfileCircle size={"2rem"} color="#000" />
       <div className="flex flex-col">
         <span className="text-black text-base font-semibold">
-          {showNameOfUser(data?.user)}
+          {showNameOfUser(data?.creator)}
         </span>
         <span className="text-black/50 text-xs font-normal">{data?.title}</span>
       </div>

@@ -37,7 +37,7 @@ const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
                 </div>
 
                 <ShowTicket className="h-full" />
-                <div className="sticky flex w-full flex-row bg-white pb-5">
+                <div className="sticky flex w-full flex-row bg-white pb-5" style={{direction:'ltr'}}>
                     <Input className="flex w-full flex-row items-center justify-between gap-2 p-2" />
                     <Modal2
                         className="h-fit w-full max-w-[500px]"

@@ -37,7 +37,7 @@ export type ProductReference = {
     uniqueSlug: string
     amount: number
     price: number
-    formattedPrice:FormattedPrice
+    formattedPrice: FormattedPrice
     priceUpdatedAt: null
     keywords: string
     instanceKey: string
@@ -66,16 +66,30 @@ export type Reference = null | ProductReference | OrderReference
 
 export type Ticket = {
     id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: string | null
+    createdat: string
     title: string
-    refId: string
-    refType: TicketTypeEnum
-    status: TicketStatusEnum
-    userId: string
-    user: TicketUser
-    reference: Reference
+    refid: string
+    reftype: string
+    status: string
+    creatorid: string
+    priority: string
+    createdby: string
+    assignee: {
+        id: string
+        email: string
+        firstName: string
+        lastName: string
+        phone: string
+        serialId: string
+    }
+    creator: {
+        id: string
+        email: string
+        firstName: string
+        lastName: string
+        phone: string
+        serialId: string
+    }
 }
 
 export type MessageFile = {

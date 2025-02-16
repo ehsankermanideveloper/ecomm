@@ -12,7 +12,7 @@ interface TicketsListProps {}
 
 const TicketsList: FC<TicketsListProps> = ({}) => {
     const t = useTranslations()
-    const [status, setStatus] = useState([])
+    // const [status, setStatus] = useState([])
     const { tickets } = useTicketingData()
     const { ticketId } = useTicketId()
 
@@ -83,9 +83,9 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
 
     return (
         <div className="flex h-full flex-col gap-3 px-4">
-            <SearchBox  />
+            <SearchBox />
             {/* {selectTypeOfTickets()} */}
-            <div className="h-full overflow-y-scroll rounded-md border-none border-black lg:border-2">
+            <div className="h-full overflow-y-scroll rounded-md border-none lg:border-2">
                 {result && result.length === 0 && (
                     <span className="flex w-full flex-row items-center justify-center text-gray-400">
                         {t('ticket-not')}
