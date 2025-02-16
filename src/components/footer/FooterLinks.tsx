@@ -3,7 +3,7 @@ import { type FC } from 'react'
 import LogoWithText from '../logo/logoWithText'
 
 import { Link } from '@/navigation'
-import useWidgets from '@/queries/widgets/useWidgets'
+import useFeaturedCategories from '@/queries/categories/useMenuCategories'
 import { useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
@@ -11,8 +11,7 @@ import SelectLanguage from '../selectLanguage'
 interface FooterLinksProps {}
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
-    const { data } = useWidgets()
-    const categories = data?.productCategoryWidget
+    const { data: featuredCategory } = useFeaturedCategories()
 
     const t = useTranslations()
     const socialNetworks = useTranslations('footer.socialNetworks')
@@ -29,19 +28,21 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             {t('categories')}
                         </span>
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {categories?.data?.map((category, index) => {
-                                if (index > 4) return null
-                                return (
-                                    <li key={category?.id}>
-                                        <Link
-                                            // @ts-expect-error
-                                            href={`/search/${category?.slug}`}
-                                        >
-                                            {category?.name}
-                                        </Link>
-                                    </li>
-                                )
-                            })}
+                            {featuredCategory?.result?.map(
+                                (category, index) => {
+                                    if (index > 4) return null
+                                    return (
+                                        <li key={category?.slug}>
+                                            <Link
+                                                // @ts-expect-error
+                                                href={`/search/${category?.slug}`}
+                                            >
+                                                {category?.name}
+                                            </Link>
+                                        </li>
+                                    )
+                                }
+                            )}
                         </ul>
                     </div>
 

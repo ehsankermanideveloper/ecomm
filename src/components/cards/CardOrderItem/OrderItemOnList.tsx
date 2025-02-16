@@ -5,7 +5,7 @@ import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
-import {  OrderItems, ResultOrder } from '@/queries/order/type'
+import { OrderItems, ResultOrder } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
@@ -60,8 +60,7 @@ export default function OrderItemOnList({
                     />
                 )}
                 <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
-                priority={false}
-                <Image
+                    <Image
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}

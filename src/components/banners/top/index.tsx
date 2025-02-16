@@ -1,8 +1,7 @@
 'use client'
-import React from 'react'
-import Banner from '../banner'
-import ContainerPrimary from '../../containers/primary'
 import { useTranslations } from 'next-intl'
+import ContainerPrimary from '../../containers/primary'
+import Banner from '../banner'
 
 export default function BannersTop() {
     const banner = useTranslations('banners')
@@ -11,7 +10,7 @@ export default function BannersTop() {
             <Banner
                 image={banner('2.image')}
                 title-content=""
-                url={banner('1.link')}
+                url={'search?q=writing'}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
@@ -19,7 +18,7 @@ export default function BannersTop() {
             <Banner
                 image={banner('3.image')}
                 title-content=""
-                url={banner('3.link')}
+                url={'search?q=back-to-school'}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"

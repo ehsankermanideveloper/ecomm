@@ -1,20 +1,17 @@
 'use client'
-import React from 'react'
-import { SwiperSlide } from 'swiper/react'
-import ContainerPrimary from '@/components/containers/primary'
-import Carousel from '@/components/carousels/carousel'
+
 import CardProduct from '@/components/cards/product'
-import { Link } from '@/navigation'
+import Carousel from '@/components/carousels/carousel'
+import ContainerPrimary from '@/components/containers/primary'
 import { cn } from '@/lib/utils'
-import {
-    MainCategory,
-    ProductTypeOnWidget,
-} from '@/queries/widgets/getWidgetsData'
+import { Link } from '@/navigation'
+import { ProductPLP } from '@/queries/productList/getProductList'
+import { SwiperSlide } from 'swiper/react'
 
 type Props = {
     title: string
     subTitle?: string
-    data?: ProductTypeOnWidget[]
+    data?: ProductPLP[]
     className?: string
 }
 
@@ -32,6 +29,7 @@ export default function CarouselProducts({
     const name = generateId(title ?? 'carousel')
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
+
 
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
@@ -65,17 +63,7 @@ export default function CarouselProducts({
                             // @ts-expect-error
                             href={`/product/${product.productId}/${product.slug}`}
                         >
-                            <CardProduct
-                                price={product?.formattedPrice}
-                                image={
-                                    product.gallery
-                                        ? product.gallery[0]?.url
-                                        : ''
-                                }
-                                colors={product.colorOptions}
-                                title={product.title}
-                                review={product.review}
-                            />
+                            <CardProduct {...product} />
                         </Link>
                     </SwiperSlide>
                 ))}

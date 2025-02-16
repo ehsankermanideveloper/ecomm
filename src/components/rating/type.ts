@@ -5,4 +5,5 @@ export type Rating = {
     setCount: Dispatch<SetStateAction<number>>
     count: number
     size?: string
+    error?: string
 }

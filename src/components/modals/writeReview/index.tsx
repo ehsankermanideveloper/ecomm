@@ -1,44 +1,54 @@
 'use client'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import Price from '@/components/prices/price'
+import { Button } from '@/components/ui/button'
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import addReview from '@/queries/reviews/addReview'
+import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Loader } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
-import { FormEvent, useState } from 'react'
-import { CheckBox, Input, InputPoints, TextArea, UploadImage } from '../../form'
-import { FileType } from '../../form/uploadImage/type'
+import { useForm } from 'react-hook-form'
+import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
-import { useTranslations } from 'next-intl'
+import { toast } from 'react-toastify'
 
 type Props = {
-    productInstanceId?: string
+    productInstanceId: string
+    onClose?: () => void
 }
 
-export default function ModalWriteReview({ productInstanceId }: Props) {
+export default function ModalWriteReview({
+    productInstanceId,
+    onClose = () => {},
+}: Props) {
     const t = useTranslations()
     const searchParams = useSearchParams()
     const field = searchParams.get('attributes[0][f]') || ''
     const value = searchParams.get('attributes[0][v]') || ''
+    const {
+        register,
+        watch,
+        setValue,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<CreateReviewProps>({
+        defaultValues: {
+            isAnonymous: false,
+            gallery: [],
+            negativePoints: [],
+            positivePoints: [],
+            productInstanceId,
+            tags: [],
+        },
+    })
     const { suggestedInstance, product } = useProductData({
         field,
         value,
     })
 
     const url = useUrl()
-
-    const [positivePoints, setPositivePoints] = useState<string[]>([])
-    const [negativePoints, setNegativePoints] = useState<string[]>([])
-    const [filesID, setFilesID] = useState<FileType[]>([])
-    const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
-    const [title, setTitle] = useState<string>('')
-    const [content, setContent] = useState<string>('')
-    const [rating, setRating] = useState(0)
-
-    const [error, setError] = useState<string>()
-
     const queryClient = useQueryClient()
 
     const addReviewMutation = useMutation({
@@ -46,44 +56,24 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
         mutationFn: addReview,
         onSuccess: (res) => {
             if (res.success) {
+                toast.success(res?.snackbar?.message)
+                onClose()
                 queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
                 if (typeof window !== undefined)
                     window.history.pushState(null, '', url)
-            } else console.log(res)
+            } else {
+                toast.error(res?.snackbar?.message)
+            }
         },
     })
 
-    const submitForm = (e: FormEvent) => {
-        e.preventDefault()
-
-        if (!title) {
-            setError('Please write a title for your review.')
-            return
-        }
-
-        if (!content) {
-            setError('Please write the content for your review.')
-            return
-        }
-
-        setError('')
-        if (filesID?.length > 5 && productInstanceId)
-            addReviewMutation.mutate({
-                title,
-                content,
-                rating,
-                positivePoints,
-                negativePoints,
-                tags: [],
-                isAnonymous,
-                gallery: filesID?.map((file) => ({ fileId: file?.id })),
-                productInstanceId,
-            })
+    const submitForm = (data: CreateReviewProps) => {
+        addReviewMutation.mutate(data)
     }
 
     return (
         <>
-            <form onSubmit={submitForm} className="relative h-dvh lg:h-full">
+            <form className="relative h-dvh lg:h-full">
                 <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                     <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                         {t('writeAReview')}
@@ -96,8 +86,8 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                             <Image
                                 alt=""
                                 width={100}
-                                        priority={false}
-                                        height={100}
+                                priority={false}
+                                height={100}
                                 src={product?.galleries?.[0]?.file?.link || ''}
                                 className="w-full"
                             />
@@ -122,71 +112,109 @@ export default function ModalWriteReview({ productInstanceId }: Props) {
                             {t('review-title')}
                         </p>
 
-                        {error && <p className="text-error-600">{error}</p>}
-
                         <div className="mt-5 flex flex-col gap-4">
-                            <Input
+                            <InputWithActionButton
+                                {...register('title', {
+                                    required: {
+                                        message: t(
+                                            'Please write a title for your review'
+                                        ),
+                                        value: true,
+                                    },
+                                })}
+                                required
                                 label={t('comment-title')}
+                                error={errors?.title?.message}
                                 name="title"
-                                value={title}
-                                onChange={(e) =>
-                                    setTitle(e.currentTarget.value)
-                                }
+                                value={watch('title')}
                             />
 
                             <InputPoints
                                 label={t('positive-points')}
-                                data={setPositivePoints}
+                                onChange={(e) => setValue('positivePoints', e)}
                             />
                             <InputPoints
                                 label={t('negative-points')}
-                                data={setNegativePoints}
+                                onChange={(e) => setValue('negativePoints', e)}
                             />
                             <TextArea
+                                {...register('content', {
+                                    required: {
+                                        message: t(
+                                            'Please write the content for your review'
+                                        ),
+                                        value: true,
+                                    },
+                                })}
+                                required
                                 label={t('comment-text')}
                                 placeholder={t('description-placeholder')}
                                 name="content"
-                                value={content}
+                                value={watch('content')}
                                 onChange={(e) =>
-                                    setContent(e.currentTarget.value)
+                                    setValue('content', e.currentTarget.value)
                                 }
+                                error={errors?.content?.message}
                             />
                             <UploadImage
                                 label={t('upload-title-1')}
-                                filesID={setFilesID}
+                                filesID={(e) =>
+                                    setValue(
+                                        'gallery',
+                                        e?.map((item) => {
+                                            return { fileId: item?.id }
+                                        })
+                                    )
+                                }
                             />
 
                             <div className="flex items-center justify-between">
                                 <span className="text-xl font-medium">
                                     {t('rate-it')}
+                                    <span className="text-error-600">*</span>
                                 </span>
-                                <Rating setCount={setRating} count={rating} />
+
+                                <Rating
+                                    {...register('rating', {
+                                        required: {
+                                            message: t('Please select rate'),
+                                            value: true,
+                                        },
+                                    })}
+                                    setCount={(e) =>
+                                        setValue('rating', e as number)
+                                    }
+                                    count={watch('rating')}
+                                    error={errors?.rating?.message}
+                                />
                             </div>
 
                             <CheckBox
                                 label={t('review-anonymously')}
                                 name="isAnonymous"
                                 onChange={(e) =>
-                                    setIsAnonymous(e.currentTarget.checked)
+                                    setValue(
+                                        'isAnonymous',
+                                        e.currentTarget.checked
+                                    )
                                 }
-                                checked={isAnonymous}
-                                setChecked={setIsAnonymous}
+                                checked={watch('isAnonymous')}
+                                setChecked={(e) =>
+                                    setValue('isAnonymous', e as boolean)
+                                }
                             />
                         </div>
                     </div>
                 </div>
                 <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
-                    <button
-                        type="submit"
-                        className={`flex h-12 w-full items-center justify-center rounded-xl bg-primary-600 font-semibold text-white ${title?.length > 3 ? '' : 'opacity-30'}`}
-                        disabled={title?.length < 3}
+                    <Button
+                        loading={addReviewMutation.isPending}
+                        type="button"
+                        onClick={handleSubmit(submitForm)}
+                        className="w-full"
                     >
-                        {addReviewMutation.isPending ? (
-                            <Loader />
-                        ) : (
-                            t('review-register')
-                        )}
-                    </button>
+                        {t('review-register')}
+                    </Button>
                 </div>
             </form>
         </>

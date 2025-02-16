@@ -29,7 +29,7 @@ const SearchBox: FC<SearchBoxProps> = ({ className }) => {
             </svg>
             <input
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
-                placeholder="Search Any things at 4Souq online Store"
+                placeholder="Search Any things at Chaharsouq online Store"
             />
         </div>
     )

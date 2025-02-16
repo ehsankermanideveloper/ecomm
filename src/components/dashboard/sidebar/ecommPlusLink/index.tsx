@@ -10,7 +10,7 @@ export default function EcommPlusLink() {
             className="flex h-14 items-center gap-3 rounded-xl bg-gradient-to-r from-[#417FE6] to-[#99B5F3] px-4 text-white"
         >
             <EmptyWallet variant="Bold" />
-            <span>4Souq Wallet</span>
+            <span>Chaharsouq Wallet</span>
             <span className="ms-auto">$0.00</span>
         </Link>
     )

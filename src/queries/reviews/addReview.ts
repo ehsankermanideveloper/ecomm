@@ -1,6 +1,7 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 
-type Params = {
+export type CreateReviewProps = {
     title: string
     content: string
     rating: number
@@ -12,40 +13,9 @@ type Params = {
     productInstanceId: string
 }
 
-type Return =
-    | {
-          success: boolean
-          snackbar: {
-              type: string
-              message: {}
-          }
-      }
-    | {
-          success: boolean
-          error: {
-              code: number
-              httpCode: number
-              message: {}
-          }
-          snackbar: {
-              type: string
-              message: {}
-          }
-      }
-    | {
-          success: boolean
-          error: {
-              code: number
-              httpCode: number
-              message: {}
-          }
-          snackbar: {
-              type: string
-              message: {}
-          }
-      }
-
-export default async function (params: Params): Promise<Return> {
+export default async function (
+    params: CreateReviewProps
+): Promise<Response<null>> {
     return await fetchWithAuth('/reviews', {
         method: 'POST',
         headers: {

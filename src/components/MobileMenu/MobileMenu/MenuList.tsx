@@ -56,7 +56,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     ) : (
                         <>
                             <span className="text-xl text-gray-950">
-                                Welcome to 4Souq
+                                Welcome to Chaharsouq
                             </span>
                             <Link
                                 onClick={onClose}

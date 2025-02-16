@@ -38,10 +38,10 @@ export default function Carousel(props: Props) {
                     prevEl: `#${prevID}`,
                 }}
                 loop={true}
-                autoplay={{
-                    delay: 2500,
-                    disableOnInteraction: false,
-                }}
+                // autoplay={{
+                //     delay: 2500,
+                //     disableOnInteraction: false,
+                // }}
                 onSlideChange={onSlideChange}
                 dir={locale?.direction}
             >

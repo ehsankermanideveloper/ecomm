@@ -4,7 +4,8 @@ import { Trash } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 import { type InputPoints } from './type'
 
-export function InputPoints({ label, data }: InputPoints) {
+
+export function InputPoints({ label, onChange }: InputPoints) {
     const [value, setValue] = useState<string>()
     const [points, setPoints] = useState<string[]>([])
 
@@ -21,8 +22,8 @@ export function InputPoints({ label, data }: InputPoints) {
         setPoints(points.filter((_, i) => i != index))
     }
     useEffect(() => {
-        if (points.length && data) data(points)
-    }, [points, data])
+        if (points.length && onChange) onChange(points)
+    }, [points, onChange])
 
     return (
         <div className="relative">
