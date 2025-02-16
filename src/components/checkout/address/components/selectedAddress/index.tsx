@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import NewAddress from '../../../../dashboard/addresses/NewAddress/NewAddress'
 import ChooseAnAddress from '../ChooseAnAddress'
+import CustomModal from '@/components/modals/CustomModal'
 
 interface SelectedAddressProps {}
 
@@ -37,7 +38,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                         <span>{cart?.address?.name}</span>
                     </span>
                     <div className="flex w-full flex-row items-center justify-start gap-2">
-                        <Modal2
+                        <CustomModal
                             className="w-full"
                             modalName={''}
                             trigger={
@@ -65,7 +66,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             }}
                         />
                         <div className="h-[70%] w-[2px] bg-grayscale-300" />
-                        <Modal2
+                        <CustomModal
                             onClose={getData}
                             componentProps={{ address: cart?.address }}
                             trigger={

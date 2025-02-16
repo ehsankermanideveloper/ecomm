@@ -375,7 +375,16 @@
     "address-delete": "حذف آدرس",
     "accept-sure": "یقیناً میخواهید قبول کنید؟",
     "accept-want": "آیا شما یقین دارید که میخواهید این را قبول کنید؟",
-    "address-search-placeholder": "هر چیزی را در فروشگاه آنلاین تجارت الکترونیکی جستجو کنید",
+    "address-search-placeholder": "جستجو ....",
+    "New-Address": "آدرس جدید",
+    "EnterAdditional": "اطلاعات اضافی را وارد کنید.",
+    "Edit-Address": "ویرایش آدرس",
+
+    "CompleteYourAddressDetails": "جزئیات آدرس خود را تکمیل کنید.",
+    "DeliveryInformation": "اطلاعات تحویل",
+    "The-above-address-is-entered-based-on-your-selected-location": "آدرس فوق بر اساس موقعیت انتخابی شما وارد شده است.",
+    "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "اطلاعات اضافی مانند شماره خانه، طبقه، شماره واحد و غیره",
+
     "cancel": "لغو",
     "message": "پیام",
     "call": "تلفن",

@@ -68,7 +68,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     {title}
                 </p>
 
-                <div className="flex flex-row justify-between">
+                <div className="flex flex-col sm:flex-row justify-start  sm:justify-between">
                     <div className="flex flex-col items-end justify-center">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
                             <Star1 color="#FFC700" size="1rem" />{' '}
@@ -77,11 +77,11 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                                 ({review?.count} {t('reviews')})
                             </span>
                         </div>
-                        <div className="h-6" />
+                        <div className="h-6 hidden sm:flex"  />
                     </div>
                     <ShowPrice
                         price={formattedPrice}
-                        className="text-xl font-bold text-grayscale-700"
+                        className={cn("font-bold text-grayscale-700",formattedPrice?.max?.value?'text-xl':'text-sm')}
                     />
                 </div>
             </div>

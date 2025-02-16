@@ -83,7 +83,7 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
 
     return (
         <div className="flex h-full flex-col gap-3 px-4">
-            <SearchBox />
+            <SearchBox  />
             {/* {selectTypeOfTickets()} */}
             <div className="h-full overflow-y-scroll rounded-md border-none border-black lg:border-2">
                 {result && result.length === 0 && (

@@ -67,8 +67,7 @@ const updateCartItemQuantityAPI = async ({
 }: {
     itemId: string
     qty: number
-}): Promise<any> => {
-    if (qty < 1) return
+}): Promise<Response<any>> => {
     const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -263,9 +262,13 @@ export const useCartActions = () => {
         onMutate: () => {
             // setLoading(true)
         },
-        onSuccess: async () => await getData(),
-        onError: (error: any) => {
-            console.log(error.message)
+        onSuccess: async (res) => {
+            await getData()
+            if (!res?.success) toast.error(res.snackbar?.message)
+        },
+        onError: async (error:Response<any>) => {
+            await getData()
+            toast.error(error?.snackbar?.message)
         },
     })
 
