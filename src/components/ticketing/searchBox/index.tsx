@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { useTranslations } from "next-intl";
 import { useState, type FC } from "react";
 
 interface SearchBoxProps {
@@ -8,6 +9,7 @@ interface SearchBoxProps {
 
 const SearchBox: FC<SearchBoxProps> = ({ className, onClickSearch }) => {
   const [value, setValue] = useState("");
+  const t=useTranslations()
 
   const handleClick = () => {
     if (value.length > 2 && onClickSearch) onClickSearch(value);
@@ -16,12 +18,12 @@ const SearchBox: FC<SearchBoxProps> = ({ className, onClickSearch }) => {
   return (
     <div className={cn("flex flex-row ", className)}>
       <input
-        className="border border-black w-full p-1  rounded-s-sm focus:outline-none"
-        placeholder="Search"
+        className="border border-gray-300  w-full p-1  rounded-s-xl focus:outline-none"
+        placeholder={t('address-search-placeholder')}
         onChange={(e) => setValue(e.target.value)}
       />
       <button
-        className="border border-black border-s-0 rounded-e-sm px-2"
+        className="border border-gray-300 text-grayscale-700 border-s-0 rounded-e-lg px-2"
         onClick={handleClick}
       >
         search

@@ -20,15 +20,14 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
     if (cart?.address)
         return (
             <div className="grid grid-cols-12 rounded-2xl border-[2px] border-l-grayscale-200 p-4">
-                <div className="flex h-fit w-fit flex-row items-center justify-center rounded-full bg-primary-50 p-2">
+                <div className="col-span-2 lg:col-span-1 flex h-fit w-fit flex-row items-center justify-center rounded-full bg-primary-50 p-2">
                     <Location
                         size="2.3rem"
                         variant="Outline"
                         className="rounded-full bg-primary-100 p-1 text-primary-500"
                     />
                 </div>
-
-                <section className="col-span-11 flex flex-col items-start justify-start gap-1">
+                <section className="col-span-10 lg:col-span-11 flex flex-col items-start justify-start gap-1">
                     <span className="flex flex-col items-start justify-start text-sm font-medium text-grayscale-950">
                         <span>
                             {` ${cart?.address?.postalAddress} ,
@@ -37,7 +36,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
 
                         <span>{cart?.address?.name}</span>
                     </span>
-                    <div className="flex w-full flex-row items-center justify-start gap-2">
+                    <div className="flex w-full flex-row items-center justify-start gap-1  lg:gap-6">
                         <CustomModal
                             className="w-full"
                             modalName={''}
@@ -45,7 +44,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                                 <Button
                                     disabled={addresses?.result?.length === 0}
                                     variant="ghost"
-                                    className="text-primary-600 underline"
+                                    className="text-primary-600 underline px-0"
                                 >
                                     {t('Change-Address')}
                                 </Button>
@@ -72,7 +71,7 @@ const SelectedAddress: FC<SelectedAddressProps> = ({}) => {
                             trigger={
                                 <Button
                                     variant="ghost"
-                                    className="text-primary-600 underline"
+                                    className="text-primary-600 underline px-0"
                                 >
                                     {t('Edit-Address')}
                                 </Button>

@@ -47,7 +47,7 @@ const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
                 </div>
                 <ShowPrice
                     price={formattedPrice}
-                    className={cn(" font-bold text-grayscale-700",formattedPrice?.fixed?.value?'text-2xl':'lg:text-lg')}
+                    className={cn(" font-bold text-grayscale-700",formattedPrice?.fixed?.value?'text-xl':'text-lg')}
                 />
             </div>
         </div>

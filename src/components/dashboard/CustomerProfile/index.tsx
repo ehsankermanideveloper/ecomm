@@ -12,6 +12,7 @@ import ShowField from './component/ShowField'
 import { useTranslations } from 'next-intl'
 import CreatePasswordForm from './component/CreatePasswordForm'
 import useUserData from '@/queries/user/useUserData'
+import HeaderMobile from '@/components/mobileLayout/headerMobile'
 
 interface CustomerProfileProps {}
 
@@ -22,6 +23,11 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     return (
         userData && (
             <div className="grid w-full grid-cols-12 gap-2 divide-y-2 lg:gap-6 lg:divide-y-0">
+                  <HeaderMobile
+                                title={t('profileManagement')}
+                                className="mb-8 lg:hidden col-span-12"
+                                backLink="/dashboard"
+                            />
                 <ShowField
                     className="col-span-12 lg:col-span-6"
                     label={t('firstName-lastName')}

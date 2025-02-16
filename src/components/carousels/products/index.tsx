@@ -40,8 +40,12 @@ export default function CarouselProducts({
                 prevID={prevID}
                 responsive={{
                     320: {
-                        slidesPerView: 1.8,
-                        spaceBetween: 12,
+                        slidesPerView: 1,
+                        spaceBetween: 8,
+                    },
+                    420: {
+                        slidesPerView: 1.5,
+                        spaceBetween: 8,
                     },
                     768: {
                         slidesPerView: 2.8,

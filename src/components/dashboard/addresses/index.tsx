@@ -23,11 +23,11 @@ export default function Addresses({ className }: Props) {
         <div className={cn('', className)}>
             <HeaderMobile
                 title={t('locations')}
-                className="mb-8 lg:hidden"
+                className="lg:hidden flex"
                 backLink="/dashboard"
             />
 
-            <ul className="mb-10 flex w-full justify-between text-lg font-medium">
+            <ul className="mb-1 flex w-full justify-between text-lg font-medium">
                 <li className="-mb-[1px] hidden border-b-4 border-primary-500 pb-2 lg:flex">
                     <button
                         type="button"
@@ -103,7 +103,7 @@ export default function Addresses({ className }: Props) {
                     />
                 </div>
             ) : (
-                <div className="flex flex-col gap-10 divide-y-2">
+                <div className="flex flex-col  divide-y-2">
                     {addresses?.map((address) => (
                         <ShowAddress
                             refetch={refetch}

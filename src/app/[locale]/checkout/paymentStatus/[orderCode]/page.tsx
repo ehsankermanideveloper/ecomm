@@ -1,4 +1,5 @@
 import PaymentStatus from '@/components/checkout/placeOrder/paymentStatus'
+import Header from '@/components/headers/header'
 import { SkeletonCard } from '@/components/loading/skeleton'
 import AuthLayout from '@/layout/AuthLayout'
 import { redirect } from '@/navigation'
@@ -15,9 +16,15 @@ export default function Page({
     if (orderCode)
         return (
             <div className="flex flex-col items-center justify-center lg:pb-10 lg:pt-24">
+               
                 <React.Suspense fallback={<SkeletonCard />}>
+
                     <AuthLayout>
-                        <PaymentStatus orderCode={orderCode} />
+               <Header mobile mobileMenu/>
+               
+
+                        <PaymentStatus orderCode={orderCode} className='mt-14'  />
+               
                     </AuthLayout>
                 </React.Suspense>
             </div>
