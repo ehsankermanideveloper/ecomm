@@ -72,6 +72,9 @@ export default function CustomerRatings({ productInstanceId }: any) {
                             <Modal2
                                 trigger={''}
                                 open={open}
+                                onClose={() => {
+                                    setOpen(false)
+                                }}
                                 component={
                                     <ModalWriteReview
                                         productInstanceId={productInstanceId}

@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
-import { Home, ProfileCircle } from 'iconsax-react'
+import { Home, ProfileCircle, SearchStatus } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
 
@@ -50,15 +50,15 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             title: 'Cart',
             url: '/cart',
         },
-        // {
-        //     icon: (
-        //         <SearchStatus
-        //             variant={selected === 'Category' ? 'Bold' : 'Outline'}
-        //         />
-        //     ),
-        //     title: 'Category',
-        //     url: '/category/test',
-        // },
+        {
+            icon: (
+                <SearchStatus
+                    variant={selected === 'Category' ? 'Bold' : 'Outline'}
+                />
+            ),
+            title: 'Category',
+            url: '/category/test',
+        },
         {
             icon: <Home variant={selected === 'Home' ? 'Bold' : 'Outline'} />,
             title: 'Home',
