@@ -1,11 +1,12 @@
 'use client'
 import { SkeletonCard } from '@/components/loading/skeleton'
+import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { usePaymentStatus } from '@/queries/order/orderStatus'
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 
-export default function PaymentStatus({ orderCode }: { orderCode: string }) {
+export default function PaymentStatus({ orderCode,className }: { orderCode: string,className?:string }) {
     const t = useTranslations()
 
     const { data, isLoading } = usePaymentStatus(orderCode as string)
@@ -15,7 +16,7 @@ export default function PaymentStatus({ orderCode }: { orderCode: string }) {
     if (isLoading) return <SkeletonCard className="mx-auto" />
 
     return (
-        <div className="mx-auto w-full max-w-md rounded-lg p-6 shadow-lg">
+        <div className={cn("mx-auto w-full max-w-md rounded-lg p-6 shadow-lg",className)}>
             <div className="flex justify-center">
                 <div className="rounded-full bg-green-100 p-3">
                     <svg

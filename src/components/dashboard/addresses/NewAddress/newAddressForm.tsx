@@ -152,7 +152,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="-mt-5 grid grid-cols-12 gap-4 relative h-dvh lg:h-full"
+            className="relative -mt-5 grid h-dvh grid-cols-12 gap-4 lg:h-full"
         >
             <div className="col-span-12">
                 <div className="flex aspect-square w-14 items-center justify-center rounded-full bg-primary-50">
@@ -211,7 +211,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
             >
                 <SelectTrigger
                     label={t('country')}
-                    className="col-span-6 w-full"
+                    className="col-span-12 w-full lg:col-span-6"
                     error={errors?.countryId?.message}
                 >
                     <SelectValue
@@ -236,7 +236,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 <SelectTrigger
                     error={errors?.stateId?.message}
                     label={t('state')}
-                    className="col-span-6 w-full"
+                    className="col-span-12 w-full lg:col-span-6"
                 >
                     <SelectValue placeholder={t('state')} />
                 </SelectTrigger>
@@ -258,7 +258,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 <SelectTrigger
                     error={errors?.cityId?.message}
                     label={t('city')}
-                    className="col-span-6 w-full"
+                    className="col-span-12 w-full lg:col-span-6"
                     // icon={<HelpCircle height={20} width={20} />}
                 >
                     <SelectValue placeholder={t('city')} />
@@ -276,7 +276,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
 
             <InputWithActionButton
                 readOnly
-                className="col-span-6"
+                className="col-span-12 lg:col-span-6"
                 placeholder={t('zip-code')}
                 label={t('zip-code')}
                 type="text"
@@ -304,6 +304,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </span>
                 <div className="grid grid-cols-2 gap-5">
                     <InputWithActionButton
+                        className="col-span-2 lg:col-span-1"
                         defaultValue={getValues('name')}
                         disabled={useMyName}
                         {...register('name', { required: t('name-required') })}
@@ -313,6 +314,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         label={t('name')}
                     />
                     <InputWithActionButton
+                        className="col-span-2 lg:col-span-1"
                         defaultValue={getValues('phone')}
                         disabled={useMyName}
                         {...register('phone', {
@@ -329,10 +331,10 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 </div>
             </div>
 
-            <div>
+            <div className="col-span-12 w-full">
                 <Button
                     type="submit"
-                    className="h-12 rounded-[0.75rem] bg-primary-600 px-4 py-3 text-base font-semibold text-[#fff]"
+                    className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-4 py-3 text-base font-semibold text-[#fff] lg:w-auto"
                 >
                     {t('address-confirm')}
                 </Button>

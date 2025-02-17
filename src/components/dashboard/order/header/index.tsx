@@ -17,7 +17,7 @@ export default function OrderHeader() {
     return (
         <>
             <div className="flex w-full items-center justify-between lg:hidden">
-                <BackButtonMobile url={`${locale}/dashboard/`} />
+                <BackButtonMobile url={`dashboard`} />
                 <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
                     {t('order-history')}
                 </span>

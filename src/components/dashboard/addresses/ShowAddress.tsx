@@ -16,6 +16,7 @@ import Image from 'next/image'
 import { useRef, type FC } from 'react'
 import DeleteAddress from './deleteAddress'
 import { AddressType } from '@/queries/addresses/addresses'
+import CustomModal from '@/components/modals/CustomModal'
 
 interface ShowAddressProps {
     address: AddressType
@@ -62,7 +63,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
 
     return (
         <div className={cn('h-full w-full', className)}>
-            <Modal2
+            <CustomModal
                 onClose={refetch}
                 componentProps={{ address }}
                 trigger={

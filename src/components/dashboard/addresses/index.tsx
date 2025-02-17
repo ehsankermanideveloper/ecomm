@@ -1,14 +1,14 @@
 'use client'
 import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
-import Modal2 from '@/components/modals/modal2'
+import CustomModal from '@/components/modals/CustomModal'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
-import { Add, Location, LocationAdd } from 'iconsax-react'
-import ShowAddress from './ShowAddress'
+import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import ShowAddress from './ShowAddress'
 
 type Props = {
     className?: string
@@ -23,11 +23,11 @@ export default function Addresses({ className }: Props) {
         <div className={cn('', className)}>
             <HeaderMobile
                 title={t('locations')}
-                className="mb-8 lg:hidden"
+                className="lg:hidden flex"
                 backLink="/dashboard"
             />
 
-            <ul className="mb-10 flex w-full justify-between text-lg font-medium">
+            <ul className="mb-1 flex w-full justify-between text-lg font-medium">
                 <li className="-mb-[1px] hidden border-b-4 border-primary-500 pb-2 lg:flex">
                     <button
                         type="button"
@@ -40,7 +40,7 @@ export default function Addresses({ className }: Props) {
                     </button>
                 </li>
                 <li className="w-fit">
-                    <Modal2
+                    <CustomModal
                         trigger={
                             isDesktop ? (
                                 <Button
@@ -67,6 +67,7 @@ export default function Addresses({ className }: Props) {
                                 handleClose={() => {
                                     props.handleClose()
                                 }}
+                                
                             />
                         )}
                         className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
@@ -80,7 +81,7 @@ export default function Addresses({ className }: Props) {
                     <p className="mt-10 text-2xl font-medium">
                         {t('address-not-register')}
                     </p>
-                    <Modal2
+                    <CustomModal
                         trigger={
                             <Button
                                 variant="outline"
@@ -102,7 +103,7 @@ export default function Addresses({ className }: Props) {
                     />
                 </div>
             ) : (
-                <div className="flex flex-col gap-10 divide-y-2">
+                <div className="flex flex-col  divide-y-2">
                     {addresses?.map((address) => (
                         <ShowAddress
                             refetch={refetch}

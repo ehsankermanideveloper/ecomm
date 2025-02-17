@@ -31,14 +31,14 @@
         "title": "مشکلی پیش آمد!"
     },
     "LocaleLayout": {
-        "title": "وب‌سایت Ecomm"
+        "title": "وب‌سایت چهارسوق"
     },
     "LocaleSwitcher": {
         "label": "تغییر زبان",
         "locale": "{locale, select, de {🇩🇪 آلمانی} en {🇺🇸 انگلیسی} ar {su عربی} other {نامشخص}}"
     },
     "Manifest": {
-        "name": "وب‌سایت Ecomm"
+        "name": "وب‌سایت چهارسوق"
     },
     "Navigation": {
         "home": "خانه",
@@ -54,7 +54,7 @@
     },
     "welcome": {
         "title": "به خوش آمدید",
-        "description": "شما عضو E-comm هستید و میلیون‌ها محصول مختلف در دسترس شما است"
+        "description": "شما عضو چهارسوق هستید و میلیون‌ها محصول مختلف در دسترس شما است"
     },
     "footer": {
         "gettingUs": {
@@ -94,7 +94,7 @@
             "ios": "دانلود برای اپل"
         },
         "copyright": {
-            "title": "© 2024 Chaharsouq. تمامی حقوق محفوظ است.",
+            "title": "© 2024 Chaharsough. تمامی حقوق محفوظ است.",
             "terms": "حریم خصوصی و سیاست | شرایط و ضوابط"
         }
     },
@@ -375,12 +375,23 @@
     "address-delete": "حذف آدرس",
     "accept-sure": "یقیناً میخواهید قبول کنید؟",
     "accept-want": "آیا شما یقین دارید که میخواهید این را قبول کنید؟",
-    "address-search-placeholder": "هر چیزی را در فروشگاه آنلاین تجارت الکترونیکی جستجو کنید",
+    "address-search-placeholder": "جستجو ....",
+    "New-Address": "آدرس جدید",
+    "EnterAdditional": "اطلاعات اضافی را وارد کنید.",
+    "Edit-Address": "ویرایش آدرس",
+
+    "CompleteYourAddressDetails": "جزئیات آدرس خود را تکمیل کنید.",
+    "DeliveryInformation": "اطلاعات تحویل",
+    "The-above-address-is-entered-based-on-your-selected-location": "آدرس فوق بر اساس موقعیت انتخابی شما وارد شده است.",
+    "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "اطلاعات اضافی مانند شماره خانه، طبقه، شماره واحد و غیره",
+
     "cancel": "لغو",
     "message": "پیام",
     "call": "تلفن",
     "New reviews yet on this product !": "هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
-
+    "profileManagement": "مدیریت پروفایل",
+    "Title-is-required": "عنوان الزامی است.",
+    "Message-is-required":"پیام الزامی است.",
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

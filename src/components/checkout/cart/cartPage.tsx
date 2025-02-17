@@ -90,8 +90,7 @@ const CartPage: FC<CartPageProps> = ({
                         ))}
                     </div>
                     <div className="flex w-full flex-row justify-between">
-                        <ShowItemQuantity
-                          
+                        <ShowItemQuantity                          
                             product={product}
                         />
                         <div>
