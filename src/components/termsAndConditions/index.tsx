@@ -71,6 +71,8 @@ export default function TermsAndConditions() {
                                 )
                         )}
                     </div>
+
+                    <p className="mt-16">{data?.main?.footer}</p>
                 </div>
 
                 <div className="top-14 mx-auto hidden lg:sticky lg:block">
