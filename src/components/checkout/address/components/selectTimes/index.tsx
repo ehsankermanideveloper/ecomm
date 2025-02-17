@@ -12,7 +12,6 @@ interface SelectTimesProps {
 
 const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
     const dir = useDir()
-    const t = useTranslations()
     const translateCheckout = useTranslations('checkoutProduct')
 
     const { getDeliveryDates, deliveryDates, partialAddInfo, cart } =
@@ -20,8 +19,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
     const selected = cart?.scheduleDate ?? ''
 
     useEffect(() => {
-        if (cart?.shipmentMethodId)
-            getDeliveryDates(cart?.shipmentMethodId)
+        if (cart?.shipmentMethodId) getDeliveryDates(cart?.shipmentMethodId)
     }, [cart?.shipmentMethodId])
 
     const handleSelect = (scheduleDateId: string) => {
@@ -42,14 +40,18 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
                 {deliveryDates?.result?.map((time) => (
                     <div
                         key={time?.date}
-                        onClick={() => handleSelect(time?.date)}
+                        onClick={() => {
+                            if (time?.available) handleSelect(time?.date)
+                        }}
                         className={cn(
-                            'col-span-2 flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4',
-                            selected === time?.date && 'bg-[#E6F4FF]'
+                            'col-span-6 flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4 sm:col-span-4 lg:col-span-3',
+                            selected === time?.date && 'bg-[#E6F4FF]',
+                            !time.available && 'opacity-50'
                         )}
                     >
                         <div className="flex flex-row items-center justify-start gap-2">
                             <RadioGroupItem
+                                disabled={!time.available}
                                 value={time?.date}
                                 id={time?.date}
                             />

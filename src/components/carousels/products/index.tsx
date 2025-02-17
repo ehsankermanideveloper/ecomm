@@ -3,6 +3,7 @@
 import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
@@ -67,7 +68,8 @@ export default function CarouselProducts({
                             // @ts-expect-error
                             href={`/product/${product.productId}/${product.slug}`}
                         >
-                            <CardProduct {...product} />
+                            <ProductItem product={product} locale=''/>
+                            {/* <CardProduct {...product} /> */}
                         </Link>
                     </SwiperSlide>
                 ))}

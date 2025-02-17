@@ -16,7 +16,7 @@ interface ProductItemProps {
     direction?: 'horizontal' | 'vertical'
 }
 
-const ProductItemVertical: FC<ProductItemProps> = ({
+const ProductItem: FC<ProductItemProps> = ({
     product,
     className,
     direction = 'horizontal',
@@ -37,22 +37,24 @@ const ProductItemVertical: FC<ProductItemProps> = ({
         <Link
             // @ts-expect-error
             href={`/product/${productId}/${slug}`}
-            className={cn('grid grid-cols-12 gap-4 border-[1px] rounded-md border-gray-300 p-5 hover:shadow-2xl', className)}
+            className={cn(
+                'grid grid-cols-12 gap-4 rounded-md border-[1px] border-gray-300 hover:shadow-2xl',
+                className
+            )}
         >
             <div
                 className={cn(
-                    'relative block overflow-hidden rounded-2xl',
-                    direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
+                    'relative block overflow-hidden rounded-md  bg-[#F0F0F0] h-fit w-full',
+                    direction == 'horizontal' ? 'col-span-12 rounded-b-none' : 'col-span-6 rounded-e-none'
                 )}
             >
-                {/* <Favorite {...{ favorite }} /> */}
                 <Image
                     src={gallery[0]?.url ?? ''}
                     width={230}
                     priority={false}
                     height={230}
                     alt=""
-                    className="aspect-square h-full w-full"
+                    className="aspect-square  h-[320px] w-[320px] m-auto"
                 />
 
                 <ColorBullets colors={colorOptions} />
@@ -60,7 +62,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    'col-span-6 flex flex-col gap-6',
+                    'col-span-6 flex flex-col gap-6 p-3',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
@@ -68,7 +70,7 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                     {title}
                 </p>
 
-                <div className="flex flex-col sm:flex-row justify-start  sm:justify-between">
+                <div className="flex flex-col justify-start sm:flex-row sm:justify-between">
                     <div className="flex flex-col items-end justify-center">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
                             <Star1 color="#FFC700" size="1rem" />{' '}
@@ -77,15 +79,18 @@ const ProductItemVertical: FC<ProductItemProps> = ({
                                 ({review?.count} {t('reviews')})
                             </span>
                         </div>
-                        <div className="h-6 hidden sm:flex"  />
+                        <div className="hidden h-6 sm:flex" />
                     </div>
                     <ShowPrice
                         price={formattedPrice}
-                        className={cn("font-bold text-grayscale-700",formattedPrice?.max?.value?'text-xl':'text-sm')}
+                        className={cn(
+                            'font-bold text-grayscale-700',
+                            formattedPrice?.max?.value ? 'text-xl' : 'text-sm'
+                        )}
                     />
                 </div>
             </div>
         </Link>
     )
 }
-export default ProductItemVertical
+export default ProductItem

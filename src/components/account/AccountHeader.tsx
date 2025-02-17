@@ -5,14 +5,14 @@ import { useRouter } from '@/navigation'
 
 import useDir from '@/hooks/useDir'
 import showUserName from '@/lib/showUserName'
-import { getUser, logout, selectAuth } from '@/redux/auth/authSlice'
+import useUserData from '@/queries/user/useUserData'
+import { getUser, logout } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
-import { shallowEqual, useSelector } from 'react-redux'
 import { AuthModal } from '../auth/AuthModal'
 import Modal2 from '../modals/modal2'
 import { Button } from '../ui/button'
@@ -23,7 +23,6 @@ import {
     NavigationMenuList,
     NavigationMenuTrigger,
 } from '../ui/navigation-menu'
-import useUserData from '@/queries/user/useUserData'
 
 interface AccountHeaderProps {}
 
@@ -123,7 +122,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <Medal className="h-4 w-4 font-normal text-[#070707]" />
 
-                                        <span>Chaharsouq Club</span>
+                                        <span>Chaharsough Club</span>
                                     </div>
                                     <span className="text-xs font-normal text-[#070707]">
                                         2 Point
@@ -135,7 +134,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                                     <div className="flex flex-row items-center justify-start gap-1">
                                         <MagicStar className="h-4 w-4 font-normal text-[#070707]" />
 
-                                        <span>Chaharsouq Plus</span>
+                                        <span>Chaharsough Plus</span>
                                     </div>
                                     <span className="text-xs font-semibold text-[#3570DB]">
                                         Buy

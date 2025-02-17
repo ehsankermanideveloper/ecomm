@@ -123,6 +123,7 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
 export type GetDeliveryDate = {
     success: boolean
     result: {
+        available:boolean
         timeStart: number
         timeEnd: number
         date: string
