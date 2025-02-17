@@ -2,16 +2,17 @@
 
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
+import { Link, usePathname } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
-import { Home, ProfileCircle } from 'iconsax-react'
+import { Home, ProfileCircle, SearchStatus } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
+    const pathname = usePathname()
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
 
@@ -21,7 +22,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         {
             icon: (
                 <ProfileCircle
-                    variant={selected === 'Account' ? 'Bold' : 'Outline'}
+                    variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
                     className="h-6 w-6"
                 />
             ),
@@ -31,7 +32,11 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         {
             icon: (
                 <WishlistIcon
-                    variant={selected === 'Favorite' ? 'Bold' : 'Outline'}
+                    variant={
+                        (pathname as string) === '/dashboard/myList'
+                            ? 'Bold'
+                            : 'Outline'
+                    }
                 />
             ),
             title: 'Favorites',
@@ -40,27 +45,29 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
         {
             icon: (
                 <ShoppingCartIcon
-                    variant={selected === 'Cart' ? 'Bold' : 'Outline'}
+                    variant={pathname === '/cart' ? 'Bold' : 'Outline'}
                     className={cn(
                         'text-[#797979]',
-                        selected === 'Cart' && 'text-[#4A8CE7]'
+                        pathname === '/cart' && 'text-[#4A8CE7]'
                     )}
                 />
             ),
             title: 'Cart',
             url: '/cart',
         },
-        // {
-        //     icon: (
-        //         <SearchStatus
-        //             variant={selected === 'Category' ? 'Bold' : 'Outline'}
-        //         />
-        //     ),
-        //     title: 'Category',
-        //     url: '/category/test',
-        // },
         {
-            icon: <Home variant={selected === 'Home' ? 'Bold' : 'Outline'} />,
+            icon: (
+                <SearchStatus
+                    variant={
+                        pathname === '/category-mobile' ? 'Bold' : 'Outline'
+                    }
+                />
+            ),
+            title: 'Category',
+            url: '/category-mobile',
+        },
+        {
+            icon: <Home variant={pathname === '/' ? 'Bold' : 'Outline'} />,
             title: 'Home',
             url: '/',
         },
@@ -83,7 +90,8 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     <li
                         className={cn(
                             'flex flex-col items-center justify-center gap-2',
-                            selected === item.title && 'text-[#4A8CE7]'
+                            // selected === item.title && 'text-[#4A8CE7]',
+                            pathname === item?.url && 'text-primary-600'
                         )}
                     >
                         {item.icon}
