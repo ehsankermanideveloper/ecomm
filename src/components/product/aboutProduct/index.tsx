@@ -86,7 +86,7 @@ export default function AboutProduct() {
                 trigger={
                     <div className="mt-4 flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline lg:hidden">
                         <InfoCircle size="1.125rem" />
-                        <span>Report This item</span>
+                        <span>{t('Report-This-item')}</span>
                     </div>
                 }
                 refType={TicketTypeEnum?.PRODUCT}

@@ -397,6 +397,7 @@
     "profileManagement":"Profile Management",
     "Title-is-required":"Title is required",
     "Message-is-required":"Message is required",
+    "Report-This-item":"Report This Item",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

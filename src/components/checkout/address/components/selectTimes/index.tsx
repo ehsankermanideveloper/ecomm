@@ -33,7 +33,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
             <RadioGroup
                 value={selected}
                 className={cn(
-                    'scroll-0 flex flex-row justify-start gap-3 overflow-y-auto rounded-2xl border-[0.0625rem] border-[#D3E0E4] px-4 py-6',
+                    'grid grid-cols-12 rounded-2xl border-[0.0625rem] border-[#D3E0E4] px-4 py-6',
                     className
                 )}
                 onValueChange={handleSelect}
@@ -44,7 +44,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
                         key={time?.date}
                         onClick={() => handleSelect(time?.date)}
                         className={cn(
-                            'flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4',
+                            'col-span-2 flex min-w-40 flex-col items-start justify-start gap-2 rounded-xl p-4',
                             selected === time?.date && 'bg-[#E6F4FF]'
                         )}
                     >
