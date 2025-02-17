@@ -20,6 +20,16 @@ export const routing = defineRouting({
             'fa-AF': '/product',
             ps: '/product',
         },
+        '/category': {
+            en: '/category',
+            'fa-AF': '/category',
+            ps: '/category',
+        },
+        '/category-mobile': {
+            en: '/category-mobile',
+            'fa-AF': '/category-mobile',
+            ps: '/category-mobile',
+        },
         '/welcome': {
             en: '/welcome',
             'fa-AF': '/welcome',
@@ -37,7 +47,8 @@ export const routing = defineRouting({
         },
         '/checkout/address': '/checkout/address',
         '/dashboard/order/1': '/dashboard/order/1',
-        '/dashboard/order/1/details/:orderCode': 'dashboard/order/1/details/:orderCode',
+        '/dashboard/order/1/details/:orderCode':
+            'dashboard/order/1/details/:orderCode',
         '/dashboard': {
             en: '/dashboard',
             'fa-AF': '/dashboard',

@@ -2,9 +2,9 @@ import { Link } from '@/navigation'
 import type { FC } from 'react'
 
 export type MenuItem = {
-    name: string
-    slug: string
-    id: string
+    name?: string
+    slug?: string
+    id?: string
 }
 
 const ShowSubCategoryItems: FC<MenuItem> = ({ id, name, slug }) => {

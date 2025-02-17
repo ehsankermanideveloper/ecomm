@@ -79,12 +79,15 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                             key={category?.id}
                             className={cn(
                                 'rounded-s-[0.5rem] py-2 ps-4 text-sm font-normal text-[#f3f3f3]',
-                                isSelected(category?.id) &&
+                                isSelected(category?.id as string) &&
                                     'bg-base-white text-base-black'
                             )}
                             onMouseEnter={() => handelSelectCategory(category)}
                         >
-                            <Link className='w-full h-full' href={`/${locale}/search/${category?.slug}`}>
+                            <Link
+                                className="h-full w-full"
+                                href={`/${locale}/search/${category?.slug}`}
+                            >
                                 {category.name}
                             </Link>
                         </li>
