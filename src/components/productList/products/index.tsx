@@ -72,7 +72,7 @@ const Products: FC<ProductsProps> = ({
                                     key={item.slug}
                                     className={cn(
                                         direction == 'horizontal'
-                                            ? 'col-span-6 lg:col-span-4'
+                                            ? 'col-span-12 sm:col-span-6 lg:col-span-4'
                                             : 'col-span-12 lg:col-span-6'
                                     )}
                                     product={item}

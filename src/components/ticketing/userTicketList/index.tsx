@@ -24,6 +24,8 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
     const { tickets } = useTicketingData()
     const { ticketId } = useTicketId()
 
+  
+
     const result = tickets?.result
 
     if (!result || result?.length === 0)
@@ -36,10 +38,10 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
         <>
             <MobileLayout className="h-full lg:hidden" />
 
-            <div className="hidden h-[70vh] lg:flex">
+            <div className="hidden h-[70vh] lg:flex" >
                 <ResizablePanelGroup
                     direction="horizontal"
-                    className="h-full w-full rounded-lg border md:min-w-[450px]"
+                    className="h-full w-full rounded-lg  md:min-w-[450px]"
                 >
                     <ResizablePanel defaultSize={30}>
                         <TicketsList />
@@ -47,7 +49,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                     <ResizableHandle />
                     <ResizablePanel
                         defaultSize={70}
-                        className="rounded-md border-2 border-black"
+                        className="rounded-md border-2 border-grayscale-300"
                     >
                         <ResizablePanelGroup direction="vertical">
                             <ResizablePanel
@@ -66,10 +68,10 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                             {ticketId && (
                                 <ResizablePanel
                                     defaultSize={90}
-                                    className="flex flex-col gap-5 px-4"
+                                    className="flex flex-col gap-5 px-0"
                                 >
-                                    <ShowTicket className="h-full" />
-                                    <div className="sticky bottom-5 flex w-full flex-row">
+                                    <ShowTicket className="h-full px-4" />
+                                    <div className="sticky  border-t py-2 border-grayscale-300 flex w-full flex-row px-4" style={{direction:'ltr'}}>
                                         <Input className="flex w-full flex-row items-center justify-between gap-2" />
                                         <Modal2
                                             className="h-fit w-full max-w-[500px]"

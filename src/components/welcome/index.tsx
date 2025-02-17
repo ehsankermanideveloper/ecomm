@@ -24,7 +24,7 @@ export default function Welcome() {
                     </p>
                     <Link href={`/${locale}`}>
                         <Button className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
-                            Back to Chaharsouq
+                            Back to Chaharsough
                         </Button>
                     </Link>
                     <Link href={`/${locale}/dashboard/profile`}>

@@ -8,10 +8,15 @@ import { useEffect, useState, type FC } from 'react'
 
 interface SearchBoxProps {
     className?: string
+    placeholder?: string
     callbackLocation?: (item: SearchMapResult) => void
 }
 
-const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
+const SearchBox: FC<SearchBoxProps> = ({
+    className,
+    placeholder,
+    callbackLocation,
+}) => {
     const t = useTranslations()
     const [search, setSearch] = useState<string>('')
     const [result, setResult] = useState<SearchMapResult[] | undefined>([])
@@ -63,7 +68,7 @@ const SearchBox: FC<SearchBoxProps> = ({ className, callbackLocation }) => {
             </svg>
             <input
                 className="w-full bg-transparent placeholder:text-sm hover:bg-transparent focus:outline-none"
-                placeholder={t('address-search-placeholder')}
+                placeholder={placeholder}
                 value={search}
                 onChange={(e) => {
                     setSearch(e.currentTarget.value)

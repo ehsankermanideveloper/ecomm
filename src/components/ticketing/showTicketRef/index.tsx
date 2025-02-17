@@ -1,12 +1,13 @@
 const clientUrl = process.env.NEXT_PUBLIC_CLIENT_URL
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
+
 import {
+    OrderReference,
     Ticket,
     TicketTypeEnum,
-    OrderReference,
-    ProductReference,
 } from '@/queries/ticketing/useTicketingData'
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import type { FC } from 'react'
 
 interface ShowTicketRefProps {
@@ -15,11 +16,12 @@ interface ShowTicketRefProps {
 }
 
 const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
-    if (!ticket?.reference) return null
+    const { locale } = useParams()
+    if (!ticket?.refId) return null
 
     switch (ticket?.refType) {
         case TicketTypeEnum.PRODUCT: {
-            const productRef = ticket?.reference as ProductReference
+            const productRef = ticket?.reference
             return (
                 <Link
                     className={cn(
@@ -27,10 +29,9 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
                         className
                     )}
                     target="_blank"
-                    // @ts-expect-error
-                    href={`${clientUrl}/en/product/${productRef?.productId}/${productRef?.slug}`}
+                    href={`${clientUrl}/${locale}/product/${productRef?.productId}/${productRef?.slug}`}
                 >
-                    {productRef.name}
+                    {productRef?.name}
                 </Link>
             )
         }
@@ -43,8 +44,7 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
                         'text-xs text-blue-400 underline lg:text-base',
                         className
                     )}
-                    // @ts-expect-error
-                    href={`/dashboard/order/1/details/${orderRef?.orderCode}`}
+                    href={`/${locale}/dashboard/order/1/details/${orderRef?.orderCode}`}
                 >
                     Order #{orderRef?.orderCode}
                 </Link>

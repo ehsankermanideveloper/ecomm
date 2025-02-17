@@ -1,13 +1,6 @@
-'use client'
-import {
-    AuthorTypeEnum,
-    useMessages,
-} from '@/queries/ticketing/useTicketingData'
-
 import { useEffect, useRef, type FC } from 'react'
-
 import { cn } from '@/lib/utils'
-import { showNameOfUser } from '../lib/showNameOfUser'
+import { useMessages } from '@/queries/ticketing/useTicketingData'
 import { useTicketId } from '../lib/useTicketId'
 import ShowTextMessage from './ShowTextMessage'
 import useUserData from '@/queries/user/useUserData'
@@ -17,34 +10,41 @@ interface ShowTicketProps {
 }
 
 const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
-    const { user:userData } = useUserData()
-    const layoutRef = useRef<HTMLDivElement>(null)
+    const { user: userData } = useUserData()
     const { ticketId } = useTicketId()
     const { messages } = useMessages(ticketId)
+    const messageEndRef = useRef<HTMLDivElement | null>(null)
+    const messageContainerRef = useRef<HTMLDivElement | null>(null)
 
     useEffect(() => {
-        if (layoutRef?.current) {
-            layoutRef.current?.scrollIntoView({ behavior: 'smooth' })
+        if (messageContainerRef.current) {
+            messageContainerRef.current.scrollTo({
+                top: messageContainerRef.current.scrollHeight,
+                behavior: 'smooth',
+            })
         }
-    }, [messages])
+    }, [messages?.length])
 
     return (
         <div
-            ref={layoutRef}
-            className={cn('w-full overflow-y-scroll', className)}
+            ref={messageContainerRef}
+            id="messageLayout"
+            className={cn('w-full h-[500px] overflow-y-auto', className)} 
         >
             {messages &&
                 messages.map((message) => (
                     <ShowTextMessage
-                        name={showNameOfUser(userData?.user)}
+                        name={userData?.user?.firstName}
                         date={message?.createdAt}
                         files={message?.files}
                         className="my-1"
                         key={message?.id}
+                        id={message?.id}
                         message={message?.message}
-                        isMyMessage={message.authorType === AuthorTypeEnum.USER}
+                        isMyMessage={message.authorType === 'USER'}
                     />
                 ))}
+            <div ref={messageEndRef} />
         </div>
     )
 }

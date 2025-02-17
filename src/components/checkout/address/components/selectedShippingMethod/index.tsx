@@ -17,7 +17,7 @@ const SelectedShippingMethod: FC<SelectedShippingMethodProps> = ({}) => {
     if (cart?.address)
         return (
             <div className="grid grid-cols-12 rounded-2xl border-[2px] border-l-grayscale-200 p-4">
-                <div className="flex h-fit w-fit flex-row items-start justify-start rounded-full bg-primary-50 p-2">
+                <div className="col-span-2 flex h-fit w-fit flex-row items-start justify-start rounded-full bg-primary-50 p-2 lg:col-span-1">
                     <Box
                         size="2.3rem"
                         variant="Outline"
@@ -26,7 +26,7 @@ const SelectedShippingMethod: FC<SelectedShippingMethodProps> = ({}) => {
                 </div>
 
                 {selectedShipmentMethod && (
-                    <section className="col-span-11 flex flex-col items-start justify-start gap-1">
+                    <section className="col-span-10 flex flex-col items-start justify-start gap-1 lg:col-span-11">
                         <span className="flex flex-col items-start justify-start text-sm font-medium text-grayscale-950">
                             <span>{selectedShipmentMethod?.title}</span>
                             <span

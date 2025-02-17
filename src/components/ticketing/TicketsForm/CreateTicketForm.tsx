@@ -70,7 +70,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                 type="text"
                 label={t('title')}
                 {...register('title', {
-                    required: 'Title is required',
+                    required: t('Title-is-required'),
                 })}
                 error={errors?.title?.message}
             />
@@ -98,7 +98,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                 </span>
                 <Textarea
                     {...register('message', {
-                        required: 'Message is required',
+                        required: t('Message-is-required'),
                     })}
                     rows={10}
                     placeholder={t('message-placeholder')}
