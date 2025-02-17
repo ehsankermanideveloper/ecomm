@@ -1,30 +1,32 @@
-import { Ticket } from "@/queries/ticketing/useTicketingData";
-import { ProfileCircle } from "iconsax-react";
-import type { FC } from "react";
-import { showNameOfUser } from "../lib/showNameOfUser";
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils'
+import { TicketList } from '@/queries/ticketing/useTicketingData'
+import { ProfileCircle } from 'iconsax-react'
+import type { FC } from 'react'
+import { showNameOfUser } from '../lib/showNameOfUser'
 
 interface TicketItemProps {
-  className?: string;
-  data?: Ticket;
+    className?: string
+    data?: TicketList
 }
 
 const TicketItem: FC<TicketItemProps> = ({ className, data }) => {
-  return (
-    <div
-      className={cn(
-        "w-full flex flex-row gap-2 p-2 cursor-pointer ",
-        className
-      )}
-    >
-      <ProfileCircle size={"2rem"} color="#000" />
-      <div className="flex flex-col">
-        <span className="text-black text-base font-semibold">
-          {showNameOfUser(data?.creator)}
-        </span>
-        <span className="text-black/50 text-xs font-normal">{data?.title}</span>
-      </div>
-    </div>
-  );
-};
-export default TicketItem;
+    return (
+        <div
+            className={cn(
+                'flex w-full cursor-pointer flex-row gap-2 p-2',
+                className
+            )}
+        >
+            <ProfileCircle size={'2rem'} color="#000" />
+            <div className="flex flex-col">
+                <span className="text-base font-semibold text-black">
+                    {showNameOfUser(data?.creator)}
+                </span>
+                <span className="text-xs font-normal text-black/50">
+                    {data?.title}
+                </span>
+            </div>
+        </div>
+    )
+}
+export default TicketItem

@@ -395,6 +395,8 @@
     "ThisFieldIsRequired":"This Field Is Required",
     "New reviews yet on this product !":"New reviews yet on this product !",
     "profileManagement":"Profile Management",
+    "Title-is-required":"Title is required",
+    "Message-is-required":"Message is required",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

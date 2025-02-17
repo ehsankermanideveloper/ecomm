@@ -4,7 +4,7 @@ import Modal2 from '@/components/modals/modal2'
 import { cn } from '@/lib/utils'
 import { MessageFile } from '@/queries/ticketing/useTicketingData'
 import { format } from 'date-fns'
-import { Clock } from 'iconsax-react'
+import { Clock, ProfileCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 interface ShowTextMessageProps {
@@ -24,13 +24,17 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
         return (
             <div
                 id={id}
-                ref={ref} 
+                ref={ref}
                 className={cn(
-                    'flex w-full flex-row',
-                    isMyMessage ? 'justify-start' : 'justify-end',
-                    className
+                    'flex w-[95%] gap-1',
+                    className,
+                    isMyMessage
+                        ? 'me-5 ms-3 flex-row justify-start'
+                        : 'me-5 ms-5 flex-row-reverse justify-start'
                 )}
             >
+                <ProfileCircle size={'2rem'} color="#000" className="mt-8" />
+
                 <div className="flex w-fit flex-col">
                     <span
                         className={cn(
@@ -45,10 +49,10 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
                     </span>
                     <span
                         className={cn(
-                            'flex w-fit min-w-40 flex-row flex-wrap rounded-xl p-2',
+                            'flex w-fit min-w-40 flex-row flex-wrap rounded-xl p-2 px-4',
                             isMyMessage
-                                ? 'bg-primary-600 text-white'
-                                : 'bg-grayscale-100 text-grayscale-950'
+                                ? 'bg-primary-600 text-white rounded-bs-none'
+                                : 'bg-grayscale-100 text-grayscale-950 rounded-be-none'
                         )}
                     >
                         <div className="flex flex-col">
@@ -101,6 +105,6 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
     }
 )
 
-ShowTextMessage.displayName = 'ShowTextMessage' 
+ShowTextMessage.displayName = 'ShowTextMessage'
 
 export default ShowTextMessage

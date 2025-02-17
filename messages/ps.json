@@ -364,8 +364,9 @@
     "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "اضافي معلومات لکه د کور شمېره، پوړ، د اپارتمان شمېره او نور",
     "EnterAdditional": "اضافي معلومات دننه کړئ.",
     "Edit-Address": "پته ایډیټ کړئ",
-     "profileManagement": "د پروفایل مدیریت",
-
+    "profileManagement": "د پروفایل مدیریت",
+    "Title-is-required": "سرلیک اړین دی.",
+    "Message-is-required":"پیغام اړین دی.",
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

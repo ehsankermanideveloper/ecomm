@@ -390,7 +390,8 @@
     "call": "تلفن",
     "New reviews yet on this product !": "هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
     "profileManagement": "مدیریت پروفایل",
-
+    "Title-is-required": "عنوان الزامی است.",
+    "Message-is-required":"پیام الزامی است.",
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

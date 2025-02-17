@@ -3,12 +3,13 @@ import { FormattedPrice, Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { toast } from 'react-toastify'
 
-export type TicketUser = {
+export type TicketCreator = {
     firstName: string
     lastName: string
     phone: string
     email: string
     avatarUrl: string | null
+    serialId: string
 }
 
 export enum AuthorTypeEnum {
@@ -41,12 +42,11 @@ export type ProductReference = {
     priceUpdatedAt: null
     keywords: string
     instanceKey: string
-    description: Record<string, unknown> // More specific than {}
+    description: Record<string, unknown>
     status: number
     salesCount: number
 }
 
-// Define OrderReference type
 export type OrderReference = {
     id: string
     createdAt: string
@@ -64,7 +64,7 @@ export type OrderReference = {
 
 export type Reference = null | ProductReference | OrderReference
 
-export type Ticket = {
+export type TicketList = {
     id: string
     createdat: string
     title: string
@@ -103,7 +103,7 @@ export type Message = {
     ticketId: string
     authorId: string
     authorType: AuthorTypeEnum
-    author: TicketUser
+    author: TicketCreator
     files: MessageFile[]
 }
 
@@ -120,6 +120,41 @@ export type CreateTicketRequestType = {
     refType: TicketTypeEnum
 }
 
+export type Ticket =
+    | {
+          id: string
+          createdAt: string
+          title: string
+          refId: string
+          refType: TicketTypeEnum.PRODUCT
+          status: string
+          userId: string
+          user: TicketCreator
+          reference: ProductReference
+      }
+    | {
+          id: string
+          createdAt: string
+          title: string
+          refId: string
+          refType: TicketTypeEnum.ORDER
+          status: string
+          userId: string
+          user: TicketCreator
+          reference: OrderReference
+      }
+    | {
+          id: string
+          createdAt: string
+          title: string
+          refId: string
+          refType: TicketTypeEnum.OTHER
+          status: string
+          userId: string
+          user: TicketCreator
+          reference: null
+      }
+
 const createTicketAPI = async (
     data: CreateTicketRequestType
 ): Promise<Response<null>> => {
@@ -131,13 +166,13 @@ const createTicketAPI = async (
     return response.json()
 }
 
-export const useTicketingData = () => {
+export const useTicketingData = (q?: string) => {
     const { data: tickets, refetch } = useQuery({
-        queryKey: ['tickets'],
+        queryKey: ['tickets' ,q],
         refetchInterval: 10000,
-        queryFn: async (): Promise<Response<Ticket[]>> => {
+        queryFn: async (): Promise<Response<TicketList[]>> => {
             const response = await fetchWithAuth(
-                `/ticket?size=${100}&offset=${0}`
+                `/ticket?size=${100}&offset=${0}${q ? '&q=' + q : ''}`
             )
             return await response.json()
         },
