@@ -33,8 +33,7 @@ export default function FAQ() {
                             collapsible
                             defaultValue="item-0"
                         >
-                            {
-                            //@ts-ignore
+                            {//@ts-ignore
                             data?.faq?.map((item, index) => (
                                 <AccordionItem
                                     value={`item-${index}`}
@@ -61,7 +60,7 @@ export default function FAQ() {
                         <div className="flex items-center gap-7">
                             <Image
                                 src={'/images/icons/email.png'}
-                                        priority={false}
+                                priority={false}
                                 alt=""
                                 className="aspect-square w-32"
                                 width={128}
@@ -87,7 +86,7 @@ export default function FAQ() {
                         <div className="flex items-center gap-7">
                             <Image
                                 src={'/images/icons/support.png'}
-                                        priority={false}
+                                priority={false}
                                 alt=""
                                 className="aspect-square w-32"
                                 width={128}
