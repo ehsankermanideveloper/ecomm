@@ -12,7 +12,7 @@ const ShowSubCategory: FC<MenuTreeCategoriesItemType> = ({
 }) => {
     const { locale } = useParams()
     return (
-        <ul key={id} className="flex w-full flex-col gap-3">
+        <ul key={id} className="flex flex-col justify-start w-full h-full gap-3">
                 <li key={name} className="text-base font-semibold text-[#000]">
             <Link className='h-full w-full' href={`/${locale}/search/${slug}`}>
                     {name}

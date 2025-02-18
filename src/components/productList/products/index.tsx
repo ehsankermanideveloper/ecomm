@@ -17,6 +17,8 @@ export interface ProductsProps {
     items: Response<ResultPLP>[] | undefined
     description: string
     title: string
+    productName: string
+    productModel: string
     className?: string
     productCount: number
     fetchNextPage?: () => void
@@ -26,6 +28,8 @@ const Products: FC<ProductsProps> = ({
     items,
     description,
     title,
+    productName,
+    productModel,
     className,
     productCount,
     fetchNextPage,
@@ -43,6 +47,8 @@ const Products: FC<ProductsProps> = ({
         <div className={cn('flex w-full flex-col gap-6', className)}>
             <div className="flex w-full flex-row items-start justify-between">
                 <ProductListTitle
+                    productModel={productModel}
+                    productName={productName}
                     description={description}
                     title={title}
                     productCount={productCount}

@@ -19,6 +19,8 @@ export enum FieldTypeEnum {
 
 export type ProductPLP = {
     title: string
+    productName: string
+    productModel: string
     productId: string
     slug: string
     instanceCount: string
@@ -90,22 +92,26 @@ export type ResultPLP = {
         priceRange: PriceRangeType
     }
     products: ProductPLP[]
-    sort: {}
+    sort: {
+        current: string
+    }
     sortOptions: SortOptionItem[]
 }
 
 export const useGetProductList = ({
     query,
     slug,
+    sort,
 }: {
     query?: string
     slug?: string
+    sort?: string
 }) => {
     const data = useInfiniteQuery({
-        queryKey: ['productList', query, slug],
+        queryKey: ['productList', query, slug, sort],
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
             const response = await fetchWithAuth(
-                `/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}`
+                `/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },

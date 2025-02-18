@@ -92,13 +92,14 @@ export default function InformationProduct() {
                     />
 
                     <div className="flex flex-col gap-2">
-                        <p className="text-lg font-normal text-black underline underline-offset-4">
+                        <p className="text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
-                        <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                            {title}
+                        <h1 className="w-[26.875rem] text-2xl font-bold ">
+                            {product?.name}
                         </h1>
+                        <span className='text-grayscale-500'>{title}</span>
                     </div>
 
                     {true ? (

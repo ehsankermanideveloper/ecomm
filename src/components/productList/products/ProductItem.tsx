@@ -1,16 +1,16 @@
 import ColorBullets from '@/components/color__bullets'
 import { Link } from '@/navigation'
 import type { FC } from 'react'
-import { Product } from '..'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
 import { Star1 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { ProductPLP } from '@/queries/productList/getProductList'
 
 interface ProductItemProps {
-    product: Product
+    product: ProductPLP
     locale: string
     className?: string
     direction?: 'horizontal' | 'vertical'
@@ -29,6 +29,8 @@ const ProductItem: FC<ProductItemProps> = ({
         productId,
         slug,
         title,
+        productName,
+        productModel,
     } = product
 
     const t = useTranslations()
@@ -44,8 +46,10 @@ const ProductItem: FC<ProductItemProps> = ({
         >
             <div
                 className={cn(
-                    'relative block overflow-hidden rounded-md  bg-[#F0F0F0] h-fit w-full',
-                    direction == 'horizontal' ? 'col-span-12 rounded-b-none' : 'col-span-6 rounded-e-none'
+                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#F0F0F0]',
+                    direction == 'horizontal'
+                        ? 'col-span-12 rounded-b-none'
+                        : 'col-span-6 rounded-e-none'
                 )}
             >
                 <Image
@@ -54,7 +58,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     priority={false}
                     height={230}
                     alt=""
-                    className="aspect-square  h-[320px] w-[320px] m-auto"
+                    className="m-auto aspect-square h-[320px] w-[320px]"
                 />
 
                 <ColorBullets colors={colorOptions} />
@@ -66,10 +70,12 @@ const ProductItem: FC<ProductItemProps> = ({
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
-                <p className="line-clamp-2 flex max-w-[80%] flex-row flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-lg">
-                    {title}
-                </p>
-
+                <section>
+                    <h2 className="line-clamp-2  flex max-w-[80%] flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-base">
+                        {productName}
+                    </h2>
+                    <span className="text-sm font-normal text-grayscale-500">{title}</span>
+                </section>
                 <div className="flex flex-col justify-start sm:flex-row sm:justify-between">
                     <div className="flex flex-col items-end justify-center">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">

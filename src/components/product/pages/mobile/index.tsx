@@ -160,8 +160,12 @@ export default function ProductPageMobile() {
                 </div>
 
                 <h1 className="mt-3 text-xl font-bold text-black">
-                    {instance?.title}
+                    {product?.name}
                 </h1>
+                <span className='text-sm mt-10'>
+                {instance?.title}
+
+                </span>
 
                 <p className="font-normal">{translateProduct('purchased')}</p>
 

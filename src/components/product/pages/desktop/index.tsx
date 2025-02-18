@@ -7,24 +7,17 @@ import AllReviews from '@/components/product/allReviews'
 import CustomerRatings from '@/components/product/customerRatings'
 import FeatureCompareProducts from '@/components/product/features/compareProducts'
 import InformationProduct from '@/components/product/info'
-import FeatureInfoIsNotProduct from '@/components/product/info/isNotProduct'
-import FeatureInfoIsProduct from '@/components/product/info/isProduct'
-import ReviewCount from '@/components/product/reviewCount'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
 import useReviewRating from '@/hooks/useReviewRating'
-import { Link } from '@/navigation'
 import useProductData from '@/queries/product/useProductData'
 import useProductRelated from '@/queries/product/useProductRelated'
 import useReviews from '@/queries/reviews/useReviews'
-import { Profile2User, ShieldTick } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
 import CarouselProducts from '../../../carousels/products'
-import CarouselTrendingProducts from '../../../carousels/trending-products'
-import FeatureColors from '../../features/colors'
 
 type Props = {}
 
@@ -32,15 +25,12 @@ export default function ProductPage({}: Props) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
-    const { product, attributes, suggestedInstance } = useProductData()
+    const { product, suggestedInstance } = useProductData()
     const { data: reviewsData } = useReviews(slug[1])
-    const ratings = useReviewRating()
+   
 
     const productInstanceId = suggestedInstance?.id
 
-    const colors = attributes?.filter(
-        (v) => v.field.fieldName === 'color-options'
-    )[0]
     const [relatedProduct, setRelatedProduct] = useState()
 
     const { data } = useProductRelated({

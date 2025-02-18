@@ -7,13 +7,17 @@ import { SortOptionItem } from '@/queries/productList/getProductList'
 interface indexProps {
     className?: string
     children?: ReactNode
-    sortOptions: SortOptionItem[]
+    sortOptions?: SortOptionItem[]
+    onSelectSort?: (value: string) => void
+    currentSort?: string
 }
 
 const RowFilterSection: FC<indexProps> = ({
     className,
     children,
     sortOptions,
+    currentSort,
+    onSelectSort,
 }) => {
     return (
         <div
@@ -25,7 +29,11 @@ const RowFilterSection: FC<indexProps> = ({
             {children}
             {/* <Filters /> */}
             <div />
-            <SortBy sortOptions={sortOptions} />
+            <SortBy
+                value={currentSort}
+                sortOptions={sortOptions}
+                onSelect={onSelectSort}
+            />
         </div>
     )
 }

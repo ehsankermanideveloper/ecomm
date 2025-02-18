@@ -6,25 +6,34 @@ import {
     SelectLabel,
     SelectTrigger,
     SelectValue,
-} from '@/components/SelectInput'
+} from '@/components/ui/select'
 import { SortOptionItem } from '@/queries/productList/getProductList'
+import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface SortByProps {
-    sortOptions: SortOptionItem[]
+    sortOptions?: SortOptionItem[]
+    value?: string
+    onSelect?: (value: string) => void
 }
 
-const SortBy: FC<SortByProps> = ({ sortOptions }) => {
+const SortBy: FC<SortByProps> = ({
+    value,
+    sortOptions,
+    onSelect = () => {},
+}) => {
+    const t = useTranslations()
     return (
         <div className="flex min-w-[16.875rem] flex-row items-center justify-start gap-4">
-            <span className="text-base font-medium text-[#000]">Sort by:</span>
-            <Select>
+            <span className="text-base font-medium text-[#000]">{t('sortBy')}:</span>
+
+            <Select value={String(value)} onValueChange={(e) => onSelect(e)}>
                 <SelectTrigger className="w-[11.25rem]">
-                    <SelectValue placeholder="select" />
+                    <SelectValue placeholder={t('sortBy')} />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        <SelectLabel>select</SelectLabel>
+                        <SelectLabel>{t('sortBy')}</SelectLabel>
                         {sortOptions?.map((item) => (
                             <SelectItem value={String(item?.id)}>
                                 {item?.name}

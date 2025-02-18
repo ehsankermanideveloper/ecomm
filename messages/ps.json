@@ -366,7 +366,9 @@
     "Edit-Address": "پته ایډیټ کړئ",
     "profileManagement": "د پروفایل مدیریت",
     "Title-is-required": "سرلیک اړین دی.",
-    "Message-is-required":"پیغام اړین دی.",
+    "Message-is-required": "پیغام اړین دی.",
+    "sortBy": "ترتیب ورکړئ د",
+
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

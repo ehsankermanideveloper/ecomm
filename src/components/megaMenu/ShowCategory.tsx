@@ -63,14 +63,14 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                 : null
     }
     return (
-        <div className="m-auto flex h-[calc(100vh-250px)] w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white">
+        <div className="m-auto flex h-fit pb-10 max-w-[90rem] w-full flex-row justify-between overflow-x-auto rounded-2xl bg-white">
             <KeyHandlerComponent
                 up={handlePrevious}
                 down={handleNext}
                 esc={onClose}
             />
             <div className="flex w-full flex-row justify-start">
-                <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 ps-4 pt-8">
+                {/* <ul className="flex h-full min-w-[23.5rem] flex-col gap-1.5 overflow-auto bg-primary-600 ps-4 pt-8">
                     <li className="text-base font-bold text-base-white">
                         {name}
                     </li>
@@ -92,11 +92,11 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                             </Link>
                         </li>
                     ))}
-                </ul>
+                </ul> */}
 
-                <ul className="flex w-full flex-col flex-wrap gap-4 ps-6 pt-8">
-                    {showCategorySelected?.children?.map((subCategory) => (
-                        <li key={subCategory?.id}>
+                <ul className="grid sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-y-10 w-full ps-6 pt-8">
+                    {children?.map((subCategory) => (
+                        <li key={subCategory?.id} className='col-span-1'>
                             <ShowSubCategory {...subCategory} />
                         </li>
                     ))}

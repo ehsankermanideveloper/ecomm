@@ -20,23 +20,6 @@ type PriceRangeWithCurrencyType = {
     fixed: Price | null
 }
 
-export type Product = {
-    title: string
-    productId: string
-    slug: string
-    instanceCount: string
-    colorOptions: string[]
-    gallery: {
-        url: string
-        fileId: string
-    }[]
-    review: {
-        avg: number
-        count: number
-    }
-    formattedPrice: PriceRangeWithCurrencyType
-}
-
 export interface ProductsListProps {
     title: string
     description: string
@@ -45,17 +28,25 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
-    const { query, clearPriceFilter, clearAllBrandFilter, clearAllFilters } =
-        useFilterQuery()
+    const {
+        query,
+        clearPriceFilter,
+        clearAllBrandFilter,
+        clearAllFilters,
+        filters: selectedFilters,
+    } = useFilterQuery()
+
+    const [sort, setSort] = useState('')
+
     const { setLoading } = useLoading()
-    const { filters: selectedFilters } = useFilterQuery()
+
     const { attributes, brands, price } = selectedFilters
 
     const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
         query,
         slug,
+        sort,
     })
-
 
     const [filters, setFilters] = useState<ResultPLP['filters'] | null>(null)
 
@@ -74,7 +65,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
             setFilters(data?.pages[0]?.result?.filters)
         }
     }, [data])
-
 
     return (
         <div className="grid w-full grid-cols-12 gap-6">
@@ -114,7 +104,11 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 >
                     <FilterSidebar brands={filters?.brands} />
                 </MobileFilterLayout>
-                <RowFilterSection />
+                <RowFilterSection
+                    currentSort={data?.pages?.[0]?.result?.sort?.current}
+                    onSelectSort={setSort}
+                    sortOptions={data?.pages?.[0].result?.sortOptions}
+                />
             </div>
 
             <FilterSidebar
@@ -127,6 +121,8 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 items={data?.pages}
                 description={description}
                 title={title}
+                productModel=""
+                productName=""
                 fetchNextPage={fetchNextPage}
             />
         </div>

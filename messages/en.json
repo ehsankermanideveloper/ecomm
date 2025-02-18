@@ -398,6 +398,7 @@
     "Title-is-required":"Title is required",
     "Message-is-required":"Message is required",
     "Report-This-item":"Report This Item",
+    "sortBy":"Sort By",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",

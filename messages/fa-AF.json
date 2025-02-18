@@ -392,6 +392,8 @@
     "profileManagement": "مدیریت پروفایل",
     "Title-is-required": "عنوان الزامی است.",
     "Message-is-required":"پیام الزامی است.",
+    "sortBy":"مرتب سازی بر اساس",
+
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",
