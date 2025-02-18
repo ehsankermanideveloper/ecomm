@@ -1,148 +1,144 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
-import Modal2 from '@/components/modals/modal2'
-import { Locale } from '@/i18n/routing'
-import { ArrowUp, HambergerMenu } from 'iconsax-react'
 import { useLocale } from 'next-intl'
-import termsData, { PolicyDataType } from './policyData'
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import policyData from './policyData'
 
 export default function Policy() {
-    const locale = useLocale() as Locale
-    const data = termsData[locale] as PolicyDataType
-
-    const items = Object?.keys(data)
-        ?.map((key) =>
-            key !== 'main'
-                ? {
-                      link: data[key]?.title
-                          ?.replaceAll(' ', '-')
-                          .toLowerCase(),
-                      title: data[key]?.title,
-                  }
-                : undefined
-        )
-        .filter((item) => item !== undefined) as {
-        title?: string
-        link?: string
-    }[]
+    const locale = useLocale() as keyof typeof policyData
+    const data = policyData[locale]
 
     return (
-        <div>
-            <HeaderMobile
-                title={data?.main?.terms as string}
-                className="lg:hidden"
-                component={
-                    <Modal2
-                        trigger={
-                            <button type="button">
-                                <HambergerMenu size="32" />
-                            </button>
-                        }
-                        component={<NavigationContent items={items} />}
-                        modalName=""
-                    />
-                }
-            />
+        <ContainerPrimary className="relative space-y-5 py-14">
+            <div className="markdown">
+                <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
+            </div>
 
-            <ContainerPrimary className="relative flex items-start py-14">
-                <div>
-                    <div className="mb-14">
-                        <h1 className="text-[2rem] font-medium text-primary-700">
-                            {data?.main?.title}
-                        </h1>
-                        <p className="font-medium text-grayscale-600">
-                            {data?.main?.description}
-                        </p>
-                    </div>
-                    <div className="flex max-w-3xl flex-col gap-10">
-                        {Object?.keys(data)?.map(
-                            (key) =>
-                                key !== 'main' && (
-                                    <Description
-                                        key={key}
-                                        id={data[key]?.title
-                                            ?.replaceAll(' ', '-')
-                                            .toLowerCase()}
-                                        title={data[key]?.title}
-                                        items={data[key]?.items}
-                                        footerDescription={data[key]?.footer}
-                                    />
-                                )
-                        )}
-                    </div>
-                </div>
+            <style>{`
+ol{
+display:flex;
+flex-direction:column;
+gap:1rem;
+padding-start:1rem;
+}
+tr{
+text-align-last:start;
+border-bottom:1px solid #ddd;
+}
+table{
+border:1px solid #ddd;
+}
+th,td{
+    padding-inline-end:3rem;
+    padding:0.5rem;
+border-inline-end: 1px solid #ddd;
+    }
 
-                <div className="top-14 mx-auto hidden lg:sticky lg:block">
-                    <NavigationContent items={items} />
-                </div>
-            </ContainerPrimary>
-        </div>
-    )
+.markdown {
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-type DescriptionProps = {
-    id?: string
-    title?: string
-    headerDescription?: string
-    items?: string[]
-    footerDescription?: string
+.markdown h1, .markdown h2, .markdown h3 {
+  font-weight: 700;
+  color: #222;
 }
 
-function Description({
-    id,
-    title,
-    headerDescription,
-    items,
-    footerDescription,
-}: DescriptionProps) {
-    return (
-        <div
-            className="flex max-w-[52rem] flex-col gap-2 text-base font-medium"
-            id={id}
-        >
-            {title && <h3 className="text-lg font-semibold">{title}</h3>}
-            {headerDescription && <p>{headerDescription}</p>}
-            <ul className="ms-8 list-outside list-disc">
-                {items?.map((item, index) => (
-                    <li key={`item-${index}`}>{item}</li>
-                ))}
-            </ul>
-            {footerDescription && <p>{footerDescription}</p>}
-        </div>
-    )
+.markdown h1 {
+  font-size: 2em;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
 }
 
-type NavigationContentType = {
-    items?: { title?: string; link?: string }[]
+.markdown h2 {
+  font-size: 1.75em;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
 }
-function NavigationContent({ items }: NavigationContentType) {
-    const locale = useLocale() as Locale
-    const data = termsData[locale] as PolicyDataType
-    return (
-        <div className="top-14 rounded-xl p-4 lg:w-[25rem] lg:bg-grayscale-50 lg:shadow-xl">
-            <p className="text-xl font-semibold text-primary-700">
-                {data?.main?.tableOfContent}
-            </p>
-            <ul className="my-2 ms-6 flex list-outside list-decimal flex-col gap-3">
-                {items?.map((item, index) => (
-                    <li key={`nav-content-${index}`}>
-                        <a
-                            href={`/${locale}/terms#${item.link}`}
-                            className="underline"
-                        >
-                            {item.title}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-            <hr />
-            <a
-                href={`/${locale}/terms#${items?.[0]?.link}`}
-                className="mt-2.5 flex items-center gap-2 font-bold text-grayscale-950"
-            >
-                {data?.main?.back} <ArrowUp size={16} />
-            </a>
-        </div>
+
+.markdown h3 {
+  font-size: 1.5em;
+}
+
+.markdown p {
+  margin-bottom: 15px;
+  font-size: 1.1em;
+}
+
+.markdown a {
+  color: #007acc;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.markdown a:hover {
+  color: #005faa;
+  text-decoration: underline;
+}
+
+.markdown code {
+  font-family: 'Courier New', monospace;
+  background: #f4f4f4;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.markdown pre {
+  background: #272822;
+  color: #f8f8f2;
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.markdown pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+.markdown blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 15px;
+  margin: 20px 0;
+  font-style: italic;
+  color: #666;
+}
+
+.markdown ul, .markdown ol {
+  margin-left: 20px;
+}
+
+.markdown ul {
+  list-style-type: disc;
+}
+
+.markdown ol {
+  list-style-type: decimal;
+}
+
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.markdown th, .markdown td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.markdown th {
+  background: #f4f4f4;
+  font-weight: bold;
+}
+            `}</style>
+        </ContainerPrimary>
     )
 }
