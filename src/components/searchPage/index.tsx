@@ -38,7 +38,7 @@ export default function Search() {
     }, [isLoading])
 
     const filters = data?.pages?.[0]?.result?.filters ?? null
-    const sortOptions=data?.pages?.[0]?.result?.sortOptions
+    const sortOptions = data?.pages?.[0]?.result?.sortOptions
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     // if (total === 0)
@@ -69,7 +69,7 @@ export default function Search() {
                     >
                         <FilterSidebar filters={filters} />
                     </MobileFilterLayout>
-                    <RowFilterSection sortOptions={sortOptions??[]} />
+                    <RowFilterSection sortOptions={sortOptions ?? []} />
                 </div>
 
                 <FilterSidebar

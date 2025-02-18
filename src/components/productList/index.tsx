@@ -121,8 +121,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 items={data?.pages}
                 description={description}
                 title={title}
-                productModel=""
-                productName=""
                 fetchNextPage={fetchNextPage}
             />
         </div>
