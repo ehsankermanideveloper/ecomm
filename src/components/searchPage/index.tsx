@@ -11,11 +11,13 @@ import useProductSearch from '@/queries/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import useLoading from '@/hooks/useLoading'
 import RowFilterSection from '../productList/filters/rowFilterSection'
+import { useSearchByURL } from '@/queries/search/useSearchByUrl'
 
 export default function Search() {
     const searchParams = useSearchParams()
     const { setLoading } = useLoading()
-    const searchKey = searchParams.get('q')
+    const q = searchParams.get('q')
+    const url = searchParams.get('url')
 
     const { query } = useFilterQuery()
 
@@ -24,14 +26,9 @@ export default function Search() {
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
 
-    const { data, refetch, fetchNextPage, isLoading, hasNextPage } =
-        useProductSearch(
-            `${searchKey ? `q=${searchKey}` : ''}${query ? `&${query}` : ''}`
-        )
+    const { data, fetchNextPage, isLoading, hasNextPage } = useProductSearch({q,query,url} )
 
-    useEffect(() => {
-        refetch()
-    }, [query])
+  
 
     useEffect(() => {
         setLoading(isLoading)
@@ -40,19 +37,6 @@ export default function Search() {
     const filters = data?.pages?.[0]?.result?.filters ?? null
     const sortOptions = data?.pages?.[0]?.result?.sortOptions
     const total = data?.pages[0]?.pagination?.total ?? 0
-
-    // if (total === 0)
-    //     return (
-    //         <div className="m-auto flex min-h-[70vh] flex-col items-center justify-center">
-    //             <img
-    //                 src="/images/dashboard/placeholder-order.svg"
-    //                 className="h-96 w-96"
-    //             />
-    //             <p className="text-3xl font-semibold text-black">
-    //                 Not found any product please change your search
-    //             </p>
-    //         </div>
-    //     )
 
     return (
         <ContainerPrimary className="relative flex flex-col gap-8">
@@ -81,7 +65,7 @@ export default function Search() {
                     className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                     items={data?.pages ?? []}
                     description={''}
-                    title={searchKey ?? ''}
+                    title={q ?? ''}
                     fetchNextPage={fetchNextPage}
                 />
             </div>

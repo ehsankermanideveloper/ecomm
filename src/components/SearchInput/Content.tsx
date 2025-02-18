@@ -2,8 +2,7 @@
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
-import { useParams, useSearchParams } from 'next/navigation'
-import { FormEvent, useEffect, useState, type FC } from 'react'
+import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 
 const Icon = () => (
@@ -39,35 +38,27 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const router = useRouter()
-    const searchParams = useSearchParams()
-    const params = useParams()
-    const q = searchParams.get('q')
+    const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations('header.search')
-    
+
     const [searchKey, setSearchKey] = useState<string>('')
+    const [searchInputText, setSearchInputText] = useState<string>('')
 
     useEffect(() => {
-        if (q) {
-            setSearchKey(q)
-            setOpenSuggestions(false)
-        } else {
-            setSearchKey('')
-        }
-    }, [params, q])
+        const searchTimeout = setTimeout(() => {
+            setSearchKey(searchInputText)
+        }, 500)
+        return () => clearTimeout(searchTimeout)
+    }, [searchInputText])
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
-
         if (searchKey) {
             // @ts-expect-error
             router.push(`/search?q=${searchKey}`)
             setOpenSuggestions(false)
         }
     }
-
-    useEffect(() => {
-       
-    }, [searchKey])
 
     return (
         <form
@@ -79,13 +70,11 @@ const Content: FC<ContentProps> = ({
         >
             <Icon />
             <input
+                ref={searchRef}
                 className="w-full bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder={t('placeholder')}
                 onFocus={() => setOpenSuggestions(true)}
-                value={searchKey}
-                onChange={(e) => {
-                    setSearchKey(e.currentTarget.value)
-                }}
+                onChange={(e) => setSearchInputText(e.target.value)}
             />
             {openSuggestions && (
                 <Suggestions

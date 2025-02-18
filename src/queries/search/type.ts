@@ -5,7 +5,13 @@ export type SearchAutocompleteResultType = {
     autoComplete: {
         keyword: string
     }[]
-    categories: []
+    categories: {
+        keyword: string
+        category: {
+            name: string
+            url: string
+        }
+    }[]
     trends: { keyword: string }[]
 }
 
