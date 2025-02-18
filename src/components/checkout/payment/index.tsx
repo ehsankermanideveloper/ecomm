@@ -110,7 +110,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
                 disabledButton={cart?.paymentMethodId === null}
                 url="#"
                 submit
-                className="mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
+                className="mx-auto lg:sticky lg:top-0"
             />
         </form>
     )

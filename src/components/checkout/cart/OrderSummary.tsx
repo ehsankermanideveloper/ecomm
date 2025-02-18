@@ -95,7 +95,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <>
             <div
                 className={cn(
-                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-3xl bg-[#F5F5F7] px-4 pb-4 pt-6 shadow-sm lg:bg-white',
+                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 shadow-sm lg:max-w-[26.875rem] lg:rounded-3xl lg:bg-white',
                     className
                 )}
             >

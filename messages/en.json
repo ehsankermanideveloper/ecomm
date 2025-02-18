@@ -94,8 +94,9 @@
             "ios": "Download for iOS"
         },
         "copyright": {
-            "title": "© 2024 Chaharsough. All Rights Reserved.",
-            "terms": "Privacy & Policy | Terms & Conditions"
+            "title": "© 2024 Chaharsouq. All Rights Reserved.",
+            "terms": "Terms & Conditions",
+            "policy": "Privacy & Policy"
         }
     },
     "productPage": {
@@ -173,9 +174,9 @@
     "specification": "Specification",
     "star": "star",
     "writeAReview": "Write a review",
-    "Please write a title for your review":"Please write a title for your review.",
-    "Please write the content for your review":"Please write the content for your review.",
-    "Please select rate":"Please select rate",
+    "Please write a title for your review": "Please write a title for your review.",
+    "Please write the content for your review": "Please write the content for your review.",
+    "Please select rate": "Please select rate",
     "outOf": "out of",
     "home-title": "Home page",
     "verifiedPurchase": "Verified Purchase",
@@ -386,7 +387,7 @@
     "Change-Address": "Change Address",
     "Edit-Address": "Edit Address",
     "New-Address": "New Address",
-    "CompleteYourAddressDetails":"Complete your address details.",
+    "CompleteYourAddressDetails": "Complete your address details.",
     "DeliveryInformation": "Delivery Information",
     "The-above-address-is-entered-based-on-your-selected-location": "The above address is entered based on your selected location",
     "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "Additional Information like House Number , Floor , Apartment Number etc",

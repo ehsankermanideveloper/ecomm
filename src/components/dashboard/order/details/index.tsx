@@ -303,7 +303,7 @@ export default function OrderDetails() {
                             }
                         />
                         <ShowFieldValue
-                            fieldTitle={`${t('tax')}(${result?.cart?.invoice?.varPercent}%)`}
+                            fieldTitle={`${t('tax')}(${result?.cart?.invoice?.vatPercent?.fixed?.value}%)`}
                             fieldValue={
                                 <ShowPrice
                                     price={{

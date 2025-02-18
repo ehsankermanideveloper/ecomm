@@ -21,7 +21,7 @@ export default function Cart() {
                 <CartPage className="w-full" />
                 <OrderSummary
                     url={link}
-                    className="relative mx-auto max-w-[26.875rem] lg:sticky lg:top-0"
+                    className="relative w-full lg:sticky lg:top-0 lg:mx-auto"
                 />
             </div>
         </ContainerPrimary>
