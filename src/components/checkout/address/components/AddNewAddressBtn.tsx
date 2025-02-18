@@ -1,4 +1,5 @@
 import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
+import CustomModal from '@/components/modals/CustomModal'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
@@ -14,7 +15,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({addToCart}) => {
     const { isDesktop } = useResponsive()
 
     return (
-        <Modal2
+        <CustomModal
             trigger={
                 <Button className="flex flex-row items-center justify-start gap-2 rounded-lg bg-primary-50 p-3 text-[#2B59C3]">
                     <LocationAdd size="1.25rem" />

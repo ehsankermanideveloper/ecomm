@@ -1,0 +1,139 @@
+'use client'
+import { Button } from '@/components/ui/button'
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog'
+import {
+    Drawer,
+    DrawerContent,
+    DrawerHeader,
+    DrawerTitle,
+    DrawerTrigger,
+} from '@/components/ui/drawer'
+import * as React from 'react'
+
+import { AuthModal } from '@/components/auth/AuthModal'
+import useDir from '@/hooks/useDir'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import { usePathname, useRouter } from '@/navigation'
+import { selectAuth } from '@/redux/auth/authSlice'
+import { useAppSelector } from '@/redux/store'
+import { Add, ArrowLeft } from 'iconsax-react'
+
+type Props = {
+    open?: boolean
+    onClose?: () => void
+    trigger: React.ReactNode
+    modalName: React.ReactNode
+    className?: string
+    closeBack?: boolean
+    component:
+        | React.ReactNode
+        | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
+    componentProps?: any
+    isAuth?: boolean
+}
+
+export default function CustomModal({
+    open: openComponent,
+    onClose,
+    component,
+    className,
+    modalName,
+    trigger,
+    componentProps,
+    isAuth,
+}: Props) {
+    const pathname = usePathname()
+    const router = useRouter()
+    const dir = useDir()
+    const [open, setOpen] = React.useState(false)
+    const authData = useAppSelector(selectAuth)
+    const user = authData?.user
+    const { isDesktop } = useResponsive()
+
+    const handleClose = () => {
+        setOpen(false)
+        if (onClose) onClose()
+    }
+
+    React.useEffect(() => {
+        if (openComponent) setOpen(openComponent)
+    }, [openComponent])
+
+    const ComponentWithClose =
+        typeof component === 'function' ? component : () => component
+
+    const handleDialog = (e: boolean) => {
+        setOpen(e)
+
+        if (e === false) handleClose()
+
+        if (!!open) router.push(pathname)
+    }
+
+    if (isDesktop) {
+        return (
+            <Dialog open={open} onOpenChange={handleDialog}>
+                <DialogTrigger asChild dir={dir}>
+                    {trigger}
+                </DialogTrigger>
+                <DialogContent
+                    dir={dir}
+                    className={cn(
+                        'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                        className
+                    )}
+                >
+                    <DialogHeader dir={dir}>
+                        <DialogTitle
+                            className="text-start text-2xl font-bold text-black"
+                            dir={dir}
+                        >
+                            {modalName}
+                        </DialogTitle>
+                    </DialogHeader>
+                    {isAuth && user === null ? (
+                        <AuthModal />
+                    ) : (
+                        <ComponentWithClose
+                            handleClose={handleClose}
+                            {...componentProps}
+                        />
+                    )}
+                </DialogContent>
+            </Dialog>
+        )
+    }
+
+    if (open)
+        return (
+            <div className="fixed bottom-4 left-0 right-0 top-0 z-[55]  w-full overflow-x-auto p-4 pb-10 bg-white">
+                <div className='flex flex-row justify-end '>
+
+                <Button variant="ghost" onClick={() => setOpen(false)}>
+                    <Add className="rotate-45" />
+                </Button>
+                </div>
+                {isAuth && user === null ? (
+                    <AuthModal />
+                ) : (
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
+                )}
+            </div>
+        )
+    else
+        return (
+            <Button variant={'ghost'} onClick={() => setOpen(!open)}>
+                {trigger}
+            </Button>
+        )
+}

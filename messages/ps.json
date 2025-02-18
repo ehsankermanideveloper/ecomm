@@ -357,7 +357,17 @@
     "address-not-register": "تاسو تر دې مهاله هیڅ پته ثبت کړې نه ده.",
     "country-require": "هیواد اړین دی",
     "city-require": "شهر اړین دی",
-
+    "address-search-placeholder": "جستجو ....",
+    "New-Address": "آدرس جدید",
+    "CompleteYourAddressDetails": "خپله د پته جزئیات بشپړ کړئ.",
+    "DeliveryInformation": "د تحویل معلومات",
+    "The-above-address-is-entered-based-on-your-selected-location": "پورته پته ستاسو د ټاکل شوي ځای پر بنسټ دننه شوې ده.",
+    "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "اضافي معلومات لکه د کور شمېره، پوړ، د اپارتمان شمېره او نور",
+    "EnterAdditional": "اضافي معلومات دننه کړئ.",
+    "Edit-Address": "پته ایډیټ کړئ",
+    "profileManagement": "د پروفایل مدیریت",
+    "Title-is-required": "سرلیک اړین دی.",
+    "Message-is-required":"پیغام اړین دی.",
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

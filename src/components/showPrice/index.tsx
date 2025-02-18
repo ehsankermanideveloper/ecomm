@@ -1,13 +1,18 @@
+'use client'
 import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
 import Loading from '../loading/Loading'
+import { useTranslations } from 'next-intl'
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
 }
 
 export default function ShowPrice(props: ShowPriceType) {
-    const { price, className }=props
+    const { price, className } = props
+    const t = useTranslations()
+
+    // const text=t('from')
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
             <div
@@ -16,22 +21,17 @@ export default function ShowPrice(props: ShowPriceType) {
                     className
                 )}
             >
-                <span  {...props} >{price?.fixed?.value}</span>
-                <span >{price?.fixed?.currency?.symbol}</span>
+                <span {...props}>{price?.fixed?.value}</span>
+                <span>{price?.fixed?.currency?.symbol}</span>
             </div>
         )
 
     if (price?.min && price?.max)
         return (
-            <div
-                className={cn(
-                    'text-lg font-bold text-black lg:text-2xl',
-                    className
-                )}
-            >
-                From {price?.min?.currency?.symbol}
-                {price?.min?.value} - {price?.max?.currency?.symbol}
-                {price?.max?.value}
+            <div className={cn('text-lg font-bold text-black', className)}>
+                {` ${price?.min?.currency?.symbol}
+                ${price?.min?.value} - ${price?.max?.currency?.symbol}
+                ${price?.max?.value}`}
             </div>
         )
     return (

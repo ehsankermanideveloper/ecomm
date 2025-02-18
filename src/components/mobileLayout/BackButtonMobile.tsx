@@ -1,7 +1,7 @@
-import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { ArrowLeft } from 'iconsax-react'
 import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import type { FC } from 'react'
 
 interface BackButtonMobileProps {
@@ -11,10 +11,11 @@ interface BackButtonMobileProps {
 
 const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
     const router = useRouter()
+    const { locale } = useParams()
     if (url)
         return (
             <Link
-                href={url}
+                href={`/${locale}/${url}`}
                 className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
             >
                 <ArrowLeft

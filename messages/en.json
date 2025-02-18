@@ -20,7 +20,7 @@
             "all": "All Categories"
         },
         "search": {
-            "placeholder": "Search Any things at Chaharsouq online Store",
+            "placeholder": "Search Any things at Chaharsough online Store",
             "trending": "Trending Search",
             "recent": "Recent searches",
             "remove": "Remove"
@@ -31,14 +31,14 @@
         "title": "Something went wrong!"
     },
     "LocaleLayout": {
-        "title": "Ecomm Website"
+        "title": "Chaharsouq Website"
     },
     "LocaleSwitcher": {
         "label": "Change language",
         "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
     },
     "Manifest": {
-        "name": "Ecomm Website"
+        "name": "Chaharsouq Website"
     },
     "Navigation": {
         "home": "Home",
@@ -54,13 +54,13 @@
     },
     "welcome": {
         "title": "Welcome to",
-        "description": "You are a member of Chaharsouq and millions of different products are available to you"
+        "description": "You are a member of Chaharsough and millions of different products are available to you"
     },
     "footer": {
         "gettingUs": {
             "title": "Get to know us",
             "items": [
-                { "name": "About Chaharsouq", "link": "/about-us" },
+                { "name": "About Chaharsough", "link": "/about-us" },
                 { "name": "Contact us", "link": "/contact-us" },
                 {
                     "name": "Seller Center",
@@ -89,7 +89,7 @@
             ]
         },
         "download": {
-            "title": "Download Chaharsouq Applications",
+            "title": "Download Chaharsough Applications",
             "android": "Download for Android",
             "ios": "Download for iOS"
         },
@@ -104,7 +104,7 @@
         "90-day": "Free 90-Day Return",
         "purchased": "Price when purchased Online !",
         "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
-        "seller-deliver": "Send Chaharsouq",
+        "seller-deliver": "Send Chaharsough",
         "seller-send": "Send seller",
         "seller-list-title": "Sellers of this product",
         "about-item": "About This item",
@@ -379,7 +379,7 @@
     "address-delete": "Delete Address",
     "accept-sure": "Sure you want to accept ?",
     "accept-want": "Are you sure you want to accept this?",
-    "address-search-placeholder": "Search Any things at Chaharsouq online Store ",
+    "address-search-placeholder": "Search...",
     "cancel": "Cancel",
     "message": "Message",
     "call": "Call",
@@ -395,6 +395,10 @@
     "EnterAdditional": "Enter Additional",
     "ThisFieldIsRequired": "This Field Is Required",
     "New reviews yet on this product !": "New reviews yet on this product !",
+    "profileManagement": "Profile Management",
+    "Title-is-required": "Title is required",
+    "Message-is-required": "Message is required",
+    "Report-This-item": "Report This Item",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",
