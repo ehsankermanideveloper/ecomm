@@ -43,8 +43,8 @@ const Products: FC<ProductsProps> = ({
         <div className={cn('flex w-full flex-col gap-6', className)}>
             <div className="flex w-full flex-row items-start justify-between">
                 <ProductListTitle
-                    productModel={'productModel'}
-                    productName={'productName'}
+                    productModel={''}
+                    productName={''}
                     description={description}
                     title={title}
                     productCount={productCount}

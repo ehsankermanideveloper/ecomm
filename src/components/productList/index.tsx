@@ -105,11 +105,18 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                     <FilterSidebar brands={filters?.brands} />
                 </MobileFilterLayout>
                 <RowFilterSection
+                    className="hidden lg:flex my-5"
                     currentSort={data?.pages?.[0]?.result?.sort?.current}
                     onSelectSort={setSort}
                     sortOptions={data?.pages?.[0].result?.sortOptions}
                 />
             </div>
+            <RowFilterSection
+                className="col-span-12 flex w-full lg:hidden"
+                currentSort={data?.pages?.[0]?.result?.sort?.current}
+                onSelectSort={setSort}
+                sortOptions={data?.pages?.[0].result?.sortOptions}
+            />
 
             <FilterSidebar
                 className="col-span-3 hidden lg:flex"

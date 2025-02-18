@@ -3,6 +3,7 @@ import SortBy from '../../SortBy'
 // import Filters from './Filters'
 import { cn } from '@/lib/utils'
 import { SortOptionItem } from '@/queries/productList/getProductList'
+import Filters from '..'
 
 interface indexProps {
     className?: string
@@ -21,14 +22,8 @@ const RowFilterSection: FC<indexProps> = ({
 }) => {
     return (
         <div
-            className={cn(
-                'my-2 flex w-full flex-row justify-between',
-                className
-            )}
+            className={cn('flex w-full flex-row justify-start', className)}
         >
-            {children}
-            {/* <Filters /> */}
-            <div />
             <SortBy
                 value={currentSort}
                 sortOptions={sortOptions}
