@@ -122,7 +122,7 @@ type Invoice = {
     total: FormattedPrice
     subTotal: FormattedPrice
     discount: FormattedPrice
-    varPercent: FormattedPrice
+    vatPercent: FormattedPrice
     vat: FormattedPrice
     shipmentAndHandling: FormattedPrice
     cartId: string

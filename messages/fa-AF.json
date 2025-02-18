@@ -94,8 +94,9 @@
             "ios": "دانلود برای اپل"
         },
         "copyright": {
-            "title": "© 2024 Chaharsough. تمامی حقوق محفوظ است.",
-            "terms": "حریم خصوصی و سیاست | شرایط و ضوابط"
+            "title": "© 2024 Chaharsouq. تمامی حقوق محفوظ است.",
+            "terms": "شرایط و ضوابط",
+            "policy": "حریم خصوصی و سیاست"
         }
     },
     "productPage": {
@@ -391,7 +392,7 @@
     "New reviews yet on this product !": "هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
     "profileManagement": "مدیریت پروفایل",
     "Title-is-required": "عنوان الزامی است.",
-    "Message-is-required":"پیام الزامی است.",
+    "Message-is-required": "پیام الزامی است.",
     "banners": {
         "1": {
             "image": "/images/banners-fa/1.png",

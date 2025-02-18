@@ -11,13 +11,23 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
         <div className="bg-[#D9D9D9]">
             <ContainerPrimary className="flex flex-row items-center justify-between py-6 text-sm">
                 <span>{copyright('title')}</span>
-                <Link
-                    // @ts-expect-error
-                    href={`/terms`}
-                    className="hover:underline"
-                >
-                    {copyright('terms')}
-                </Link>
+                <div className="flex items-center gap-1">
+                    <Link
+                        // @ts-expect-error
+                        href={`/terms`}
+                        className="hover:underline"
+                    >
+                        {copyright('terms')}
+                    </Link>
+                    |
+                    <Link
+                        // @ts-expect-error
+                        href={`/policy`}
+                        className="hover:underline"
+                    >
+                        {copyright('policy')}
+                    </Link>
+                </div>
             </ContainerPrimary>
         </div>
     )
