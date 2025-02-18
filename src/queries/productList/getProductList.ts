@@ -78,6 +78,10 @@ export type PriceRangeType = {
     min: FilterPrice
 }
 
+export type SortOptionItem = {
+    id: number
+    name: string
+}
 export type ResultPLP = {
     category: CategoryType
     filters: {
@@ -87,7 +91,7 @@ export type ResultPLP = {
     }
     products: ProductPLP[]
     sort: {}
-    sortOptions: { id: number }[]
+    sortOptions: SortOptionItem[]
 }
 
 export const useGetProductList = ({

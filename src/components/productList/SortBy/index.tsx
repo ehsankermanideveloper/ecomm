@@ -7,11 +7,14 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/SelectInput'
+import { SortOptionItem } from '@/queries/productList/getProductList'
 import type { FC } from 'react'
 
-interface SortByProps {}
+interface SortByProps {
+    sortOptions: SortOptionItem[]
+}
 
-const SortBy: FC<SortByProps> = ({}) => {
+const SortBy: FC<SortByProps> = ({ sortOptions }) => {
     return (
         <div className="flex min-w-[16.875rem] flex-row items-center justify-start gap-4">
             <span className="text-base font-medium text-[#000]">Sort by:</span>
@@ -22,12 +25,11 @@ const SortBy: FC<SortByProps> = ({}) => {
                 <SelectContent>
                     <SelectGroup>
                         <SelectLabel>select</SelectLabel>
-                        <SelectItem value="Beast-Seller">
-                            Best Seller
-                        </SelectItem>
-                        <SelectItem value="Best March">Best March</SelectItem>
-                        <SelectItem value="Price Low">Price Low</SelectItem>
-                        <SelectItem value="Price High">Price High</SelectItem>
+                        {sortOptions?.map((item) => (
+                            <SelectItem value={String(item?.id)}>
+                                {item?.name}
+                            </SelectItem>
+                        ))}
                     </SelectGroup>
                 </SelectContent>
             </Select>

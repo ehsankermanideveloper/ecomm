@@ -12,6 +12,7 @@ import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import Products from './products'
 import { Price } from '@/queries/types'
+import RowFilterSection from './filters/rowFilterSection'
 
 type PriceRangeWithCurrencyType = {
     max: Price | null
@@ -113,7 +114,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 >
                     <FilterSidebar brands={filters?.brands} />
                 </MobileFilterLayout>
-                {/* <RowFilterSection /> */}
+                <RowFilterSection />
             </div>
 
             <FilterSidebar

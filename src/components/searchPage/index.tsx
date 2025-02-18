@@ -10,6 +10,7 @@ import Products from '@/components/productList/products'
 import useProductSearch from '@/queries/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import useLoading from '@/hooks/useLoading'
+import RowFilterSection from '../productList/filters/rowFilterSection'
 
 export default function Search() {
     const searchParams = useSearchParams()
@@ -36,7 +37,8 @@ export default function Search() {
         setLoading(isLoading)
     }, [isLoading])
 
-    const filters = data?.pages[0]?.result?.filters ?? null
+    const filters = data?.pages?.[0]?.result?.filters ?? null
+    const sortOptions=data?.pages?.[0]?.result?.sortOptions
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     // if (total === 0)
@@ -67,7 +69,7 @@ export default function Search() {
                     >
                         <FilterSidebar filters={filters} />
                     </MobileFilterLayout>
-                    {/* <RowFilterSection /> */}
+                    <RowFilterSection sortOptions={sortOptions??[]} />
                 </div>
 
                 <FilterSidebar
