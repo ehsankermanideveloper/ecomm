@@ -1,9 +1,11 @@
 'use client'
+import SearchFiledLocal from '@/components/form/SearchFiledLocal'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { AttributesType } from '@/queries/productList/getProductList'
-import type { FC } from 'react'
+import { useTranslations } from 'next-intl'
+import { useState, type FC } from 'react'
 interface CheckboxProps {
     value?: boolean
     data: AttributesType
@@ -13,6 +15,8 @@ interface CheckboxProps {
 }
 
 const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
+    const t = useTranslations()
+    const [filter, setFilter] = useState<string>('')
     const { addAttributeFilter, clearAttributeFilter, isSelectedAttribute } =
         useFilterQuery()
     const handleOnChange = ({
@@ -25,33 +29,53 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
         if (status) addAttributeFilter({ f: fieldName, v: value })
         else clearAttributeFilter({ f: fieldName, v: value })
     }
+    const options = data.options.filter((item) => item.name.includes(filter))
+
     return (
-        <ul className={cn('flex flex-col gap-6', className)}>
-            {data.options.map((option) => (
-                <li
-                    key={option?.id}
-                    className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]"
-                >
-                    <span className="flex flex-row items-center justify-start gap-2">
-                        <CheckboxInput
-                            checked={isSelectedAttribute({
-                                f: fieldName,
-                                v: option.value,
-                            })}
-                            className=""
-                            onCheckedChange={(e) =>
-                                handleOnChange({
-                                    status: e ? true : false,
-                                    value: option.value,
-                                })
-                            }
-                        />
-                        {option.name}
+        <div className="flex w-full flex-col justify-start gap-2">
+            {options?.length > 6 && (
+                <SearchFiledLocal
+                    onChange={setFilter}
+                    className="h-8"
+                    placeholder={`${t('search')} ${data?.name}`}
+                />
+            )}
+            <ul
+                className={cn(
+                    'flex max-h-40 w-full flex-col gap-6 overflow-x-auto',
+                    className
+                )}
+            >
+                {options.map((option) => (
+                    <li
+                        key={option?.id}
+                        className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]"
+                    >
+                        <span className="flex flex-row items-center justify-start gap-2">
+                            <CheckboxInput
+                                checked={isSelectedAttribute({
+                                    f: fieldName,
+                                    v: option.value,
+                                })}
+                                className=""
+                                onCheckedChange={(e) =>
+                                    handleOnChange({
+                                        status: e ? true : false,
+                                        value: option.value,
+                                    })
+                                }
+                            />
+                            {option.name}
+                        </span>
+                    </li>
+                ))}
+                {options?.length === 0 && (
+                    <span className="min-h-20 text-gray-400">
+                        {t('No-item-found')}
                     </span>
-                    {/* <span>120</span> */}
-                </li>
-            ))}
-        </ul>
+                )}
+            </ul>
+        </div>
     )
 }
 export default Checkbox
