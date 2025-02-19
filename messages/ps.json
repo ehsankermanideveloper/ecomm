@@ -144,10 +144,11 @@
         "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
         "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
     },
+    "search": "جستجو",
 
     "total": "مجموع",
     "categories": "کتگورۍ",
-     "in-category": "په کټګورۍ کې",
+    "in-category": "په کټګورۍ کې",
     "checkout": "چیک آوټ",
     "from": "څخه",
     "now": "اوس",

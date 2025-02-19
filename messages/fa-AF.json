@@ -144,6 +144,8 @@
         "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
         "delivery-time": "ساعت {timeStart} تا {timeEnd}"
     },
+    "search": "جستجو",
+
     "total": "جمع",
     "categories": "دسته‌بندی‌ها",
     "in-category": "در دسته",
@@ -394,8 +396,8 @@
     "New reviews yet on this product !": "هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
     "profileManagement": "مدیریت پروفایل",
     "Title-is-required": "عنوان الزامی است.",
-    "Message-is-required":"پیام الزامی است.",
-    "sortBy":"مرتب سازی بر اساس",
+    "Message-is-required": "پیام الزامی است.",
+    "sortBy": "مرتب سازی بر اساس",
 
     "banners": {
         "1": {

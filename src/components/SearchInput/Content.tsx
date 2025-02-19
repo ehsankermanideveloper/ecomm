@@ -1,9 +1,10 @@
 'use client'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+
 import { useTranslations } from 'next-intl'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
+import { useParams, useRouter } from 'next/navigation'
 
 const Icon = () => (
     <svg
@@ -27,6 +28,7 @@ interface ContentProps {
     setOpenSuggestions?: (event: boolean) => void
     setSelectRecentSearch: (value: string) => void
     setSelectTrendingSearch: (value: string) => void
+    handelRedirectToUrl?: (url: string) => void
     className?: string
 }
 
@@ -35,9 +37,11 @@ const Content: FC<ContentProps> = ({
     setOpenSuggestions = () => {},
     setSelectTrendingSearch,
     setSelectRecentSearch,
+    handelRedirectToUrl = () => {},
     className,
 }) => {
-    const router = useRouter()
+    const { locale } = useParams()
+    const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations('header.search')
 
@@ -54,8 +58,7 @@ const Content: FC<ContentProps> = ({
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
         if (searchKey) {
-            // @ts-expect-error
-            router.push(`/search?q=${searchKey}`)
+            push(`/${locale}/search?q=${searchKey}`)
             setOpenSuggestions(false)
         }
     }
@@ -82,6 +85,7 @@ const Content: FC<ContentProps> = ({
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
                     searchKey={searchKey}
+                    handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}
         </form>
