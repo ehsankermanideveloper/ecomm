@@ -1,19 +1,20 @@
 'use client'
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, EffectFade } from 'swiper/modules'
 import ContainerPrimary from '@/components/containers/primary'
+import { EffectFade, Navigation, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 import 'swiper/css/effect-fade'
 import data from './data'
-// import Slide from './slide'
-import CarouselPagination from '../../carousels/carousel/Pagination'
-import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
+import bannerData from '@/components/banners/banner/bannerData'
+import { Locale } from '@/i18n/routing'
 import { Link } from '@/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale } from 'next-intl'
+import CarouselNavigationButton from '../../carousels/carousel/NavigationButton'
+import CarouselPagination from '../../carousels/carousel/Pagination'
 
 export default function SliderLanding() {
-    const banner = useTranslations('banners')
+    const locale = useLocale() as Locale
+    const banner = bannerData[locale]
     return (
         <ContainerPrimary className="relative mt-5">
             <Swiper
@@ -31,13 +32,12 @@ export default function SliderLanding() {
             >
                 {data?.map((item, index) => (
                     <SwiperSlide key={`landing-slider-${index}`}>
-                        {/* <Slide {...item} /> */}
                         <Link
                             // @ts-expect-error
                             href={item?.url}
                         >
                             <img
-                                src={banner('1.image')}
+                                src={banner?.[1]?.image}
                                 className="w-full"
                                 alt=""
                             />

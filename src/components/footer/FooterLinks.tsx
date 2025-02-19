@@ -9,10 +9,16 @@ import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import { Android, Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { Locale } from '@/i18n/routing'
+import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 
 interface FooterLinksProps {}
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
+    const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
+    const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+    const androidLink = process.env.NEXT_PUBLIC_LINK_ANDROID
+    const iosLink = process.env.NEXT_PUBLIC_LINK_IOS
+
     const locale = useLocale() as Locale
     const useful = useTranslations('footer.useful')
     const socialNetworks = useTranslations('footer.socialNetworks')
@@ -42,12 +48,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                         index: number
                                     ) => (
                                         <li key={`useful-item-${index}`}>
-                                            <Link
-                                                // @ts-expect-error
-                                                href={item.link}
-                                            >
+                                            <a href={`/${locale}${item?.link}`}>
                                                 {item.name}
-                                            </Link>
+                                            </a>
                                         </li>
                                     )
                                 )}
@@ -106,32 +109,36 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             <li className="flex items-center gap-2">
                                 <Call variant="Bold" size={18} />
                                 <a
-                                    href="tel:+93701234567"
+                                    href={`tel:${supportPhone}`}
                                     rel="noopener noreferrer"
                                     dir="ltr"
                                 >
-                                    (+93) 70 123 4567
+                                    {formatAfghanPhoneNumber(
+                                        supportPhone as string
+                                    )}
                                 </a>
                             </li>
                             <li className="flex items-center gap-2">
                                 <Whatsapp variant="Bold" size={18} />
                                 <a
-                                    href="https://wa.me/+93701234567"
+                                    href={`https://wa.me/${supportPhone}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label="Chat on WhatsApp"
                                     dir="ltr"
                                 >
-                                    (+93) 70 123 4567
+                                    {formatAfghanPhoneNumber(
+                                        supportPhone as string
+                                    )}
                                 </a>
                             </li>
                             <li className="flex items-center gap-2">
                                 <Sms variant="Bold" size={18} />
                                 <a
-                                    href="mailto:4sough@support.com"
+                                    href={`mailto:${supportEmail}`}
                                     rel="noopener noreferrer"
                                 >
-                                    4sough@support.com
+                                    {supportEmail}
                                 </a>
                             </li>
                             <li className="flex items-center gap-2">
@@ -144,7 +151,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     <div className="flex flex-col items-start justify-start gap-4">
                         <TitleList title={download('title')} />
                         <div className="grid grid-cols-1 gap-2">
-                            <a href="">
+                            <a href={androidLink}>
                                 <Button
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
@@ -154,7 +161,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 </Button>
                             </a>
                             <a
-                                href=""
+                                href={iosLink}
                                 className="pointer-events-none select-none opacity-50"
                             >
                                 <Button

@@ -2,28 +2,7 @@
 import ProductPageMobile from '@/components/product/pages/mobile'
 import React, { Suspense } from 'react'
 
-const apiBase = process.env.NEXT_PUBLIC_API_URL
-
-type DataResultType = {
-    productId: string
-    categoryId: string
-    brandId: string
-    storeId: string
-    title: string
-    name: string
-    slug: string
-    uniqueSlug: string
-    amount: number
-    price: number
-    priceUpdatedAt: string
-    keywords: string
-    instanceKey: string
-    sku: string
-    description: { html: string }
-    status: number
-    salesCount: number
-    currencyId: string
-}
+// const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 // export async function generateStaticParams() {
 //     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
@@ -38,15 +17,13 @@ export default function Product() {
         () => import('@/components/product/pages/desktop')
     )
     return (
-        <>
+        <Suspense>
             <div className="hidden lg:block">
-                <Suspense>
-                    <ProductPage />
-                </Suspense>
+                <ProductPage />
             </div>
             <div className="lg:hidden">
                 <ProductPageMobile />
             </div>
-        </>
+        </Suspense>
     )
 }

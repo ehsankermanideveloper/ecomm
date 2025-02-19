@@ -45,7 +45,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
         createTicket.mutate({
             fileIds: fileIds?.map((file) => file?.id),
             message: data?.message,
-            refId: refId ?? '',
+            refId,
             refType: refType ?? TicketTypeEnum.OTHER,
             title: data?.title,
         })
