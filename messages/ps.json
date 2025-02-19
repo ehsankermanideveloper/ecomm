@@ -57,44 +57,64 @@
         "description": "تاسو د چهارسوق غړی یاست او تاسو ته د بېلابېلو محصولاتو لاسرسی شته"
     },
     "footer": {
-        "gettingUs": {
-            "title": "زموږ سره آشنا شئ",
+        "useful": {
+            "title": "ګټور لینکونه",
             "items": [
-                { "name": "د چهارسوق په اړه", "link": "/about-us" },
-                { "name": "موږ سره اړیکه ونیسئ", "link": "/contact-us" },
+                { "name": "د محرمیت تګلاره", "link": "/policy#privacy" },
+                { "name": "د تحویل تګلاره", "link": "/policy#delivery" },
+                { "name": "د بیرته ستنولو تګلاره", "link": "/policy#return" },
                 {
-                    "name": "سریر مرکز",
+                    "name": "د لغو کولو تګلاره",
+                    "link": "/policy#Cancellation"
+                },
+                { "name": "پرله پسې پوښتنې", "link": "/faq" }
+            ]
+        },
+        "account": {
+            "title": "حساب",
+            "items": [
+                { "name": "ستاسو حساب", "link": "/dashboard/profile" },
+                {
+                    "name": "ستاسو فرمایشونه",
+                    "link": "/dashboard/order/current"
+                },
+                {
+                    "name": "بیرته ستنیدنه او بدلون",
+                    "link": "/dashboard/order"
+                }
+            ]
+        },
+        "company": {
+            "title": "شرکت",
+            "items": [
+                { "name": "زموږ په اړه", "link": "/about-us" },
+                { "name": "موږ سره اړیکه", "link": "/contact-us" },
+                { "name": "لارښود او ملاتړ", "link": "/tutorial" },
+                {
+                    "name": "د پلورونکو مرکز",
                     "link": "https://ecomm-dev-seller.liara.run"
                 }
             ]
         },
         "socialNetworks": {
-            "title": "ټولنیزې شبکې",
+            "title": "مرسته ته اړتیا ده",
             "items": [
-                { "name": "واتساپ", "link": "https://wa.me/989155706221" },
-                { "name": "ټویټر", "link": "https://x.com/bsla_tech/" },
+                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
+                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
                 {
-                    "name": "لینکډ ان",
+                    "name": "Linkedin",
                     "link": "https://www.linkedin.com/company/bsla-technologies"
                 },
-                { "name": "ټیلیګرام", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "helpUs": {
-            "title": "موږ تاسو سره مرسته کوو",
-            "items": [
-                { "name": "ستاسو حساب", "link": "/dashboard/profile" },
-                { "name": "ستاسو امرونه", "link": "/dashboard/order/current" },
-                { "name": "کمک", "link": "/faq" }
+                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
             ]
         },
         "download": {
-            "title": "چهارسوق ایپلیکیشنونه ډاونلوډ کړئ",
+            "title": "ایپلیکیشنونه ډاونلوډ کړئ",
             "android": "د Android لپاره ډاونلوډ کړئ",
             "ios": "د iOS لپاره ډاونلوډ کړئ"
         },
         "copyright": {
-            "title": "© 2024 چهارسوق. ټول حقوق محفوظ دي.",
+            "title": "کاپي‌رايټ © ۲۰۲۵ ۴سوق. ټول حقوق محفوظ دي.",
             "terms": "شرایط او ضوابط",
             "policy": "پرایویسی او پالیسۍ"
         }

@@ -34,8 +34,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const queryClient = useQueryClient()
     const t = useTranslations()
 
-    const helpUs = useTranslations('footer.helpUs')
-    const gettingUs = useTranslations('footer.gettingUs')
+    const account = useTranslations('footer.account')
+    const company = useTranslations('footer.company')
 
     const handleLogout = async () => {
         await dispatch(logout())
@@ -121,8 +121,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             <HeaderInfo />
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>{gettingUs('title')}</MenuTitleLayout>
-                    {gettingUs
+                    <MenuTitleLayout>{company('title')}</MenuTitleLayout>
+                    {company
                         .raw('items')
                         ?.map((item: { name: string; link: string }) => (
                             <li key={item.name}>
@@ -140,8 +140,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             </li>
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>{helpUs('title')}</MenuTitleLayout>
-                    {helpUs
+                    <MenuTitleLayout>{account('title')}</MenuTitleLayout>
+                    {account
                         .raw('items')
                         ?.map((item: { name: string; link: string }) => (
                             <li key={item.name}>
@@ -160,9 +160,11 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             <li>
                 <MenuSectionLayout>
                     <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
-                    <div className='flex flex-row justify-between items-center me-5'>
-
-                    <span className="text-grayscale-800 text-xl font-medium">{t('language')}</span> <SelectLanguage />
+                    <div className="me-5 flex flex-row items-center justify-between">
+                        <span className="text-xl font-medium text-grayscale-800">
+                            {t('language')}
+                        </span>{' '}
+                        <SelectLanguage />
                     </div>
                 </MenuSectionLayout>
             </li>
