@@ -65,7 +65,7 @@
                 { "name": "پالیسی بازگشت", "link": "/policy#return" },
                 {
                     "name": "پالیسی لغو سفارش",
-                    "link": "/policy#Cancellation"
+                    "link": "/policy#cancellation"
                 },
                 { "name": "سوالات متداول", "link": "/faq" }
             ]
