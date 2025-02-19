@@ -13,6 +13,8 @@ import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import Products from './products'
 import { Price } from '@/queries/types'
 import RowFilterSection from './filters/rowFilterSection'
+import SkeletonProductList from './SkeletonProductList'
+import { SkeletonCard } from '../loading/skeleton'
 
 type PriceRangeWithCurrencyType = {
     max: Price | null
@@ -38,8 +40,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const [sort, setSort] = useState('')
 
-    const { setLoading } = useLoading()
-
     const { attributes, brands, price } = selectedFilters
 
     const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
@@ -53,10 +53,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     useEffect(() => {
         refetch()
     }, [query])
-
-    useEffect(() => {
-        setLoading(isLoading)
-    }, [isLoading])
 
     const total = data?.pages[0]?.pagination?.total ?? 0
 
@@ -104,8 +100,9 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 >
                     <FilterSidebar brands={filters?.brands} />
                 </MobileFilterLayout>
+
                 <RowFilterSection
-                    className="hidden lg:flex my-5"
+                    className="my-5 hidden lg:flex"
                     currentSort={data?.pages?.[0]?.result?.sort?.current}
                     onSelectSort={setSort}
                     sortOptions={data?.pages?.[0].result?.sortOptions}
@@ -117,19 +114,27 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                 onSelectSort={setSort}
                 sortOptions={data?.pages?.[0].result?.sortOptions}
             />
+            {isLoading ? (
+                <SkeletonCard className="col-span-3 my-0 h-96" />
+            ) : (
+                <FilterSidebar
+                    className="col-span-3 hidden lg:flex"
+                    filters={filters}
+                />
+            )}
 
-            <FilterSidebar
-                className="col-span-3 hidden lg:flex"
-                filters={filters}
-            />
-            <Products
-                productCount={total}
-                className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                items={data?.pages}
-                description={description}
-                title={title}
-                fetchNextPage={fetchNextPage}
-            />
+            {isLoading ? (
+                <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+            ) : (
+                <Products
+                    productCount={total}
+                    className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                    items={data?.pages}
+                    description={description}
+                    title={title}
+                    fetchNextPage={fetchNextPage}
+                />
+            )}
         </div>
     )
 }
