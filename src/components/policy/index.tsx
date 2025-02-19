@@ -4,7 +4,6 @@ import { useLocale } from 'next-intl'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import HeaderMobile from '../mobileLayout/headerMobile'
-import './policy.css'
 import policyData from './policyData'
 
 export default function Policy() {

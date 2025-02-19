@@ -249,3 +249,6 @@ table tr:nth-child(even) {
 .ql-container.ql-snow {
     border: none !important;
 }
+a[href^='tel:*'] {
+    direction: ltr;
+}

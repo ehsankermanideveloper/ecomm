@@ -14,6 +14,10 @@ import ContainerPrimary from '../containers/primary'
 import Image from '../image'
 import HeaderMobile from '../mobileLayout/headerMobile'
 import useAboutUs from '@/queries/about-us/useAboutUs'
+import Markdown from 'react-markdown'
+import aboutUsData from './aboutUsData'
+import remarkGfm from 'remark-gfm'
+import { useLocale } from 'next-intl'
 
 const dataCardOffer = [
     {
@@ -81,10 +85,17 @@ const dataSlide = [
 ]
 export default function AboutUs() {
     const data = useAboutUs()
+    const locale = useLocale() as keyof typeof aboutUsData
+
+    const headerTitle = {
+        en: 'About Us',
+        'fa-AF': 'درباره ما',
+        ps: 'زموږ په اړه',
+    }
     return (
         <>
-            <HeaderMobile title="About Us" className="lg:hidden" />
-            <ContainerPrimary className="flex flex-col gap-16 py-20">
+            <HeaderMobile title={headerTitle[locale]} className="lg:hidden" />
+            <ContainerPrimary className="flex hidden flex-col gap-16 py-20">
                 <div className="flex flex-col items-center gap-5">
                     <h2 className="text-5xl font-bold text-primary-600">
                         {data?.title}
@@ -189,7 +200,7 @@ export default function AboutUs() {
                 </div>
             </ContainerPrimary>
 
-            <div className="mb-20 flex bg-[#EEEAFC] py-16 lg:gap-10 2xl:gap-20">
+            <div className="mb-20 flex hidden bg-[#EEEAFC] py-16 lg:gap-10 2xl:gap-20">
                 {/* <div className="hidden h-[28rem] w-[33rem] flex-1 bg-gray-50/50 lg:flex"></div> */}
                 <Image
                     src={'/images/about-us.png'}
@@ -262,6 +273,14 @@ export default function AboutUs() {
                     </div>
                 </div>
             </div>
+
+            <ContainerPrimary className="relative space-y-5 lg:py-14">
+                <div className="markdown rounded-lg lg:p-7 lg:shadow-xl">
+                    <Markdown remarkPlugins={[remarkGfm]}>
+                        {aboutUsData[locale]}
+                    </Markdown>
+                </div>
+            </ContainerPrimary>
         </>
     )
 }

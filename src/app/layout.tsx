@@ -4,10 +4,10 @@ import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import { cn } from '@/lib/utils'
 import { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
-import Script from 'next/script'
 import { ReactNode } from 'react'
 import { DM_Sans, Vazirmatn, Yekan } from './fonts'
 import './styles.css'
+import './markdown.css'
 
 type Props = {
     children: ReactNode
