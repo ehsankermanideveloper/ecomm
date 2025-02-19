@@ -28,10 +28,10 @@ const color: FC<colorProps> = ({ data, className, fieldName }) => {
         else clearAttributeFilter({ f: fieldName, v: value })
     }
 
-    const options = data.options.filter((item) => item.name.includes(filter))
+    const options = data?.options?.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase()))
 
     return (
-        <div className="flex w-full flex-col justify-start gap-2">
+        <div className="flex w-full flex-col justify-start gap-0">
             {data?.options?.length > 6 && (
                 <SearchFiledLocal
                     onChange={setFilter}
@@ -39,7 +39,7 @@ const color: FC<colorProps> = ({ data, className, fieldName }) => {
                     placeholder={`${t('search')} ${data?.name}`}
                 />
             )}
-            <ul className={cn('flex max-h-40 w-full flex-col gap-6 overflow-x-auto', className)}>
+            <ul className={cn('flex max-h-40 w-full flex-col gap-2 overflow-x-auto', className)}>
                 {options?.map((option) => (
                     <li
                         key={option?.id}

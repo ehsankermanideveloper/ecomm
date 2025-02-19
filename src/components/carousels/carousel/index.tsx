@@ -37,7 +37,7 @@ export default function Carousel(props: Props) {
                     nextEl: `#${nextID}`,
                     prevEl: `#${prevID}`,
                 }}
-                loop={true}
+             loop={false}
                 // autoplay={{
                 //     delay: 2500,
                 //     disableOnInteraction: false,

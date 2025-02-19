@@ -70,13 +70,13 @@ export function MegaMenu() {
     const dir = useDir()
 
     return (
-        <div className="z-[21] w-full bg-[#F5F5F5] py-2">
+        <div className="z-[21] w-full bg-[#F5F5F5] ">
             {isMenuOpen && (
                 <div
                     onClick={(e) => {
                         toggleMenu()
                     }}
-                    className="absolute left-0 right-0 top-44 h-[150%] w-full overflow-hidden rounded-lg bg-black/20 p-0 pt-2"
+                    className="absolute left-0 right-0 top-36 h-[150%] w-full overflow-scroll rounded-lg bg-black/5 p-0 pt-2"
                 >
                     <ShowCategory
                         {...data}

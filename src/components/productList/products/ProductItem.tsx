@@ -40,7 +40,7 @@ const ProductItem: FC<ProductItemProps> = ({
             // @ts-expect-error
             href={`/product/${productId}/${slug}`}
             className={cn(
-                'grid grid-cols-12 gap-4 rounded-md border-[1px] border-gray-300 hover:shadow-2xl',
+                'grid grid-cols-12 gap-4 rounded-md border-[1px] border-gray-300 hover:shadow-sm',
                 className
             )}
         >
@@ -61,7 +61,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     className="m-auto aspect-square h-[320px] w-[320px]"
                 />
 
-                <ColorBullets colors={colorOptions} />
+                {/* <ColorBullets colors={colorOptions} /> */}
             </div>
 
             <div
@@ -71,19 +71,29 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <section>
-                    <h2 className="line-clamp-2  flex max-w-[80%] flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-base">
+                    <h2 className="line-clamp-2 flex min-h-12 max-w-[80%] flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-base">
                         {productName}
                     </h2>
-                    <span className="text-sm font-normal text-grayscale-500">{title}</span>
+                    <span className="line-clamp-1 text-sm font-normal text-grayscale-500">
+                        {title}
+                    </span>
                 </section>
                 <div className="flex flex-col justify-start sm:flex-row sm:justify-between">
                     <div className="flex flex-col items-end justify-center">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
-                            <Star1 color="#FFC700" size="1rem" />{' '}
-                            <span className="text-black">{review?.avg}</span>{' '}
-                            <span className="text-[#847379]">
-                                ({review?.count} {t('reviews')})
-                            </span>
+                            {review?.count && review?.count == 0 ? (
+                                <>
+                                    <Star1 color="#FFC700" size="1rem" />{' '}
+                                    <span className="text-black">
+                                        {review?.avg}
+                                    </span>{' '}
+                                    <span className="text-[#847379]">
+                                        ({review?.count} {t('reviews')})
+                                    </span>
+                                </>
+                            ) : (
+                                <div />
+                            )}
                         </div>
                         <div className="hidden h-6 sm:flex" />
                     </div>

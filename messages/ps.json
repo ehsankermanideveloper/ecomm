@@ -31,14 +31,14 @@
         "title": "یو څه غلط شو!"
     },
     "LocaleLayout": {
-        "title": "ای کام ویب پاڼه"
+        "title": "چهارسوق ویب پاڼه"
     },
     "LocaleSwitcher": {
         "label": "ژبه بدل کړئ",
         "locale": "{locale, select, de {🇩🇪 آلماني} en {🇺🇸 انګلیسي} ar {عربي} other {ناشناخته}}"
     },
     "Manifest": {
-        "name": "ای کام ویب پاڼه"
+        "name": "چهارسوق ویب پاڼه"
     },
     "Navigation": {
         "home": "کور",

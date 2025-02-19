@@ -25,10 +25,7 @@ interface SelectLocationProps {
     }) => void
 }
 
-const heratLocation = {
-    latitude: 34.352865,
-    longitude: 62.20402869999999,
-}
+
 
 const SelectLocation: FC<SelectLocationProps> = ({
     onSelectLocation = () => {},

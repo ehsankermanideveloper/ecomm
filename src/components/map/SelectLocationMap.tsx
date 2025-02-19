@@ -56,8 +56,8 @@ const SelectLocationMap: React.FC<Props> = ({
             })
         else
             setMarker({
-                latitude: 34.2269289,
-                longitude: 62.6894919,
+                latitude: 34.352147,
+                longitude: 62.200318,
             })
     }, [getLocationError, userLocation])
 

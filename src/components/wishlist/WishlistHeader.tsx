@@ -35,8 +35,14 @@ const WishlistHeader = () => {
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex items-center gap-2 bg-transparent ps-0 font-medium text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
-                            <WishlistIcon />
-                            {favorites('title')}
+                            {/* <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger asChild> */}
+                                        <WishlistIcon />
+                                        {favorites('title')}
+                                    {/* </TooltipTrigger>
+                                </Tooltip>
+                            </TooltipProvider> */}
                         </NavigationMenuTrigger>
 
                         {(favoriteList?.length ?? 0) > 0 && (
@@ -72,7 +78,9 @@ const WishlistHeader = () => {
 
                                                                     <div className="flex w-full justify-start gap-2 p-4">
                                                                         <Image
-                                        priority={false}
+                                                                            priority={
+                                                                                false
+                                                                            }
                                                                             className="h-24 w-24"
                                                                             src={
                                                                                 product

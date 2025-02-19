@@ -59,7 +59,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
             <NavigationMenu className="bg-transparent" dir={dir}>
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
-                        <NavigationMenuTrigger className="flex items-start gap-2 ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
+                        <NavigationMenuTrigger className="flex items-center gap-2 ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
                             <ShoppingCartIcon />
                             {cartT('title')}
                         </NavigationMenuTrigger>

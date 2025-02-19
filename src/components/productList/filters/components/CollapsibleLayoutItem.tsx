@@ -22,11 +22,11 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
     return (
         <div
             className={cn(
-                'flex w-full flex-col gap-6 text-[#292D32] transition delay-150 duration-1000'
+                'flex w-full flex-col gap-0 text-[#292D32] transition delay-150 duration-1000'
             )}
         >
             <span
-                className="flex cursor-pointer flex-row items-center justify-between"
+                className="flex cursor-pointer flex-row items-center justify-between my-2"
                 onClick={handelClick}
             >
                 {name}

@@ -31,14 +31,14 @@
         "title": "Something went wrong!"
     },
     "LocaleLayout": {
-        "title": "Chaharsouq Website"
+        "title": "4sough Website"
     },
     "LocaleSwitcher": {
         "label": "Change language",
         "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
     },
     "Manifest": {
-        "name": "Chaharsouq Website"
+        "name": "4sough Website"
     },
     "Navigation": {
         "home": "Home",
