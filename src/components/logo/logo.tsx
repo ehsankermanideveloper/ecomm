@@ -11,7 +11,7 @@ interface LogoTextProps {
 const Logo: FC<LogoTextProps> = ({ height =80, width = 200 }) => {
     return (
         <Link href={'/'}>
-            <Image src={logo}
+            <Image className='' src={logo}
             alt="" width={width} height={height} />
         </Link>
     )
