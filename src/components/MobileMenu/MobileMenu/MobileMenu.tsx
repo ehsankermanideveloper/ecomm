@@ -24,7 +24,9 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const userInfo = () => {
         return (
             <>
-                <MenuList open={isOpen} onClose={toggleMenu} />
+                <MenuList open={isOpen}
+                 onClose={toggleMenu}
+                  />
                 <span className="flex flex-row justify-start gap-1">
                     <span className="max-w-[8ch] truncate">
                         {userData ? (

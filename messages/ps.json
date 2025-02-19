@@ -144,6 +144,8 @@
         "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
         "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
     },
+    "language": "ژبه",
+    "setting": "تنظیمات",
     "search": "جستجو",
 
     "total": "مجموع",
