@@ -5,7 +5,6 @@ import { Link } from '@/navigation'
 import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import ContainerPrimary from '../../containers/primary'
-import ButtonShop from '../../ui/button.shop'
 import bannerData from '../banner/bannerData'
 
 export default function BannersBottom() {
