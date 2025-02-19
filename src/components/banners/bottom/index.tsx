@@ -1,22 +1,24 @@
 'use client'
 
-import React from 'react'
+import { Locale } from '@/i18n/routing'
+import { Link } from '@/navigation'
+import { useLocale } from 'next-intl'
+import Image from 'next/image'
 import ContainerPrimary from '../../containers/primary'
 import ButtonShop from '../../ui/button.shop'
-import Image from 'next/image'
-import { Link } from '@/navigation'
-import { useTranslations } from 'next-intl'
+import bannerData from '../banner/bannerData'
 
 export default function BannersBottom() {
-    const banner = useTranslations('banners')
+    const locale = useLocale() as Locale
+    const banner = bannerData[locale]
     return (
         <ContainerPrimary className="mt-10">
             <Link
                 // @ts-expect-error
-                href={banner('9.link')}
+                href={banner?.[9]?.link}
                 className="relative flex h-60 items-center justify-start overflow-hidden rounded-[1.25rem] bg-cover bg-center bg-no-repeat lg:h-96"
                 style={{
-                    backgroundImage: `url(${banner('9.image')})`,
+                    backgroundImage: `url(${banner?.[9]?.image})`,
                     backgroundPositionX: '30%',
                     backgroundPositionY: 'center',
                 }}
@@ -41,8 +43,8 @@ export default function BannersBottom() {
                         <div className="relative ms-auto h-auto w-36 lg:w-72">
                             <Image
                                 width={200}
-                                        priority={false}
-                                        height={200}
+                                priority={false}
+                                height={200}
                                 src="/images/landing/banner-9-1.png"
                                 alt=""
                             />

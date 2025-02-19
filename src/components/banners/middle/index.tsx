@@ -1,18 +1,20 @@
 'use client'
 
-import React from 'react'
+import { Locale } from '@/i18n/routing'
+import { useLocale } from 'next-intl'
 import ContainerPrimary from '../../containers/primary'
 import Banner from '../banner'
-import { useTranslations } from 'next-intl'
+import bannerData from '../banner/bannerData'
 
 export default function BannersMiddle() {
-    const banner = useTranslations('banners')
+    const locale = useLocale() as Locale
+    const banner = bannerData[locale]
     return (
         <ContainerPrimary className="mt-10 grid columns-12 gap-3 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
             <Banner
                 title-content=""
-                image={banner('4.image')}
-                url={banner('4.link')}
+                image={banner?.[4]?.image}
+                url={banner?.[4]?.link}
                 classTitle="text-xl"
                 className="col-span-12 lg:col-span-6 lg:row-span-2"
                 classContent="hidden"
@@ -20,17 +22,17 @@ export default function BannersMiddle() {
 
             <Banner
                 title-content=""
-                image={banner('5.image')}
-                url={banner('5.link')}
+                image={banner?.[5]?.image}
+                url={banner?.[5]?.link}
                 className="col-span-12 row-span-1 lg:col-span-4"
                 classContent="hidden"
             />
             <Banner
                 title-content="Buy from Chaharsough + for getting more Sale and stuff"
                 classTitle="lg:text-base"
-                image={banner('6.image')}
+                image={banner?.[6]?.image}
                 classBtn="lg:text-xs hidden"
-                url={banner('6.link')}
+                url={banner?.[6]?.link}
                 classContent="w-[13ch] text-white lg:inset-x-6 "
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
@@ -39,15 +41,15 @@ export default function BannersMiddle() {
                 classTitle="lg:text-base"
                 classBtn="lg:text-xs"
                 classContent="lg:inset-x-6 hidden"
-                image={banner('7.image')}
-                url={banner('7.link')}
+                image={banner?.[7]?.image}
+                url={banner?.[7]?.link}
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
 
             <Banner
                 title-content=""
-                image={banner('8.image')}
-                url={banner('8.link')}
+                image={banner?.[8]?.image}
+                url={banner?.[8]?.link}
                 className="col-span-12 row-span-2 aspect-square overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
                 classContent="text-end lg:text-start text-base-white hidden"
                 classImage="-mt-40 w-full lg:mt-0"
