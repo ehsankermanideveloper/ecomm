@@ -33,7 +33,7 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
 
     return (
         <div className="flex w-full flex-col justify-start gap-2">
-            {options?.length > 6 && (
+            {data?.options?.length > 6 && (
                 <SearchFiledLocal
                     onChange={setFilter}
                     className="h-8"

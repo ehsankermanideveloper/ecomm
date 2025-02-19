@@ -32,14 +32,14 @@ const color: FC<colorProps> = ({ data, className, fieldName }) => {
 
     return (
         <div className="flex w-full flex-col justify-start gap-2">
-            {options?.length > 6 && (
+            {data?.options?.length > 6 && (
                 <SearchFiledLocal
                     onChange={setFilter}
                     className="h-8"
                     placeholder={`${t('search')} ${data?.name}`}
                 />
             )}
-            <ul className={cn('flex flex-col gap-6', className)}>
+            <ul className={cn('flex max-h-40 w-full flex-col gap-6 overflow-x-auto', className)}>
                 {options?.map((option) => (
                     <li
                         key={option?.id}
