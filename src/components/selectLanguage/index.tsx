@@ -13,10 +13,14 @@ import {
     SelectTrigger,
     SelectValue,
 } from '../ui/select'
+import { Global } from 'iconsax-react'
+import { cn } from '@/lib/utils'
 
-interface SelectLanguageProps {}
+interface SelectLanguageProps {
+    variant?: 'footer' | 'default'
+}
 
-const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
+const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'default' }) => {
     const { locales, locale } = useLocale()
     const { push } = useRouter()
     const pathname = usePathname()
@@ -38,10 +42,28 @@ const SelectLanguage: FC<SelectLanguageProps> = ({}) => {
                 value={locale?.localeCode}
                 onValueChange={handleChangeLocale}
             >
-                <SelectTrigger className="w-max gap-1 bg-transparent focus:border-none focus:outline-none">
-                    <SelectValue />
+                <SelectTrigger
+                    className={cn(
+                        'w-max gap-1 bg-transparent focus:border-none focus:outline-none',
+                        variant === 'footer' && 'border-none'
+                    )}
+                >
+                    <button type="button" className="flex items-center gap-2">
+                        {variant === 'default' && (
+                            <img
+                                src={`https://flagsapi.com/${locale?.countryCode}/flat/24.png`}
+                                alt=""
+                            />
+                        )}
+
+                        {variant === 'footer' && (
+                            <Global variant="Outline" size={20} />
+                        )}
+
+                        {locale?.localeName}
+                    </button>
                 </SelectTrigger>
-                <SelectContent className='z-[99]'>
+                <SelectContent className="z-[99]">
                     <SelectGroup>
                         {locales?.map((language) => (
                             <SelectItem

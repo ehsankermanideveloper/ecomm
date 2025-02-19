@@ -57,44 +57,62 @@
         "description": "شما عضو چهارسوق هستید و میلیون‌ها محصول مختلف در دسترس شما است"
     },
     "footer": {
-        "gettingUs": {
-            "title": "با ما آشنا شوید",
+        "useful": {
+            "title": "لینک‌های مفید",
             "items": [
-                { "name": "درباره چهارسوق", "link": "/about-us" },
+                { "name": "پالیسی حریم خصوصی", "link": "/policy#privacy" },
+                { "name": "پالیسی تحویل", "link": "/policy#delivery" },
+                { "name": "پالیسی بازگشت", "link": "/policy#return" },
+                {
+                    "name": "پالیسی لغو سفارش",
+                    "link": "/policy#Cancellation"
+                },
+                { "name": "سوالات متداول", "link": "/faq" }
+            ]
+        },
+        "account": {
+            "title": "حساب کاربری",
+            "items": [
+                { "name": "حساب شما", "link": "/dashboard/profile" },
+                { "name": "سفارش‌های شما", "link": "/dashboard/order/current" },
+                {
+                    "name": "بازگشت و تعویض",
+                    "link": "/dashboard/order"
+                }
+            ]
+        },
+        "company": {
+            "title": "شرکت",
+            "items": [
+                { "name": "درباره ما", "link": "/about-us" },
                 { "name": "تماس با ما", "link": "/contact-us" },
+                { "name": "راهنما و پشتیبانی", "link": "/tutorial" },
                 {
                     "name": "مرکز فروشندگان",
                     "link": "https://ecomm-dev-seller.liara.run"
                 }
             ]
         },
+
         "socialNetworks": {
-            "title": "شبکه‌های اجتماعی",
+            "title": "نیاز به کمک",
             "items": [
-                { "name": "واتس‌اپ", "link": "https://wa.me/989155706221" },
-                { "name": "توییتر", "link": "https://x.com/bsla_tech/" },
+                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
+                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
                 {
-                    "name": "لینکدین",
+                    "name": "Linkedin",
                     "link": "https://www.linkedin.com/company/bsla-technologies"
                 },
-                { "name": "تلگرام", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "helpUs": {
-            "title": "بگذارید کمکتان کنیم",
-            "items": [
-                { "name": "حساب شما", "link": "/dashboard/profile" },
-                { "name": "سفارش‌های شما", "link": "/dashboard/order/current" },
-                { "name": "راهنما", "link": "/faq" }
+                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
             ]
         },
         "download": {
-            "title": "دانلود نرم افزار چهارسوق",
+            "title": "دانلود نرم افزار",
             "android": "دانلود برای اندروید",
             "ios": "دانلود برای اپل"
         },
         "copyright": {
-            "title": "© 2024 Chaharsouq. تمامی حقوق محفوظ است.",
+            "title": "کپی‌رایت © ۲۰۲۵ ۴سوق. تمامی حقوق محفوظ است.",
             "terms": "شرایط و ضوابط",
             "policy": "حریم خصوصی و سیاست"
         }

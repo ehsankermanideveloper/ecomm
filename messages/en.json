@@ -57,11 +57,36 @@
         "description": "You are a member of Chaharsough and millions of different products are available to you"
     },
     "footer": {
-        "gettingUs": {
-            "title": "Get to know us",
+        "useful": {
+            "title": "Useful Links",
             "items": [
-                { "name": "About Chaharsough", "link": "/about-us" },
+                { "name": "Privacy Policy", "link": "/policy#privacy" },
+                { "name": "Delivery Policy", "link": "/policy#delivery" },
+                { "name": "Return Policy", "link": "/policy#return" },
+                {
+                    "name": "Cancellation Policy",
+                    "link": "/policy#Cancellation"
+                },
+                { "name": "FAQ's", "link": "/faq" }
+            ]
+        },
+        "account": {
+            "title": "Account",
+            "items": [
+                { "name": "Your Account", "link": "/dashboard/profile" },
+                { "name": "Your Orders", "link": "/dashboard/order/current" },
+                {
+                    "name": "Return & Replacements",
+                    "link": "/dashboard/order"
+                }
+            ]
+        },
+        "company": {
+            "title": "Company",
+            "items": [
+                { "name": "About Us", "link": "/about-us" },
                 { "name": "Contact us", "link": "/contact-us" },
+                { "name": "Help & Support", "link": "/tutorial" },
                 {
                     "name": "Seller Center",
                     "link": "https://ecomm-dev-seller.liara.run"
@@ -69,7 +94,7 @@
             ]
         },
         "socialNetworks": {
-            "title": "Social Networks",
+            "title": "Need Help",
             "items": [
                 { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
                 { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
@@ -80,21 +105,13 @@
                 { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
             ]
         },
-        "helpUs": {
-            "title": "Let Us Help You",
-            "items": [
-                { "name": "Your Account", "link": "/dashboard/profile" },
-                { "name": "Your Orders", "link": "/dashboard/order/current" },
-                { "name": "Help", "link": "/faq" }
-            ]
-        },
         "download": {
-            "title": "Download Chaharsough Applications",
+            "title": "Download Applications",
             "android": "Download for Android",
             "ios": "Download for iOS"
         },
         "copyright": {
-            "title": "© 2024 Chaharsouq. All Rights Reserved.",
+            "title": "Copyright © 2025 4Sough. All Rights Reserved.",
             "terms": "Terms & Conditions",
             "policy": "Privacy & Policy"
         }
@@ -144,9 +161,9 @@
         "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
-    "language":"Language",
-    "setting":"Setting",
-    "search":"Search",
+    "language": "Language",
+    "setting": "Setting",
+    "search": "Search",
     "total": "Total",
     "categories": "Categories",
     "in-category": "In Category",
@@ -396,14 +413,14 @@
     "The-above-address-is-entered-based-on-your-selected-location": "The above address is entered based on your selected location",
     "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "Additional Information like House Number , Floor , Apartment Number etc",
     "EnterPostalAddress": "Enter Postal Address",
-    "EnterAdditional":"Enter Additional",
-    "ThisFieldIsRequired":"This Field Is Required",
-    "New reviews yet on this product !":"New reviews yet on this product !",
-    "profileManagement":"Profile Management",
-    "Title-is-required":"Title is required",
-    "Message-is-required":"Message is required",
-    "Report-This-item":"Report This Item",
-    "sortBy":"Sort By",
+    "EnterAdditional": "Enter Additional",
+    "ThisFieldIsRequired": "This Field Is Required",
+    "New reviews yet on this product !": "New reviews yet on this product !",
+    "profileManagement": "Profile Management",
+    "Title-is-required": "Title is required",
+    "Message-is-required": "Message is required",
+    "Report-This-item": "Report This Item",
+    "sortBy": "Sort By",
     "banners": {
         "1": {
             "image": "/images/banners/1.png",
