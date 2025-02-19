@@ -116,8 +116,8 @@ export type CreateTicketRequestType = {
     message: string
     fileIds: string[]
     title: string
-    refId: string
-    refType: TicketTypeEnum
+    refId?: string
+    refType?: TicketTypeEnum
 }
 
 export type Ticket =
@@ -145,12 +145,12 @@ export type Ticket =
       }
     | {
           id: string
-          createdAt: string
-          title: string
-          refId: string
-          refType: TicketTypeEnum.OTHER
-          status: string
-          userId: string
+          createdAt?: string
+          title?: string
+          refId?: string
+          refType?: TicketTypeEnum.OTHER
+          status?: string
+          userId?: string
           user: TicketCreator
           reference: null
       }
@@ -168,7 +168,7 @@ const createTicketAPI = async (
 
 export const useTicketingData = (q?: string) => {
     const { data: tickets, refetch } = useQuery({
-        queryKey: ['tickets' ,q],
+        queryKey: ['tickets', q],
         refetchInterval: 10000,
         queryFn: async (): Promise<Response<TicketList[]>> => {
             const response = await fetchWithAuth(

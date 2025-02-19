@@ -14,7 +14,7 @@ export default function BannersBottom() {
         <ContainerPrimary className="lg:mt-10">
             <CreateTicket
                 trigger={
-                    <button className="pointer-events-none w-full select-none">
+                    <button className="w-full select-none">
                         <Image
                             width={1366}
                             height={360}
@@ -24,6 +24,7 @@ export default function BannersBottom() {
                         />
                     </button>
                 }
+                refId={undefined}
             />
         </ContainerPrimary>
     )
