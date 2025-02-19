@@ -1,15 +1,23 @@
 'use client'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, useRef, useState, type FC } from 'react'
 import Content from './Content'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { useParams, useRouter } from 'next/navigation'
+import { useOnClickOutside } from 'usehooks-ts'
+import { Add } from 'iconsax-react'
+import { Button } from '../ui/button'
+import { useTranslations } from 'next-intl'
 
 interface indexProps {
     className?: string
 }
 
 const SearchInput: FC<indexProps> = ({ className }) => {
-    const router = useRouter()
+    const t = useTranslations()
+    const { locale } = useParams()
+    const containerRef = useRef(null)
+
+    const { push } = useRouter()
     const [openSuggestions, setOpenSuggestions] = useState<boolean>(false)
     const [selectTrendingSearch, setSelectTrendingSearch] = useState('')
     const [selectRecentSearch, setSelectRecentSearch] = useState('')
@@ -29,21 +37,27 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     }
 
     useEffect(() => {
-        // @ts-expect-error
-        if (selectRecentSearch) router.push(`/search?q=${selectRecentSearch}`)
-        if (selectTrendingSearch)
-            // @ts-expect-error
-            router.push(`/search?q=${selectTrendingSearch}`)
+        if (selectRecentSearch)
+            push(`/${locale}/search?q=${selectRecentSearch}`)
+        if (selectTrendingSearch) push(`/search?q=${selectTrendingSearch}`)
     }, [selectRecentSearch, selectTrendingSearch])
 
+    const handelRedirectToUrl = (url: string) => {
+        push(`/${locale}/${url}`)
+        setOpenSuggestions(false)
+    }
+
+    useOnClickOutside(containerRef, () => setOpenSuggestions(false))
+
     return (
-        <>
+        <div ref={containerRef} className='w-full lg:max-w-[30rem] m-auto'>
             <Content
                 setSelectRecentSearch={handelSetSelectRecentSearch}
                 setSelectTrendingSearch={handelSetSelectTrendingSearch}
                 className="hidden lg:flex"
                 openSuggestions={openSuggestions}
                 setOpenSuggestions={handleSetOpenSuggestions}
+                handelRedirectToUrl={handelRedirectToUrl}
             />
             <div
                 className={cn(
@@ -52,15 +66,33 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                         'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white lg:hidden'
                 )}
             >
+                {openSuggestions && (
+                    <section className="relative flex flex-row items-center justify-between p-3">
+                        <Button
+                            variant="ghost"
+                            onClick={() => setOpenSuggestions(false)}
+                        >
+                            <Add
+                                className="relative mt-2 rotate-45"
+                                size={'2rem'}
+                            />
+                        </Button>
+                        <span className="text-xl font-bold text-grayscale-700">
+                            {t('search')}
+                        </span>
+                        <div />
+                    </section>
+                )}
                 <Content
                     setSelectRecentSearch={handelSetSelectRecentSearch}
                     setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                    className="mx-auto mt-4 max-w-[90%]"
+                    className="mx-auto  max-w-[90%]"
                     openSuggestions={openSuggestions}
+                    handelRedirectToUrl={handelRedirectToUrl}
                     setOpenSuggestions={(e) => e && handleSetOpenSuggestions(e)}
                 />
             </div>
-        </>
+        </div>
     )
 }
 export default SearchInput

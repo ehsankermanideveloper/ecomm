@@ -1,4 +1,14 @@
 'use client'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/SelectInput'
+import SelectLanguage from '@/components/selectLanguage'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 
@@ -17,11 +27,12 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const data = useSelector(selectAuth,shallowEqual)
+    const data = useSelector(selectAuth, shallowEqual)
     const userData = data?.user?.user
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
+    const t = useTranslations()
 
     const helpUs = useTranslations('footer.helpUs')
     const gettingUs = useTranslations('footer.gettingUs')
@@ -146,12 +157,39 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         ))}
                 </MenuSectionLayout>
             </li>
+            <li>
+                <MenuSectionLayout>
+                    <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
+                    <div className='flex flex-row justify-between items-center me-5'>
 
+                    <span className="text-grayscale-800 text-xl font-medium">{t('language')}</span> <SelectLanguage />
+                    </div>
+                </MenuSectionLayout>
+            </li>
+            <li></li>
             {userData && (
                 <li onClick={handleLogout}>
                     <MenuItemLayout>Log Out</MenuItemLayout>
                 </li>
             )}
+
+            <li>
+                <Select>
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Select a fruit" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectGroup>
+                            <SelectLabel>Fruits</SelectLabel>
+                            <SelectItem value="apple">Apple</SelectItem>
+                            <SelectItem value="banana">Banana</SelectItem>
+                            <SelectItem value="blueberry">Blueberry</SelectItem>
+                            <SelectItem value="grapes">Grapes</SelectItem>
+                            <SelectItem value="pineapple">Pineapple</SelectItem>
+                        </SelectGroup>
+                    </SelectContent>
+                </Select>
+            </li>
         </ul>
     )
 }

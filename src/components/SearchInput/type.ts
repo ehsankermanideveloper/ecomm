@@ -19,4 +19,5 @@ export type SuggestionsProps = {
     setSelectTrendingSearch: (value: string) => void
     searchKey: string
     setOpenSuggestions: (value: boolean) => void
+    handelRedirectToUrl?: (url: string) => void
 }
