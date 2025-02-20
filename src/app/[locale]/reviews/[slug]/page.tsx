@@ -124,9 +124,10 @@ export default function ProductReviews() {
                                                     {t('writeAReview')}
                                                 </button>
                                             }
+                                            
                                             component={(props) => (
                                                 <ModalWriteReview
-                                                    onClose={props?.handleClose}
+                                                    onClose={()=>props.handleClose()}
                                                     productInstanceId={
                                                         product?.id
                                                     }
@@ -150,14 +151,14 @@ export default function ProductReviews() {
                                                     {t('writeAReview')}
                                                 </button>
                                             }
-                                            component={(props)=>
+                                            component={(props) => (
                                                 <ModalWriteReview
-                                                onClose={props.handleClose}
+                                                    onClose={props.handleClose}
                                                     productInstanceId={
                                                         product?.id
                                                     }
                                                 />
-                                            }
+                                            )}
                                             modalName=""
                                             className="max-w-2xl p-0 lg:h-[90vh]"
                                         />

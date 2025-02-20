@@ -21,7 +21,7 @@ type Props = {
 
 export default function ModalWriteReview({
     productInstanceId,
-    onClose = () => {},
+    onClose=()=>{console.log('defalt')},
 }: Props) {
     const t = useTranslations()
     const searchParams = useSearchParams()
@@ -57,13 +57,14 @@ export default function ModalWriteReview({
         onSuccess: (res) => {
             if (res.success) {
                 toast.success(res?.snackbar?.message)
-                onClose()
                 queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
                 if (typeof window !== undefined)
                     window.history.pushState(null, '', url)
             } else {
                 toast.error(res?.snackbar?.message)
             }
+           
+            if (onClose) onClose()
         },
     })
 
