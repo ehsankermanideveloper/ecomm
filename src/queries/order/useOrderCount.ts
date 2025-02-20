@@ -39,6 +39,7 @@ export default function useOrderList(
 
     const orders = useInfiniteQuery({
         queryKey: ['Orders', status],
+        enabled: !!status,
         queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
             const response = await fetchWithAuth(
                 `/orders?size=${size}&offset=${pageParam}&${status && arrayToQueryString({ name: 'status', value: status })}`

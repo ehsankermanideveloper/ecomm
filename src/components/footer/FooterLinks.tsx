@@ -26,9 +26,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const download = useTranslations('footer.download')
 
     const workTime = {
-        en: 'Sun - Thu, 9am - 5pm',
-        'fa-AF': 'یکشنبه تا پنجشنبه، ۹ صبح - ۵ عصر',
-        ps: 'یکشنبه تر پنجشنبه، سهار ۹ بجې - مازیګر ۵ بجې',
+        en: 'Sat - Thu, 9am - 4pm',
+        'fa-AF': 'شنبه تا پنجشنبه، ۹ صبح -۴ عصر',
+        ps: 'شنبه تر پنجشنبه، سهار ۹ بجې - مازیګر ۴ بجې',
     }
 
     return (
