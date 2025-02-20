@@ -18,6 +18,7 @@ import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
 import CarouselProducts from '../../../carousels/products'
+import ProductPageSkeleton from './ProductPageSkeleton'
 
 type Props = {}
 
@@ -25,9 +26,8 @@ export default function ProductPage({}: Props) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
-    const { product, suggestedInstance } = useProductData()
+    const { product, suggestedInstance, isLoading } = useProductData()
     const { data: reviewsData } = useReviews(slug[1])
-   
 
     const productInstanceId = suggestedInstance?.id
 
@@ -44,6 +44,7 @@ export default function ProductPage({}: Props) {
         }
     }, [data])
 
+    if (isLoading) return <ProductPageSkeleton />
     return (
         <>
             {/* information */}

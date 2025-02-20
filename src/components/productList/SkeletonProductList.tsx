@@ -6,7 +6,7 @@ import { Skeleton } from '../ui/skeleton'
 const SkeletonProductList = ({ className }: { className?: string }) => {
     return (
         <div className={cn('', className)}>
-            <div className="flex w-full flex-row justify-between p-10">
+            <div className="hidden lg:flex w-full flex-row justify-between p-10  ">
                 <Skeleton className="h-10 w-32" />
                 <Skeleton className="h-10 w-32" />
             </div>

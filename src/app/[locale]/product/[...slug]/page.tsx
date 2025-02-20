@@ -1,4 +1,6 @@
 'use client'
+import { SkeletonCard } from '@/components/loading/skeleton'
+import ProductPageSkeleton from '@/components/product/pages/desktop/ProductPageSkeleton'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import React, { Suspense } from 'react'
 
@@ -16,8 +18,9 @@ export default function Product() {
     const ProductPage = React.lazy(
         () => import('@/components/product/pages/desktop')
     )
+
     return (
-        <Suspense>
+        <Suspense fallback={<ProductPageSkeleton/>}>
             <div className="hidden lg:block">
                 <ProductPage />
             </div>
