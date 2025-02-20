@@ -421,6 +421,8 @@
     "Title-is-required": "Title is required",
     "Message-is-required": "Message is required",
     "Report-This-item": "Report This Item",
+    "cart-is-empty":"Cart is empty",
+    "wishlist-is-empty":"Wishlist is empty",
     "sortBy": "Sort By",
     "mobileMenu": {
         "menu": "Menu",

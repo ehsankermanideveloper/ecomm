@@ -44,7 +44,7 @@ export const login = createAsyncThunk(
             const cart = await mergeCartAPI({ accessToken })
             if (cart?.result?.id) {
                 await addCartIdToCookies({ cartId: cart?.result?.id })
-                // await dispatch(getCartData()).unwrap()
+                await dispatch(getCartData())
             }
             dispatch(setUser(response?.result))
         }
@@ -55,7 +55,6 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
-
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
             dispatch(setUser(response?.result))
