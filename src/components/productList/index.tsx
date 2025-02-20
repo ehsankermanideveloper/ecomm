@@ -42,7 +42,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const { attributes, brands, price } = selectedFilters
 
-    const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
+    const { data, refetch, fetchNextPage,isLoading } = useGetProductList({
         query,
         slug,
         sort,
