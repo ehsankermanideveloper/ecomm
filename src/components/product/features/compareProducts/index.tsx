@@ -3,7 +3,6 @@ import { Scrollbar } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import Card from '@/components/carousels/products/card'
 
-
 const dataCompare = [
     {
         id: 'saving-1',
@@ -131,7 +130,6 @@ export default function FeatureCompareProducts() {
                                         <div className="flex h-full flex-col">
                                             <Card
                                                 {...item}
-                                                locale={'en'}
                                                 className="h-auto px-2.5"
                                             />
 

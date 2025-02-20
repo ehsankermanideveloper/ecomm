@@ -1,12 +1,10 @@
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
-
 import { createNavigation } from 'next-intl/navigation'
 import { defineRouting } from 'next-intl/routing'
-import { locales } from '../config'
+import { locales, defaultLocale } from '../config'
 
 export const routing = defineRouting({
     locales,
-    defaultLocale: 'fa-AF',
+    defaultLocale,
     pathnames: {
         '/': '/',
         '/auth': '/auth',

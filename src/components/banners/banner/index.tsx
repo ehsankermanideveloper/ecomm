@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
+import { useLocale } from 'next-intl'
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 
 import { ReactNode } from 'react'
 
@@ -16,10 +16,10 @@ type Props = {
     classContent?: string
 }
 export default function Banner(props: Props) {
-    const { locale } = useParams()
+    const locale = useLocale()
     return (
         <Link
-            href={`/${locale}/${props?.url}`}
+            href={locale + props?.url}
             className={cn('relative block flex-grow', props?.className)}
         >
             <img
@@ -45,7 +45,7 @@ export default function Banner(props: Props) {
                     </div>
 
                     <Link
-                        href={`/${locale}/${props?.url}`}
+                        href={props?.url as any}
                         className={cn(
                             'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
                             props?.classBtn

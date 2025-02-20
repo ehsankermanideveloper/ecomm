@@ -1,3 +1,5 @@
+import bannerData from '@/components/banners/banner/bannerData'
+
 export default [
     {
         title: 'New & trendly',

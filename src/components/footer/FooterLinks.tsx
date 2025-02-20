@@ -1,15 +1,13 @@
 'use client'
 import { type FC } from 'react'
-import LogoWithText from '../logo/logoWithText'
 
+import { Locale } from '@/i18n/routing'
+import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
-import useFeaturedCategories from '@/queries/categories/useMenuCategories'
+import { Android, Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
-import { Android, Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
-import { Locale } from '@/i18n/routing'
-import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 
 interface FooterLinksProps {}
 

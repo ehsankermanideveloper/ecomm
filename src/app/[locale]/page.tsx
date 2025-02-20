@@ -1,26 +1,24 @@
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
-
 import BannersBottom from '@/components/banners/bottom'
 import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
 import SliderLanding from '@/components/sliders/landing'
+import { defaultLocale } from '@/config'
 import { Response } from '@/queries/types'
 import { WidgetsResultType } from '@/queries/widgets/getWidgetsData'
 import dynamic from 'next/dynamic'
-
 
 const baseUrl = process.env.NEXT_PUBLIC_API_URL
 
 const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
     await fetch(`${baseUrl}/market/widgets`, {
-        headers: { 'Accept-Language': locale || defaultLocale || 'en' },
+        headers: { 'Accept-Language': locale || defaultLocale },
         next: { revalidate: 600 },
     }).then((r) => r?.json())
 
 export default async function IndexPage({
-    params: { locale = defaultLocale || 'en' },
+    params: { locale = defaultLocale },
 }) {
     const data = await getData(locale)
 
@@ -44,12 +42,11 @@ export default async function IndexPage({
 
     const Header = dynamic(() => import('@/components/headers/header'))
 
-   
-
     return (
         <>
             <Header mobile mobileMenu />
             <SliderLanding />
+
             <BannersTop />
             <CarouselCategories />
 

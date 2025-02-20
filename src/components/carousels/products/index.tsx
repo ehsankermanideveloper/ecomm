@@ -1,6 +1,5 @@
 'use client'
 
-import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductItem from '@/components/productList/products/ProductItem'
@@ -31,7 +30,6 @@ export default function CarouselProducts({
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
 
-
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
@@ -41,7 +39,7 @@ export default function CarouselProducts({
                 prevID={prevID}
                 responsive={{
                     320: {
-                        slidesPerView: 1,
+                        slidesPerView: 1.3,
                         spaceBetween: 8,
                     },
                     420: {
@@ -68,7 +66,7 @@ export default function CarouselProducts({
                             // @ts-expect-error
                             href={`/product/${product.productId}/${product.slug}`}
                         >
-                            <ProductItem product={product} locale=''/>
+                            <ProductItem product={product} locale="" />
                             {/* <CardProduct {...product} /> */}
                         </Link>
                     </SwiperSlide>

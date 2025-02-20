@@ -11,7 +11,7 @@ export default function BannersBottom() {
     const locale = useLocale() as Locale
     const banner = bannerData[locale]
     return (
-        <ContainerPrimary className="lg:mt-10">
+        <ContainerPrimary className="mt-5 lg:mt-10">
             <CreateTicket
                 trigger={
                     <button className="w-full select-none">

@@ -1,13 +1,4 @@
 'use client'
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/SelectInput'
 import SelectLanguage from '@/components/selectLanguage'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
@@ -36,6 +27,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
     const account = useTranslations('footer.account')
     const company = useTranslations('footer.company')
+    const menu = useTranslations('mobileMenu')
 
     const handleLogout = async () => {
         await dispatch(logout())
@@ -67,14 +59,14 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     ) : (
                         <>
                             <span className="text-xl text-gray-950">
-                                Welcome to Chaharsough
+                                {menu('welcome')}
                             </span>
                             <Link
                                 onClick={onClose}
                                 href={'/auth'}
                                 className="text-primary-600 underline"
                             >
-                                Sign in Or Sign up
+                                {menu('sign')}
                             </Link>
                         </>
                     )}
@@ -105,15 +97,16 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     : 'pointer-events-none translate-y-4 opacity-0'
             )}
         >
-            <li className="flex h-14 w-full flex-row items-center justify-between">
-                <span />
-                <span className="text-lg text-gray-950">Menu </span>
+            <li className="relative flex h-14 w-full flex-row items-center justify-between text-center">
+                <p className="z-10 text-lg text-grayscale-950">
+                    {menu('menu')}
+                </p>
                 <button
                     onClick={onClose}
                     className={cn(
                         'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm'
                     )}
-                    aria-label="Close menu"
+                    aria-label={menu('close')}
                 >
                     <Add className="rotate-45" />
                 </button>
@@ -164,34 +157,15 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         <span className="text-xl font-medium text-grayscale-800">
                             {t('language')}
                         </span>{' '}
-                        <SelectLanguage />
+                        <SelectLanguage variant="secondary" />
                     </div>
                 </MenuSectionLayout>
             </li>
-            <li></li>
             {userData && (
                 <li onClick={handleLogout}>
-                    <MenuItemLayout>Log Out</MenuItemLayout>
+                    <MenuItemLayout>{t('logout')}</MenuItemLayout>
                 </li>
             )}
-
-            <li>
-                <Select>
-                    <SelectTrigger className="w-[180px]">
-                        <SelectValue placeholder="Select a fruit" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectGroup>
-                            <SelectLabel>Fruits</SelectLabel>
-                            <SelectItem value="apple">Apple</SelectItem>
-                            <SelectItem value="banana">Banana</SelectItem>
-                            <SelectItem value="blueberry">Blueberry</SelectItem>
-                            <SelectItem value="grapes">Grapes</SelectItem>
-                            <SelectItem value="pineapple">Pineapple</SelectItem>
-                        </SelectGroup>
-                    </SelectContent>
-                </Select>
-            </li>
         </ul>
     )
 }

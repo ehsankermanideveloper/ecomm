@@ -1,6 +1,9 @@
 import { LocalePrefix } from 'next-intl/routing'
 
-export const defaultLocale = 'fa-Af' as const
+export const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE as
+    | 'en'
+    | 'fa-AF'
+    | 'ps'
 
 export const locales = ['en', 'fa-AF', 'ps'] as const
 

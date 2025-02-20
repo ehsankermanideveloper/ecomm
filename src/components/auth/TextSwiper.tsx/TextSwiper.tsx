@@ -1,14 +1,13 @@
 'use client'
-import React, { useEffect, useState } from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation, Pagination, EffectFade, Autoplay } from 'swiper/modules'
 import ContainerPrimary from '@/components/containers/primary'
+import { useEffect, useState } from 'react'
+import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 import 'swiper/css/effect-fade'
 
-import CarouselPagination from '../../carousels/carousel/Pagination'
-import { useParams } from 'next/navigation'
 import useLocale from '@/hooks/useLocale'
+import CarouselPagination from '../../carousels/carousel/Pagination'
 
 export default function TextSwiper() {
     const { locale } = useLocale()

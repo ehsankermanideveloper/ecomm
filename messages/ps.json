@@ -393,5 +393,12 @@
     "profileManagement": "د پروفایل مدیریت",
     "Title-is-required": "سرلیک اړین دی.",
     "Message-is-required": "پیغام اړین دی.",
-    "sortBy": "ترتیب ورکړئ د"
+    "sortBy": "ترتیب ورکړئ د",
+    "menu": "مینو",
+    "mobileMenu": {
+        "menu": "مینو",
+        "close": "مینو بند کړئ",
+        "welcome": "۴سوق ته ښه راغلاست",
+        "sign": "ننوتل یا ثبت نام"
+    }
 }

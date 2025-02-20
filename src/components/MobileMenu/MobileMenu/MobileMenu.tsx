@@ -12,7 +12,7 @@ import MenuList from './MenuList'
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
-    const user = useSelector(selectAuth,shallowEqual)
+    const user = useSelector(selectAuth, shallowEqual)
     const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const userTranslate = useTranslations('header.user')
@@ -24,9 +24,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const userInfo = () => {
         return (
             <>
-                <MenuList open={isOpen}
-                 onClose={toggleMenu}
-                  />
+                <MenuList open={isOpen} onClose={toggleMenu} />
                 <span className="flex flex-row justify-start gap-1">
                     <span className="max-w-[8ch] truncate">
                         {userData ? (

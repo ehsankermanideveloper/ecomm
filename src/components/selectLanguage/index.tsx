@@ -1,5 +1,4 @@
 'use client'
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
 
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { usePathname } from '@/navigation'
@@ -11,16 +10,16 @@ import {
     SelectGroup,
     SelectItem,
     SelectTrigger,
-    SelectValue,
 } from '../ui/select'
 import { Global } from 'iconsax-react'
 import { cn } from '@/lib/utils'
+import { defaultLocale } from '@/config'
 
 interface SelectLanguageProps {
-    variant?: 'footer' | 'default'
+    variant?: 'secondary' | 'primary'
 }
 
-const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'default' }) => {
+const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { locales, locale } = useLocale()
     const { push } = useRouter()
     const pathname = usePathname()
@@ -38,25 +37,25 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'default' }) => {
     return (
         <>
             <Select
-                defaultValue="en"
+                defaultValue={defaultLocale}
                 value={locale?.localeCode}
                 onValueChange={handleChangeLocale}
             >
                 <SelectTrigger
                     className={cn(
                         'w-max gap-1 bg-transparent focus:border-none focus:outline-none',
-                        variant === 'footer' && 'border-none'
+                        variant === 'secondary' && 'border-none'
                     )}
                 >
                     <button type="button" className="flex items-center gap-2">
-                        {variant === 'default' && (
+                        {variant === 'primary' && (
                             <img
                                 src={`https://flagsapi.com/${locale?.countryCode}/flat/24.png`}
                                 alt=""
                             />
                         )}
 
-                        {variant === 'footer' && (
+                        {variant === 'secondary' && (
                             <Global variant="Outline" size={20} />
                         )}
 

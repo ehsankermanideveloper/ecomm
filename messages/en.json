@@ -162,9 +162,9 @@
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
     "No-item-found": "No item found.",
-    "language":"Language",
-    "setting":"Setting",
-    "search":"Search",
+    "language": "Language",
+    "setting": "Setting",
+    "search": "Search",
     "total": "Total",
     "categories": "Categories",
     "in-category": "In Category",
@@ -421,5 +421,11 @@
     "Title-is-required": "Title is required",
     "Message-is-required": "Message is required",
     "Report-This-item": "Report This Item",
-    "sortBy": "Sort By"
+    "sortBy": "Sort By",
+    "mobileMenu": {
+        "menu": "Menu",
+        "welcome": "Welcome to 4sough",
+        "sign": "Sign in Or Sign up",
+        "close": "Close menu"
+    }
 }

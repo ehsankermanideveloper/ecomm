@@ -70,7 +70,7 @@ export function MegaMenu() {
     const dir = useDir()
 
     return (
-        <div className="z-[21] w-full bg-[#F5F5F5] ">
+        <div className="z-[21] w-full bg-[#F5F5F5]">
             {isMenuOpen && (
                 <div
                     onClick={(e) => {
@@ -139,7 +139,7 @@ export function MegaMenu() {
                                 <ShowLocation />
                             </NavigationMenuItem> */}
                         <NavigationMenuItem>
-                            <SelectLanguage />
+                            <SelectLanguage variant="secondary" />
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>

@@ -17,12 +17,12 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
                     <span>{copyright('title')}</span>
                 </div>
                 <div className="flex items-center">
-                    <div className="flex items-center gap-4 border-e border-grayscale-700 px-3 text-grayscale-950">
+                    <div className="flex items-center gap-4 border-e border-grayscale-700 px-3 text-grayscale-950 opacity-30">
                         <Instagram size={20} variant="Bold" />
                         <Youtube size={20} variant="Bold" />
                         <Facebook size={20} variant="Bold" />
                     </div>
-                    <SelectLanguage variant="footer" />
+                    <SelectLanguage variant="secondary" />
                 </div>
             </ContainerPrimary>
         </div>
