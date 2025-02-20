@@ -161,6 +161,7 @@
         "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
+    "Free-Shipping":"Free Shipping",
     "No-item-found": "No item found.",
     "language": "Language",
     "setting": "Setting",

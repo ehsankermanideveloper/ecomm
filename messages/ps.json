@@ -164,6 +164,7 @@
         "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
         "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
     },
+    "Free-Shipping": "وړیا لېږد",
     "No-item-found": "هیڅ توکي ونه موندل شول.",
     "language": "ژبه",
     "setting": "تنظیمات",
@@ -398,7 +399,7 @@
     "menu": "مینو",
     "Report-This-item": "دا توکی راپور کړئ",
     "cart-is-empty": "کارت خالي دی.",
-     "wishlist-is-empty": "د خوښې لیست خالي دی.",
+    "wishlist-is-empty": "د خوښې لیست خالي دی.",
     "mobileMenu": {
         "menu": "مینو",
         "close": "مینو بند کړئ",
