@@ -75,11 +75,12 @@ export default function CustomerRatings({ productInstanceId }: any) {
                                 onClose={() => {
                                     setOpen(false)
                                 }}
-                                component={
+                                component={(props) => (
                                     <ModalWriteReview
+                                        onClose={props.handleClose}
                                         productInstanceId={productInstanceId}
                                     />
-                                }
+                                )}
                                 modalName=""
                                 className="max-w-md p-0 lg:h-[90vh]"
                                 isAuth

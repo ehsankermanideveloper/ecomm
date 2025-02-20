@@ -121,7 +121,7 @@ const WishlistHeader = () => {
                                                                                     {
                                                                                         productInstance
                                                                                             ?.store
-                                                                                            .name
+                                                                                            ?.name
                                                                                     }
                                                                                 </span>
                                                                                 <span className="text-xs font-medium text-[#888] line-through">
@@ -133,7 +133,7 @@ const WishlistHeader = () => {
                                                                                 </span>
                                                                             </div>
                                                                             <div>
-                                                                                {productInstance.fieldsValue.map(
+                                                                                {productInstance?.fieldsValue?.map(
                                                                                     (
                                                                                         item
                                                                                     ) => (
