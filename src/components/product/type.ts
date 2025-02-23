@@ -31,7 +31,7 @@ export type InstancesProps = {
     isInFavoriteWishlist: boolean
 }
 
-export type ProductProps = {
+export type Product = {
     id: string
     createdAt: string
     updatedAt: string
@@ -124,11 +124,11 @@ export type AttributesProps = {
     }
 }
 
-export type Product = {
+export type ProductResult = {
     success: boolean
     result: {
         instances: InstancesProps[]
-        product: ProductProps
+        product: Product
         suggestedInstance: SuggestedInstanceProps
         attributes: AttributesProps[]
     }

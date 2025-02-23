@@ -14,8 +14,9 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
+import { Product } from '../type'
 
-export default function AboutProduct() {
+export default function AboutProduct({}:{product:Product,}) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const { product, suggestedInstance } = useProductData()

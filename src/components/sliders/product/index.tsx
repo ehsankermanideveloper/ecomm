@@ -4,10 +4,9 @@ import useProductData from '@/queries/product/useProductData'
 import { useState } from 'react'
 import Image from '../../image'
 import ModalProductGallery from '../../modals/product-gallery'
+import { Product } from '@/components/product/type'
 
-export default function SliderProduct() {
-    const { product } = useProductData()
-
+export default function SliderProduct(product: Product) {
     const previewCountImage = 4
 
     const galleries = product?.galleries
@@ -17,7 +16,6 @@ export default function SliderProduct() {
     return (
         <>
             <div className="flex items-start gap-5">
-               
                 <div className="relative hidden w-32 flex-col gap-5 lg:flex">
                     {galleries?.map(
                         ({ file }, index) =>
@@ -33,12 +31,9 @@ export default function SliderProduct() {
                                             }}
                                         >
                                             <Image
-                                                src={
-                                                    file.link ??
-                                                    ''
-                                                }
-                                        priority={false}
-                                        alt=""
+                                                src={file.link ?? ''}
+                                                priority={false}
+                                                alt=""
                                                 width={200}
                                                 height={200}
                                                 className="h-full w-full"
@@ -70,22 +65,16 @@ export default function SliderProduct() {
                     )}
                 </div>
 
-               
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
                     <Image
-                        src={
-                            galleries
-                                ? galleries[slide]?.file.link
-                                : ''
-                        }
-                                        priority={false}
+                        src={galleries ? galleries[slide]?.file.link : ''}
+                        priority={false}
                         alt=""
                         width={605}
                         height={605}
                         className="h-full w-full"
                     />
 
-                    
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
                         {galleries?.map((item, index) => (
                             <button
