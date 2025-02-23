@@ -49,7 +49,7 @@ const LOCALE_COOKIE_NAME = 'NEXT_LOCALE'
 
 const useLocale = () => {
     const params = useParams()
-    const localeCode = params?.locale ?? LocaleCode.DA
+    const localeCode = params?.locale
 
     const { data } = useLanguages()
 

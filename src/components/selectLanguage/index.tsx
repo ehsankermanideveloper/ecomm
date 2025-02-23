@@ -1,9 +1,12 @@
 'use client'
 
+import { defaultLocale } from '@/config'
 import useLocale, { LocaleCode } from '@/hooks/useLocale'
-import { usePathname } from '@/navigation'
-import { useRouter } from 'next/navigation'
-import { useEffect, type FC } from 'react'
+import { cn } from '@/lib/utils'
+import { usePathname, useRouter } from '@/navigation'
+import { Global } from 'iconsax-react'
+import { useParams } from 'next/navigation'
+import { startTransition, useEffect, type FC } from 'react'
 import {
     Select,
     SelectContent,
@@ -11,9 +14,6 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
-import { Global } from 'iconsax-react'
-import { cn } from '@/lib/utils'
-import { defaultLocale } from '@/config'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -21,17 +21,22 @@ interface SelectLanguageProps {
 
 const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { locales, locale } = useLocale()
-    const { push } = useRouter()
+    const { replace } = useRouter()
     const pathname = usePathname()
+    const params = useParams()
 
     const handleChangeLocale = async (locale: LocaleCode) => {
-        push(`/${locale}/${pathname}`)
+        startTransition(() => {
+            // @ts-expect-error
+            replace({ pathname, params }, { locale })
+        })
     }
 
     useEffect(() => {
-        document.documentElement.lang =
-            locale?.localeCode ?? defaultLocale ?? 'fa-Af'
-        document.documentElement.dir = locale?.direction ?? 'ltr'
+        if (locale) {
+            document.documentElement.lang = locale?.localeCode || defaultLocale
+            document.documentElement.dir = locale?.direction || 'ltr'
+        }
     }, [locale])
 
     return (
