@@ -8,24 +8,20 @@ interface ShowCategoryProps {
     url: string
     id: string
     children?: [] | MenuTreeCategoriesItemType[]
-    onClose: () => void
+    onClose?: () => void
 }
 
 const ShowCategory: FC<ShowCategoryProps> = ({
     children,
-   
-    onClose,
+
+    onClose = () => {},
 }) => {
     const [showCategorySelected, setShowCategorySelected] =
         useState<MenuTreeCategoriesItemType | null>(null)
 
-   
-
     useEffect(() => {
         if (children?.[0]) setShowCategorySelected(children?.[0])
     }, [])
-
-
 
     const handlePrevious = () => {
         const index = children?.findIndex(
@@ -50,7 +46,7 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                 : null
     }
     return (
-        <div className="m-auto flex h-fit pb-5 max-w-[90rem] w-full flex-row justify-between overflow-x-auto rounded-2xl bg-white">
+        <div className="m-auto flex h-fit w-full max-w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white pb-5">
             <KeyHandlerComponent
                 up={handlePrevious}
                 down={handleNext}
@@ -81,9 +77,9 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                     ))}
                 </ul> */}
 
-                <ul className="grid sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-y-10 w-full ps-6 pt-8">
+                <ul className="grid w-full gap-y-10 ps-6 pt-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-28">
                     {children?.map((subCategory) => (
-                        <li key={subCategory?.id} className='col-span-1'>
+                        <li key={subCategory?.id} className="col-span-1">
                             <ShowSubCategory {...subCategory} />
                         </li>
                     ))}

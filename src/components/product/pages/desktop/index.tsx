@@ -9,7 +9,6 @@ import FeatureCompareProducts from '@/components/product/features/compareProduct
 import InformationProduct from '@/components/product/info'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
-import useReviewRating from '@/hooks/useReviewRating'
 import useProductData from '@/queries/product/useProductData'
 import useProductRelated from '@/queries/product/useProductRelated'
 import useReviews from '@/queries/reviews/useReviews'
