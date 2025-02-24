@@ -16,6 +16,14 @@ const productReviews: FC<productReviewsProps> = ({
     instanceId = '',
 }) => {
     const { data } = useReviews(productId)
+
+    if (data?.result?.length === 0)
+        return (
+            <ContainerPrimary className="">
+                <CustomerRatings productInstanceId={instanceId} />
+            </ContainerPrimary>
+        )
+
     if (data?.result?.length ?? 0)
         return (
             <ContainerPrimary className="flex flex-row items-start justify-start">
