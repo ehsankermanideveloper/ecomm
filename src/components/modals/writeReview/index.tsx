@@ -21,7 +21,7 @@ type Props = {
 
 export default function ModalWriteReview({
     productInstanceId,
-    onClose=()=>{console.log('defalt')},
+    onClose=()=>{},
 }: Props) {
     const t = useTranslations()
     const searchParams = useSearchParams()

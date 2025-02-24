@@ -1,44 +1,22 @@
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
 import AboutProduct from '@/components/product/aboutProduct'
-import FeatureCompareProducts from '@/components/product/features/compareProducts'
 import InformationProduct from '@/components/product/info'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
+import { Suspense } from 'react'
+import RelatedProduct from '../../relatedProduct'
 import { ProductResult } from '../../type'
-import { useTranslations } from 'next-intl'
-import useProductData from '@/queries/product/useProductData'
+import ProductReviews from '../productReviews'
+import CustomerRatings from '../../customerRatings'
 
 type Props = {
     product?: ProductResult
 }
 
 export default function ProductPage({ product }: Props) {
-    // console.log({product:product?.product})
-    // const translateProduct = useTranslations('productPage')
-
-    // const {  suggestedInstance, isLoading } = useProductData()
-    // const { data: reviewsData } = useReviews(slug[1])
-
-    // const productInstanceId = suggestedInstance?.id
-
-    // const [relatedProduct, setRelatedProduct] = useState()
-
-    // const { data } = useProductRelated({
-    //     productId: product?.id,
-    //     slug: product?.category?.slug ?? '',
-    // })
-
-    // useEffect(() => {
-    //     if (data?.result?.length) {
-    //         setRelatedProduct(data?.result)
-    //     }
-    // }, [data])
-
-    // if (isLoading) return <ProductPageSkeleton />
     return (
         <>
-            {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
                     <SliderProduct product={product?.product} />
@@ -57,35 +35,19 @@ export default function ProductPage({ product }: Props) {
                 />
             </ContainerPrimary>
 
-            {/* suggestion */}
-            {/* <ContainerPrimary>
-                <CarouselProducts
-                    title={translateProduct('products-related')}
-                    data={relatedProduct ? relatedProduct : []}
+            <RelatedProduct categorySlug={product?.product?.category?.slug} />
+
+            <ContainerPrimary className="py-5">
+                <CustomerRatings
+                    productInstanceId={product?.suggestedInstance?.id ?? ''}
                 />
-
-            </ContainerPrimary> */}
-            {/* {false && <CarouselTrendingProducts />} */}
-
-            {/* reviews */}
-            {/* <ContainerPrimary className="mt-20 flex gap-5"> */}
-            {/* <ContainerProduct className="mt-10">
-                    <CustomerRatings productInstanceId={productInstanceId} />
-
-                    {(reviewsData?.result?.length ?? 0) > 0 && (
-                        <>
-                            <hr className="mt-10 hidden border-t-2 lg:block" />
-
-                            <div className="flex flex-col gap-10">
-                                {false && <CarouselProductCustomerImages />}
-
-                                {false && <CompareReviews />}
-
-                                <AllReviews />
-                            </div>
-                        </>
-                    )}
-                </ContainerProduct> */}
+            </ContainerPrimary>
+            <Suspense>
+                <ProductReviews
+                    productId={product?.suggestedInstance?.slug ?? ''}
+                    instanceId={product?.suggestedInstance?.id ?? ''}
+                />
+            </Suspense>
 
             {/* <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-primary-50 py-3">

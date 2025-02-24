@@ -50,7 +50,7 @@ export default function ProductReviews() {
     const translateProduct = useTranslations('productPage')
     const { slug } = useParams()
 
-    const rating = useReviewRating()
+    const rating = useReviewRating((slug as string) ?? '')
     const largeScreen = useLargeScreen()
 
     const { data: dataAllReviews } = useQuery({
@@ -102,6 +102,7 @@ export default function ProductReviews() {
                                             number={total}
                                             className="text-lg"
                                             sizeStar="24"
+                                            instanceSlug={slug as string}
                                         />
                                     </>
                                 ) : (
@@ -116,6 +117,7 @@ export default function ProductReviews() {
                                                 number={total}
                                                 className="text-lg"
                                                 sizeStar="24"
+                                                instanceSlug={slug as string}
                                             />
                                         </div>
                                         <Modal2
@@ -124,10 +126,11 @@ export default function ProductReviews() {
                                                     {t('writeAReview')}
                                                 </button>
                                             }
-                                            
                                             component={(props) => (
                                                 <ModalWriteReview
-                                                    onClose={()=>props.handleClose()}
+                                                    onClose={() =>
+                                                        props.handleClose()
+                                                    }
                                                     productInstanceId={
                                                         product?.id
                                                     }

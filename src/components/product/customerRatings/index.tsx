@@ -10,7 +10,11 @@ import ReviewCount from '../reviewCount'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 
-export default function CustomerRatings({ productInstanceId }: any) {
+export default function CustomerRatings({
+    productInstanceId,
+}: {
+    productInstanceId: string
+}) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const router = useRouter()
@@ -37,7 +41,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
                         <p className="text-base font-normal text-base-black">
-                            {t('New reviews yet on this product !')}
+                            {t('Your-experience-is-valuable')}
                         </p>
                     ) : (
                         <>
@@ -50,6 +54,7 @@ export default function CustomerRatings({ productInstanceId }: any) {
                                 number={data?.result?.total ?? 0}
                                 className="text-lg"
                                 sizeStar="24"
+                                instanceSlug={productInstanceSlug ?? ''}
                             />
 
                             {!largeScreen && (
