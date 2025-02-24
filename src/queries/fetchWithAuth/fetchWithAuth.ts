@@ -13,8 +13,6 @@ export default async function fetchWithAuth(
 
     const language = Cookies.get('NEXT_LOCALE') || defaultLocale
 
-    // const state = store.getState()
-    // const accessToken = state.auth.accessToken
     const token = await getSession()
     const accessToken = token.accessToken
     const headers = new Headers(options.headers || {})

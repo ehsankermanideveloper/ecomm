@@ -27,8 +27,11 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
 
     const handleChangeLocale = async (locale: LocaleCode) => {
         startTransition(() => {
-            // @ts-expect-error
-            replace({ pathname, params }, { locale })
+            replace(
+                // @ts-expect-error
+                { pathname: pathname + window.location.search, params },
+                { locale }
+            )
         })
     }
 

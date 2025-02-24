@@ -12,14 +12,17 @@ export default async function middleware(request: NextRequest) {
             '/'
         )[1] as (typeof locales)[number]
 
-        const currentLocale =
-            pathnameLocale && locales.includes(pathnameLocale)
-                ? pathnameLocale
-                : defaultLocale
+        const lang = request.cookies.get('NEXT_LOCALE')?.value || defaultLocale
+        request.headers.set('accept-language', lang)
 
-        if (pathnameLocale && !locales.includes(pathnameLocale)) {
+        const accessToken = request.cookies.get('accessToken')?.value
+        if (!accessToken && pathname.includes(`/dashboard`)) {
+            return NextResponse.redirect(new URL(`/${lang}/auth`, request.url))
+        }
+
+        if (!pathnameLocale || !locales.includes(pathnameLocale)) {
             return NextResponse.redirect(
-                new URL(`/${currentLocale}`, request.url)
+                new URL(`/${lang}${pathname}`, request.url)
             )
         }
 
@@ -37,6 +40,6 @@ export const config = {
         '/',
         '/[a-z]{2,}/:path*',
         '/dashboard/:path*',
-        '/((?!_next|_vercel|api|.*\\..*).*)',
+        '/((?!_next|_vercel|api|.*..*).*)',
     ],
 }

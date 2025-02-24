@@ -1,13 +1,9 @@
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
 import AppProviders from '@/appProviders'
-import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import { cn } from '@/lib/utils'
 import { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
 import { ReactNode } from 'react'
 import { DM_Sans, Vazirmatn, Yekan } from './fonts'
-import './styles.css'
 import './markdown.css'
+import './styles.css'
 
 type Props = {
     children: ReactNode
@@ -22,11 +18,11 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-    title: 'PWA with Next 14',
+    title: 'PWA 4Sough',
     description: 'PWA application with Next 14',
     generator: 'Next.js',
     manifest: '/manifest.json',
-    keywords: ['nextjs', 'nextjs14', 'next14', 'pwa', 'next-pwa'],
+    keywords: ['4Sough'],
     icons: [
         { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
         {
@@ -39,5 +35,13 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Props) {
-    return children
+    return (
+        <html
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+        >
+            <body className={'flex h-full flex-col'}>
+                <AppProviders>{children}</AppProviders>
+            </body>
+        </html>
+    )
 }
