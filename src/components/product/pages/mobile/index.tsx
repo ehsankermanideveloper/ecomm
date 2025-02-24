@@ -54,7 +54,9 @@ export default function ProductPageMobile({
                         {instance?.store.name}
                     </p>
 
-                    <ReviewCount />
+                    <ReviewCount
+                        instanceSlug={product?.suggestedInstance?.slug ?? ''}
+                    />
                 </div>
 
                 <h1 className="mt-3 text-xl font-bold text-black">

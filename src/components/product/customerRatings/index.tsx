@@ -10,7 +10,11 @@ import ReviewCount from '../reviewCount'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 
-export default function CustomerRatings({ productInstanceId }: {productInstanceId:string}) {
+export default function CustomerRatings({
+    productInstanceId,
+}: {
+    productInstanceId: string
+}) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
     const router = useRouter()
@@ -50,6 +54,7 @@ export default function CustomerRatings({ productInstanceId }: {productInstanceI
                                 number={data?.result?.total ?? 0}
                                 className="text-lg"
                                 sizeStar="24"
+                                instanceSlug={productInstanceSlug ?? ''}
                             />
 
                             {!largeScreen && (

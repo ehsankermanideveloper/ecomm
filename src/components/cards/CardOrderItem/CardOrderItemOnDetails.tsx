@@ -111,7 +111,11 @@ export default function CardOrderItemOnDetails({
             </div>
             {slug === 'delivered' && code && (
                 <div className="flex items-center">
-                    <ReviewCount rate={4.6} title="Your Review Point" />
+                    <ReviewCount
+                        rate={4.6}
+                        title="Your Review Point"
+                        instanceSlug={productInstance?.slug ?? ''}
+                    />
 
                     <ButtonModal
                         activeModal="write-review"

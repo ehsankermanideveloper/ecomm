@@ -114,7 +114,11 @@ export default function OrderItemOnList({
             </div>
             {slug === 'delivered' && code && (
                 <div className="flex items-center">
-                    <ReviewCount rate={4.6} title={t('review-point')} />
+                    <ReviewCount
+                        rate={4.6}
+                        title={t('review-point')}
+                        instanceSlug={productInstance?.slug??''}
+                    />
 
                     <ButtonModal
                         activeModal="write-review"
