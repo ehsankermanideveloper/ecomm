@@ -35,6 +35,7 @@ export default function ButtonAddToCart({
             <Modal2
                 className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                 open={open}
+                closeTime={open ? 4000 : undefined}
                 modalName=""
                 trigger={''}
                 component={<ModalAddToCart {...cart} />}
@@ -42,7 +43,7 @@ export default function ButtonAddToCart({
 
             <ButtonModal
                 onClick={handleAddToCart}
-                data-testid='addToCart'
+                data-testid="addToCart"
                 className={cn(
                     'flex h-12 w-60 items-center justify-center rounded-xl bg-primary-600 text-lg font-semibold text-white',
                     className

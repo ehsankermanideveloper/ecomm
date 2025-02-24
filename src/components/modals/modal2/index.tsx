@@ -37,6 +37,7 @@ type Props = {
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     componentProps?: any
     isAuth?: boolean
+    closeTime?: number
 }
 
 export default function Modal2({
@@ -48,6 +49,7 @@ export default function Modal2({
     trigger,
     componentProps,
     isAuth,
+    closeTime,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
@@ -76,6 +78,16 @@ export default function Modal2({
 
         if (!!open) router.push(pathname)
     }
+
+    React.useEffect(() => {
+        if (closeTime && open) {
+            const timeoutId = setTimeout(() => {
+                setOpen(false)
+            }, closeTime)
+
+            return () => clearTimeout(timeoutId)
+        }
+    }, [closeTime, open])
 
     if (isDesktop) {
         return (
