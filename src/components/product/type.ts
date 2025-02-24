@@ -1,4 +1,4 @@
-import { FormattedPrice } from "@/queries/types"
+import { FormattedPrice } from '@/queries/types'
 
 export type InstancesProps = {
     id: string
@@ -7,7 +7,7 @@ export type InstancesProps = {
     slug: string
     uniqueSlug: string
     price: number
-    formattedPrice:FormattedPrice
+    formattedPrice: FormattedPrice
     priceUpdatedAt: null
     store: {
         name: string
@@ -76,7 +76,7 @@ export type SuggestedInstanceProps = {
     slug: string
     uniqueSlug: string
     price: number
-    formattedPrice:FormattedPrice
+    formattedPrice: FormattedPrice
     currency?: string
     priceUpdatedAt: null
     store: {
@@ -125,11 +125,8 @@ export type AttributesProps = {
 }
 
 export type ProductResult = {
-    success: boolean
-    result: {
-        instances: InstancesProps[]
-        product: Product
-        suggestedInstance: SuggestedInstanceProps
-        attributes: AttributesProps[]
-    }
+    instances: InstancesProps[]
+    product: Product
+    suggestedInstance: SuggestedInstanceProps
+    attributes: AttributesProps[]
 }

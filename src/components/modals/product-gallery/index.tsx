@@ -1,20 +1,18 @@
 'use client'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import Image from '@/components/image'
-import useProductData from '@/queries/product/useProductData'
+import { Product } from '@/components/product/type'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 type ModalProductGalleryProps = {
     defaultIndex?: number
+    galleries?: Product['galleries']
 }
 export default function ModalProductGallery({
     defaultIndex = 0,
+    galleries = [],
 }: ModalProductGalleryProps) {
-    const { product } = useProductData()
-
-    const galleries = product?.galleries || []
-
     return (
         <div className="relative flex h-dvh flex-col overflow-y-auto rounded-2xl lg:h-full">
             <style>{`#productGallery>img {
@@ -56,7 +54,7 @@ export default function ModalProductGallery({
                         >
                             <Image
                                 src={file?.link}
-                                        priority={false}
+                                priority={false}
                                 alt=""
                                 width={605}
                                 height={605}

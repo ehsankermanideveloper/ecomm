@@ -9,7 +9,7 @@ export default function useGetCaptcha(uid: string) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`${apiUrl}/captcha?lang=en`, {
+                const response = await fetch(`${apiUrl}/captcha`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({

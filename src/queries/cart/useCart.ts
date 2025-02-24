@@ -223,9 +223,9 @@ export const useCartActions = () => {
         refetch,
     } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
 
-    useEffect(() => {
-        setLoading(isCartLoading)
-    }, [isCartLoading])
+    // useEffect(() => {
+    //     setLoading(isCartLoading)
+    // }, [isCartLoading])
 
     const getData = async () => {
         setLoading(false)

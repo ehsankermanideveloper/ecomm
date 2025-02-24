@@ -1,7 +1,5 @@
 'use client'
-
 import { CreateTicket } from '@/components/ticketing'
-import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -14,12 +12,18 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import { Product } from '../type'
+import { Product, SuggestedInstanceProps } from '../type'
+import { Suspense } from 'react'
 
-export default function AboutProduct({}:{product:Product,}) {
+export default function AboutProduct({
+    product,
+    suggestedInstance,
+}: {
+    product?: Product
+    suggestedInstance?: SuggestedInstanceProps
+}) {
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
-    const { product, suggestedInstance } = useProductData()
 
     const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 
@@ -82,18 +86,19 @@ export default function AboutProduct({}:{product:Product,}) {
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
-
-            <CreateTicket
-                trigger={
-                    <div className="mt-4 flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline lg:hidden">
-                        <InfoCircle size="1.125rem" />
-                        <span>{t('Report-This-item')}</span>
-                    </div>
-                }
-                refType={TicketTypeEnum?.PRODUCT}
-                refId={suggestedInstance?.id}
-                refSubject={suggestedInstance?.name}
-            />
+            <Suspense>
+                <CreateTicket
+                    trigger={
+                        <div className="mt-4 flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline lg:hidden">
+                            <InfoCircle size="1.125rem" />
+                            <span>{t('Report-This-item')}</span>
+                        </div>
+                    }
+                    refType={TicketTypeEnum?.PRODUCT}
+                    refId={suggestedInstance?.id}
+                    refSubject={suggestedInstance?.name}
+                />
+            </Suspense>
         </div>
     )
 }

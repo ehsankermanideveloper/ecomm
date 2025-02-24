@@ -1,15 +1,16 @@
 'use client'
+import CardSeller from '@/components/cards/sellers'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import ButtonShowMoreLess from '../../buttons/show-more-less'
-import { type Sellers } from './type'
-import CardSeller from '@/components/cards/sellers'
-import { Seller } from '@/components/cards/sellers/type'
-import useProductData from '@/queries/product/useProductData'
-import { useTranslations } from 'next-intl'
+import { InstancesProps } from '../type'
 
-export default function Sellers() {
+export default function Sellers({
+    instances,
+}: {
+    instances?: InstancesProps[]
+}) {
     const translateProduct = useTranslations('productPage')
-    const { instances } = useProductData()
     const [previewSellers, setPreviewSellers] = useState(3)
     if (instances?.length === 0) return null
 
@@ -31,7 +32,7 @@ export default function Sellers() {
 
             {/* more seller button */}
 
-            {instances?.length > 3 && (
+            {instances?.length && instances?.length > 3 && (
                 <ButtonShowMoreLess
                     setter={setPreviewSellers}
                     moreCount={instances?.length}

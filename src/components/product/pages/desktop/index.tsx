@@ -1,4 +1,3 @@
-
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
 import AboutProduct from '@/components/product/aboutProduct'
@@ -6,28 +5,24 @@ import FeatureCompareProducts from '@/components/product/features/compareProduct
 import InformationProduct from '@/components/product/info'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
-import useProductData from '@/queries/product/useProductData'
-import useProductRelated from '@/queries/product/useProductRelated'
-import useReviews from '@/queries/reviews/useReviews'
-import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
 import { ProductResult } from '../../type'
-import ProductPageSkeleton from './ProductPageSkeleton'
+import { useTranslations } from 'next-intl'
+import useProductData from '@/queries/product/useProductData'
 
 type Props = {
     product?: ProductResult
 }
 
-export default function ProductPage({}: Props) {
+export default function ProductPage({ product }: Props) {
+    // console.log({product:product?.product})
     // const translateProduct = useTranslations('productPage')
-    // const { slug } = useParams()
-    // const { product, suggestedInstance, isLoading } = useProductData()
+
+    // const {  suggestedInstance, isLoading } = useProductData()
     // const { data: reviewsData } = useReviews(slug[1])
 
     // const productInstanceId = suggestedInstance?.id
 
-    const [relatedProduct, setRelatedProduct] = useState()
+    // const [relatedProduct, setRelatedProduct] = useState()
 
     // const { data } = useProductRelated({
     //     productId: product?.id,
@@ -46,13 +41,20 @@ export default function ProductPage({}: Props) {
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
-                    <SliderProduct  {...product} />
-                    <AboutProduct />
-                    <Sellers />
+                    <SliderProduct product={product?.product} />
+                    <AboutProduct
+                        product={product?.product}
+                        suggestedInstance={product?.suggestedInstance}
+                    />
+                    <Sellers instances={product?.instances} />
 
-                    {false && <FeatureCompareProducts />}
+                    {/* {false && <FeatureCompareProducts />} */}
                 </ContainerProduct>
-                <InformationProduct />
+                <InformationProduct
+                    attributes={product?.attributes}
+                    product={product?.product}
+                    suggestedInstance={product?.suggestedInstance}
+                />
             </ContainerPrimary>
 
             {/* suggestion */}

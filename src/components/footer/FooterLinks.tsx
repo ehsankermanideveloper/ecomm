@@ -163,6 +163,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 className="pointer-events-none select-none opacity-50"
                             >
                                 <Button
+                                    disabled
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >

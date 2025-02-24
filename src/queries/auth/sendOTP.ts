@@ -15,7 +15,7 @@ type Props = {
 type Result = { ts: number; message?: string }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
-    const response = await fetch(`${apiUrl}/auth/send-code?lang=en`, {
+    const response = await fetch(`${apiUrl}/auth/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

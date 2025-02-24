@@ -3,22 +3,22 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default function useProductRelated({
     productId,
-    slug,
+    categorySlug,
 }: {
-    slug: string
-    productId: string
+    categorySlug?: string
+    productId?: string
 }) {
     return useQuery({
-        queryKey: ['related-products', slug, productId],
+        queryKey: ['related-products', categorySlug, productId],
         queryFn: () => {
-            if (!slug) {
+            if (!categorySlug) {
                 return Promise.reject(new Error('Slug is required'))
             }
             return fetchWithAuth(
-                `/market/related-products/by-category/${slug}?productId=${productId}`
+                `/market/related-products/by-category/${categorySlug}?productId=${productId}`
             ).then((r) => r.json())
         },
-        enabled: !!slug,
+        enabled: !!categorySlug,
         retry: 1,
     })
 }

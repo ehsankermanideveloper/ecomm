@@ -29,7 +29,7 @@ export type ForgetResponseData = {
 export const verifyOTP = async (
     data: Props
 ): Promise<Response<LoginResponseData | ForgetResponseData>> => {
-    const response = await fetch(`${apiUrl}/auth/verify-code?lang=en`, {
+    const response = await fetch(`${apiUrl}/auth/verify-code`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

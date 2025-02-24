@@ -1,17 +1,18 @@
 'use client'
 import Modal2 from '@/components/modals/modal2'
-import useProductData from '@/queries/product/useProductData'
+import { Product } from '@/components/product/type'
 import { useState } from 'react'
 import Image from '../../image'
 import ModalProductGallery from '../../modals/product-gallery'
-import { Product } from '@/components/product/type'
 
-export default function SliderProduct(product: Product) {
+export default function SliderProduct({ product }: { product?: Product }) {
     const previewCountImage = 4
 
     const galleries = product?.galleries
 
     const [slide, setSlide] = useState(0)
+
+    console.log({ product })
 
     return (
         <>
@@ -42,6 +43,7 @@ export default function SliderProduct(product: Product) {
                                     }
                                     component={
                                         <ModalProductGallery
+                                            galleries={galleries}
                                             defaultIndex={index}
                                         />
                                     }
@@ -58,7 +60,12 @@ export default function SliderProduct(product: Product) {
                                     +{(galleries?.length ?? 0) - 4}
                                 </button>
                             }
-                            component={<ModalProductGallery defaultIndex={3} />}
+                            component={
+                                <ModalProductGallery
+                                    defaultIndex={3}
+                                    galleries={galleries}
+                                />
+                            }
                             modalName=""
                             className="!p-0 lg:h-auto lg:max-w-xl"
                         />

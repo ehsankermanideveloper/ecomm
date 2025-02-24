@@ -15,7 +15,7 @@ type DataType = {
 
 // check user exist
 export const refreshTokenApi = async ({ token, lang = 'en' }: Props) => {
-    return await fetch(`${apiUrl}/auth/refresh?lang=${lang}`, {
+    return await fetch(`${apiUrl}/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

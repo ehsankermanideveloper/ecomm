@@ -1,3 +1,4 @@
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
@@ -18,7 +19,7 @@ export const checkUser = async ({
     emailOrPhoneNumber,
     lang = 'en',
 }: Props): Promise<Response<Result>> => {
-    const response = await fetch(`${apiUrl}/auth/check-user?lang=${lang}`, {
+    const response = await fetchWithAuth(`/auth/check-user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
