@@ -2,15 +2,15 @@
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
 import { Link } from '@/navigation'
-import { ArrowRight2, ShieldTick } from 'iconsax-react'
-import Image from 'next/image'
+import { ShieldTick } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import Breadcrumb from '../../../breadcrumb'
-import { useTranslations } from 'next-intl'
 import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
 import SliderProductMobile from '../../../sliders/product-mobile'
 import AboutProduct from '../../aboutProduct'
+import CustomerRatings from '../../customerRatings'
 import FeatureColors from '../../features/colors'
 import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
@@ -18,7 +18,6 @@ import ReviewCount from '../../reviewCount'
 import Sellers from '../../sellers'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
-import CustomerRatings from '../../customerRatings'
 
 export default function ProductPageMobile({
     product,
@@ -161,10 +160,15 @@ export default function ProductPageMobile({
             <hr className="border-t-8" />
 
             <ContainerPrimary className="py-5">
-                <CustomerRatings />
+                <CustomerRatings
+                    productInstanceId={product?.suggestedInstance?.id ?? ''}
+                />
             </ContainerPrimary>
 
-            <ProductReviews productId={product?.suggestedInstance?.slug} />
+            <ProductReviews
+                productId={product?.suggestedInstance?.slug ?? ''}
+                instanceId={product?.suggestedInstance?.id ?? ''}
+            />
 
             <div className="mt-auto py-16">
                 <div

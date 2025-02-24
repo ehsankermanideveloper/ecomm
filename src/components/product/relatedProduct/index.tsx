@@ -1,3 +1,4 @@
+'use client'
 import CarouselProducts from '@/components/carousels/products'
 import ContainerPrimary from '@/components/containers/primary'
 import useProductRelated from '@/queries/product/useProductRelated'
@@ -17,11 +18,13 @@ const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
         productId: slug[0],
     })
 
+    console.log({data})
+
     return (
         <ContainerPrimary className="pb-10">
             <CarouselProducts
                 title={translateProduct('products-related')}
-                data={data?.relatedProduct}
+                data={data?.result}
             />
         </ContainerPrimary>
     )
