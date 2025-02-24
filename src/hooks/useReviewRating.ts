@@ -1,3 +1,4 @@
+
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'

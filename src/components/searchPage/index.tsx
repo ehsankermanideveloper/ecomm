@@ -3,7 +3,7 @@ import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import { FilterSearch } from 'iconsax-react'
 import { useSearchParams } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 import ContainerPrimary from '@/components/containers/primary'
 import Products from '@/components/productList/products'
@@ -12,8 +12,12 @@ import useFilterQuery from '@/hooks/useFilterQuery'
 import useLoading from '@/hooks/useLoading'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import { useSearchByURL } from '@/queries/search/useSearchByUrl'
+import SkeletonProductList from '../productList/SkeletonProductList'
+import { SkeletonCard } from '../loading/skeleton'
 
 export default function Search() {
+    const [sort, setSort] = useState('')
+
     const searchParams = useSearchParams()
     const { setLoading } = useLoading()
     const q = searchParams.get('q')
@@ -26,16 +30,14 @@ export default function Search() {
         { title: 'Sub page', url: '/product/saving-3/kkkk' },
     ]
 
-    const { data, fetchNextPage, isLoading, hasNextPage } = useProductSearch({q,query,url} )
-
-  
-
-    useEffect(() => {
-        setLoading(isLoading)
-    }, [isLoading])
+    const { data, fetchNextPage, isLoading, hasNextPage } = useProductSearch({
+        q,
+        query,
+        url,
+        sort,
+    })
 
     const filters = data?.pages?.[0]?.result?.filters ?? null
-    const sortOptions = data?.pages?.[0]?.result?.sortOptions
     const total = data?.pages[0]?.pagination?.total ?? 0
 
     return (
@@ -53,21 +55,34 @@ export default function Search() {
                     >
                         <FilterSidebar filters={filters} />
                     </MobileFilterLayout>
-                    <RowFilterSection sortOptions={sortOptions ?? []} />
+                    <RowFilterSection
+                        className="my-5 hidden lg:flex"
+                        currentSort={data?.pages?.[0]?.result?.sort?.current}
+                        onSelectSort={setSort}
+                        sortOptions={data?.pages?.[0].result?.sortOptions}
+                    />
                 </div>
 
-                <FilterSidebar
-                    className="col-span-3 hidden lg:flex"
-                    filters={filters}
-                />
-                <Products
-                    productCount={total}
-                    className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                    items={data?.pages ?? []}
-                    description={''}
-                    title={q ?? ''}
-                    fetchNextPage={fetchNextPage}
-                />
+                {isLoading ? (
+                    <SkeletonCard className="col-span-3 my-0 h-96" />
+                ) : (
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
+                        filters={filters}
+                    />
+                )}
+                {isLoading ? (
+                    <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+                ) : (
+                    <Products
+                        productCount={total}
+                        className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                        items={data?.pages ?? []}
+                        description={''}
+                        title={q ?? ''}
+                        fetchNextPage={fetchNextPage}
+                    />
+                )}
             </div>
         </ContainerPrimary>
     )

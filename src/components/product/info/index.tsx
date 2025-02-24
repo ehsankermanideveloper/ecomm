@@ -1,28 +1,33 @@
-'use client'
+import ButtonFavorite from '@/components/buttons/favorite'
 import Modal2 from '@/components/modals/modal2'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
-import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
-import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { Profile2User, Share, ShieldTick } from 'iconsax-react'
+import { Share, ShieldTick } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Fragment } from 'react'
+import dynamic from 'next/dynamic'
+import { Fragment, Suspense } from 'react'
 import Breadcrumb from '../../breadcrumb'
 import FeatureColors from '../features/colors'
 import FeatureProtection from '../features/protection'
 import FeatureSelect from '../features/select'
-import ReviewCount from '../reviewCount'
+
+import { AttributesProps, Product, SuggestedInstanceProps } from '../type'
 import FeatureInfoIsNotProduct from './isNotProduct'
 import FeatureInfoIsProduct from './isProduct'
-import ButtonFavorite from '@/components/buttons/favorite'
 
-export default function InformationProduct() {
-    const { product, attributes, suggestedInstance } = useProductData()
-    const dataReview = useReviewRating()
-
+export default function InformationProduct({
+    product,
+    suggestedInstance,
+    attributes,
+}: {
+    product?: Product
+    suggestedInstance?: SuggestedInstanceProps
+    attributes?: AttributesProps[]
+}) {
+    // const ReviewCount = dynamic(() => import('../reviewCount'))
     const t = useTranslations()
     const translateProduct = useTranslations('productPage')
 
@@ -85,21 +90,19 @@ export default function InformationProduct() {
                             </button>
                         }
                     />
-
-                    <ReviewCount
-                        rate={dataReview?.result?.avg}
-                        number={dataReview?.result?.total}
-                    />
+                    {/* <Suspense>
+                        <ReviewCount />
+                    </Suspense> */}
 
                     <div className="flex flex-col gap-2">
                         <p className="text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
-                        <h1 className="w-[26.875rem] text-2xl font-bold ">
+                        <h1 className="w-[26.875rem] text-2xl font-bold">
                             {product?.name}
                         </h1>
-                        <span className='text-grayscale-500'>{title}</span>
+                        <span className="text-grayscale-500">{title}</span>
                     </div>
 
                     {true ? (

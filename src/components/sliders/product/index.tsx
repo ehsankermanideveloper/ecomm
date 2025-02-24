@@ -1,23 +1,22 @@
 'use client'
 import Modal2 from '@/components/modals/modal2'
-import useProductData from '@/queries/product/useProductData'
+import { Product } from '@/components/product/type'
 import { useState } from 'react'
 import Image from '../../image'
 import ModalProductGallery from '../../modals/product-gallery'
 
-export default function SliderProduct() {
-    const { product } = useProductData()
-
+export default function SliderProduct({ product }: { product?: Product }) {
     const previewCountImage = 4
 
     const galleries = product?.galleries
 
     const [slide, setSlide] = useState(0)
 
+    console.log({ product })
+
     return (
         <>
             <div className="flex items-start gap-5">
-               
                 <div className="relative hidden w-32 flex-col gap-5 lg:flex">
                     {galleries?.map(
                         ({ file }, index) =>
@@ -33,12 +32,9 @@ export default function SliderProduct() {
                                             }}
                                         >
                                             <Image
-                                                src={
-                                                    file.link ??
-                                                    ''
-                                                }
-                                        priority={false}
-                                        alt=""
+                                                src={file.link ?? ''}
+                                                priority={false}
+                                                alt=""
                                                 width={200}
                                                 height={200}
                                                 className="h-full w-full"
@@ -47,6 +43,7 @@ export default function SliderProduct() {
                                     }
                                     component={
                                         <ModalProductGallery
+                                            galleries={galleries}
                                             defaultIndex={index}
                                         />
                                     }
@@ -63,29 +60,28 @@ export default function SliderProduct() {
                                     +{(galleries?.length ?? 0) - 4}
                                 </button>
                             }
-                            component={<ModalProductGallery defaultIndex={3} />}
+                            component={
+                                <ModalProductGallery
+                                    defaultIndex={3}
+                                    galleries={galleries}
+                                />
+                            }
                             modalName=""
                             className="!p-0 lg:h-auto lg:max-w-xl"
                         />
                     )}
                 </div>
 
-               
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
                     <Image
-                        src={
-                            galleries
-                                ? galleries[slide]?.file.link
-                                : ''
-                        }
-                                        priority={false}
+                        src={galleries ? galleries[slide]?.file.link : ''}
+                        priority={false}
                         alt=""
                         width={605}
                         height={605}
                         className="h-full w-full"
                     />
 
-                    
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
                         {galleries?.map((item, index) => (
                             <button

@@ -1,29 +1,47 @@
-'use client'
+import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
-import React, { Suspense } from 'react'
+import type { ProductResult } from '@/components/product/type'
+import { Response } from '@/queries/types'
+import React from 'react'
 
-// const apiBase = process.env.NEXT_PUBLIC_API_URL
+const apiBase = process.env.NEXT_PUBLIC_API_URL
 
-// export async function generateStaticParams() {
-//     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
+export async function generateStaticParams() {
+    const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
 
-//     return await res?.result?.map((product: DataResultType) => ({
-//         slug: [product?.slug, product?.productId],
-//     }))
-// }
+    return res?.result?.map((product: { slug: string; productId: string }) => ({
+        slug: [product.slug, product.productId],
+    }))
+}
 
-export default function Product() {
-    const ProductPage = React.lazy(
-        () => import('@/components/product/pages/desktop')
-    )
+async function getProductData(
+    slug: string[]
+): Promise<Response<ProductResult>> {
+    const res = await fetch(`${apiBase}/market/product/${slug[0]}/${slug[1]}`, {
+        next: { revalidate: 60 * 10 },
+    })
+    return res.json()
+}
+
+export default async function ProductPageComponent({
+    params,
+}: {
+    params: { slug: string[] }
+}) {
+    const product = await getProductData(params.slug)
+
+    if (!product?.result) {
+        return <div>Product not found</div>
+    }
+
     return (
-        <Suspense>
+        <>
             <div className="hidden lg:block">
-                <ProductPage />
+                <ProductPage product={product.result} />
             </div>
             <div className="lg:hidden">
-                <ProductPageMobile />
+                <ProductPageMobile  product={product.result} />
             </div>
-        </Suspense>
+        </>
     )
 }

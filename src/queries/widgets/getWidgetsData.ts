@@ -57,7 +57,7 @@ export default async function getWidgetsData(): Promise<WidgetsDataType> {
     const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
         '/market/widgets',
         {
-            next: { revalidate: 60 * 60 * 1000 },
+            next: { revalidate: 60 },
         }
     ).then((r) => r?.json())
 

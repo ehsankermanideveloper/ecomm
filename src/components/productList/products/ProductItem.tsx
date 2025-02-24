@@ -4,7 +4,7 @@ import type { FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
-import { Star1 } from 'iconsax-react'
+import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ProductPLP } from '@/queries/productList/getProductList'
@@ -95,7 +95,12 @@ const ProductItem: FC<ProductItemProps> = ({
                                 <div />
                             )}
                         </div>
-                        <div className="hidden h-6 sm:flex" />
+                        <div className=" flex h-6">
+                            <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
+                                <TruckFast size="1.125rem" />
+                                {t('Free-Shipping')}
+                            </div>
+                        </div>
                     </div>
                     <ShowPrice
                         price={formattedPrice}

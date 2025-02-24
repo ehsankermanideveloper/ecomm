@@ -161,6 +161,7 @@
         "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
         "delivery-time": "ساعت {timeStart} تا {timeEnd}"
     },
+     "Free-Shipping": "ارسال رایگان",
     "No-item-found": "هیچ موردی یافت نشد.",
     "language": "زبان",
     "setting": "تنظیمات",
@@ -404,7 +405,7 @@
     "New-Address": "آدرس جدید",
     "EnterAdditional": "اطلاعات اضافی را وارد کنید.",
     "Edit-Address": "ویرایش آدرس",
-
+    "Change-Address": "انتخاب آدرس",
     "CompleteYourAddressDetails": "جزئیات آدرس خود را تکمیل کنید.",
     "DeliveryInformation": "اطلاعات تحویل",
     "The-above-address-is-entered-based-on-your-selected-location": "آدرس فوق بر اساس موقعیت انتخابی شما وارد شده است.",
@@ -420,6 +421,8 @@
     "sortBy": "مرتب سازی بر اساس",
     "menu": "منو",
     "Report-This-item": "گزارش این مورد",
+    "cart-is-empty": "سبد خرید خالی است.",
+     "wishlist-is-empty": "لیست علاقه‌مندی‌ها خالی است.",
     "mobileMenu": {
         "menu": "منو",
         "close": "بستن",

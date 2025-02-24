@@ -18,7 +18,7 @@ type Result = {
 export const changePassword = async (
     data: Props
 ): Promise<Response<Result>> => {
-    const response = await fetch(`${apiUrl}/auth/change-password?lang=en`, {
+    const response = await fetch(`${apiUrl}/auth/change-password`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

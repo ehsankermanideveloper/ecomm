@@ -1,6 +1,6 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
-import { searchByUrlApi, searchProduct } from '@/queries/search/searchProduct'
+import { searchProduct } from '@/queries/search/searchProduct'
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { ProductPLP } from '../productList/getProductList'
 
@@ -22,38 +22,23 @@ export default function useProductSearch({
     q,
     url,
     query,
+    sort,
 }: {
     q: string | null
     url: string | null
     query: string
+    sort?: string
 }) {
-    if (url)
-        return useInfiniteQuery({
-            queryKey: ['productSearch', q, query, url],
-            queryFn: async ({ pageParam }) => {
-                const offset = pageParam
-                return await searchByUrlApi({ url, q: query, offset, size })
-            },
-            initialPageParam: 0,
-            getPreviousPageParam: (firstPage) =>
-                (firstPage?.pagination?.currentPage ?? 1) - 1,
-            getNextPageParam: (lastPage) =>
-                lastPage &&
-                lastPage.pagination &&
-                lastPage.pagination.currentPage !== undefined
-                    ? lastPage.pagination.currentPage + 1
-                    : null,
-            placeholderData: keepPreviousData,
-        })
-
     return useInfiniteQuery({
-        queryKey: ['productSearch', q, query, url],
+        queryKey: ['productSearch', q, query, url, sort],
         queryFn: async ({ pageParam }) => {
             const offset = pageParam
             return await searchProduct({
-                q: query + q ? '&q=' + q : '',
+                q,
+                query,
                 offset,
                 size,
+                sort,
             })
         },
         initialPageParam: 0,

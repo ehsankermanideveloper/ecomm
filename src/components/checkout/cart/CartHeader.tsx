@@ -23,6 +23,11 @@ import ShowItemQuantity from './components/ShowItemQuantity'
 import { useTranslations } from 'next-intl'
 import useDir from '@/hooks/useDir'
 import ShowPrice from '@/components/showPrice'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
 
 interface CartHeaderProps {}
 
@@ -53,7 +58,18 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
         deleteItemFromCart(itemId)
     }
-
+    const ShowPopover = () => {
+        return (
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button variant="outline">Open popover</Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                    {t('cart-is-empty')}
+                </PopoverContent>
+            </Popover>
+        )
+    }
     return (
         <div className="relative">
             <NavigationMenu className="bg-transparent" dir={dir}>
@@ -64,7 +80,14 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                             {cartT('title')}
                         </NavigationMenuTrigger>
 
-                        {(cart?.cartItems?.length ?? 0) > 0 && (
+                        {(cart?.cartItems?.length ?? 0) == 0 ? (
+                            <NavigationMenuContent>
+                                <div className='bg-white p-5 w-[16.875rem] m-auto flex flex-row  justify-center'>
+
+                                {t('cart-is-empty')}
+                                </div>
+                            </NavigationMenuContent>
+                        ) : (
                             <NavigationMenuContent>
                                 <div className="flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                     <div className="sticky top-0 w-full bg-white p-4 py-6 text-xl font-bold text-gray-950 shadow">

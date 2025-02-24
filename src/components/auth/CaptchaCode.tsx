@@ -43,7 +43,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        sendOtp.mutate({ ...data, emailOrPhoneNumber })
+        sendOtp.mutate({ ...data, captchaKey: uid, emailOrPhoneNumber })
     }
 
     useEffect(() => {
@@ -66,7 +66,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             {captcha}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    style={{direction:'ltr'}}
+                    style={{ direction: 'ltr' }}
                     autoFocus
                     placeholder="----"
                     label={translateAuth('captcha-title')}

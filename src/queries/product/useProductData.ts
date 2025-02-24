@@ -2,7 +2,7 @@
 import {
     AttributesProps,
     InstancesProps,
-    ProductProps,
+    Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
@@ -11,7 +11,7 @@ import { useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type ReturnProps = {
-    product: ProductProps
+    product: Product
     instances: InstancesProps[]
     attributes: AttributesProps[]
     suggestedInstance: SuggestedInstanceProps | null

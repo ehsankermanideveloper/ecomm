@@ -1,76 +1,75 @@
-'use client'
-import CompareReviews from '@/components/compares/reviews'
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
 import AboutProduct from '@/components/product/aboutProduct'
-import AllReviews from '@/components/product/allReviews'
-import CustomerRatings from '@/components/product/customerRatings'
 import FeatureCompareProducts from '@/components/product/features/compareProducts'
 import InformationProduct from '@/components/product/info'
 import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
-import useReviewRating from '@/hooks/useReviewRating'
-import useProductData from '@/queries/product/useProductData'
-import useProductRelated from '@/queries/product/useProductRelated'
-import useReviews from '@/queries/reviews/useReviews'
+import { ProductResult } from '../../type'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import CarouselProductCustomerImages from '../../../carousels/product-customer-images'
-import CarouselProducts from '../../../carousels/products'
+import useProductData from '@/queries/product/useProductData'
 
-type Props = {}
+type Props = {
+    product?: ProductResult
+}
 
-export default function ProductPage({}: Props) {
-    const t = useTranslations()
-    const translateProduct = useTranslations('productPage')
-    const { slug } = useParams()
-    const { product, suggestedInstance } = useProductData()
-    const { data: reviewsData } = useReviews(slug[1])
-   
+export default function ProductPage({ product }: Props) {
+    // console.log({product:product?.product})
+    // const translateProduct = useTranslations('productPage')
 
-    const productInstanceId = suggestedInstance?.id
+    // const {  suggestedInstance, isLoading } = useProductData()
+    // const { data: reviewsData } = useReviews(slug[1])
 
-    const [relatedProduct, setRelatedProduct] = useState()
+    // const productInstanceId = suggestedInstance?.id
 
-    const { data } = useProductRelated({
-        productId: product?.id,
-        slug: product?.category?.slug ?? '',
-    })
+    // const [relatedProduct, setRelatedProduct] = useState()
 
-    useEffect(() => {
-        if (data?.result?.length) {
-            setRelatedProduct(data?.result)
-        }
-    }, [data])
+    // const { data } = useProductRelated({
+    //     productId: product?.id,
+    //     slug: product?.category?.slug ?? '',
+    // })
 
+    // useEffect(() => {
+    //     if (data?.result?.length) {
+    //         setRelatedProduct(data?.result)
+    //     }
+    // }, [data])
+
+    // if (isLoading) return <ProductPageSkeleton />
     return (
         <>
             {/* information */}
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
-                    <SliderProduct />
-                    <AboutProduct />
-                    <Sellers />
+                    <SliderProduct product={product?.product} />
+                    <AboutProduct
+                        product={product?.product}
+                        suggestedInstance={product?.suggestedInstance}
+                    />
+                    <Sellers instances={product?.instances} />
 
-                    {false && <FeatureCompareProducts />}
+                    {/* {false && <FeatureCompareProducts />} */}
                 </ContainerProduct>
-                <InformationProduct />
+                <InformationProduct
+                    attributes={product?.attributes}
+                    product={product?.product}
+                    suggestedInstance={product?.suggestedInstance}
+                />
             </ContainerPrimary>
 
             {/* suggestion */}
-            <ContainerPrimary>
+            {/* <ContainerPrimary>
                 <CarouselProducts
                     title={translateProduct('products-related')}
                     data={relatedProduct ? relatedProduct : []}
                 />
 
-                {/* {false && <CarouselTrendingProducts />} */}
-            </ContainerPrimary>
+            </ContainerPrimary> */}
+            {/* {false && <CarouselTrendingProducts />} */}
 
             {/* reviews */}
-            <ContainerPrimary className="mt-20 flex gap-5">
-                <ContainerProduct className="mt-10">
+            {/* <ContainerPrimary className="mt-20 flex gap-5"> */}
+            {/* <ContainerProduct className="mt-10">
                     <CustomerRatings productInstanceId={productInstanceId} />
 
                     {(reviewsData?.result?.length ?? 0) > 0 && (
@@ -86,9 +85,9 @@ export default function ProductPage({}: Props) {
                             </div>
                         </>
                     )}
-                </ContainerProduct>
+                </ContainerProduct> */}
 
-                {/* <div className="relative hidden flex-1 px-5 lg:block">
+            {/* <div className="relative hidden flex-1 px-5 lg:block">
                     <div className="overflow-hidden rounded-xl bg-primary-50 py-3">
                         <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
                             <ReviewCount rate={Number(avg)} number={total} />
@@ -130,7 +129,7 @@ export default function ProductPage({}: Props) {
                         </div>
                     </div>
                 </div> */}
-            </ContainerPrimary>
+            {/* </ContainerPrimary> */}
 
             {/* <ContainerPrimary className=""> */}
             {/* <CarouselProducts title="Similar items you might like" /> */}

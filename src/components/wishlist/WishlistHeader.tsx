@@ -17,6 +17,7 @@ import {
 import WishlistIcon from '../wishListIcon/wishlistIcon'
 
 const WishlistHeader = () => {
+    const t=useTranslations()
     const { data, isSuccess } = useFavorites()
     const dir = useDir()
 
@@ -35,17 +36,17 @@ const WishlistHeader = () => {
                 <NavigationMenuList>
                     <NavigationMenuItem className="bg-transparent">
                         <NavigationMenuTrigger className="flex items-center gap-2 bg-transparent ps-0 font-medium text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
-                            {/* <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild> */}
-                                        <WishlistIcon />
-                                        {favorites('title')}
-                                    {/* </TooltipTrigger>
-                                </Tooltip>
-                            </TooltipProvider> */}
+                            <WishlistIcon />
+                            {favorites('title')}
                         </NavigationMenuTrigger>
 
-                        {(favoriteList?.length ?? 0) > 0 && (
+                        {(favoriteList?.length ?? 0) == 0 ? (
+                            <NavigationMenuContent>
+                                <div className="m-auto p-5 flex w-[16.875rem] flex-row justify-center bg-white">
+                                    {t('wishlist-is-empty')}
+                                </div>
+                            </NavigationMenuContent>
+                        ) : (
                             <NavigationMenuContent className="overflow-hidden rounded-[0.5rem] p-0">
                                 <div className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden">
                                     <div className="sticky top-0 z-10 w-full bg-white p-4 py-6 text-xl font-bold text-[#070707] shadow">

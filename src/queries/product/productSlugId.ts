@@ -1,7 +1,10 @@
-import { Product } from '@/components/product/type'
+import { ProductResult } from '@/components/product/type'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-export default async (id: string, slug: string): Promise<Product> => {
+export default async function productSlugId(
+    id: string,
+    slug: string
+): Promise<ProductResult> {
     return await fetchWithAuth(`/market/product/${id}/${slug}`).then((r) =>
         r.json()
     )

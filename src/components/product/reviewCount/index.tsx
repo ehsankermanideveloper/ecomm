@@ -1,7 +1,9 @@
+'use client'
 import React from 'react'
 import { cn } from '@/lib/utils'
 import Star from '@/components/icons/star'
 import { useTranslations } from 'next-intl'
+import useReviewRating from '@/hooks/useReviewRating'
 
 type Props = {
     rate?: number
@@ -18,6 +20,8 @@ export default function ReviewCount({
     sizeStar,
     title,
 }: Props) {
+    const dataReview = useReviewRating()
+
     const t = useTranslations()
     return (
         number !== 0 && (
@@ -28,13 +32,17 @@ export default function ReviewCount({
                 )}
             >
                 <Star color="#FFC700" size={sizeStar ?? '1rem'} />
-                {rate?.toFixed(1) ?? 0}{' '}
+                {dataReview?.result?.avg ?? rate?.toFixed(1) ?? 0}{' '}
                 {number && (
                     <span className="text-font-dark">
                         ({number} {t('review')})
                     </span>
                 )}
-                {title && <span className="text-font-dark">{title}</span>}
+                {(dataReview?.result?.total || title) && (
+                    <span className="text-font-dark">
+                        {title ?? dataReview?.result?.total}
+                    </span>
+                )}
             </div>
         )
     )
