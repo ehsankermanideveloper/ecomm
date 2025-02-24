@@ -1,13 +1,9 @@
-const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE
 import AppProviders from '@/appProviders'
-import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import { cn } from '@/lib/utils'
 import { Metadata, Viewport } from 'next'
-import { cookies } from 'next/headers'
 import { ReactNode } from 'react'
 import { DM_Sans, Vazirmatn, Yekan } from './fonts'
-import './styles.css'
 import './markdown.css'
+import './styles.css'
 
 type Props = {
     children: ReactNode
@@ -22,11 +18,11 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-    title: 'PWA with Next 14',
+    title: 'PWA 4Sough',
     description: 'PWA application with Next 14',
     generator: 'Next.js',
     manifest: '/manifest.json',
-    keywords: ['nextjs', 'nextjs14', 'next14', 'pwa', 'next-pwa'],
+    keywords: ['4Sough'],
     icons: [
         { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
         {
@@ -39,26 +35,12 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Props) {
-    const cookieStore = cookies()
-    const lang = cookieStore.get('NEXT_LOCALE')?.value || defaultLocale
-
     return (
         <html
             className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
-            lang={lang}
         >
-            <body className={cn('flex h-full flex-col')}>
-                <AppProviders>
-                    <SpinnerMainPage />
-                    {children}
-                    {/* <Script
-                        id="goftino-widget"
-                        strategy="afterInteractive"
-                        dangerouslySetInnerHTML={{
-                            __html: `!function(){var i="87PVez",a=window,d=document;function g(){var g=d.createElement("script"),s="https://www.goftino.com/widget/"+i,l=localStorage.getItem("goftino"+i);g.async=!0,g.src=l?s+"?o="+l:s;d.getElementsByTagName("head")[0].appendChild(g);}"complete"===d.readyState?g():a.attachEvent?a.attachEvent("onload",g):a.addEventListener("load",g,!1);}();`,
-                        }}
-                    /> */}
-                </AppProviders>
+            <body className={'flex h-full flex-col'}>
+                <AppProviders>{children}</AppProviders>
             </body>
         </html>
     )

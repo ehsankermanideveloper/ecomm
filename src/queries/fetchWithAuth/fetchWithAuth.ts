@@ -1,3 +1,4 @@
+import { defaultLocale } from '@/config'
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import { getSession } from '@/utils/session'
 import Cookies from 'js-cookie'
@@ -10,10 +11,8 @@ export default async function fetchWithAuth(
 ): Promise<Response> {
     const { store } = await import('@/redux/store')
 
-    const language = Cookies.get('NEXT_LOCALE') || 'en'
+    const language = Cookies.get('NEXT_LOCALE') || defaultLocale
 
-    // const state = store.getState()
-    // const accessToken = state.auth.accessToken
     const token = await getSession()
     const accessToken = token.accessToken
     const headers = new Headers(options.headers || {})

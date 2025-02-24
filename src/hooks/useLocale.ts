@@ -11,14 +11,14 @@ export enum LocaleDirection {
 
 export enum LocaleCode {
     EN = 'en',
-    DA = 'fa-AF',
+    FA_AF = 'fa-AF',
     PS = 'ps',
 }
 
 export enum Flag {
-    'GB' = 'GB',
-    'IR' = 'IR',
-    'AF' = 'AF',
+    GB = 'GB',
+    IR = 'IR',
+    AF = 'AF',
 }
 
 export enum LocaleName {
@@ -49,50 +49,25 @@ const LOCALE_COOKIE_NAME = 'NEXT_LOCALE'
 
 const useLocale = () => {
     const params = useParams()
-    const localeCode = params?.locale ?? LocaleCode.DA
+    const localeCode = (params?.locale ?? DEFAULT_LOCALE.locale) as LocaleCode
 
     const { data } = useLanguages()
-
-    // const locales: Locale[] = [
-    //     {
-    //         direction: LocaleDirection.LTR,
-    //         locale: LocaleCode.EN,
-    //         name: LocaleName.ENGLISH,
-    //         status: true,
-    //         isDefault: true,
-    //         flag: Flag.GB,
-    //     },
-    //     {
-    //         direction: LocaleDirection.RTL,
-    //         locale: LocaleCode.FA,
-    //         name: LocaleName.PERSIAN,
-    //         status: true,
-    //         isDefault: false,
-    //         flag: Flag.IR,
-    //     },
-    //     {
-    //         direction: LocaleDirection.RTL,
-    //         locale: LocaleCode.DA,
-    //         name: LocaleName.DARI,
-    //         status: true,
-    //         isDefault: false,
-    //         flag: Flag.AF,
-    //     },
-    // ]
-
-    const locales: LanguagesResultType[] | undefined = data?.result
+    const locales: LanguagesResultType[] = data?.result ?? []
 
     const getLocaleByCode = (code: string): LanguagesResultType | undefined => {
-        return locales?.find((loc) => loc.localeCode === code)
+        return locales.find((loc) => loc.localeCode === code)
     }
 
     const getSavedLocale = (): LocaleCode | null => {
-        return Cookies.get(LOCALE_COOKIE_NAME) as LocaleCode | null
+        const saved = Cookies.get(LOCALE_COOKIE_NAME)
+        return Object.values(LocaleCode).includes(saved as LocaleCode)
+            ? (saved as LocaleCode)
+            : null
     }
 
     return {
         locales,
-        locale: getLocaleByCode(localeCode as LocaleCode),
+        locale: getLocaleByCode(localeCode),
         getSavedLocale,
     }
 }
