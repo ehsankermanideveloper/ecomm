@@ -1,13 +1,16 @@
 'use client'
-import { Link } from '@/navigation'
-import useProductData from '@/queries/product/useProductData'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
+import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
+import { SuggestedInstanceProps } from '../../type'
 
-export default function FeatureInfoIsProduct() {
+type Props = {
+    suggestedInstance?: SuggestedInstanceProps
+}
+
+export default function FeatureInfoIsProduct({ suggestedInstance }: Props) {
     const translateProduct = useTranslations('productPage')
-    const { suggestedInstance } = useProductData()
     const price = suggestedInstance?.formattedPrice
     const id = suggestedInstance?.id
     return (

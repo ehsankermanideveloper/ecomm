@@ -106,7 +106,9 @@ export default function InformationProduct({
                     </div>
 
                     {true ? (
-                        <FeatureInfoIsProduct />
+                        <FeatureInfoIsProduct
+                            suggestedInstance={suggestedInstance}
+                        />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}
