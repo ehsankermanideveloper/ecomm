@@ -37,11 +37,7 @@ export default function ProductPage({ product }: Props) {
 
             <RelatedProduct categorySlug={product?.product?.category?.slug} />
 
-            <ContainerPrimary className="py-5">
-                <CustomerRatings
-                    productInstanceId={product?.suggestedInstance?.id ?? ''}
-                />
-            </ContainerPrimary>
+         
             <Suspense>
                 <ProductReviews
                     productId={product?.suggestedInstance?.slug ?? ''}

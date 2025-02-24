@@ -11,7 +11,6 @@ type Props = {
 
 export default function FeatureInfoIsProduct({ suggestedInstance }: Props) {
     const translateProduct = useTranslations('productPage')
-
     const price = suggestedInstance?.formattedPrice
     const id = suggestedInstance?.id
     return (
