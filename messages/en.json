@@ -161,7 +161,7 @@
         "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
-    "Free-Shipping":"Free Shipping",
+    "Free-Shipping": "Free Shipping",
     "No-item-found": "No item found.",
     "language": "Language",
     "setting": "Setting",
@@ -422,13 +422,14 @@
     "Title-is-required": "Title is required",
     "Message-is-required": "Message is required",
     "Report-This-item": "Report This Item",
-    "cart-is-empty":"Cart is empty",
-    "wishlist-is-empty":"Wishlist is empty",
+    "cart-is-empty": "Cart is empty",
+    "wishlist-is-empty": "Wishlist is empty",
     "sortBy": "Sort By",
     "mobileMenu": {
         "menu": "Menu",
         "welcome": "Welcome to 4sough",
         "sign": "Sign in Or Sign up",
         "close": "Close menu"
-    }
+    },
+    "copied": "The site address was copied!"
 }
