@@ -56,8 +56,8 @@ export default function MyListCard({
                             <Image
                                 src={image}
                                 alt=""
-                                        priority={false}
-                                        width={360}
+                                priority={false}
+                                width={360}
                                 height={360}
                                 className="aspect-square w-full"
                             />
@@ -104,6 +104,7 @@ export default function MyListCard({
                             <ReviewCount
                                 number={review?.count}
                                 rate={review?.avg}
+                                instanceSlug={productInstance?.slug ?? ''}
                             />
 
                             <div className="mt-2 flex items-center gap-5">

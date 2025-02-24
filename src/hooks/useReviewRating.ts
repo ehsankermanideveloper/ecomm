@@ -1,7 +1,5 @@
-
 import getReviewsRating from '@/queries/reviews/getReviewsRating'
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 type Result = {
@@ -19,16 +17,14 @@ type Data = {
     result?: Result
 }
 
-export default function useReviewRating(productInstanceSlug?: string): Data {
-    const { slug } = useParams()
+export default function useReviewRating(productInstanceSlug: string): Data {
 
     const [result, setResult] = useState<Result>()
     const [success, setSuccess] = useState<boolean>()
 
     const { data } = useQuery({
-        queryKey: ['get-reviews-rating', productInstanceSlug ?? slug[1]],
-        queryFn: async () =>
-            await getReviewsRating(productInstanceSlug ?? slug[1]),
+        queryKey: ['get-reviews-rating', productInstanceSlug],
+        queryFn: async () => await getReviewsRating(productInstanceSlug),
     })
 
     useEffect(() => {

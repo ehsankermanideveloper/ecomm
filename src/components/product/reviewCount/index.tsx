@@ -11,6 +11,7 @@ type Props = {
     className?: string
     sizeStar?: string | number
     title?: string
+    instanceSlug:string
 }
 
 export default function ReviewCount({
@@ -19,8 +20,10 @@ export default function ReviewCount({
     className,
     sizeStar,
     title,
+    instanceSlug
 }: Props) {
-    const dataReview = useReviewRating()
+    
+    const dataReview = useReviewRating(instanceSlug)
 
     const t = useTranslations()
     return (

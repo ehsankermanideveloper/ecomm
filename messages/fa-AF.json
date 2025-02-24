@@ -161,7 +161,7 @@
         "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
         "delivery-time": "ساعت {timeStart} تا {timeEnd}"
     },
-     "Free-Shipping": "ارسال رایگان",
+    "Free-Shipping": "ارسال رایگان",
     "No-item-found": "هیچ موردی یافت نشد.",
     "language": "زبان",
     "setting": "تنظیمات",
@@ -414,7 +414,7 @@
     "cancel": "لغو",
     "message": "پیام",
     "call": "تلفن",
-    "New reviews yet on this product !": "هنوز هیچ دیدگاهی برای این محصول ثبت نشده !",
+    "Your-experience-is-valuable": "تجربه‌ات ارزشمند است! اولین نفری باش که نظرش رو ثبت می‌کنه.",
     "profileManagement": "مدیریت پروفایل",
     "Title-is-required": "عنوان الزامی است.",
     "Message-is-required": "پیام الزامی است.",
@@ -422,7 +422,7 @@
     "menu": "منو",
     "Report-This-item": "گزارش این مورد",
     "cart-is-empty": "سبد خرید خالی است.",
-     "wishlist-is-empty": "لیست علاقه‌مندی‌ها خالی است.",
+    "wishlist-is-empty": "لیست علاقه‌مندی‌ها خالی است.",
     "mobileMenu": {
         "menu": "منو",
         "close": "بستن",
