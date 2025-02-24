@@ -12,8 +12,6 @@ export default function SliderProduct({ product }: { product?: Product }) {
 
     const [slide, setSlide] = useState(0)
 
-    console.log({ product })
-
     return (
         <>
             <div className="flex items-start gap-5">
