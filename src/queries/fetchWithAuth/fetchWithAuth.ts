@@ -26,7 +26,6 @@ export default async function fetchWithAuth(
         headers,
     }
 
-    console.log({ language })
 
     let response = await fetch(apiUrl + url, optionsWithAuth)
 

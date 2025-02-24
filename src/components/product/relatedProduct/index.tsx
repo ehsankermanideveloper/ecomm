@@ -18,7 +18,6 @@ const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
         productId: slug[0],
     })
 
-    console.log({data})
 
     return (
         <ContainerPrimary className="pb-10">
