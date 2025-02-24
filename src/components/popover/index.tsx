@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { Popover } from '../ui/popover'
 import { Children } from '@/_types'
+import { usePathname } from '@/navigation'
 
 export default function PopoverCustom({ children }: Children) {
-    const [isOpen, setIsOpen] = useState<boolean>(false)
+    const params = usePathname()
+    const [isOpen, setIsOpen] = useState<boolean | undefined>(false)
 
     useEffect(() => {
         if (isOpen) {
@@ -14,6 +16,10 @@ export default function PopoverCustom({ children }: Children) {
             return () => clearTimeout(timeOutId)
         }
     }, [isOpen])
+
+    useEffect(() => {
+        if (params) setIsOpen(false)
+    }, [params])
 
     return (
         <Popover open={isOpen} onOpenChange={(e) => setIsOpen(e)}>
