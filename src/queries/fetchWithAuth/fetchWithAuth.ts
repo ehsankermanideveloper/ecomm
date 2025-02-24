@@ -26,7 +26,6 @@ export default async function fetchWithAuth(
         headers,
     }
 
-
     let response = await fetch(apiUrl + url, optionsWithAuth)
 
     if (response.status === 401) {

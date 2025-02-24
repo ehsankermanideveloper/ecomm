@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import addFavorite from '@/queries/wishlists/addFavorite'
 import deleteFavorite from '@/queries/wishlists/deleteFavorite'
 import getFavorite from '@/queries/wishlists/getFavorite'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -24,14 +24,13 @@ export default function ButtonFavorite({
     style = 1,
     ...rest
 }: ButtonFavoriteProps) {
-    const queryClient = useQueryClient()
-    const userData = useSelector(selectAuth, shallowEqual);
+    const userData = useSelector(selectAuth, shallowEqual)
     const user = userData?.user
     const authStatus = userData?.status
 
     const [status, setStatus] = useState(false)
 
-    const { data: dataFav } = useQuery({
+    const { data: dataFav, refetch } = useQuery({
         queryKey: ['get-favorite'],
         queryFn: getFavorite,
     })
@@ -44,9 +43,7 @@ export default function ButtonFavorite({
     }, [dataFav, productInstanceId])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
-        await queryClient.refetchQueries({
-            queryKey: ['get-favorite'],
-        })
+        refetch()
         setStatus(newStatus)
     }
 
@@ -100,24 +97,24 @@ export default function ButtonFavorite({
                         aria-label="favorite"
                         title="Add this product to your wish list"
                         className={cn(
-                            'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
+                            'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
                             className
                         )}
+                        onClick={handleFavoriteClick}
+                        style={{
+                            boxShadow: '0px 4px 24px 0px #0000001A',
+                        }}
                         {...rest}
                     >
-                        <div
-                            className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
-                            style={{
-                                boxShadow: '0px 4px 24px 0px #0000001A',
-                            }}
-                            onClick={handleFavoriteClick}
-                        >
+                        {addFav.isPending || deleteFav?.isPending ? (
+                            <Loader2 className="animate-spin text-primary-600" />
+                        ) : (
                             <Heart
                                 color={status ? '#F02D3A' : '#292D32'}
                                 variant={status ? 'Bold' : 'Outline'}
                                 className="aspect-square w-[1em] lg:w-[1.2em]"
                             />
-                        </div>
+                        )}
                     </button>
                 )}
 
@@ -130,7 +127,7 @@ export default function ButtonFavorite({
                         title="Delete this product to your wish list"
                     >
                         {deleteFav?.isPending ? (
-                            <Loader2 className="animate-spin" />
+                            <Loader2 className="animate-spin text-primary-600" />
                         ) : (
                             <Trash variant="Outline" size="1.5rem" />
                         )}
@@ -147,23 +144,19 @@ export default function ButtonFavorite({
                     aria-label="favorite"
                     title="Add this product to your wish list"
                     className={cn(
-                        'absolute end-2 top-2 z-10 aspect-square w-[2.5em] lg:w-[3em]',
+                        'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
                         className
                     )}
+                    style={{
+                        boxShadow: '0px 4px 24px 0px #0000001A',
+                    }}
                     {...rest}
                 >
-                    <div
-                        className="flex aspect-square w-full items-center justify-center rounded-full bg-white"
-                        style={{
-                            boxShadow: '0px 4px 24px 0px #0000001A',
-                        }}
-                    >
-                        <Heart
-                            color={status ? '#F02D3A' : '#292D32'}
-                            variant={status ? 'Bold' : 'Outline'}
-                            className="aspect-square w-[1em] lg:w-[1.2em]"
-                        />
-                    </div>
+                    <Heart
+                        color={status ? '#F02D3A' : '#292D32'}
+                        variant={status ? 'Bold' : 'Outline'}
+                        className="aspect-square w-[1em] lg:w-[1.2em]"
+                    />
                 </button>
             }
             component={() => <AuthModal />}
