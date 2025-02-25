@@ -1,6 +1,18 @@
 import { Children } from '@/_types'
 import React from 'react'
 
+export async function generateMetadata({
+    params,
+}: {
+    params: { locale: string }
+}) {
+    const t = await import(`../../../../../messages/${params.locale}.json`)
+
+    return {
+        title: t['orders'],
+    }
+}
+
 export default function OrderLayout({ children }: Children) {
     const OrderHeader = React.lazy(
         () => import('@/components/dashboard/order/header')

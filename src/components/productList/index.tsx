@@ -1,26 +1,20 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import {
     ResultPLP,
     useGetProductList,
 } from '@/queries/productList/getProductList'
+import { Price } from '@/queries/types'
 import { FilterSearch } from 'iconsax-react'
 import { useEffect, useState, type FC } from 'react'
+import { SkeletonCard } from '../loading/skeleton'
 import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
-import Products from './products'
-import { Price } from '@/queries/types'
 import RowFilterSection from './filters/rowFilterSection'
+import Products from './products'
 import SkeletonProductList from './SkeletonProductList'
-import { SkeletonCard } from '../loading/skeleton'
-
-type PriceRangeWithCurrencyType = {
-    max: Price | null
-    min: Price | null
-    fixed: Price | null
-}
+import Head from 'next/head'
 
 export interface ProductsListProps {
     title: string
@@ -42,7 +36,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const { attributes, brands, price } = selectedFilters
 
-    const { data, refetch, fetchNextPage,isLoading } = useGetProductList({
+    const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
         query,
         slug,
         sort,
@@ -63,79 +57,97 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
     }, [data])
 
     return (
-        <div className="grid w-full grid-cols-12 gap-6">
-            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                <MobileFilterLayout
-                    text={`Filters (${attributes.length + brands.length})`}
-                    className="flex flex-row justify-start lg:hidden"
-                    title="Sort and Filters"
-                    Arrow={true}
-                    icon={<FilterSearch className="ms-2" />}
-                    selected={attributes.length > 0 || brands.length > 0}
-                    clear={clearAllFilters}
-                >
-                    <FilterSidebar filters={filters} />
-                </MobileFilterLayout>
-                <MobileFilterLayout
-                    text={price ? `$${price?.min}-$${price?.max}` : 'Price'}
-                    className={cn('flex flex-row justify-start lg:hidden')}
-                    title="What’s your Price range?"
-                    Arrow={true}
-                    icon={<FilterSearch className="ms-2" />}
-                    selected={
-                        price?.max ? true : false || price?.min ? true : false
-                    }
-                    clear={clearPriceFilter}
-                >
-                    <FilterSidebar priceRange={filters?.priceRange} />
-                </MobileFilterLayout>
-                <MobileFilterLayout
-                    text={`Brands (${brands?.length})`}
-                    className="flex flex-row justify-start lg:hidden"
-                    title="Brands"
-                    Arrow={true}
-                    icon={<FilterSearch className="ms-2" />}
-                    selected={brands?.length > 0}
-                    clear={clearAllBrandFilter}
-                >
-                    <FilterSidebar brands={filters?.brands} />
-                </MobileFilterLayout>
+        <>
+            {data?.pages?.[0]?.result?.category?.name && (
+                <Head>
+                    {/* <title>{`${data?.pages?.[0]?.result?.category?.name}`}</title> */}
+                    <title>{`hello`}</title>
+                    <meta
+                        name="description"
+                        content={
+                            data?.pages?.[0]?.result?.category?.description
+                        }
+                    />
+                </Head>
+            )}
+            <div className="grid w-full grid-cols-12 gap-6">
+                <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                    <MobileFilterLayout
+                        text={`Filters (${attributes.length + brands.length})`}
+                        className="flex flex-row justify-start lg:hidden"
+                        title="Sort and Filters"
+                        Arrow={true}
+                        icon={<FilterSearch className="ms-2" />}
+                        selected={attributes.length > 0 || brands.length > 0}
+                        clear={clearAllFilters}
+                    >
+                        <FilterSidebar filters={filters} />
+                    </MobileFilterLayout>
+                    <MobileFilterLayout
+                        text={price ? `$${price?.min}-$${price?.max}` : 'Price'}
+                        className={cn('flex flex-row justify-start lg:hidden')}
+                        title="What’s your Price range?"
+                        Arrow={true}
+                        icon={<FilterSearch className="ms-2" />}
+                        selected={
+                            price?.max
+                                ? true
+                                : false || price?.min
+                                  ? true
+                                  : false
+                        }
+                        clear={clearPriceFilter}
+                    >
+                        <FilterSidebar priceRange={filters?.priceRange} />
+                    </MobileFilterLayout>
+                    <MobileFilterLayout
+                        text={`Brands (${brands?.length})`}
+                        className="flex flex-row justify-start lg:hidden"
+                        title="Brands"
+                        Arrow={true}
+                        icon={<FilterSearch className="ms-2" />}
+                        selected={brands?.length > 0}
+                        clear={clearAllBrandFilter}
+                    >
+                        <FilterSidebar brands={filters?.brands} />
+                    </MobileFilterLayout>
 
+                    <RowFilterSection
+                        className="my-5 hidden lg:flex"
+                        currentSort={data?.pages?.[0]?.result?.sort?.current}
+                        onSelectSort={setSort}
+                        sortOptions={data?.pages?.[0].result?.sortOptions}
+                    />
+                </div>
                 <RowFilterSection
-                    className="my-5 hidden lg:flex"
+                    className="col-span-12 flex w-full lg:hidden"
                     currentSort={data?.pages?.[0]?.result?.sort?.current}
                     onSelectSort={setSort}
                     sortOptions={data?.pages?.[0].result?.sortOptions}
                 />
-            </div>
-            <RowFilterSection
-                className="col-span-12 flex w-full lg:hidden"
-                currentSort={data?.pages?.[0]?.result?.sort?.current}
-                onSelectSort={setSort}
-                sortOptions={data?.pages?.[0].result?.sortOptions}
-            />
-            {isLoading ? (
-                <SkeletonCard className="col-span-3 my-0 h-96" />
-            ) : (
-                <FilterSidebar
-                    className="col-span-3 hidden lg:flex"
-                    filters={filters}
-                />
-            )}
+                {isLoading ? (
+                    <SkeletonCard className="col-span-3 my-0 h-96" />
+                ) : (
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
+                        filters={filters}
+                    />
+                )}
 
-            {isLoading ? (
-                <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
-            ) : (
-                <Products
-                    productCount={total}
-                    className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                    items={data?.pages}
-                    description={description}
-                    title={title}
-                    fetchNextPage={fetchNextPage}
-                />
-            )}
-        </div>
+                {isLoading ? (
+                    <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+                ) : (
+                    <Products
+                        productCount={total}
+                        className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                        items={data?.pages}
+                        description={description}
+                        title={title}
+                        fetchNextPage={fetchNextPage}
+                    />
+                )}
+            </div>
+        </>
     )
 }
 export default ProductsList
