@@ -24,7 +24,7 @@ async function getProductData({
     slug: string[]
     locale: string
 }): Promise<Response<ProductResult>> {
-    console.log({ slug, locale })
+  
     const headers = new Headers()
 
     headers.set('Accept-Language', locale)

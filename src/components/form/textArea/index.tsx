@@ -6,14 +6,10 @@ export function TextArea({ label, required, error, ...rest }: TextArea) {
         <div className="relative flex flex-col gap-1.5">
             <label
                 htmlFor={id}
-                className="relative text-sm font-medium text-[#3E5D66]"
+                className="relative flex items-center gap-1.5 text-sm font-medium text-[#3E5D66]"
             >
                 {label}
-                {required && (
-                    <span className="absolute text-error-600">
-                        *
-                    </span>
-                )}
+                {required && <span className="text-error-600">*</span>}
             </label>
             <textarea
                 id={id}

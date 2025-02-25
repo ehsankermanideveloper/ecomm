@@ -1,5 +1,6 @@
-import { InputHTMLAttributes } from 'react'
+import { InputHTMLAttributes, ReactNode } from 'react'
 
 export type Input = {
-    label: string
+    label: ReactNode
+    required?: boolean
 } & InputHTMLAttributes<HTMLInputElement>
