@@ -9,36 +9,137 @@ const fa = {
     call: 'تماس بگیرید',
     sendMessage: 'پیام بفرستید',
     contactUsForm: 'فرم تماس با ما',
-    faq: [
+
+    faqs: [
         {
-            title: 'پرداخت در محل',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'ثبت‌نام و حساب کاربری',
+            faqs: [
+                {
+                    title: 'چگونه می‌توانم در وب‌سایت ثبت‌نام کنم؟',
+                    description:
+                        "شما می‌توانید با کلیک روی گزینه 'ثبت‌نام' در بالای صفحه و وارد کردن جزئیات خود، یک حساب کاربری ایجاد کنید.",
+                },
+                {
+                    title: 'آیا برای خرید نیاز به حساب کاربری دارم؟',
+                    description:
+                        'بله، داشتن حساب کاربری باعث بهبود تجربه خرید و پیگیری سفارشات می‌شود.',
+                },
+                {
+                    title: 'چگونه می‌توانم رمز عبور خود را بازنشانی کنم؟',
+                    description:
+                        "روی گزینه 'فراموشی رمز عبور' کلیک کنید، ایمیل خود را وارد کنید و مراحل راهنما را دنبال نمایید.",
+                },
+                {
+                    title: 'چگونه می‌توانم اطلاعات شخصی خود را به‌روزرسانی کنم؟',
+                    description:
+                        "وارد حساب خود شوید، به بخش 'تنظیمات' بروید و اطلاعات خود را به‌روزرسانی کنید.",
+                },
+                {
+                    title: 'آیا اطلاعات شخصی من در وب‌سایت محفوظ است؟',
+                    description:
+                        'بله، تمامی اطلاعات شما رمزگذاری شده و با استفاده از فناوری‌های پیشرفته امنیتی محافظت می‌شود.',
+                },
+            ],
         },
         {
-            title: 'رونکوس نولام علیکم نام پروین',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'سفارش و خرید',
+            faqs: [
+                {
+                    title: 'چگونه می‌توانم یک محصول را جستجو و پیدا کنم؟',
+                    description:
+                        'از نوار جستجو در بالای صفحه برای یافتن محصول مورد نظر خود استفاده کنید.',
+                },
+                {
+                    title: 'چگونه می‌توانم یک سفارش ثبت کنم؟',
+                    description:
+                        'محصول را انتخاب کنید، آن را به سبد خرید خود اضافه کنید و مراحل پرداخت را تکمیل کنید.',
+                },
+                {
+                    title: 'چگونه می‌توانم وضعیت سفارش خود را پیگیری کنم؟',
+                    description:
+                        "وارد حساب خود شوید و بخش 'سفارشات من' را بررسی کنید.",
+                },
+                {
+                    title: 'آیا پس از پرداخت، می‌توانم سفارش خود را تغییر داده یا لغو کنم؟',
+                    description:
+                        'این موضوع بستگی به وضعیت سفارش دارد. لطفاً با پشتیبانی مشتریان تماس بگیرید.',
+                },
+            ],
         },
         {
-            title: 'دویس انیم بیبندم دوی اوت فرینگیلا سسپندیس ول سید اولترکیئس',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'روش‌های پرداخت',
+            faqs: [
+                {
+                    title: 'چه روش‌های پرداختی پشتیبانی می‌شوند؟',
+                    description:
+                        'ما از انتقال بانکی و پرداخت نقدی هنگام تحویل پشتیبانی می‌کنیم.',
+                },
+            ],
         },
         {
-            title: 'لکتس فرینگیلا ولوٹپت ایگستاس نیسی، ویورا ماریس',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'ارسال و تحویل',
+            faqs: [
+                {
+                    title: 'هزینه ارسال چقدر است؟',
+                    description:
+                        'هزینه ارسال بسته به آدرس تحویل و وزن محصول متفاوت است. مبلغ دقیق در هنگام پرداخت نمایش داده می‌شود.',
+                },
+                {
+                    title: 'تحویل چقدر زمان می‌برد؟',
+                    description:
+                        'بسته به موقعیت مکانی شما، تحویل بین ۱ تا ۳ روز کاری زمان می‌برد.',
+                },
+                {
+                    title: 'چگونه می‌توانم ارسال سفارش خود را پیگیری کنم؟',
+                    description:
+                        'پس از ارسال سفارش، یک کد رهگیری دریافت خواهید کرد که می‌توانید در وب‌سایت استفاده کنید.',
+                },
+            ],
         },
         {
-            title: 'ویتای سولیچیتودین ویتای لیبرو تینسیدونت',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'بازگشت و تعویض',
+            faqs: [
+                {
+                    title: 'آیا می‌توانم یک محصول را بازگردانم؟',
+                    description:
+                        'بله، در صورت وجود مشکل در محصول، می‌توانید آن را ظرف ۷ روز بازگردانید.',
+                },
+                {
+                    title: 'چگونه می‌توانم درخواست بازگشت بدهم؟',
+                    description:
+                        "وارد حساب خود شوید، به بخش 'سفارشات من' بروید و گزینه 'درخواست بازگشت' را انتخاب کنید.",
+                },
+            ],
         },
         {
-            title: 'تلوس ولیت ویتای ارکو لاسینیا فارترا، اوت لکتس پولوینار فسیلیسیس',
-            description:
-                'طراحان سایت هنگام طراحی قالب سایت معمولا با این موضوع رو برو هستند که محتوای اصلی صفحات آماده نیست. در نتیجه طرح کلی دید درستی به کار فرما نمیدهد. اگر طراح بخواهد دنبال متن های مرتبط بگردد تمرکزش از روی کار اصلی برداشته میشود و اینکار زمان بر خواهد بود.',
+            title: 'پشتیبانی مشتریان و تماس',
+            faqs: [
+                {
+                    title: 'چگونه می‌توانم با پشتیبانی مشتریان تماس بگیرم؟',
+                    description:
+                        'شما می‌توانید از طریق ایمیل یا شماره تلفن درج شده در وب‌سایت با ما تماس بگیرید.',
+                },
+                {
+                    title: 'ساعت کاری پشتیبانی مشتریان چگونه است؟',
+                    description:
+                        'پشتیبانی از شنبه تا پنجشنبه، از ساعت ۹ صبح تا ۶ عصر در دسترس است.',
+                },
+            ],
+        },
+        {
+            title: 'امنیت و حریم خصوصی',
+            faqs: [
+                {
+                    title: 'چگونه می‌توانم امنیت حساب خود را حفظ کنم؟',
+                    description:
+                        'برای حفظ امنیت حساب خود از یک رمز عبور قوی استفاده کنید.',
+                },
+                {
+                    title: 'آیا اطلاعات من با اشخاص ثالث به اشتراک گذاشته می‌شود؟',
+                    description:
+                        'خیر، ما فقط از اطلاعات شخصی شما برای پردازش سفارش استفاده می‌کنیم و آن را با اشخاص ثالث به اشتراک نمی‌گذاریم.',
+                },
+            ],
         },
     ],
 }
@@ -51,36 +152,90 @@ const ps = {
     call: 'تماس ونیسئ',
     sendMessage: 'پیغام واستوئ',
     contactUsForm: 'د اړیکې فورم',
-    faq: [
+    faqs: [
         {
-            title: 'پر ځای تادیه کول',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
+            title: 'ثبت نام او حساب',
+            faqs: [
+                {
+                    title: 'زه څنګه کولای شم په ویب‌سایټ کې ثبت نام وکړم؟',
+                    description:
+                        "تاسو کولای شئ د 'ثبت نام' پر تڼۍ کلیک وکړئ او خپل معلومات داخل کړئ.",
+                },
+                {
+                    title: 'آیا د پیرودلو لپاره حساب ته اړتیا ده؟',
+                    description:
+                        'هو، حساب درلودل د ښه پیرود تجربې او د امرونو تعقیب لپاره اړین دی.',
+                },
+                {
+                    title: 'زه څنګه کولای شم خپل رمز بدل کړم؟',
+                    description:
+                        "د 'رمز هیر شوی' انتخاب باندې کلیک وکړئ، خپل ایمیل داخل کړئ او مراحل تعقیب کړئ.",
+                },
+                {
+                    title: 'زه څنګه کولای شم خپل شخصي معلومات تازه کړم؟',
+                    description:
+                        "خپل حساب ته لاړ شئ، د 'تنظیمات' برخه خلاصه کړئ او خپل معلومات تازه کړئ.",
+                },
+                {
+                    title: 'آیا زما شخصي معلومات په ویب‌سایټ کې خوندي دي؟',
+                    description:
+                        'هو، ستاسو ټول معلومات د پرمختللو امنیتي تکنالوژیو په کارولو سره ساتل کېږي.',
+                },
+            ],
         },
         {
-            title: 'رونکوس نولام علیکم نام پروین',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
+            title: 'سفارش او پیرود',
+            faqs: [
+                {
+                    title: 'زه څنګه کولای شم محصول ومومم؟',
+                    description:
+                        'تاسو کولای شئ د ویب‌سایټ د لټون پټۍ څخه استفاده وکړئ.',
+                },
+                {
+                    title: 'زه څنګه کولای شم یو امر ورکړم؟',
+                    description:
+                        'محصول انتخاب کړئ، دا خپل کارت ته اضافه کړئ او د پیسو ورکولو پروسه بشپړه کړئ.',
+                },
+                {
+                    title: 'زه څنګه کولای شم د خپل امر حالت وڅارم؟',
+                    description:
+                        "خپل حساب ته لاړ شئ او د 'زما امرونه' برخه وګورئ.",
+                },
+                {
+                    title: 'آیا زه کولای شم د پیسو ورکولو وروسته خپل امر تغییر یا لغوه کړم؟',
+                    description:
+                        'دا د امر وضعیت پورې اړه لري. مهرباني وکړئ د مراجعینو ملاتړ سره اړیکه ونیسئ.',
+                },
+            ],
         },
         {
-            title: 'دویس انیم بیبندم دوی اوت فرینگیلا سسپندیس ول سید اولترکیئس',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
+            title: 'د تادیې میتودونه',
+            faqs: [
+                {
+                    title: 'کومې تادیې میتودونه ملاتړ کېږي؟',
+                    description: 'موږ د بانکي انتقال او نقدي تادیې ملاتړ کوو.',
+                },
+            ],
         },
         {
-            title: 'لکتس فرینگیلا ولوټپت ایګستاس نیسی، ویورا ماریس',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
-        },
-        {
-            title: 'ویتای سولیچیتودین ویتای لیبرو تینسیدونت',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
-        },
-        {
-            title: 'تلوس ولیت ویتای ارکو لاسینیا فارترا، اوت لکتس پولیونار فسیلیسیس',
-            description:
-                'تیمپردیت ګراویدا سکلیرسکو اوډیو ننک. اګیت فیلس، اوډیو بیبندم قیص اګیت سیت لورم دونک دیام. ولوټپت سید اورچی ټرپیس سیت دولور است پریتیم اګیت. ویتای ټرپیس اورچی ویل تلوس کورسوس لورم وستیبولوم قیص ایو. اوت کوممودو، اګیت لورم وینیناتیس اورنا.',
+            title: 'لېږد او تحویل',
+            faqs: [
+                {
+                    title: 'د تحویلي لګښت څومره دی؟',
+                    description:
+                        'دا د تحویلي پته او د محصول وزن پورې اړه لري. اصلي بیه د تسویه حساب پر مهال ښودل کېږي.',
+                },
+                {
+                    title: 'تحویلي څومره وخت نیسي؟',
+                    description:
+                        'تحویلي له ۱ څخه تر ۳ کاري ورځو پورې وخت نیسي.',
+                },
+                {
+                    title: 'زه څنګه کولای شم د خپل امر تحویل وڅارم؟',
+                    description:
+                        'کله چې ستاسو امر واستول شي، تاسو ته به د تعقیب کود درکړل شي.',
+                },
+            ],
         },
     ],
 }
@@ -93,36 +248,136 @@ const en = {
     call: 'Call',
     sendMessage: 'Send Message',
     contactUsForm: 'Contact us form',
-    faq: [
+    faqs: [
         {
-            title: 'Payment on the spot',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Registration and Account',
+            faqs: [
+                {
+                    title: 'How can I register on the website?',
+                    description:
+                        "You can create an account by clicking on the 'Sign Up' option at the top of the page and entering your details.",
+                },
+                {
+                    title: 'Do I need an account to make a purchase?',
+                    description:
+                        'Yes, having an account allows for a better shopping experience and order tracking.',
+                },
+                {
+                    title: 'How can I reset my password?',
+                    description:
+                        "Click on the 'Forgot Password' option, enter your email, and follow the instructions to reset your password.",
+                },
+                {
+                    title: 'How can I update my personal information?',
+                    description:
+                        "Log into your account, go to the 'Settings' section, and update your details.",
+                },
+                {
+                    title: 'Is my personal information secure on the website?',
+                    description:
+                        'Yes, all your information is encrypted and protected using advanced security technologies.',
+                },
+            ],
         },
         {
-            title: 'Rhoncus nullam aliquam nam proin',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Ordering and Purchasing',
+            faqs: [
+                {
+                    title: 'How can I search for and find a product?',
+                    description:
+                        'Use the search bar at the top of the page to find your desired product.',
+                },
+                {
+                    title: 'How can I place an order?',
+                    description:
+                        'Select the product, add it to your cart, and proceed with the checkout process.',
+                },
+                {
+                    title: 'How can I track my order status?',
+                    description:
+                        "Log into your account and visit the 'My Orders' section to check your order status.",
+                },
+                {
+                    title: 'Can I modify or cancel my order after payment?',
+                    description:
+                        'This depends on the order status. Please contact customer support for assistance.',
+                },
+            ],
         },
         {
-            title: 'Duis enim bibendum dui ut fringilla suspendisse vel sed ultricies',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Payment Methods',
+            faqs: [
+                {
+                    title: 'What payment methods are supported?',
+                    description:
+                        'We support bank transfers and cash on delivery.',
+                },
+            ],
         },
         {
-            title: 'Lectus fringilla volutpat egestas nisi, viverra mauris',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Shipping and Delivery',
+            faqs: [
+                {
+                    title: 'How much is the shipping cost?',
+                    description:
+                        'Shipping costs vary based on the delivery address and product weight. The exact fee is displayed at checkout.',
+                },
+                {
+                    title: 'How long does delivery take?',
+                    description:
+                        'Delivery takes between 1 to 3 business days, depending on your location.',
+                },
+                {
+                    title: 'How can I track my order shipment?',
+                    description:
+                        'Once your order is shipped, you will receive a tracking code that you can use on the website.',
+                },
+            ],
         },
         {
-            title: 'Vitae sollicitudin vitae libero tincidunt',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Returns and Exchanges',
+            faqs: [
+                {
+                    title: 'Can I return a product?',
+                    description:
+                        'Yes, if there is an issue with the product, you can return it within 7 days.',
+                },
+                {
+                    title: 'How can I request a return?',
+                    description:
+                        "Log into your account, go to 'My Orders,' and select the 'Request Return' option.",
+                },
+            ],
         },
         {
-            title: 'Tellus velit vitae arcu lacinia pharetra, ut lectus pulvinar facilisis',
-            description:
-                'Timperdiet gravida scelerisque odio nunc. Eget felis, odio bibendum quis eget sit lorem donec diam. Volutpat sed orci turpis sit dolor est a pretium eget. Vitae turpis orci vel tellus cursus lorem vestibulum quis eu. Ut commodo, eget lorem venenatis urna.',
+            title: 'Customer Support and Contact',
+            faqs: [
+                {
+                    title: 'How can I contact customer support?',
+                    description:
+                        'You can reach us via email or the phone number listed on our website.',
+                },
+                {
+                    title: 'What are the customer support working hours?',
+                    description:
+                        'Support is available from Saturday to Thursday, from 9 AM to 6 PM.',
+                },
+            ],
+        },
+        {
+            title: 'Security and Privacy',
+            faqs: [
+                {
+                    title: 'How can I ensure my account security?',
+                    description:
+                        'Use a strong password to keep your account secure.',
+                },
+                {
+                    title: 'Is my information shared with third parties?',
+                    description:
+                        'No, we only use your personal information for order processing and do not share it with third parties.',
+                },
+            ],
         },
     ],
 }
