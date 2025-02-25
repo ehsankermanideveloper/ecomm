@@ -1,6 +1,6 @@
 export default {
     en: `
-**Privacy Policy**
+### Privacy Policy
 
 1. **Data Collection**  
    1.1. The company collects personal information, including but not limited to, name, email, phone number, and shipping address, to process orders and enhance user experience.  
@@ -31,7 +31,7 @@ export default {
 
 For any inquiries regarding privacy and data protection, please contact our support team.
 
-**Delivery Policy**
+### Delivery Policy
 
 1. **Shipping and Delivery Time**  
    1.1. The estimated delivery time for orders varies depending on the destination and shipping method selected.  
@@ -60,7 +60,7 @@ For any inquiries regarding privacy and data protection, please contact our supp
 
 For any inquiries or concerns regarding delivery, please contact our customer support team.
 
-**Return Policy**
+### Return Policy
 
 1. **General Return Conditions**  
    1.1. Customers can request a return within 7 days of receiving their order, provided the item meets the eligibility criteria.  
@@ -93,7 +93,7 @@ For any inquiries or concerns regarding delivery, please contact our customer su
 
 For further details or inquiries, please contact our customer support team.
 
-## **1\. General Cancellation Terms**
+## 1\. General Cancellation Terms
 
 1.1. Customers can cancel an order **only if** it has not yet been processed or shipped. Once an order is shipped, cancellation is no longer possible.  
 1.2. Cancellation requests must be made through the platform’s order management section or by contacting customer support.
@@ -152,7 +152,7 @@ For further details or inquiries, please contact our customer support team.
 By placing an order on the platform, you acknowledge that you have read, understood, and agreed to this **Cancellation Policy**.
     `,
     'fa-AF': `
-**سیاست حفظ حریم خصوصی**  
+### سیاست حفظ حریم خصوصی  
 **جمع آوری داده‌ها**  
 1.1. شرکت اطلاعات شخصی شامل اما نه محدود به نام، ایمیل، شماره تلفن، و آدرس ارسال را جمع آوری می‌کند تا سفارشات را پردازش کرده و تجربه کاربری را بهبود بخشد.  
 1.2. داده‌های اضافی مانند اطلاعات دستگاه، آدرس IP، و رفتار بازدید وب سایت ممکن است به منظور تجزیه و تحلیل و امنیت جمع آوری شود.  
@@ -188,7 +188,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 برای هرگونه پرسش در خصوص حفظ حریم خصوصی و حفاظت از داده‌ها، لطفاً با تیم پشتیبانی ما تماس بگیرید.
 
-**سیاست تحویل**
+### سیاست تحویل
 
 **حمل و زمان تحویل**  
 1.1. زمان تخمینی تحویل برای سفارشات بستگی به مقصد و روش حمل و نقل انتخابی دارد.  
@@ -222,7 +222,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 برای هرگونه پرسش یا نگرانی در خصوص تحویل، لطفاً با تیم پشتیبانی مشتریان ما تماس بگیرید.
 
-**سیاست بازگشت کالا**
+### سیاست بازگشت کالا
 
 **شرایط عمومی بازگشت کالا**  
 1.1. مشتریان می‌توانند تا ۲ روز پس از دریافت سفارش خود، درخواست بازگشت کالا دهند، به شرطی که کالا شرایط واجد شرایط بودن را داشته باشد.  
@@ -319,7 +319,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
     `,
     ps: `
-**د شخصي معلوماتو پالیسي**  
+### د شخصي معلوماتو پالیسي  
 **د معلوماتو راټولول**  
 1.1. شرکت شخصي معلومات لکه نوم، ایمیل، تلیفون شمېره، او د استولو پته راټولوي ترڅو فرمایشونه پروسس کړي او د کارونکي تجربه ښه کړي.  
 1.2. اضافي معلومات لکه د آلې معلومات، IP پته، او د براوز کولو چلند ممکن د تجزیې او امنیتي موخو لپاره راټول شي.  
@@ -357,7 +357,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 
 
-**د تحویلي پالیسي**
+### د تحویلي پالیسي
 
 **لیږد او د تحویل وخت**  
 1.1. د فرمایشونو د تحویل تخمینې وخت د ځای او د انتخاب شوي لیږد طریقی پراساس توپیر لري.  
@@ -391,7 +391,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 د تحویلي په اړه د هر ډول پوښتنې یا اندېښنې لپاره، مهرباني وکړئ زموږ د پیرودونکي ملاتړ ټیم سره اړیکه ونیسئ.
 
-**د توکو د بیرته ستنیدو پالیسي**
+### د توکو د بیرته ستنیدو پالیسي
 
 **عمومي د بیرته ستنیدو شرایط**  
 1.1. پیرودونکي کولی شي د خپل فرمایش ترلاسه کولو څخه 3 ورځې وروسته د توکو بیرته ستنیدو غوښتنه وکړي، په شرط چې توکی د بیرته ستنیدو لپاره شرایط پوره کړي.  
