@@ -16,10 +16,15 @@ import { toast } from 'react-toastify'
 
 type Props = {
     productInstanceId: string
+    productId?: {
+        productId: string
+        slug: string
+    }
     onClose?: () => void
 }
 
 export default function ModalWriteReview({
+    productId,
     productInstanceId,
     onClose=()=>{},
 }: Props) {
@@ -46,6 +51,7 @@ export default function ModalWriteReview({
     const { suggestedInstance, product } = useProductData({
         field,
         value,
+        productId
     })
 
     const url = useUrl()

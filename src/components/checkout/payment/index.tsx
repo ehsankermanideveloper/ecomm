@@ -28,7 +28,7 @@ interface PaymentPageProps {
 const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
     const t = useTranslations()
     const { setLoading } = useLoading()
-    const translateCheckout = useTranslations('checkoutProduct')
+    const translateCheckout = useTranslations()
     const { isDesktop } = useResponsive()
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart

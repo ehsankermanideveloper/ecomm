@@ -4,6 +4,7 @@ import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import useLocale from '@/hooks/useLocale'
+import useReviewWaiting from '@/queries/reviews/useReviewWaiting'
 import useUserReviews from '@/queries/reviews/useUserReviews'
 import { useTranslations } from 'next-intl'
 
@@ -16,6 +17,7 @@ export default function ReviewPage() {
     const t = useTranslations()
     const { locale } = useLocale()
     const { data: userReviewsData, isLoading } = useUserReviews()
+    const { products } = useReviewWaiting()
 
     const tabs = [
         {
@@ -30,7 +32,7 @@ export default function ReviewPage() {
 
     return (
         <div className="rounded-2xl bg-white p-6">
-            <p className="mb-4 text-2xl font-bold text-base-black hidden lg:flex">
+            <p className="mb-4 hidden text-2xl font-bold text-base-black lg:flex">
                 {t('write-review')}
             </p>
             <HeaderMobile
@@ -57,8 +59,12 @@ export default function ReviewPage() {
 
                 <TabsContent value={TabsEnum.WAITING_COMMENT}>
                     <div className="grid gap-5 lg:grid-cols-2">
-                        {Array.from({ length: 2 }).map((_, index) => (
-                            <ReviewWaitingCard key={`waiting-item-${index}`} />
+                        {products?.data?.result?.map((product, index) => (
+                            <ReviewWaitingCard
+                                refetch={products.refetch}
+                                product={product}
+                                key={`waiting-item-${index}`}
+                            />
                         ))}
                     </div>
                 </TabsContent>

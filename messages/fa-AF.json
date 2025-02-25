@@ -242,7 +242,7 @@
     "address-edit": "ویرایش آدرس",
     "new": "جدید",
     "payment-method": "روش پرداخت",
-     "payment-success": "پرداخت موفقیت‌آمیز بود",
+    "payment-success": "پرداخت موفقیت‌آمیز بود",
     "order-visit": "مراجعه به سفارش",
     "order-number": "شماره سفارش",
     "date": "تاریخ",
@@ -431,7 +431,8 @@
     "profile-info": "اطلاعات پروفایل",
     "wishlist": "لیست علاقه‌مندی‌ها",
     "notifications": "اعلان‌ها",
-      "tickets": "تیکت‌ها",
+    "tickets": "تیکت‌ها",
+    "store": "فروشگاه",
     "mobileMenu": {
         "menu": "منو",
         "close": "بستن",

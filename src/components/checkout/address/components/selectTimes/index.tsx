@@ -14,7 +14,7 @@ interface SelectTimesProps {
 
 const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
     const dir = useDir()
-    const translateCheckout = useTranslations('checkoutProduct')
+    const translateCheckout = useTranslations()
 
     const { getDeliveryDates, deliveryDates, partialAddInfo, cart } =
         useCartActions()

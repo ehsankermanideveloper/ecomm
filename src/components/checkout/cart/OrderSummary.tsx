@@ -24,7 +24,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 }) => {
     const router = useRouter()
     const t = useTranslations()
-    const translateCheckout = useTranslations('checkoutProduct')
+    const translateCheckout = useTranslations()
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
 
