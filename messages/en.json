@@ -161,6 +161,7 @@
         "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
+    "delivery-shipping": "Delivery & Shipping",
     "Free-Shipping": "Free Shipping",
     "No-item-found": "No item found.",
     "language": "Language",
@@ -239,6 +240,7 @@
     "delivery-information": "Delivery information",
     "new": "new",
     "payment-method": "Payment Method",
+    "payment-success": "Payment Success",
     "order-visit": "Visit Order",
     "order-number": "Order Number",
     "date": "Date",
@@ -425,6 +427,16 @@
     "cart-is-empty": "Cart is empty",
     "wishlist-is-empty": "Wishlist is empty",
     "sortBy": "Sort By",
+    "Load-more":"Load more",
+    "contact-us":"Contact us",
+    "dashboard":"Dashboard",
+    "profile-info":"Profile information",
+    "wishlist":"Wishlist",
+    "notifications":"Notifications",
+    "tickets": "Tickets",
+   
+   
+    
     "mobileMenu": {
         "menu": "Menu",
         "welcome": "Welcome to 4sough",

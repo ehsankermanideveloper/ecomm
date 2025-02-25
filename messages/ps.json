@@ -164,6 +164,7 @@
         "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
         "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
     },
+    "delivery-shipping": "تحویلي او لېږد",
     "Free-Shipping": "وړیا لېږد",
     "No-item-found": "هیڅ توکي ونه موندل شول.",
     "language": "ژبه",
@@ -243,6 +244,7 @@
     "delivery-information": "د تحویلي معلومات",
     "new": "نوې",
     "payment-method": "د پیسو ورکولو طریقه",
+    "payment-success": "تادیه بریالۍ شوه",
     "order-visit": "د فرمایش لیدنه",
     "order-number": "د فرمایش شمېره",
     "date": "نیټه",
@@ -401,9 +403,15 @@
     "cart-is-empty": "کارت خالي دی.",
     "wishlist-is-empty": "د خوښې لیست خالي دی.",
     "Your-experience-is-valuable": "ستاسو تجربه ارزښتناکه ده! لومړی کس اوسئ چې نظر ورکوي.",
-    "menu": "مینو",
     "close": "مینو بند کړئ",
     "welcome": "۴سوق ته ښه راغلاست",
     "sign": "ننوتل یا ثبت نام",
+    "Load-more": "نور ښکاره کړئ",
+    "contact-us": "له موږ سره اړیکه ونیسئ",
+    "dashboard": "ډشبورډ",
+    "profile-info": "د پروفایل معلومات",
+    "wishlist": "د خوښې لیست",
+    "notifications": "خبرتیاوې",
+    "tickets": "ټکټونه",
     "copied": "د سایټ آدرس کاپي شو!"
 }

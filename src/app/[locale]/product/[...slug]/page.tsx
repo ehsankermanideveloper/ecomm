@@ -2,33 +2,91 @@ import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import type { ProductResult } from '@/components/product/type'
 import { Response } from '@/queries/types'
-import React from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
+    const locales = ['en', 'fa-AF', 'pa']
 
-    return res?.result?.map((product: { slug: string; productId: string }) => ({
-        slug: [product.slug, product.productId],
-    }))
+    return res?.result?.map((product: { slug: string; productId: string }) =>
+        locales.map((locale) => ({
+            slug: [product.slug, product.productId],
+            locale,
+        }))
+    )
 }
 
-async function getProductData(
+async function getProductData({
+    slug,
+    locale,
+}: {
     slug: string[]
-): Promise<Response<ProductResult>> {
-    const res = await fetch(`${apiBase}/market/product/${slug[0]}/${slug[1]}`, {
-        next: { revalidate: 60 * 10 },
-    })
+    locale: string
+}): Promise<Response<ProductResult>> {
+  
+    const headers = new Headers()
+
+    headers.set('Accept-Language', locale)
+
+    const res = await fetch(
+        `${apiBase}/market/product/${slug?.[0]}/${slug?.[1]}`,
+        {
+            headers,
+            next: { revalidate: 60 * 10 },
+        }
+    )
+
     return res.json()
+}
+
+export async function generateMetadata({
+    params,
+}: {
+    params: { slug: string[]; locale: string }
+}) {
+    const product = await getProductData({
+        slug: params.slug,
+        locale: params?.locale,
+    })
+
+    if (!product?.result) {
+        return {
+            title: 'Product Not Found',
+            description: 'The requested product does not exist.',
+        }
+    }
+
+    return {
+        title: `${product.result.product.name} | 4sough`,
+        description:
+            product.result.product.description ||
+            'Check out this product on My Store.',
+        openGraph: {
+            title: `${product.result.product.name} | 4sough`,
+            description:
+                product.result.product.description ||
+                'Check out this product on My Store.',
+            images: product.result.product.galleries?.[0]?.file?.link
+                ? [
+                      product.result.product.galleries.map(
+                          (image) => image.file?.link
+                      ),
+                  ]
+                : [],
+        },
+    }
 }
 
 export default async function ProductPageComponent({
     params,
 }: {
-    params: { slug: string[] }
+    params: { slug: string[]; locale: string }
 }) {
-    const product = await getProductData(params.slug)
+    const product = await getProductData({
+        slug: params.slug,
+        locale: params?.locale,
+    })
 
     if (!product?.result) {
         return <div>Product not found</div>
@@ -40,7 +98,7 @@ export default async function ProductPageComponent({
                 <ProductPage product={product.result} />
             </div>
             <div className="lg:hidden">
-                <ProductPageMobile  product={product.result} />
+                <ProductPageMobile product={product.result} />
             </div>
         </>
     )

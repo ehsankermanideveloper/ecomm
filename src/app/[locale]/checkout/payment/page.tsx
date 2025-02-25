@@ -4,6 +4,22 @@ import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
 import React from 'react'
 
+
+
+export async function generateMetadata({
+    params,
+}: {
+    params: { locale: string }
+}) {
+    const t = await import(`../../../../../messages/${params.locale}.json`)
+
+    return {
+        title: t['payment-method'],
+    }
+}
+
+
+
 export default function Payment() {
     const t = useTranslations()
 
