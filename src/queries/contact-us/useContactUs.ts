@@ -11,19 +11,16 @@ const fa = {
     popularInquiriesDescription: `ما بشکل دوامدار تلاش میکنیم تا خود را بیان کنیم و رویاهای خود را تحقق بخشیم.`,
     popularInquiriesItem: [
         {
-            title: 'به کمک نیاز دارید؟',
-            description:
-                'برای یافتن پاسخ به سوالات معمول، استفاده از چت آنلاین ما و موارد دیگر به مرکز کمکی Bsla.shop مراجعه کنید. شما همچنان میتوانید با تیم خدمات مشتری ما تماس بگیرید. برای حمایت از کلب سام، لطفاً به مرکز کمک مراجعه کنید.',
+            title: 'ارسال سفارش و پیگیری آن',
+            description: `شما می‌توانید با مراجعه به صفحه محصولات، محصول موردنظر خود را انتخاب و به سبد خرید اضافه کنید. سپس با تکمیل اطلاعات و پرداخت، سفارش خود را نهایی کنید. برای پیگیری سفارش، به بخش «پیگیری سفارش» در حساب کاربری خود مراجعه نمایید.`,
         },
         {
-            title: 'رسانه ها و خبرنگاران',
-            description:
-                'برای یافتن پاسخ به سوالات معمول، استفاده از چت آنلاین ما و موارد دیگر به مرکز کمکی Bsla.shop مراجعه کنید. شما همچنان میتوانید با تیم خدمات مشتری ما تماس بگیرید. برای حمایت از کلب سام، لطفاً به مرکز کمک مراجعه کنید.',
+            title: 'روش‌های پرداخت',
+            description: `ما از پرداخت آنلاین از طریق کارت‌های بانکی پشتیبانی می‌کنیم. همچنین می‌توانید در صورت نیاز، از روش پرداخت در محل برای برخی مناطق استفاده کنید. برای اطلاعات بیشتر، به صفحه روش‌های پرداخت مراجعه نمایید.`,
         },
         {
-            title: 'تهیه کنندگان',
-            description:
-                'برای یافتن پاسخ به سوالات معمول، استفاده از چت آنلاین ما و موارد دیگر به مرکز کمکی Bsla.shop مراجعه کنید. شما همچنان میتوانید با تیم خدمات مشتری ما تماس بگیرید. برای حمایت از کلب سام، لطفاً به مرکز کمک مراجعه کنید.',
+            title: 'شرایط بازگشت کالا',
+            description: ` در صورت وجود مشکل در محصول، می‌توانید تا ۷ روز پس از دریافت کالا درخواست بازگشت یا تعویض ثبت کنید. لطفاً شرایط و ضوابط بازگشت کالا را در صفحه «سیاست بازگشت کالا» مطالعه کنید.`,
         },
     ],
 }
@@ -36,19 +33,19 @@ const ps = {
     popularInquiriesDescription: `موږ په دوامداره توګه هڅه کوو چې خپل ځان څرګند کړو او خپل خوبونه رښتیا کړو.`,
     popularInquiriesItem: [
         {
-            title: 'مرستې ته اړتیا لرئ؟',
+            title: 'د فرمایش ثبت او تعقیب',
             description:
-                'د عامو پوښتنو ځوابونو موندلو لپاره د Bsla.shop مرستې مرکز څخه لیدنه وکړئ، زموږ آنلاین چیٹ وکاروئ او نور ډیر څه. تاسو کولی شئ زموږ د پیرودونکي خدماتو ټیم سره هم اړیکه ونیسئ. د سام د کلب ملاتړ لپاره، مهرباني وکړئ د مرستې مرکز ته مراجعه وکړئ.',
+                "تاسو کولی شئ د محصولاتو پاڼې ته لاړ شئ، خپل خوښ محصول وټاکئ او په سبد کې یې اضافه کړئ. بیا، خپل معلومات بشپړ کړئ او تادیه وکړئ تر څو فرمایش نهایی شي. د فرمایش د تعقیب لپاره، مهرباني وکړئ د خپل حساب 'د فرمایش تعقیب' برخه ته لاړ شئ.",
         },
         {
-            title: 'رسنۍ او خبریالان',
+            title: 'د تادیې میتودونه',
             description:
-                'د عامو پوښتنو ځوابونو موندلو لپاره د Bsla.shop مرستې مرکز څخه لیدنه وکړئ، زموږ آنلاین چیٹ وکاروئ او نور ډیر څه. تاسو کولی شئ زموږ د پیرودونکي خدماتو ټیم سره هم اړیکه ونیسئ. د سام د کلب ملاتړ لپاره، مهرباني وکړئ د مرستې مرکز ته مراجعه وکړئ.',
+                'موږ د بانکي کارتونو له لارې آنلاین تادیه ملاتړ کوو. تاسو همدارنګه کولی شئ د اړتیا په صورت کې، د ځینو سیمو لپاره د تحویل پر مهال تادیه (COD) وکاروئ. د نورو معلوماتو لپاره، مهرباني وکړئ د تادیې میتودونو پاڼې ته لاړ شئ.',
         },
         {
-            title: 'عرضه کوونکي',
+            title: 'د محصول د بیرته راستنیدو شرایط',
             description:
-                'د عامو پوښتنو ځوابونو موندلو لپاره د Bsla.shop مرستې مرکز څخه لیدنه وکړئ، زموږ آنلاین چیٹ وکاروئ او نور ډیر څه. تاسو کولی شئ زموږ د پیرودونکي خدماتو ټیم سره هم اړیکه ونیسئ. د سام د کلب ملاتړ لپاره، مهرباني وکړئ د مرستې مرکز ته مراجعه وکړئ.',
+                "که محصول کومه ستونزه ولري، تاسو کولی شئ د ترلاسه کولو څخه ۷ ورځې دننه د بیرته راستنیدو یا تبادلې غوښتنه وکړئ. مهرباني وکړئ د 'د بیرته راستنیدو پالیسۍ' پاڼې ته لاړ شئ او شرایط ولولئ.",
         },
     ],
 }
@@ -61,19 +58,19 @@ const en = {
     popularInquiriesDescription: `We're constantly trying to express ourselves and actualize our dreams.`,
     popularInquiriesItem: [
         {
-            title: 'Need Help?',
+            title: 'Order Placement and Tracking',
             description:
-                "Visit the Bsla.shop Help Center to find answers to common questions, use our online chat and more. You may also contact our customer services team. For Sam's Club support, please visit Help Center.",
+                "You can visit the product page, select your desired item, and add it to the cart. Then, complete your information and payment to finalize your order. To track your order, go to the 'Order Tracking' section in your user account.",
         },
         {
-            title: 'Media adn Journalists',
+            title: 'Payment Methods',
             description:
-                "Visit the Bsla.shop Help Center to find answers to common questions, use our online chat and more. You may also contact our customer services team. For Sam's Club support, please visit Help Center.",
+                'We support online payments via bank cards. You can also use cash on delivery (COD) for certain areas if needed. For more details, please visit the Payment Methods page.',
         },
         {
-            title: 'Suppliers',
+            title: 'Return Policy',
             description:
-                "Visit the Bsla.shop Help Center to find answers to common questions, use our online chat and more. You may also contact our customer services team. For Sam's Club support, please visit Help Center.",
+                "If there is an issue with the product, you can request a return or exchange within 7 days of receiving the item. Please read the terms and conditions on the 'Return Policy' page.",
         },
     ],
 }
