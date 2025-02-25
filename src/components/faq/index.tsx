@@ -8,11 +8,13 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion'
+import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
 import useFAQ from '@/queries/faq/useFAQ'
 import React from 'react'
 
 export default function FAQ() {
+    const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
     const data = useFAQ()
     return (
         <>
@@ -28,22 +30,34 @@ export default function FAQ() {
                     </p>
 
                     <div className="mt-10 w-full rounded-2xl bg-[#F3F5F6] p-5 lg:p-10">
-                        <Accordion
-                            type="single"
-                            collapsible
-                            defaultValue="item-0"
-                        >
-                            {//@ts-ignore
-                            data?.faq?.map((item, index) => (
+                        <Accordion type="single" collapsible>
+                            {data?.faqs?.map((item: any, index: number) => (
                                 <AccordionItem
-                                    value={`item-${index}`}
+                                    value={`title-${index}`}
                                     className="mb-4 rounded-2xl bg-white px-5"
                                 >
-                                    <AccordionTrigger className="text-start font-bold lg:text-lg">
+                                    <AccordionTrigger className="text-start text-lg font-bold text-grayscale-950">
                                         {item?.title}
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-[#3C3C43D9]">
-                                        {item?.description}
+
+                                    <AccordionContent className="relative">
+                                        <Accordion collapsible type="single">
+                                            {item?.faqs?.map(
+                                                (faq: any, i: number) => (
+                                                    <AccordionItem
+                                                        value={`faq-${i}`}
+                                                        className="mb-4 rounded-2xl bg-white px-5"
+                                                    >
+                                                        <AccordionTrigger className="text-start font-semibold text-grayscale-900">
+                                                            {faq?.title}
+                                                        </AccordionTrigger>
+                                                        <AccordionContent className="text-grayscale-700">
+                                                            {faq?.description}
+                                                        </AccordionContent>
+                                                    </AccordionItem>
+                                                )
+                                            )}
+                                        </Accordion>
                                     </AccordionContent>
                                 </AccordionItem>
                             ))}
@@ -68,7 +82,7 @@ export default function FAQ() {
                             />
                             <Link
                                 // @ts-expect-error
-                                href={`tel:+989155706221`}
+                                href={`tel:${supportPhone}`}
                                 className="group flex flex-col gap-3 text-white"
                             >
                                 <p className="text-2xl font-bold">
@@ -78,7 +92,9 @@ export default function FAQ() {
                                     className="text-2xl font-bold underline-offset-4 group-hover:underline"
                                     dir="ltr"
                                 >
-                                    +98-915 570 6221
+                                    {formatAfghanPhoneNumber(
+                                        supportPhone as string
+                                    )}
                                 </p>
                             </Link>
                         </div>
