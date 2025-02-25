@@ -162,7 +162,7 @@
         "delivery-time": "Time at {timeStart} until {timeEnd}"
     },
     "delivery-shipping": "Delivery & Shipping",
-    "Free-Shipping":"Free Shipping",
+    "Free-Shipping": "Free Shipping",
     "No-item-found": "No item found.",
     "language": "Language",
     "setting": "Setting",
@@ -424,8 +424,8 @@
     "Title-is-required": "Title is required",
     "Message-is-required": "Message is required",
     "Report-This-item": "Report This Item",
-    "cart-is-empty":"Cart is empty",
-    "wishlist-is-empty":"Wishlist is empty",
+    "cart-is-empty": "Cart is empty",
+    "wishlist-is-empty": "Wishlist is empty",
     "sortBy": "Sort By",
     "Load-more":"Load more",
     "contact-us":"Contact us",
@@ -442,5 +442,6 @@
         "welcome": "Welcome to 4sough",
         "sign": "Sign in Or Sign up",
         "close": "Close menu"
-    }
+    },
+    "copied": "The site address was copied!"
 }

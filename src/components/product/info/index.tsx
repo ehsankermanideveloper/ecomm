@@ -94,7 +94,7 @@ export default function InformationProduct({
                     </Suspense> */}
 
                     <div className="flex flex-col gap-2">
-                        <p className="text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                        <p className="hidden text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
@@ -140,7 +140,7 @@ export default function InformationProduct({
                     <Link
                         // @ts-expect-error
                         href={`/terms`}
-                        className="ms-4 font-normal underline underline-offset-2"
+                        className="ms-4 font-normal text-primary-600 underline underline-offset-2"
                     >
                         {t('details')}
                     </Link>

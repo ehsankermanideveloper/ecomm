@@ -39,7 +39,7 @@ export default function ModalShareLinkSocial() {
             .then(() => {
                 setTimeout(() => {
                     setIsCopy(false)
-                }, 300)
+                }, 1000)
             })
             .catch((err) => {
                 console.error('Error copying address: ', err)
@@ -87,7 +87,7 @@ export default function ModalShareLinkSocial() {
                             <span>{t('copy-link')}</span>
                         </>
                     ) : (
-                        'The site address was copied!'
+                        t('copied')
                     )}
                 </button>
             </div>
