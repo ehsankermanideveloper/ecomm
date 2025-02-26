@@ -21,7 +21,7 @@ interface IFormInput {
 const CaptchaCode: FC<CaptchaCodeProps> = () => {
     const t = useTranslations()
     const sendOtp = useSendOTP()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
     const { param, setParamsFn } = useParams()

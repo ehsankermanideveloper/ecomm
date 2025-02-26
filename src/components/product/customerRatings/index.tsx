@@ -16,7 +16,7 @@ export default function CustomerRatings({
     productInstanceId: string
 }) {
     const t = useTranslations()
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const router = useRouter()
     const { slug } = useParams()
     const [open, setOpen] = useState(false)

@@ -18,7 +18,7 @@ export default function RecentSearch({
     const queryClient = useQueryClient()
     const { mutateAsync, isPending } = useSearchDeleteHistory()
 
-    const t = useTranslations('header.search')
+    const t = useTranslations()
 
     const [deleteKey, setDeleteKey] = useState<string | null>()
 

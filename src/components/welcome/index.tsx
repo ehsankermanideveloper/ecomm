@@ -9,7 +9,7 @@ import { useParams } from 'next/navigation'
 
 export default function Welcome() {
     const { locale } = useParams()
-    const t = useTranslations('welcome')
+    const t = useTranslations()
 
     return (
         <div className="fixed z-50 flex h-[100vh] w-full flex-col bg-[#E8F2FD]">
@@ -17,10 +17,10 @@ export default function Welcome() {
                 <LogoWithText />
                 <section className="flex flex-col justify-center gap-4">
                     <span className="text-3xl font-normal text-[#070707]">
-                        <strong>{t('title')} E-</strong>Comme
+                        <strong>{t('welcome-to')} E-</strong>Comme
                     </span>
                     <p className="text-lg font-normal text-[#4b737e]">
-                        {t('description')}
+                        {t('welcome-description')}
                     </p>
                     <Link href={`/${locale}`}>
                         <Button className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">

@@ -21,7 +21,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     className,
 }) => {
     const t = useTranslations()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const {
         register,
         handleSubmit,

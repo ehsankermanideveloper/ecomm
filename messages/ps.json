@@ -1,175 +1,15 @@
 {
-    "header": {
-        "cart": {
-            "title": "کارټ"
-        },
-        "favorites": {
-            "title": "خوښي شوي",
-            "button": "ټولې خوښي شوي وګورئ"
-        },
-        "user": {
-            "title": "دخول",
-            "profile": "پروفایل",
-            "orders": "امرونه",
-            "notifications": "خبرتیاوې",
-            "tickets": "ټکټونه",
-            "logout": "وتل"
-        },
-        "megaMenu": {
-            "title": "کټګورۍ",
-            "all": "ټولې کټګورۍ"
-        },
-        "search": {
-            "placeholder": "د چهارسوق آنلاین پلورنځي کې هر څه ولټوئ",
-            "trending": "ټریندینګ لټون",
-            "recent": "وروستي لټونونه",
-            "remove": "پاک کړئ"
-        }
-    },
-    "Error": {
-        "description": "<p>موږ بدبختانه یوه تېروتنه لیدلې ده.</p><p>تاسو کولی شئ هڅه وکړئ چې <retry>صفحه بیا تازه کړئ</retry> چې تاسو پرې تللي وئ.</p>",
-        "title": "یو څه غلط شو!"
-    },
-    "LocaleLayout": {
-        "title": "د چهارسوق آنلاین پلورنځی"
-    },
-    "LocaleSwitcher": {
-        "label": "ژبه بدل کړئ",
-        "locale": "{locale, select, de {🇩🇪 آلماني} en {🇺🇸 انګلیسي} ar {عربي} other {ناشناخته}}"
-    },
-    "Manifest": {
-        "name": "د چهارسوق آنلاین پلورنځی"
-    },
-    "Navigation": {
-        "home": "کور",
-        "pathnames": "لارښوونې"
-    },
-    "NotFoundPage": {
-        "description": "لطفاً د براوزر د پتې لړلیک بیا وګورئ یا د لارې چارې کاروئ چې پیژندل شوي پاڼې ته لاړ شئ.",
-        "title": "پاڼه ونه موندل شوه"
-    },
-    "PathnamesPage": {
-        "description": "<p>لارښوونې هم نړیوال شوي دي.</p><p>که تاسو د انګلیسي ژبې ډیفالټ کاروئ، تاسو به <code>/en/pathnames</code> په براوزر پتې لړلیک کې وګورئ.</p><p>که تاسو ژبه آلماني ته بدل کړئ، URL به هم اړوند ډول محلي شي (<code>/de/pfadnamen</code>).</p>",
-        "title": "لارښوونې"
-    },
-    "welcome": {
-        "title": "هرکلی",
-        "description": "تاسو د چهارسوق غړی یاست او تاسو ته د بېلابېلو محصولاتو لاسرسی شته"
-    },
-    "footer": {
-        "useful": {
-            "title": "ګټور لینکونه",
-            "items": [
-                { "name": "د محرمیت تګلاره", "link": "/policy#privacy" },
-                { "name": "د تحویل تګلاره", "link": "/policy#delivery" },
-                { "name": "د بیرته ستنولو تګلاره", "link": "/policy#return" },
-                {
-                    "name": "د لغو کولو تګلاره",
-                    "link": "/policy#cancellation"
-                },
-                { "name": "پرله پسې پوښتنې", "link": "/faq" }
-            ]
-        },
-        "account": {
-            "title": "حساب",
-            "items": [
-                { "name": "ستاسو حساب", "link": "/dashboard/profile" },
-                {
-                    "name": "ستاسو فرمایشونه",
-                    "link": "/dashboard/order/current"
-                },
-                {
-                    "name": "بیرته ستنیدنه او بدلون",
-                    "link": "/dashboard/order"
-                }
-            ]
-        },
-        "company": {
-            "title": "شرکت",
-            "items": [
-                { "name": "زموږ په اړه", "link": "/about-us" },
-                { "name": "موږ سره اړیکه", "link": "/contact-us" },
-                { "name": "لارښود او ملاتړ", "link": "/tutorial" },
-                {
-                    "name": "د پلورونکو مرکز",
-                    "link": "https://ecomm-dev-seller.liara.run"
-                }
-            ]
-        },
-        "socialNetworks": {
-            "title": "مرسته ته اړتیا ده",
-            "items": [
-                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
-                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
-                {
-                    "name": "Linkedin",
-                    "link": "https://www.linkedin.com/company/bsla-technologies"
-                },
-                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "download": {
-            "title": "ایپلیکیشنونه ډاونلوډ کړئ",
-            "android": "د Android لپاره ډاونلوډ کړئ",
-            "ios": "د iOS لپاره ډاونلوډ کړئ"
-        },
-        "copyright": {
-            "title": "کاپي‌رايټ © ۲۰۲۵ ۴سوق. ټول حقوق محفوظ دي.",
-            "terms": "شرایط او ضوابط",
-            "policy": "پرایویسی او پالیسۍ"
-        }
-    },
-    "productPage": {
-        "shipping-message": "د Plus وضعیت لرونکو غړو ته وړیا آنلاین لېږد ورکړل کیږي.",
-        "90-day": "د 90 ورځو لپاره وړیا بیرته راستنیدل",
-        "purchased": "بیه کله چې آنلاین خریداري شوې!",
-        "seller-warranty": "د 18 میاشتو میډیا پروسس کولو تضمین + 12 میاشتو د غلا، ماتیدو او زنګ ویشلو بیمه",
-        "seller-deliver": "چهارسوق ته واستوئ",
-        "seller-send": "پلورونکي ته واستوئ",
-        "seller-list-title": "د دې محصول پلورونکي",
-        "about-item": "د دې توکي په اړه",
-        "not-descriptions": "هیڅ وضاحت نشته.",
-        "not-specification": "هیڅ ځانګړتیاوې نشته.",
-        "customer-review": "د مشتریانو درجه بندي او بیاکتنې",
-        "products-related": "اړوند محصولات"
-    },
-    "auth": {
-        "title": "دخول | راجستر",
-        "description": "خپل ایمیل یا تلیفون نمبر دننه کړئ چې د ننوتلو یا راجسټریشن لپاره",
-        "label": "ایمیل یا تلیفون نمبر",
-        "terms-1": "د راجسټریشن کولو سره تاسو زموږ",
-        "terms-2": "<strong>د کارونې شرایط</strong> او <strong>د محرمیت پالیسي</strong> تایید کوئ",
-        "message-email-required": "ایمیل یا تلیفون ته اړتیا ده",
-        "message-email-valid": "لطفاً یو معتبر ایمیل پته دننه کړئ.",
-        "password-title": "خپل رمز عبور دننه کړئ",
-        "password-required": "رمز عبور ته اړتیا ده",
-        "password-character": "رمز عبور باید 8-100 کرکټرونه ولري",
-        "password-include": "رمز عبور باید لوی او کوچني حروف دواړه ولري",
-        "password-special": "رمز عبور باید لږ تر لږه یو عدد یا ځانګړی کرکټر ولري",
-        "password-confirm": "لطفاً خپل رمز عبور تایید کړئ",
-        "password-match": "رمزونه سره برابره نه دي",
-        "time-left": "وخت پاتې دی: {minutes}:{seconds} دقیقې",
-        "password-change-description": "د رمز عبور بدلولو لپاره خپل تلیفون نمبر یا ایمیل داخل کړئ",
-        "captcha-title": "د کڅپټا کوډ دننه کړئ",
-        "verify-title": "د تایید کوډ دننه کړئ",
-        "verify-description": "لطفاً هغه 6-رقمي تایید کوډ دننه کړئ چې موږ ستاسو <bold>{user}</bold> ته استولی دی",
-        "otp-label": "خپل 6 رقمي امنیتي کوډ ولیکئ",
-        "otp-time": "باقي وخت: <bold>{time}</bold>",
-        "otp-resend": "کوډ نه ترلاسه کړ؟ <button>بیا واستوئ</button>"
-    },
-    "checkoutProduct": {
-        "price-shipping": "لیږد او لاس ته راوړل",
-        "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
-        "delivery-shipping": "تحویلي او لېږد",
-        "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
-        "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
-    },
+    "websiteName": "د چهارسوق آنلاین پلورنځی",
+    "price-shipping": "لیږد او لاس ته راوړل",
+    "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
+    "delivery-shipping": "تحویلي او لېږد",
+    "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
+    "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}",
     "Free-Shipping": "وړیا لېږد",
     "No-item-found": "هیڅ توکي ونه موندل شول.",
     "language": "ژبه",
     "setting": "تنظیمات",
     "search": "جستجو",
-
     "total": "مجموع",
     "categories": "کتگورۍ",
     "in-category": "په کټګورۍ کې",
@@ -243,6 +83,7 @@
     "delivery-information": "د تحویلي معلومات",
     "new": "نوې",
     "payment-method": "د پیسو ورکولو طریقه",
+    "payment-success": "تادیه بریالۍ شوه",
     "order-visit": "د فرمایش لیدنه",
     "order-number": "د فرمایش شمېره",
     "date": "نیټه",
@@ -255,7 +96,6 @@
     "cart-view": "کارت وګورئ",
     "checkout-calculated": "د چیک آوټ په وخت محاسبه شوی",
     "total-estimated": "ټاکل شوی مجموعه",
-    "logout": "بیرون شئ",
     "order-my": "زما فرمایش",
     "order-canceled": "فرمایش لغوه شوی",
     "order-delivered": "فرمایش تحویل شوی",
@@ -401,9 +241,124 @@
     "cart-is-empty": "کارت خالي دی.",
     "wishlist-is-empty": "د خوښې لیست خالي دی.",
     "Your-experience-is-valuable": "ستاسو تجربه ارزښتناکه ده! لومړی کس اوسئ چې نظر ورکوي.",
-    "menu": "مینو",
     "close": "مینو بند کړئ",
     "welcome": "۴سوق ته ښه راغلاست",
     "sign": "ننوتل یا ثبت نام",
-    "copied": "د سایټ آدرس کاپي شو!"
+    "Load-more": "نور ښکاره کړئ",
+    "contact-us": "له موږ سره اړیکه ونیسئ",
+    "dashboard": "ډشبورډ",
+    "profile-info": "د پروفایل معلومات",
+    "wishlist": "د خوښې لیست",
+    "notifications": "خبرتیاوې",
+    "tickets": "ټکټونه",
+    "copied": "د سایټ آدرس کاپي شو!",
+    "store": "پلورنځی",
+    "cart": "کارټ",
+    "favorites": "خوښې",
+    "View-All-Favorites": "ټولې خوښې وګورئ",
+    "Signin": "ننوتل",
+    "profile": "پروفایل",
+    "logout": "وتل",
+    "category": "کټګورۍ",
+    "all-Categories": "ټولې کټګورۍ",
+    "Search-Any-things-at-Chaharsough-online-Store": "په څلورسوغ آنلاین پلورنځي کې هر څه وپلټئ",
+    "trending-search": "مشهور لټونونه",
+    "recent-searches": "وروستي لټونونه",
+    "remove": "لرې کول",
+    "error-page-content": "<p>موږ له بده مرغه یوه ستونزه درلوده.</p><p>تاسو کولی شئ <retry>پاڼه بیا تازه کړئ</retry> چې تاسو یې لېدله.</p>",
+    "error-page-title": "یوه ستونزه رامنځته شوې!",
+    "Change-language": "ژبه بدل کړئ",
+    "localeLabel": "{locale, select, de {🇩🇪 جرمن} en {🇺🇸 انګلیسي} ar {🇸🇦 عربي} other {نامعلوم}}",
+    "home": "کور",
+    "pathnames": "لاره نومونه",
+    "not-found-page-content": "مهرباني وکړئ د براوزر پته بار بیا وګورئ یا د نیویګیشن څخه یوه پیژندل شوې پاڼه ته لاړ شئ.",
+    "not-found-page-title": "پاڼه ونه موندل شوه",
+    "pathnames-page-content": "<p>لاره نومونه هم نړیوال شوي.</p><p>که تاسو د ډیفالټ ژبه انګلیسي کاروئ، نو تاسو به <code>/en/pathnames</code> په براوزر پته بار کې وګورئ.</p><p>که تاسو ژبه جرمني ته بدلوئ، نو URL به هم ورته تغیر ومومي (<code>/de/pfadnamen</code>).</p>",
+    "pathnames-page-title": "لاره نومونه",
+    "welcome-to": "ښه راغلاست",
+    "welcome-description": "تاسو د څلورسوغ غړی یاست او تاسو ته میلیونونه مختلف محصولات چمتو دي",
+    "useful-links": "ګټور لینکونه",
+    "privacy-policy": "د محرمیت تګلاره",
+    "delivery-policy": "د تحویلي تګلاره",
+    "return-policy": "د بېرته راستنیدو تګلاره",
+    "cancellation-policy": "د لغوه کولو تګلاره",
+    "FAQ": "پرله پسې پوښتنې",
+    "account": "حساب",
+    "your-account": "ستاسو حساب",
+    "your-orders": "ستاسو فرمایشونه",
+    "return-&-replacements": "بېرته راستنیدنه او بدلونونه",
+    "company": "شرکت",
+    "about-us": "زموږ په اړه",
+    "help-&-support": "مرسته او ملاتړ",
+    "seller-center": "د پلورونکي مرکز",
+    "need-help": "مرستې ته اړتیا لرئ",
+    "Whatsapp": "واټساپ",
+    "twitter": "ټویټر",
+    "linkedin": "لینکډین",
+    "telegram": "ټیلیګرام",
+    "download-applications": "ایپونه ډاونلوډ کړئ",
+    "download-for-android": "د Android لپاره ډاونلوډ کړئ",
+    "download-for-iOS": "د iOS لپاره ډاونلوډ کړئ",
+    "copyright": "© 2025 څلورسوغ. ټول حقونه خوندي دي.",
+    "terms-&-conditions": "شرایط او مقررات",
+    "privacy-&-policy": "محرمیت او پالیسۍ",
+    "auth-title": "ننوتل | راجستر",
+    "auth-description": "ننوتلو یا راجستر کولو لپاره خپل ایمیل یا تلیفون شمېره دننه کړئ",
+    "label": "ایمیل یا تلیفون شمېره",
+    "terms-1": "د راجسترېدو له لارې، تاسو زموږ تأییدوئ",
+    "terms-2": "<strong>د کارونې شرایط</strong> او <strong>د محرمیت پالیسۍ</strong>",
+    "message-email-required": "ایمیل یا تلیفون اړین دی",
+    "message-email-valid": "مهرباني وکړئ یو معتبر ایمیل آدرس دننه کړئ.",
+    "password-title": "خپله پټنوم دننه کړئ",
+    "password-required": "پټنوم اړین دی",
+    "password-character": "پټنوم باید ۸-۱۰۰ توري ولري",
+    "password-include": "پټنوم باید دواړه لوی او کوچني حروف ولري",
+    "password-special": "پټنوم باید لږ تر لږه یو شمېر یا ځانګړی کرکټر ولري",
+    "password-confirm": "مهرباني وکړئ خپل پټنوم تایید کړئ",
+    "password-match": "پټنومونه سره برابر نه دي",
+    "auth-time-left": "پاتې وخت: {minutes}:{seconds} دقیقې",
+    "password-change-description": "د پټنوم بدلولو لپاره خپل موبایل شمېره یا ایمیل دننه کړئ",
+    "captcha-title": "د کیپچا کوډ دننه کړئ",
+    "verify-title": "د تایید کوډ دننه کړئ",
+    "verify-description": "مهرباني وکړئ هغه ۶-عددي تایید کوډ دننه کړئ چې موږ <bold>{user}</bold> ته لیږلی",
+    "otp-label": "خپل ۶-عددي امنیتي کوډ ولیکئ",
+    "otp-time": "پاتې وخت: <bold>{time}</bold>",
+    "otp-resend": "کوډ نه مو ترلاسه کړ؟ <button>بیا واستوئ</button>",
+    "shipping-message": "هغه غړي چې د پلس حالت لري، وړیا آنلاین لېږد ترلاسه کوي.",
+    "90-day": "وړیا ۹۰-ورځنی بیرته راستنیدنه",
+    "purchased": "قیمت کله چې آنلاین اخیستل شوی وي!",
+    "seller-warranty": "۱۸-میاشتې د میډیا پروسس کولو ضمانت + ۱۲-میاشتې د غلا، ماتیدو او زنګ وهلو بیمه",
+    "seller-deliver": "چارسوغ ته واستوئ",
+    "seller-send": "پلورونکی واستوئ",
+    "seller-list-title": "د دې محصول پلورونکي",
+    "about-item": "د دې محصول په اړه",
+    "not-descriptions": "هیڅ تفصیل شتون نه لري.",
+    "not-specification": "هیڅ مشخصات شتون نه لري.",
+    "customer-review": "د پیرودونکو درجې او بیاکتنې",
+    "products-related": "اړوند محصولات",
+    "state-require": "ایالت اړین دی",
+    "address-select-location": "پورته آدرس ستاسو د ټاکل شوي ځای پر بنسټ داخل شوی دی",
+    "country": "هیواد",
+    "state": "ایالت",
+    "city": "ښار",
+    "zip-code": "زیپ کوډ",
+    "zip-code-required": "زیپ کوډ اړین دی",
+    "recipient-details": "د ترلاسه کوونکي تفصیلات",
+    "recipient-myself": "زه پخپله ترلاسه کوونکی یم",
+    "name-required": "نوم اړین دی",
+    "name": "نوم",
+    "name-full": "خپل بشپړ نوم دننه کړئ",
+    "phone-require": "د تلیفون شمېره اړینه ده",
+    "address-confirm": "پته تایید کړئ",
+    "address-shipment": "ستاسو بار وړل به دې پته ته واستول شي.",
+    "continue": "دوام ورکړئ",
+    "address-delete": "پته ړنګ کړئ",
+    "accept-sure": "تاسو ډاډه یاست چې منئ؟",
+    "accept-want": "ایا تاسو ډاډه یاست چې دا منل غواړئ؟",
+    "cancel": "لغوه کړئ",
+    "message": "پیغام",
+    "call": "زنګ ووهئ",
+    "quantity": "مقدار",
+    "EnterPostalAddress": "د پوستي پته دننه کړئ",
+    "ThisFieldIsRequired": "دا ساحه اړینه ده"
 }

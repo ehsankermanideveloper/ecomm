@@ -57,7 +57,7 @@ const MobileLayout: FC<MobileLayoutProps> = ({ className }) => {
             <div className="flex flex-row items-center justify-between px-4 py-6">
                 <BackButtonMobile />
                 <ShowTitlePageMobile className="text-xl font-semibold leading-7 text-gray-950">
-                    {t('header.user.tickets')}
+                    {t('tickets')}
                 </ShowTitlePageMobile>
                 <div />
             </div>

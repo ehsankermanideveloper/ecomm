@@ -6,37 +6,59 @@ import ModalWriteReview from '@/components/modals/writeReview'
 import { Messages2 } from 'iconsax-react'
 import React, { useState } from 'react'
 import Rating from '@/components/rating'
+import { ProductWaiting } from '@/queries/reviews/useReviewWaiting'
+import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
+import { format } from 'date-fns'
 
-export default function ReviewWaitingCard() {
-    const [rating, setRating] = useState<number>(0)
+type Props = {
+    product: ProductWaiting
+    className?: string
+    refetch?: () => void
+}
+
+export default function ReviewWaitingCard({
+    product,
+    className,
+    refetch = () => {},
+}: Props) {
+    const t = useTranslations()
 
     return (
-        <div className="flex gap-5 rounded-3xl border border-grayscale-100 p-4">
+        <div
+            className={cn(
+                'flex gap-5 rounded-3xl border border-grayscale-100 p-4',
+                className
+            )}
+        >
             <div>
                 <Image
-                    src={'/images/landing/cate-2.png'}
+                    src={product?.product?.galleries?.[0]?.file?.link}
                     priority={false}
                     alt=""
-                    className="aspect-auto w-40"
+                    className="aspect-auto h-40 w-40"
                     width={160}
                     height={220}
                 />
             </div>
             <div className="flex flex-1 flex-col gap-3">
-                <div className="w-full">
-                    <p className="text-xl text-grayscale-950">MackBook Pro</p>
+                <div className="flex w-full flex-col gap-6">
+                    <p className="text-xl text-grayscale-950">
+                        {product?.productInstance?.title}
+                    </p>
 
                     <div className="flex justify-between text-xs text-grayscale-500">
                         <p className="flex items-center gap-2">
-                            Store:
-                            <span className="capitalize text-warning-500 underline underline-offset-2">
-                                Mosiso
+                            {t('store')}:
+                            <span className="capitalize text-warning-500 underline-offset-2">
+                                {product?.productInstance?.store?.name}
                             </span>
                         </p>
                         <p className="flex items-center gap-2">
-                            Date:
-                            <span className="capitalize text-grayscale-950">
-                                10 may 2024
+                            {t('date')}:
+                            <span className="capitalize text-grayscale-950" dir='ltr'>
+                                {product?.createdAt &&
+                                    format(product.createdAt, 'dd MMM yyyy')}
                             </span>
                         </p>
                     </div>
@@ -45,7 +67,7 @@ export default function ReviewWaitingCard() {
                 <hr />
 
                 <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between">
+                    {/* <div className="flex items-center justify-between">
                         Rate it!
                         <Rating
                             setCount={setRating}
@@ -53,7 +75,7 @@ export default function ReviewWaitingCard() {
                             range={5}
                             size="1.5rem"
                         />
-                    </div>
+                    </div> */}
                     <Modal2
                         modalName=""
                         trigger={
@@ -63,8 +85,15 @@ export default function ReviewWaitingCard() {
                         }
                         component={(props) => (
                             <ModalWriteReview
-                                onClose={props.handleClose}
-                                productInstanceId=""
+                                productId={{
+                                    productId: product?.product?.id,
+                                    slug: product?.productInstance?.slug,
+                                }}
+                                onClose={() => {
+                                    refetch()
+                                    props.handleClose()
+                                }}
+                                productInstanceId={product?.productInstance?.id}
                             />
                         )}
                         className="max-w-2xl p-0 lg:h-[90vh]"

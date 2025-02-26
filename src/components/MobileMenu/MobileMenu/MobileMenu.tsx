@@ -15,7 +15,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const user = useSelector(selectAuth, shallowEqual)
     const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
-    const userTranslate = useTranslations('header.user')
+    const userTranslate = useTranslations()
 
     const toggleMenu = () => {
         setIsOpen(!isOpen)
@@ -30,7 +30,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                         {userData ? (
                             userData?.firstName || ''
                         ) : (
-                            <Link href={'/auth'}>{userTranslate('title')}</Link>
+                            <Link href={'/auth'}>{userTranslate('sign-in')}</Link>
                         )}
                     </span>
                     <ProfileCircle className="h-6 w-6 text-gray-950" />

@@ -19,7 +19,7 @@ interface AddressPageProps {
 
 const AddressPage: FC<AddressPageProps> = ({ className }) => {
     const t = useTranslations()
-    const translateCheckout = useTranslations('checkoutProduct')
+    const translateCheckout = useTranslations()
 
     const { push } = useRouter()
 

@@ -40,7 +40,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const [timeLeft, setTimeLeft] = useState<number>(120)
 
     const t = useTranslations()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const pathname = usePathname()
     const { setLoading } = useLoading()
     const dispatch = useAppDispatch()

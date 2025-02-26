@@ -10,16 +10,16 @@ type Props = {
 };
 
 export default function Error({error, reset}: Props) {
-  const t = useTranslations('Error');
+  const t = useTranslations();
 
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <PageLayout title={t('title')}>
+    <PageLayout title={t('error-page-title')}>
       <div>
-        {t.rich('description', {
+        {t.rich('error-page-content', {
           p: (chunks) => <p className="mt-4">{chunks}</p>,
           retry: (chunks) => (
             <button

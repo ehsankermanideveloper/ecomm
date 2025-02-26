@@ -17,7 +17,7 @@ const WishlistHeader = () => {
     const router = useRouter()
     const favoriteList = data?.result
 
-    const favorites = useTranslations('header.favorites')
+    const favorites = useTranslations()
 
     const handleAllFavorites = () => {
         // @ts-expect-error
@@ -28,7 +28,7 @@ const WishlistHeader = () => {
         <PopoverCustom>
             <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 font-medium text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
                 <WishlistIcon />
-                {favorites('title')}
+                {favorites('favorites')}
             </PopoverTrigger>
 
             {(favoriteList?.length ?? 0) == 0 ? (
@@ -38,7 +38,7 @@ const WishlistHeader = () => {
             ) : (
                 <PopoverContent className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden rounded-[0.5rem] p-0">
                     <div className="sticky top-0 z-10 w-full bg-white p-4 py-6 text-xl font-bold text-[#070707] shadow">
-                        {favorites('title')} ({favoriteList?.length ?? 0})
+                        {favorites('favorites')} ({favoriteList?.length ?? 0})
                     </div>
                     {(favoriteList?.length ?? 0) > 0 && (
                         <>
@@ -143,7 +143,7 @@ const WishlistHeader = () => {
                                     className="w-full rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]"
                                     onClick={handleAllFavorites}
                                 >
-                                    {favorites('button')}
+                                    {favorites('View-All-Favorites')}
                                 </Button>
                             </div>
                         </>

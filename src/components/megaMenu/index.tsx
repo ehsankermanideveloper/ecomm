@@ -10,15 +10,12 @@ import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import useFeaturedCategories from '@/queries/categories/useMenuCategories'
-import { useTranslations } from 'next-intl'
 import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
 
 export function MegaMenu() {
-    const t = useTranslations('header.megaMenu')
-
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const { data: menuData } = useFeaturedCategories()

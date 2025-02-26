@@ -27,7 +27,7 @@ export enum FormType {
 
 export function AuthModal() {
     const { param } = useParams()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const [welcome, setWelcome] = useState(false)
 
     const formType = param(ParamsEnum.formType)

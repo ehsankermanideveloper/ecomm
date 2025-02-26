@@ -26,7 +26,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     const { cart, updateCartItemQuantity, deleteItemFromCart } =
         useCartActions()
 
-    const cartT = useTranslations('header.cart')
+    const cartT = useTranslations()
     const t = useTranslations()
 
     useEffect(() => {
@@ -51,7 +51,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
         <PopoverCustom>
             <PopoverTrigger className="data-[state=open] flex items-center gap-2 ps-0 text-base-black hover:!bg-transparent">
                 <ShoppingCartIcon />
-                {cartT('title')}
+                {cartT('cart')}
             </PopoverTrigger>
 
             {(cart?.cartItems?.length ?? 0) == 0 ? (
@@ -61,7 +61,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
             ) : (
                 <PopoverContent className="relative flex max-h-[28rem] w-[26.875rem] flex-col overflow-hidden p-0">
                     <div className="sticky top-0 w-full bg-white p-4 py-6 text-xl font-bold text-gray-950 shadow">
-                        {cartT('title')} ({cart?.cartItems?.length ?? 0})
+                        {cartT('cart')} ({cart?.cartItems?.length ?? 0})
                     </div>
 
                     {cart?.cartItems && (

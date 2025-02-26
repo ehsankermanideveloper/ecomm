@@ -22,15 +22,21 @@ type ReturnProps = {
 type Props = {
     value?: string
     field?: string
+    productId?: {
+        productId: string
+        slug: string
+    }
 }
 
 export default function useProductData({
     field,
     value,
+    productId,
 }: Props = {}): ReturnProps {
     const { slug } = useParams()
 
     const [productInstanceId, productInstanceSlug] = useMemo(() => {
+        if (productId) return [productId.productId, productId.slug]
         if (Array.isArray(slug) && slug.length >= 2) {
             return [slug[0], slug[1]]
         }

@@ -21,7 +21,7 @@ export default function ProductPageMobile({
 }: {
     product?: ProductResult
 }) {
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const t = useTranslations()
 
     const instance = product?.suggestedInstance

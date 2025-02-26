@@ -23,7 +23,7 @@ export default function AboutProduct({
     suggestedInstance?: SuggestedInstanceProps
 }) {
     const t = useTranslations()
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
 
     const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 

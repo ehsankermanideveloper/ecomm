@@ -5,11 +5,11 @@ import PageLayout from '@/components/PageLayout'
 // is necessary for this page to render.
 
 export default function NotFoundPage() {
-    const t = useTranslations('NotFoundPage')
+    const t = useTranslations()
 
     return (
-        <PageLayout title={t('title')}>
-            <p className="max-w-[28.75rem]">{t('description')}</p>
+        <PageLayout title={t('not-found-page-title')}>
+            <p className="max-w-[28.75rem]">{t('not-found-page-content')}</p>
         </PageLayout>
     )
 }

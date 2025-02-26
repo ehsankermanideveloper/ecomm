@@ -1,4 +1,5 @@
 'use client'
+import useFooterData from '@/components/footer/useFooterData'
 import SelectLanguage from '@/components/selectLanguage'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
@@ -24,10 +25,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
     const t = useTranslations()
-
-    const account = useTranslations('footer.account')
-    const company = useTranslations('footer.company')
-    const menu = useTranslations('mobileMenu')
+    const { account, company } = useFooterData()
 
     const handleLogout = async () => {
         await dispatch(logout())
@@ -59,14 +57,14 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     ) : (
                         <>
                             <span className="text-xl text-gray-950">
-                                {menu('welcome')}
+                                {t('welcome')}
                             </span>
                             <Link
                                 onClick={onClose}
                                 href={'/auth'}
                                 className="text-primary-600 underline"
                             >
-                                {menu('sign')}
+                                {t('sign')}
                             </Link>
                         </>
                     )}
@@ -98,15 +96,13 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             )}
         >
             <li className="relative flex h-14 w-full flex-row items-center justify-between text-center">
-                <p className="z-10 text-lg text-grayscale-950">
-                    {menu('menu')}
-                </p>
+                <p className="z-10 text-lg text-grayscale-950">{t('menu')}</p>
                 <button
                     onClick={onClose}
                     className={cn(
                         'flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm'
                     )}
-                    aria-label={menu('close')}
+                    aria-label={t('close')}
                 >
                     <Add className="rotate-45" />
                 </button>
@@ -114,10 +110,9 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             <HeaderInfo />
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>{company('title')}</MenuTitleLayout>
-                    {company
-                        .raw('items')
-                        ?.map((item: { name: string; link: string }) => (
+                    <MenuTitleLayout>{company.title}</MenuTitleLayout>
+                    {company.items?.map(
+                        (item: { name: string; link: string }) => (
                             <li key={item.name}>
                                 <MenuItemLayout>
                                     <Link
@@ -128,15 +123,15 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                     </Link>
                                 </MenuItemLayout>
                             </li>
-                        ))}
+                        )
+                    )}
                 </MenuSectionLayout>
             </li>
             <li>
                 <MenuSectionLayout>
-                    <MenuTitleLayout>{account('title')}</MenuTitleLayout>
-                    {account
-                        .raw('items')
-                        ?.map((item: { name: string; link: string }) => (
+                    <MenuTitleLayout>{account.title}</MenuTitleLayout>
+                    {account.items?.map(
+                        (item: { name: string; link: string }) => (
                             <li key={item.name}>
                                 <MenuItemLayout>
                                     <Link
@@ -147,7 +142,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                     </Link>
                                 </MenuItemLayout>
                             </li>
-                        ))}
+                        )
+                    )}
                 </MenuSectionLayout>
             </li>
             <li>

@@ -29,7 +29,7 @@ interface IFormInput {
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
     const pathname = usePathname()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const { setLoading } = useLoading()
 
     const [uid, setUid] = useState<string>()

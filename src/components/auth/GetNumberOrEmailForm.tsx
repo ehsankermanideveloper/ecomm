@@ -21,7 +21,7 @@ interface IFormInput {
 
 const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const t = useTranslations()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
 
     const {
         register,
@@ -114,9 +114,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 className
             )}
         >
-            <span className="text-3xl font-bold">{translateAuth('title')}</span>
+            <span className="text-3xl font-bold">{t('auth-title')}</span>
             <span className="text-lg font-normal text-[#4B737E]">
-                {translateAuth('description')}
+                {translateAuth('auth-description')}
             </span>
             <div className="flex w-full flex-col">
                 <InputWithActionButton

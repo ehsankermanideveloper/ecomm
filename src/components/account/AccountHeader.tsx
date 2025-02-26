@@ -35,7 +35,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
         dispatch(getUser())
     }, [])
 
-    const t = useTranslations('header.user')
+    const t = useTranslations()
 
     const handleLogout = async () => {
         dispatch(logout()).then(() => {
@@ -177,7 +177,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                 <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
                     <ProfileCircle size="1.5rem" />
                     <span className="underline underline-offset-4">
-                        {t('title')}
+                        {t('sign-in')}
                     </span>
                 </Button>
             }

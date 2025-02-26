@@ -43,7 +43,7 @@ const Content: FC<ContentProps> = ({
     const { locale } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
-    const t = useTranslations('header.search')
+    const t = useTranslations()
 
     const [searchKey, setSearchKey] = useState<string>('')
     const [searchInputText, setSearchInputText] = useState<string>('')
@@ -75,7 +75,7 @@ const Content: FC<ContentProps> = ({
             <input
                 ref={searchRef}
                 className="w-full h-10 bg-transparent hover:bg-transparent focus:outline-none"
-                placeholder={t('placeholder')}
+                placeholder={t('Search-Any-things-at-Chaharsough-online-Store')}
                 onFocus={() => setOpenSuggestions(true)}
                 onChange={(e) => setSearchInputText(e.target.value)}
             />
