@@ -49,11 +49,11 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <div className="flex flex-col items-start justify-around">
                     {userData ? (
                         <>
-                            <span className="text-xl text-gray-950">
-                                {userData.firstName} {userData.lastName}
+                            <span className="pointer-events-none text-xl text-gray-950">
+                                {userData?.firstName} {userData?.lastName}
                             </span>
-                            <span className="text-base text-grayscale-600">
-                                {userData.email ?? userData.phone}
+                            <span className="pointer-events-none text-base text-grayscale-600">
+                                {`${userData?.email ?? userData?.phone}`}
                             </span>
                         </>
                     ) : (
