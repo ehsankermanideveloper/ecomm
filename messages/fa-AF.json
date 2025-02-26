@@ -31,14 +31,14 @@
         "title": "مشکلی پیش آمد!"
     },
     "LocaleLayout": {
-        "title": "وب‌سایت چهارسوق"
+        "title": "فروشگاه اینترنتی چهارسوق"
     },
     "LocaleSwitcher": {
         "label": "تغییر زبان",
         "locale": "{locale, select, de {🇩🇪 آلمانی} en {🇺🇸 انگلیسی} ar {su عربی} other {نامشخص}}"
     },
     "Manifest": {
-        "name": "وب‌سایت چهارسوق"
+        "name": "فروشگاه اینترنتی چهارسوق"
     },
     "Navigation": {
         "home": "خانه",

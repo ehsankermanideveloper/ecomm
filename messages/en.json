@@ -31,14 +31,14 @@
         "title": "Something went wrong!"
     },
     "LocaleLayout": {
-        "title": "4sough Website"
+        "title": "4sough Online Store"
     },
     "LocaleSwitcher": {
         "label": "Change language",
         "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
     },
     "Manifest": {
-        "name": "4sough Website"
+        "name": "4sough Online Store"
     },
     "Navigation": {
         "home": "Home",

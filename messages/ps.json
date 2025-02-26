@@ -31,14 +31,14 @@
         "title": "یو څه غلط شو!"
     },
     "LocaleLayout": {
-        "title": "چهارسوق ویب پاڼه"
+        "title": "د چهارسوق آنلاین پلورنځی"
     },
     "LocaleSwitcher": {
         "label": "ژبه بدل کړئ",
         "locale": "{locale, select, de {🇩🇪 آلماني} en {🇺🇸 انګلیسي} ar {عربي} other {ناشناخته}}"
     },
     "Manifest": {
-        "name": "چهارسوق ویب پاڼه"
+        "name": "د چهارسوق آنلاین پلورنځی"
     },
     "Navigation": {
         "home": "کور",

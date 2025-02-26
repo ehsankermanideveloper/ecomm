@@ -1,5 +1,4 @@
 import { Children } from '@/_types'
-import AppProviders from '@/appProviders'
 import MainLayout from '@/components/layout/mainLayout'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import { routing } from '@/i18n/routing'
@@ -10,7 +9,6 @@ import {
     setRequestLocale,
 } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 
 type Props = {
     params: { locale: string }
