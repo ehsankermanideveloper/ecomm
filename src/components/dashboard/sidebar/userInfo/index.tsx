@@ -1,7 +1,5 @@
 'use client'
 import Image from '@/components/image'
-// import { Link } from '@/navigation'
-// import { Edit } from 'iconsax-react'
 
 type Props = { user: any }
 
@@ -18,10 +16,10 @@ export default function UserInfo({ user }: Props) {
             />
             <div>
                 <p className="m-0 text-lg font-semibold leading-none text-[#070707]">
-                    {user?.firstName}
+                    {user?.firstName} {user?.lastName}
                 </p>
                 <span className="text-xs font-normal text-[#888]">
-                    {user?.phone}
+                    {user?.email || user?.phone}
                 </span>
             </div>
 
