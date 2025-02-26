@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { menuData, menuData_fa, menuData_ps } from '../data'
 import { Link, usePathname, useRouter } from '@/navigation'
-import { ArrowRight2, LogoutCurve } from 'iconsax-react'
+import { ArrowLeft2, ArrowRight2, LogoutCurve } from 'iconsax-react'
 import { useAppDispatch } from '@/redux/store'
 import { logout } from '@/redux/auth/authSlice'
 import { useQueryClient } from '@tanstack/react-query'
@@ -61,8 +61,11 @@ export default function SidebarMenu({ userData }: Props) {
                                     1
                                 </div>
                             )}
-
-                            <ArrowRight2 size={16} className="lg:hidden" />
+                            {locale?.localeCode === 'en' ? (
+                                <ArrowRight2 size={16} className="lg:hidden" />
+                            ) : (
+                                <ArrowLeft2 size={16} className="lg:hidden" />
+                            )}
                         </div>
                     </Link>
                 </li>

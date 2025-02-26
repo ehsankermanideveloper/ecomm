@@ -16,12 +16,11 @@ export default function OrderHeader() {
 
     return (
         <>
-            <div className="flex w-full items-center justify-between lg:hidden">
+            <div className="relative flex w-full items-center justify-between lg:hidden">
                 <BackButtonMobile url={`dashboard`} />
                 <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
                     {t('order-history')}
                 </span>
-                <SearchButtonMobile url="/search" />
             </div>
             <div className="hidden w-full items-center justify-between lg:flex">
                 <span className="text-lg font-semibold text-[#252525] lg:text-2xl">

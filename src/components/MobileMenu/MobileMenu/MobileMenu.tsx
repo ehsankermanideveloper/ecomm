@@ -28,7 +28,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
                 <span className="flex flex-row justify-start gap-1">
                     <span className="max-w-[8ch] truncate">
                         {userData ? (
-                            userData?.email ?? userData?.phone
+                            userData?.firstName || ''
                         ) : (
                             <Link href={'/auth'}>{userTranslate('sign-in')}</Link>
                         )}

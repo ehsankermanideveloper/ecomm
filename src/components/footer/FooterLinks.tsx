@@ -150,7 +150,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             </a>
                             <a
                                 href={iosLink}
-                                className="pointer-events-none select-none opacity-50"
+                                className="pointer-events-none select-none"
                             >
                                 <Button
                                     disabled

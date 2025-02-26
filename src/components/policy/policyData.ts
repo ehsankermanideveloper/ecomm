@@ -93,14 +93,14 @@ For any inquiries or concerns regarding delivery, please contact our customer su
 
 For further details or inquiries, please contact our customer support team.
 
-## 1\. General Cancellation Terms
+### 1\. General Cancellation Terms
 
 1.1. Customers can cancel an order **only if** it has not yet been processed or shipped. Once an order is shipped, cancellation is no longer possible.  
 1.2. Cancellation requests must be made through the platform’s order management section or by contacting customer support.
 
 ---
 
-## **2\. Cancellation Eligibility by Order Status**
+#### **2\. Cancellation Eligibility by Order Status**
 
 | Order Status | Can Be Canceled? | Notes |
 | ----- | ----- | ----- |
@@ -110,7 +110,7 @@ For further details or inquiries, please contact our customer support team.
 
 ---
 
-## **3\. Refund Process for Canceled Orders**
+#### **3\. Refund Process for Canceled Orders**
 
 3.1. If an order is canceled before processing, a **full refund** will be issued to the original payment method or as store credit.  
 3.2. If an order is canceled after processing but before shipping, the refund amount may be **subject to processing fees** (if applicable).  
@@ -118,7 +118,7 @@ For further details or inquiries, please contact our customer support team.
 
 ---
 
-## **4\. Non-Cancelable Orders**
+#### **4\. Non-Cancelable Orders**
 
 4.1. Certain types of orders **cannot be canceled**, including but not limited to:
 
@@ -129,7 +129,7 @@ For further details or inquiries, please contact our customer support team.
 
 ---
 
-## **5\. Seller-Initiated Cancellations**
+#### **5\. Seller-Initiated Cancellations**
 
 5.1. In rare cases, a seller may need to cancel an order due to:
 
@@ -141,7 +141,7 @@ For further details or inquiries, please contact our customer support team.
 
 ---
 
-## **6\. Changes and Amendments**
+#### **6\. Changes and Amendments**
 
 6.1. The company reserves the right to modify this **Cancellation Policy** at any time. Changes will be communicated via email or platform notifications.
 
@@ -259,14 +259,14 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 برای اطلاعات بیشتر یا هرگونه سوال، لطفاً با تیم پشتیبانی مشتریان ما تماس بگیرید.
 
-## **1\. شرایط عمومی لغو سفارش**
+### **1\. شرایط عمومی لغو سفارش**
 
 1.1. مشتریان می‌توانند سفارش خود را **فقط در صورتی** لغو کنند که هنوز پردازش یا ارسال نشده باشد. پس از ارسال سفارش، لغو آن دیگر ممکن نیست.  
 1.2. درخواست‌های لغو باید از طریق بخش مدیریت سفارشات پلتفرم یا از طریق تماس با پشتیبانی مشتری ارسال شود.
 
 ---
 
-## **2\. شرایط لغو سفارش بر اساس وضعیت سفارش**
+#### **2\. شرایط لغو سفارش بر اساس وضعیت سفارش**
 
 | وضعیت سفارش | آیا قابل لغو است؟ | توضیحات |
 | ----- | ----- | ----- |
@@ -276,7 +276,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **3\. فرآیند بازپرداخت برای سفارشات لغو شده**
+#### **3\. فرآیند بازپرداخت برای سفارشات لغو شده**
 
 3.1. اگر یک سفارش قبل از پردازش لغو شود، **بازپرداخت کامل** به روش پرداخت اصلی یا اعتبار فروشگاه صادر خواهد شد.  
 3.2. اگر سفارش بعد از پردازش اما قبل از ارسال لغو شود، مبلغ بازپرداخت ممکن است به **هزینه‌های پردازش** (در صورت وجود) مشروط باشد.  
@@ -284,7 +284,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **4\. سفارشات غیرقابل لغو**
+#### **4\. سفارشات غیرقابل لغو**
 
 4.1. برخی از انواع سفارشات **قابل لغو نیستند**، از جمله اما نه محدود به:
 
@@ -295,7 +295,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **5\. لغو سفارشات توسط فروشنده**
+#### **5\. لغو سفارشات توسط فروشنده**
 
 5.1. در موارد نادر، ممکن است فروشنده مجبور شود سفارش را به دلایل زیر لغو کند:
 
@@ -307,7 +307,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **6\. تغییرات و اصلاحات**
+#### **6\. تغییرات و اصلاحات**
 
 6.1. شرکت حق دارد این **سیاست لغو سفارشات** را در هر زمان تغییر دهد. تغییرات از طریق ایمیل یا اعلان‌های پلتفرم به مشتریان اطلاع داده خواهد شد.
 
@@ -428,14 +428,14 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 د نورو معلوماتو یا پوښتنو لپاره، مهرباني وکړئ زموږ د پیرودونکي ملاتړ ټیم سره اړیکه ونیسئ.
 
-## **1\. عمومي د لغوه کولو شرایط**
+### **1\. عمومي د لغوه کولو شرایط**
 
 1.1. پیرودونکي کولی شي خپل فرمایش **یوازې که** هغه تر اوسه پروسس یا لیږل نه وي، لغو کړي. کله چې فرمایش لیږل شي، د هغه لغوه کول نور ممکن نه دي.  
 1.2. د لغوه کولو غوښتنې باید د پلتفورم د فرمایش مدیریت برخې له لارې یا د پیرودونکي ملاتړ سره اړیکه نیولو په واسطه ورکړل شي.
 
 ---
 
-## **2\. د فرمایش د وضعیت پراساس د لغوه کولو وړتیا**
+#### **2\. د فرمایش د وضعیت پراساس د لغوه کولو وړتیا**
 
 | د فرمایش وضعیت | آیا لغو کیدی شي؟ | توضیحات |
 | ----- | ----- | ----- |
@@ -445,7 +445,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **3\. د لغوه شویو فرمایشونو د بیرته پیسو پروسه**
+#### **3\. د لغوه شویو فرمایشونو د بیرته پیسو پروسه**
 
 3.1. که چېرې یو فرمایش له پروسس کولو مخکې لغو شي، **بشپړ بیرته پیسې** به د اصلي تادیې طریقه یا د پلورنې کریډیټ له لارې ورکړل شي.  
 3.2. که چېرې فرمایش له پروسس کولو وروسته خو له لیږدولو مخکې لغو شي، د بیرته پیسو اندازه ممکن د **پروسس فیسونو** سره مشروط وي (که شتون ولري).  
@@ -453,7 +453,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **4\. غیر لغوه کیدونکي فرمایشونه**
+#### **4\. غیر لغوه کیدونکي فرمایشونه**
 
 4.1. ځینې ډولونه د فرمایشونو **غیر لغوه کیږي**، چې په دې کې د لاندې مثالونه شامل دي:
 
@@ -464,7 +464,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **5\. د پلورونکي لخوا د لغوه کولو فرمایشونه**
+#### **5\. د پلورونکي لخوا د لغوه کولو فرمایشونه**
 
 5.1. په ځینو نادره حالتونو کې، پلورونکی ممکن د لاندې دلیلونو له امله فرمایش لغو کړي:
 
@@ -476,7 +476,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 
 ---
 
-## **6\. بدلونونه او تعدیلات**
+#### **6\. بدلونونه او تعدیلات**
 
 6.1. شرکت حق لري چې د **لغو کولو پالیسي** په هر وخت کې بدلون ورکړي. بدلونونه به د ایمیل یا د پلتفورم د خبرتیاوو له لارې پیرودونکو ته اطلاع ورکړل شي.
 

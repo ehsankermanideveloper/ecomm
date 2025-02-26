@@ -1,25 +1,17 @@
 'use client'
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
-import CardOrderShipping from '@/components/dashboard/order/shipping'
-import { Link, usePathname, useRouter } from '@/navigation'
-import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
-import { ArrowDown2, ArrowUp2, ReceiptDiscount } from 'iconsax-react'
-import { useParams } from 'next/navigation'
-import { useState } from 'react'
-import CardOrderItem from '../CardOrderItem/CardOrderItemOnDetails'
 import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
+import CardOrderShipping from '@/components/dashboard/order/shipping'
+import { useRouter } from '@/navigation'
+import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
+import { useParams } from 'next/navigation'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 
 export default function CardOrder(order: ResultOrder) {
     const router = useRouter()
     const { slug, code } = useParams()
-    const {
-        status,
-        items: products,
-        orderCode,
-        cart,
-    } = order
-    const [showProduct, setShowProduct] = useState<boolean>(true)
+    const { status, items: products, orderCode, cart } = order
+    // const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const handleClick = (id: string) => {
         // @ts-expect-error
@@ -50,7 +42,7 @@ export default function CardOrder(order: ResultOrder) {
                         Item ({products?.length})
                     </span>
 
-                    <button
+                    {/* <button
                         type="button"
                         onClick={() => setShowProduct(!showProduct)}
                     >
@@ -59,7 +51,7 @@ export default function CardOrder(order: ResultOrder) {
                         ) : (
                             <ArrowDown2 variant="Outline" size="1.5rem" />
                         )}
-                    </button>
+                    </button> */}
                 </div>
 
                 {/* list product */}
