@@ -9,12 +9,13 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { shallowEqual, useSelector } from 'react-redux'
 
 export default function DashboardPage() {
-    const data = useSelector(selectAuth,shallowEqual)
+    const data = useSelector(selectAuth, shallowEqual)
     const user = data?.user
+
     return (
         <div className="flex flex-col gap-3 lg:gap-6">
             <div className="flex flex-col gap-3 bg-white p-6 lg:hidden">
-                <UserInfo user={user} />
+                <UserInfo user={user?.user} />
                 {/* <EcommPlusLink /> */}
             </div>
 
