@@ -10,12 +10,9 @@ import ContainerPrimary from '../../../containers/primary'
 import HeaderProductMobile from '../../../headers/product-mobile'
 import SliderProductMobile from '../../../sliders/product-mobile'
 import AboutProduct from '../../aboutProduct'
-import CustomerRatings from '../../customerRatings'
 import FeatureColors from '../../features/colors'
 import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
-import ReviewCount from '../../reviewCount'
-import Sellers from '../../sellers'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
 
@@ -48,8 +45,8 @@ export default function ProductPageMobile({
                 <Breadcrumb data={breadcrumbData} />
             </ContainerPrimary>
 
-            <ContainerPrimary>
-                <div className="flex items-center justify-between">
+            <ContainerPrimary className="pb-5">
+                {/* <div className="flex hidden items-center justify-between">
                     <p className="text-lg underline underline-offset-8">
                         {instance?.store.name}
                     </p>
@@ -57,7 +54,7 @@ export default function ProductPageMobile({
                     <ReviewCount
                         instanceSlug={product?.suggestedInstance?.slug ?? ''}
                     />
-                </div>
+                </div> */}
 
                 <h1 className="mt-3 text-xl font-bold text-black">
                     {product?.product?.name}
@@ -106,18 +103,18 @@ export default function ProductPageMobile({
                     <Link
                         // @ts-expect-error
                         href={`/terms`}
-                        className="ms-4 font-normal underline underline-offset-2"
+                        className="ms-4 font-normal text-primary-600 underline underline-offset-2"
                     >
                         {t('details')}
                     </Link>
                 </div>
             </ContainerPrimary>
 
-            <hr className="border-t-8" />
+            {/* <hr className="border-t-8" />
             <ContainerPrimary className="pb-10">
                 <Sellers />
             </ContainerPrimary>
-            <hr className="border-t-8" />
+            <hr className="border-t-8" /> */}
 
             {/* banner */}
             {/* <ContainerPrimary className="py-4">
@@ -161,11 +158,11 @@ export default function ProductPageMobile({
 
             <hr className="border-t-8" />
 
-            <ContainerPrimary className="py-5">
+            {/* <ContainerPrimary className="py-5">
                 <CustomerRatings
                     productInstanceId={product?.suggestedInstance?.id ?? ''}
                 />
-            </ContainerPrimary>
+            </ContainerPrimary> */}
 
             <ProductReviews
                 productId={product?.suggestedInstance?.slug ?? ''}
