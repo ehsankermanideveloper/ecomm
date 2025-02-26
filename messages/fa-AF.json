@@ -122,7 +122,6 @@
     "birthday-your": "روز تولد شما",
     "phone-number": "شماره تلفن",
     "email": "ایمیل",
-
     "edit-full-name": "ویرایش نام کامل",
     "edit-phone-number": "ویرایش شماره تلفن",
     "edit-email": "ویرایش ایمیل",
@@ -287,7 +286,6 @@
     "tickets": "تیکت‌ها",
     "store": "فروشگاه",
     "copied": "آدرس سایت کپی شد!",
-
     "Change-language": "تغییر زبان",
     "localeLabel": "{locale, select, de {🇩🇪 آلمانی} en {🇺🇸 انگلیسی} ar {🇸🇦 عربی} other {نامشخص}}",
     "home": "خانه",
@@ -319,7 +317,6 @@
     "telegram": "تلگرام",
     "download-applications": "دانلود اپلیکیشن‌ها",
     "download-for-android": "دانلود برای اندروید",
-
     "download-for-iOS": "دانلود برای iOS",
     "copyright": "کپی‌رایت © 2025 چارسوق. تمامی حقوق محفوظ است.",
     "terms-&-conditions": "شرایط و ضوابط",

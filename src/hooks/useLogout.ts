@@ -15,7 +15,7 @@ export const useLogout = () => {
         await dispatch(logoutUser())
         refetchUserData()
         queryClient.removeQueries({
-            queryKey: ['get-favorite'],
+            queryKey: ['logout'],
             type: 'active',
         })
 

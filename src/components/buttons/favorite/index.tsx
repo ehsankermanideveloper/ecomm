@@ -14,6 +14,7 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
+import useFavorites from '@/queries/wishlists/useFavorites'
 
 export default function ButtonFavorite({
     place,
@@ -30,11 +31,7 @@ export default function ButtonFavorite({
 
     const [status, setStatus] = useState(false)
 
-    const { data: dataFav, refetch } = useQuery({
-        queryKey: ['get-favorite'],
-        queryFn: getFavorite,
-    })
-
+    const { data: dataFav, refetch } = useFavorites()
     useEffect(() => {
         const favoriteItem = dataFav?.result?.find(
             (item: any) => item.productInstance.id === productInstanceId

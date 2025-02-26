@@ -57,13 +57,9 @@ export type FavoritesResultType = {
 }
 
 export default async (): Promise<Response<FavoritesResultType[]>> => {
-    const { accessToken } = await getSession()
-    return (
-        accessToken &&
-        (await fetchWithAuth('/wishlists/items', {
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        }).then((r) => r.json()))
-    )
+    return await fetchWithAuth('/wishlists/items', {
+        headers: {
+            'Content-Type': 'application/json',
+        },
+    }).then((r) => r.json())
 }
