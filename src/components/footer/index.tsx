@@ -4,7 +4,6 @@ import CopyRight from './copyRight'
 
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
-import DownloadSection from './downloadSection'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
 

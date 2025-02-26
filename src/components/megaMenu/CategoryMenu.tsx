@@ -14,12 +14,12 @@ import ShowCategory from './ShowCategory'
 interface CategoryMenuProps {}
 
 const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
-    const t = useTranslations('header.megaMenu')
+    const t = useTranslations()
     const categoryData = useMegaCategories()
     const dir = useDir()
 
     const data = {
-        name: t('all'),
+        name: t('all-Categories'),
         id: 'All-Categories',
         url: '',
         children: [],
@@ -31,7 +31,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                 <MenubarTrigger className="cursor-pointer">
                     <div className="flex items-center gap-2">
                         <HambergerMenu className="h-6 w-6" />
-                        {t('title')}
+                        {t('category')}
                     </div>
                 </MenubarTrigger>
                 <MenubarContent className="w-full max-w-[1440px] overflow-auto">

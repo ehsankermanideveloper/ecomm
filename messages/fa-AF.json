@@ -1,177 +1,32 @@
 {
-    "header": {
-        "cart": {
-            "title": "سبد خرید"
-        },
-        "favorites": {
-            "title": "علاقه‌مندی ها",
-            "button": "مشاهده همه علاقه‌مندی‌ها"
-        },
-        "user": {
-            "title": "ورود به حساب",
-            "profile": "پروفایل",
-            "orders": "سفارشات",
-            "notifications": "اطلاعیه‌ها",
-            "tickets": "پیام‌ها",
-            "logout": "خروج"
-        },
-        "megaMenu": {
-            "title": "دسته‌بندی",
-            "all": "همه دسته‌بندی ‌ها"
-        },
-        "search": {
-            "placeholder": "هر چیزی را در فروشگاه آنلاین چهارسوق جستجو کنید",
-            "trending": "جستجوی پرطرفدار",
-            "recent": "جستجوهای اخیر",
-            "remove": "حذف"
-        }
-    },
-    "Error": {
-        "description": "<p>متاسفانه با خطایی مواجه شدیم.</p><p>می‌توانید تلاش کنید <retry>صفحه را مجدداً بارگذاری کنید</retry> که در حال بازدید از آن بودید.</p>",
-        "title": "مشکلی پیش آمد!"
-    },
-    "LocaleLayout": {
-        "title": "وب‌سایت چهارسوق"
-    },
-    "LocaleSwitcher": {
-        "label": "تغییر زبان",
-        "locale": "{locale, select, de {🇩🇪 آلمانی} en {🇺🇸 انگلیسی} ar {su عربی} other {نامشخص}}"
-    },
-    "Manifest": {
-        "name": "وب‌سایت چهارسوق"
-    },
-    "Navigation": {
-        "home": "خانه",
-        "pathnames": "نام مسیرها"
-    },
-    "NotFoundPage": {
-        "description": "لطفاً نوار آدرس مرورگر را دوباره بررسی کنید یا از ناوبری برای رفتن به یک صفحه شناخته شده استفاده کنید.",
-        "title": "صفحه پیدا نشد"
-    },
-    "PathnamesPage": {
-        "description": "<p>نام مسیرها نیز بین‌المللی شده‌اند.</p><p>اگر از زبان پیش‌فرض انگلیسی استفاده می‌کنید، در نوار آدرس مرورگر <code>/en/pathnames</code> را مشاهده خواهید کرد.</p><p>اگر زبان را به آلمانی تغییر دهید، URL به‌طور مناسب محلی‌سازی می‌شود (<code>/de/pfadnamen</code>).</p>",
-        "title": "نام مسیرها"
-    },
-    "welcome": {
-        "title": "به خوش آمدید"
-    },
-    "footer": {
-        "useful": {
-            "title": "لینک‌های مفید",
-            "items": [
-                { "name": "پالیسی حریم خصوصی", "link": "/policy#privacy" },
-                { "name": "پالیسی تحویل", "link": "/policy#delivery" },
-                { "name": "پالیسی بازگشت", "link": "/policy#return" },
-                {
-                    "name": "پالیسی لغو سفارش",
-                    "link": "/policy#cancellation"
-                },
-                { "name": "سوالات متداول", "link": "/faq" }
-            ]
-        },
-        "account": {
-            "title": "حساب کاربری",
-            "items": [
-                { "name": "حساب شما", "link": "/dashboard/profile" },
-                { "name": "سفارش‌های شما", "link": "/dashboard/order/current" },
-                {
-                    "name": "بازگشت و تعویض",
-                    "link": "/dashboard/order"
-                }
-            ]
-        },
-        "company": {
-            "title": "شرکت",
-            "items": [
-                { "name": "درباره ما", "link": "/about-us" },
-                { "name": "تماس با ما", "link": "/contact-us" },
-                { "name": "راهنما و پشتیبانی", "link": "/tutorial" },
-                {
-                    "name": "مرکز فروشندگان",
-                    "link": "https://ecomm-dev-seller.liara.run"
-                }
-            ]
-        },
-
-        "socialNetworks": {
-            "title": "نیاز به کمک",
-            "items": [
-                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
-                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
-                {
-                    "name": "Linkedin",
-                    "link": "https://www.linkedin.com/company/bsla-technologies"
-                },
-                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "download": {
-            "title": "دانلود نرم افزار",
-            "android": "دانلود برای اندروید",
-            "ios": "دانلود برای اپل"
-        },
-        "copyright": {
-            "title": "کپی‌رایت © ۲۰۲۵ ۴سوق. تمامی حقوق محفوظ است.",
-            "terms": "شرایط و ضوابط",
-            "policy": "حریم خصوصی و سیاست"
-        }
-    },
-    "productPage": {
-        "shipping-message": "اعضای دارای وضعیت پلاس ارسال آنلاین رایگان دریافت میکنند.",
-        "90-day": "برگشت رایگان 90 روزه",
-        "purchased": "قیمت هنگام خرید آنلاین!",
-        "seller-warranty": "18 ماه ضمانت پردازش رسانه + 12 ماه بیمه سرقت، شکستن و خوردگی",
-        "seller-deliver": "ارسال چهارسوق",
-        "seller-send": "ارسال کننده فروشنده",
-        "seller-list-title": "فروشندگان این محصول",
-        "about-item": "در مورد این جنس",
-        "not-descriptions": "هیچ توضیحات موجود نیست.",
-        "not-specification": "هیچ مشخصات موجود نیست.",
-        "customer-review": "رتبه بندی ها و نظرات مشتریان",
-        "products-related": "محصولات مرتبط"
-    },
-    "auth": {
-        "title": "ورود | ثبت نام",
-        "description": "برای ورود یا ثبت نام ایمیل یا شماره تلفن خود را وارد کنید",
-        "label": "ایمیل یا شماره تلفن",
-        "terms-1": "با ثبت نام، شما ما را تایید میکنید",
-        "terms-2": "<strong>شرایط استفاده</strong> و <strong>پالیسی حریم خصوصی</strong>",
-        "message-email-required": "ایمیل یا تلفن لازم است",
-        "message-email-valid": "لطفاً یک ایمیل آدرس معتبر را وارد کنید.",
-        "password-title": "رمز عبور خود را وارد کنید",
-        "password-required": "رمز عبور لازم است",
-        "password-character": "رمز عبور باید 8 تا 100 کاراکتر باشد",
-        "password-include": "رمز عبور باید شامل حروف بزرگ و کوچک باشد",
-        "password-special": "رمز عبور باید حداقل شامل یک عدد یا کاراکتر خاص باشد",
-        "password-confirm": "لطفا رمز عبور خود را تایید کنید",
-        "password-match": "رمزهای عبور مطابقت ندارند",
-        "time-left": "زمان باقی مانده: {minutes}:{seconds} دقیقه",
-        "password-change-description": "برای تغییر رمز عبور، شماره موبایل یا ایمیل خود را وارد کنید",
-        "captcha-title": "کد کپچا را وارد کنید",
-        "verify-title": "کد تایید را وارد کنید",
-        "verify-description": "لطفاً کد تأیید 6 رقمی را که برای <bold>{user}</bold> فرستادیم وارد کنید",
-        "otp-label": "کد امنیتی 6 رقمی خود را تایپ کنید",
-        "otp-time": "زمان باقیمانده: <bold>{time}</bold>",
-        "otp-resend": "کد را دریافت نکردید؟ <button>ارسال مجدد</button>"
-    },
-    "checkoutProduct": {
-        "price-shipping": "حمل و نقل و جابجایی",
-        "continue-checkout": "ادامه پرداخت",
-        "delivery-shipping": "تحویل و ارسال",
-        "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
-        "delivery-time": "ساعت {timeStart} تا {timeEnd}"
-    },
+    "websiteName": "وب‌سایت چهارسوق",
+    "cart": "سبد خرید",
+    "favorites": "علاقه‌مندی‌ها",
+    "View-All-Favorites": "مشاهده همه علاقه‌مندی‌ها",
+    "Signin": "ورود به حساب",
+    "profile": "پروفایل",
+    "logout": "خروج",
+    "category": "دسته‌بندی",
+    "all-Categories": "همه دسته‌بندی‌ها",
+    "Search-Any-things-at-Chaharsough-online-Store": "هر چیزی را در فروشگاه آنلاین چهارسوق جستجو کنید",
+    "trending-search": "جستجوهای پرطرفدار",
+    "recent-searches": "جستجوهای اخیر",
+    "remove": "حذف",
+    "error-page-content": "<p>متأسفانه با یک خطا مواجه شدیم.</p><p>می‌توانید سعی کنید <retry>صفحه را مجدداً بارگذاری کنید</retry> که در حال بازدید از آن بودید.</p>",
+    "error-page-title": "مشکلی پیش آمده است!",
+    "price-shipping": "حمل و نقل و جابجایی",
+    "continue-checkout": "ادامه پرداخت",
     "delivery-shipping": "تحویل و ارسال",
+    "address-message": "این نوشته بلاگ به نشر رسیده است. اعضای تیم قادر به ویرایش این نوشته و نشر مجدد تغییرات خواهند بود.",
+    "delivery-time": "ساعت {timeStart} تا {timeEnd}",
     "Free-Shipping": "ارسال رایگان",
     "No-item-found": "هیچ موردی یافت نشد.",
     "language": "زبان",
     "setting": "تنظیمات",
     "search": "جستجو",
-
     "total": "جمع",
     "categories": "دسته‌بندی‌ها",
     "in-category": "در دسته",
-
     "checkout": "تسویه حساب",
     "from": "از",
     "now": "اکنون",
@@ -255,7 +110,6 @@
     "addedToCart": "به سبد خرید اضافه شد",
     "checkout-calculated": "در زمان پرداخت محاسبه میشود",
     "total-estimated": "مجموع تخمینی",
-    "logout": "خروج",
     "order-my": "سفارش من",
     "order-canceled": "سفارش لغو شد",
     "order-delivered": "سفارش تحویل شد",
@@ -412,7 +266,6 @@
     "DeliveryInformation": "اطلاعات تحویل",
     "The-above-address-is-entered-based-on-your-selected-location": "آدرس فوق بر اساس موقعیت انتخابی شما وارد شده است.",
     "Additional-Information-like-House-Number-Floor-Apartment-Number-etc": "اطلاعات اضافی مانند شماره خانه، طبقه، شماره واحد و غیره",
-
     "cancel": "لغو",
     "message": "پیام",
     "call": "تلفن",
@@ -433,12 +286,82 @@
     "notifications": "اعلان‌ها",
     "tickets": "تیکت‌ها",
     "store": "فروشگاه",
-    "mobileMenu": {
-        "menu": "منو",
-        "close": "بستن",
-        "description": "شما عضو چهارسوق هستید و میلیون‌ها محصول مختلف در دسترس شما است",
-        "welcome": "خوش آمدید به ۴سوق",
-        "sign": "وارد شوید یا ثبت نام کنید"
-    },
-    "copied": "آدرس سایت کپی شد!"
+    "copied": "آدرس سایت کپی شد!",
+
+    "Change-language": "Change language",
+    "localeLabel": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}",
+    "home": "Home",
+    "pathnames": "Pathnames",
+    "not-found-page-content": "Please double-check the browser address bar or use the navigation to go to a known page.",
+    "not-found-page-title": "Page not found",
+    "pathnames-page-content": "<p>The pathnames are internationalized too.</p><p>If you're using the default language English, you'll see <code>/en/pathnames</code> in the browser address bar on this page.</p><p>If you change the locale to German, the URL is localized accordingly (<code>/de/pfadnamen</code>).</p>",
+    "pathnames-page-title": "Pathnames",
+    "welcome-to": "Welcome to",
+    "welcome-description": "You are a member of Chaharsough and millions of different products are available to you",
+    "useful-links": "Useful Links",
+    "privacy-policy": "Privacy Policy",
+    "delivery-policy": "Delivery Policy",
+    "return-policy": "Return Policy",
+    "cancellation-policy": "Cancellation Policy",
+    "FAQ": "FAQ's",
+    "account": "Account",
+    "your-account": "Your Account",
+    "your-orders": "Your Orders",
+    "return-&-replacements": "Return & Replacements",
+    "company": "Company",
+    "about-us": "About Us",
+    "help-&-support": "Help & Support",
+    "seller-center": "Seller Center",
+    "need-help": "Need Help",
+    "Whatsapp": "Whatsapp",
+    "twitter": "Twitter",
+    "linkedin": "Linkedin",
+    "telegram": "Telegram",
+    "download-applications": "Download Applications",
+    "download-for-android": "Download for Android",
+    "download-for-iOS": "Download for iOS",
+    "copyright": "Copyright © 2025 4Sough. All Rights Reserved.",
+    "terms-&-conditions": "Terms & Conditions",
+    "privacy-&-policy": "Privacy & Policy",
+    "auth-title": "Sign in | Sign up",
+    "auth-description": "Enter your email or phone number to log in or register",
+    "label": "Email or Phone number",
+    "terms-1": "By signing up, you confirm our",
+    "terms-2": "<strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
+    "message-email-required": "Email or phone is required",
+    "message-email-valid": "Please enter a valid email address.",
+    "password-title": "Enter your Password",
+    "password-required": "Password is required",
+    "password-character": "Password must be 8-100 characters",
+    "password-include": "Password must include both upper and lowercase letters",
+    "password-special": "Password must include at least one number or special character",
+    "password-confirm": "Please confirm your password",
+    "password-match": "Passwords do not match",
+    "auth-time-left": "time-left: {minutes}:{seconds} minutes",
+    "password-change-description": " Enter your mobile number or email to change the password",
+    "captcha-title": "Enter captcha code",
+    "verify-title": "Enter verification code",
+    "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
+    "otp-label": "Type your 6 digit security code",
+    "otp-time": "Remaining time: <bold>{time}</bold>",
+    "otp-resend": "Didn’t get the code? <button>Resend</button>",
+    "shipping-message": "Members with Plus status get free online Shipping.",
+    "90-day": "Free 90-Day Return",
+    "purchased": "Price when purchased Online !",
+    "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
+    "seller-deliver": "Send Chaharsough",
+    "seller-send": "Send seller",
+    "seller-list-title": "Sellers of this product",
+    "about-item": "About This item",
+    "not-descriptions": "No description available.",
+    "not-specification": "No specifications available.",
+    "customer-review": "Customer Ratings & Reviews",
+    "products-related": "Related products",
+    "quantity": "Quantity",
+    "EnterPostalAddress": "Enter Postal Address",
+    "ThisFieldIsRequired": "This Field Is Required",
+    "welcome": "Welcome to 4sough",
+    "sign": "Sign in Or Sign up",
+    "close": "Close menu"
+    
 }

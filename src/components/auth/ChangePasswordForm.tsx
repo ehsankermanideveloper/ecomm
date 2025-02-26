@@ -22,7 +22,7 @@ interface IFormInput {
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const t = useTranslations()
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const {
         register,
         handleSubmit,

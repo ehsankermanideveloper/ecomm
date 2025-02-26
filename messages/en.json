@@ -1,172 +1,94 @@
 {
-    "header": {
-        "cart": {
-            "title": "Cart"
-        },
-        "favorites": {
-            "title": "Favorites",
-            "button": "View All Favorites"
-        },
-        "user": {
-            "title": "Sign in",
-            "profile": "Profile",
-            "orders": "Orders",
-            "notifications": "Notifications",
-            "tickets": "Tickets",
-            "logout": "Log Out"
-        },
-        "megaMenu": {
-            "title": "Category",
-            "all": "All Categories"
-        },
-        "search": {
-            "placeholder": "Search Any things at Chaharsough online Store",
-            "trending": "Trending Search",
-            "recent": "Recent searches",
-            "remove": "Remove"
-        }
-    },
-    "Error": {
-        "description": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
-        "title": "Something went wrong!"
-    },
-    "LocaleLayout": {
-        "title": "4sough Website"
-    },
-    "LocaleSwitcher": {
-        "label": "Change language",
-        "locale": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}"
-    },
-    "Manifest": {
-        "name": "4sough Website"
-    },
-    "Navigation": {
-        "home": "Home",
-        "pathnames": "Pathnames"
-    },
-    "NotFoundPage": {
-        "description": "Please double-check the browser address bar or use the navigation to go to a known page.",
-        "title": "Page not found"
-    },
-    "PathnamesPage": {
-        "description": "<p>The pathnames are internationalized too.</p><p>If you're using the default language English, you'll see <code>/en/pathnames</code> in the browser address bar on this page.</p><p>If you change the locale to German, the URL is localized accordingly (<code>/de/pfadnamen</code>).</p>",
-        "title": "Pathnames"
-    },
-    "welcome": {
-        "title": "Welcome to",
-        "description": "You are a member of Chaharsough and millions of different products are available to you"
-    },
-    "footer": {
-        "useful": {
-            "title": "Useful Links",
-            "items": [
-                { "name": "Privacy Policy", "link": "/policy#privacy" },
-                { "name": "Delivery Policy", "link": "/policy#delivery" },
-                { "name": "Return Policy", "link": "/policy#return" },
-                {
-                    "name": "Cancellation Policy",
-                    "link": "/policy#cancellation"
-                },
-                { "name": "FAQ's", "link": "/faq" }
-            ]
-        },
-        "account": {
-            "title": "Account",
-            "items": [
-                { "name": "Your Account", "link": "/dashboard/profile" },
-                { "name": "Your Orders", "link": "/dashboard/order/current" },
-                {
-                    "name": "Return & Replacements",
-                    "link": "/dashboard/order"
-                }
-            ]
-        },
-        "company": {
-            "title": "Company",
-            "items": [
-                { "name": "About Us", "link": "/about-us" },
-                { "name": "Contact us", "link": "/contact-us" },
-                { "name": "Help & Support", "link": "/tutorial" },
-                {
-                    "name": "Seller Center",
-                    "link": "https://ecomm-dev-seller.liara.run"
-                }
-            ]
-        },
-        "socialNetworks": {
-            "title": "Need Help",
-            "items": [
-                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
-                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
-                {
-                    "name": "Linkedin",
-                    "link": "https://www.linkedin.com/company/bsla-technologies"
-                },
-                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "download": {
-            "title": "Download Applications",
-            "android": "Download for Android",
-            "ios": "Download for iOS"
-        },
-        "copyright": {
-            "title": "Copyright © 2025 4Sough. All Rights Reserved.",
-            "terms": "Terms & Conditions",
-            "policy": "Privacy & Policy"
-        }
-    },
-    "productPage": {
-        "shipping-message": "Members with Plus status get free online Shipping.",
-        "90-day": "Free 90-Day Return",
-        "purchased": "Price when purchased Online !",
-        "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
-        "seller-deliver": "Send Chaharsough",
-        "seller-send": "Send seller",
-        "seller-list-title": "Sellers of this product",
-        "about-item": "About This item",
-        "not-descriptions": "No description available.",
-        "not-specification": "No specifications available.",
-        "customer-review": "Customer Ratings & Reviews",
-        "products-related": "Related products"
-    },
-    "auth": {
-        "title": "Sign in | Sign up",
-        "description": "Enter your email or phone number to log in or register",
-        "label": "Email or Phone number",
-        "terms-1": "By signing up, you confirm our",
-        "terms-2": "<strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
-        "message-email-required": "Email or phone is required",
-        "message-email-valid": "Please enter a valid email address.",
-        "password-title": "Enter your Password",
-        "password-required": "Password is required",
-        "password-character": "Password must be 8-100 characters",
-        "password-include": "Password must include both upper and lowercase letters",
-        "password-special": "Password must include at least one number or special character",
-        "password-confirm": "Please confirm your password",
-        "password-match": "Passwords do not match",
-        "time-left": "time-left: {minutes}:{seconds} minutes",
-        "password-change-description": " Enter your mobile number or email to change the password",
-        "captcha-title": "Enter captcha code",
-        "verify-title": "Enter verification code",
-        "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
-        "otp-label": "Type your 6 digit security code",
-        "otp-time": "Remaining time: <bold>{time}</bold>",
-        "otp-resend": "Didn’t get the code? <button>Resend</button>"
-    },
-    "checkoutProduct": {
-        "price-shipping": "Shipping And Handing",
-        "continue-checkout": "<span>Continue to</span> Checkout",
-        "delivery-shipping": "Delivery & Shipping",
-        "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
-        "delivery-time": "Time at {timeStart} until {timeEnd}"
-    },
+    "websiteName": "4sough Website",
+
+    "cart": "Cart",
+    "favorites": "Favorites",
+    "View-All-Favorites": "View All Favorites",
+    "Signin": "Sign in",
+    "profile": "Profile",
+    "logout": "Log Out",
+    "category": "Category",
+    "all-Categories": "All Categories",
+    "Search-Any-things-at-Chaharsough-online-Store": "Search Any things at Chaharsough online Store",
+    "trending-search": "Trending Search",
+    "recent-searches": "Recent searches",
+    "remove": "Remove",
+    "error-page-content": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
+    "error-page-title": "Something went wrong!",
+    "Change-language": "Change language",
+    "localeLabel": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}",
+    "home": "Home",
+    "pathnames": "Pathnames",
+    "not-found-page-content": "Please double-check the browser address bar or use the navigation to go to a known page.",
+    "not-found-page-title": "Page not found",
+    "pathnames-page-content": "<p>The pathnames are internationalized too.</p><p>If you're using the default language English, you'll see <code>/en/pathnames</code> in the browser address bar on this page.</p><p>If you change the locale to German, the URL is localized accordingly (<code>/de/pfadnamen</code>).</p>",
+    "pathnames-page-title": "Pathnames",
+    "welcome-to": "Welcome to",
+    "welcome-description": "You are a member of Chaharsough and millions of different products are available to you",
+    "useful-links": "Useful Links",
+    "privacy-policy": "Privacy Policy",
+    "delivery-policy": "Delivery Policy",
+    "return-policy": "Return Policy",
+    "cancellation-policy": "Cancellation Policy",
+    "FAQ": "FAQ's",
+    "account": "Account",
+    "your-account": "Your Account",
+    "your-orders": "Your Orders",
+    "return-&-replacements": "Return & Replacements",
+    "company": "Company",
+    "about-us": "About Us",
+    "help-&-support": "Help & Support",
+    "seller-center": "Seller Center",
+    "need-help": "Need Help",
+    "Whatsapp": "Whatsapp",
+    "twitter": "Twitter",
+    "linkedin": "Linkedin",
+    "telegram": "Telegram",
+    "download-applications": "Download Applications",
+    "download-for-android": "Download for Android",
+    "download-for-iOS": "Download for iOS",
+    "copyright": "Copyright © 2025 4Sough. All Rights Reserved.",
+    "terms-&-conditions": "Terms & Conditions",
+    "privacy-&-policy": "Privacy & Policy",
+    "auth-title": "Sign in | Sign up",
+    "auth-description": "Enter your email or phone number to log in or register",
+    "label": "Email or Phone number",
+    "terms-1": "By signing up, you confirm our",
+    "terms-2": "<strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
+    "message-email-required": "Email or phone is required",
+    "message-email-valid": "Please enter a valid email address.",
+    "password-title": "Enter your Password",
+    "password-required": "Password is required",
+    "password-character": "Password must be 8-100 characters",
+    "password-include": "Password must include both upper and lowercase letters",
+    "password-special": "Password must include at least one number or special character",
+    "password-confirm": "Please confirm your password",
+    "password-match": "Passwords do not match",
+    "auth-time-left": "time-left: {minutes}:{seconds} minutes",
+    "password-change-description": " Enter your mobile number or email to change the password",
+    "captcha-title": "Enter captcha code",
+    "verify-title": "Enter verification code",
+    "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
+    "otp-label": "Type your 6 digit security code",
+    "otp-time": "Remaining time: <bold>{time}</bold>",
+    "otp-resend": "Didn’t get the code? <button>Resend</button>",
+    "shipping-message": "Members with Plus status get free online Shipping.",
+    "90-day": "Free 90-Day Return",
+    "purchased": "Price when purchased Online !",
+    "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
+    "seller-deliver": "Send Chaharsough",
+    "seller-send": "Send seller",
+    "seller-list-title": "Sellers of this product",
+    "about-item": "About This item",
+    "not-descriptions": "No description available.",
+    "not-specification": "No specifications available.",
+    "customer-review": "Customer Ratings & Reviews",
+    "products-related": "Related products",
     "price-shipping": "Shipping And Handing",
     "continue-checkout": "<span>Continue to</span> Checkout",
     "delivery-shipping": "Delivery & Shipping",
     "address-message": "This blog post has been published. Team members will be able to edit this post and republish changes.",
     "delivery-time": "Time at {timeStart} until {timeEnd}",
-
     "Free-Shipping": "Free Shipping",
     "No-item-found": "No item found.",
     "language": "Language",
@@ -202,6 +124,7 @@
     "description-placeholder": "Enter a description...",
     "specification": "Specification",
     "star": "star",
+    "title": "Title",
     "writeAReview": "Write a review",
     "Please write a title for your review": "Please write a title for your review.",
     "Please write the content for your review": "Please write the content for your review.",
@@ -213,7 +136,6 @@
     "share-title": "Share this product with your friends!",
     "copy-link": "Copy Link",
     "createTicket": "Create Ticket",
-    "title": "Title",
     "title-placeholder": "Enter Title",
     "message-title": "Enter Your Message",
     "message-placeholder": "Type your message here.",
@@ -258,7 +180,6 @@
     "cart-view": "View cart",
     "checkout-calculated": "Calculated at checkout",
     "total-estimated": "Estimated total",
-    "logout": "LogOut",
     "order-my": "Order My",
     "order-canceled": "Order Canceled",
     "order-delivered": "Order Delivered",
@@ -267,12 +188,10 @@
     "orders": "Orders",
     "favorite-my-list": "My Favorite List",
     "show-all": "Show all",
-
     "firstName-lastName": "FirstName & LastName",
     "birthday-your": "Your Birthday",
     "phone-number": "Phone Number",
     "email": "Email",
-
     "edit-full-name": "Edit Full Name",
     "edit-phone-number": "Edit Phone Number",
     "edit-email": "Edit Email",
@@ -288,7 +207,6 @@
     "first-name-required": "Firs Name is required",
     "last-name-required": "Last Name is required",
     "save": "Save",
-
     "captcha-code": "Enter Captcha Code",
     "email-used": "this email already used!",
     "verify-code-number": "Type your 6 digit security code",
@@ -387,7 +305,6 @@
     "address-add-new": "Add New address",
     "address-details": "Address Details",
     "address-not-register": "You haven't Registered an Address yet.",
-
     "country-require": "Country is required",
     "city-require": "City is required",
     "state-require": "State is required",
@@ -439,14 +356,10 @@
     "wishlist": "Wishlist",
     "notifications": "Notifications",
     "tickets": "Tickets",
-    "store":"Store",
-
-
-    "mobileMenu": {
-        "menu": "Menu",
-        "welcome": "Welcome to 4sough",
-        "sign": "Sign in Or Sign up",
-        "close": "Close menu"
-    },
+    "store": "Store",
+    "menu": "Menu",
+    "welcome": "Welcome to 4sough",
+    "sign": "Sign in Or Sign up",
+    "close": "Close menu",
     "copied": "The site address was copied!"
 }

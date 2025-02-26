@@ -99,7 +99,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                     </>
                 }
                 {...register('password', {
-                    required: t('auth.password-required'),
+                    required: t('password-required'),
                 })}
                 error={errors?.password?.message}
             />
@@ -122,18 +122,18 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 placeholder={t('password-placeholder')}
                 label={t('password-create')}
                 {...register('newPassword', {
-                    required: t('auth.password-required'),
+                    required: t('password-required'),
                     validate: {
                         length: (value) =>
                             (value.length >= 8 && value.length <= 100) ||
-                            t('auth.password-character'),
+                            t('password-character'),
                         upperLower: (value) =>
                             (/[A-Z]/.test(value) && /[a-z]/.test(value)) ||
-                            t('auth.password-include'),
+                            t('password-include'),
                         numberSpecial: (value) =>
                             /[0-9]/.test(value) ||
                             /[^A-Za-z0-9]/.test(value) ||
-                            t('auth.password-special'),
+                            t('password-special'),
                     },
                 })}
             />
@@ -198,10 +198,10 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 placeholder={t('password-placeholder')}
                 label={t('password-repeat')}
                 {...register('confirmPassword', {
-                    required: t('auth.password-required'),
+                    required: t('password-required'),
                     validate: (value) =>
                         value === watch('newPassword') ||
-                        t('auth.password-match'),
+                        t('password-match'),
                 })}
             />
             {errors.newPassword && (

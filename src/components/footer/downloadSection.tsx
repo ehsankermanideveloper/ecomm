@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 interface DownloadSectionProps {}
 
 const DownloadSection: FC<DownloadSectionProps> = ({}) => {
-    const t = useTranslations('footer.download')
+    const t = useTranslations()
     return (
         <div className="bg-[#EEEEEE]">
             <ContainerPrimary className="flex flex-row items-center justify-between py-8 text-sm">
@@ -32,7 +32,7 @@ const DownloadSection: FC<DownloadSectionProps> = ({}) => {
                             rel="noopener noreferrer"
                             download={true}
                         >
-                            {t('android')}
+                            {t('download-for-android')}
                         </a>
                     </Button>
                 </span>

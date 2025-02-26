@@ -10,7 +10,7 @@ export default function Sellers({
 }: {
     instances?: InstancesProps[]
 }) {
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const [previewSellers, setPreviewSellers] = useState(3)
     if (instances?.length === 0) return null
 

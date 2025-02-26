@@ -47,7 +47,7 @@ const dataTags = [
 
 export default function ProductReviews() {
     const t = useTranslations()
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const { slug } = useParams()
 
     const rating = useReviewRating((slug as string) ?? '')

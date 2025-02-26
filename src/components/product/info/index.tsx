@@ -28,7 +28,7 @@ export default function InformationProduct({
 }) {
     // const ReviewCount = dynamic(() => import('../reviewCount'))
     const t = useTranslations()
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id

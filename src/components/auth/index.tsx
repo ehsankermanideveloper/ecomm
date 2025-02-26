@@ -33,7 +33,7 @@ const SignIn: FC<SignInProps> = ({}) => {
     const router = useRouter()
     const userData = useSelector(selectAuth, shallowEqual)
     const user = userData?.user
-    const translateAuth = useTranslations('auth')
+    const translateAuth = useTranslations()
     const { param } = useParams()
     const formType = param(ParamsEnum.formType)
     const backUrl = param(ParamsEnum.backUrl)

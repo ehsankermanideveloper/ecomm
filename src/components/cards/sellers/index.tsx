@@ -8,7 +8,7 @@ import ShowPrice from '@/components/showPrice'
 import { useTranslations } from 'next-intl'
 
 export default function CardSeller(props: InstancesProps) {
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const t = useTranslations()
     const { name, formattedPrice, store, id } = props
 

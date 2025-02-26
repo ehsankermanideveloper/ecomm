@@ -10,12 +10,12 @@ export default function PathnamesPage({ params: { locale } }: Props) {
     // Enable static rendering
     unstable_setRequestLocale(locale)
 
-    const t = useTranslations('PathnamesPage')
+    const t = useTranslations()
 
     return (
-        <PageLayout title={t('title')}>
+        <PageLayout title={t('pathnames-page-title')}>
             <div className="max-w-[30.625rem]">
-                {t.rich('description', {
+                {t.rich('pathnames-page-content', {
                     p: (chunks) => <p className="mt-4">{chunks}</p>,
                     code: (chunks) => (
                         <code className="font-mono text-white">{chunks}</code>

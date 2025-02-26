@@ -1,18 +1,17 @@
 'use client'
-import { cn } from '@/lib/utils'
-import { useCartActions } from '@/queries/cart/useCart'
-import ButtonModal from '../modal'
-import { type ButtonAddToCart } from './type'
 import ModalAddToCart from '@/components/checkout/addTocartModal'
 import Modal2 from '@/components/modals/modal2'
-import { useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { useCartActions } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
+import ButtonModal from '../modal'
+import { type ButtonAddToCart } from './type'
 
 export default function ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
-    const translateProduct = useTranslations('productPage')
     const t = useTranslations()
     const [open, setOpen] = useState<boolean>(false)
     const { addToCart, cart } = useCartActions()

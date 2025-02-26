@@ -75,7 +75,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }, [isSuccess, data, error, isPending])
 
     const validateInput = (value: string) => {
-        if (!value) return t('auth.message-email-required')
+        if (!value) return t('message-email-required')
         if (phoneNumberRegex.test(value)) return true
         return t('phone-valid')
     }

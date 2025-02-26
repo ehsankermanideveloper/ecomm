@@ -1,176 +1,15 @@
 {
-    "header": {
-        "cart": {
-            "title": "کارټ"
-        },
-        "favorites": {
-            "title": "خوښي شوي",
-            "button": "ټولې خوښي شوي وګورئ"
-        },
-        "user": {
-            "title": "دخول",
-            "profile": "پروفایل",
-            "orders": "امرونه",
-            "notifications": "خبرتیاوې",
-            "tickets": "ټکټونه",
-            "logout": "وتل"
-        },
-        "megaMenu": {
-            "title": "کټګورۍ",
-            "all": "ټولې کټګورۍ"
-        },
-        "search": {
-            "placeholder": "د چهارسوق آنلاین پلورنځي کې هر څه ولټوئ",
-            "trending": "ټریندینګ لټون",
-            "recent": "وروستي لټونونه",
-            "remove": "پاک کړئ"
-        }
-    },
-    "Error": {
-        "description": "<p>موږ بدبختانه یوه تېروتنه لیدلې ده.</p><p>تاسو کولی شئ هڅه وکړئ چې <retry>صفحه بیا تازه کړئ</retry> چې تاسو پرې تللي وئ.</p>",
-        "title": "یو څه غلط شو!"
-    },
-    "LocaleLayout": {
-        "title": "چهارسوق ویب پاڼه"
-    },
-    "LocaleSwitcher": {
-        "label": "ژبه بدل کړئ",
-        "locale": "{locale, select, de {🇩🇪 آلماني} en {🇺🇸 انګلیسي} ar {عربي} other {ناشناخته}}"
-    },
-    "Manifest": {
-        "name": "چهارسوق ویب پاڼه"
-    },
-    "Navigation": {
-        "home": "کور",
-        "pathnames": "لارښوونې"
-    },
-    "NotFoundPage": {
-        "description": "لطفاً د براوزر د پتې لړلیک بیا وګورئ یا د لارې چارې کاروئ چې پیژندل شوي پاڼې ته لاړ شئ.",
-        "title": "پاڼه ونه موندل شوه"
-    },
-    "PathnamesPage": {
-        "description": "<p>لارښوونې هم نړیوال شوي دي.</p><p>که تاسو د انګلیسي ژبې ډیفالټ کاروئ، تاسو به <code>/en/pathnames</code> په براوزر پتې لړلیک کې وګورئ.</p><p>که تاسو ژبه آلماني ته بدل کړئ، URL به هم اړوند ډول محلي شي (<code>/de/pfadnamen</code>).</p>",
-        "title": "لارښوونې"
-    },
-    "welcome": {
-        "title": "هرکلی",
-        "description": "تاسو د چهارسوق غړی یاست او تاسو ته د بېلابېلو محصولاتو لاسرسی شته"
-    },
-    "footer": {
-        "useful": {
-            "title": "ګټور لینکونه",
-            "items": [
-                { "name": "د محرمیت تګلاره", "link": "/policy#privacy" },
-                { "name": "د تحویل تګلاره", "link": "/policy#delivery" },
-                { "name": "د بیرته ستنولو تګلاره", "link": "/policy#return" },
-                {
-                    "name": "د لغو کولو تګلاره",
-                    "link": "/policy#cancellation"
-                },
-                { "name": "پرله پسې پوښتنې", "link": "/faq" }
-            ]
-        },
-        "account": {
-            "title": "حساب",
-            "items": [
-                { "name": "ستاسو حساب", "link": "/dashboard/profile" },
-                {
-                    "name": "ستاسو فرمایشونه",
-                    "link": "/dashboard/order/current"
-                },
-                {
-                    "name": "بیرته ستنیدنه او بدلون",
-                    "link": "/dashboard/order"
-                }
-            ]
-        },
-        "company": {
-            "title": "شرکت",
-            "items": [
-                { "name": "زموږ په اړه", "link": "/about-us" },
-                { "name": "موږ سره اړیکه", "link": "/contact-us" },
-                { "name": "لارښود او ملاتړ", "link": "/tutorial" },
-                {
-                    "name": "د پلورونکو مرکز",
-                    "link": "https://ecomm-dev-seller.liara.run"
-                }
-            ]
-        },
-        "socialNetworks": {
-            "title": "مرسته ته اړتیا ده",
-            "items": [
-                { "name": "Whatsapp", "link": "https://wa.me/989155706221" },
-                { "name": "Twitter", "link": "https://x.com/bsla_tech/" },
-                {
-                    "name": "Linkedin",
-                    "link": "https://www.linkedin.com/company/bsla-technologies"
-                },
-                { "name": "Telegram", "link": "https://t.me/bsla_technologies" }
-            ]
-        },
-        "download": {
-            "title": "ایپلیکیشنونه ډاونلوډ کړئ",
-            "android": "د Android لپاره ډاونلوډ کړئ",
-            "ios": "د iOS لپاره ډاونلوډ کړئ"
-        },
-        "copyright": {
-            "title": "کاپي‌رايټ © ۲۰۲۵ ۴سوق. ټول حقوق محفوظ دي.",
-            "terms": "شرایط او ضوابط",
-            "policy": "پرایویسی او پالیسۍ"
-        }
-    },
-    "productPage": {
-        "shipping-message": "د Plus وضعیت لرونکو غړو ته وړیا آنلاین لېږد ورکړل کیږي.",
-        "90-day": "د 90 ورځو لپاره وړیا بیرته راستنیدل",
-        "purchased": "بیه کله چې آنلاین خریداري شوې!",
-        "seller-warranty": "د 18 میاشتو میډیا پروسس کولو تضمین + 12 میاشتو د غلا، ماتیدو او زنګ ویشلو بیمه",
-        "seller-deliver": "چهارسوق ته واستوئ",
-        "seller-send": "پلورونکي ته واستوئ",
-        "seller-list-title": "د دې محصول پلورونکي",
-        "about-item": "د دې توکي په اړه",
-        "not-descriptions": "هیڅ وضاحت نشته.",
-        "not-specification": "هیڅ ځانګړتیاوې نشته.",
-        "customer-review": "د مشتریانو درجه بندي او بیاکتنې",
-        "products-related": "اړوند محصولات"
-    },
-    "auth": {
-        "title": "دخول | راجستر",
-        "description": "خپل ایمیل یا تلیفون نمبر دننه کړئ چې د ننوتلو یا راجسټریشن لپاره",
-        "label": "ایمیل یا تلیفون نمبر",
-        "terms-1": "د راجسټریشن کولو سره تاسو زموږ",
-        "terms-2": "<strong>د کارونې شرایط</strong> او <strong>د محرمیت پالیسي</strong> تایید کوئ",
-        "message-email-required": "ایمیل یا تلیفون ته اړتیا ده",
-        "message-email-valid": "لطفاً یو معتبر ایمیل پته دننه کړئ.",
-        "password-title": "خپل رمز عبور دننه کړئ",
-        "password-required": "رمز عبور ته اړتیا ده",
-        "password-character": "رمز عبور باید 8-100 کرکټرونه ولري",
-        "password-include": "رمز عبور باید لوی او کوچني حروف دواړه ولري",
-        "password-special": "رمز عبور باید لږ تر لږه یو عدد یا ځانګړی کرکټر ولري",
-        "password-confirm": "لطفاً خپل رمز عبور تایید کړئ",
-        "password-match": "رمزونه سره برابره نه دي",
-        "time-left": "وخت پاتې دی: {minutes}:{seconds} دقیقې",
-        "password-change-description": "د رمز عبور بدلولو لپاره خپل تلیفون نمبر یا ایمیل داخل کړئ",
-        "captcha-title": "د کڅپټا کوډ دننه کړئ",
-        "verify-title": "د تایید کوډ دننه کړئ",
-        "verify-description": "لطفاً هغه 6-رقمي تایید کوډ دننه کړئ چې موږ ستاسو <bold>{user}</bold> ته استولی دی",
-        "otp-label": "خپل 6 رقمي امنیتي کوډ ولیکئ",
-        "otp-time": "باقي وخت: <bold>{time}</bold>",
-        "otp-resend": "کوډ نه ترلاسه کړ؟ <button>بیا واستوئ</button>"
-    },
-    "checkoutProduct": {
-        "price-shipping": "لیږد او لاس ته راوړل",
-        "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
-        "delivery-shipping": "تحویلي او لېږد",
-        "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
-        "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}"
-    },
+    "websiteName": "چهارسوق ویب پاڼه",
+    "price-shipping": "لیږد او لاس ته راوړل",
+    "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
     "delivery-shipping": "تحویلي او لېږد",
+    "address-message": "دا بلاګ پوسټ خپور شوی دی. ټیم غړي کولی شي دې پوسټ ته سمون ورکړي او بیا خپور کړي.",
+    "delivery-time": "وخت د {timeStart} څخه تر {timeEnd}",
     "Free-Shipping": "وړیا لېږد",
     "No-item-found": "هیڅ توکي ونه موندل شول.",
     "language": "ژبه",
     "setting": "تنظیمات",
     "search": "جستجو",
-
     "total": "مجموع",
     "categories": "کتگورۍ",
     "in-category": "په کټګورۍ کې",
@@ -257,7 +96,6 @@
     "cart-view": "کارت وګورئ",
     "checkout-calculated": "د چیک آوټ په وخت محاسبه شوی",
     "total-estimated": "ټاکل شوی مجموعه",
-    "logout": "بیرون شئ",
     "order-my": "زما فرمایش",
     "order-canceled": "فرمایش لغوه شوی",
     "order-delivered": "فرمایش تحویل شوی",
@@ -414,5 +252,114 @@
     "notifications": "خبرتیاوې",
     "tickets": "ټکټونه",
     "copied": "د سایټ آدرس کاپي شو!",
-    "store": "پلورنځی"
+    "store": "پلورنځی",
+    "cart": "Cart",
+    "favorites": "Favorites",
+    "View-All-Favorites": "View All Favorites",
+    "Signin": "Sign in",
+    "profile": "Profile",
+    "logout": "Log Out",
+    "category": "Category",
+    "all-Categories": "All Categories",
+    "Search-Any-things-at-Chaharsough-online-Store": "Search Any things at Chaharsough online Store",
+    "trending-search": "Trending Search",
+    "recent-searches": "Recent searches",
+    "remove": "Remove",
+    "error-page-content": "<p>We've unfortunately encountered an error.</p><p>You can try to <retry>reload the page</retry> you were visiting.</p>",
+    "error-page-title": "Something went wrong!",
+    "Change-language": "Change language",
+    "localeLabel": "{locale, select, de {🇩🇪 Deutsch} en {🇺🇸 English} ar {su Arabic} other {Unknown}}",
+    "home": "Home",
+    "pathnames": "Pathnames",
+    "not-found-page-content": "Please double-check the browser address bar or use the navigation to go to a known page.",
+    "not-found-page-title": "Page not found",
+    "pathnames-page-content": "<p>The pathnames are internationalized too.</p><p>If you're using the default language English, you'll see <code>/en/pathnames</code> in the browser address bar on this page.</p><p>If you change the locale to German, the URL is localized accordingly (<code>/de/pfadnamen</code>).</p>",
+    "pathnames-page-title": "Pathnames",
+    "welcome-to": "Welcome to",
+    "welcome-description": "You are a member of Chaharsough and millions of different products are available to you",
+    "useful-links": "Useful Links",
+    "privacy-policy": "Privacy Policy",
+    "delivery-policy": "Delivery Policy",
+    "return-policy": "Return Policy",
+    "cancellation-policy": "Cancellation Policy",
+    "FAQ": "FAQ's",
+    "account": "Account",
+    "your-account": "Your Account",
+    "your-orders": "Your Orders",
+    "return-&-replacements": "Return & Replacements",
+    "company": "Company",
+    "about-us": "About Us",
+    "help-&-support": "Help & Support",
+    "seller-center": "Seller Center",
+    "need-help": "Need Help",
+    "Whatsapp": "Whatsapp",
+    "twitter": "Twitter",
+    "linkedin": "Linkedin",
+    "telegram": "Telegram",
+    "download-applications": "Download Applications",
+    "download-for-android": "Download for Android",
+    "download-for-iOS": "Download for iOS",
+    "copyright": "Copyright © 2025 4Sough. All Rights Reserved.",
+    "terms-&-conditions": "Terms & Conditions",
+    "privacy-&-policy": "Privacy & Policy",
+    "auth-title": "Sign in | Sign up",
+    "auth-description": "Enter your email or phone number to log in or register",
+    "label": "Email or Phone number",
+    "terms-1": "By signing up, you confirm our",
+    "terms-2": "<strong>Terms of Use</strong> and <strong>Privacy policy</strong>",
+    "message-email-required": "Email or phone is required",
+    "message-email-valid": "Please enter a valid email address.",
+    "password-title": "Enter your Password",
+    "password-required": "Password is required",
+    "password-character": "Password must be 8-100 characters",
+    "password-include": "Password must include both upper and lowercase letters",
+    "password-special": "Password must include at least one number or special character",
+    "password-confirm": "Please confirm your password",
+    "password-match": "Passwords do not match",
+    "auth-time-left": "time-left: {minutes}:{seconds} minutes",
+    "password-change-description": " Enter your mobile number or email to change the password",
+    "captcha-title": "Enter captcha code",
+    "verify-title": "Enter verification code",
+    "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
+    "otp-label": "Type your 6 digit security code",
+    "otp-time": "Remaining time: <bold>{time}</bold>",
+    "otp-resend": "Didn’t get the code? <button>Resend</button>",
+    "shipping-message": "Members with Plus status get free online Shipping.",
+    "90-day": "Free 90-Day Return",
+    "purchased": "Price when purchased Online !",
+    "seller-warranty": "18-month media processing warranty + 12-month theft, breakage and corrosion insurance",
+    "seller-deliver": "Send Chaharsough",
+    "seller-send": "Send seller",
+    "seller-list-title": "Sellers of this product",
+    "about-item": "About This item",
+    "not-descriptions": "No description available.",
+    "not-specification": "No specifications available.",
+    "customer-review": "Customer Ratings & Reviews",
+    "products-related": "Related products",
+    "state-require": "State is required",
+    "address-select-location": "The above address is entered based on your selected location",
+    "country": "Country",
+    "state": "State",
+    "city": "City",
+    "zip-code": "ZIP Code",
+    "zip-code-required": "ZIP Code is required",
+    "recipient-details": "Details of the Recipient",
+    "recipient-myself": "I am the recipient myself",
+    "name-required": "Name is required",
+    "name": "Name",
+    "name-full": "Enter your full name",
+    "phone-require": "Phone number is required",
+    "address-confirm": "Confirm Address",
+    "address-shipment": "Your shipments will be sent to this location.",
+    "continue": "Continue",
+    "address-delete": "Delete Address",
+    "accept-sure": "Sure you want to accept ?",
+    "accept-want": "Are you sure you want to accept this?",
+    "cancel": "Cancel",
+    "message": "Message",
+    "call": "Call",
+    "quantity": "Quantity",
+    "EnterPostalAddress": "Enter Postal Address",
+    "ThisFieldIsRequired": "This Field Is Required"
+
 }

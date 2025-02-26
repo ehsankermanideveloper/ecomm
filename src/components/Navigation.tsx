@@ -3,7 +3,7 @@ import LocaleSwitcher from './LocaleSwitcher'
 import NavigationLink from './NavigationLink'
 
 export default function Navigation() {
-    const t = useTranslations('Navigation')
+    const t = useTranslations()
 
     return (
         <div className="bg-slate-850">

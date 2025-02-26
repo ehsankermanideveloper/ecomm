@@ -12,7 +12,7 @@ interface RelatedProductProps {
 
 const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
     const { slug } = useParams()
-    const translateProduct = useTranslations('productPage')
+    const translateProduct = useTranslations()
     const { data } = useProductRelated({
         categorySlug,
         productId: slug[0],

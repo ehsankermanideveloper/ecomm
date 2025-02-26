@@ -16,7 +16,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
         const { data: searchData } = useSearchAutocomplete({ q: searchKey })
 
         const t = useTranslations()
-        const categoryWords = useTranslations('header.search')
+        const categoryWords = useTranslations()
 
         useEffect(() => {
             if (searchData?.success) setOpenSuggestions(true)
@@ -61,7 +61,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                     searchData?.result?.trends?.length > 0 && (
                         <section className="flex flex-col gap-3 ps-2">
                             <span className="text-base font-bold text-black">
-                                {categoryWords('trending')}
+                                {categoryWords('trending-search')}
                             </span>
                             <ul className="flex flex-row gap-2 overflow-x-auto lg:flex-wrap">
                                 {searchData?.result?.trends?.map((item) => (
@@ -84,7 +84,7 @@ const Suggestions: FC<SuggestionsProps> = forwardRef(
                 {(searchData?.result?.histories?.length ?? 0) > 0 && (
                     <section className="flex flex-col gap-3">
                         <span className="ps-2 text-base font-bold text-black">
-                            {categoryWords('recent')}
+                            {categoryWords('recent-searches')}
                         </span>
                         <ul className="flex flex-col gap-2">
                             {searchData?.result?.histories?.map(

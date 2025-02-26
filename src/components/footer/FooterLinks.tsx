@@ -8,23 +8,19 @@ import { Android, Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
+import useFooterData from './useFooterData'
 
 interface FooterLinksProps {}
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
+    const t = useTranslations()
     const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
     const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
     const androidLink = process.env.NEXT_PUBLIC_LINK_ANDROID
     const iosLink = process.env.NEXT_PUBLIC_LINK_IOS
 
     const locale = useLocale() as Locale
-    const useful = useTranslations('footer.useful')
-    const socialNetworks = useTranslations('footer.socialNetworks')
-    const company = useTranslations('footer.company')
-
-    const account = useTranslations('footer.account')
-    const download = useTranslations('footer.download')
-
+    const { account, company, socialNetworks, useful } = useFooterData()
     const workTime = {
         en: 'Sat - Thu, 9am - 4pm',
         'fa-AF': 'شنبه تا پنجشنبه، ۹ صبح -۴ عصر',
@@ -36,73 +32,67 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
             <ContainerPrimary>
                 <div className="flex w-full flex-row justify-between">
                     <div>
-                        <TitleList title={useful('title')} />
+                        <TitleList title={useful.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {useful
-                                .raw('items')
-                                ?.map(
-                                    (
-                                        item: { link: string; name: string },
-                                        index: number
-                                    ) => (
-                                        <li key={`useful-item-${index}`}>
-                                            <a href={`/${locale}${item?.link}`}>
-                                                {item.name}
-                                            </a>
-                                        </li>
-                                    )
-                                )}
+                            {useful.items?.map(
+                                (
+                                    item: { link: string; name: string },
+                                    index: number
+                                ) => (
+                                    <li key={`useful-item-${index}`}>
+                                        <a href={`/${locale}${item?.link}`}>
+                                            {item.name}
+                                        </a>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </div>
 
                     <div>
-                        <TitleList title={account('title')} />
+                        <TitleList title={account.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {account
-                                .raw('items')
-                                ?.map(
-                                    (
-                                        item: { link: string; name: string },
-                                        index: number
-                                    ) => (
-                                        <li key={`account-item-${index}`}>
-                                            <Link
-                                                // @ts-expect-error
-                                                href={item.link}
-                                            >
-                                                {item.name}
-                                            </Link>
-                                        </li>
-                                    )
-                                )}
+                            {account.items?.map(
+                                (
+                                    item: { link: string; name: string },
+                                    index: number
+                                ) => (
+                                    <li key={`account-item-${index}`}>
+                                        <Link
+                                            // @ts-expect-error
+                                            href={item.link}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </div>
 
                     <div>
-                        <TitleList title={company('title')} />
+                        <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {company
-                                .raw('items')
-                                ?.map(
-                                    (
-                                        item: { link: string; name: string },
-                                        index: number
-                                    ) => (
-                                        <li key={`company-item-${index}`}>
-                                            <Link
-                                                // @ts-expect-error
-                                                href={item.link}
-                                            >
-                                                {item.name}
-                                            </Link>
-                                        </li>
-                                    )
-                                )}
+                            {company.items?.map(
+                                (
+                                    item: { link: string; name: string },
+                                    index: number
+                                ) => (
+                                    <li key={`company-item-${index}`}>
+                                        <Link
+                                            // @ts-expect-error
+                                            href={item.link}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </div>
 
                     <div>
-                        <TitleList title={socialNetworks('title')} />
+                        <TitleList title={socialNetworks.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-grayscale-950">
                             <li className="flex items-center gap-2">
                                 <Call variant="Bold" size={18} />
@@ -147,14 +137,14 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     </div>
 
                     <div className="flex flex-col items-start justify-start gap-4">
-                        <TitleList title={download('title')} />
+                        <TitleList title={t('download-applications')} />
                         <div className="grid grid-cols-1 gap-2">
                             <a href={androidLink}>
                                 <Button
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >
-                                    {download('android')}
+                                    {t('download-for-android')}
                                     <Android size={18} variant="Bold" />
                                 </Button>
                             </a>
@@ -167,7 +157,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >
-                                    {download('ios')}
+                                    {t('download-for-iOS')}
                                     <Apple size={18} variant="Bold" />
                                 </Button>
                             </a>
