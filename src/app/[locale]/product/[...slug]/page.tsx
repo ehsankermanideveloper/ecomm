@@ -9,7 +9,7 @@ export async function generateStaticParams() {
     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
     const locales = ['en', 'fa-AF', 'pa']
 
-    return res?.result?.map((product: { slug: string; productId: string }) =>
+    return res?.result?.flatMap((product: { slug: string; productId: string }) =>
         locales.map((locale) => ({
             slug: [product.slug, product.productId],
             locale,
