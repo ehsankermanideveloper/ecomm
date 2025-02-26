@@ -11,21 +11,20 @@ const ProductPageSkeleton: FC<ProductPageSkeletonProps> = ({ className }) => {
     return (
         <ContainerPrimary
             className={cn(
-                'grid h-full grid-cols-12 gap-x-20 gap-y-10 p-20',
+                'relative grid h-full grid-cols-12 gap-x-10 gap-y-5 overflow-hidden p-5 lg:gap-x-20 lg:gap-y-10 lg:p-20',
                 className
             )}
         >
-            <div className="col-span-6 grid h-96 grid-cols-6 gap-5">
-                <div className='col-span-2 flex flex-col justify-start gap-5'>
-
-                <Skeleton className=" h-20" />
-                <Skeleton className=" h-20" />
-                <Skeleton className=" h-20" />
-                <Skeleton className=" h-20" />
+            <div className="col-span-12 grid h-96 grid-cols-6 gap-5 lg:col-span-6">
+                <div className="col-span-2 flex flex-col justify-start gap-5">
+                    <Skeleton className="h-20" />
+                    <Skeleton className="h-20" />
+                    <Skeleton className="h-20" />
+                    <Skeleton className="h-20" />
                 </div>
                 <Skeleton className="col-span-4 h-full" />
             </div>
-            <div className="col-span-6 flex h-96 flex-col justify-start gap-5">
+            <div className="col-span-6 hidden h-96 flex-col justify-start gap-5 lg:flex">
                 <Skeleton className="h-10" />
                 <Skeleton className="h-full" />
             </div>
