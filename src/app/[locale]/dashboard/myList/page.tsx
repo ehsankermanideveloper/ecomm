@@ -35,7 +35,7 @@ export default function DashboardLists() {
                 {!data?.result?.length ? (
                     <div className="flex h-[60vh] flex-col items-center justify-center">
                         <img src="/images/dashboard/no-mylist.svg" alt="" />
-                        <p className="mt-10 text-2xl font-medium">
+                        <p className="mt-10 text-center text-2xl font-medium">
                             {t('wishlist-empty')}
                         </p>
                     </div>
