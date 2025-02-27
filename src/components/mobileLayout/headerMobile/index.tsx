@@ -25,7 +25,7 @@ export default function HeaderMobile({
         >
             <BackButtonMobile url={backLink} />
             {title && (
-                <span className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-2xl font-bold rtl:translate-x-1/2">
+                <span className="absolute start-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-bold lg:text-2xl rtl:translate-x-1/2">
                     {title}
                 </span>
             )}

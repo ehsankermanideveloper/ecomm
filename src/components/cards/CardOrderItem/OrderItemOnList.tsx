@@ -59,7 +59,7 @@ export default function OrderItemOnList({
                         setChecked={setChecked}
                     />
                 )}
-                <div className="ga-1 flex w-full flex-row items-center justify-start lg:gap-4">
+                <div className="flex w-full flex-row items-center justify-start gap-2 lg:gap-4">
                     <Image
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
@@ -117,7 +117,7 @@ export default function OrderItemOnList({
                     <ReviewCount
                         rate={4.6}
                         title={t('review-point')}
-                        instanceSlug={productInstance?.slug??''}
+                        instanceSlug={productInstance?.slug ?? ''}
                     />
 
                     <ButtonModal

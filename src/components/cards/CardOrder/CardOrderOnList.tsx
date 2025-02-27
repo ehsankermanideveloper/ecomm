@@ -19,7 +19,7 @@ export default function CardOrder(order: ResultOrder) {
     }
 
     return (
-        <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-6 py-4">
+        <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-3 py-4 lg:px-6">
             {/* header */}
             <button
                 type="button"
@@ -36,9 +36,9 @@ export default function CardOrder(order: ResultOrder) {
             </button>
 
             {/* items */}
-            <div className="border-b border-grayscale-100 py-4">
+            <div className="py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
-                    <span className="text-sm font-semibold lg:text-lg">
+                    <span className="font-semibold lg:text-lg">
                         Item ({products?.length})
                     </span>
 
