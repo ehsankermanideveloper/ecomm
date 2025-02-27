@@ -35,12 +35,12 @@ const ShowField: FC<ShowFieldProps> = ({
     return (
         <div
             className={cn(
-                'flex w-full flex-row items-center justify-between rounded-2xl bg-white p-6',
+                'flex w-full flex-row items-center justify-between rounded-2xl bg-white p-4 lg:p-6',
                 className
             )}
         >
-            <div className="flex flex-col gap-2">
-                <div className="flex flex-row items-center justify-start gap-4">
+            <div className="flex w-full flex-col gap-2">
+                <div className="flex w-full items-center justify-start gap-4">
                     <span className="text-base font-medium text-[#888888]">
                         {label}
                     </span>
@@ -59,26 +59,29 @@ const ShowField: FC<ShowFieldProps> = ({
                             {statusText[status]}
                         </span>
                     )}
+                    <Modal2
+                        className="h-auto w-full md:max-w-md"
+                        modalName={modalName}
+                        component={editForm}
+                        trigger={
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                className="ms-auto p-0"
+                            >
+                                {value ? (
+                                    <Edit2 size="1.5rem" />
+                                ) : (
+                                    <Add size="1.5rem" />
+                                )}
+                            </Button>
+                        }
+                    />
                 </div>
-                <span className={cn('text-xl font-semibold text-[#252525]')}>
+                <span className={cn('font-semibold text-[#252525] lg:text-xl')}>
                     {value}
                 </span>
             </div>
-
-            <Modal2
-                className="h-auto w-full md:max-w-md"
-                modalName={modalName}
-                component={editForm}
-                trigger={
-                    <Button type="button" variant="ghost">
-                        {value ? (
-                            <Edit2 size="1.5rem" color="#000000" />
-                        ) : (
-                            <Add size="1.5rem" color="#000000" />
-                        )}
-                    </Button>
-                }
-            />
         </div>
     )
 }
