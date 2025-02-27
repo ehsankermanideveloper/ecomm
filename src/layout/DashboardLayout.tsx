@@ -8,7 +8,6 @@ interface DashboardLayoutProps {
     children: ReactNode
 }
 
-
 const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
     return (
         <div className="bg-[#FAFAFA]">
@@ -18,7 +17,7 @@ const DashboardLayout: FC<DashboardLayoutProps> = ({ children }) => {
                         <div className="hidden lg:col-span-3 lg:block">
                             <DashboardSidebar />
                         </div>
-                        <div className="col-span-12 h-full lg:col-span-9">
+                        <div className="col-span-12 h-full overflow-x-hidden lg:col-span-9">
                             {children}
                         </div>
                     </div>
