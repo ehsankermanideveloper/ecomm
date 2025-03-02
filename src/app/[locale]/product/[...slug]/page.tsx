@@ -33,7 +33,7 @@ async function getProductData({
         `${apiBase}/market/product/${slug?.[0]}/${slug?.[1]}`,
         {
             headers,
-            next: { revalidate: 60 * 10 },
+            next: { revalidate: 60 * 60 },
         }
     )
 
