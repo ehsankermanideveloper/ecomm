@@ -19,9 +19,9 @@ const TicketsList: FC<TicketsListProps> = ({}) => {
     const result = tickets?.result
 
     return (
-        <div className="flex h-full flex-col gap-3 px-4">
+        <div className="flex h-full flex-col gap-3 lg:px-4">
             <SearchBox onChange={setSearchText} />
-            <div className="h-full overflow-y-scroll rounded-md border-none lg:border-2">
+            <div className="h-full rounded-md border-none lg:overflow-y-scroll lg:border-2">
                 {result && result.length === 0 && (
                     <span className="flex w-full flex-row items-center justify-center text-gray-400">
                         {t('ticket-not')}

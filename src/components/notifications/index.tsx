@@ -8,8 +8,11 @@ import NotificationMenu from './menu'
 import { useEffect, useMemo, useState } from 'react'
 import Modal from '../modals/modal'
 import NotificationModal from './modal'
+import LayoutMobile from '../mobileLayout'
+import { useTranslations } from 'next-intl'
 
 export default function Notifications() {
+    const t = useTranslations()
     const { data } = useNotifications()
 
     const menuData = data?.result?.types
@@ -38,10 +41,10 @@ export default function Notifications() {
     }, [notificationData, dataType])
 
     return (
-        <>
+        <LayoutMobile title={t('notifications')} backUrl="/dashboard">
             {data?.result?.notifications?.length ? (
-                <>
-                    <div className="flex items-center gap-5 border-b-2 border-grayscale-200">
+                <div className="grid">
+                    <div className="flex items-center gap-5 overflow-x-auto overflow-y-hidden border-b-2 border-grayscale-200">
                         <NotificationMenu
                             type="all"
                             count={String(totalCount ?? 0)}
@@ -63,7 +66,7 @@ export default function Notifications() {
                             <NotificationCard key={item?.id} {...item} />
                         ))}
                     </div>
-                </>
+                </div>
             ) : (
                 <div className="flex h-full items-center justify-center text-[2.2vw] lg:text-[1.5vw]">
                     <img
@@ -78,6 +81,6 @@ export default function Notifications() {
                 modalName="notificationModal"
                 component={<NotificationModal />}
             />
-        </>
+        </LayoutMobile>
     )
 }

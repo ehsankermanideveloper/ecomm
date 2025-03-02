@@ -1,18 +1,18 @@
 'use client'
 
+import useUserData from '@/queries/user/useUserData'
 import { format } from 'date-fns'
 import { Edit, Lock } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import ChangePasswordForm from './component/ChangePasswordForm'
+import CreatePasswordForm from './component/CreatePasswordForm'
 import EditBirthDateForm from './component/EditBirthDateForm'
 import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import { useTranslations } from 'next-intl'
-import CreatePasswordForm from './component/CreatePasswordForm'
-import useUserData from '@/queries/user/useUserData'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import LayoutMobile from '@/components/mobileLayout'
 
 interface CustomerProfileProps {}
 
@@ -22,13 +22,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const userData = user?.user
     return (
         userData && (
-            <>
-                <HeaderMobile
-                    title={t('profileManagement')}
-                    className="col-span-12 lg:hidden"
-                    backLink="/dashboard"
-                />
-                <div className="grid w-full grid-cols-12 gap-2 divide-y-2 px-4 py-8 lg:gap-6 lg:divide-y-0">
+            <LayoutMobile title={t('profile')} backUrl="/dashboard">
+                <div className="grid w-full grid-cols-12 gap-2 divide-y-2 py-8 lg:gap-6 lg:divide-y-0">
                     <ShowField
                         className="col-span-12 lg:col-span-6"
                         label={t('firstName-lastName')}
@@ -122,7 +117,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     value={''}
                 /> */}
                 </div>
-            </>
+            </LayoutMobile>
         )
     )
 }

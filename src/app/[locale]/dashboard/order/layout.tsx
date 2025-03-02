@@ -1,4 +1,6 @@
 import { Children } from '@/_types'
+import LayoutMobile from '@/components/mobileLayout'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 export async function generateMetadata({
@@ -14,15 +16,16 @@ export async function generateMetadata({
 }
 
 export default function OrderLayout({ children }: Children) {
+    const t = useTranslations()
     const OrderHeader = React.lazy(
         () => import('@/components/dashboard/order/header')
     )
     return (
-        <div className="flex h-full flex-col rounded-2xl bg-white px-6 py-7 pb-28 lg:py-7">
+        <LayoutMobile title={t('order-history')} backUrl="/dashboard">
             <React.Suspense>
                 <OrderHeader />
             </React.Suspense>
             {children}
-        </div>
+        </LayoutMobile>
     )
 }

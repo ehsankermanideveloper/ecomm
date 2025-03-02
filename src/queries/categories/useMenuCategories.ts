@@ -4,6 +4,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 export type MenuCategoriesResultType = {
+    id?: string
     name: string
     slug: string
     productTitlePattern: string

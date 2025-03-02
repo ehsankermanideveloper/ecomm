@@ -17,6 +17,7 @@ import Modal2 from '@/components/modals/modal2'
 import UploadFileComponent from '../ShowTicket/UploadFileComponent'
 import { AttachSquare } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import LayoutMobile from '@/components/mobileLayout'
 
 interface AdminTicketsListProps {}
 
@@ -24,8 +25,6 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
     const t = useTranslations()
     const { tickets } = useTicketingData()
     const { ticketId } = useTicketId()
-
-  
 
     const result = tickets?.result
 
@@ -36,13 +35,15 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
             </span>
         )
     return (
-        <>
-            <MobileLayout className="h-full lg:hidden" />
+        <LayoutMobile title={t('tickets')} backUrl="/dashboard">
+            <div className="lg:hidden">
+                <TicketsList />
+            </div>
 
-            <div className="hidden h-[70vh] lg:flex" >
+            <div className="hidden h-[70vh] lg:flex">
                 <ResizablePanelGroup
                     direction="horizontal"
-                    className="h-full w-full rounded-lg  md:min-w-[450px]"
+                    className="h-full w-full rounded-lg md:min-w-[450px]"
                 >
                     <ResizablePanel defaultSize={30}>
                         <TicketsList />
@@ -72,7 +73,10 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                                     className="flex flex-col gap-5 px-0"
                                 >
                                     <ShowTicket className="h-full px-4" />
-                                    <div className="sticky  border-t py-2 border-grayscale-300 flex w-full flex-row px-4" style={{direction:'ltr'}}>
+                                    <div
+                                        className="sticky flex w-full flex-row border-t border-grayscale-300 px-4 py-2"
+                                        style={{ direction: 'ltr' }}
+                                    >
                                         <Input className="flex w-full flex-row items-center justify-between gap-2" />
                                         <Modal2
                                             className="h-fit w-full max-w-[500px]"
@@ -94,7 +98,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                     </ResizablePanel>
                 </ResizablePanelGroup>
             </div>
-        </>
+        </LayoutMobile>
     )
 }
 export default AdminTicketsList
