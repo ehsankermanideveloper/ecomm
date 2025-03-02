@@ -27,11 +27,11 @@ export default function LayoutMobile({
                     className
                 }
             >
-                <div className="hidden w-full items-center justify-between pb-4 lg:flex">
+                {/* <div className="hidden w-full items-center justify-between pb-4 lg:flex">
                     <span className="text-lg font-bold text-grayscale-950 lg:text-2xl">
                         {title}
                     </span>
-                </div>
+                </div> */}
                 {children}
             </div>
         </div>
