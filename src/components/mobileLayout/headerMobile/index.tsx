@@ -2,7 +2,7 @@
 import React, { ReactNode, useContext } from 'react'
 import BackButtonMobile from '../BackButtonMobile'
 import { cn } from '@/lib/utils'
-import { dashboardCTX } from '@/layout/DashboardLayout'
+import { dashboardCTX } from '@/appProviders'
 
 type Props = {
     component?: ReactNode

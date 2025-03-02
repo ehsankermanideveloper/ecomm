@@ -1,16 +1,16 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { useEffect } from 'react'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import HeaderMobile from '../mobileLayout/headerMobile'
+import LayoutMobile from '../mobileLayout'
 import policyData from './policyData'
-import { useEffect } from 'react'
 
 export default function Policy() {
     const locale = useLocale() as keyof typeof policyData
     const data = policyData[locale]
-    const headerTitle = { en: 'Policy', 'fa-AF': 'پالیسی', ps: 'تګلاره' }
+    const t = useTranslations()
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -24,28 +24,12 @@ export default function Policy() {
     }, [window])
 
     return (
-        <>
-            <HeaderMobile
-                title={headerTitle[locale]}
-                className="lg:hidden"
-                // component={
-                //     <Modal2
-                //         trigger={
-                //             <button type="button">
-                //                 <HambergerMenu size="32" />
-                //             </button>
-                //         }
-                //         component={''}
-                //         modalName=""
-                //     />
-                // }
-            />
-
+        <LayoutMobile title={t('policy')} backUrl="/">
             <ContainerPrimary className="relative space-y-5 lg:py-14">
                 <div className="markdown rounded-lg lg:p-7 lg:shadow-xl">
                     <Markdown remarkPlugins={[remarkGfm]}>{data}</Markdown>
                 </div>
             </ContainerPrimary>
-        </>
+        </LayoutMobile>
     )
 }

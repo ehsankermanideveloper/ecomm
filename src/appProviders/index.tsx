@@ -13,10 +13,24 @@ import 'swiper/css/scrollbar'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { PersistGate } from 'redux-persist/integration/react'
+import { createContext, Dispatch, SetStateAction, useState } from 'react'
 
+export const dashboardCTX = createContext<ValueType | undefined>(undefined)
+
+type HeaderType = {
+    title: string
+    backUrl: string
+}
+type ValueType = {
+    header?: HeaderType
+    setHeader?: Dispatch<SetStateAction<HeaderType | undefined>>
+}
 type Props = Children
 
 export default function AppProviders({ children }: Props) {
+    const [header, setHeader] = useState<HeaderType>()
+
+    const value: ValueType = { header, setHeader }
     const queryClient = new QueryClient({
         defaultOptions: {
             queries: {
@@ -30,11 +44,13 @@ export default function AppProviders({ children }: Props) {
     return (
         <Provider store={store}>
             <PersistGate persistor={persistor} loading={null}>
-                <QueryClientProvider client={queryClient}>
-                    {children}
-                    <ToastContainer position='top-center' />
-                    <ReactQueryDevtools initialIsOpen={false} />
-                </QueryClientProvider>
+                <dashboardCTX.Provider value={value}>
+                    <QueryClientProvider client={queryClient}>
+                        {children}
+                        <ToastContainer position="top-center" />
+                        <ReactQueryDevtools initialIsOpen={false} />
+                    </QueryClientProvider>
+                </dashboardCTX.Provider>
             </PersistGate>
         </Provider>
     )
