@@ -1,9 +1,7 @@
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export async function POST(req: Request) {
-    console.log({ req })
-
     try {
         const { path } = await req.json()
         if (!path)
@@ -11,8 +9,16 @@ export async function POST(req: Request) {
                 { error: 'Path is required' },
                 { status: 400 }
             )
+        path?.map((url: string) => {
+            if (!path)
+                return NextResponse.json(
+                    { error: 'Path is required' },
+                    { status: 400 }
+                )
+            console.log({ url })
+            revalidatePath(url)
+        })
         console.info('revalidate done')
-        revalidatePath(path)
         return NextResponse.json({ revalidated: true, path })
     } catch (error) {
         return NextResponse.json(
@@ -20,4 +26,9 @@ export async function POST(req: Request) {
             { status: 500 }
         )
     }
+}
+
+export async function GET() {
+    revalidateTag('product')
+    return NextResponse.json({ revalidated: true })
 }
