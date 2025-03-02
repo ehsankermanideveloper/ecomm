@@ -2,6 +2,7 @@
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import Image from '@/components/image'
 import { Product } from '@/components/product/type'
+import { useTranslations } from 'next-intl'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
@@ -13,6 +14,7 @@ export default function ModalProductGallery({
     defaultIndex = 0,
     galleries = [],
 }: ModalProductGalleryProps) {
+    const t = useTranslations()
     return (
         <div className="relative flex h-dvh flex-col overflow-y-auto rounded-2xl lg:h-full">
             <style>{`#productGallery>img {
@@ -24,7 +26,7 @@ export default function ModalProductGallery({
                 }`}</style>
             <div className="border-[#ddd] px-4 py-4 lg:border-b lg:py-2">
                 <p className="text-center text-xl font-bold text-[#212121] lg:text-start">
-                    Product Gallery
+                    {t('product-gallery')}
                 </p>
             </div>
 
