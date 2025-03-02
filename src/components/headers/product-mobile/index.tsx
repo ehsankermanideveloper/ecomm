@@ -10,7 +10,7 @@ export default function HeaderProductMobile() {
     const { suggestedInstance, product } = useProductData()
     return (
         <div className="flex items-center px-4 py-3">
-            <ButtonBack />
+            <ButtonBack  />
 
             <ButtonFavorite
                 productInstanceId={suggestedInstance?.id}
