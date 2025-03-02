@@ -25,6 +25,7 @@
     "welcome-to": "Welcome to",
     "welcome-description": "You are a member of Chaharsough and millions of different products are available to you",
     "useful-links": "Useful Links",
+    "policy": "Policy",
     "privacy-policy": "Privacy Policy",
     "delivery-policy": "Delivery Policy",
     "return-policy": "Return Policy",
@@ -360,5 +361,6 @@
     "welcome": "Welcome to 4sough",
     "sign": "Sign in Or Sign up",
     "close": "Close menu",
-    "copied": "The site address was copied!"
+    "copied": "The site address was copied!",
+    "product-gallery": "Product Gallery"
 }

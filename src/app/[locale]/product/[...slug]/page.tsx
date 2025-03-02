@@ -9,11 +9,12 @@ export async function generateStaticParams() {
     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
     const locales = ['en', 'fa-AF', 'pa']
 
-    return res?.result?.flatMap((product: { slug: string; productId: string }) =>
-        locales.map((locale) => ({
-            slug: [product.slug, product.productId],
-            locale,
-        }))
+    return res?.result?.flatMap(
+        (product: { slug: string; productId: string }) =>
+            locales.map((locale) => ({
+                slug: [product.slug, product.productId],
+                locale,
+            }))
     )
 }
 
@@ -24,7 +25,6 @@ async function getProductData({
     slug: string[]
     locale: string
 }): Promise<Response<ProductResult>> {
-  
     const headers = new Headers()
 
     headers.set('Accept-Language', locale)
@@ -33,7 +33,7 @@ async function getProductData({
         `${apiBase}/market/product/${slug?.[0]}/${slug?.[1]}`,
         {
             headers,
-            next: { revalidate: 60 * 10 },
+            next: { revalidate: 60 * 60, tags: ['product'] },
         }
     )
 

@@ -11,14 +11,16 @@ import {
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
 import useFAQ from '@/queries/faq/useFAQ'
+import { useTranslations } from 'next-intl'
 import React from 'react'
+import LayoutMobile from '../mobileLayout'
 
 export default function FAQ() {
+    const t = useTranslations()
     const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
     const data = useFAQ()
     return (
-        <>
-            <HeaderMobile title="AFQ" className="lg:hidden" />
+        <LayoutMobile title={t('FAQ')} backUrl="/">
             <ContainerPrimary className="py-20">
                 <div className="flex flex-col items-center gap-5">
                     <h2 className="text-5xl font-bold text-primary-600">
@@ -124,6 +126,6 @@ export default function FAQ() {
                     </div>
                 </div>
             </ContainerPrimary>
-        </>
+        </LayoutMobile>
     )
 }

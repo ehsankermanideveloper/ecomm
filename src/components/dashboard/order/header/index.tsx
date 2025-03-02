@@ -1,6 +1,4 @@
 'use client'
-import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
-import SearchButtonMobile from '@/components/mobileLayout/SearchButtonMobile'
 import { cn } from '@/lib/utils'
 
 import useOrderCount from '@/queries/order/useOrderCount'
@@ -16,18 +14,6 @@ export default function OrderHeader() {
 
     return (
         <>
-            <div className="relative flex w-full items-center justify-between lg:hidden">
-                <BackButtonMobile url={`dashboard`} />
-                <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
-                    {t('order-history')}
-                </span>
-            </div>
-            <div className="hidden w-full items-center justify-between lg:flex">
-                <span className="text-lg font-semibold text-[#252525] lg:text-2xl">
-                    {t('order-history')}
-                </span>
-            </div>
-
             <nav className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]">
                 {orderCounts?.data?.result
                     ?.filter((tab) => Number(tab?.count) > 0)

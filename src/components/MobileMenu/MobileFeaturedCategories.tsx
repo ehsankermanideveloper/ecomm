@@ -2,7 +2,7 @@
 import { Link } from '@/navigation'
 import useMenuCategories from '@/queries/categories/useMenuCategories'
 import { useTranslations } from 'next-intl'
-import { use, type FC } from 'react'
+import { type FC } from 'react'
 
 interface indexProps {}
 
@@ -19,7 +19,7 @@ const MobileFeaturedCategories: FC<indexProps> = ({}) => {
                 <div className="h-4 w-[0.125rem] bg-grayscale-950" />
             </li>
             {menuItems?.map((item) => (
-                <li>
+                <li key={item?.id}>
                     <Link
                         key={item?.name}
                         // @ts-expect-error

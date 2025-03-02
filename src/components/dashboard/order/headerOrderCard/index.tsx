@@ -55,7 +55,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                     <StatusIcon variant="Bold" size="1.5rem" color={color} />
-                    <span className="text-lg font-semibold text-[#252525]">
+                    <span className="font-semibold text-[#252525] lg:text-lg">
                         {order?.status?.type === 1 &&
                         order?.paymentMethod?.handlerName === 'BANK_TRANSFER'
                             ? t('payment-awaiting')
@@ -64,7 +64,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
                 </div>
 
                 {/* price */}
-                <span className="text-xl font-bold text-[#252525]">
+                <span className="font-bold text-[#252525] lg:text-xl">
                     <ShowPrice
                         price={{ fixed: order?.cart?.invoice?.total?.fixed }}
                     />
@@ -72,7 +72,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
             </div>
 
             <div className="flex items-center">
-                <div className="text-sm font-medium text-[#888888]">
+                <div className="text-xs font-medium text-[#888888] lg:text-sm">
                     <span>{t('date')}: </span>
                     <span className="text-[#252525]">
                         {order?.createdAt &&

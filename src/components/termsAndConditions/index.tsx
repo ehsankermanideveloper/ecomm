@@ -6,6 +6,7 @@ import { Locale } from '@/i18n/routing'
 import { ArrowUp, HambergerMenu } from 'iconsax-react'
 import { useLocale } from 'next-intl'
 import termsData, { TermsDataType } from './termsData'
+import LayoutMobile from '../mobileLayout'
 
 export default function TermsAndConditions() {
     const locale = useLocale() as Locale
@@ -28,23 +29,21 @@ export default function TermsAndConditions() {
     }[]
 
     return (
-        <div>
-            <HeaderMobile
-                title={data?.main?.terms as string}
-                className="lg:hidden"
-                component={
-                    <Modal2
-                        trigger={
-                            <button type="button">
-                                <HambergerMenu size="32" />
-                            </button>
-                        }
-                        component={<NavigationContent items={items} />}
-                        modalName=""
-                    />
-                }
-            />
-
+        <LayoutMobile
+            title={data?.main?.terms as string}
+            backUrl="/"
+            component={
+                <Modal2
+                    trigger={
+                        <button type="button">
+                            <HambergerMenu size="32" />
+                        </button>
+                    }
+                    component={<NavigationContent items={items} />}
+                    modalName=""
+                />
+            }
+        >
             <ContainerPrimary className="relative flex items-start py-14">
                 <div>
                     <div className="mb-14">
@@ -79,7 +78,7 @@ export default function TermsAndConditions() {
                     <NavigationContent items={items} />
                 </div>
             </ContainerPrimary>
-        </div>
+        </LayoutMobile>
     )
 }
 

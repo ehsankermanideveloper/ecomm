@@ -1,6 +1,7 @@
 'use client'
 import ReviewCommentCard from '@/components/dashboard/reviews/commentCard'
 import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'
+import LayoutMobile from '@/components/mobileLayout'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import useLocale from '@/hooks/useLocale'
@@ -31,15 +32,11 @@ export default function ReviewPage() {
     ]
 
     return (
-        <div className="rounded-2xl bg-white p-6">
-            <p className="mb-4 hidden text-2xl font-bold text-base-black lg:flex">
-                {t('write-review')}
-            </p>
-            <HeaderMobile
-                title={t('write-review')}
-                className="col-span-12 mb-8 lg:hidden"
-                backLink="/dashboard"
-            />
+        <LayoutMobile
+            title={t('write-review')}
+            backUrl="/dashboard"
+            className="rounded-2xl bg-white p-6"
+        >
             <Tabs
                 defaultValue={TabsEnum.COMMENTS}
                 className="flex flex-col gap-5"
@@ -85,6 +82,6 @@ export default function ReviewPage() {
                     )}
                 </TabsContent>
             </Tabs>
-        </div>
+        </LayoutMobile>
     )
 }

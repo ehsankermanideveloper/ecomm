@@ -10,6 +10,7 @@ import useContactUs from '@/queries/contact-us/useContactUs'
 import { useTranslations } from 'next-intl'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { cn } from '@/lib/utils'
+import LayoutMobile from '../mobileLayout'
 
 export default function ContactUs() {
     const latitude = '34.35351996000245'
@@ -47,8 +48,7 @@ export default function ContactUs() {
         })
     }
     return (
-        <>
-            <HeaderMobile title="Contact Us" className="lg:hidden" />
+        <LayoutMobile title={t('contact-us')} backUrl="/">
             <ContainerPrimary className="py-20">
                 <div className="relative mx-auto flex max-w-[39rem] items-center justify-center">
                     <Image
@@ -170,6 +170,6 @@ export default function ContactUs() {
                     </div>
                 </div>
             </ContainerPrimary>
-        </>
+        </LayoutMobile>
     )
 }

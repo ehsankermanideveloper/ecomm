@@ -2,11 +2,11 @@
 
 import Image from '@/components/image'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
-import { Clock, TickCircle } from 'iconsax-react'
-import { useState } from 'react'
-import ReviewOptionButton from '../optionButton'
 import { format } from 'date-fns'
+import { Clock, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import ReviewOptionButton from '../optionButton'
+import { useEffect } from 'react'
 
 export default function ReviewCommentCard({
     id,
@@ -20,6 +20,10 @@ export default function ReviewCommentCard({
     createdAt,
 }: UserReviewsResultType) {
     const t = useTranslations()
+
+    useEffect(() => {
+        console.log({ product })
+    }, [product])
 
     return (
         <div className="relative flex flex-col gap-5 p-4">
@@ -41,7 +45,7 @@ export default function ReviewCommentCard({
             <div className="flex gap-5">
                 <div>
                     <Image
-                        src={product?.galleries?.[0]?.file?.link ?? ''}
+                        src={product?.galleries?.[0]?.file?.link as string}
                         alt=""
                         className="aspect-auto w-40"
                         priority={false}
