@@ -1,15 +1,21 @@
 'use client'
 import { Children } from '@/_types'
-import { dashboardCTX } from '@/layout/DashboardLayout'
-import { useContext, useEffect } from 'react'
+import { ReactNode, useContext, useEffect } from 'react'
 import HeaderMobile from './headerMobile'
+import { dashboardCTX } from '@/appProviders'
 
-type Props = { title: string; backUrl: string; className?: string } & Children
+type Props = {
+    title: string
+    backUrl: string
+    className?: string
+    component?: ReactNode
+} & Children
 export default function LayoutMobile({
     title,
     backUrl,
     children,
     className,
+    component,
 }: Props) {
     const { setHeader } = useContext(dashboardCTX) || {}
 
@@ -19,7 +25,7 @@ export default function LayoutMobile({
 
     return (
         <div className="flex w-full flex-col">
-            <HeaderMobile />
+            <HeaderMobile component={component} />
 
             <div
                 className={
