@@ -13,7 +13,7 @@ export default function DashboardPage() {
     const user = data?.user
 
     return (
-        <div className="flex flex-col gap-3 lg:gap-6">
+        <div className="flex w-full flex-col gap-3 lg:gap-6">
             <div className="flex flex-col gap-3 bg-white p-6 lg:hidden">
                 <UserInfo user={user?.user} />
                 {/* <EcommPlusLink /> */}

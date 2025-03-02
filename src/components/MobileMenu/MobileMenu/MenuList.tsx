@@ -44,7 +44,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     alt="user"
                     src={'/images/icons/user.svg'}
                 />
-                <div className="flex flex-col items-start justify-around">
+                <div className="flex flex-1 flex-col items-start justify-around truncate">
                     {userData ? (
                         <>
                             <span className="pointer-events-none text-xl text-gray-950">

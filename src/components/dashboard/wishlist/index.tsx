@@ -1,11 +1,9 @@
 'use client'
 import MyListCard from '@/components/dashboard/lists/card'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import LayoutMobile from '@/components/mobileLayout'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useTranslations } from 'next-intl'
 import React from 'react'
-
-
 
 export default function Wishlist() {
     const t = useTranslations()
@@ -13,13 +11,11 @@ export default function Wishlist() {
 
     return (
         <React.Suspense fallback={<div>Loading...</div>}>
-            <div className="flex h-full flex-col rounded-2xl bg-white px-6 py-7">
-                <HeaderMobile
-                    title={t('my-list')}
-                    className="mb-8 lg:hidden"
-                    backLink="/dashboard"
-                />
-
+            <LayoutMobile
+                title={t('my-list')}
+                backUrl="dashboard"
+                className="flex h-full flex-col rounded-2xl bg-white px-6 py-7"
+            >
                 <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">
                     <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
                         <button
@@ -53,7 +49,7 @@ export default function Wishlist() {
                         )}
                     </div>
                 )}
-            </div>
+            </LayoutMobile>
         </React.Suspense>
     )
 }
