@@ -2,6 +2,9 @@ import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import type { ProductResult } from '@/components/product/type'
 import { Response } from '@/queries/types'
+import NotFoundPage from '../../not-found'
+import { useTranslations, } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -45,6 +48,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string[]; locale: string }
 }) {
+    const t=await getTranslations()
     const product = await getProductData({
         slug: params.slug,
         locale: params?.locale,
@@ -52,8 +56,8 @@ export async function generateMetadata({
 
     if (!product?.result) {
         return {
-            title: 'Product Not Found',
-            description: 'The requested product does not exist.',
+            title: t('not-found-page-title'),
+            description: t('not-found-page-content'),
         }
     }
 
@@ -89,7 +93,7 @@ export default async function ProductPageComponent({
     })
 
     if (!product?.result) {
-        return <div>Product not found</div>
+        return <NotFoundPage />
     }
 
     return (
