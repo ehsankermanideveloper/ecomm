@@ -7,10 +7,14 @@ import Star from '../../icons/star'
 import Image from '../../image'
 import ReadMore from '../../readMore'
 import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
 
-export default function CardProductReview(props: ReviewsResultType) {
+export default function CardProductReview(
+    props: ReviewsResultType & { className?: string }
+) {
     const t = useTranslations()
     const {
+        className,
         id,
         title,
         content,
@@ -25,7 +29,12 @@ export default function CardProductReview(props: ReviewsResultType) {
     } = props
 
     return (
-        <div className="shadow-[0px 4px 40px 0px #0000001A] relative flex min-w-80 flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow">
+        <div
+            className={cn(
+                'shadow-[0px 4px 40px 0px #0000001A] relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-[#CDCFD2] bg-white p-5 shadow',
+                className
+            )}
+        >
             {
                 /* option button */
                 false && (
@@ -75,7 +84,7 @@ export default function CardProductReview(props: ReviewsResultType) {
                             width={300}
                             height={300}
                             src={image.file.link}
-                                        priority={false}
+                            priority={false}
                             alt=""
                             className="h-full w-full"
                         />

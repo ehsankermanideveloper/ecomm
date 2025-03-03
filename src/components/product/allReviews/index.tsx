@@ -6,6 +6,7 @@ import useReviews from '@/queries/reviews/useReviews'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
+import { SwiperSlide, Swiper } from 'swiper/react'
 
 const dataTags = [
     { name: 'price', review: 20 },
@@ -19,9 +20,11 @@ const dataTags = [
 export default function AllReviews() {
     const t = useTranslations()
     const { slug } = useParams()
-    const [more, setMore] = useState(4)
+    const [more, setMore] = useState(3)
 
     const { status, data } = useReviews(slug[1])
+
+  
 
     return (
         <div>
@@ -44,17 +47,47 @@ export default function AllReviews() {
                 </div>
             )}
 
-            <div className="mt-10 columns-2 gap-5 space-y-5">
-                {status &&
-                    data?.result?.map(
-                        (item, index) =>
-                            index < more && (
-                                <CardProductReview
-                                    key={`product-all-review-${index}`}
-                                    {...item}
-                                />
-                            )
-                    )}
+            <div className="w-full p-2 ">
+                <Swiper
+                    title={t('reviews')}
+
+                    breakpoints={{
+                        320: {
+                            slidesPerView: 1.2,
+                            spaceBetween: 8,
+                        },
+                        420: {
+                            slidesPerView: 1.2,
+                            spaceBetween: 8,
+                        },
+                        768: {
+                            slidesPerView: 1,
+                            spaceBetween: 12,
+                        },
+                        992: {
+                            slidesPerView: 2,
+                            spaceBetween: 16,
+                        },
+                        1024: {
+                            slidesPerView: 2,
+                            spaceBetween: 30,
+                        },
+                    }}
+                >
+                    {status &&
+                        data?.result?.map(
+                            (item, index) =>
+                                index < more && (
+                                    <SwiperSlide key={`product-${index}`}>
+                                        <CardProductReview
+                                        className='w-full min-w-[200px]'
+                                            key={`product-all-review-${index}`}
+                                            {...item}
+                                        />
+                                    </SwiperSlide>
+                                )
+                        )}
+                </Swiper>
             </div>
 
             {(data?.result?.length ?? 0) > 4 && (
