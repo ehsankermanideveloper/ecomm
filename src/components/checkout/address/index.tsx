@@ -59,6 +59,9 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                         </div>
                         <SelectedAddress />
                         <PageTitle
+                            className={cn(
+                                cart?.address === null && 'opacity-30'
+                            )}
                             title={translateCheckout('delivery-shipping')}
                         />
                         <DeliveryShipping />

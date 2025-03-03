@@ -8,7 +8,6 @@ import { Suspense } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
-import CustomerRatings from '../../customerRatings'
 
 type Props = {
     product?: ProductResult
@@ -37,7 +36,6 @@ export default function ProductPage({ product }: Props) {
 
             <RelatedProduct categorySlug={product?.product?.category?.slug} />
 
-         
             <Suspense>
                 <ProductReviews
                     productId={product?.suggestedInstance?.slug ?? ''}

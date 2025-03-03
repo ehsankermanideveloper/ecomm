@@ -20,7 +20,7 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
                 />
             </div>
 
-            <p className="flex items-center gap-1.5 text-lg font-semibold  text-grayscale-950">
+            <p className="flex items-center gap-1.5 text-lg font-semibold text-grayscale-950">
                 {t('addedToCart')}
             </p>
 
@@ -30,7 +30,7 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
                 <div className="flex items-center justify-between text-lg">
                     <span className="text-[#808080]">{t('subtotal')}</span>
                     <span className="font-medium">
-                        ${summary?.subTotal?.fixed?.value}
+                        <ShowPrice price={summary?.subTotal} />
                     </span>
                 </div>
 

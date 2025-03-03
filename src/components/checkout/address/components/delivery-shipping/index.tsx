@@ -27,18 +27,20 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     return (
         <RadioGroup
             value={selected}
-            className="flex w-full flex-col justify-start gap-5"
+            className={cn(
+                'flex w-full flex-col justify-start gap-5',
+                disabled && 'opacity-65'
+            )}
             onValueChange={handleSelect}
             dir={dir}
             disabled={disabled}
         >
             {cart?.availableShipmentMethods?.map((shippingMethod) => (
                 <div
-                  
                     key={shippingMethod?.id}
                     className={cn(
                         'flex w-full flex-col items-start justify-start',
-                        disabled && 'bg-grayscale-50'
+                        disabled && 'opacity-50'
                     )}
                 >
                     <div
