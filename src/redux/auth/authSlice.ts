@@ -55,6 +55,7 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
+        console.log({})
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
             dispatch(setUser(response?.result))

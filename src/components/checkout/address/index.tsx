@@ -12,6 +12,8 @@ import PageTitle from '../pageTitle'
 import AddNewAddressBtn from './components/AddNewAddressBtn'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
+import React from 'react'
+import AuthLayout from '@/layout/AuthLayout'
 
 interface AddressPageProps {
     className?: string
@@ -33,37 +35,46 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
     }, [cart])
 
     return (
-        <ContainerPrimary className="relative flex w-full flex-col gap-6 px-5 pb-20 lg:pt-10">
-            <HeaderWithBackBtn
-                urlLink={`/cart`}
-                title={translateCheckout('delivery-shipping')}
-            />
-
-            <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
-                <div className={cn('flex w-full flex-col gap-5', className)}>
-                    <div className="flex w-full flex-row items-center justify-between">
-                        {isDesktop ? (
-                            <PageTitle title={t('address')} backUrl="/cart" />
-                        ) : (
-                            <PageTitle title={t('address')} />
-                        )}
-                        <AddNewAddressBtn addToCart />
-                    </div>
-                    <SelectedAddress />
-                    <PageTitle title={translateCheckout('delivery-shipping')} />
-                    <DeliveryShipping />
-                </div>
-                <OrderSummary
-                    disabledButton={
-                        cart?.address === null ||
-                        cart?.shipmentMethodId === null ||
-                        cart?.scheduleDate === null
-                    }
-                    url={`/checkout/payment`}
-                    className="relative mx-auto lg:sticky lg:top-0"
+        <AuthLayout>
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 px-5 pb-20 lg:pt-10">
+                <HeaderWithBackBtn
+                    urlLink={`/cart`}
+                    title={translateCheckout('delivery-shipping')}
                 />
-            </div>
-        </ContainerPrimary>
+
+                <div className="flex w-full flex-col justify-between gap-20 lg:flex-row">
+                    <div
+                        className={cn('flex w-full flex-col gap-5', className)}
+                    >
+                        <div className="flex w-full flex-row items-center justify-between">
+                            {isDesktop ? (
+                                <PageTitle
+                                    title={t('address')}
+                                    backUrl="/cart"
+                                />
+                            ) : (
+                                <PageTitle title={t('address')} />
+                            )}
+                            <AddNewAddressBtn addToCart />
+                        </div>
+                        <SelectedAddress />
+                        <PageTitle
+                            title={translateCheckout('delivery-shipping')}
+                        />
+                        <DeliveryShipping />
+                    </div>
+                    <OrderSummary
+                        disabledButton={
+                            cart?.address === null ||
+                            cart?.shipmentMethodId === null ||
+                            cart?.scheduleDate === null
+                        }
+                        url={`/checkout/payment`}
+                        className="relative mx-auto lg:sticky lg:top-0"
+                    />
+                </div>
+            </ContainerPrimary>
+        </AuthLayout>
     )
 }
 export default AddressPage

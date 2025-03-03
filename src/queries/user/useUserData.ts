@@ -2,7 +2,6 @@
 import { getUser, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { useEffect } from 'react'
 import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { updateUserDataAPI } from './getUserData'

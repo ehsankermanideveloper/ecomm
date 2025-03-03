@@ -17,15 +17,6 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     const btnRef = useRef<HTMLButtonElement>(null)
     const { back } = useRouter()
 
-    useEffect(() => {
-        setLoading(false)
-        if (status && status === 'loading') {
-            setLoading(true)
-        } else {
-            setLoading(false)
-        }
-    }, [status])
-
     const handleClose = () => {
         setLoading(false)
         back()
@@ -33,7 +24,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
 
     return (
         <>
-            {status === 'idle' && (
+            {status !== 'succeeded' && (
                 <Modal2
                     open
                     trigger={
