@@ -1,3 +1,4 @@
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import React from 'react'
 
 export async function generateMetadata({
@@ -18,7 +19,7 @@ export default function Address() {
     )
 
     return (
-        <React.Suspense fallback={'Loading...'}>
+        <React.Suspense fallback={<SkeletonProductList/>}>
             <AddressPage />
         </React.Suspense>
     )

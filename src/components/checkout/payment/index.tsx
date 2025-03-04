@@ -90,7 +90,8 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
                     <Link href={'/checkout/address'}>
                         <Button className="flex flex-row justify-start gap-2 bg-primary-50 text-sm text-primary-600">
                             <Refresh size="1.3rem" />
-                            Change Shipping Method
+
+                            {isDesktop && t('change-shipping-method')}
                         </Button>
                     </Link>
                 </div>

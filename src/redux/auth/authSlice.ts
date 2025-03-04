@@ -1,17 +1,18 @@
 'use client'
-import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
-import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import { getUserDataInit } from '@/queries/user/getUserData'
-import { clearSession, getSession, setSession } from '@/utils/session'
-import { RootState } from '../store'
+import { InitUserDataType } from '@/_types/user'
 import { logoutUser } from '@/queries/auth/logout'
-import { mergeCartAPI } from '@/queries/cart/useCart'
+import { refreshTokenApi } from '@/queries/auth/refreshToken'
 import {
     addCartIdToCookies,
     clearCartIdFromCookies,
+    getCartId,
 } from '@/queries/cart/cartId'
+import { mergeCartAPI } from '@/queries/cart/useCart'
+import { getUserDataInit } from '@/queries/user/getUserData'
+import { clearSession, getSession, setSession } from '@/utils/session'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { getCartData } from '../cart/cartSlice'
-import { InitUserDataType } from '@/_types/user'
+import { RootState } from '../store'
 
 interface AuthState {
     user: InitUserDataType | null
@@ -41,12 +42,16 @@ export const login = createAsyncThunk(
         await setSession({ accessToken, refreshToken })
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
+            dispatch(setUser(response?.result))
             const cart = await mergeCartAPI({ accessToken })
+
             if (cart?.result?.id) {
                 await addCartIdToCookies({ cartId: cart?.result?.id })
                 await dispatch(getCartData())
+            } else {
+                await getCartId()
+                await dispatch(getCartData())
             }
-            dispatch(setUser(response?.result))
         }
         return { accessToken, refreshToken }
     }
@@ -55,7 +60,6 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
-        console.log({})
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
             dispatch(setUser(response?.result))

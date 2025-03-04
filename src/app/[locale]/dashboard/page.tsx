@@ -1,4 +1,5 @@
 
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import React from 'react'
 
 export async function generateMetadata({
@@ -18,7 +19,7 @@ export default function Dashboard() {
     const DashboardPage = React.lazy(() => import('@/components/dashboard'))
 
     return (
-        <React.Suspense fallback={<div>Loading...</div>}>
+        <React.Suspense fallback={<SkeletonProductList/>}>
             <DashboardPage />
         </React.Suspense>
     )

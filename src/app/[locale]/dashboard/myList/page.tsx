@@ -1,3 +1,4 @@
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import dynamic from 'next/dynamic'
 
 import React from 'react'
@@ -19,7 +20,7 @@ export default function DashboardLists() {
         ssr: false,
     })
     return (
-        <React.Suspense fallback={<div>Loading...</div>}>
+        <React.Suspense fallback={<SkeletonProductList/>}>
             <Wishlist />
         </React.Suspense>
     )

@@ -36,7 +36,6 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     redirect = true,
 }) => {
-    const [otp, setOtp] = useState<string | null>()
     const [timeLeft, setTimeLeft] = useState<number>(120)
 
     const t = useTranslations()
@@ -54,6 +53,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     const {
         handleSubmit,
+        watch,
         setValue,
         setError,
         register,
@@ -112,18 +112,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        mutate({...data,
+        mutate({
+            ...data,
             code: data.code,
             emailOrPhoneNumber,
             type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
         })
     }
-    useEffect(() => {
-        if (otp) {
-            setValue('code', otp)
-            clearErrors('code')
-        }
-    }, [otp])
 
     useEffect(() => {
         if (isSuccess && data?.result?.token && type === TypeOfAction.SIGNUP)
@@ -195,8 +190,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
-                        value={otp ?? ''}
-                        onChange={setOtp}
+                        value={watch('code')}
+                        onChange={(code) => setValue('code', code)}
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
@@ -205,11 +200,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                             <input
                                 {...props}
                                 className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
-                                    otp?.length === 6
-                                        ? isError
-                                            ? '!border-error !text-error'
-                                            : ''
-                                        : ''
+                                    isError ? '!border-error !text-error' : ''
                                 }`}
                                 placeholder="-"
                                 onInput={(e) => {

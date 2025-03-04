@@ -1,6 +1,7 @@
 'use client'
 import MyListCard from '@/components/dashboard/lists/card'
 import LayoutMobile from '@/components/mobileLayout'
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useTranslations } from 'next-intl'
 import React from 'react'
@@ -10,7 +11,7 @@ export default function Wishlist() {
     const { data } = useFavorites()
 
     return (
-        <React.Suspense fallback={<div>Loading...</div>}>
+        <React.Suspense fallback={<SkeletonProductList/>}>
             <LayoutMobile
                 title={t('my-list')}
                 backUrl="dashboard"

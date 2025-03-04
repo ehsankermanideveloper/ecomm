@@ -36,7 +36,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
 
     return (
         <AuthLayout>
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 px-5 pb-20 lg:pt-10">
+            <ContainerPrimary className="relative  flex w-full flex-col gap-6 lg:px-5 pb-20 lg:pt-10">
                 <HeaderWithBackBtn
                     urlLink={`/cart`}
                     title={translateCheckout('delivery-shipping')}
@@ -73,7 +73,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                             cart?.scheduleDate === null
                         }
                         url={`/checkout/payment`}
-                        className="relative mx-auto lg:sticky lg:top-0"
+                        className="mx-auto lg:sticky lg:top-0"
                     />
                 </div>
             </ContainerPrimary>

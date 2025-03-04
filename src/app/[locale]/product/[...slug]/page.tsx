@@ -2,9 +2,8 @@ import ProductPage from '@/components/product/pages/desktop'
 import ProductPageMobile from '@/components/product/pages/mobile'
 import type { ProductResult } from '@/components/product/type'
 import { Response } from '@/queries/types'
-import NotFoundPage from '../../not-found'
-import { useTranslations, } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
+import NotFoundPage from '../../not-found'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -15,7 +14,7 @@ export async function generateStaticParams() {
     return res?.result?.flatMap(
         (product: { slug: string; productId: string }) =>
             locales.map((locale) => ({
-                slug: [product.slug, product.productId],
+                slug: [product.productId, product.slug],
                 locale,
             }))
     )
@@ -48,7 +47,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string[]; locale: string }
 }) {
-    const t=await getTranslations()
+    const t = await getTranslations()
     const product = await getProductData({
         slug: params.slug,
         locale: params?.locale,

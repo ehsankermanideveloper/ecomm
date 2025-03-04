@@ -1,3 +1,4 @@
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import React from 'react'
 
 
@@ -19,7 +20,7 @@ export default function page() {
         () => import('@/components/dashboard/reviews')
     )
     return (
-        <React.Suspense fallback={<div>Loading...</div>}>
+        <React.Suspense fallback={<SkeletonProductList/>}>
             <ReviewPage />
         </React.Suspense>
     )
