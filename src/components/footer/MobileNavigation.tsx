@@ -8,10 +8,12 @@ import { useAppSelector } from '@/redux/store'
 import { Home, ProfileCircle, SearchStatus } from 'iconsax-react'
 import { useState, type FC } from 'react'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
+import { useTranslations } from 'next-intl'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
+    const t=useTranslations()
     const pathname = usePathname()
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
@@ -26,7 +28,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     className="h-6 w-6"
                 />
             ),
-            title: 'Account',
+            title: t('account'),
             url: user ? '/dashboard' : '/auth',
         },
         {
@@ -39,7 +41,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     }
                 />
             ),
-            title: 'Favorites',
+            title: t('favorites'),
             url: '/dashboard/myList',
         },
         {
@@ -52,7 +54,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     )}
                 />
             ),
-            title: 'Cart',
+            title: t('cart'),
             url: '/cart',
         },
         {
@@ -63,12 +65,12 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     }
                 />
             ),
-            title: 'Category',
+            title: t('category'),
             url: '/category-mobile',
         },
         {
             icon: <Home variant={pathname === '/' ? 'Bold' : 'Outline'} />,
-            title: 'Home',
+            title: t('home'),
             url: '/',
         },
     ]

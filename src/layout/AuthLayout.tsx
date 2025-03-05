@@ -1,6 +1,7 @@
 'use client'
 
 import { AuthModal } from '@/components/auth/AuthModal'
+import CustomModal from '@/components/modals/CustomModal'
 import Modal2 from '@/components/modals/modal2'
 import useLoading from '@/hooks/useLoading'
 import useUserData from '@/queries/user/useUserData'
@@ -25,7 +26,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     return (
         <>
             {status !== 'succeeded' && (
-                <Modal2
+                <CustomModal
                     open
                     trigger={
                         <button ref={btnRef} className="hidden">

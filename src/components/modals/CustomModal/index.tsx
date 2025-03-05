@@ -113,12 +113,11 @@ export default function CustomModal({
 
     if (open)
         return (
-            <div className="fixed bottom-4 left-0 right-0 top-0 z-[55]  w-full overflow-x-auto p-4 pb-10 bg-white">
-                <div className='flex flex-row justify-end '>
-
-                <Button variant="ghost" onClick={() => setOpen(false)}>
-                    <Add className="rotate-45" />
-                </Button>
+            <div className="fixed bottom-4 left-0 right-0 top-0 z-[55] w-full overflow-x-auto bg-white p-4 pb-10">
+                <div className="flex flex-row justify-end">
+                    <Button variant="ghost" onClick={handleClose}>
+                        <Add className="rotate-45" />
+                    </Button>
                 </div>
                 {isAuth && user === null ? (
                     <AuthModal />
