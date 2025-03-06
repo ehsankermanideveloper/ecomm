@@ -122,8 +122,8 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         }
                     />
                     <Field
-                        name={`${t('vat')}(${vatPercent?.fixed?.value}%)`}
-                        value={<ShowPrice data-testid="vat" price={vat} />}
+                        name={!!vatPercent?.fixed?.value?`${t('vat')}(${vatPercent?.fixed?.value}%)`:`${t('vat')}`}
+                        value={!!vatPercent?.fixed?.value?<ShowPrice data-testid="vat" price={vat} />:t('free')}
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
