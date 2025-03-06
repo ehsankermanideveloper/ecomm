@@ -62,7 +62,7 @@ export function AuthModal() {
     return (
         <div className="flex h-full w-full flex-col justify-between bg-white p-5">
             <div className="">
-                <LogoWithText />
+                <LogoWithText className='w-32 ' />
             </div>
 
             <div className="h-fit">

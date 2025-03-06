@@ -8,6 +8,9 @@ import { useState, type FC } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
+import CustomModal from '@/components/modals/CustomModal'
+import { Button } from '@/components/ui/button'
+import { AuthModal } from '@/components/auth/AuthModal'
 
 interface MobileMenuProps {}
 
@@ -15,7 +18,7 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     const user = useSelector(selectAuth, shallowEqual)
     const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
-    const userTranslate = useTranslations()
+    const t = useTranslations()
 
     const toggleMenu = () => {
         setIsOpen(!isOpen)
@@ -25,15 +28,24 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
         return (
             <>
                 <MenuList open={isOpen} onClose={toggleMenu} />
-                <span className="flex flex-row justify-start gap-1">
-                    <span className="max-w-[8ch] truncate">
+                    <span className="max-w-[9ch] truncate">
                         {userData ? (
                             userData?.firstName || ''
                         ) : (
-                            <Link href={'/auth'}>{userTranslate('sign-in')}</Link>
+                            <CustomModal
+                                trigger={
+                                    <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-grayscale-9500">
+                                        <ProfileCircle size="1.5rem" />
+                                        <span className="underline underline-offset-4">
+                                            {t('sign-in')}
+                                        </span>
+                                    </Button>
+                                }
+                                component={() => <AuthModal />}
+                                modalName=""
+                                className="h-[80vh] max-w-md p-0"
+                            />
                         )}
-                    </span>
-                    <ProfileCircle className="h-6 w-6 text-gray-950" />
                 </span>
             </>
         )

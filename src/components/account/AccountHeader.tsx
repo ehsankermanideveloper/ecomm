@@ -14,7 +14,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { AuthModal } from '../auth/AuthModal'
-import Modal2 from '../modals/modal2'
+import CustomModal from '../modals/CustomModal'
 import PopoverCustom from '../popover'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
@@ -172,7 +172,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             </PopoverContent>
         </PopoverCustom>
     ) : (
-        <Modal2
+        <CustomModal
             trigger={
                 <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
                     <ProfileCircle size="1.5rem" />

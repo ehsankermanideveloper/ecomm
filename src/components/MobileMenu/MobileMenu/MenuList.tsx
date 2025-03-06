@@ -1,13 +1,16 @@
 'use client'
+import { AuthModal } from '@/components/auth/AuthModal'
 import useFooterData from '@/components/footer/useFooterData'
+import CustomModal from '@/components/modals/CustomModal'
 import SelectLanguage from '@/components/selectLanguage'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 
 import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
-import { Add } from 'iconsax-react'
+import { Add, ProfileCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
@@ -59,13 +62,17 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                             <span className="text-xl text-gray-950">
                                 {t('welcome')}
                             </span>
-                            <Link
-                                onClick={onClose}
-                                href={'/auth'}
-                                className="text-primary-600 underline"
-                            >
-                                {t('sign')}
-                            </Link>
+
+                            <CustomModal
+                                trigger={
+                                    <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
+                                        {t('sign')}
+                                    </Button>
+                                }
+                                component={() => <AuthModal />}
+                                modalName=""
+                                className="h-[80vh] max-w-md p-0"
+                            />
                         </>
                     )}
                 </div>
