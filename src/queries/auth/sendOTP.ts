@@ -1,8 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
 import { Response } from '../types'
 import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import { FormType } from '@/components/auth'
 import { toast } from 'react-toastify'
+import { FormType } from '@/components/auth/AuthModal'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 

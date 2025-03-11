@@ -6,12 +6,12 @@ import { jwtDecode } from 'jwt-decode'
 import { useRouter } from 'next/navigation'
 import { FC, useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { FormType } from '.'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { toast } from 'react-toastify'
+import { FormType } from './AuthModal'
 
 interface ChangePasswordFormProps {}
 

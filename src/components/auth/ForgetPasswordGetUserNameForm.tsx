@@ -5,10 +5,10 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import { FormType } from './AuthModal'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string

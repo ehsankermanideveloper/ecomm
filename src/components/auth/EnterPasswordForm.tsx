@@ -10,13 +10,14 @@ import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import { FormType } from '.'
+
 import Captcha from '../captcha'
 import { InputPassword } from '../form/InputPassword'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import useLoading from '@/hooks/useLoading'
+import { FormType } from './AuthModal'
 
 interface EnterPasswordFormProps {
     redirect?: boolean

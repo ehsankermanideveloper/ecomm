@@ -6,10 +6,12 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import Image from 'next/image'
+import mainAuth from '../../../public/images/auth/mainAuth.svg'
+import { FormType } from './AuthModal'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -17,6 +19,7 @@ interface GetNumberOrEmailFormProps {
 
 interface IFormInput {
     emailOrPhoneNumber: string
+    
 }
 
 const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
@@ -24,6 +27,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     const translateAuth = useTranslations()
 
     const {
+        watch,
         register,
         getValues,
         setError,
@@ -40,6 +44,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         isPending: sendingCode,
         mutate: sendCode,
     } = useSendOTP()
+    
 
     const { isPending, mutate } = useMutation({
         mutationFn: checkUser,
@@ -51,6 +56,9 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 })
                 return
             }
+            if(!result?.available){
+                setError('emailOrPhoneNumber',{type:'manual',message:t('user-not-found')})
+                return}
             setParamsFn({
                 type: result?.available
                     ? TypeOfAction.SIGNIN
@@ -110,20 +118,29 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         <form
             onSubmit={handleSubmit(onSubmit)}
             className={cn(
-                'flex flex-col items-start justify-center gap-4',
+                'flex h-full flex-col items-start justify-around',
                 className
             )}
         >
-            <span className="text-3xl font-bold">{t('auth-title')}</span>
-            <span className="text-lg font-normal text-[#4B737E]">
-                {translateAuth('auth-description')}
+            <Image
+                src={mainAuth}
+                alt=""
+                width={150}
+                height={150}
+                className="m-auto"
+            />
+            <span className="mt-4 text-3xl font-bold">
+                {t('Let’s-Get-Started')}
             </span>
-            <div className="flex w-full flex-col">
+            <span className="mt-4 text-lg font-normal text-grayscale-700">
+                {t('Enter-your-email-or-phone-number-to-get-started')}
+            </span>
+            <div className="mt-8 flex w-full flex-col">
                 <InputWithActionButton
-                    defaultValue={emailOrPhoneNumber || ''}
-                    placeholder="test@gmail.com"
-                    label={translateAuth('label')}
+                    placeholder="Enter your mobile number or email address"
+                    label={'Mobile number or Email Address'}
                     className="direction-alternate-reverse"
+                    value={watch('emailOrPhoneNumber')}
                     autoFocus
                     style={{ direction: 'ltr' }}
                     {...register('emailOrPhoneNumber', {
@@ -139,10 +156,27 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 {t('sign-in')}
             </Button>
+
+            <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
+                <span className="">{t('Don’t-have-an-account?')}</span>
+                <Button
+                    onClick={() =>
+                        setParamsFn({
+                            formType: FormType.signup,
+                            type: TypeOfAction.SIGNUP,
+                        })
+                    }
+                    type="button"
+                    variant="ghost"
+                    className="p-1 font-bold text-primary-600 underline"
+                >
+                    {t('sign-up')}
+                </Button>
+            </span>
         </form>
     )
 }

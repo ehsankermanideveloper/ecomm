@@ -183,7 +183,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             }
             component={() => <AuthModal />}
             modalName=""
-            className="h-[80vh] max-w-md p-0"
+            className="h-[80vh] max-w-[400px] p-0"
         />
     )
 }

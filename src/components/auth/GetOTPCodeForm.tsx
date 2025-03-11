@@ -16,10 +16,10 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
-import { FormType } from '.'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { InputWithActionButton } from '../form/inputWithActionButton'
+import { FormType } from './AuthModal'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -29,6 +29,7 @@ interface IFormInput {
     emailOrPhoneNumber: string
     firstName: string
     lastName: string
+    birthDate: string
     code: string
     type: TypeOfAction
 }
@@ -49,7 +50,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const backUrl = param(ParamsEnum.backUrl)
     const router = useRouter()
     const codeTime = param(ParamsEnum.codeTime)
-    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
+    const firstName = param(ParamsEnum.firstName)
+    const lastName = param(ParamsEnum.lastName)
+    const birthDate = param(ParamsEnum.birthDate)
 
     const {
         handleSubmit,
@@ -112,12 +116,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        mutate({
-            ...data,
-            code: data.code,
-            emailOrPhoneNumber,
-            type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
-        })
+        if (emailOrPhoneNumber)
+            mutate({
+                ...data,
+                firstName: firstName ?? undefined,
+                birthDate: birthDate ?? undefined,
+                lastName: lastName ?? undefined,
+                code: data.code,
+                emailOrPhoneNumber: emailOrPhoneNumber ?? undefined,
+                type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
+            })
     }
 
     useEffect(() => {
@@ -223,30 +231,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <span className="text-red-500">{errors.code.message}</span>
                 )}
             </div>
-            {type === TypeOfAction.SIGNUP && (
-                <>
-                    <label className="text-sm font-medium text-[#3E5D66]">
-                        {translateAuth('otp-label')}
-                    </label>
-                    <InputWithActionButton
-                        placeholder={t('first-name')}
-                        label={t('first-name')}
-                        {...register('firstName', {
-                            required: t('first-name-required'),
-                        })}
-                        error={errors?.firstName?.message}
-                    />
 
-                    <InputWithActionButton
-                        {...register('lastName', {
-                            required: t('last-name-required'),
-                        })}
-                        placeholder={t('last-name')}
-                        label={t('last-name')}
-                        error={errors?.lastName?.message}
-                    />
-                </>
-            )}
             <Button
                 disabled={isPending}
                 type="submit"

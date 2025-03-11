@@ -11,6 +11,9 @@ export enum TypeOfAction {
 type Props = {
     emailOrPhoneNumber: string
     code: string
+    firstName?: string
+    lastName?: string
+    birthDate?: string
     type: TypeOfAction
 }
 

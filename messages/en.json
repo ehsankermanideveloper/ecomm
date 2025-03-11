@@ -365,5 +365,18 @@
     "product-gallery": "Product Gallery",
     "for-order-delivery-please-add-your-address": "For order delivery, please add your address.",
     "change-shipping-method": "Change Shipping Method",
-    "free": "Free"
+    "free": "Free",
+
+    "Let’s-Get-Started": "Let’s Get Started",
+    "Enter-your-email-or-phone-number-to-get-started": "Enter your email or phone number to get started.",
+    "Don’t-have-an-account?": "Don’t have an account?",
+    "sign-up": "Sign Up",
+    "fill-in-your-details-to-set-up-your-account": "Fill in your details to set up your account.",
+    "create-an-account": "Create an account",
+    "already-have-an-account?": "Already have an account? ",
+    "date-of-birth":"Date of Birth",
+    "select-date-of-birth":"Select Date of Birth",
+    "user-not-found":"user-not-found",
+    "user-exist":"user-exist"
+
 }

@@ -1,16 +1,14 @@
-import useQueryParams from '@/hooks/useQueryParams'
 import { useSendOTP } from '@/queries/auth'
-import { useMutation } from '@tanstack/react-query'
 import { Edit } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import { FormType } from '.'
 import Captcha from '../captcha'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import { FormType } from './AuthModal'
 
 interface CaptchaCodeProps {}
 
