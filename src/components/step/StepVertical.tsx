@@ -1,6 +1,6 @@
-import React, { Dispatch, ReactNode, SetStateAction, useCallback } from 'react'
-import StepIcon from './stepIcon'
 import { cn } from '@/lib/utils'
+import { ReactNode } from 'react'
+import StepIcon from './StepIcon'
 
 type StepVerticalProps = {
     title: string | ReactNode
@@ -9,6 +9,8 @@ type StepVerticalProps = {
     onChangeActive?: () => void
     finish?: boolean
     component?: ReactNode
+    className?: string
+    disable?: boolean
 }
 
 export default function StepVertical({
@@ -18,29 +20,38 @@ export default function StepVertical({
     onChangeActive,
     finish,
     component,
+    className,
+    disable,
 }: StepVerticalProps) {
     return (
         <div
             className={cn(
-                'relative min-h-24 border-s-2 py-1.5 ps-10',
-                finish ? 'border-primary-600' : 'border-grayscale-100'
+                'relative flex min-h-24 flex-col border-s-2 py-1.5 ps-10',
+                finish ? 'border-primary-600' : 'border-grayscale-100',
+                active ? 'gap-5' : '',
+                className
             )}
         >
             <button
                 type="button"
-                className="absolute start-0 top-0 -translate-x-1/2"
+                className="absolute start-0 top-0 -translate-x-1/2 rtl:translate-x-1/2"
                 onClick={onChangeActive}
+                disabled={!disable}
             >
                 <StepIcon active={active} finish={finish} />
             </button>
-            <p
-                className={
-                    (cn('text-lg font-semibold'),
-                    active ? 'text-primary-600' : 'text-grayscale-800')
-                }
-            >
-                {title}
-            </p>
+            <div>
+                <div
+                    className={
+                        (cn('text-lg font-semibold'),
+                        active
+                            ? 'font-bold text-primary-600'
+                            : 'text-grayscale-800')
+                    }
+                >
+                    {title}
+                </div>
+            </div>
 
             {active ? (
                 component

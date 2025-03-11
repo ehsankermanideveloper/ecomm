@@ -67,8 +67,10 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 
     const handleBtn = () => {
         if (!submit) {
-            // @ts-expect-error
-            router?.push(url)
+            router?.push({
+                pathname: '/cart',
+                query: { step: url },
+            })
         }
     }
     const commonButtonClasses =
@@ -95,7 +97,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <>
             <div
                 className={cn(
-                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 shadow-sm lg:max-w-[26.875rem] lg:rounded-3xl lg:bg-white',
+                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
                     className
                 )}
             >
@@ -122,8 +124,18 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         }
                     />
                     <Field
-                        name={!!vatPercent?.fixed?.value?`${t('vat')}(${vatPercent?.fixed?.value}%)`:`${t('vat')}`}
-                        value={!!vatPercent?.fixed?.value?<ShowPrice data-testid="vat" price={vat} />:t('free')}
+                        name={
+                            !!vatPercent?.fixed?.value
+                                ? `${t('vat')}(${vatPercent?.fixed?.value}%)`
+                                : `${t('vat')}`
+                        }
+                        value={
+                            !!vatPercent?.fixed?.value ? (
+                                <ShowPrice data-testid="vat" price={vat} />
+                            ) : (
+                                t('free')
+                            )
+                        }
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
@@ -147,7 +159,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className="m-0 flex-col items-start justify-start"
                     value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}
                 />
-                <ActionButton className="" />
+                <ActionButton />
             </div>
         </>
     )
