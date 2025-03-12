@@ -20,6 +20,7 @@ import { FormType } from '.'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { InputWithActionButton } from '../form/inputWithActionButton'
+import CountdownTimer from '../downTimer'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -167,7 +168,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             className="flex flex-col items-start justify-center gap-4"
         >
             <span className="text-3xl font-bold">
-                {translateAuth('verify-title')}
+                {translateAuth('verify-mobile-number')}
             </span>
             <span className="text-lg font-normal text-[#4B737E]">
                 {translateAuth.rich('verify-description', {
@@ -177,6 +178,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     user: emailOrPhoneNumber,
                 })}
             </span>
+            
+            <CountdownTimer seconds={120} className='mx-auto'/>
             <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
                 onClick={() => {
@@ -262,6 +265,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             >
                 {t('sign-password')}
             </span>
+
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
                     Didn’t get the code?
