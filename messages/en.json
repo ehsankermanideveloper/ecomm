@@ -67,8 +67,6 @@
     "auth-time-left": "time-left: {minutes}:{seconds} minutes",
     "password-change-description": " Enter your mobile number or email to change the password",
     "captcha-title": "Enter captcha code",
-    "verify-title": "Enter verification code",
-    "verify-description": "Please enter the 6-digit verification code we sent to <bold>{user}</bold>",
     "otp-label": "Type your 6 digit security code",
     "otp-time": "Remaining time: <bold>{time}</bold>",
     "otp-resend": "Didn’t get the code? <button>Resend</button>",
@@ -377,6 +375,8 @@
     "date-of-birth":"Date of Birth",
     "select-date-of-birth":"Select Date of Birth",
     "user-not-found":"user-not-found",
-    "user-exist":"user-exist"
+    "user-exist":"user-exist",
+    "verify-mobile-number":"Verify Mobile Number",
+    "verify-description":"We have sent you a One Time Password (OTP) to {userName} Enter the 6-digital code from your mobile to verify and complete your account setup."
 
 }
