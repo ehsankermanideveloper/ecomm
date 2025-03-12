@@ -47,7 +47,7 @@ export default async function LocaleLayout({
     return (
         <NextIntlClientProvider messages={messages}>
             <MainLayout>
-                <SpinnerMainPage />
+                {/* <SpinnerMainPage /> */}
                 {children}
                 {/* <Script
                                 id="goftino-widget"

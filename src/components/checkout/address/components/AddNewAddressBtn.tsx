@@ -13,17 +13,19 @@ interface AddNewAddressBtnProps {
     addToCart?: boolean
     className?: string
     triggerComponent?: ReactNode
+    onClose?: () => void
 }
 
 const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     addToCart,
     className,
     triggerComponent,
+    onClose,
 }) => {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     return (
-        <CustomModal
+        <Modal2
             trigger={
                 triggerComponent ?? (
                     <Button
@@ -38,12 +40,8 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                 )
             }
             modalName={''}
-            component={(props) => (
-                <NewAddress
-                    handleClose={props.handleClose}
-                    addToCart={addToCart}
-                />
-            )}
+            onClose={onClose}
+            component={<NewAddress addToCart={addToCart} />}
             className="top-0 max-w-2xl lg:top-[50%]"
         />
     )

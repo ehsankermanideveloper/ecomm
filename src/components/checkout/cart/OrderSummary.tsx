@@ -11,9 +11,10 @@ import { useSelector } from 'react-redux'
 
 interface OrderSummaryProps {
     className?: string
-    url: string
+    url?: string
     submit?: boolean
     disabledButton?: boolean
+    onClickHandle?: () => void
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -21,6 +22,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     url,
     submit = false,
     disabledButton = false,
+    onClickHandle,
 }) => {
     const router = useRouter()
     const t = useTranslations()
@@ -42,9 +44,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         name: string
         value: string | number | ReactNode
     }) => (
-        <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]">
+        <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-grayscale-700">
             {name}
-            <span className="font-medium text-[#000]">{value}</span>
+            <span className="font-semibold text-grayscale-950">{value}</span>
         </span>
     )
     const Total = ({
@@ -56,23 +58,25 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     }) => (
         <span
             className={cn(
-                'mt-10 flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]',
+                'mt-10 flex w-full flex-row items-center justify-between text-lg font-normal text-success-600',
                 className
             )}
         >
             {t('total')}
-            <span className="text-xl font-bold text-[#000]">{value}</span>
+            <span className="text-xl font-semibold text-success-600">
+                {value}
+            </span>
         </span>
     )
 
-    const handleBtn = () => {
-        if (!submit) {
-            router?.push({
-                pathname: '/cart',
-                query: { step: url },
-            })
-        }
-    }
+    // const handleBtn = () => {
+    //     if (!submit) {
+    //         router?.push({
+    //             pathname: '/cart',
+    //             query: { ...step },
+    //         })
+    //     }
+    // }
     const commonButtonClasses =
         'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg'
 
@@ -80,9 +84,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <Button
             type="submit"
             name="checkout"
-            disabled={disabledButton || cart?.cartItems?.length === 0}
+            disabled={disabledButton}
             className={cn(commonButtonClasses, className)}
-            onClick={handleBtn}
+            onClick={onClickHandle}
         >
             {translateCheckout.rich('continue-checkout', {
                 span: (chunks) => (
@@ -101,7 +105,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className
                 )}
             >
-                <span className="text-2xl font-bold text-[#212121]">
+                <span className="text-2xl font-bold text-grayscale-950">
                     {t('order-summary')}
                 </span>
                 <section className="flex w-full flex-col items-center justify-start gap-4">

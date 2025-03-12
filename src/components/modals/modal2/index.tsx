@@ -76,7 +76,7 @@ export default function Modal2({
 
         if (e === false) handleClose()
 
-        if (!!open) router.push(pathname)
+        if (!!open) router.push((pathname + window.location.search) as any)
     }
 
     React.useEffect(() => {

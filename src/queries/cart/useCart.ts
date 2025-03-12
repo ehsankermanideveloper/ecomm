@@ -123,7 +123,7 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
 export type GetDeliveryDate = {
     success: boolean
     result: {
-        available:boolean
+        available: boolean
         timeStart: number
         timeEnd: number
         date: string
@@ -189,7 +189,9 @@ type PlaceOrderResponseOffline = {
     success: boolean
     orderId: string
     data: {
-        message: string
+        message?: string
+        clientSecret?: string
+        orderId?: string
     }
     type: TypeOfPlaceOrder.ON_DELIVERY | TypeOfPlaceOrder.BANK_TRANSFER
     orderCode: string
@@ -267,7 +269,7 @@ export const useCartActions = () => {
             await getData()
             if (!res?.success) toast.error(res.snackbar?.message)
         },
-        onError: async (error:Response<any>) => {
+        onError: async (error: Response<any>) => {
             await getData()
             toast.error(error?.snackbar?.message)
         },
