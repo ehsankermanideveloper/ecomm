@@ -1,5 +1,6 @@
 'use client'
 import { AuthModal } from '@/components/auth/AuthModal'
+import useParams from '@/components/auth/hooks/useParams'
 import useFooterData from '@/components/footer/useFooterData'
 import CustomModal from '@/components/modals/CustomModal'
 import SelectLanguage from '@/components/selectLanguage'
@@ -22,6 +23,7 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
+    const { clearParams } = useParams()
     const data = useSelector(selectAuth, shallowEqual)
     const userData = data?.user?.user
 
@@ -70,6 +72,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                     </Button>
                                 }
                                 component={() => <AuthModal />}
+                                onClose={clearParams}
                                 modalName=""
                                 className="h-[80vh] max-w-md p-0"
                             />

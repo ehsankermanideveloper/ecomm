@@ -7,14 +7,16 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 
 import { DateType } from '@/_types/date'
-import { useAddresses } from '@/queries/addresses/addresses'
+import { CountryType, useAddresses } from '@/queries/addresses/addresses'
 import { DatePickerInput } from '../form/datePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { FormType } from './AuthModal'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { checkUser, TypeOfAction } from '@/queries/auth'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { Response } from '@/queries/types'
 
 interface SignUpProps {
     className?: string
@@ -29,7 +31,13 @@ interface IFormInput {
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
-    const { countries } = useAddresses()
+    const { data: countries } = useQuery({
+        queryKey: ['countries'],
+        queryFn: async (): Promise<Response<CountryType[]>> => {
+            const response = await fetchWithAuth('/locations/countries')
+            return await response.json()
+        },
+    })
 
     const {
         watch,
@@ -42,8 +50,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     } = useForm<IFormInput>()
 
     const { setParamsFn } = useParams()
-
-    console.log({ countries })
 
     const {
         data: sendCodeResult,
@@ -61,8 +67,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 })
                 return
             }
-            if (result?.available) {
-                console.log('hello')
+            if (result?.available === true) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
                     message: t('user-exist'),
@@ -70,11 +75,18 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 return
             }
 
-            if (result?.needCaptcha===true) {
+            if (result?.needCaptcha === true) {
                 setParamsFn({
                     ...result,
+                    lastName: getValues('lastName'),
+                    firstName: getValues('firstName'),
+                    birthDate: format(
+                        parse(getValues('birthDate'), 'y/m/d', new Date()),
+                        'yyyy-mm-dd'
+                    ),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                     formType: FormType.captchaCode,
+                    type:TypeOfAction.SIGNUP
                 })
                 return
             } else {
@@ -83,8 +95,15 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 })
                 setParamsFn({
                     ...result,
+                    type:TypeOfAction.SIGNUP,
+                    lastName: getValues('lastName'),
+                    firstName: getValues('firstName'),
+                    birthDate: format(
+                        parse(getValues('birthDate'), 'y/m/d', new Date()),
+                        'yyyy-mm-dd'
+                    ),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.captchaCode,
+                    formType: FormType.getVerificationCode,
                 })
                 return
             }
@@ -92,22 +111,11 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        setParamsFn({
-            emailOrPhoneNumber: data.emailOrPhoneNumber,
-            lastName: data.lastName,
-            firstName: data.firstName,
-            birthDate: format(
-                parse(data?.birthDate, 'y/m/d', new Date()),
-                'yyyy-mm-dd'
-            ),
-        })
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
-    useEffect(() => {}, [sendCodeResult])
 
     return (
         <form
-            onSubmit={handleSubmit(onSubmit)}
             className={cn(
                 'flex h-full flex-col items-start justify-around gap-4',
                 className
@@ -157,6 +165,12 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         value: true,
                     },
                 })}
+                onChangeValue={(e) =>
+                    setValue(
+                        'emailOrPhoneNumber',
+                        `${e.country?.phonePrefix}${e.number}`
+                    )
+                }
                 error={errors?.emailOrPhoneNumber?.message}
             />
 
@@ -179,11 +193,19 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         month: new Date().getMonth() + 1,
                         day: new Date().getDate(),
                     }}
+                    {...register('birthDate', {
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
+                    error={errors?.birthDate?.message}
                 />
             </div>
 
             <Button
-                type="submit"
+                onClick={handleSubmit(onSubmit)}
+                type="button"
                 className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 {t('sign-up')}

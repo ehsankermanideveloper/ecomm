@@ -1,0 +1,173 @@
+import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { InputWithActionButton } from '../form/inputWithActionButton'
+import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
+
+import { TypeOfAction } from '@/queries/auth'
+import { signupAPI } from '@/queries/auth/SignUp'
+import { login } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
+import { useMutation } from '@tanstack/react-query'
+import { DatePickerInput } from '../form/datePicker'
+import { format, parse } from 'date-fns'
+import { useTokenRedirect } from './components/useTokenredirect'
+import { emailRegex } from '@/lib/regex'
+
+interface SignupWithEmailFieldProps {
+    className?: string
+}
+interface IFormInput {
+    email: string
+    firstName: string
+    lastName: string
+    birthDate: string
+    type: TypeOfAction
+}
+
+const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
+    const t = useTranslations()
+    const dispatch = useAppDispatch()
+    const { param, clearParams } = useParams()
+    const token = param(ParamsEnum.token)
+
+    const {
+        watch,
+        setValue,
+        register,
+        getValues,
+        setError,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    useTokenRedirect(token)
+
+    const { data, mutate, isPending } = useMutation({
+        mutationFn: signupAPI,
+        onSuccess: (data) => {
+            if (data.result?.accessToken && data.result?.refreshToken)
+                dispatch(login(data?.result))
+        },
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        if (token) mutate({ ...data, token })
+    }
+
+    const validateInput = (value: string) => {
+        if (emailRegex.test(value)) return true
+        return t('message-email-valid')
+    }
+
+    return (
+        <form
+            className={cn(
+                'flex h-full flex-col items-start justify-around gap-4',
+                className
+            )}
+        >
+            <span className="mt-4 text-3xl font-bold">
+                {t('create-an-account')}
+            </span>
+            <span className="mt-4 text-lg font-normal text-grayscale-700">
+                {t('fill-in-your-details-to-set-up-your-account')}
+            </span>
+            <InputWithActionButton
+                defaultValue={''}
+                placeholder={t('first-name')}
+                label={t('first-name')}
+                className="direction-alternate-reverse"
+                autoFocus
+                {...register('firstName', {
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                })}
+                error={errors?.firstName?.message}
+            />
+            <InputWithActionButton
+                defaultValue={''}
+                placeholder={t('last-name')}
+                label={t('last-name')}
+                className="direction-alternate-reverse"
+                autoFocus
+                {...register('lastName', {
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                })}
+                error={errors?.lastName?.message}
+            />
+            <InputWithActionButton
+                label="EmailAddress (Optional"
+                style={{ direction: 'ltr' }}
+                {...register('email', { validate: validateInput })}
+                error={errors?.email?.message}
+            />
+
+            <div className="m-auto flex w-full flex-row items-center justify-center">
+                <DatePickerInput
+                    onSelectDate={(date) =>
+                        setValue(
+                            'birthDate',
+                            format(
+                                parse(
+                                    `${date.year}/${date.month}/${date.day}`,
+                                    'y/m/d',
+                                    new Date()
+                                ),
+                                'yyyy-mm-dd'
+                            )
+                        )
+                    }
+                    calendarPopperPosition="top"
+                    placeholder={t('date-of-birth')}
+                    label={t('select-date-of-birth')}
+                    calendarTodayClassName="calendarToday"
+                    calendarSelectedDayClassName="calendarSelectedDay"
+                    inputClassName="w-full "
+                    maximumDate={{
+                        year: new Date().getFullYear(),
+                        month: new Date().getMonth() + 1,
+                        day: new Date().getDate(),
+                    }}
+                    {...register('birthDate', {
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
+                    error={errors?.birthDate?.message}
+                />
+            </div>
+
+            <Button
+                onClick={handleSubmit(onSubmit)}
+                type="button"
+                className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+            >
+                {t('sign-up')}
+            </Button>
+
+            {/* <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
+                <span className="">{t('already-have-an-account?')}</span>
+                <Button
+                    onClick={() =>
+                        setParamsFn({ formType: FormType.getUserName })
+                    }
+                    type="button"
+                    variant="ghost"
+                    className="p-1 font-bold text-primary-600 underline"
+                >
+                    {t('sign-in')}
+                </Button>
+            </span> */}
+        </form>
+    )
+}
+export default SignupWithEmailField

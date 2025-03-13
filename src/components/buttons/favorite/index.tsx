@@ -15,6 +15,7 @@ import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
 import useFavorites from '@/queries/wishlists/useFavorites'
+import useParams from '@/components/auth/hooks/useParams'
 
 export default function ButtonFavorite({
     place,
@@ -26,6 +27,7 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const userData = useSelector(selectAuth, shallowEqual)
+    const {clearParams}=useParams()
     const user = userData?.user
     const authStatus = userData?.status
 
@@ -159,7 +161,7 @@ export default function ButtonFavorite({
             component={() => <AuthModal />}
             modalName=""
             className="h-[80vh] max-w-md p-0"
-            onClose={() => {}}
+            onClose={clearParams}
         />
     )
 }

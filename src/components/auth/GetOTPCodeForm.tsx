@@ -1,14 +1,8 @@
 'use client'
-import {
-    ForgetResponseData,
-    LoginResponseData,
-    TypeOfAction,
-    verifyOTP,
-} from '@/queries/auth'
+import { AuthUserNameInputType, TypeOfAction, verifyOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { Edit } from 'iconsax-react'
 
 import useLoading from '@/hooks/useLoading'
 import { usePathname, useRouter } from '@/navigation'
@@ -19,6 +13,8 @@ import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
+import Description from './components/Description'
+import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface GetVerificationCodeFormProps {
@@ -46,14 +42,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const dispatch = useAppDispatch()
 
     const { param, setParamsFn, clearParams } = useParams()
-    const type = param(ParamsEnum.type)
+    const type =
+        (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const backUrl = param(ParamsEnum.backUrl)
     const router = useRouter()
     const codeTime = param(ParamsEnum.codeTime)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
-    const firstName = param(ParamsEnum.firstName)
-    const lastName = param(ParamsEnum.lastName)
-    const birthDate = param(ParamsEnum.birthDate)
+    const birthDate = param(ParamsEnum.birthDate) ?? undefined
+    const firstName = param(ParamsEnum.firstName) ?? undefined
+    const lastName = param(ParamsEnum.lastName) ?? undefined
 
     const {
         handleSubmit,
@@ -68,34 +65,61 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { mutate, isError, isSuccess, data, error, isPending } = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, result, snackbar }) => {
-            if (!success) {
+            if (success === false) {
                 setError('code', {
                     type: 'manual',
                     message: snackbar?.message,
                 })
                 return
             }
-            if (result?.token && type === TypeOfAction.SIGNUP) {
-                dispatch(
-                    login(result.token as LoginResponseData['token'])
-                ).then(async () => {
+            if (result?.token?.available === true) {
+                dispatch(login(result.token)).then(async () => {
                     setParamsFn({ formType: FormType.welcome })
+                    clearParams()
+                    if (redirect) {
+                        // @ts-expect-error
+                        router.push(`/${backUrl ?? '/'}`)
+                    } else {
+                        router.replace(pathname)
+                    }
                 })
-            } else if (result?.token && type === TypeOfAction.SIGNIN) {
-                dispatch(
-                    login(result.token as LoginResponseData['token'])
-                ).then(async () => {
-                    setParamsFn({ formType: FormType.welcome })
+            } else if (
+                result?.token?.available === false &&
+                result?.inputType === AuthUserNameInputType.PHONE &&
+                result?.type === TypeOfAction.SIGNUP_V2
+            ) {
+                setParamsFn({
+                    formType: FormType.signupWithEmailField,
+                    token: result?.token.accessToken,
                 })
+            } else if (
+                result?.token?.available === false &&
+                result?.inputType === AuthUserNameInputType.EMAIL &&
+                result?.type === TypeOfAction.SIGNUP_V2
+            ) {
+                setParamsFn({
+                    formType: FormType.signupWithMobileField,
+                    token: result?.token.accessToken,
+                })
+            } else if (
+                result?.token &&
+                result.type === TypeOfAction.SIGNUP &&
+                result?.inputType === AuthUserNameInputType.PHONE
+            ) {
+                dispatch(login(result.token)).then(() =>
+                    setParamsFn({
+                        formType: FormType.AddEmailAddress,
+                    })
+                )
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
-                clearParams()
-                if (redirect) {
-                    // @ts-expect-error
-                    router.push(`/${backUrl ?? '/'}`)
-                } else {
-                    router.replace(pathname)
-                }
             }
+        },
+        onError: (err: any) => {
+
+            setError('code', {
+                type: 'manual',
+                message: err.message,
+            })
         },
     })
 
@@ -116,52 +140,17 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        console.log({data})
         if (emailOrPhoneNumber)
             mutate({
-                ...data,
-                firstName: firstName ?? undefined,
-                birthDate: birthDate ?? undefined,
-                lastName: lastName ?? undefined,
                 code: data.code,
-                emailOrPhoneNumber: emailOrPhoneNumber ?? undefined,
-                type: (type as TypeOfAction) || TypeOfAction.SIGNIN,
+                emailOrPhoneNumber: emailOrPhoneNumber,
+                type,
+                birthDate,
+                lastName,
+                firstName,
             })
     }
-
-    useEffect(() => {
-        if (isSuccess && data?.result?.token && type === TypeOfAction.SIGNUP)
-            dispatch(
-                login(data?.result?.token as LoginResponseData['token'])
-            ).then(async () => {
-                setParamsFn({ formType: FormType.welcome })
-            })
-        else if (
-            isSuccess &&
-            data?.result?.token &&
-            type === TypeOfAction.SIGNIN
-        )
-            dispatch(
-                login(data?.result?.token as LoginResponseData['token'])
-            ).then(async () => {
-                if (redirect)
-                    // @ts-expect-error
-                    router.push(`/${backUrl ?? '/'}`)
-            })
-        else if (
-            isSuccess &&
-            data?.result?.token &&
-            type === TypeOfAction.FORGOTPASSWORD
-        ) {
-            setParamsFn({
-                formType: FormType.changePassword,
-                token: data.result.token as ForgetResponseData['token'],
-            })
-        } else if (isError && error.message) {
-            setError('code', { message: error.message, type: 'manual' })
-        }
-
-        setLoading(isPending)
-    }, [isSuccess, isError, data, isPending])
 
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
@@ -169,25 +158,26 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
     }
 
+    console.log()
+
     return (
-        <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4"
-        >
-            <span className="text-3xl font-bold">
-                {translateAuth('verify-mobile-number')}
-            </span>
-            <span className="text-lg font-normal text-[#4B737E]">
-                {translateAuth.rich('verify-description', {
-                    bold: (chunks) => (
-                        <strong className="text-black">{chunks}</strong>
-                    ),
-                    user: emailOrPhoneNumber,
-                })}
-            </span>
-            
-            <CountdownTimer seconds={120} className='mx-auto'/>
-            <span
+        <form className="flex flex-col items-start justify-center gap-4">
+            <TitlePage title={translateAuth('verify-mobile-number')} />
+
+            <Description
+                description={
+                    <>
+                        We have sent you a One Time Password (OTP) to{' '}
+                        <span className="text-primary-600 underline">
+                            {emailOrPhoneNumber}
+                        </span>
+                        . Enter the 6-digit code below to verify and complete
+                        your account setup.
+                    </>
+                }
+            />
+
+            {/* <span
                 className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
                 onClick={() => {
                     setParamsFn({ formType: FormType.getUserName })
@@ -195,13 +185,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             >
                 <Edit size="1.5rem" variant="Outline" />
                 {t('change-email-phone')}
-            </span>
+            </span> */}
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
                         value={watch('code')}
-                        onChange={(code) => setValue('code', code)}
+                        onChange={(code) =>{
+                            clearErrors('code')
+                            setValue('code', code)}}
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
@@ -234,21 +226,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 )}
             </div>
 
-            <Button
-                disabled={isPending}
-                type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
-            >
-                {t('verify')}
-            </Button>
-            <span
-                className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParamsFn({ formType: FormType.enterPassword })
-                }
-            >
-                {t('sign-password')}
-            </span>
+            <CountdownTimer seconds={120} className="mx-auto" />
 
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
@@ -274,6 +252,24 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     })}
                 </span>
             )}
+
+            <Button
+                onClick={handleSubmit(onSubmit)}
+                loading={isPending}
+                disabled={isPending}
+                type="button"
+                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+            >
+                {t('verify')}
+            </Button>
+            {/* <span
+                className="mx-auto cursor-pointer text-[#3570DB]"
+                onClick={() =>
+                    setParamsFn({ formType: FormType.enterPassword })
+                }
+            >
+                {t('sign-password')}
+            </span> */}
         </form>
     )
 }

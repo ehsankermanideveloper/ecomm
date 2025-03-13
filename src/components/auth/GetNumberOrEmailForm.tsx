@@ -1,17 +1,16 @@
 'use client'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { checkUser, TypeOfAction, useSendOTP } from '@/queries/auth'
-import { useMutation } from '@tanstack/react-query'
+import { TypeOfAction, useSendOTP } from '@/queries/auth'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import Image from 'next/image'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import mainAuth from '../../../public/images/auth/mainAuth.svg'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
-import useParams, { ParamsEnum } from './hooks/useParams'
-import Image from 'next/image'
-import mainAuth from '../../../public/images/auth/mainAuth.svg'
 import { FormType } from './AuthModal'
+import useParams from './hooks/useParams'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -19,7 +18,6 @@ interface GetNumberOrEmailFormProps {
 
 interface IFormInput {
     emailOrPhoneNumber: string
-    
 }
 
 const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
@@ -35,77 +33,95 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { param, setParamsFn } = useParams()
-
-    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
+    const { setParamsFn } = useParams()
 
     const {
         data: sendCodeResult,
         isPending: sendingCode,
         mutate: sendCode,
     } = useSendOTP()
-    
 
-    const { isPending, mutate } = useMutation({
-        mutationFn: checkUser,
-        onSuccess: ({ result, success, snackbar }) => {
-            if (!success) {
-                setError('emailOrPhoneNumber', {
-                    type: 'manual',
-                    message: snackbar?.message,
-                })
-                return
-            }
-            if(!result?.available){
-                setError('emailOrPhoneNumber',{type:'manual',message:t('user-not-found')})
-                return}
-            setParamsFn({
-                type: result?.available
-                    ? TypeOfAction.SIGNIN
-                    : TypeOfAction.SIGNUP,
+    useEffect(() => {
+        if (!sendCodeResult?.success) {
+            setError('emailOrPhoneNumber', {
+                message: sendCodeResult?.snackbar?.message,
             })
-
-            if (result?.available && result.hasPassword) {
-                setParamsFn({
-                    ...result,
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.enterPassword,
-                })
-                return
-            }
-            if (result?.needCaptcha) {
-                setParamsFn({
-                    ...result,
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.captchaCode,
-                })
-                return
-            }
-
-            if (result?.available) {
-                setParamsFn({
-                    ...result,
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.getVerificationCode,
-                })
-                sendCode({
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                })
-                return
-            }
-
+        }
+        if (sendCodeResult?.success) {
             setParamsFn({
-                ...result,
-                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
             })
-            sendCode({ emailOrPhoneNumber: getValues('emailOrPhoneNumber') })
-            return
-        },
-    })
+        }
+    }, [sendCodeResult])
+
+    // const { isPending, mutate } = useMutation({
+    //     mutationFn: checkUser,
+    //     onSuccess: ({ result, success, snackbar }) => {
+    //         if (!success) {
+    //             setError('emailOrPhoneNumber', {
+    //                 type: 'manual',
+    //                 message: snackbar?.message,
+    //             })
+    //             return
+    //         }
+    //         if (!result?.available) {
+    //             setError('emailOrPhoneNumber', {
+    //                 type: 'manual',
+    //                 message: t('user-not-found'),
+    //             })
+    //             return
+    //         }
+    //         setParamsFn({
+    //             type: result?.available
+    //                 ? TypeOfAction.SIGNIN
+    //                 : TypeOfAction.SIGNUP,
+    //         })
+
+    //         if (result?.available && result.hasPassword) {
+    //             setParamsFn({
+    //                 ...result,
+    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+    //                 formType: FormType.enterPassword,
+    //             })
+    //             return
+    //         }
+    //         if (result?.needCaptcha) {
+    //             setParamsFn({
+    //                 ...result,
+    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+    //                 formType: FormType.captchaCode,
+    //             })
+    //             return
+    //         }
+
+    //         if (result?.available) {
+    //             setParamsFn({
+    //                 ...result,
+    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+    //                 formType: FormType.getVerificationCode,
+    //             })
+    //             sendCode({
+    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+    //             })
+    //             return
+    //         }
+
+    //         setParamsFn({
+    //             ...result,
+    //             emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+    //             formType: FormType.getVerificationCode,
+    //         })
+    //         sendCode({ emailOrPhoneNumber: getValues('emailOrPhoneNumber') })
+    //         return
+    //     },
+    // })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+        setParamsFn({
+            emailOrPhoneNumber: data.emailOrPhoneNumber,
+        })
+
+        sendCode({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
 
     const validateInput = (value: string) => {
@@ -154,8 +170,10 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 )}
             </div>
             <Button
-                disabled={isPending}
-                type="submit"
+                onClick={handleSubmit(onSubmit)}
+                loading={sendingCode}
+                disabled={sendingCode}
+                type="button"
                 className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 {t('sign-in')}

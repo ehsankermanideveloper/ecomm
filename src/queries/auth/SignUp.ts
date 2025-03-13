@@ -1,0 +1,27 @@
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
+
+export type SignupAPIProps = {
+    token: string
+    email?: string
+    phone?: string
+    firstName: string
+    lastName: string
+    birthDate: string
+}
+export type SignUpResponse = {
+    refreshToken: string
+    accessToken: string
+    available: boolean
+}
+
+export const signupAPI = async (
+    data: SignupAPIProps
+): Promise<Response<SignUpResponse>> => {
+    const res = await fetchWithAuth('/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    })
+    return res.json()
+}

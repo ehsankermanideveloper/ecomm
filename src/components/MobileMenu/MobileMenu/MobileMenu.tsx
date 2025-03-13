@@ -11,10 +11,12 @@ import MenuList from './MenuList'
 import CustomModal from '@/components/modals/CustomModal'
 import { Button } from '@/components/ui/button'
 import { AuthModal } from '@/components/auth/AuthModal'
+import useParams from '@/components/auth/hooks/useParams'
 
 interface MobileMenuProps {}
 
 const MobileMenu: FC<MobileMenuProps> = ({}) => {
+    const { clearParams } = useParams()
     const user = useSelector(selectAuth, shallowEqual)
     const userData = user?.user?.user
     const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -28,24 +30,25 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
         return (
             <>
                 <MenuList open={isOpen} onClose={toggleMenu} />
-                    <span className="max-w-[9ch] truncate">
-                        {userData ? (
-                            userData?.firstName || ''
-                        ) : (
-                            <CustomModal
-                                trigger={
-                                    <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-grayscale-9500">
-                                        <ProfileCircle size="1.5rem" />
-                                        <span className="underline underline-offset-4">
-                                            {t('sign-in')}
-                                        </span>
-                                    </Button>
-                                }
-                                component={() => <AuthModal />}
-                                modalName=""
-                                className="h-[80vh] max-w-md p-0"
-                            />
-                        )}
+                <span className="max-w-[9ch] truncate">
+                    {userData ? (
+                        userData?.firstName || ''
+                    ) : (
+                        <CustomModal
+                            trigger={
+                                <Button className="text-grayscale-9500 flex flex-row items-center gap-2 bg-transparent ps-0 font-medium">
+                                    <ProfileCircle size="1.5rem" />
+                                    <span className="underline underline-offset-4">
+                                        {t('sign-in')}
+                                    </span>
+                                </Button>
+                            }
+                            component={() => <AuthModal />}
+                            onClose={clearParams}
+                            modalName=""
+                            className="h-[80vh] max-w-md p-0"
+                        />
+                    )}
                 </span>
             </>
         )
