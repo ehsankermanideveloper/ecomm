@@ -14,6 +14,8 @@ import StepVertical from '@/components/step/StepVertical'
 import OrderSummary from './OrderSummary'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import { useSearchParams } from 'next/navigation'
+import { useAddresses } from '@/queries/addresses/addresses'
+import Image from '@/components/image'
 
 const CartPage = dynamic(() => import('./cartPage'))
 const SelectPayment = dynamic(
@@ -33,6 +35,8 @@ export default function Cart() {
     const searchParams = useSearchParams()
     const t = useTranslations()
     const { cart, partialAddInfo, getData } = useCartActions()
+
+    const { addresses } = useAddresses()
 
     const currentStep = (searchParams.get('step') as StepKey) || 'cart'
     const addressId = searchParams.get('addressId')
@@ -111,28 +115,69 @@ export default function Cart() {
                 stepKey: 'cart' as StepKey,
             },
             {
-                title: 'Shipping Address',
+                title: (
+                    <>
+                        Shipping Address{' '}
+                        {addresses?.result?.length && (
+                            <span className="font-medium">
+                                ({addresses?.result?.length} addresses)
+                            </span>
+                        )}
+                    </>
+                ),
                 subtitle: 'Select the address',
                 component: (
                     <div className="relative mb-5 flex max-h-96 w-full flex-col gap-5">
-                        <div className="absolute -top-9 end-0 z-50 -translate-y-1/2">
-                            <AddNewAddressBtn addToCart />
-                        </div>
-                        <div className="overflow-y-auto pe-5">
-                            <ChooseAnAddress
-                                onSelectAddress={(addressId) =>
-                                    router.push({
-                                        pathname: '/cart',
-                                        query: {
-                                            step: 'address',
-                                            addressId,
-                                            ...queries,
-                                        },
-                                    })
-                                }
-                                addressId={addressId as string}
-                            />
-                        </div>
+                        {addresses?.result?.length ? (
+                            <>
+                                <div className="absolute -top-9 end-0 z-50 -translate-y-1/2">
+                                    <AddNewAddressBtn addToCart />
+                                </div>
+                                <div className="overflow-y-auto pe-5">
+                                    <ChooseAnAddress
+                                        addresses={addresses?.result}
+                                        onSelectAddress={(addressId) =>
+                                            router.push({
+                                                pathname: '/cart',
+                                                query: {
+                                                    step: 'address',
+                                                    addressId,
+                                                    ...queries,
+                                                },
+                                            })
+                                        }
+                                        addressId={addressId as string}
+                                    />
+                                </div>
+                            </>
+                        ) : (
+                            <div className="flex w-full flex-col items-center">
+                                <div className="flex max-w-[30rem] flex-col items-center space-y-4">
+                                    <Image
+                                        src={'/icons/empty-address.svg'}
+                                        alt=""
+                                        width={250}
+                                        height={200}
+                                    />
+
+                                    <p className="text-2xl font-semibold text-grayscale-950">
+                                        Your Address Book is empty!
+                                    </p>
+
+                                    <p className="text-center text-sm font-medium text-grayscale-700">
+                                        Looks like you haven’t added any
+                                        addresses yet. Start by adding your
+                                        address for faster and more accurate
+                                        deliveries!
+                                    </p>
+
+                                    <AddNewAddressBtn
+                                        addToCart
+                                        className="bg-primary-700 px-4 text-white"
+                                    />
+                                </div>
+                            </div>
+                        )}
                     </div>
                 ),
                 stepKey: 'address',

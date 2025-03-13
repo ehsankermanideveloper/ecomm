@@ -24,11 +24,10 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     handleClose,
     onSelectAddress,
     addressId,
+    addresses,
 }) => {
     const dir = useDir()
     const { partialAddInfo } = useCartActions()
-    const { addresses: addressList } = useAddresses()
-    const addresses = addressList?.result ?? []
     const [selected, setSelected] = useState<string | undefined>(addressId)
 
     const handleSelectAddress = (addressId: string) => {
@@ -45,7 +44,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             onValueChange={handleSelectAddress}
             dir={dir}
         >
-            {addresses.map(
+            {addresses?.map(
                 ({
                     id,
                     postalAddress,

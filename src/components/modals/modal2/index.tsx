@@ -54,7 +54,7 @@ export default function Modal2({
     const pathname = usePathname()
     const router = useRouter()
     const dir = useDir()
-    const [open, setOpen] = React.useState(false)
+    const [open, setOpen] = React.useState<boolean>(false)
     const authData = useAppSelector(selectAuth)
     const user = authData?.user
     const { isDesktop } = useResponsive()
@@ -65,7 +65,7 @@ export default function Modal2({
     }
 
     React.useEffect(() => {
-        if (openComponent) setOpen(openComponent)
+        setOpen(openComponent ?? false)
     }, [openComponent])
 
     const ComponentWithClose =

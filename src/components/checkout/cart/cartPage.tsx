@@ -1,7 +1,8 @@
 'use client'
 import Image from 'next/image'
-import { Fragment, type FC } from 'react'
+import { Fragment, useState, type FC } from 'react'
 
+import Modal2 from '@/components/modals/modal2'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -20,6 +21,7 @@ const CartPage: FC<CartPageProps> = ({
     className,
     useActions = useCartActions,
 }) => {
+    const [isOpen, setIsOpen] = useState(false)
     const { cart, deleteItemFromCart } = useActions()
 
     const handleDeleteItem = (itemId: string) => {
@@ -97,17 +99,61 @@ const CartPage: FC<CartPageProps> = ({
                     </div>
                     <div className="flex w-full flex-row justify-between">
                         <ShowItemQuantity product={product} />
-                        <div>
-                            <Button
-                                data-testid="trash"
-                                className="border-[#b0b0b0]"
-                                variant="outline"
-                                size="icon"
-                                onClick={() => handleDeleteItem(product.id)}
-                            >
-                                <Trash className="h-5 w-5 text-[#df5d54]" />
-                            </Button>
-                        </div>
+                        <Modal2
+                            open={isOpen}
+                            trigger={
+                                <Button
+                                    data-testid="trash"
+                                    className="border-[#b0b0b0]"
+                                    variant="outline"
+                                    size="icon"
+                                    onClick={() => setIsOpen(true)}
+                                >
+                                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                                </Button>
+                            }
+                            modalName=""
+                            className="h-auto max-w-[30rem]"
+                            component={
+                                <>
+                                    <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                                        <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                                            <Trash className="h-5 w-5 text-[#df5d54]" />
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col gap-3 pt-10">
+                                        <p className="text-lg font-semibold text-grayscale-950">
+                                            Delete Product
+                                        </p>
+                                        <p className="text-sm text-grayscale-700">
+                                            Are you sure you want to delete this
+                                            product from your cart?
+                                        </p>
+
+                                        <div className="flex items-center gap-2">
+                                            <Button
+                                                variant="outline"
+                                                className="text-grayscale-700"
+                                                onClick={() => {
+                                                    setIsOpen(false)
+                                                }}
+                                            >
+                                                Cancel
+                                            </Button>
+                                            <Button
+                                                variant="destructive"
+                                                className="text-white"
+                                                onClick={() =>
+                                                    handleDeleteItem(product.id)
+                                                }
+                                            >
+                                                Delete Product
+                                            </Button>
+                                        </div>
+                                    </div>
+                                </>
+                            }
+                        />
                     </div>
                 </section>
             </div>
