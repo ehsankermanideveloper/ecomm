@@ -115,7 +115,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             }
         },
         onError: (err: any) => {
-
             setError('code', {
                 type: 'manual',
                 message: err.message,
@@ -140,7 +139,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        console.log({data})
+        console.log({ data })
         if (emailOrPhoneNumber)
             mutate({
                 code: data.code,
@@ -167,12 +166,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             <Description
                 description={
                     <>
-                        We have sent you a One Time Password (OTP) to{' '}
+                        {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                         <span className="text-primary-600 underline">
                             {emailOrPhoneNumber}
                         </span>
-                        . Enter the 6-digit code below to verify and complete
-                        your account setup.
+                        {t('Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup')}
                     </>
                 }
             />
@@ -191,9 +189,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
                         value={watch('code')}
-                        onChange={(code) =>{
+                        onChange={(code) => {
                             clearErrors('code')
-                            setValue('code', code)}}
+                            setValue('code', code)
+                        }}
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
@@ -230,7 +229,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
-                    Didn’t get the code?
+                    {t('Didn’t-get-the-code')}
                     <strong
                         className="cursor-pointer text-[#3570DB]"
                         onClick={() =>

@@ -104,7 +104,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <InputWithActionButton
-                label="EmailAddress (Optional"
+                label={t("EmailAddress-(Optional)")}
                 style={{ direction: 'ltr' }}
                 {...register('email', { validate: validateInput })}
                 error={errors?.email?.message}

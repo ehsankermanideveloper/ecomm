@@ -113,7 +113,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             />
             <PhoneNumberInput
                 countries={countries?.result}
-                label="Phone Number"
+                label={t("Phone-Number")}
                 style={{ direction: 'ltr' }}
                 {...register('phone', {
                     required: {

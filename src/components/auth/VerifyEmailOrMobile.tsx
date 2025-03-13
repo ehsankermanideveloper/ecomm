@@ -53,7 +53,6 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         onSuccess: (data) => {},
         onError: (error) => {},
     })
- 
 
     useEffect(() => {
         const timerId = setInterval(() => {
@@ -91,18 +90,21 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
             className="flex flex-col items-start justify-center gap-4"
         >
             <span className="text-3xl font-bold">
-                {inputType === InputType.VerifyEmail && 'Verify Mobile Number'}
-                {inputType === InputType.VerifyPhone && 'Verify Email Address'}
+                {inputType === InputType.VerifyEmail &&
+                    t('Verify-Mobile-Number')}
+                {inputType === InputType.VerifyPhone &&
+                    t('Verify-Email-Address')}
             </span>
             <Description
                 description={
                     <>
-                        We have sent you a One Time Password (OTP) to{' '}
+                        {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                         <span className="text-primary-600 underline">
                             {emailOrPhoneNumber}
                         </span>
-                        . Enter the 6-digit code below to verify and complete
-                        your account setup.
+                        {t(
+                            'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
+                        )}
                     </>
                 }
             />
@@ -160,8 +162,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                {inputType === InputType.VerifyEmail && 'Verify Mobile Number'}
-                {inputType === InputType.VerifyPhone && 'Verify Email Address'}
+                {inputType === InputType.VerifyEmail &&
+                    t('Verify-Mobile-Number')}
+                {inputType === InputType.VerifyPhone &&
+                    t('Verify-Email-Address')}
             </Button>
         </form>
     )

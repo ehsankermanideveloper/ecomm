@@ -149,7 +149,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
             {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
-                    Didn’t get the code?
+                    {t('Didn’t-get-the-code')}
+
                     <strong
                         className="cursor-pointer text-[#3570DB]"
                         onClick={() =>

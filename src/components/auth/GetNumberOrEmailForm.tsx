@@ -153,8 +153,10 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             </span>
             <div className="mt-8 flex w-full flex-col">
                 <InputWithActionButton
-                    placeholder="Enter your mobile number or email address"
-                    label={'Mobile number or Email Address'}
+                    placeholder={t(
+                        'Enter-your-email-or-phone-number-to-get-started'
+                    )}
+                    label={t('Mobile-number-or-Email-Address')}
                     className="direction-alternate-reverse"
                     value={watch('emailOrPhoneNumber')}
                     autoFocus

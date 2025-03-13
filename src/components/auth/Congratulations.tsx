@@ -5,6 +5,7 @@ import Description from './components/Description'
 import { Button } from '../ui/button'
 import useParams from './hooks/useParams'
 import { FormType } from './AuthModal'
+import { useTranslations } from 'next-intl'
 
 interface CongratulationsProps {
     onClose?: () => void
@@ -12,16 +13,19 @@ interface CongratulationsProps {
 
 const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
     const { setParamsFn } = useParams()
+    const t = useTranslations()
     return (
         <div className="flex flex-col items-center justify-center gap-6">
             <TickCircle className="h-20 w-20 text-success-600" />
             <TitlePage title="Congratulations" />
             <Description
                 className="w-full"
-                description="Your account has been successfully created! Start enjoying the ultimate shopping experience with 4Sough, where exclusive deals and a seamless shopping journey await you. "
+                description={t(
+                    'Your-account-has-been-successfully-created!-Start-enjoying-the-ultimate-shopping-experience-with-4Sough-where-exclusive-deals-and-a-shopping-await'
+                )}
             />
             <Button onClick={onClose} variant={'default'} className="w-full">
-                Go to Home Page
+                {t('Go-to-Home-Page')}
             </Button>
             <Button
                 variant={'ghost'}
@@ -32,7 +36,7 @@ const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
                     })
                 }
             >
-                Set a Password
+                {t("Set-a-Password")}
             </Button>
         </div>
     )
