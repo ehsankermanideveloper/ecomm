@@ -1,4 +1,3 @@
-import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
@@ -6,7 +5,8 @@ import { cn } from '@/lib/utils'
 import { LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
-import type { FC, ReactNode } from 'react'
+import { useState, type FC, type ReactNode } from 'react'
+import AddNewAddressModal from './AddNewAddressModal'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -23,8 +23,10 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
 }) => {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
+    const [isOpen, setIsOpen] = useState(false)
     return (
         <Modal2
+            open={isOpen}
             trigger={
                 triggerComponent ?? (
                     <Button
@@ -32,6 +34,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                             'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 p-3 text-[#2B59C3]',
                             className
                         )}
+                        onClick={() => setIsOpen(true)}
                     >
                         <LocationAdd size="1.25rem" />
                         {isDesktop && t('New-Address')}
@@ -40,8 +43,13 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             }
             modalName={''}
             onClose={onClose}
-            component={<NewAddress addToCart={addToCart} />}
-            className="top-0 max-w-2xl lg:top-[50%]"
+            component={
+                <>
+                    {/* <NewAddress addToCart={addToCart} /> */}
+                    <AddNewAddressModal onClose={() => setIsOpen(false)} />
+                </>
+            }
+            className="h-auto max-w-[40rem]"
         />
     )
 }

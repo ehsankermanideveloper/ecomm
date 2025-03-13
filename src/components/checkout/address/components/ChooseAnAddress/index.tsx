@@ -1,15 +1,15 @@
 'use client'
 
 import Image from '@/components/image'
+import OptionButton from '@/components/optionButton'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
-import { cn } from '@/lib/utils'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
-import { useCartActions } from '@/queries/cart/useCart'
-import { useState, FC } from 'react'
 import marker from '@/icons/marker.svg'
-import OptionButton from '@/components/optionButton'
+import { cn } from '@/lib/utils'
+import { AddressType } from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
 import { CallCalling, Location, Map, More, User } from 'iconsax-react'
+import { FC, useState } from 'react'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
