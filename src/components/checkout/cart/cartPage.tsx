@@ -41,7 +41,7 @@ const CartPage: FC<CartPageProps> = ({
                     height={200}
                 />
                 <section className="col-span-8 mt-4 flex flex-1 flex-col gap-2">
-                    <div className="flex flex-row items-center justify-between text-base font-bold text-grayscale-950 lg:text-2xl">
+                    <div className="flex flex-row items-start justify-between text-base font-bold text-grayscale-950 lg:text-2xl">
                         <Link
                             href={
                                 `/product/${product?.productInstance?.product?.id}/${product?.productInstance?.slug}` as any

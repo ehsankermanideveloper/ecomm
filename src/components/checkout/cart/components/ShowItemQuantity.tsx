@@ -57,7 +57,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 className
             )}
         >
-            {qty > 1 ? (
+            {/* {qty > 1 ? (
                 <Button
                     data-testid="minus"
                     onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
@@ -77,7 +77,20 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 >
                     <Trash className="h-5 w-5 text-[#df5d54]" />
                 </Button>
-            )}
+            )} */}
+
+            <Button
+                data-testid="minus"
+                onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
+                className={cn(
+                    `rounded-e-none border-[#b0b0b0]`,
+                    qty > 1 ? '' : 'pointer-events-none bg-grayscale-50'
+                )}
+                variant="outline"
+                size="icon"
+            >
+                <Minus className="h-5 w-5" />
+            </Button>
             <Button
                 loading={updateCartItemQuantity.isPending}
                 data-testid="qty"

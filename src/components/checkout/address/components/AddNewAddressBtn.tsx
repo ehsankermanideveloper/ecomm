@@ -1,5 +1,4 @@
 import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
-import CustomModal from '@/components/modals/CustomModal'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'

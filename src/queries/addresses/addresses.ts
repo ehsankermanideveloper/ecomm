@@ -16,14 +16,32 @@ export type AddressType = {
     id: string
     createdAt: string
     postalAddress: string
-    additionalForAddress:string
+    additionalForAddress: string
     postalCode: string
-    location: {
-        latitude: number
-        longitude: number
+    location?: {
+        address?: {
+            address?: string
+            location?: {
+                country: {
+                    name: string
+                    id: string
+                }
+                state: {
+                    name: string
+                    id: string
+                }
+                city: {
+                    name: string
+                    id: string
+                    zipCode: number
+                }
+            }
+        }
+        latitude?: number
+        longitude?: number
     }
-    name:string
-    phone:string
+    name: string
+    phone: string
     type: string
     city: {
         id: string
@@ -40,12 +58,6 @@ export type AddressType = {
         name: string
     }
 }
-
-
-
-
-
-
 
 export type GetAddressWithLocationType = {
     address: string
@@ -105,8 +117,6 @@ export type StateType = {
     countryId: string
     location: {}
 }
-
-
 
 export type StatesType = {
     success: boolean
