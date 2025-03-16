@@ -16,6 +16,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -38,7 +39,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const t = useTranslations()
     const translateAuth = useTranslations()
     const pathname = usePathname()
-    const { setLoading } = useLoading()
+    const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
 
     const { param, setParamsFn, clearParams } = useParams()
@@ -139,7 +140,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        console.log({ data })
         if (emailOrPhoneNumber)
             mutate({
                 code: data.code,
@@ -167,10 +167,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 description={
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                        <span className="text-primary-600 underline">
+                        <span className="text-primary-600 underline m-1">
                             {emailOrPhoneNumber}
                         </span>
-                        {t('Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup')}
+                        {t(
+                            'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
+                        )}
                     </>
                 }
             />

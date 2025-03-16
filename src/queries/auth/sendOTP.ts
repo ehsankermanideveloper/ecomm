@@ -25,22 +25,20 @@ export async function sendOTP(data: Props): Promise<Response<Result>> {
 }
 
 export const useSendOTP = () => {
+
     const { param, setParamsFn } = useParams()
-    const type = param(ParamsEnum.type)
+    const type = param(ParamsEnum.formType)
+    
     const { data, mutate, error, isPending } = useMutation({
         mutationFn: sendOTP,
         onSuccess: ({ success, result }) => {
-            if (success) {
+            if (success && type === FormType.getUserName) {
                 setParamsFn({
                     codeTime: result?.ts ?? '',
                     formType: FormType.getVerificationCode,
                 })
-            } else {
+            } else if (!success) {
                 toast.info(result?.message)
-                setParamsFn({
-                    codeTime: result?.ts ?? '',
-                    formType: FormType.getVerificationCode,
-                })
             }
         },
     })

@@ -18,6 +18,8 @@ import SignupWithEmailField from './SignupWithEmailField'
 import SignupWithPhoneField from './SignupWithPhoneField'
 import AddEmailAddress from './AddEmailAddress'
 import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
+import { cn } from '@/lib/utils'
+import AddPhoneNumber from './AddPhoneNumber'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -32,6 +34,7 @@ export enum FormType {
     signupWithMobileField = 'signupWithMobileField',
     setPassword = 'setPassword',
     AddEmailAddress = 'AddEmailAddress',
+    AddPhoneNumber = 'AddPhoneNumber',
     verifyEmail = 'verifyEmail',
     verifyMobile = 'verifyMobile',
 }
@@ -60,6 +63,8 @@ export function AuthModal({
                 return <CaptchaCode />
             case FormType.AddEmailAddress:
                 return <AddEmailAddress onClose={onClose} />
+            case FormType.AddPhoneNumber:
+                return <AddPhoneNumber onClose={onClose} />
             case FormType.setPassword:
                 return <CreatePasswordForm handleClose={onClose} />
             case FormType.signup:
@@ -88,7 +93,7 @@ export function AuthModal({
     // }
 
     return (
-        <AuthMainLayout>
+        <AuthMainLayout className={cn('max-[300px] w-full', className)}>
             <ShowForm />
         </AuthMainLayout>
     )

@@ -43,15 +43,18 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         watch,
         setValue,
         setError,
-        register,
-        clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
+    const { mutate, isPending, isError } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
-        onSuccess: (data) => {},
-        onError: (error) => {},
+        onSuccess: ({ success, result, snackbar }) => {
+            if (success === true && snackbar?.message)
+                setParamsFn({ formType: FormType.welcome })
+            else {
+                setError('code', { message: snackbar?.message })
+            }
+        },
     })
 
     useEffect(() => {
@@ -86,7 +89,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
     return (
         <form
-            onSubmit={handleSubmit(onSubmit)}
+            // onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
             <span className="text-3xl font-bold">
@@ -158,6 +161,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
             </div>
 
             <Button
+                onClick={handleSubmit(onSubmit)}
                 disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"

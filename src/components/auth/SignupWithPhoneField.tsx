@@ -16,8 +16,10 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { DatePickerInput } from '../form/datePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
-import { FormType } from './AuthModal'
+import { AuthModal, FormType } from './AuthModal'
 import { format, parse } from 'date-fns'
+import { toast } from 'react-toastify'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -32,6 +34,7 @@ interface IFormInput {
 
 const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const t = useTranslations()
+    const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
     const { param, clearParams } = useParams()
     const token = param(ParamsEnum.token)
@@ -58,15 +61,22 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
 
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
+        onError: (err: Response<null>) => {
+            let errorMessage = 'An unexpected error occurred'
+            toast.error(errorMessage)
+        },
         onSuccess: async (data) => {
+            if (!data.success) toast.error(data?.snackbar?.message)
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
                 setParamsFn({ formType: FormType.AddEmailAddress })
+                setModal(<AuthModal />)
             }
         },
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        console.log('hello', data)
         if (token) mutate({ ...data, token })
     }
 
@@ -113,7 +123,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             />
             <PhoneNumberInput
                 countries={countries?.result}
-                label={t("Phone-Number")}
+                label={t('Phone-Number')}
                 style={{ direction: 'ltr' }}
                 {...register('phone', {
                     required: {

@@ -54,67 +54,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         }
     }, [sendCodeResult])
 
-    // const { isPending, mutate } = useMutation({
-    //     mutationFn: checkUser,
-    //     onSuccess: ({ result, success, snackbar }) => {
-    //         if (!success) {
-    //             setError('emailOrPhoneNumber', {
-    //                 type: 'manual',
-    //                 message: snackbar?.message,
-    //             })
-    //             return
-    //         }
-    //         if (!result?.available) {
-    //             setError('emailOrPhoneNumber', {
-    //                 type: 'manual',
-    //                 message: t('user-not-found'),
-    //             })
-    //             return
-    //         }
-    //         setParamsFn({
-    //             type: result?.available
-    //                 ? TypeOfAction.SIGNIN
-    //                 : TypeOfAction.SIGNUP,
-    //         })
-
-    //         if (result?.available && result.hasPassword) {
-    //             setParamsFn({
-    //                 ...result,
-    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-    //                 formType: FormType.enterPassword,
-    //             })
-    //             return
-    //         }
-    //         if (result?.needCaptcha) {
-    //             setParamsFn({
-    //                 ...result,
-    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-    //                 formType: FormType.captchaCode,
-    //             })
-    //             return
-    //         }
-
-    //         if (result?.available) {
-    //             setParamsFn({
-    //                 ...result,
-    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-    //                 formType: FormType.getVerificationCode,
-    //             })
-    //             sendCode({
-    //                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-    //             })
-    //             return
-    //         }
-
-    //         setParamsFn({
-    //             ...result,
-    //             emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-    //             formType: FormType.getVerificationCode,
-    //         })
-    //         sendCode({ emailOrPhoneNumber: getValues('emailOrPhoneNumber') })
-    //         return
-    //     },
-    // })
+   
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         setParamsFn({

@@ -1,33 +1,60 @@
 import { cn } from '@/lib/utils'
-import type { FC } from 'react'
+import { useSendOTP } from '@/queries/auth'
+import { useTranslations } from 'next-intl'
+import { useEffect, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import { useSendOTP } from '@/queries/auth'
+import useParams from './hooks/useParams'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+import { FormType } from './AuthModal'
 
 interface AddEmailAddressProps {
     className?: string
     onClose?: () => void
 }
 
+type IFormType = {
+    email: string
+}
 
 const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
+    const t = useTranslations()
+    const { setParamsFn, clearParams } = useParams()
+    const { hideModal } = useShowModal()
+    const {
+        register,
+        getValues,
+        formState: { errors },
+        handleSubmit,
+    } = useForm<IFormType>()
 
+    const {
+        data: sendCodeResult,
+        isPending: sendingCode,
+        mutate: sendCode,
+    } = useSendOTP()
 
- const {
-    data: sendCodeResult,
-    isPending: sendingCode,
-    mutate: sendCode,
-} = useSendOTP()
-
-
-
+    const onSubmit: SubmitHandler<IFormType> = async (data) => {
+        sendCode({ emailOrPhoneNumber: data.email })
+    }
+    useEffect(() => {
+        if (sendCodeResult?.success === true) {
+            setParamsFn({
+                emailOrPhoneNumber: getValues('email'),
+                codeTime: sendCodeResult?.result?.ts ?? '',
+                formType: FormType.verifyEmail,
+            })
+        }
+    }, [sendCodeResult])
 
     return (
         <form
+            onSubmit={handleSubmit(onSubmit)}
             className={cn(
-                'flex flex-col items-center justify-start gap-6 h-full',
+                'flex h-full flex-col items-center justify-start gap-6',
                 className
             )}
         >
@@ -42,19 +69,35 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                 />
             </div>
             <InputWithActionButton
+                {...register('email', {
+                    required: {
+                        value: true,
+                        message: t('ThisFieldIsRequired'),
+                    },
+                })}
                 label="Email Address"
                 placeholder="test@mail.com"
+                error={errors?.email?.message}
             />
 
             <Description description="Add an email address will enhance your account security and you can also received security notification via email. You can also use your email address to sign in to your account via OTP." />
-            <Button variant={'default'} className="w-full">
+            <Button
+                disabled={sendingCode}
+                loading={sendingCode}
+                type="submit"
+                variant={'default'}
+                className="w-full"
+            >
                 Add Email Address
             </Button>
-            <div className='flex flex-row justify-center w-full items-center gap-1'>
-                <Description description="Don’t have an email address?"/>
+            <div className="flex w-full flex-row items-center justify-center gap-1">
+                <Description description="Don’t have an email address?" />
                 <span
-                    className="text-primary-600 underline font-semibold cursor-pointer"
-                    onClick={onClose}
+                    onClick={() => {
+                        clearParams()
+                        hideModal()
+                    }}
+                    className="cursor-pointer font-semibold text-primary-600 underline"
                 >
                     Skip
                 </span>

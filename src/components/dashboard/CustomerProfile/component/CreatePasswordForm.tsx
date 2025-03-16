@@ -11,6 +11,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 
 interface CreatePasswordFormProps {
     handleClose: () => void
@@ -23,6 +24,7 @@ interface IFormInput {
 
 const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
+    const { hideModal } = useShowModal()
     const { locale } = useParams()
     const {
         register,
@@ -37,8 +39,10 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: createPasswordAPI,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+                hideModal()
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -174,8 +178,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
-                        value === watch('newPassword') ||
-                        t('password-match'),
+                        value === watch('newPassword') || t('password-match'),
                 })}
             />
             {errors.newPassword && (

@@ -17,8 +17,10 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
+
     return (
         <>
+
             <div
                 className={cn(
                     'hidden w-full flex-col bg-white',

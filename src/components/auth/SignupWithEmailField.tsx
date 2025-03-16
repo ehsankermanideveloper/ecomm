@@ -15,6 +15,10 @@ import { DatePickerInput } from '../form/datePicker'
 import { format, parse } from 'date-fns'
 import { useTokenRedirect } from './components/useTokenredirect'
 import { emailRegex } from '@/lib/regex'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+import { AuthModal, FormType } from './AuthModal'
+import { toast } from 'react-toastify'
+import { Response } from '@/queries/types'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -29,8 +33,9 @@ interface IFormInput {
 
 const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const t = useTranslations()
+    const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
-    const { param, clearParams } = useParams()
+    const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token)
 
     const {
@@ -47,9 +52,24 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
 
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
-        onSuccess: (data) => {
-            if (data.result?.accessToken && data.result?.refreshToken)
-                dispatch(login(data?.result))
+        onError: (err: Response<null>) => {
+            console.log({err})
+            let errorMessage = 'An unexpected error occurred'
+
+            if (err.snackbar?.message) {
+                errorMessage = err.snackbar?.message
+            }
+
+            toast.error(errorMessage)
+        },
+        onSuccess: async (data) => {
+            if (!data.success) toast.error(data?.snackbar?.message)
+            if (data.result?.accessToken && data.result?.refreshToken) {
+                await dispatch(login(data?.result))
+                clearParams()
+                setParamsFn({ formType: FormType.AddEmailAddress })
+                setModal(<AuthModal />)
+            }
         },
     })
 
@@ -104,7 +124,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <InputWithActionButton
-                label={t("EmailAddress-(Optional)")}
+                label={t('EmailAddress-(Optional)')}
                 style={{ direction: 'ltr' }}
                 {...register('email', { validate: validateInput })}
                 error={errors?.email?.message}
