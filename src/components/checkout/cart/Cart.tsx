@@ -251,7 +251,7 @@ export default function Cart() {
 
     return (
         <ContainerPrimary className="relative flex w-full flex-col gap-6 py-16">
-            <div className="flex gap-20">
+            <div className="flex gap-6">
                 <div className="flex flex-1 flex-col bg-white">
                     {stepComponents.map(
                         ({ title, subtitle, component, count, stepKey }) => (
@@ -288,7 +288,7 @@ export default function Cart() {
                     )}
                 </div>
                 <OrderSummary
-                    className="relative w-full lg:sticky lg:top-10 lg:mx-auto"
+                    className="relative w-full !max-w-[26.31rem] lg:sticky lg:top-10 lg:mx-auto"
                     disabledButton={
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !addressId) ||

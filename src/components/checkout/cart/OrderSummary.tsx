@@ -1,13 +1,16 @@
 'use client'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
+import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
 import { useSelector } from 'react-redux'
+import DiscountCart from '../address/components/DiscountCart'
 
 interface OrderSummaryProps {
     className?: string
@@ -24,11 +27,11 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     disabledButton = false,
     onClickHandle,
 }) => {
-    const router = useRouter()
     const t = useTranslations()
     const translateCheckout = useTranslations()
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
+    const discountCode = cartData?.cart?.discountCode
 
     const discount = cart?.summary?.discount
     const shipmentAndHandling = cart?.summary?.shipmentAndHandling
@@ -69,14 +72,6 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         </span>
     )
 
-    // const handleBtn = () => {
-    //     if (!submit) {
-    //         router?.push({
-    //             pathname: '/cart',
-    //             query: { ...step },
-    //         })
-    //     }
-    // }
     const commonButtonClasses =
         'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg'
 
@@ -105,9 +100,12 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className
                 )}
             >
-                <span className="text-2xl font-bold text-grayscale-950">
+                <span className="text-xl font-bold text-grayscale-950">
                     {t('order-summary')}
                 </span>
+
+                <DiscountCart />
+
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
                         name={t('subtotal')}

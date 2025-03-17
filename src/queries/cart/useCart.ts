@@ -130,6 +130,70 @@ export type GetDeliveryDate = {
         dayOfWeek: string
     }[]
 }
+
+export type DiscountCartResult = {
+    status?: number
+    userId?: string
+    countryId?: string
+    invoiceId?: string
+    discountCodeId?: string
+    shipmentMethodId?: string
+    address?: {
+        userId: string
+        countryId: string
+        stateId: string
+        cityId: string
+        postalAddress: string
+        additionalForAddress: string
+        postalCode: string
+        location: {}
+        name: string
+        label: string
+        deliveryDescription: string
+        isDefault: boolean
+        phone: string
+        type: string
+        isActive: boolean
+    }
+    paymentMethodId?: string
+    paymentMethodType?: string
+    scheduleDate?: string
+    addressId?: string
+    summary?: {
+        subTotal: {}
+        discount: {}
+        vat: {}
+        vatPercent: {}
+        shipmentAndHandling: {}
+        total: {}
+    }
+    availableShipmentMethods?: {
+        title: string
+        description: string
+        duration: {
+            days: number
+            hours: number
+        }
+        cost: number
+        active: boolean
+        APIKey: string
+        APIKeyName: string
+        sendBoxRoute: string
+        syncBoxRoute: string
+        DeliveryBaseUrl: string
+        secretKey: string
+        baseUrl: string
+        successRoute: string
+        failRoute: string
+    }[]
+    availablePaymentMethods: {
+        name: string
+        description: string
+        active: boolean
+        handlerName: string
+    }[]
+}
+
 export const getDeliveryDateAPI = async (
     shipmentMethodId: string
 ): Promise<GetDeliveryDate> => {
@@ -150,6 +214,29 @@ const partialAddInfoAPI = async (data: PartialDataType) => {
         body: JSON.stringify(data),
     })
     return await response.json()
+}
+
+const addDiscountCartApi = async ({
+    code,
+}: {
+    code: string
+}): Promise<Response<DiscountCartResult>> => {
+    const cartId = await getCartId()
+    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+    }).then((r) => r.json())
+}
+
+const deleteDiscountCartApi = async (): Promise<
+    Response<DiscountCartResult>
+> => {
+    const cartId = await getCartId()
+    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+    }).then((r) => r.json())
 }
 
 export enum TypeOfPlaceOrder {
@@ -333,6 +420,13 @@ export const useCartActions = () => {
         },
     })
 
+    const { mutateAsync: addDiscountCart } = useMutation({
+        mutationFn: addDiscountCartApi,
+    })
+    const { mutateAsync: deleteDiscountCart } = useMutation({
+        mutationFn: deleteDiscountCartApi,
+    })
+
     return {
         getData,
         addToCart,
@@ -349,5 +443,7 @@ export const useCartActions = () => {
         placeOrder,
         placeOrderData,
         refetch,
+        addDiscountCart,
+        deleteDiscountCart,
     }
 }

@@ -87,6 +87,33 @@ export interface CartData {
     address?: null | AddressType
     paymentMethodId?: null | string
     scheduleDate?: null | string
+    discountCode?: {
+        id: string
+        createdAt: string
+        updatedAt: string
+        deletedAt: string
+        discountId: string
+        code: string
+        userId: string
+        usageStatus: string
+        discount: {
+            id: string
+            createdAt: string
+            updatedAt: string
+            deletedAt: string
+            name: string
+            isPublic: boolean
+            type: string
+            value: number
+            rule: {
+                uniqueCode: boolean
+                maxUsageCount: number
+                maxUsageAmount: number
+            }
+            expirationDate: string
+            status: string
+        }
+    }
     cartItems?: CartItem[]
     summary?: CartSummary
     availableShipmentMethods?: AvailableShipmentMethod[]
