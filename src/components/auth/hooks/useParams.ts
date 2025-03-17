@@ -3,6 +3,7 @@ import { TypeOfAction } from '@/queries/auth'
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { FormType } from '../AuthModal'
+import { InputType } from '../VerifyEmailOrMobile'
 
 type ParamsType = {
     available?: boolean
@@ -17,6 +18,7 @@ type ParamsType = {
     firstName?: string
     lastName?: string
     birthDate?: string
+    typeOfUserName?: InputType
 }
 
 export enum ParamsEnum {
@@ -32,6 +34,7 @@ export enum ParamsEnum {
     firstName = 'firstName',
     lastName = 'lastName',
     birthDate = 'birthDate',
+    typeOfUserName = 'typeOfUserName',
 }
 
 const useParams = () => {

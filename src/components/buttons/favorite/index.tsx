@@ -160,7 +160,7 @@ export default function ButtonFavorite({
             }
             component={() => <AuthModal />}
             modalName=""
-            className="h-[80vh] max-w-md p-0"
+            className="h-full w-full p-0 lg:h-fit lg:w-fit"
             onClose={clearParams}
         />
     )

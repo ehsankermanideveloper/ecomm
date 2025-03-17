@@ -11,8 +11,10 @@ import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import useParams from './hooks/useParams'
+import useParams, { ParamsEnum } from './hooks/useParams'
 import { useTranslations } from 'next-intl'
+import CaptchaCode from './CaptchaCode'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface AddPhoneNumberProps {
     className?: string
@@ -25,7 +27,10 @@ type IFormType = {
 
 const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
     const t = useTranslations()
+    const { clearParams } = useParams()
+    const { hideModal } = useShowModal()
     const {
+        setError,
         register,
         setValue,
         getValues,
@@ -41,7 +46,8 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
         },
     })
 
-    const { setParamsFn } = useParams()
+    const { setParamsFn, param } = useParams()
+    const needCaptcha = param(ParamsEnum.needCaptcha)
     const {
         data: sendCodeResult,
         isPending: sendingCode,
@@ -53,6 +59,17 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
     }
 
     useEffect(() => {
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code !== 9014) {
+            setError('phone', {
+                message: sendCodeResult?.snackbar?.message,
+            })
+        }
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code === 9014) {
+            setParamsFn({
+                emailOrPhoneNumber: getValues('phone'),
+                needCaptcha: true,
+            })
+        }
         if (sendCodeResult?.success === true) {
             setParamsFn({
                 emailOrPhoneNumber: getValues('phone'),
@@ -62,15 +79,26 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
         }
     }, [sendCodeResult])
 
+    if (needCaptcha === 'true')
+        return (
+            <CaptchaCode
+                onSuccess={() =>
+                    setParamsFn({
+                        formType: FormType.verifyMobile,
+                    })
+                }
+            />
+        )
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className={cn(
-                'flex h-full flex-col items-center justify-start gap-6',
+                'flex h-full flex-col justify-start gap-6',
                 className
             )}
         >
-            <div>
+            <div className="flex flex-col justify-start">
                 <TitlePage
                     title="Add an Email Address"
                     className="flex w-full flex-row items-start justify-start"
@@ -81,7 +109,6 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                 />
             </div>
             <PhoneNumberInput
-                countries={countries?.result}
                 label={t('Phone-Number')}
                 style={{ direction: 'ltr' }}
                 {...register('phone', {
@@ -110,7 +137,10 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                 <Description description="Don’t have an email address?" />
                 <span
                     className="cursor-pointer font-semibold text-primary-600 underline"
-                    onClick={onClose}
+                    onClick={() => {
+                        clearParams()
+                        hideModal()
+                    }}
                 >
                     Skip
                 </span>

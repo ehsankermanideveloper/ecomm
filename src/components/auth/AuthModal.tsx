@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import CaptchaCode from './CaptchaCode'
 import ChangePasswordForm from './ChangePasswordForm'
 import EnterPasswordForm from './EnterPasswordForm'
@@ -8,18 +7,17 @@ import ForgetPasswordGetUserNameForm from './ForgetPasswordGetUserNameForm'
 import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
-import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
 import CreatePasswordForm from '../dashboard/CustomerProfile/component/CreatePasswordForm'
+import AddEmailAddress from './AddEmailAddress'
+import AddPhoneNumber from './AddPhoneNumber'
 import AuthMainLayout from './components/AuthMainLayout'
 import Congratulations from './Congratulations'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import SignUp from './SignUp'
 import SignupWithEmailField from './SignupWithEmailField'
 import SignupWithPhoneField from './SignupWithPhoneField'
-import AddEmailAddress from './AddEmailAddress'
 import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
-import { cn } from '@/lib/utils'
-import AddPhoneNumber from './AddPhoneNumber'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -46,7 +44,7 @@ export function AuthModal({
     className?: string
     onClose?: () => void
 }) {
-    const { param } = useParams()
+    const { param, clearParams } = useParams()
     const formType = param(ParamsEnum.formType)
 
     const ShowForm = () => {
@@ -75,7 +73,7 @@ export function AuthModal({
                 return <SignupWithPhoneField />
             case FormType.welcome:
                 return <Congratulations />
-            case FormType.verifyEmail:
+            case FormType.verifyMobile:
                 return <VerifyEmailOrMobile inputType={InputType.VerifyPhone} />
             case FormType.verifyEmail:
                 return <VerifyEmailOrMobile inputType={InputType.VerifyEmail} />
@@ -84,16 +82,8 @@ export function AuthModal({
         }
     }
 
-    // if (welcome) {
-    //     return (
-    //         <AuthMainLayout>
-    //             <Congratulations />
-    //         </AuthMainLayout>
-    //     )
-    // }
-
     return (
-        <AuthMainLayout className={cn('max-[300px] w-full', className)}>
+        <AuthMainLayout className={cn('', className)}>
             <ShowForm />
         </AuthMainLayout>
     )

@@ -74,7 +74,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                 component={() => <AuthModal />}
                                 onClose={clearParams}
                                 modalName=""
-                                className="h-[80vh] max-w-md p-0"
+                               className="h-full w-full p-0 lg:h-fit lg:w-fit"
                             />
                         </>
                     )}

@@ -7,7 +7,7 @@ import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
 import { CountryType } from '@/queries/addresses/addresses'
-import { TypeOfAction } from '@/queries/auth'
+import { TypeOfAction, useSendOTP } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
@@ -20,6 +20,8 @@ import { AuthModal, FormType } from './AuthModal'
 import { format, parse } from 'date-fns'
 import { toast } from 'react-toastify'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import TitlePage from './components/TitlePage'
+import Description from './components/Description'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -39,14 +41,6 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const { param, clearParams } = useParams()
     const token = param(ParamsEnum.token)
 
-    const { data: countries } = useQuery({
-        queryKey: ['countries'],
-        queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/locations/countries')
-            return await response.json()
-        },
-    })
-
     const {
         watch,
         setValue,
@@ -57,6 +51,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
+ 
     const { setParamsFn } = useParams()
 
     const { data, mutate, isPending } = useMutation({
@@ -69,30 +64,34 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             if (!data.success) toast.error(data?.snackbar?.message)
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
-                setParamsFn({ formType: FormType.AddEmailAddress })
+
+                setParamsFn({ 
+                    emailOrPhoneNumber:getValues('phone'),
+                    formType: FormType.verifyMobile })
                 setModal(<AuthModal />)
             }
         },
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        console.log('hello', data)
         if (token) mutate({ ...data, token })
     }
 
     return (
         <form
             className={cn(
-                'flex h-full flex-col items-start justify-around gap-4',
+                'flex h-full flex-col items-start justify-start gap-3',
                 className
             )}
         >
-            <span className="mt-4 text-3xl font-bold">
-                {t('create-an-account')}
-            </span>
-            <span className="mt-4 text-lg font-normal text-grayscale-700">
-                {t('fill-in-your-details-to-set-up-your-account')}
-            </span>
+            <div className="flex flex-col justify-start ">
+                <TitlePage title={t('create-an-account')} />
+                <Description
+                    description={t(
+                        'fill-in-your-details-to-set-up-your-account'
+                    )}
+                />
+            </div>
             <InputWithActionButton
                 defaultValue={''}
                 placeholder={t('first-name')}
@@ -122,7 +121,6 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
-                countries={countries?.result}
                 label={t('Phone-Number')}
                 style={{ direction: 'ltr' }}
                 {...register('phone', {
@@ -137,7 +135,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 error={errors?.phone?.message}
             />
 
-            <div className="m-auto flex w-full flex-row items-center justify-center">
+            <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
                     onSelectDate={(date) =>
                         setValue(

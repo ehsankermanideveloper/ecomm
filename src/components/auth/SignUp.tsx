@@ -156,7 +156,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
-                countries={countries?.result}
                 label="Phone Number"
                 style={{ direction: 'ltr' }}
                 {...register('emailOrPhoneNumber', {

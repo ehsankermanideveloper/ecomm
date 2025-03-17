@@ -1,7 +1,7 @@
 'use client'
 import { emailRegex, phoneNumberRegex } from '@/lib/regex'
 import { cn } from '@/lib/utils'
-import { TypeOfAction, useSendOTP } from '@/queries/auth'
+import { useSendOTP } from '@/queries/auth'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, type FC } from 'react'
@@ -10,7 +10,8 @@ import mainAuth from '../../../public/images/auth/mainAuth.svg'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
-import useParams from './hooks/useParams'
+import useParams, { ParamsEnum } from './hooks/useParams'
+import CaptchaCode from './CaptchaCode'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -33,7 +34,8 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { setParamsFn } = useParams()
+    const { setParamsFn, param } = useParams()
+    const needCaptcha = param(ParamsEnum.needCaptcha)
 
     const {
         data: sendCodeResult,
@@ -42,25 +44,42 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
     } = useSendOTP()
 
     useEffect(() => {
-        if (!sendCodeResult?.success) {
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code !== 9014) {
             setError('emailOrPhoneNumber', {
                 message: sendCodeResult?.snackbar?.message,
             })
         }
-        if (sendCodeResult?.success) {
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code === 9014) {
             setParamsFn({
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                needCaptcha: true,
+            })
+        }
+
+        if (
+            sendCodeResult?.success === true &&
+            sendCodeResult?.result?.hasPassword === false
+        ) {
+            setParamsFn({
+                typeOfUserName: sendCodeResult?.result?.type,
+                codeTime: sendCodeResult?.result?.ts ?? '',
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
+            })
+        }
+        if (
+            sendCodeResult?.success === true &&
+            sendCodeResult?.result?.hasPassword === true
+        ) {
+            setParamsFn({
+                typeOfUserName: sendCodeResult?.result?.type,
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                formType: FormType.enterPassword,
             })
         }
     }, [sendCodeResult])
 
-   
-
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        setParamsFn({
-            emailOrPhoneNumber: data.emailOrPhoneNumber,
-        })
-
         sendCode({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
 
@@ -69,6 +88,16 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
         return translateAuth('message-email-valid')
     }
+    if (needCaptcha === 'true')
+        return (
+            <CaptchaCode
+                onSuccess={() =>
+                    setParamsFn({
+                        formType: FormType.getVerificationCode,
+                    })
+                }
+            />
+        )
 
     return (
         <form
@@ -107,7 +136,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 />
                 {errors.emailOrPhoneNumber && (
                     <span className="text-red-500">
-                        {errors.emailOrPhoneNumber.message}
+                        {errors?.emailOrPhoneNumber?.message}
                     </span>
                 )}
             </div>
@@ -124,13 +153,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
                 <span className="">{t('Don’t-have-an-account?')}</span>
                 <Button
-                    onClick={() =>
-                        setParamsFn({
-                            formType: FormType.signup,
-                            type: TypeOfAction.SIGNUP,
-                        })
-                    }
-                    type="button"
+                    type="submit"
                     variant="ghost"
                     className="p-1 font-bold text-primary-600 underline"
                 >

@@ -8,7 +8,10 @@ import {
 } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
 import { CountryType } from '@/queries/addresses/addresses'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
+import { Response } from '@/queries/types'
 import {
     forwardRef,
     InputHTMLAttributes,
@@ -20,7 +23,6 @@ import {
 export type PhoneNumberInputProps = {
     label?: string
     button?: ReactNode
-    countries?: CountryType[]
     onChangeValue?: ({
         country,
         number,
@@ -42,7 +44,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             onChangeValue = () => {},
             button,
             error,
-            countries,
+            
             className,
             ...rest
         },
@@ -52,8 +54,19 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const [country, setCountry] = useState<CountryType>()
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
+
+        const { data: countries } = useQuery({
+            queryKey: ['countries'],
+            queryFn: async (): Promise<Response<CountryType[]>> => {
+                const response = await fetchWithAuth('/locations/countries')
+                return await response.json()
+            },
+        })
+
+
+
         useEffect(() => {
-            if (countries?.[0]) setCountry(countries[0])
+            if (countries?.result?.[0]) setCountry(countries.result[0])
         }, [countries])
 
         const handleChange = (number: string) => {
@@ -83,7 +96,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         value={country?.id}
                         onValueChange={(e) =>
                             setCountry(
-                                countries?.filter((cu) => cu.id === e)?.[0]
+                                countries?.result?.filter((cu) => cu.id === e)?.[0]
                             )
                         }
                     >
@@ -92,7 +105,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         </SelectTrigger>
                         <SelectContent>
                             <SelectGroup>
-                                {countries?.map((item) => (
+                                {countries?.result?.map((item) => (
                                     <SelectItem
                                         className="text-grayscale-700"
                                         value={item?.id}

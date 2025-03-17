@@ -9,6 +9,9 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { FormType } from './AuthModal'
+import TitlePage from './components/TitlePage'
+import Description from './components/Description'
+import { PhoneNumberInput } from '../form/phoneNumberInput'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -25,7 +28,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     const {
         register,
         handleSubmit,
-        getValues,
+        setValue,
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -88,34 +91,56 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">{t('password-change')}</span>
-            <span className="text-lg font-normal text-[#4B737E]">
-                {translateAuth('password-change-description')}
-            </span>
-            <div className="flex w-full flex-col">
-                <InputWithActionButton
-                    defaultValue={emailOrPhoneNumber || ''}
-                    style={{ direction: 'ltr' }}
-                    autoFocus
-                    placeholder="test@gmail.com"
-                    label={translateAuth('label')}
-                    {...register('emailOrPhoneNumber', {
-                        validate: validateInput,
-                    })}
+            <div className="flex flex-col justify-start gap-1">
+                <TitlePage title={t('forgot-password')} />
+                <Description
+                    description={translateAuth(
+                        'Use-your-registered-phone-number-to-get-back-into-your-account'
+                    )}
                 />
-                {errors.emailOrPhoneNumber && (
-                    <span className="text-red-500">
-                        {errors.emailOrPhoneNumber.message}
-                    </span>
-                )}
+            </div>
+            <div className="flex w-full flex-col">
+                <PhoneNumberInput
+                    label={t('Phone-Number')}
+                    style={{ direction: 'ltr' }}
+                    {...register('emailOrPhoneNumber', {
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
+                    onChangeValue={(e) =>
+                        setValue(
+                            'emailOrPhoneNumber',
+                            `${e.country?.phonePrefix}${e.number}`
+                        )
+                    }
+                    error={errors?.emailOrPhoneNumber?.message}
+                />
             </div>
             <Button
                 disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                {t('confirm')}
+                {t('verify-mobile-number')}
             </Button>
+            <Description
+                className="mx-auto mt-10"
+                description={
+                    <>
+                        {t('remember-your-password')}
+                        <span
+                            className="cursor-pointer font-semibold text-primary-600 underline"
+                            onClick={() =>
+                                setParamsFn({ formType: FormType.getUserName })
+                            }
+                        >
+                            {t('sign-in')}
+                        </span>
+                    </>
+                }
+            />
         </form>
     )
 }

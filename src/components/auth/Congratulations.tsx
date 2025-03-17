@@ -17,13 +17,15 @@ const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
     return (
         <div className="flex flex-col items-center justify-center gap-6">
             <TickCircle className="h-20 w-20 text-success-600" />
-            <TitlePage title="Congratulations" />
-            <Description
-                className="w-full"
-                description={t(
-                    'Your-account-has-been-successfully-created!-Start-enjoying-the-ultimate-shopping-experience-with-4Sough-where-exclusive-deals-and-a-shopping-await'
-                )}
-            />
+            <div className="flex flex-col justify-start gap-1">
+                <TitlePage title="Congratulations" />
+                <Description
+                    className="w-full"
+                    description={t(
+                        'Your-account-has-been-successfully-created!-Start-enjoying-the-ultimate-shopping-experience-with-4Sough-where-exclusive-deals-and-a-shopping-await'
+                    )}
+                />
+            </div>
             <Button onClick={onClose} variant={'default'} className="w-full">
                 {t('Go-to-Home-Page')}
             </Button>
@@ -36,7 +38,7 @@ const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
                     })
                 }
             >
-                {t("Set-a-Password")}
+                {t('Set-a-Password')}
             </Button>
         </div>
     )

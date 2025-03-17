@@ -53,7 +53,7 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
         return (
             <div
                 className={cn(
-                    'relative flex w-full flex-col gap-1 bg-white',
+                    'relative flex w-full flex-col gap-1 bg-transparent',
                     className
                 )}
             >

@@ -4,19 +4,20 @@ import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 
-import useLoading from '@/hooks/useLoading'
 import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
+import { cn } from '@/lib/utils'
+import { InputType } from './VerifyEmailOrMobile'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -45,6 +46,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { param, setParamsFn, clearParams } = useParams()
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
+    const typeOfUserName = param(ParamsEnum.typeOfUserName)
     const backUrl = param(ParamsEnum.backUrl)
     const router = useRouter()
     const codeTime = param(ParamsEnum.codeTime)
@@ -151,41 +153,46 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             })
     }
 
+    const code = watch('code')
+
+    useEffect(() => {
+        if (code?.length === 6) {
+            handleSubmit(onSubmit)()
+        }
+    }, [code])
+
     const formatTime = (time: number) => {
         const minutes = Math.floor(time / 60)
         const seconds = time % 60
         return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
     }
 
-    console.log()
-
     return (
-        <form className="flex flex-col items-start justify-center gap-4">
-            <TitlePage title={translateAuth('verify-mobile-number')} />
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-start justify-center gap-4"
+        >
+            <div className="flex flex-col justify-start gap-1">
+                {typeOfUserName === InputType.VerifyEmail ? (
+                    <TitlePage title={translateAuth('Verify-Email-Address')} />
+                ) : (
+                    <TitlePage title={translateAuth('verify-mobile-number')} />
+                )}
 
-            <Description
-                description={
-                    <>
-                        {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                        <span className="text-primary-600 underline m-1">
-                            {emailOrPhoneNumber}
-                        </span>
-                        {t(
-                            'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
-                        )}
-                    </>
-                }
-            />
-
-            {/* <span
-                className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
-                onClick={() => {
-                    setParamsFn({ formType: FormType.getUserName })
-                }}
-            >
-                <Edit size="1.5rem" variant="Outline" />
-                {t('change-email-phone')}
-            </span> */}
+                <Description
+                    description={
+                        <>
+                            {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
+                            <span className="m-1 text-primary-600 underline">
+                                {emailOrPhoneNumber}
+                            </span>
+                            {t(
+                                'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
+                            )}
+                        </>
+                    }
+                />
+            </div>
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
@@ -227,50 +234,49 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 )}
             </div>
 
-            <CountdownTimer seconds={120} className="mx-auto" />
+            <CountdownTimer
+                timeLeft={timeLeft}
+                seconds={120}
+                className="mx-auto"
+            />
 
-            {timeLeft === 0 ? (
+            {
                 <span className="mx-auto text-[#6D6D6D]">
                     {t('Didn’t-get-the-code')}
                     <strong
-                        className="cursor-pointer text-[#3570DB]"
+                        className={cn(
+                            'font-medium text-primary-600',
+                            timeLeft > 0 && 'cursor-pointer'
+                        )}
                         onClick={() =>
                             setParamsFn({ formType: FormType.captchaCode })
                         }
                     >
-                        {t('resend')}
+                        {timeLeft === 0
+                            ? ` ${t('resend')} `
+                            : ` ${t('resend-in')} ${timeLeft} `}
                     </strong>
                 </span>
-            ) : (
-                <span className="mx-auto text-[#6D6D6D]">
-                    {translateAuth.rich('otp-time', {
-                        bold: (chunks) => (
-                            <strong className="text-grayscale-950">
-                                {chunks}
-                            </strong>
-                        ),
-                        time: formatTime(timeLeft),
-                    })}
-                </span>
-            )}
+            }
 
             <Button
-                onClick={handleSubmit(onSubmit)}
                 loading={isPending}
                 disabled={isPending}
-                type="button"
+                type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                {t('verify')}
+                {typeOfUserName === InputType.VerifyEmail
+                    ? t('Verify-Email-Address')
+                    : t('Verify-Mobile-Number')}
             </Button>
-            {/* <span
+            <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>
                     setParamsFn({ formType: FormType.enterPassword })
                 }
             >
                 {t('sign-password')}
-            </span> */}
+            </span>
         </form>
     )
 }

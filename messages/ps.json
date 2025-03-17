@@ -390,5 +390,12 @@
     "Congratulations": "مبارک مو شه",
     "Your-account-has-been-successfully-created!-Start-enjoying-the-ultimate-shopping-experience-with-4Sough-where-exclusive-deals-and-a-shopping-await": "ستاسو حساب په بریالیتوب سره جوړ شو! د 4Sough سره د غوره خرید تجربه وکړئ، چیرې چې ځانګړي معاملې او اسانه خرید ستاسو په انتظار دي.",
     "Go-to-Home-Page": "اصلي صفحې ته لاړ شئ",
-    "Set-a-Password": "رمز وټاکئ"
+    "Set-a-Password": "رمز وټاکئ",
+    "forgot-password": "رمز مو هیر شوی؟",
+    "Use-your-registered-phone-number-to-get-back-into-your-account": "د خپل حساب د بیرته فعالولو لپاره، د ثبت شوي تلیفون شمیره وکاروئ.",
+    "remember-your-password": "خپل رمز مو په یاد دی؟",
+    "resend-in": "بیا واستوئ په",
+    "welcome-back": "بیا هم ښه راغلاست!",
+    "Please-enter-your-password-to-access-your-account": "مهرباني وکړئ د خپل حساب ته د لاسرسي لپاره رمز داخل کړئ."
+
 }

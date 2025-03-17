@@ -6,19 +6,21 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
+import { emailRegex } from '@/lib/regex'
 import { TypeOfAction } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
+import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { DatePickerInput } from '../form/datePicker'
 import { format, parse } from 'date-fns'
-import { useTokenRedirect } from './components/useTokenredirect'
-import { emailRegex } from '@/lib/regex'
+import { toast } from 'react-toastify'
+import { DatePickerInput } from '../form/datePicker'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { AuthModal, FormType } from './AuthModal'
-import { toast } from 'react-toastify'
-import { Response } from '@/queries/types'
+import TitlePage from './components/TitlePage'
+import { useTokenRedirect } from './components/useTokenredirect'
+import Description from './components/Description'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -53,7 +55,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
         onError: (err: Response<null>) => {
-            console.log({err})
+            console.log({ err })
             let errorMessage = 'An unexpected error occurred'
 
             if (err.snackbar?.message) {
@@ -67,7 +69,9 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
                 clearParams()
-                setParamsFn({ formType: FormType.AddEmailAddress })
+                setParamsFn({ 
+                    emailOrPhoneNumber:getValues('email'),
+                    formType: FormType.verifyEmail })
                 setModal(<AuthModal />)
             }
         },
@@ -85,16 +89,18 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     return (
         <form
             className={cn(
-                'flex h-full flex-col items-start justify-around gap-4',
+                'flex h-full flex-col items-start justify-around gap-2',
                 className
             )}
         >
-            <span className="mt-4 text-3xl font-bold">
-                {t('create-an-account')}
-            </span>
-            <span className="mt-4 text-lg font-normal text-grayscale-700">
-                {t('fill-in-your-details-to-set-up-your-account')}
-            </span>
+            <div className="flex flex-col justify-start gap-1">
+                <TitlePage title={t('create-an-account')} />
+                <Description
+                    description={t(
+                        'fill-in-your-details-to-set-up-your-account'
+                    )}
+                />
+            </div>
             <InputWithActionButton
                 defaultValue={''}
                 placeholder={t('first-name')}
@@ -125,12 +131,13 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             />
             <InputWithActionButton
                 label={t('EmailAddress-(Optional)')}
+                placeholder=""
                 style={{ direction: 'ltr' }}
                 {...register('email', { validate: validateInput })}
                 error={errors?.email?.message}
             />
 
-            <div className="m-auto flex w-full flex-row items-center justify-center">
+            <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
                     onSelectDate={(date) =>
                         setValue(

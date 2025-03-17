@@ -7,9 +7,10 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import useParams from './hooks/useParams'
+import useParams, { ParamsEnum } from './hooks/useParams'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { FormType } from './AuthModal'
+import CaptchaCode from './CaptchaCode'
 
 interface AddEmailAddressProps {
     className?: string
@@ -22,9 +23,11 @@ type IFormType = {
 
 const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
     const t = useTranslations()
-    const { setParamsFn, clearParams } = useParams()
+    const { setParamsFn, clearParams, param } = useParams()
+    const needCaptcha = param(ParamsEnum.needCaptcha)
     const { hideModal } = useShowModal()
     const {
+        setError,
         register,
         getValues,
         formState: { errors },
@@ -41,6 +44,17 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
         sendCode({ emailOrPhoneNumber: data.email })
     }
     useEffect(() => {
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code !== 9014) {
+            setError('email', {
+                message: sendCodeResult?.snackbar?.message,
+            })
+        }
+        if (!sendCodeResult?.success && sendCodeResult?.error?.code === 9014) {
+            setParamsFn({
+                emailOrPhoneNumber: getValues('email'),
+                needCaptcha: true,
+            })
+        }
         if (sendCodeResult?.success === true) {
             setParamsFn({
                 emailOrPhoneNumber: getValues('email'),
@@ -50,6 +64,17 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
         }
     }, [sendCodeResult])
 
+    if (needCaptcha==='true')
+        return (
+            <CaptchaCode
+                onSuccess={() =>
+                    setParamsFn({
+                        formType: FormType.verifyEmail,
+                    })
+                }
+            />
+        )
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -58,7 +83,7 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                 className
             )}
         >
-            <div>
+            <div className='flex flex-col justify-start '>
                 <TitlePage
                     title="Add an Email Address"
                     className="flex w-full flex-row items-start justify-start"

@@ -7,23 +7,31 @@ import { v4 as uuidv4 } from 'uuid'
 import Captcha from '../captcha'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
-import useParams, { ParamsEnum } from './hooks/useParams'
 import { FormType } from './AuthModal'
+import TitlePage from './components/TitlePage'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
-interface CaptchaCodeProps {}
+interface CaptchaCodeProps {
+    onSuccess?: () => void
+    emailOrPhoneNumber?: string
+}
 
 interface IFormInput {
     captchaCode: string
     captchaKey: string
 }
-const CaptchaCode: FC<CaptchaCodeProps> = () => {
+const CaptchaCode: FC<CaptchaCodeProps> = ({
+    onSuccess,
+    emailOrPhoneNumber: userName,
+}) => {
     const t = useTranslations()
     const sendOtp = useSendOTP()
     const translateAuth = useTranslations()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
     const { param, setParamsFn } = useParams()
-    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
+    const emailOrPhoneNumber =
+        userName || param(ParamsEnum.emailOrPhoneNumber) || ''
     const {
         register,
         handleSubmit,
@@ -50,18 +58,33 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
                 type: 'manual',
                 message: sendOtp.data?.snackbar?.message,
             })
+        if (sendOtp.data?.success == true && onSuccess) {
+
+            onSuccess()
+            setParamsFn({
+                codeTime: sendOtp?.data?.result?.ts,
+                emailOrPhoneNumber,
+                needCaptcha:false
+            })
+        }
+        if (sendOtp.data?.success == true && !onSuccess) {
+            setParamsFn({
+                codeTime: sendOtp?.data?.result?.ts,
+                formType: FormType.getVerificationCode,
+                emailOrPhoneNumber,
+                needCaptcha:false
+            })
+        }
     }, [sendOtp?.data])
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4"
+            className="flex h-fit flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">
-                {translateAuth('captcha-title')}
-            </span>
+            <TitlePage title={translateAuth('captcha-title')} />
 
-            {captcha}
+            <div className="h-20">{captcha}</div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     style={{ direction: 'ltr' }}
@@ -92,14 +115,6 @@ const CaptchaCode: FC<CaptchaCodeProps> = () => {
             >
                 <Edit size="1.5rem" variant="Outline" />
                 {t('change-email-phone')}
-            </span>
-            <span
-                className="mx-auto mt-8 cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParamsFn({ formType: FormType.enterPassword })
-                }
-            >
-                {t('sign-password')}
             </span>
         </form>
     )

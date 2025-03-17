@@ -24,7 +24,7 @@ const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
                         {label}
                     </label>
                 )}
-                <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] px-3">
+                <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] px-3 bg-white">
                     <input
                         type={type}
                         className="h-10 w-full font-normal text-[#5F8D98] focus-within:outline-none"

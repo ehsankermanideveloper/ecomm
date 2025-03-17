@@ -30,9 +30,9 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
         formState: { errors },
         watch,
     } = useForm<IFormInput>()
-    const { param, setParamsFn } = useParams()
+    const { param, setParamsFn, clearParams } = useParams()
     const router = useRouter()
-    const token = param(ParamsEnum.token)
+    const token = param(ParamsEnum.token) ?? ''
 
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePassword,
@@ -50,8 +50,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             }
         },
     })
+    useEffect(() => {
+        if (!token || token.length == 0) {
+            clearParams()
+        }
+    }, [token])
 
-    const decoded = jwtDecode<{ exp: number }>(token ?? '')
+    const decoded = jwtDecode<{ exp: number }>(token)
     const [timeLeft, setTimeLeft] = useState<number>(
         decoded.exp - Math.floor(Date.now() / 1000)
     )

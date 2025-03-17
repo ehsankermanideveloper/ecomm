@@ -1,6 +1,5 @@
 'use client'
 import { useMutation } from '@tanstack/react-query'
-import { Edit } from 'iconsax-react'
 
 import { verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
 import { useTranslations } from 'next-intl'
@@ -12,6 +11,7 @@ import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import { cn } from '@/lib/utils'
 
 export enum InputType {
     VerifyEmail = 'VerifyEmail',
@@ -45,6 +45,16 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
+
+    // const {
+    //     data: sendCodeResult,
+    //     isPending: sendingCode,
+    //     mutate: sendCode,
+    // } = useSendOTP()
+
+    // useEffect(() => {
+    //     if (emailOrPhoneNumber) sendCode({ emailOrPhoneNumber })
+    // }, [emailOrPhoneNumber])
 
     const { mutate, isPending, isError } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
@@ -87,23 +97,27 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
     }
 
+    const code = watch('code')
+
+    useEffect(() => {
+        if (code?.length === 6) {
+            handleSubmit(onSubmit)()
+        }
+    }, [code])
+
     return (
-        <form
-            // onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4"
-        >
+        <form className="flex flex-col items-start justify-center gap-4">
             <span className="text-3xl font-bold">
-                {inputType === InputType.VerifyEmail &&
-                    t('Verify-Mobile-Number')}
-                {inputType === InputType.VerifyPhone &&
-                    t('Verify-Email-Address')}
+                {inputType === InputType.VerifyEmail
+                    ? t('Verify-Email-Address')
+                    : t('Verify-Mobile-Number')}
             </span>
             <Description
                 description={
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                         <span className="text-primary-600 underline">
-                            {emailOrPhoneNumber}
+                            {` ${emailOrPhoneNumber} `}
                         </span>
                         {t(
                             'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
@@ -111,17 +125,6 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     </>
                 }
             />
-
-            <CountdownTimer seconds={120} className="mx-auto" />
-            <span
-                className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
-                onClick={() => {
-                    setParamsFn({ formType: FormType.getUserName })
-                }}
-            >
-                <Edit size="1.5rem" variant="Outline" />
-                {t('change-email-phone')}
-            </span>
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
@@ -160,16 +163,40 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 )}
             </div>
 
+            <CountdownTimer
+                timeLeft={timeLeft}
+                seconds={120}
+                className="mx-auto"
+            />
+
+            {
+                <span className="mx-auto text-[#6D6D6D]">
+                    {t('Didn’t-get-the-code')}
+                    <strong
+                        className={cn(
+                            'font-medium text-primary-600',
+                            timeLeft > 0 && 'cursor-pointer'
+                        )}
+                        onClick={() =>
+                            setParamsFn({ formType: FormType.captchaCode })
+                        }
+                    >
+                        {timeLeft === 0
+                            ? ` ${t('resend')} `
+                            : ` ${t('resend-in')} ${timeLeft} `}
+                    </strong>
+                </span>
+            }
+
             <Button
                 onClick={handleSubmit(onSubmit)}
                 disabled={isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
-                {inputType === InputType.VerifyEmail &&
-                    t('Verify-Mobile-Number')}
-                {inputType === InputType.VerifyPhone &&
-                    t('Verify-Email-Address')}
+                {inputType === InputType.VerifyEmail
+                    ? t('Verify-Email-Address')
+                    : t('Verify-Mobile-Number')}
             </Button>
         </form>
     )

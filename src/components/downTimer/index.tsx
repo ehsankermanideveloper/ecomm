@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 interface CountdownTimerProps {
+    timeLeft:number
     seconds: number
     className?: string
 }
@@ -10,18 +11,20 @@ interface CountdownTimerProps {
 const CountdownTimer: React.FC<CountdownTimerProps> = ({
     seconds,
     className,
+    timeLeft
+
 }) => {
-    const [timeLeft, setTimeLeft] = useState(seconds)
+    // const [timeLeft, setTimeLeft] = useState(seconds)
 
-    useEffect(() => {
-        if (timeLeft <= 0) return
+    // useEffect(() => {
+    //     if (timeLeft <= 0) return
 
-        const timer = setInterval(() => {
-            setTimeLeft((prev) => prev - 1)
-        }, 1000)
+    //     const timer = setInterval(() => {
+    //         setTimeLeft((prev) => prev - 1)
+    //     }, 1000)
 
-        return () => clearInterval(timer)
-    }, [timeLeft])
+    //     return () => clearInterval(timer)
+    // }, [timeLeft])
 
     const progress = (timeLeft / seconds) * 100
 

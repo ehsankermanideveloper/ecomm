@@ -3,7 +3,6 @@
 import { AuthModal, FormType } from '@/components/auth/AuthModal'
 import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import CustomModal from '@/components/modals/CustomModal'
-import { Button } from '@/components/ui/button'
 import useLoading from '@/hooks/useLoading'
 import useLocale from '@/hooks/useLocale'
 import useUserData from '@/queries/user/useUserData'
@@ -19,7 +18,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     const { locale } = useLocale()
     const { status } = useUserData()
     const btnRef = useRef<HTMLButtonElement>(null)
-    const { push,back } = useRouter()
+    const { push, back } = useRouter()
     const { param } = useParams()
 
     const formType = param(ParamsEnum.formType)
@@ -48,11 +47,10 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
                         <AuthModal onClose={props.handleClose} />
                     )}
                     modalName=""
-                    className="h-[80vh] max-w-md p-0"
+                    className="h-full w-full p-0 lg:h-fit lg:w-fit"
                     onClose={handleClose}
                 />
             )}
-           
 
             {children}
         </>
