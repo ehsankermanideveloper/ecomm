@@ -1,4 +1,6 @@
-import MapWithSearch from '@/components/map/MapWithMarker'
+'use client'
+import MapWithMarker from '@/components/map/MapWithMarker'
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -10,139 +12,281 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
+import useUserData from '@/queries/user/useUserData'
 import { Map } from 'iconsax-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import GPSbutton from './GPSbutton'
 
-type FormData = {
-    country: string
-    province: string
-    city: string
-    postalCode: string
-    addressDetails: string
+export type CardAddress = {
+    countryId?: string
+    stateId?: string
+    cityId?: string
+    postalCode?: string
+    additionalForAddress?: string
     name?: string
-    phoneNumber?: string
-    deliveryInstructions?: string
+    phone?: string
     label?: string
-    setAsDefault: boolean
+    isDefault?: boolean
+    deliveryDescription?: string
 }
-
+type LocationType = {
+    location?: { lat: number; lng: number }
+    address?: string
+}
 type AddNewAddressModalProps = {
     isOpen?: boolean
     onClose?: () => void
+    address?: AddressType
 }
 
-const AddNewAddressModal = ({ isOpen, onClose }: AddNewAddressModalProps) => {
-    const [inputValue, setInputValue] = useState('')
-    const [suggestions, setSuggestions] = useState<
-        google.maps.places.AutocompletePrediction[]
-    >([])
+const AddNewAddressModal = ({
+    isOpen,
+    onClose,
+    address,
+}: AddNewAddressModalProps) => {
+    const { userData } = useUserData()
+    const lastName = userData?.lastName
+    const firstName = userData?.firstName
+    const phone = userData?.phone
+    const [isPin, setIsPin] = useState(false)
+    const [pinAddress, setPinAddress] = useState<LocationType | undefined>(
+        undefined
+    )
+    const [detailAddress, setDetailAddress] = useState<{
+        country?: string
+        state?: string
+        city?: string
+        address?: string
+    }>()
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(e.target.value)
-    }
+    const defaultValues: CardAddress | undefined = address
+        ? {
+              countryId: address?.country?.id,
+              stateId: address?.state?.id,
+              cityId: address?.city?.id,
+              postalCode: address?.postalCode,
+              additionalForAddress: address?.additionalForAddress,
+              name: address?.name,
+              phone: address?.phone,
+              label: address?.label,
+              deliveryDescription: address?.deliveryDescription,
+              isDefault: address?.isDefault,
+          }
+        : undefined
 
-    const handleSuggestionsChange = (
-        suggestions: google.maps.places.AutocompletePrediction[]
-    ) => {
-        setSuggestions(suggestions)
-    }
+    const {
+        cities,
+        countries,
+        states,
+        getStates,
+        getCities,
+        updateAddress,
+        refetch,
+    } = useAddresses()
+
+    const { partialAddInfo } = useCartActions()
 
     const {
         register,
         handleSubmit,
         control,
         formState: { errors },
-    } = useForm<FormData>({
-        defaultValues: {
-            country: 'afghanistan',
-            province: 'herat',
-            city: 'herat',
-        },
-    })
+        setValue,
+        getValues,
+    } = useForm<CardAddress>({ defaultValues })
     const [isRecipient, setIsRecipient] = useState<boolean>(false)
 
-    const onSubmit: SubmitHandler<FormData> = (data) => {
-        console.log(data)
+    const onSubmit: SubmitHandler<CardAddress> = (data) => {
+        const {
+            countryId,
+            stateId,
+            cityId,
+            phone,
+            additionalForAddress,
+            postalCode,
+            name,
+            deliveryDescription,
+            label,
+            isDefault,
+        } = data
+
+        const addressId = address?.id || undefined
+
+        const dataInsert = {
+            countryId,
+            stateId,
+            cityId,
+            additionalForAddress,
+            postalAddress: pinAddress?.address,
+            location: {
+                latitude: pinAddress?.location?.lat,
+                longitude: pinAddress?.location?.lng,
+            },
+            postalCode,
+            phone,
+            name,
+            deliveryDescription,
+            label,
+            isDefault,
+        }
+
+        if (addressId)
+            updateAddress.mutateAsync(
+                {
+                    id: addressId,
+                    data: dataInsert,
+                },
+                {
+                    onSuccess: async () => {
+                        await refetch()
+                        if (onClose) onClose()
+                    },
+                }
+            )
+        else
+            partialAddInfo(
+                {
+                    addressId,
+                    address: dataInsert,
+                },
+                {
+                    onSuccess: async () => {
+                        await refetch()
+                        if (onClose) onClose()
+                    },
+                }
+            )
     }
+
+    useEffect(() => {
+        if (!address?.id) return
+
+        if (address?.country?.id) getStates(address?.country?.id)
+        if (address?.state?.id) getCities(address?.state?.id)
+        setDetailAddress({
+            country: address?.country?.name,
+            state: address?.state?.name,
+            city: address?.city?.name,
+            address: address?.additionalForAddress,
+        })
+        setPinAddress({
+            address: address?.postalAddress,
+            location: {
+                lat: address?.location?.latitude as number,
+                lng: address?.location?.longitude as number,
+            },
+        })
+    }, [address])
+
+    useEffect(() => {
+        if (isRecipient) {
+            setValue('name', firstName + ' ' + lastName)
+            setValue('phone', phone)
+        }
+    }, [isRecipient])
 
     return (
         <>
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="hidden space-y-4"
-            >
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
-                    <FormField label="Country" error={errors.country}>
+                    <FormField label="Country" error={errors.countryId}>
                         <Controller
-                            name="country"
+                            name="countryId"
                             control={control}
                             rules={{ required: 'Country is required' }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
-                                    onValueChange={field.onChange}
+                                    onValueChange={(value) => {
+                                        field.onChange(value)
+                                        getStates(value)
+                                        setDetailAddress((prev) => ({
+                                            ...prev,
+                                            country: countries?.result?.find(
+                                                (f) => f.id === value
+                                            )?.name,
+                                        }))
+                                    }}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Country" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="afghanistan">
-                                            Afghanistan
-                                        </SelectItem>
-                                        <SelectItem value="other">
-                                            Other
-                                        </SelectItem>
+                                        {countries?.result?.map((country) => (
+                                            <SelectItem value={country?.id}>
+                                                {country?.name}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             )}
                         />
                     </FormField>
-                    <FormField label="Province" error={errors.province}>
+                    <FormField label="Province" error={errors.stateId}>
                         <Controller
-                            name="province"
+                            name="stateId"
                             control={control}
                             rules={{ required: 'Province is required' }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
-                                    onValueChange={field.onChange}
+                                    onValueChange={(value) => {
+                                        field.onChange(value)
+                                        getCities(value)
+
+                                        setDetailAddress((prev) => ({
+                                            ...prev,
+                                            state: states?.result?.find(
+                                                (f) => f.id === value
+                                            )?.name,
+                                        }))
+                                    }}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Province" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="herat">
-                                            Herat
-                                        </SelectItem>
-                                        <SelectItem value="other">
-                                            Other
-                                        </SelectItem>
+                                        {states?.result?.map((state) => (
+                                            <SelectItem value={state?.id}>
+                                                {state?.name}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             )}
                         />
                     </FormField>
-                    <FormField label="City" error={errors.city}>
+                    <FormField label="City" error={errors.cityId}>
                         <Controller
-                            name="city"
+                            name="cityId"
                             control={control}
                             rules={{ required: 'City is required' }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
-                                    onValueChange={field.onChange}
+                                    onValueChange={(value) => {
+                                        field.onChange(value)
+
+                                        setDetailAddress((prev) => ({
+                                            ...prev,
+                                            city: cities?.result?.find(
+                                                (f) => f.id === value
+                                            )?.name,
+                                        }))
+                                    }}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select City" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="herat">
-                                            Herat
-                                        </SelectItem>
-                                        <SelectItem value="other">
-                                            Other
-                                        </SelectItem>
+                                        {cities?.result?.map((city) => (
+                                            <SelectItem value={city?.id}>
+                                                {city?.name}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             )}
@@ -159,25 +303,54 @@ const AddNewAddressModal = ({ isOpen, onClose }: AddNewAddressModalProps) => {
                 </div>
                 <FormField
                     label="Address Details"
-                    error={errors.addressDetails}
+                    error={errors.additionalForAddress}
                 >
-                    <Input
-                        {...register('addressDetails', {
-                            required: 'Address Details are required',
-                        })}
-                        placeholder="Enter details like House No., Street name, District, Area etc."
-                    />
+                    <Controller
+                        name="additionalForAddress"
+                        control={control}
+                        rules={{ required: 'Address details are required' }}
+                        render={({ field }) => (
+                            <div className="relative flex items-center">
+                                <Input
+                                    placeholder="Enter details like House No., Street name, District, Area etc."
+                                    defaultValue={detailAddress?.address}
+                                    onChange={(value) => {
+                                        field.onChange(value.target.value)
+                                        setDetailAddress((prev) => ({
+                                            ...prev,
+                                            address: value.target.value,
+                                        }))
+                                    }}
+                                />
+
+                                <GPSbutton
+                                    className="absolute end-0 hover:scale-105 hover:bg-transparent"
+                                    onChangeValue={(value) => {
+                                        setDetailAddress((prev) => ({
+                                            ...prev,
+                                            address: value,
+                                        }))
+                                    }}
+                                />
+                            </div>
+                        )}
+                    ></Controller>
                 </FormField>
 
-                <a
-                    href="#"
-                    className="flex items-center gap-1 text-sm text-primary-600"
-                >
-                    <Map size={16} />
-                    <span className="underline">
-                        Place a Pin on Map for This Address
-                    </span>
-                </a>
+                {(detailAddress?.address || address?.postalAddress) && (
+                    <button
+                        type="button"
+                        className="flex items-center gap-1 text-sm text-primary-600"
+                        onClick={() => setIsPin(true)}
+                    >
+                        <Map size={16} />
+                        <span className="underline">
+                            {pinAddress?.address ??
+                                'Place a Pin on Map for This Address'}
+                        </span>
+                    </button>
+                )}
+
                 <div className="flex flex-col gap-4">
                     <p className="text-lg font-semibold text-grayscale-950">
                         Recipient Details
@@ -194,36 +367,43 @@ const AddNewAddressModal = ({ isOpen, onClose }: AddNewAddressModalProps) => {
                             I am the recipient
                         </span>
                     </label>
-                    {!isRecipient && (
-                        <div className="grid grid-cols-2 gap-4">
-                            <FormField label="Name" error={errors.name}>
-                                <Input
-                                    {...register('name', {
-                                        required: 'Name is required',
-                                    })}
-                                    placeholder="Enter Name"
-                                />
-                            </FormField>
-                            <FormField
-                                label="Phone Number"
-                                error={errors.phoneNumber}
-                            >
-                                <Input
-                                    {...register('phoneNumber', {
-                                        required: 'Phone Number is required',
-                                    })}
-                                    placeholder="+93 xxx-xxx-xxx"
-                                />
-                            </FormField>
-                        </div>
-                    )}
+                    <div className="grid grid-cols-2 gap-4">
+                        <FormField label="Name" error={errors.name}>
+                            <Input
+                                {...register('name', {
+                                    required: 'Name is required',
+                                })}
+                                placeholder="Enter Name"
+                                disabled={isRecipient ? true : false}
+                                className={
+                                    isRecipient
+                                        ? 'bg-grayscale-50 text-grayscale-600'
+                                        : ''
+                                }
+                            />
+                        </FormField>
+                        <FormField label="Phone Number" error={errors.phone}>
+                            <Input
+                                {...register('phone', {
+                                    required: 'Phone Number is required',
+                                })}
+                                placeholder="+93 xxx-xxx-xxx"
+                                disabled={isRecipient ? true : false}
+                                className={
+                                    isRecipient
+                                        ? 'bg-grayscale-50 text-grayscale-600'
+                                        : ''
+                                }
+                            />
+                        </FormField>
+                    </div>
 
                     <FormField
                         label="Delivery Instructions (Optional)"
-                        error={errors.deliveryInstructions}
+                        error={errors.deliveryDescription}
                     >
                         <Textarea
-                            {...register('deliveryInstructions')}
+                            {...register('deliveryDescription')}
                             placeholder="Provide detailed instructions for the delivery agent"
                         />
                     </FormField>
@@ -248,7 +428,17 @@ const AddNewAddressModal = ({ isOpen, onClose }: AddNewAddressModalProps) => {
                         </FormField>
                     </div>
                     <label className="flex items-center gap-2 text-sm text-grayscale-950">
-                        <Checkbox {...register('setAsDefault')} />
+                        <Controller
+                            name="isDefault"
+                            control={control}
+                            render={({ field }) => (
+                                <input
+                                    type="checkbox"
+                                    onChange={field.onChange}
+                                    checked={getValues('isDefault')}
+                                />
+                            )}
+                        />
                         Set this as my default address
                     </label>
                 </div>
@@ -264,49 +454,23 @@ const AddNewAddressModal = ({ isOpen, onClose }: AddNewAddressModalProps) => {
                     <Button type="submit">Add Address</Button>
                 </div>
             </form>
-            <div className="App">
-                <h1>Google Map with Dynamic Marker and Search</h1>
-                <div style={{ marginBottom: '16px' }}>
-                    <input
-                        type="text"
-                        placeholder="Search for a location"
-                        value={inputValue}
-                        onChange={handleInputChange}
-                        style={{
-                            boxSizing: 'border-box',
-                            border: '1px solid transparent',
-                            width: '100%',
-                            height: '40px',
-                            padding: '0 12px',
-                            borderRadius: '4px',
-                            boxShadow: '0 2px 6px rgba(0, 0, 0, 0.3)',
-                            fontSize: '14px',
-                            outline: 'none',
-                            textOverflow: 'ellipses',
+
+            <Modal2
+                component={
+                    <MapWithMarker
+                        defaultAddress={`${detailAddress?.address}, ${detailAddress?.city}, ${detailAddress?.state}, ${detailAddress?.country}`}
+                        onChangeValue={(data) => {
+                            setIsPin(false)
+                            setPinAddress(data)
                         }}
+                        backHandle={() => setIsPin(false)}
                     />
-                    <MapWithSearch
-                        defaultCenter={{ lat: 40.7128, lng: -74.006 }} // New York
-                        defaultZoom={10}
-                        inputValue={inputValue}
-                        onInputChange={setInputValue}
-                        onSuggestionsChange={handleSuggestionsChange}
-                    />
-                    {/* Display suggestions */}
-                    <ul>
-                        {suggestions.map((suggestion, index) => (
-                            <li
-                                key={index}
-                                onClick={() =>
-                                    setInputValue(suggestion.description)
-                                }
-                            >
-                                {suggestion.description}
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
+                }
+                trigger=""
+                modalName=""
+                open={isPin}
+                className="h-auto max-w-[40rem]"
+            />
         </>
     )
 }

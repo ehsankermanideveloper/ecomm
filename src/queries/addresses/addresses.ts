@@ -57,6 +57,9 @@ export type AddressType = {
         id: string
         name: string
     }
+    label?: string
+    isDefault?: boolean
+    deliveryDescription?: string
 }
 
 export type GetAddressWithLocationType = {
@@ -79,17 +82,17 @@ export type GetAddressWithLocationType = {
 }
 
 export type NewAddress = {
-    id: string
-    countryId: string
-    cityId: string
-    stateId: string
-    postalAddress: string
-    additionalForAddress: string
-    location: Location
-    postalCode: string
-    name: string
-    phone: string
-    type: 'user' | 'store'
+    id?: string
+    countryId?: string
+    cityId?: string
+    stateId?: string
+    postalAddress?: string
+    additionalForAddress?: string
+    location?: Location
+    postalCode?: string
+    name?: string
+    phone?: string
+    type?: 'user' | 'store'
 }
 
 export type CountryType = {
@@ -170,6 +173,12 @@ const deleteAddressApi = async (id: string): Promise<Response<null>> => {
     return response.json()
 }
 
+const defaultAddressApi = async (addressId: string): Promise<Response<null>> =>
+    await fetchWithAuth(`/locations/addresses/set-default/${addressId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+    }).then((r) => r.json())
+
 const getAddressWithLocationApi = async (
     location: Location
 ): Promise<Response<GetAddressWithLocationType>> => {
@@ -202,6 +211,8 @@ export const useAddresses = () => {
             toast.error('Something went wrong!')
         },
     })
+
+    const defaultAddress = useMutation({ mutationFn: defaultAddressApi })
 
     const updateAddress = useMutation({
         mutationFn: updateAddressApi,
@@ -277,5 +288,6 @@ export const useAddresses = () => {
         deleteAddress,
         updateAddress,
         refetch,
+        defaultAddress,
     }
 }

@@ -14,8 +14,10 @@ import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import { PersistGate } from 'redux-persist/integration/react'
 import { createContext, Dispatch, SetStateAction, useState } from 'react'
+import { LoadScript } from '@react-google-maps/api'
 
 export const dashboardCTX = createContext<ValueType | undefined>(undefined)
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
 
 type HeaderType = {
     title: string
@@ -45,11 +47,16 @@ export default function AppProviders({ children }: Props) {
         <Provider store={store}>
             <PersistGate persistor={persistor} loading={null}>
                 <dashboardCTX.Provider value={value}>
-                    <QueryClientProvider client={queryClient}>
-                        {children}
-                        <ToastContainer position="top-center" />
-                        <ReactQueryDevtools initialIsOpen={false} />
-                    </QueryClientProvider>
+                    <LoadScript
+                        googleMapsApiKey={GOOGLE_MAPS_API_KEY}
+                        libraries={['places']}
+                    >
+                        <QueryClientProvider client={queryClient}>
+                            {children}
+                            <ToastContainer position="top-center" />
+                            <ReactQueryDevtools initialIsOpen={false} />
+                        </QueryClientProvider>
+                    </LoadScript>
                 </dashboardCTX.Provider>
             </PersistGate>
         </Provider>

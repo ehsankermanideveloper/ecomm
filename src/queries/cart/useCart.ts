@@ -8,7 +8,6 @@ import {
 } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -296,7 +295,7 @@ export const useCartActions = () => {
             console.log(error.message)
         },
     })
-    const { mutate: partialAddInfo } = useMutation({
+    const { mutateAsync: partialAddInfo } = useMutation({
         mutationFn: async (data: PartialDataType) =>
             await partialAddInfoAPI(data),
         onMutate: () => {
@@ -349,5 +348,6 @@ export const useCartActions = () => {
         getDeliveryDates,
         placeOrder,
         placeOrderData,
+        refetch,
     }
 }

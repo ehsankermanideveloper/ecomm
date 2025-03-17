@@ -41,7 +41,21 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     </Button>
                 )
             }
-            modalName={''}
+            modalName={
+                <div className="relative flex flex-col">
+                    <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                        <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                            <LocationAdd size={20} />
+                        </div>
+                    </div>
+                    <div>
+                        <p className="text-lg font-semibold">Add New Address</p>
+                        <p className="text-sm font-medium text-grayscale-700">
+                            Add your new address here.
+                        </p>
+                    </div>
+                </div>
+            }
             onClose={onClose}
             component={
                 <>
