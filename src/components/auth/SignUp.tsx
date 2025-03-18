@@ -17,6 +17,8 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
+import TitlePage from './components/TitlePage'
+import Description from './components/Description'
 
 interface SignUpProps {
     className?: string
@@ -86,7 +88,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     ),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                     formType: FormType.captchaCode,
-                    type:TypeOfAction.SIGNUP
+                    type: TypeOfAction.SIGNUP,
                 })
                 return
             } else {
@@ -95,7 +97,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 })
                 setParamsFn({
                     ...result,
-                    type:TypeOfAction.SIGNUP,
+                    type: TypeOfAction.SIGNUP,
                     lastName: getValues('lastName'),
                     firstName: getValues('firstName'),
                     birthDate: format(
@@ -117,16 +119,14 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     return (
         <form
             className={cn(
-                'flex h-full flex-col items-start justify-around gap-4',
+                'flex h-full flex-col items-start justify-start gap-1',
                 className
             )}
         >
-            <span className="mt-4 text-3xl font-bold">
-                {t('create-an-account')}
-            </span>
-            <span className="mt-4 text-lg font-normal text-grayscale-700">
-                {t('fill-in-your-details-to-set-up-your-account')}
-            </span>
+            <TitlePage title={t('create-an-account')} />
+            <Description
+                description={t('fill-in-your-details-to-set-up-your-account')}
+            />
             <InputWithActionButton
                 defaultValue={''}
                 placeholder={t('first-name')}
@@ -173,7 +173,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.emailOrPhoneNumber?.message}
             />
 
-            <div className="m-auto flex w-full flex-row items-center justify-center">
+            <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
                     onSelectDate={(date) =>
                         setValue(
@@ -205,12 +205,12 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
-                className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 {t('sign-up')}
             </Button>
 
-            <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
+            <span className=" flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
                 <span className="">{t('already-have-an-account?')}</span>
                 <Button
                     onClick={() =>

@@ -397,5 +397,9 @@
     "remember-your-password": "Remember your Password? ",
     "resend-in": "Resend in",
     "welcome-back": "Welcome back!",
-    "Please-enter-your-password-to-access-your-account": "Please enter your password to access your account."
+    "Please-enter-your-password-to-access-your-account": "Please enter your password to access your account.",
+
+    "enter-your-otp":"Enter your OTP",
+    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue":"Enter the 6-digital code from your email to verify and continue"
+   
 }

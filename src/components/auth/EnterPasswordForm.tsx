@@ -7,7 +7,7 @@ import { Edit } from 'iconsax-react'
 
 import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
-import { ReactNode, useState, type FC } from 'react'
+import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 
@@ -38,6 +38,18 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const [captcha, setCaptcha] = useState<ReactNode>()
 
     const { data, mutate: sendCode } = useSendOTP()
+
+    useEffect(() => {
+      
+        if (data?.success === true) {
+            setParamsFn({
+                codeTime: data?.result?.ts,
+                formType: FormType.getVerificationCode,
+            })
+        }
+        if (!data?.success && data?.error?.code === 9014)
+            setParamsFn({ needCaptcha: true, formType: FormType.captchaCode })
+    }, [data])
 
     const {
         register,
@@ -166,7 +178,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                         ? setParamsFn({
                               formType: FormType.captchaCode,
                           })
-                        : sendCode({ emailOrPhoneNumber })
+                        : sendCode({ emailOrPhoneNumber, otpRequired: true })
                 }
             >
                 {t('sign-otp')}

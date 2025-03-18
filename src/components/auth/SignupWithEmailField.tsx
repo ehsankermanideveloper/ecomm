@@ -89,7 +89,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     return (
         <form
             className={cn(
-                'flex h-full flex-col items-start justify-around gap-2',
+                'flex h-full flex-col items-start justify-start gap-2',
                 className
             )}
         >
@@ -120,7 +120,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 placeholder={t('last-name')}
                 label={t('last-name')}
                 className="direction-alternate-reverse"
-                autoFocus
                 {...register('lastName', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -133,7 +132,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 label={t('EmailAddress-(Optional)')}
                 placeholder=""
                 style={{ direction: 'ltr' }}
-                {...register('email', { validate: validateInput })}
+                {...register('email', { validate: validateInput,required:false })}
                 error={errors?.email?.message}
             />
 

@@ -18,6 +18,7 @@ import SignUp from './SignUp'
 import SignupWithEmailField from './SignupWithEmailField'
 import SignupWithPhoneField from './SignupWithPhoneField'
 import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
+import VerifyCodeForgotPassword from './VerifyCodeForgotPassword'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -35,6 +36,7 @@ export enum FormType {
     AddPhoneNumber = 'AddPhoneNumber',
     verifyEmail = 'verifyEmail',
     verifyMobile = 'verifyMobile',
+    verifyUserForChangePassword = 'verifyUserForChangePassword',
 }
 
 export function AuthModal({
@@ -77,7 +79,12 @@ export function AuthModal({
                 return <VerifyEmailOrMobile inputType={InputType.VerifyPhone} />
             case FormType.verifyEmail:
                 return <VerifyEmailOrMobile inputType={InputType.VerifyEmail} />
+            case FormType.verifyUserForChangePassword:
+                return <VerifyCodeForgotPassword />
             default:
+                // return <SignupWithEmailField />
+
+
                 return <GetNumberOrEmailForm />
         }
     }

@@ -6,22 +6,20 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
-import { CountryType } from '@/queries/addresses/addresses'
-import { TypeOfAction, useSendOTP } from '@/queries/auth'
+import { TypeOfAction } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
-import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { DatePickerInput } from '../form/datePicker'
-import { PhoneNumberInput } from '../form/phoneNumberInput'
-import { AuthModal, FormType } from './AuthModal'
+import { useMutation } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
 import { toast } from 'react-toastify'
+import { DatePickerInput } from '../form/datePicker'
+import { PhoneNumberInput } from '../form/phoneNumberInput'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
-import TitlePage from './components/TitlePage'
+import { AuthModal, FormType } from './AuthModal'
 import Description from './components/Description'
+import TitlePage from './components/TitlePage'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -51,7 +49,6 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
- 
     const { setParamsFn } = useParams()
 
     const { data, mutate, isPending } = useMutation({
@@ -65,9 +62,10 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
 
-                setParamsFn({ 
-                    emailOrPhoneNumber:getValues('phone'),
-                    formType: FormType.verifyMobile })
+                setParamsFn({
+                    emailOrPhoneNumber: getValues('phone'),
+                    formType: FormType.verifyMobile,
+                })
                 setModal(<AuthModal />)
             }
         },
@@ -84,7 +82,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 className
             )}
         >
-            <div className="flex flex-col justify-start ">
+            <div className="flex flex-col justify-start">
                 <TitlePage title={t('create-an-account')} />
                 <Description
                     description={t(
@@ -111,7 +109,6 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 placeholder={t('last-name')}
                 label={t('last-name')}
                 className="direction-alternate-reverse"
-                autoFocus
                 {...register('lastName', {
                     required: {
                         message: t('ThisFieldIsRequired'),

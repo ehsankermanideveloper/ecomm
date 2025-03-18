@@ -9,6 +9,7 @@ type Props = {
     emailOrPhoneNumber: string
     captchaCode?: string
     captchaKey?: string
+    otpRequired?:boolean
 }
 
 type Result = {
@@ -33,8 +34,7 @@ export const useSendOTP = () => {
     const { data, mutate, error, isPending } = useMutation({
         mutationFn: sendOTP,
         onSuccess: ({ success,error, result }) => {
-            if (!success) {
-                
+            if (!success) {                
                 toast.info(result?.message)
             }
         },

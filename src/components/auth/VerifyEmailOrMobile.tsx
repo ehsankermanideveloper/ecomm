@@ -175,7 +175,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     <strong
                         className={cn(
                             'font-medium text-primary-600',
-                            timeLeft > 0 && 'cursor-pointer'
+                            timeLeft === 0 && 'cursor-pointer'
                         )}
                         onClick={() =>
                             setParamsFn({ formType: FormType.captchaCode })
@@ -183,7 +183,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     >
                         {timeLeft === 0
                             ? ` ${t('resend')} `
-                            : ` ${t('resend-in')} ${timeLeft} `}
+                            : ` ${t('resend-in')} ${formatTime(timeLeft)} `}
                     </strong>
                 </span>
             }

@@ -246,7 +246,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <strong
                         className={cn(
                             'font-medium text-primary-600',
-                            timeLeft > 0 && 'cursor-pointer'
+                            timeLeft === 0 && 'cursor-pointer'
                         )}
                         onClick={() =>
                             setParamsFn({ formType: FormType.captchaCode })

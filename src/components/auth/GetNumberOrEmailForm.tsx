@@ -12,6 +12,8 @@ import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import CaptchaCode from './CaptchaCode'
+import TitlePage from './components/TitlePage'
+import Description from './components/Description'
 
 interface GetNumberOrEmailFormProps {
     className?: string
@@ -103,24 +105,27 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         <form
             onSubmit={handleSubmit(onSubmit)}
             className={cn(
-                'flex h-full flex-col items-start justify-around',
+                'flex h-full flex-col items-start justify-start gap-3',
                 className
             )}
         >
             <Image
                 src={mainAuth}
                 alt=""
-                width={150}
-                height={150}
-                className="m-auto"
+                width={120}
+                height={120}
+                className="mx-auto"
             />
-            <span className="mt-4 text-3xl font-bold">
-                {t('Let’s-Get-Started')}
-            </span>
-            <span className="mt-4 text-lg font-normal text-grayscale-700">
-                {t('Enter-your-email-or-phone-number-to-get-started')}
-            </span>
-            <div className="mt-8 flex w-full flex-col">
+            <div>
+                <TitlePage title={t('Let’s-Get-Started')} />
+                <Description
+                    description={t(
+                        'Enter-your-email-or-phone-number-to-get-started'
+                    )}
+                />
+            </div>
+
+            <div className="flex w-full flex-col">
                 <InputWithActionButton
                     placeholder={t(
                         'Enter-your-email-or-phone-number-to-get-started'
@@ -141,11 +146,10 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 )}
             </div>
             <Button
-                onClick={handleSubmit(onSubmit)}
                 loading={sendingCode}
                 disabled={sendingCode}
-                type="button"
-                className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                type="submit"
+                className="float-right mt-4 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >
                 {t('sign-in')}
             </Button>
@@ -153,7 +157,8 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
                 <span className="">{t('Don’t-have-an-account?')}</span>
                 <Button
-                    type="submit"
+                    onClick={() => setParamsFn({ formType: FormType.signup })}
+                    type="button"
                     variant="ghost"
                     className="p-1 font-bold text-primary-600 underline"
                 >

@@ -396,7 +396,10 @@
     "remember-your-password": "رمز عبور خود را به خاطر دارید؟",
     "resend-in": "ارسال مجدد در",
     "welcome-back": "خوش آمدید!",
-    "Please-enter-your-password-to-access-your-account": "لطفاً رمز عبور خود را برای دسترسی به حساب خود وارد کنید."
+    "Please-enter-your-password-to-access-your-account": "لطفاً رمز عبور خود را برای دسترسی به حساب خود وارد کنید.",
+    "enter-your-otp": "کد تأیید خود را وارد کنید",
+    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "کد شش رقمی ارسال شده به ایمیل خود را وارد کنید تا تأیید و ادامه دهید"
+
 
 
 }

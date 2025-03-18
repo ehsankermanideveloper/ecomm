@@ -396,6 +396,7 @@
     "remember-your-password": "خپل رمز مو په یاد دی؟",
     "resend-in": "بیا واستوئ په",
     "welcome-back": "بیا هم ښه راغلاست!",
-    "Please-enter-your-password-to-access-your-account": "مهرباني وکړئ د خپل حساب ته د لاسرسي لپاره رمز داخل کړئ."
-
+    "Please-enter-your-password-to-access-your-account": "مهرباني وکړئ د خپل حساب ته د لاسرسي لپاره رمز داخل کړئ.",
+    "enter-your-otp": "خپل OTP داخل کړئ",
+    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "د تایید او دوام ورکولو لپاره، له خپل ایمیل څخه شپږ عددي کوډ داخل کړئ"
 }

@@ -12,6 +12,7 @@ import { FormType } from './AuthModal'
 import TitlePage from './components/TitlePage'
 import Description from './components/Description'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
+import { forgotPassword } from '@/queries/auth/forgotPassword'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -29,6 +30,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         register,
         handleSubmit,
         setValue,
+        getValues,
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -37,54 +39,42 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         isPending: sendingCode,
         mutate: sendCode,
     } = useSendOTP()
+
     const { param, setParamsFn } = useParams()
-    const { setLoading } = useLoading()
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
-        mutationFn: checkUser,
+        mutationFn: forgotPassword,
     })
-
-    useEffect(() => {
-        setLoading(isPending)
-    }, [isPending])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
 
     useEffect(() => {
-        if (isSuccess && data?.result?.available === true) {
-            if (data.result.needCaptcha)
-                setParamsFn({
-                    emailOrPhoneNumber,
-                    formType: FormType.captchaCode,
-                    type: TypeOfAction.FORGOTPASSWORD,
-                })
-            else {
-                setParamsFn({
-                    emailOrPhoneNumber,
-                    type: TypeOfAction.FORGOTPASSWORD,
-                })
-                sendCode({ emailOrPhoneNumber })
-            }
-        }
-        if (isSuccess && data?.result?.available === false) {
+        if (isSuccess && data?.success === true) {
+            sendCode({ emailOrPhoneNumber })
+        } else if (!data?.success)
             setError('emailOrPhoneNumber', {
                 message: data?.snackbar?.message,
             })
-        }
-
-        if (data?.snackbar?.message)
-            setError('emailOrPhoneNumber', { message: data?.snackbar?.message })
     }, [isSuccess, data, error, isPending])
 
-    const validateInput = (value: string) => {
-        if (!value) return 'Email or phone is required'
-        if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
-        return 'Please enter a valid email address.'
-    }
+    useEffect(() => {
+        if (!sendCodeResult?.success)
+            setError('emailOrPhoneNumber', {
+                message: sendCodeResult?.snackbar?.message,
+            })
+        if (sendCodeResult?.success === true) {
+            setParamsFn({
+                formType: FormType.verifyUserForChangePassword,
+                type: TypeOfAction.FORGOTPASSWORD,
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                codeTime: sendCodeResult?.result?.ts,
+            })
+        }
+    }, [sendCodeResult])
 
     return (
         <form
@@ -119,7 +109,8 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 />
             </div>
             <Button
-                disabled={isPending}
+                disabled={isPending || sendingCode}
+                loading={sendingCode || isPending}
                 type="submit"
                 className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
             >

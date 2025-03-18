@@ -15,7 +15,7 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({ children, className }) => {
     return (
         <div
             className={cn(
-                '-mt-5 flex h-full w-full flex-col justify-between bg-white p-5  lg:h-[740px] lg:w-[400px]',
+                '-mt-5 flex h-full w-full flex-col justify-between bg-white p-5 pt-0  lg:h-[740px] lg:w-[400px]',
                 className
             )}
             style={{

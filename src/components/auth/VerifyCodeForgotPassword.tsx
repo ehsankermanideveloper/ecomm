@@ -1,0 +1,188 @@
+'use client'
+import { useMutation } from '@tanstack/react-query'
+
+import { cn } from '@/lib/utils'
+import { TypeOfAction, verifyOTP } from '@/queries/auth'
+import { useTranslations } from 'next-intl'
+import { useEffect, useState, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import OtpInput from 'react-otp-input'
+import CountdownTimer from '../downTimer'
+import { Button } from '../ui/button'
+import { FormType } from './AuthModal'
+import Description from './components/Description'
+import useParams, { ParamsEnum } from './hooks/useParams'
+import TitlePage from './components/TitlePage'
+
+interface VerifyCodeForgotPasswordProps {}
+
+interface IFormInput {
+    emailOrPhoneNumber: string
+    code: string
+}
+
+const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
+    const [timeLeft, setTimeLeft] = useState<number>(120)
+
+    const t = useTranslations()
+    const translateAuth = useTranslations()
+
+    const { param, setParamsFn, clearParams } = useParams()
+
+    const codeTime = param(ParamsEnum.codeTime)
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
+
+    const {
+        handleSubmit,
+        watch,
+        setValue,
+        setError,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    const { mutate, isPending, isError } = useMutation({
+        mutationFn: verifyOTP,
+        onSuccess: ({ success, snackbar, result }) => {
+            if (success === true &&result?.token?.accessToken)
+                setParamsFn({
+                    formType: FormType.changePassword,
+                    token: result?.token.accessToken,
+                })
+            else {
+                setError('code', { message: snackbar?.message })
+            }
+        },
+    })
+
+    useEffect(() => {
+        const timerId = setInterval(() => {
+            setTimeLeft(() => {
+                const currentTime = Math.floor(Date.now())
+                const codeTimestamp = parseInt(codeTime ?? '0', 10)
+
+                const differenceInMilliseconds =
+                    120 - (currentTime - codeTimestamp) / 1000
+                const differenceInSeconds = Math.floor(differenceInMilliseconds)
+
+                return differenceInSeconds > 0 ? differenceInSeconds : 0
+            })
+        }, 1000)
+        return () => clearInterval(timerId)
+    }, [])
+
+    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+        if (emailOrPhoneNumber)
+            mutate({
+                code: data.code,
+                emailOrPhoneNumber: emailOrPhoneNumber,
+                type: TypeOfAction.FORGOTPASSWORD,
+            })
+    }
+
+    const formatTime = (time: number) => {
+        const minutes = Math.floor(time / 60)
+        const seconds = time % 60
+        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
+    }
+
+    const code = watch('code')
+
+    useEffect(() => {
+        if (code?.length === 6) {
+            handleSubmit(onSubmit)()
+        }
+    }, [code])
+
+    return (
+        <form 
+        onSubmit={handleSubmit(onSubmit)}
+        className="flex flex-col items-start justify-center gap-4">
+            <TitlePage title={t('enter-your-otp')} />
+
+            <Description
+                description={
+                    <>
+                        {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
+                        <span className="text-primary-600 underline">
+                            {` ${emailOrPhoneNumber} `}
+                        </span>
+                        {t(
+                            'Enter-the-6-digital-code-from-your-email-to-verify-and-continue'
+                        )}
+                    </>
+                }
+            />
+
+            <div className="mx-auto w-fit justify-center">
+                <div style={{ direction: 'ltr' }}>
+                    <OtpInput
+                        value={watch('code')}
+                        onChange={(code) => setValue('code', code)}
+                        shouldAutoFocus
+                        numInputs={6}
+                        renderSeparator={<span className="w-2"></span>}
+                        inputType="number"
+                        renderInput={(props, index) => (
+                            <input
+                                {...props}
+                                className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                                    isError ? '!border-error !text-error' : ''
+                                }`}
+                                placeholder="-"
+                                onInput={(e) => {
+                                    e.currentTarget.style.borderColor =
+                                        '#3570DB'
+                                    e.currentTarget.style.color = '#3570DB'
+                                }}
+                            />
+                        )}
+                        inputStyle={{
+                            direction: 'ltr',
+                            width: 48,
+                            height: 48,
+                            borderRadius: 12,
+                            fontSize: 20,
+                        }}
+                    />
+                </div>
+                {errors.code && (
+                    <span className="text-red-500">{errors.code.message}</span>
+                )}
+            </div>
+
+            <CountdownTimer
+                timeLeft={timeLeft}
+                seconds={120}
+                className="mx-auto"
+            />
+
+            {
+                <span className="mx-auto text-[#6D6D6D]">
+                    {t('Didn’t-get-the-code')}
+                    <strong
+                        className={cn(
+                            'font-medium text-primary-600',
+                            timeLeft === 0 && 'cursor-pointer'
+                        )}
+                        onClick={() =>
+                            setParamsFn({ formType: FormType.captchaCode })
+                        }
+                    >
+                        {timeLeft === 0
+                            ? ` ${t('resend')} `
+                            : ` ${t('resend-in')} ${formatTime(timeLeft)} `}
+                    </strong>
+                </span>
+            }
+
+            <Button
+                disabled={isPending}
+                type="submit"
+                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+            >
+                {t('continue')}
+            </Button>
+        </form>
+    )
+}
+export default VerifyCodeForgotPassword

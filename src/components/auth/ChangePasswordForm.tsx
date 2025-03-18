@@ -1,17 +1,17 @@
-import useQueryParams from '@/hooks/useQueryParams'
 import { changePassword } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { jwtDecode } from 'jwt-decode'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { FC, useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import { InputPassword } from '../form/InputPassword'
 import { Button } from '../ui/button'
-import { useTranslations } from 'next-intl'
-import useParams, { ParamsEnum } from './hooks/useParams'
-import { toast } from 'react-toastify'
 import { FormType } from './AuthModal'
+import TitlePage from './components/TitlePage'
+import useParams, { ParamsEnum } from './hooks/useParams'
 
 interface ChangePasswordFormProps {}
 
@@ -34,6 +34,10 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const router = useRouter()
     const token = param(ParamsEnum.token) ?? ''
 
+    if (!token) {
+        setParamsFn({ formType: FormType.getUserNameForgetPassword })
+        return null
+    }
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePassword,
         onSuccess: ({ success, snackbar }) => {
@@ -98,7 +102,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">{t('password-change')}</span>
+            <TitlePage title={t('password-change')} />
 
             <div className="text-red-500">
                 {t('time-left', {
