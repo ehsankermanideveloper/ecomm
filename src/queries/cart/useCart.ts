@@ -53,7 +53,7 @@ const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
     return response.json()
 }
 
-const deleteFromCartAPI = async (itemId: string): Promise<any> => {
+const deleteFromCartAPI = async (itemId: string): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'DELETE',
     })
@@ -206,7 +206,9 @@ export const getDeliveryDateAPI = async (
     return response.json()
 }
 
-const partialAddInfoAPI = async (data: PartialDataType) => {
+const partialAddInfoAPI = async (
+    data: PartialDataType
+): Promise<Response<null>> => {
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/info/${cartId}`, {
         method: 'POST',
@@ -336,7 +338,7 @@ export const useCartActions = () => {
         },
     })
 
-    const { mutate: deleteItemFromCart } = useMutation({
+    const { mutateAsync: deleteItemFromCart } = useMutation({
         mutationFn: deleteFromCartAPI,
         onMutate: () => {
             setLoading(true)
@@ -386,7 +388,7 @@ export const useCartActions = () => {
         mutationFn: async (data: PartialDataType) =>
             await partialAddInfoAPI(data),
         onMutate: () => {
-            setLoading(true)
+            // setLoading(true)
         },
         onSuccess: async () => await getData(),
         onError: (error: any) => {

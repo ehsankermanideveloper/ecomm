@@ -156,7 +156,7 @@ const updateAddressApi = async ({
 }: {
     id: string
     data: NewAddress
-}) => {
+}): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/locations/addresses/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -222,7 +222,7 @@ export const useAddresses = () => {
                 toast.success(data?.snackbar?.message)
             } else toast.error(data?.snackbar?.message)
         },
-        onError: (error) => {
+        onError: () => {
             toast.error('Something went wrong!')
         },
     })
@@ -235,7 +235,7 @@ export const useAddresses = () => {
                 toast.success(data?.snackbar?.message)
             } else toast.error(data?.snackbar?.message)
         },
-        onError: (error) => {
+        onError: () => {
             toast.error('Something went wrong!')
         },
     })

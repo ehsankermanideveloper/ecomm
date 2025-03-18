@@ -15,9 +15,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
+import { getCartData } from '@/redux/cart/cartSlice'
+import { useAppDispatch } from '@/redux/store'
 import { Map } from 'iconsax-react'
 import { useEffect, useState } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
 
 export type CardAddress = {
@@ -47,6 +50,7 @@ const AddNewAddressModal = ({
     onClose,
     address,
 }: AddNewAddressModalProps) => {
+    const dispatch = useAppDispatch()
     const { userData } = useUserData()
     const lastName = userData?.lastName
     const firstName = userData?.firstName
@@ -77,15 +81,8 @@ const AddNewAddressModal = ({
           }
         : undefined
 
-    const {
-        cities,
-        countries,
-        states,
-        getStates,
-        getCities,
-        updateAddress,
-        refetch,
-    } = useAddresses()
+    const { cities, countries, states, getStates, getCities, updateAddress } =
+        useAddresses()
 
     const { partialAddInfo } = useCartActions()
 
@@ -133,6 +130,8 @@ const AddNewAddressModal = ({
             isDefault,
         }
 
+        console.log({ dataInsert })
+
         if (addressId)
             updateAddress.mutateAsync(
                 {
@@ -140,9 +139,11 @@ const AddNewAddressModal = ({
                     data: dataInsert,
                 },
                 {
-                    onSuccess: async () => {
-                        await refetch()
-                        if (onClose) onClose()
+                    onSuccess: async (res) => {
+                        if (res?.success) {
+                            dispatch(getCartData())
+                            if (onClose) onClose()
+                        } else toast.error(res.snackbar?.message)
                     },
                 }
             )
@@ -153,9 +154,11 @@ const AddNewAddressModal = ({
                     address: dataInsert,
                 },
                 {
-                    onSuccess: async () => {
-                        await refetch()
-                        if (onClose) onClose()
+                    onSuccess: (res) => {
+                        if (res?.success) {
+                            dispatch(getCartData())
+                            if (onClose) onClose()
+                        } else toast.error(res.snackbar?.message)
                     },
                 }
             )
@@ -225,6 +228,7 @@ const AddNewAddressModal = ({
                             )}
                         />
                     </FormField>
+
                     <FormField label="Province" error={errors.stateId}>
                         <Controller
                             name="stateId"
@@ -259,6 +263,7 @@ const AddNewAddressModal = ({
                             )}
                         />
                     </FormField>
+
                     <FormField label="City" error={errors.cityId}>
                         <Controller
                             name="cityId"
@@ -292,15 +297,15 @@ const AddNewAddressModal = ({
                             )}
                         />
                     </FormField>
+
                     <FormField label="Postal Code" error={errors.postalCode}>
                         <Input
-                            {...register('postalCode', {
-                                required: 'Postal Code is required',
-                            })}
+                            {...register('postalCode')}
                             placeholder="Enter the Postal Code"
                         />
                     </FormField>
                 </div>
+
                 <FormField
                     label="Address Details"
                     error={errors.additionalForAddress}
@@ -382,6 +387,7 @@ const AddNewAddressModal = ({
                                 }
                             />
                         </FormField>
+
                         <FormField label="Phone Number" error={errors.phone}>
                             <Input
                                 {...register('phone', {

@@ -16,22 +16,30 @@ export interface CartItem {
         amount: number
         formattedPrice: FormattedPrice
         price: number
+        currency?: {
+            name: string
+            symbol: string
+        }
         store: {
             id: string
             name: string
             slug: string
             code: string
         }
-        fieldsValue: {
+        fieldsValue?: {
             id: string
             fieldId: string
             optionId: string
             value: string
             type: string
-            field: {
+            field?: {
                 name: string
                 fieldName: string
                 affectPrice: boolean
+            }
+            option?: {
+                name: string
+                value: string
             }
         }[]
         product: {

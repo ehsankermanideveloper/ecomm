@@ -259,11 +259,10 @@ export default function Cart() {
                                 key={stepKey}
                                 title={
                                     <>
-                                        {title}{' '}
+                                        {title}
                                         {stepKey === currentStep &&
                                             count !== undefined && (
                                                 <span className="font-normal">
-                                                    {' '}
                                                     ({count} items)
                                                 </span>
                                             )}
@@ -271,6 +270,7 @@ export default function Cart() {
                                 }
                                 subtitle={subtitle}
                                 active={currentStep === stepKey}
+                                finish={passStep.has(stepKey as StepKey)}
                                 onChangeActive={() =>
                                     router.push({
                                         pathname: '/cart',
