@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import { Response } from '../types'
 import { InputType } from '@/components/auth/VerifyEmailOrMobile'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -20,7 +21,7 @@ type Result = {
     }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
-    const response = await fetch(`${apiUrl}/auth/send-code`, {
+    const response = await fetchWithAuth(`/auth/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

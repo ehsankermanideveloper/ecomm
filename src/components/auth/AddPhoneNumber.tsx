@@ -109,7 +109,7 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                 />
             </div>
             <PhoneNumberInput
-                label={t('Phone-Number')}
+                label={t('phone-number')}
                 style={{ direction: 'ltr' }}
                 {...register('phone', {
                     required: {

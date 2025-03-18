@@ -156,7 +156,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
-                label="Phone Number"
+                label={t('phone-number')}
                 style={{ direction: 'ltr' }}
                 {...register('emailOrPhoneNumber', {
                     required: {
@@ -210,7 +210,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 {t('sign-up')}
             </Button>
 
-            <span className=" flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
+            <span className="flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
                 <span className="">{t('already-have-an-account?')}</span>
                 <Button
                     onClick={() =>

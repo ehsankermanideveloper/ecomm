@@ -17,7 +17,7 @@ import {
     InputHTMLAttributes,
     ReactNode,
     useEffect,
-    useState
+    useState,
 } from 'react'
 
 export type PhoneNumberInputProps = {
@@ -44,7 +44,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             onChangeValue = () => {},
             button,
             error,
-            
+
             className,
             ...rest
         },
@@ -62,8 +62,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 return await response.json()
             },
         })
-
-
 
         useEffect(() => {
             if (countries?.result?.[0]) setCountry(countries.result[0])
@@ -91,12 +89,17 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         {required && <span className="text-error-600">*</span>}
                     </label>
                 )}
-                <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3">
+                <div
+                    className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3"
+                    style={{ direction: 'ltr' }}
+                >
                     <Select
                         value={country?.id}
                         onValueChange={(e) =>
                             setCountry(
-                                countries?.result?.filter((cu) => cu.id === e)?.[0]
+                                countries?.result?.filter(
+                                    (cu) => cu.id === e
+                                )?.[0]
                             )
                         }
                     >

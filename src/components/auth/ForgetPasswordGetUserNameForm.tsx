@@ -91,7 +91,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             </div>
             <div className="flex w-full flex-col">
                 <PhoneNumberInput
-                    label={t('Phone-Number')}
+                    label={t('phone-number')}
                     style={{ direction: 'ltr' }}
                     {...register('emailOrPhoneNumber', {
                         required: {

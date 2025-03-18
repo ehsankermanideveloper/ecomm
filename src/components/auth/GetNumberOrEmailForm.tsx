@@ -127,9 +127,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
 
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    placeholder={t(
-                        'Enter-your-email-or-phone-number-to-get-started'
-                    )}
+                    placeholder={'+93-7XX-XXX-XXX'}
                     label={t('Mobile-number-or-Email-Address')}
                     className="direction-alternate-reverse"
                     value={watch('emailOrPhoneNumber')}

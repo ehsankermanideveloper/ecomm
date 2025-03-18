@@ -118,8 +118,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
-                label={t('Phone-Number')}
-                style={{ direction: 'ltr' }}
+                label={t('phone-number')}                
                 {...register('phone', {
                     required: {
                         message: t('ThisFieldIsRequired'),
