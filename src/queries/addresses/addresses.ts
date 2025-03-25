@@ -229,12 +229,6 @@ export const useAddresses = () => {
 
     const deleteAddress = useMutation({
         mutationFn: deleteAddressApi,
-        onSuccess: (data) => {
-            if (data?.success) {
-                refetch()
-                toast.success(data?.snackbar?.message)
-            } else toast.error(data?.snackbar?.message)
-        },
         onError: () => {
             toast.error('Something went wrong!')
         },

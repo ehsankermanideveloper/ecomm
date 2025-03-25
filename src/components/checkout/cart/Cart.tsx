@@ -55,7 +55,7 @@ export default function Cart() {
 
     const handleSubmit = async () => {
         const placeOrderData = await placeOrderAPI()
-        getData()
+        // getData()
 
         const orderRoutes = {
             [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.data?.orderId}`,

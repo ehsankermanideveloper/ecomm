@@ -1,11 +1,8 @@
 'use client'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
 import { selectCart } from '@/redux/cart/cartSlice'
-import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
@@ -88,8 +85,6 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     <span className="mx-1 hidden lg:inline">{chunks}</span>
                 ),
             })}
-            {/* <span className="mx-1 hidden lg:inline">Continue to </span>
-            Checkout */}
         </Button>
     )
     return (

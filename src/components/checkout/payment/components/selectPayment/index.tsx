@@ -28,49 +28,33 @@ const SelectPayment: FC<SelectPaymentProps> = ({
             }}
             dir={dir}
         >
-            {availablePaymentMethods.map((payment) => (
-                <div
-                    // onClick={(e) => {
-                    //     e.preventDefault()
-                    //     payment.active && onSelect(payment?.id)
-                    // }}
-                    key={payment?.id}
-                    className={cn(
-                        'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
-                        !payment?.active && 'text-[#ACC6CD]',
-                        selectedPaymentMethodId === payment?.id &&
-                            'border-[0.125rem] border-[#3570DB]'
-                    )}
-                >
-                    <RadioGroupItem
-                        disabled={!payment?.active}
-                        value={payment?.id}
-                        id={payment?.id}
-                    />
-                    <div className="flex flex-col justify-start gap-1">
-                        <span
-                            className={cn(
-                                'flex flex-row justify-start gap-2 text-sm font-medium',
-                                payment?.active && 'text-[#3E5D66]',
-                                selectedPaymentMethodId === payment?.id &&
-                                    'text-[#2A4BA3]'
-                            )}
+            {availablePaymentMethods?.map((payment) => {
+                // const isCurrent = selectedPaymentMethodId === payment?.id
+                return (
+                    <div className="flex gap-4" key={payment?.id}>
+                        <RadioGroupItem
+                            disabled={!payment?.active}
+                            value={payment?.id}
+                            id={payment?.id}
+                            className="mt-4"
+                        />
+
+                        <label
+                            htmlFor={payment?.id}
+                            className="flex flex-1 cursor-pointer flex-row justify-start gap-3 rounded-2xl border border-grayscale-200 p-4"
                         >
-                            {payment?.name}{' '}
-                        </span>
-                        <span
-                            className={cn(
-                                'text-sm font-normal',
-                                payment?.active && 'text-[#4B737E]',
-                                selectedPaymentMethodId === payment?.id &&
-                                    'text-[#2B59C3]'
-                            )}
-                        >
-                            {payment?.description}
-                        </span>
+                            <div className="flex flex-col justify-start gap-1 text-grayscale-950">
+                                <p className="flex flex-row justify-start gap-2 text-sm font-semibold">
+                                    {payment?.name}
+                                </p>
+                                <span className="text-xs font-medium text-grayscale-700">
+                                    {payment?.description}
+                                </span>
+                            </div>
+                        </label>
                     </div>
-                </div>
-            ))}
+                )
+            })}
         </RadioGroup>
     )
 }

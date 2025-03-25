@@ -37,7 +37,7 @@ const CartPage: FC<CartPageProps> = ({
                 width={200}
                 height={200}
             />
-            <section className="col-span-8 flex flex-1 flex-col items-start gap-2">
+            <section className="col-span-8 flex flex-1 flex-col items-start gap-2 lg:pe-10">
                 <div className="flex flex-row items-start justify-between text-base font-bold text-grayscale-950 lg:text-xl">
                     <Link
                         href={

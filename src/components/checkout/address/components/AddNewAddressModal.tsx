@@ -45,11 +45,7 @@ type AddNewAddressModalProps = {
     address?: AddressType
 }
 
-const AddNewAddressModal = ({
-    isOpen,
-    onClose,
-    address,
-}: AddNewAddressModalProps) => {
+const AddNewAddressModal = ({ onClose, address }: AddNewAddressModalProps) => {
     const dispatch = useAppDispatch()
     const { userData } = useUserData()
     const lastName = userData?.lastName
@@ -84,7 +80,7 @@ const AddNewAddressModal = ({
     const { cities, countries, states, getStates, getCities, updateAddress } =
         useAddresses()
 
-    const { partialAddInfo } = useCartActions()
+    const { partialAddInfo, refetch } = useCartActions()
 
     const {
         register,
@@ -130,8 +126,6 @@ const AddNewAddressModal = ({
             isDefault,
         }
 
-        console.log({ dataInsert })
-
         if (addressId)
             updateAddress.mutateAsync(
                 {
@@ -148,20 +142,16 @@ const AddNewAddressModal = ({
                 }
             )
         else
-            partialAddInfo(
-                {
-                    addressId,
-                    address: dataInsert,
-                },
-                {
-                    onSuccess: (res) => {
-                        if (res?.success) {
-                            dispatch(getCartData())
-                            if (onClose) onClose()
-                        } else toast.error(res.snackbar?.message)
-                    },
-                }
-            )
+            partialAddInfo({
+                addressId,
+                address: dataInsert,
+            }).then((res) => {
+                if (res?.success) {
+                    refetch()
+                    dispatch(getCartData())
+                    if (onClose) onClose()
+                } else toast.error(res.snackbar?.message)
+            })
     }
 
     useEffect(() => {
@@ -339,7 +329,7 @@ const AddNewAddressModal = ({
                                 />
                             </div>
                         )}
-                    ></Controller>
+                    />
                 </FormField>
 
                 {(detailAddress?.address || address?.postalAddress) && (

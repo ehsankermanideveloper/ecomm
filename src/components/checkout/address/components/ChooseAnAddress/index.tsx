@@ -19,8 +19,10 @@ import {
     Trash,
     User,
 } from 'iconsax-react'
-import { FC, useState } from 'react'
+import { FC, useCallback, useState } from 'react'
 import AddNewAddressModal from '../AddNewAddressModal'
+import { Button } from '@/components/ui/button'
+import { toast } from 'react-toastify'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -40,11 +42,11 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     const dir = useDir()
     const [isAddressId, setIsAddressId] = useState<string | undefined>()
     const [address, setAddress] = useState<AddressType>()
+    const [selected, setSelected] = useState<string | undefined>(addressId)
+    const [deleteId, setDeleteId] = useState<string | undefined>()
 
     const { deleteAddress, refetch } = useAddresses()
-
     const { partialAddInfo, refetch: refetchCart } = useCartActions()
-    const [selected, setSelected] = useState<string | undefined>(addressId)
 
     const handleSelectAddress = (addressId: string) => {
         onSelectAddress?.(addressId)
@@ -53,44 +55,102 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
         handleClose?.()
     }
 
+    const handleDelete = useCallback(() => {
+        if (!deleteId) return
+
+        deleteAddress.mutateAsync(deleteId).then((res) => {
+            if (res?.success) {
+                refetchCart()
+                refetch()
+                setDeleteId(undefined)
+                toast.success(res?.snackbar?.message)
+            } else {
+                toast.error(res?.snackbar?.message)
+            }
+        })
+    }, [deleteId])
+
+    const UpdateModalName = () => (
+        <div className="relative flex flex-col">
+            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                    <LocationAdd size={20} />
+                </div>
+            </div>
+            <div>
+                <p className="text-lg font-semibold">Update New Address</p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    Add your new address here.
+                </p>
+            </div>
+        </div>
+    )
+    const DeleteModal = () => (
+        <>
+            <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                </div>
+            </div>
+            <div className="flex flex-col gap-3 pt-10">
+                <p className="text-lg font-semibold text-grayscale-950">
+                    Delete Address
+                </p>
+                <p className="text-sm text-grayscale-700">
+                    Are you sure you want to delete this Address from your cart?
+                </p>
+
+                <div className="flex items-center gap-2">
+                    <Button
+                        variant="outline"
+                        className="text-grayscale-700"
+                        onClick={() => {
+                            setDeleteId(undefined)
+                        }}
+                    >
+                        Cancel
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        className="text-white"
+                        onClick={handleDelete}
+                    >
+                        Delete Address
+                    </Button>
+                </div>
+            </div>
+        </>
+    )
+
     return (
         <>
             <Modal2
                 open={isAddressId ? true : false}
                 trigger=""
-                modalName={
-                    <div className="relative flex flex-col">
-                        <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                            <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                                <LocationAdd size={20} />
-                            </div>
-                        </div>
-                        <div>
-                            <p className="text-lg font-semibold">
-                                Update New Address
-                            </p>
-                            <p className="text-sm font-medium text-grayscale-700">
-                                Add your new address here.
-                            </p>
-                        </div>
-                    </div>
-                }
+                modalName={<UpdateModalName />}
                 onClose={() => {
                     setIsAddressId(undefined)
                     refetchCart()
                 }}
                 component={
-                    <>
-                        <AddNewAddressModal
-                            address={address}
-                            onClose={() => {
-                                setIsAddressId(undefined)
-                                refetchCart()
-                            }}
-                        />
-                    </>
+                    <AddNewAddressModal
+                        address={address}
+                        onClose={() => {
+                            setIsAddressId(undefined)
+                            refetchCart()
+                        }}
+                    />
                 }
                 className="h-auto max-w-[40rem]"
+            />
+
+            <Modal2
+                open={deleteId ? true : false}
+                onClose={() => setDeleteId(undefined)}
+                trigger=""
+                modalName=""
+                className="h-auto max-w-[30rem]"
+                component={<DeleteModal />}
             />
 
             <RadioGroup
@@ -159,14 +219,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                                         </p>
                                                     ),
                                                     action() {
-                                                        deleteAddress.mutateAsync(
-                                                            id,
-                                                            {
-                                                                onSuccess() {
-                                                                    refetchCart()
-                                                                },
-                                                            }
-                                                        )
+                                                        setDeleteId(id)
                                                     },
                                                 },
                                             ]}

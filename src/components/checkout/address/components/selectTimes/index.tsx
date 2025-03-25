@@ -1,9 +1,12 @@
 'use client'
 
+import { Button } from '@/components/ui/button'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
+import { format } from 'date-fns'
+import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { FC, useEffect } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -18,6 +21,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
     const translateCheckout = useTranslations()
     const { getDeliveryDates, deliveryDates, partialAddInfo, cart } =
         useCartActions()
+
     const selected = cart?.scheduleDate as string
 
     useEffect(() => {
@@ -40,10 +44,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
     return (
         <RadioGroup
             value={selected}
-            className={cn(
-                'relative w-full rounded-2xl border-[0.0625rem] border-[#D3E0E4] px-4 py-6',
-                className
-            )}
+            className={cn(className)}
             onValueChange={handleSelect}
             dir={dir}
         >
@@ -57,46 +58,82 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
                     1100: { slidesPerView: 5, spaceBetween: 16 },
                 }}
             >
-                {deliveryDates.result.map(
-                    ({
-                        date,
-                        available,
-                        dayOfWeek,
-                        dayOfMonth,
-                        timeStart,
-                        timeEnd,
-                    }) => (
-                        <SwiperSlide key={date}>
-                            <div
-                                onClick={() => available && handleSelect(date)}
-                                className={cn(
-                                    'flex w-40 flex-col items-start justify-start gap-2 rounded-xl p-4',
-                                    selected === date && 'bg-[#E6F4FF]',
-                                    !available && 'opacity-50'
-                                )}
-                            >
-                                <div className="flex flex-row items-center justify-start gap-2">
-                                    <RadioGroupItem
-                                        disabled={!available}
-                                        value={date}
-                                        id={date}
-                                    />
-                                    <span className="text-lg font-medium text-[#202c31]">
-                                        {dayOfWeek}
+                {deliveryDates?.result?.map(
+                    ({ date, available, dayOfWeek, timeStart, timeEnd }) => {
+                        const isCurrentDate = selected === date
+                        return (
+                            <SwiperSlide key={date}>
+                                <div
+                                    onClick={() =>
+                                        available && handleSelect(date)
+                                    }
+                                    className={cn(
+                                        'flex w-40 flex-col items-start justify-start gap-2 rounded-xl border p-4',
+                                        isCurrentDate
+                                            ? 'border-primary-600 bg-primary-50'
+                                            : 'border-grayscale-100 text-grayscale-950',
+                                        !available
+                                            ? 'pointer-events-none opacity-50'
+                                            : 'cursor-pointer'
+                                    )}
+                                >
+                                    <div className="flex flex-row items-center justify-start gap-2">
+                                        <RadioGroupItem
+                                            disabled={!available}
+                                            value={date}
+                                            id={date}
+                                            className="hidden"
+                                        />
+                                        <span
+                                            className={cn(
+                                                'text-sm font-medium',
+                                                isCurrentDate
+                                                    ? 'text-primary-900'
+                                                    : 'text-grayscale-950'
+                                            )}
+                                        >
+                                            {dayOfWeek}
+                                        </span>
+                                    </div>
+                                    <span
+                                        className={cn(
+                                            'font-bold',
+                                            isCurrentDate
+                                                ? 'text-primary-600'
+                                                : 'text-grayscale-950'
+                                        )}
+                                    >
+                                        {format(date, 'MMM dd, yyyy')}
                                     </span>
+                                    <span
+                                        className={cn(
+                                            'text-xs',
+                                            isCurrentDate
+                                                ? 'text-primary-500'
+                                                : 'text-grayscale-700'
+                                        )}
+                                    >
+                                        {translateCheckout('delivery-time', {
+                                            timeStart,
+                                            timeEnd,
+                                        })}
+                                    </span>
+
+                                    <Button
+                                        type="button"
+                                        variant="default"
+                                        className="w-full bg-primary-50 text-primary-700"
+                                    >
+                                        {selected === date ? (
+                                            <TickCircle variant="Bold" />
+                                        ) : (
+                                            'Select'
+                                        )}
+                                    </Button>
                                 </div>
-                                <span className="text-2xl font-bold text-[#3840ff]">
-                                    {dayOfMonth}
-                                </span>
-                                <span className="text-sm font-medium text-[#787878]">
-                                    {translateCheckout('delivery-time', {
-                                        timeStart,
-                                        timeEnd,
-                                    })}
-                                </span>
-                            </div>
-                        </SwiperSlide>
-                    )
+                            </SwiperSlide>
+                        )
+                    }
                 )}
             </Swiper>
         </RadioGroup>

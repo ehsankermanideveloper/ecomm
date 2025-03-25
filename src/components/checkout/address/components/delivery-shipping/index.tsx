@@ -7,6 +7,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
 import { FC, useEffect } from 'react'
 import SelectTimes from '../selectTimes'
+import { Truck } from 'iconsax-react'
 
 interface DeliveryShippingProps {
     className?: string
@@ -48,58 +49,60 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
             disabled={disabled}
         >
             {cart?.availableShipmentMethods?.map(
-                ({ id, title, description, active }) => (
-                    <div
-                        key={id}
-                        className={cn(
-                            'flex w-full flex-col items-start justify-start',
-                            disabled && 'opacity-50'
-                        )}
-                    >
+                ({ id, title, description, active }) => {
+                    return (
                         <div
-                            onClick={() => handleSelect(id)}
+                            key={id}
                             className={cn(
-                                'flex w-full flex-row gap-3 rounded-2xl border border-[#D3E0E4] p-4',
-                                !active && 'text-[#ACC6CD]',
-                                selected === id && 'border-2 border-[#3570DB]'
+                                'flex w-full items-start justify-start gap-5',
+                                disabled && 'opacity-50'
                             )}
                         >
                             <RadioGroupItem
                                 disabled={!active}
                                 value={id}
                                 id={id}
+                                className="mt-5"
                             />
-                            <div className="flex flex-col justify-start gap-1">
-                                <span
-                                    className={cn(
-                                        'flex flex-row justify-start gap-2 text-sm font-medium',
-                                        active ? 'text-[#3E5D66]' : '',
-                                        selected === id && 'text-[#2A4BA3]'
-                                    )}
-                                >
-                                    {title}
-                                </span>
-                                <span
-                                    className={cn(
-                                        'text-sm font-normal',
-                                        active ? 'text-[#4B737E]' : '',
-                                        selected === id && 'text-[#2B59C3]'
-                                    )}
-                                >
-                                    {description}
-                                </span>
+
+                            <div
+                                onClick={() => handleSelect(id)}
+                                className="flex w-full flex-col rounded-2xl border border-grayscale-200 p-4"
+                            >
+                                <div className="flex items-start gap-4 text-grayscale-950">
+                                    <Truck />
+                                    <div>
+                                        <p className="flex flex-row justify-start gap-2 text-sm font-semibold">
+                                            {title}
+                                        </p>
+                                        <p className="text-sm font-normal">
+                                            {description}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {selected && (
+                                    <>
+                                        <div className="relative mt-6 flex h-0.5 w-full items-center bg-grayscale-200">
+                                            <p className="absolute start-0 top-0 z-10 -translate-y-1/2 bg-white pe-4 text-sm text-grayscale-700">
+                                                Select your delivery date
+                                            </p>
+                                        </div>
+                                        <SelectTimes
+                                            className="mt-6"
+                                            onChangeValue={(scheduleDateId) => {
+                                                if (scheduleDateId)
+                                                    onChangeDay?.(
+                                                        scheduleDateId
+                                                    )
+                                            }}
+                                        />
+                                    </>
+                                )}
                             </div>
                         </div>
-                    </div>
-                )
-            )}
-            {selected && (
-                <SelectTimes
-                    className="my-4"
-                    onChangeValue={(scheduleDateId) => {
-                        if (scheduleDateId) onChangeDay?.(scheduleDateId)
-                    }}
-                />
+                    )
+                }
             )}
         </RadioGroup>
     )
