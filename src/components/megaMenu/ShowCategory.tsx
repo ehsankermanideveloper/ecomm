@@ -2,6 +2,7 @@ import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategori
 import { useEffect, useState, type FC } from 'react'
 import KeyHandlerComponent from '../KeyHandlerComponent'
 import ShowSubCategory from './ShowSubCategory'
+import { useTranslations } from 'next-intl'
 
 interface ShowCategoryProps {
     name: string
@@ -13,9 +14,9 @@ interface ShowCategoryProps {
 
 const ShowCategory: FC<ShowCategoryProps> = ({
     children,
-
     onClose = () => {},
 }) => {
+    const t = useTranslations()
     const [showCategorySelected, setShowCategorySelected] =
         useState<MenuTreeCategoriesItemType | null>(null)
 
@@ -45,6 +46,13 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                 ? setShowCategorySelected(children?.[children?.length - 1])
                 : null
     }
+    if(children?.length === 0) 
+        return (
+        <div className="w-40 text-grayscale-300">
+            {t('No-item-found')}
+        </div>
+    )
+
     return (
         <div className="m-auto flex h-fit w-full max-w-[90rem] flex-row justify-between overflow-x-auto rounded-2xl bg-white pb-5">
             <KeyHandlerComponent
@@ -77,7 +85,8 @@ const ShowCategory: FC<ShowCategoryProps> = ({
                     ))}
                 </ul> */}
 
-                <ul className="grid w-full gap-y-10 ps-6 pt-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-28">
+               
+                <ul className="grid w-full gap-x-28 gap-y-10 ps-6 pt-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
                     {children?.map((subCategory) => (
                         <li key={subCategory?.id} className="col-span-1">
                             <ShowSubCategory {...subCategory} />

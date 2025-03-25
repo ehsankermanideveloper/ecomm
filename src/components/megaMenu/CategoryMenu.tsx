@@ -18,29 +18,34 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
     const categoryData = useMegaCategories()
     const dir = useDir()
 
-    const data = {
-        name: t('all-Categories'),
-        id: 'All-Categories',
-        url: '',
-        children: [],
-    }
+    // const data = {
+    //     name: t('all-Categories'),
+    //     id: 'All-Categories',
+    //     url: '',
+    //     children: [],
+    // }
 
     return (
         <Menubar className="border-none bg-transparent" dir={dir}>
-            <MenubarMenu>
-                <MenubarTrigger className="cursor-pointer">
-                    <div className="flex items-center gap-2">
-                        <HambergerMenu className="h-6 w-6" />
-                        {t('category')}
-                    </div>
-                </MenubarTrigger>
-                <MenubarContent className="w-full max-w-[1440px] overflow-auto">
-                    <ShowCategory
-                        {...data}
-                        children={categoryData?.data?.result || []}
-                    />
-                </MenubarContent>
-            </MenubarMenu>
+            {categoryData.data?.result?.map((item) => (
+                <MenubarMenu key={item?.id}>
+                    <MenubarTrigger className="cursor-pointer">
+                        <div className="flex items-center gap-2">
+                            {item?.name}
+                            {/* <HambergerMenu className="h-6 w-6" />
+                            {t('category')} */}
+                        </div>
+                    </MenubarTrigger>
+                    <MenubarContent className="w-full max-w-[1440px] overflow-auto">
+                        <ShowCategory
+                            id={item?.id ?? ''}
+                            name={item?.name ?? ''}
+                            url={item.slug ?? ''}
+                            children={item?.children || []}
+                        />
+                    </MenubarContent>
+                </MenubarMenu>
+            ))}
         </Menubar>
     )
 }
