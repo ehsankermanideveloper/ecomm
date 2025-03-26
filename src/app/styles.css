@@ -72,22 +72,20 @@
         @apply scroll-smooth;
     }
     html[lang='en'],
+    html[lang='en'] .ql-container,
     .primary-font[lang='en'] {
         font-family: var(--DM_Sans);
         direction: ltr;
     }
     html[lang='fa-AF'],
+    html[lang='fa-AF'] .ql-container,
     .primary-font[lang='fa-AF'] {
         font-family: var(--Yekan);
         direction: rtl;
     }
-    html[lang='fa'],
-    .primary-font[lang='fa'] {
-        font-family: var(--Vazirmatn);
-        direction: rtl;
-    }
 
     html[lang='ps'],
+    html[lang='ps'] .ql-container,
     .primary-font[lang='ps'] {
         font-family: var(--Vazirmatn);
         direction: rtl;
