@@ -343,7 +343,7 @@
     "otp-time": "زمان باقی‌مانده: <bold>{time}</bold>",
     "otp-resend": "کد را دریافت نکردید؟ <button>ارسال مجدد</button>",
     "shipping-message": "اعضای دارای وضعیت پلاس ارسال رایگان آنلاین دریافت می‌کنند.",
-    "90-day": "بازگشت رایگان تا ۹۰ روز",
+    "authenticity-and-health-guarantee": "تضمین اصالت و سلامت کالا",
     "purchased": "قیمت هنگام خرید آنلاین!",
     "seller-warranty": "۱۸ ماه گارانتی پردازش رسانه + ۱۲ ماه بیمه سرقت، شکستگی و خوردگی",
     "seller-deliver": "ارسال چارسوق",
@@ -398,7 +398,4 @@
     "Please-enter-your-password-to-access-your-account": "لطفاً رمز عبور خود را برای دسترسی به حساب خود وارد کنید.",
     "enter-your-otp": "کد تأیید خود را وارد کنید",
     "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "کد شش رقمی ارسال شده به ایمیل خود را وارد کنید تا تأیید و ادامه دهید"
-
-
-
 }

@@ -136,7 +136,7 @@ export default function InformationProduct({
 
                 <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
                     <ShieldTick size="1.5rem" />
-                    <span>{translateProduct('90-day')}</span>
+                    <span>{translateProduct('authenticity-and-health-guarantee')}</span>
                     <Link
                         // @ts-expect-error
                         href={`/terms`}

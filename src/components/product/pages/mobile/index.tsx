@@ -98,7 +98,7 @@ export default function ProductPageMobile({
                 <div className="my-3 flex items-start gap-2 font-bold text-black">
                     <ShieldTick size="1.5rem" />
 
-                    <span>{translateProduct('90-day')}</span>
+                    <span>{translateProduct('authenticity-and-health-guarantee')}</span>
 
                     <Link
                         // @ts-expect-error
