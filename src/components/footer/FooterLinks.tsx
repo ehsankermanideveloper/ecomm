@@ -125,6 +125,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 <a
                                     href={`mailto:${supportEmail}`}
                                     rel="noopener noreferrer"
+                                    style={{
+                                        fontFamily: `var(--DM_Sans)`,
+                                    }}
                                 >
                                     {supportEmail}
                                 </a>
