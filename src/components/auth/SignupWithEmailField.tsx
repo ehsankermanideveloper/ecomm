@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
@@ -26,7 +26,7 @@ interface SignupWithEmailFieldProps {
     className?: string
 }
 interface IFormInput {
-    email: string
+    email?: string
     firstName: string
     lastName: string
     birthDate: string
@@ -45,7 +45,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         setValue,
         register,
         getValues,
-        setError,
+        unregister,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -69,20 +69,31 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
                 clearParams()
-                setParamsFn({ 
-                    emailOrPhoneNumber:getValues('email'),
-                    formType: FormType.verifyEmail })
+                setParamsFn({
+                    emailOrPhoneNumber: getValues('email'),
+                    formType: FormType.verifyEmail,
+                })
                 setModal(<AuthModal />)
             }
         },
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        if (token) mutate({ ...data, token })
+    const onSubmit: SubmitHandler<IFormInput> = async ({
+        birthDate,
+        firstName,
+        lastName,
+        type,
+        email,
+    }) => {
+        if (token && (!email || email?.length === 0))
+            mutate({ birthDate, firstName, lastName, token })
+        else if (token && email)
+            mutate({ birthDate, firstName, lastName, email, token })
     }
 
-    const validateInput = (value: string) => {
-        if (emailRegex.test(value)) return true
+    const validateInput = (value?: string) => {
+        if (value?.length === 0) return true
+        if (value && emailRegex.test(value)) return true
         return t('message-email-valid')
     }
 
@@ -130,9 +141,11 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             />
             <InputWithActionButton
                 label={t('EmailAddress-(Optional)')}
-                placeholder=""
+                placeholder={t('EmailAddress-(Optional)')}
                 style={{ direction: 'ltr' }}
-                {...register('email', { validate: validateInput,required:false })}
+                {...register('email', {
+                    validate: validateInput,
+                })}
                 error={errors?.email?.message}
             />
 

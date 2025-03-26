@@ -1,12 +1,19 @@
 'use client'
 import { SkeletonCard } from '@/components/loading/skeleton'
+import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { usePaymentStatus } from '@/queries/order/orderStatus'
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 
-export default function PaymentStatus({ orderCode,className }: { orderCode: string,className?:string }) {
+export default function PaymentStatus({
+    orderCode,
+    className,
+}: {
+    orderCode: string
+    className?: string
+}) {
     const t = useTranslations()
 
     const { data, isLoading } = usePaymentStatus(orderCode as string)
@@ -16,7 +23,12 @@ export default function PaymentStatus({ orderCode,className }: { orderCode: stri
     if (isLoading) return <SkeletonCard className="mx-auto" />
 
     return (
-        <div className={cn("mx-auto w-full max-w-md rounded-lg p-6 shadow-lg",className)}>
+        <div
+            className={cn(
+                'mx-auto w-full max-w-md rounded-lg p-6 shadow-lg',
+                className
+            )}
+        >
             <div className="flex justify-center">
                 <div className="rounded-full bg-green-100 p-3">
                     <svg
@@ -84,7 +96,10 @@ export default function PaymentStatus({ orderCode,className }: { orderCode: stri
                     <span className="font-medium text-grayscale-400">
                         {t('payment-amount')}:
                     </span>
-                    <span className="font-medium text-black">{`$${orderData?.cart?.invoice?.total}`}</span>
+                    <ShowPrice
+                        price={orderData?.cart?.invoice?.total}
+                        className="font-medium text-black"
+                    />
                 </div>
             </div>
 

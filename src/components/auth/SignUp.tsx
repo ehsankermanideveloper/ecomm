@@ -61,7 +61,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
     const { isPending, mutate } = useMutation({
         mutationFn: checkUser,
-        onSuccess: ({ result, success, snackbar }) => {
+        onSuccess: async({ result, success, snackbar }) => {
             if (!success) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
@@ -111,6 +111,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             }
         },
     })
+   
+    
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
