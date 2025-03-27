@@ -55,7 +55,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
 
-        const { data: countries } = useQuery({
+        const { data: countries, isSuccess } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
                 const response = await fetchWithAuth('/locations/countries')
@@ -64,8 +64,14 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         })
 
         useEffect(() => {
-            if (countries?.result?.[0]) setCountry(countries.result[0])
-        }, [countries])
+            if (isSuccess) {
+                const defaultCountry = countries?.result?.filter(
+                    (item) => item.countryCode === 'AFN'
+                )?.[0]
+
+                if (defaultCountry) setCountry(defaultCountry)
+            }
+        }, [isSuccess])
 
         const handleChange = (number: string) => {
             if (
@@ -95,13 +101,13 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 >
                     <Select
                         value={country?.id}
-                        onValueChange={(e) =>
-                            setCountry(
-                                countries?.result?.filter(
-                                    (cu) => cu.id === e
-                                )?.[0]
-                            )
-                        }
+                        onValueChange={(e) => {
+                            const selected = countries?.result?.filter(
+                                (cu) => cu.id === e
+                            )?.[0]
+
+                            if (selected) setCountry(selected)
+                        }}
                     >
                         <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
                             <SelectValue placeholder="...." />
