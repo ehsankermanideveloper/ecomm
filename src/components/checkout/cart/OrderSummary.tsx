@@ -2,7 +2,7 @@
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { selectCart } from '@/redux/cart/cartSlice'
+import { CartData, selectCart } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
@@ -15,6 +15,7 @@ interface OrderSummaryProps {
     submit?: boolean
     disabledButton?: boolean
     onClickHandle?: () => void
+    cart?: CartData
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -23,12 +24,11 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     submit = false,
     disabledButton = false,
     onClickHandle,
+    cart,
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
-    const cartData = useSelector(selectCart)
-    const cart = cartData?.cart
-    const discountCode = cartData?.cart?.discountCode
+    const discountCode = cart?.discountCode
 
     const discount = cart?.summary?.discount
     const shipmentAndHandling = cart?.summary?.shipmentAndHandling

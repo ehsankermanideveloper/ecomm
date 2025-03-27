@@ -151,6 +151,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 modalName=""
                 className="h-auto max-w-[30rem]"
                 component={<DeleteModal />}
+                isDialog
             />
 
             <RadioGroup
@@ -184,16 +185,16 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                             <RadioGroupItem
                                 value={id}
                                 id={id}
-                                className="mt-5 hidden lg:flex"
+                                className="mt-5 hidden lg:block"
                             />
                             <div className="flex w-full flex-col gap-5 rounded-2xl border border-[#D3E0E4] p-4">
                                 <div className="flex items-center justify-between font-semibold text-grayscale-950">
                                     <p className="flex items-center gap-1 truncate font-semibold">
-                                    <RadioGroupItem
-                                        value={id}
-                                        id={id}
-                                        className="lg:hidden me-2"
-                                    />
+                                        <RadioGroupItem
+                                            value={id}
+                                            id={id}
+                                            className="me-2 lg:hidden"
+                                        />
                                         {label}
                                         {isDefault && (
                                             <span className="rounded-2xl bg-success-50 px-2 py-0.5 text-xs font-medium text-success-700">
@@ -250,7 +251,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                         width={78}
                                         height={78}
                                         className={cn(
-                                            'aspect-square transform rounded-lg hidden lg:block',
+                                            'hidden aspect-square transform rounded-lg lg:block',
                                             selected === id ? 'w-32' : 'w-20'
                                         )}
                                     />

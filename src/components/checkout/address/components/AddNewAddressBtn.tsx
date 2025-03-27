@@ -1,6 +1,5 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -20,7 +19,6 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     triggerComponent,
     onClose,
 }) => {
-    const { isDesktop } = useResponsive()
     const t = useTranslations()
     const [isOpen, setIsOpen] = useState(false)
     return (
@@ -42,7 +40,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                 )
             }
             modalName={
-                <div className="relative flex flex-col">
+                <div className="relative flex flex-col px-4">
                     <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                         <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                             <LocationAdd size={20} />
@@ -60,10 +58,13 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             component={
                 <>
                     {/* <NewAddress addToCart={addToCart} /> */}
-                    <AddNewAddressModal onClose={() => setIsOpen(false)} />
+                    <AddNewAddressModal
+                        onClose={() => setIsOpen(false)}
+                        className="h-full overflow-y-auto px-4"
+                    />
                 </>
             }
-            className="h-[90vh] overflow-y-auto max-w-[40rem]"
+            className="max-w-[40rem] px-0 lg:h-[90vh]"
         />
     )
 }

@@ -379,7 +379,9 @@ export const useCartActions = () => {
         onMutate: () => {
             // setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (res) => {
+            if (res.success) await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -390,19 +392,22 @@ export const useCartActions = () => {
         onMutate: () => {
             // setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (res) => {
+            if (res.success) await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
     })
 
-    const { mutate: getDeliveryDates, data: deliveryDates } = useMutation({
-        mutationFn: async (shipmentMethodId: string) =>
-            await getDeliveryDateAPI(shipmentMethodId),
+    const { mutateAsync: getDeliveryDates, data: deliveryDates } = useMutation({
+        mutationFn: getDeliveryDateAPI,
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (res) => {
+            if (res.success) await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },

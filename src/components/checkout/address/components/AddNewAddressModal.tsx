@@ -23,6 +23,7 @@ import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
 import { cn } from '@/lib/utils'
+import useDir from '@/hooks/useDir'
 
 export type CardAddress = {
     countryId?: string
@@ -44,12 +45,17 @@ type AddNewAddressModalProps = {
     isOpen?: boolean
     onClose?: () => void
     address?: AddressType
-    className?:string
+    className?: string
 }
 
-const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalProps) => {
+const AddNewAddressModal = ({
+    onClose,
+    address,
+    className,
+}: AddNewAddressModalProps) => {
     const dispatch = useAppDispatch()
     const { userData } = useUserData()
+    const dir = useDir()
     const lastName = userData?.lastName
     const firstName = userData?.firstName
     const phone = userData?.phone
@@ -185,8 +191,11 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
 
     return (
         <>
-            <form onSubmit={handleSubmit(onSubmit)} className={cn("space-y-4",className)}>
-                <div className="grid lg:grid-cols-2 gap-4">
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className={cn('space-y-4', className)}
+            >
+                <div className="grid gap-4 lg:grid-cols-2">
                     <FormField label="Country" error={errors.countryId}>
                         <Controller
                             name="countryId"
@@ -205,6 +214,7 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
                                             )?.name,
                                         }))
                                     }}
+                                    dir={dir}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Country" />
@@ -240,6 +250,7 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
                                             )?.name,
                                         }))
                                     }}
+                                    dir={dir}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select Province" />
@@ -274,6 +285,7 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
                                             )?.name,
                                         }))
                                     }}
+                                    dir={dir}
                                 >
                                     <SelectTrigger>
                                         <SelectValue placeholder="Select City" />
@@ -440,7 +452,7 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
                         Set this as my default address
                     </label>
                 </div>
-                
+
                 <div className="flex justify-start gap-2">
                     <Button
                         variant="outline"
@@ -468,7 +480,8 @@ const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalP
                 trigger=""
                 modalName=""
                 open={isPin}
-                className="h-auto max-w-[40rem]"
+                className="h-auto w-full max-w-[40rem]"
+                isDialog
             />
         </>
     )

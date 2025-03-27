@@ -38,6 +38,7 @@ type Props = {
     componentProps?: any
     isAuth?: boolean
     closeTime?: number
+    isDialog?: boolean
 }
 
 export default function Modal2({
@@ -50,6 +51,7 @@ export default function Modal2({
     componentProps,
     isAuth,
     closeTime,
+    isDialog,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
@@ -74,9 +76,10 @@ export default function Modal2({
     const handleDialog = (e: boolean) => {
         setOpen(e)
 
-        if (e === false) handleClose()
-
-        if (!!open) router.push((pathname + window.location.search) as any)
+        if (e === false) {
+            handleClose()
+            router.push((pathname + window.location.search) as any)
+        }
     }
 
     React.useEffect(() => {
@@ -89,19 +92,19 @@ export default function Modal2({
         }
     }, [closeTime, open])
 
-    if (isDesktop) {
-        return (
-            <Dialog open={open} onOpenChange={handleDialog}>
-                <DialogTrigger asChild dir={dir}>
-                    {trigger}
-                </DialogTrigger>
-                <DialogContent
-                    dir={dir}
-                    className={cn(
-                        'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
-                        className
-                    )}
-                >
+    return isDesktop || isDialog ? (
+        <Dialog open={open} onOpenChange={handleDialog}>
+            <DialogTrigger asChild dir={dir}>
+                {trigger}
+            </DialogTrigger>
+            <DialogContent
+                dir={dir}
+                className={cn(
+                    'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    className
+                )}
+            >
+                {modalName && (
                     <DialogHeader dir={dir}>
                         <DialogTitle
                             className="text-start text-2xl font-bold text-black"
@@ -110,48 +113,52 @@ export default function Modal2({
                             {modalName}
                         </DialogTitle>
                     </DialogHeader>
-                    {isAuth && user === null ? (
-                        <AuthModal />
-                    ) : (
-                        <ComponentWithClose
-                            handleClose={handleClose}
-                            {...componentProps}
-                        />
-                    )}
-                </DialogContent>
-            </Dialog>
-        )
-    }
+                )}
 
-    return (
+                {isAuth && user === null ? (
+                    <AuthModal />
+                ) : (
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
+                )}
+            </DialogContent>
+        </Dialog>
+    ) : (
         <Drawer open={open} onOpenChange={handleDialog}>
-            <DrawerTrigger asChild dir={dir}>{trigger}</DrawerTrigger>
+            <DrawerTrigger asChild dir={dir}>
+                {trigger}
+            </DrawerTrigger>
             <DrawerContent
                 className={cn(
-                    'start-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',
+                    'max-w-screen start-0 flex max-h-screen w-full justify-start rounded-t-3xl bg-white p-4',
                     className
                 )}
                 dir={dir}
             >
-                <DrawerHeader
-                    className="flex flex-row justify-between text-start"
-                    dir={dir}
-                >
-                    <Button
-                        variant="ghost"
-                        onClick={handleClose}
-                        className="hidden rtl:rotate-180"
-                    >
-                        <ArrowLeft />
-                    </Button>
-                    <DrawerTitle
-                        className="text-2xl font-bold text-black"
+                {modalName && (
+                    <DrawerHeader
+                        className="flex flex-row justify-between text-start"
                         dir={dir}
                     >
-                        {modalName}
-                    </DrawerTitle>
-                    <div />
-                </DrawerHeader>
+                        <Button
+                            variant="ghost"
+                            onClick={handleClose}
+                            className="hidden rtl:rotate-180"
+                        >
+                            <ArrowLeft />
+                        </Button>
+                        <DrawerTitle
+                            className="text-2xl font-bold text-black"
+                            dir={dir}
+                        >
+                            {modalName}
+                        </DrawerTitle>
+                        <div />
+                    </DrawerHeader>
+                )}
+
                 {isAuth && user === null ? (
                     <AuthModal />
                 ) : (
