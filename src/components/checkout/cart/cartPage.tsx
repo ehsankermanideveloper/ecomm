@@ -25,7 +25,7 @@ const CartPage: FC<CartPageProps> = ({
     const [productId, setProductId] = useState<string | undefined>()
 
     const RenderProductItem = (product: CartItem) => (
-        <div className="first: flex w-full gap-2 pt-4 lg:gap-6">
+        <div className="flex w-full gap-2 pb-4 lg:gap-6 border-b last:border-none">
             <Image
                 priority={false}
                 className="h-40 w-40 rounded-2xl border"
@@ -106,8 +106,7 @@ const CartPage: FC<CartPageProps> = ({
                         <span>{product?.productInstance?.price}</span>
                     </p>
                 </div>
-                <div className="flex w-full flex-row justify-between">
-                    <ShowItemQuantity product={product} />
+                <div className="flex w-full flex-row lg:flex-row-reverse justify-between">
                     <Button
                         data-testid="trash"
                         className="border"
@@ -119,6 +118,7 @@ const CartPage: FC<CartPageProps> = ({
                     >
                         <Trash className="h-5 w-5 text-error-600" />
                     </Button>
+                    <ShowItemQuantity product={product} />
                 </div>
             </section>
         </div>

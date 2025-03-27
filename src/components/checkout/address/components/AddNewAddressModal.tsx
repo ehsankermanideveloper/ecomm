@@ -22,6 +22,7 @@ import { useEffect, useState } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
+import { cn } from '@/lib/utils'
 
 export type CardAddress = {
     countryId?: string
@@ -43,9 +44,10 @@ type AddNewAddressModalProps = {
     isOpen?: boolean
     onClose?: () => void
     address?: AddressType
+    className?:string
 }
 
-const AddNewAddressModal = ({ onClose, address }: AddNewAddressModalProps) => {
+const AddNewAddressModal = ({ onClose, address, className }: AddNewAddressModalProps) => {
     const dispatch = useAppDispatch()
     const { userData } = useUserData()
     const lastName = userData?.lastName
@@ -183,8 +185,8 @@ const AddNewAddressModal = ({ onClose, address }: AddNewAddressModalProps) => {
 
     return (
         <>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+            <form onSubmit={handleSubmit(onSubmit)} className={cn("space-y-4",className)}>
+                <div className="grid lg:grid-cols-2 gap-4">
                     <FormField label="Country" error={errors.countryId}>
                         <Controller
                             name="countryId"
@@ -438,6 +440,7 @@ const AddNewAddressModal = ({ onClose, address }: AddNewAddressModalProps) => {
                         Set this as my default address
                     </label>
                 </div>
+                
                 <div className="flex justify-start gap-2">
                     <Button
                         variant="outline"

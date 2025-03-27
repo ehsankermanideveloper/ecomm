@@ -125,7 +125,7 @@ export default function Modal2({
 
     return (
         <Drawer open={open} onOpenChange={handleDialog}>
-            <DrawerTrigger asChild>{trigger}</DrawerTrigger>
+            <DrawerTrigger asChild dir={dir}>{trigger}</DrawerTrigger>
             <DrawerContent
                 className={cn(
                     'start-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',

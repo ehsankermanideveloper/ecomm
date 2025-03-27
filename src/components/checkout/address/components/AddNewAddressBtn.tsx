@@ -16,7 +16,6 @@ interface AddNewAddressBtnProps {
 }
 
 const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
-    addToCart,
     className,
     triggerComponent,
     onClose,
@@ -37,7 +36,8 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                         onClick={() => setIsOpen(true)}
                     >
                         <LocationAdd size="1.25rem" />
-                        {isDesktop && t('New-Address')}
+                        {/* {isDesktop && t('New-Address')} */}
+                        {t('New-Address')}
                     </Button>
                 )
             }
@@ -63,7 +63,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     <AddNewAddressModal onClose={() => setIsOpen(false)} />
                 </>
             }
-            className="h-auto max-w-[40rem]"
+            className="h-[90vh] overflow-y-auto max-w-[40rem]"
         />
     )
 }
