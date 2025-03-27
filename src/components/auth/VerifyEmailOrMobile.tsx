@@ -12,6 +12,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { cn } from '@/lib/utils'
+import TitlePage from './components/TitlePage'
 
 export enum InputType {
     VerifyEmail = 'VerifyEmail',
@@ -107,11 +108,13 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
     return (
         <form className="flex flex-col items-start justify-center gap-4">
-            <span className="text-3xl font-bold">
-                {inputType === InputType.VerifyEmail
-                    ? t('Verify-Email-Address')
-                    : t('Verify-Mobile-Number')}
-            </span>
+            <TitlePage
+                title={
+                    inputType === InputType.VerifyEmail
+                        ? t('Verify-Email-Address')
+                        : t('Verify-Mobile-Number')
+                }
+            />
             <Description
                 description={
                     <>
@@ -174,16 +177,14 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     {t('Didn’t-get-the-code')}
                     <strong
                         className={cn(
-                            'font-medium text-primary-600',
-                            timeLeft === 0 && 'cursor-pointer'
+                            'font-medium text-[#6D6D6D]',
+                            timeLeft === 0 && 'cursor-pointer text-primary-600'
                         )}
                         onClick={() =>
                             setParamsFn({ formType: FormType.captchaCode })
                         }
                     >
-                        {timeLeft === 0
-                            ? ` ${t('resend')} `
-                            : ` ${t('resend-in')} ${formatTime(timeLeft)} `}
+                        {` ${t('resend')} `}
                     </strong>
                 </span>
             }
@@ -192,7 +193,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 onClick={handleSubmit(onSubmit)}
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {inputType === InputType.VerifyEmail
                     ? t('Verify-Email-Address')

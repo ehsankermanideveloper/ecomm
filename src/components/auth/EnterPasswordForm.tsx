@@ -30,7 +30,7 @@ interface IFormInput {
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
-    const pathname = usePathname()
+   
     const translateAuth = useTranslations()
     const { setLoading } = useLoading()
 
@@ -40,7 +40,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const { data, mutate: sendCode } = useSendOTP()
 
     useEffect(() => {
-      
         if (data?.success === true) {
             setParamsFn({
                 codeTime: data?.result?.ts,
@@ -60,7 +59,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const { param, setParamsFn, clearParams } = useParams()
     const dispatch = useAppDispatch()
-    const router = useRouter()
+   
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
     const needCaptcha = param(ParamsEnum.needCaptcha) === 'true' ? true : false
@@ -89,16 +88,9 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             }
             if (result?.token) {
                 dispatch(login(result.token))
-                    .then(async () => {
-                        clearParams()
-                        if (redirect) {
-                            // @ts-expect-error
-                            router.push(`/${backUrl ?? '/'}`)
-                        } else {
-                            router.replace(pathname)
-                        }
-                    })
+                    .then(async () => {})
                     .finally(() => {
+                        clearParams()
                         setLoading(false)
                     })
             }
@@ -167,7 +159,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
             >
                 {t('sign-in')}
             </Button>

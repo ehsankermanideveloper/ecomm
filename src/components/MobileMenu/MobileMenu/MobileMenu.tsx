@@ -13,9 +13,11 @@ import { Button } from '@/components/ui/button'
 import { AuthModal } from '@/components/auth/AuthModal'
 import useParams from '@/components/auth/hooks/useParams'
 
-interface MobileMenuProps {}
+interface MobileMenuProps {
+    className?: string
+}
 
-const MobileMenu: FC<MobileMenuProps> = ({}) => {
+const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
     const { clearParams } = useParams()
     const user = useSelector(selectAuth, shallowEqual)
     const userData = user?.user?.user
@@ -55,7 +57,12 @@ const MobileMenu: FC<MobileMenuProps> = ({}) => {
     }
 
     return (
-        <div className="sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4">
+        <div
+            className={cn(
+                'sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4',
+                className
+            )}
+        >
             <LogoWithText />
             <div className="flex flex-row-reverse items-center justify-end gap-4">
                 <button

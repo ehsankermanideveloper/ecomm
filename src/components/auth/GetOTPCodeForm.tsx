@@ -77,14 +77,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             }
             if (result?.token?.available === true) {
                 dispatch(login(result.token)).then(async () => {
-                    setParamsFn({ formType: FormType.welcome })
                     clearParams()
-                    if (redirect) {
-                        // @ts-expect-error
-                        router.push(`/${backUrl ?? '/'}`)
-                    } else {
-                        router.replace(pathname)
-                    }
                 })
             } else if (
                 result?.token?.available === false &&
@@ -160,12 +153,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             handleSubmit(onSubmit)()
         }
     }, [code])
-
-    const formatTime = (time: number) => {
-        const minutes = Math.floor(time / 60)
-        const seconds = time % 60
-        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
-    }
 
     return (
         <form
@@ -245,16 +232,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     {t('Didn’t-get-the-code')}
                     <strong
                         className={cn(
-                            'font-medium text-primary-600',
-                            timeLeft === 0 && 'cursor-pointer'
+                            'font-medium text-[#6D6D6D]',
+                            timeLeft === 0 && 'cursor-pointer text-primary-600'
                         )}
                         onClick={() =>
                             setParamsFn({ formType: FormType.captchaCode })
                         }
                     >
-                        {timeLeft === 0
-                            ? ` ${t('resend')} `
-                            : ` ${t('resend-in')} ${timeLeft} `}
+                        {` ${t('resend')} `}
                     </strong>
                 </span>
             }
@@ -263,7 +248,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 loading={isPending}
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {typeOfUserName === InputType.VerifyEmail
                     ? t('Verify-Email-Address')

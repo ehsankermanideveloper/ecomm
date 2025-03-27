@@ -191,7 +191,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
                     {errors.confirmPassword.message}
                 </span>
             )}
-            <div>
+            
                 <Button
                     type="submit"
                     variant="default"
@@ -199,7 +199,6 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
                 >
                     {t('password-create')}
                 </Button>
-            </div>
         </form>
     )
 }

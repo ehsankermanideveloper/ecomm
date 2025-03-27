@@ -1,13 +1,8 @@
 'use client'
-import {
-    selectModalState,
-    showModal,
-    hideModal,
-} from '@/redux/modal/modalSlice'
+import { hideModal, selectModalState } from '@/redux/modal/modalSlice'
 import type { FC } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import CustomModal from '../modals/CustomModal'
-import EditEmail from '../dashboard/CustomerProfile/component/editEmail'
 
 interface ShowModalWithReduxProps {}
 
@@ -17,16 +12,14 @@ const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
 
     if (component && isVisible)
         return (
-            <>
-                <CustomModal
-                    className="h-fit w-fit"
-                    modalName=""
-                    trigger={''}
-                    open={isVisible}
-                    component={component}
-                    onClose={() => dispatch(hideModal())}
-                />
-            </>
+            <CustomModal
+                className="h-full w-full p-0 lg:h-fit lg:w-fit"
+                modalName=""
+                trigger={''}
+                open={isVisible}
+                component={component}
+                onClose={() => dispatch(hideModal())}
+            />
         )
     return null
 }

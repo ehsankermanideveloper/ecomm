@@ -397,5 +397,19 @@
     "welcome-back": "خوش آمدید!",
     "Please-enter-your-password-to-access-your-account": "لطفاً رمز عبور خود را برای دسترسی به حساب خود وارد کنید.",
     "enter-your-otp": "کد تأیید خود را وارد کنید",
-    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "کد شش رقمی ارسال شده به ایمیل خود را وارد کنید تا تأیید و ادامه دهید"
+    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "کد شش رقمی ارسال شده به ایمیل خود را وارد کنید تا تأیید و ادامه دهید",
+    "Order-Pending-Payment": "سفارش در انتظار پرداخت",
+    "is-Received-and-Awaiting-Payment-Confirmation-Our-bank-info-is-as-follows": "سفارش دریافت شده و در انتظار تایید پرداخت می‌باشد. معلومات بانکی ما به شرح زیر است",
+    "as-the-payment-reference-to-ensure-we-can-match-your-payment-to-your-order": "لطفاً شماره سفارش خود را به عنوان مرجع پرداخت ذکر کنید تا بتوانیم پرداخت شما را با سفارش تطبیق دهیم",
+    "Please-include-your-order-number": "لطفاً شماره سفارش خود را درج کنید",
+    "Please-transfer-the-total-amount-of": "لطفاً مبلغ",
+    "to-the-following-bank-account":"را به حساب بانکی زیر انتقال دهید",
+    "Account-Name": "نام حساب",
+    "Account-Number": "شماره حساب",
+    "Bank-Name": "نام بانک",
+    "After-you-have-made-the-transfer-please-send-us-the-transfer-details-and-copy-of-the-transfer-slip-through-the-form-on-the-right-to-process-your-order": "پس از انجام انتقال، لطفاً جزئیات پرداخت و کاپی رسید را از طریق فورم سمت راست برای ما ارسال کنید تا سفارش شما پردازش شود",
+    "Attention": "توجه",
+    "View-Order-details": "مشاهده جزئیات سفارش",
+    "Submit-Bank-Receipt": "ارسال رسید بانکی"
+
 }

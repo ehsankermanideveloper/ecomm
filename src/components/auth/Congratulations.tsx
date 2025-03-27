@@ -6,13 +6,15 @@ import { Button } from '../ui/button'
 import useParams from './hooks/useParams'
 import { FormType } from './AuthModal'
 import { useTranslations } from 'next-intl'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface CongratulationsProps {
     onClose?: () => void
 }
 
 const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
-    const { setParamsFn } = useParams()
+    const { setParamsFn, clearParams } = useParams()
+    const { hideModal } = useShowModal()
     const t = useTranslations()
     return (
         <div className="flex flex-col items-center justify-center gap-6">
@@ -26,7 +28,14 @@ const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
                     )}
                 />
             </div>
-            <Button onClick={onClose} variant={'default'} className="w-full">
+            <Button
+                onClick={() => {
+                    hideModal()
+                    clearParams()
+                }}
+                variant={'default'}
+                className="w-full"
+            >
                 {t('Go-to-Home-Page')}
             </Button>
             <Button

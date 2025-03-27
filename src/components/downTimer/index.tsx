@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 
 interface CountdownTimerProps {
-    timeLeft:number
+    timeLeft: number
     seconds: number
     className?: string
 }
@@ -11,8 +11,7 @@ interface CountdownTimerProps {
 const CountdownTimer: React.FC<CountdownTimerProps> = ({
     seconds,
     className,
-    timeLeft
-
+    timeLeft,
 }) => {
     // const [timeLeft, setTimeLeft] = useState(seconds)
 
@@ -27,6 +26,12 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
     // }, [timeLeft])
 
     const progress = (timeLeft / seconds) * 100
+
+    const formatTime = (time: number) => {
+        const minutes = Math.floor(time / 60)
+        const seconds = time % 60
+        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
+    }
 
     return (
         <div
@@ -60,8 +65,13 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
                     transition={{ duration: 1, ease: 'linear' }}
                 />
             </svg>
-            <span className={cn("absolute text-lg font-semibold text-gray-950",timeLeft===0&&'text-grayscale-300')}>
-                {timeLeft}
+            <span
+                className={cn(
+                    'absolute text-lg font-semibold text-gray-950',
+                    timeLeft === 0 && 'text-grayscale-300'
+                )}
+            >
+                {formatTime(timeLeft)}
             </span>
         </div>
     )

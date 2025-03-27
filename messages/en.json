@@ -397,8 +397,21 @@
     "resend-in": "Resend in",
     "welcome-back": "Welcome back!",
     "Please-enter-your-password-to-access-your-account": "Please enter your password to access your account.",
+    "enter-your-otp": "Enter your OTP",
+    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "Enter the 6-digital code from your email to verify and continue",
 
-    "enter-your-otp":"Enter your OTP",
-    "Enter-the-6-digital-code-from-your-email-to-verify-and-continue":"Enter the 6-digital code from your email to verify and continue"
-   
-}
+    "Order-Pending-Payment": "Order Pending Payment",
+    "is-Received-and-Awaiting-Payment-Confirmation-Our-bank-info-is-as-follows": "is Received and Awaiting Payment Confirmation. Our bank info is as follows",
+    "as-the-payment-reference-to-ensure-we-can-match-your-payment-to-your-order": "as the payment reference to ensure we can match your payment to your order",
+    "Please-include-your-order-number": "Please include your order number",
+    "Please-transfer-the-total-amount-of": "Please transfer the total amount of",
+    "to-the-following-bank-account":"to the following bank account",
+    "Account-Name": "Account Name",
+    "Account-Number": "Account Number",
+    "Bank-Name": "Bank Name",
+    "After-you-have-made-the-transfer-please-send-us-the-transfer-details-and-copy-of-the-transfer-slip-through-the-form-on-the-right-to-process-your-order": "After you have made the transfer, please send us the transfer details and a copy of the transfer slip through the form on the right to process your order",
+    "Attention": "Attention",
+    "View-Order-details":"View Order details",
+    "Submit-Bank-Receipt":"Submit Bank Receipt",
+    "BSLA-Sales-Account-Holder":"BSLA Sales Account Holder"
+    }

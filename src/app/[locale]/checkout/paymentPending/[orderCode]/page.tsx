@@ -17,9 +17,11 @@ import { format } from 'date-fns'
 import Image from 'next/image'
 import { Fragment, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 export default function page() {
     const { orderCode, locale } = useParams()
+    const t = useTranslations()
     const { setLoading } = useLoading()
     const [showPaymentConformationForm, setShowPaymentConformationForm] =
         useState<boolean>(false)
@@ -38,36 +40,39 @@ export default function page() {
                     <ShoppingCart className="h-8 w-8 rounded-full bg-primary-200 p-1 text-primary-600" />
                 </div>
                 <div className="flex flex-col items-start justify-start gap-0 text-lg font-semibold text-grayscale-950">
-                    Order Pending Payment
+                    {t('Order-Pending-Payment')}
                     <span className="text-sm text-grayscale-700">
-                        Order{' '}
+                        {t('order')}
                         <span className="text-primary-600 underline">
                             #{orderCode}
                         </span>{' '}
-                        is Received and Awaiting Payment Confirmation. Our bank
-                        info is as follows
+                        {t(
+                            'is-Received-and-Awaiting-Payment-Confirmation-Our-bank-info-is-as-follows'
+                        )}
                     </span>
                 </div>
-                <div className="flex flex-row flex-wrap items-center justify-start gap-1 text-lg font-semibold leading-6 text-grayscale-950">
-                    {`1 . Please transfer the total amount of `}
+                <div className="flex flex-row flex-wrap items-center justify-start gap-1 text-base font-semibold leading-6 text-grayscale-950">
+                    {`1 . ${t('Please-transfer-the-total-amount-of')}`}
                     <ShowPrice
                         className="w-fit"
-                        price={{ fixed: result?.cart?.invoice?.total?.fixed }}
+                        price={{
+                            fixed: result?.cart?.invoice?.total?.fixed,
+                        }}
                     />
-                    {`to the following bank account:`}
+                    {t('to-the-following-bank-account')}
                 </div>
 
                 <section className="flex flex-col gap-2 rounded-2xl bg-grayscale-50 p-4">
                     <ShowFieldValue
-                        fieldTitle="Account Name : "
-                        fieldValue="BSLA Sales Account Holder"
+                        fieldTitle={`${t('Account-Name')} : `}
+                        fieldValue=" شرکت تجارتی چهارسوق"
                     />
                     <ShowFieldValue
-                        fieldTitle="Account Number :"
+                        fieldTitle={`${t('Account-Number')} :`}
                         fieldValue="2123154984765141321"
                     />
                     <ShowFieldValue
-                        fieldTitle="Bank Name :"
+                        fieldTitle={`${t('Bank-Name')} :`}
                         fieldValue="Afghanistan International Bank (AIB)"
                     />
                     <ShowFieldValue
@@ -79,28 +84,29 @@ export default function page() {
                         fieldValue="AIBSWIFT"
                     />
                 </section>
-                <div className="inline text-lg font-semibold leading-6 text-grayscale-950">
-                    {`2 . Please include your order number (#${orderCode}) as the payment
-reference to ensure we can match your payment to your order.`}
+                <div className="inline text-base font-semibold leading-6 text-grayscale-950">
+                    {`2 . ${t('Please-include-your-order-number')} (#${orderCode}) ${t('as-the-payment-reference-to-ensure-we-can-match-your-payment-to-your-order')}.`}
                 </div>
                 <div className="h-[1px] w-full bg-grayscale-300" />
-                <div className="inline text-lg leading-6 text-grayscale-700">
-                    <strong className="text-grayscale-950">Attention:</strong>{' '}
-                    After you have made the transfer, please send us the
-                    transfer details and a copy of the transfer slip through the
-                    form on the right to process your order.
+                <div className="inline text-base leading-6 text-grayscale-700">
+                    <strong className="text-grayscale-950">{`${t('Attention')}:`}</strong>{' '}
+                    {t(
+                        'After-you-have-made-the-transfer-please-send-us-the-transfer-details-and-copy-of-the-transfer-slip-through-the-form-on-the-right-to-process-your-order'
+                    )}
                 </div>
                 <div className="flex flex-row items-center justify-start gap-3">
                     <Link
                         href={`/${locale}/dashboard/order/1/details/${result?.orderCode}`}
                     >
-                        <Button variant="outline">View Order Details</Button>
+                        <Button variant="outline">
+                            {t('View-Order-details')}
+                        </Button>
                     </Link>
                     <Button
                         variant="default"
                         onClick={() => setShowPaymentConformationForm(true)}
                     >
-                        Submit Bank Receipt
+                        {t('Submit-Bank-Receipt')}
                     </Button>
                 </div>
             </div>

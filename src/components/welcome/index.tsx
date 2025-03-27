@@ -23,7 +23,7 @@ export default function Welcome() {
                         {t('welcome-description')}
                     </p>
                     <Link href={`/${locale}`}>
-                        <Button className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
+                        <Button className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg">
                             Back to Chaharsough
                         </Button>
                     </Link>

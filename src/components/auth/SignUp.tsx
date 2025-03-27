@@ -207,7 +207,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7 mt-4  lg:text-lg"
             >
                 {t('sign-up')}
             </Button>

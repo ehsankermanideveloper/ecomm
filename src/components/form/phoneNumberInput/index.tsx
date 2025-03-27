@@ -125,7 +125,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     </Select>
                     <input
                         onChange={(e) => handleChange(e.target.value)}
-                        className="h-10 w-full font-normal text-[#5F8D98] focus-within:outline-none"
+                        className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
                         placeholder={country?.phoneValidation?.placeHolder}
                         // ref={ref}

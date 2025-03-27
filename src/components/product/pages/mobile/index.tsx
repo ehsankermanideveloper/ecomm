@@ -35,9 +35,9 @@ export default function ProductPageMobile({
 
     return (
         <>
-            <HeaderProductMobile />
+            <HeaderProductMobile className='fixed top-0 left-0 right-0 bg-white z-50 ' />
 
-            <ContainerPrimary className="mt-4">
+            <ContainerPrimary className="mt-20">
                 <SliderProductMobile />
             </ContainerPrimary>
 

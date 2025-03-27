@@ -22,7 +22,7 @@ const toBase64 = (str: string) =>
 export default function ({ src, alt, width, height, ...props }: ImageProps) {
     return (
         <Image
-            src={`${src}&x-oss-process=image%2Fresize&h_=200&w_=200`}
+            src={`${src}&x-oss-process=image%2Fresize&h_=500&w_=500`}
             priority={false}
             alt={alt}
             width={width ?? '100'}

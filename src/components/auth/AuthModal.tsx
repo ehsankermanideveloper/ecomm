@@ -82,9 +82,6 @@ export function AuthModal({
             case FormType.verifyUserForChangePassword:
                 return <VerifyCodeForgotPassword />
             default:
-                // return <SignupWithEmailField />
-
-
                 return <GetNumberOrEmailForm />
         }
     }

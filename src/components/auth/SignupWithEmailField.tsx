@@ -69,10 +69,15 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             if (data.result?.accessToken && data.result?.refreshToken) {
                 await dispatch(login(data?.result))
                 clearParams()
-                setParamsFn({
-                    emailOrPhoneNumber: getValues('email'),
-                    formType: FormType.verifyEmail,
-                })
+                if ((getValues('email') ?? '').length > 3)
+                    setParamsFn({
+                        emailOrPhoneNumber: getValues('email'),
+                        formType: FormType.verifyEmail,
+                    })
+                else
+                    setParamsFn({
+                        formType: FormType.welcome,
+                    })
                 setModal(<AuthModal />)
             }
         },
@@ -188,7 +193,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
-                className="float-right mt-8 h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
             >
                 {t('sign-up')}
             </Button>
