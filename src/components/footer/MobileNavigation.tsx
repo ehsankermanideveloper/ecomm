@@ -21,16 +21,16 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const [selected, setSelected] = useState('Home')
 
     const items = [
-        {
-            icon: (
-                <ProfileCircle
-                    variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
-                    className="h-6 w-6"
-                />
-            ),
-            title: t('account'),
-            url: user ? '/dashboard' : '/auth',
-        },
+        // {
+        //     icon: (
+        //         <ProfileCircle
+        //             variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
+        //             className="h-6 w-6"
+        //         />
+        //     ),
+        //     title: t('account'),
+        //     url: user ? '/dashboard' : '/auth',
+        // },
         {
             icon: (
                 <WishlistIcon
