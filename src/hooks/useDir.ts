@@ -1,7 +1,8 @@
-import useLocale from './useLocale'
+import { useLocale } from "next-intl"
+
 
 export default function useDir() {
-    const { locale } = useLocale()
+    const locale = useLocale()
 
-    return locale?.direction
+    return locale ==='ps'||locale==='fa-AF'?"rtl":"ltr"
 }

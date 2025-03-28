@@ -38,29 +38,33 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     </Button>
                 )
             }
-            modalName=''
+            modalName=""
             onClose={onClose}
             component={
                 <div className="h-full overflow-y-auto">
-                    <div className="relative flex flex-col py-3 px-4">
-                    <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                        <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                            <LocationAdd size={20} />
+                    <div className="relative flex flex-col px-4 py-3">
+                        <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                            <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                                <LocationAdd size={20} />
+                            </div>
+                        </div>
+                        <div>
+                            <p className="text-lg font-semibold">
+                                {t('address-add-new')}
+                            </p>
+                            <p className="text-sm font-medium text-grayscale-700">
+                                {t('address-add-new-here')}
+                            </p>
                         </div>
                     </div>
-                    <div>
-                        <p className="text-lg font-semibold">{t('address-add-new')}</p>
-                        <p className="text-sm font-medium text-grayscale-700">
-                            {t('address-add-new-here')}
-                        </p>
-                    </div>
-                </div>
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal
-                        onClose={() => setIsOpen(false)} />
+                        onClose={() => setIsOpen(false)}
+                        className="px-4"
+                    />
                 </div>
             }
-            className="max-w-[40rem] px-0 h-[92vh]"
+            className="h-[92vh] max-w-[40rem] px-0"
         />
     )
 }

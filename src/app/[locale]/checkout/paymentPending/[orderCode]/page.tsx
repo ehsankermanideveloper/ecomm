@@ -17,9 +17,11 @@ import { format } from 'date-fns'
 import Image from 'next/image'
 import { Fragment, useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 export default function page() {
     const { orderCode, locale } = useParams()
+    const t = useTranslations()
     const { setLoading } = useLoading()
     const [showPaymentConformationForm, setShowPaymentConformationForm] =
         useState<boolean>(false)
@@ -31,6 +33,10 @@ export default function page() {
         setLoading(isLoading)
     }, [isLoading])
 
+    useEffect(() => {
+        if (result) console.log({ result })
+    }, [result])
+
     const ShowBankTransferStructure = () => {
         return (
             <div className="-mt-6 flex max-w-lg flex-col justify-start gap-4">
@@ -38,14 +44,13 @@ export default function page() {
                     <ShoppingCart className="h-8 w-8 rounded-full bg-primary-200 p-1 text-primary-600" />
                 </div>
                 <div className="flex flex-col items-start justify-start gap-0 text-lg font-semibold text-grayscale-950">
-                    Order Pending Payment
+                    {t('order-pending-payment')}
                     <span className="text-sm text-grayscale-700">
-                        Order{' '}
+                        {t('order')}{' '}
                         <span className="text-primary-600 underline">
                             #{orderCode}
                         </span>{' '}
-                        is Received and Awaiting Payment Confirmation. Our bank
-                        info is as follows
+                        {t('payment-confirmation')}
                     </span>
                 </div>
                 <div className="flex flex-row flex-wrap items-center justify-start gap-1 text-lg font-semibold leading-6 text-grayscale-950">

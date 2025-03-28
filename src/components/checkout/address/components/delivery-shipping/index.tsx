@@ -7,19 +7,22 @@ import { Truck } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
+import useDir from '@/hooks/useDir'
+import { CartData } from '@/redux/cart/cartSlice'
 
 interface DeliveryShippingProps {
     className?: string
     onChangeValue: (shipmentMethodId?: string) => void
-    onChangeDate: (scheduleDate?: string) => void
+    onChangeDay: (scheduleDate?: string) => void
 }
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({
     className,
     onChangeValue,
-    onChangeDate,
+    onChangeDay,
 }) => {
     const t = useTranslations()
+    const dir = useDir()
 
     const { partialAddInfo, cart } = useCartActions()
 
@@ -48,56 +51,59 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
                 )}
                 onValueChange={handleSelect}
                 disabled={!cart?.address}
+                dir={dir}
             >
-                {cart?.availableShipmentMethods?.map(
-                    ({ id, title, description, active }) => (
+                {cart?.availableShipmentMethods?.map((method) => (
+                    <div
+                        key={method.id}
+                        className={cn(
+                            'flex w-full items-start gap-5',
+                            !cart?.address && 'opacity-50'
+                        )}
+                    >
+                        {/* show in desktop */}
+                        <RadioGroupItem
+                            disabled={!method.active}
+                            value={method.id}
+                            id={method.id}
+                            className="mt-5 hidden lg:block"
+                            aria-label={method.title}
+                        />
+
                         <div
-                            key={id}
-                            className={cn(
-                                'flex w-full items-start gap-5',
-                                !cart?.address && 'opacity-50'
-                            )}
+                            onClick={() => handleSelect(method.id)}
+                            className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4"
                         >
-                            {/* show in desktop */}
-                            <RadioGroupItem
-                                disabled={!active}
-                                value={id}
-                                id={id}
-                                className="mt-5 hidden lg:block"
-                                aria-label={title}
-                            />
-
-                            <div
-                                onClick={() => handleSelect(id)}
-                                className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4"
-                            >
-                                <div className="flex items-start gap-4 text-grayscale-950">
-                                    <Truck />
-                                    <div>
-                                        <p className="text-sm font-semibold">
-                                            {title}
-                                        </p>
-                                        <p className="text-sm">{description}</p>
-                                    </div>
-
-                                    {/* show in mobile */}
-                                    <RadioGroupItem
-                                        disabled={!active}
-                                        value={id}
-                                        id={id}
-                                        className="ms-auto lg:hidden"
-                                        aria-label={title}
-                                    />
+                            <div className="flex items-start gap-4 text-grayscale-950">
+                                <Truck />
+                                <div>
+                                    <p className="text-sm font-semibold">
+                                        {method.title}
+                                    </p>
+                                    <p className="text-sm">
+                                        {method.description}
+                                    </p>
                                 </div>
 
-                                <SelectTimes
-                                    className="mt-6"
-                                    onChangeValue={onChangeDate}
+                                {/* show in mobile */}
+                                <RadioGroupItem
+                                    disabled={!method.active}
+                                    value={method.id}
+                                    id={method.id}
+                                    className="ms-auto lg:hidden"
+                                    aria-label={method.title}
                                 />
                             </div>
+
+                            {cart?.shipmentMethodId === method.id && (
+                                <SelectTimes
+                                    className="mt-6"
+                                    onChangeValue={onChangeDay}
+                                />
+                            )}
                         </div>
-                    )
-                )}
+                    </div>
+                ))}
             </RadioGroup>
         </>
     )

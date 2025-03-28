@@ -380,7 +380,7 @@ export const useCartActions = () => {
             // setLoading(true)
         },
         onSuccess: async (res) => {
-            if (res.success) await getData()
+             await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
@@ -393,7 +393,7 @@ export const useCartActions = () => {
             // setLoading(true)
         },
         onSuccess: async (res) => {
-            if (res.success) await getData()
+             await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
@@ -406,7 +406,7 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async (res) => {
-            if (res.success) await getData()
+             await getData()
         },
         onError: (error: any) => {
             console.log(error.message)

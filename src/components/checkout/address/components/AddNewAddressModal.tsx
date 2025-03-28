@@ -197,7 +197,7 @@ const AddNewAddressModal = ({
                 onSubmit={handleSubmit(onSubmit)}
                 className={cn('space-y-4', className)}
             >
-                <div className="grid gap-4 lg:grid-cols-2 ">
+                <div className="grid gap-4 lg:grid-cols-2">
                     <FormField label={t('country')} error={errors.countryId}>
                         <Controller
                             name="countryId"
@@ -219,7 +219,9 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder={t('country-select')} />
+                                        <SelectValue
+                                            placeholder={t('country-select')}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {countries?.result?.map((country) => (
@@ -255,7 +257,9 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder={t('province-select')} />
+                                        <SelectValue
+                                            placeholder={t('province-select')}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {states?.result?.map((state) => (
@@ -273,7 +277,7 @@ const AddNewAddressModal = ({
                         <Controller
                             name="cityId"
                             control={control}
-                            rules={{ required: t('city-require')}}
+                            rules={{ required: t('city-require') }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
@@ -290,7 +294,9 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder={t('city-select')} />
+                                        <SelectValue
+                                            placeholder={t('city-select')}
+                                        />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {cities?.result?.map((city) => (
@@ -304,7 +310,10 @@ const AddNewAddressModal = ({
                         />
                     </FormField>
 
-                    <FormField label={t('postal-code')} error={errors.postalCode}>
+                    <FormField
+                        label={t('postal-code')}
+                        error={errors.postalCode}
+                    >
                         <Input
                             {...register('postalCode')}
                             placeholder={t('postal-code-placeholder')}
@@ -321,7 +330,7 @@ const AddNewAddressModal = ({
                         control={control}
                         rules={{ required: t('address-require-message') }}
                         render={({ field }) => (
-                            <div className="relative flex items-center ">
+                            <div className="relative flex items-center">
                                 <Input
                                     placeholder={t('address-pin-placeholder')}
                                     defaultValue={detailAddress?.address}
@@ -351,7 +360,7 @@ const AddNewAddressModal = ({
                 {(detailAddress?.address || address?.postalAddress) && (
                     <button
                         type="button"
-                        className="flex items-start px-4 gap-1 text-sm text-primary-600"
+                        className="flex items-start gap-1 text-sm text-primary-600"
                         onClick={() => setIsPin(true)}
                     >
                         <Map size={16} />
@@ -361,12 +370,12 @@ const AddNewAddressModal = ({
                     </button>
                 )}
 
-                <div className="flex flex-col gap-4 ">
-                    <p className="text-lg font-semibold text-grayscale-950 px-4">
+                <div className="flex flex-col gap-4">
+                    <p className="text-lg font-semibold text-grayscale-950">
                         {t('recipient-details')}
                     </p>
 
-                    <label className="flex items-center gap-2 px-4">
+                    <label className="flex items-center gap-2">
                         <Checkbox
                             checked={isRecipient}
                             onCheckedChange={(checked) =>
@@ -374,7 +383,7 @@ const AddNewAddressModal = ({
                             }
                         />
                         <span className="text-grayscale-950">
-                           {t('recipient-myself')}
+                            {t('recipient-myself')}
                         </span>
                     </label>
                     <div className="grid grid-cols-2 gap-4">
@@ -393,19 +402,23 @@ const AddNewAddressModal = ({
                             />
                         </FormField>
 
-                        <FormField label={t('phone-number')} error={errors.phone}>
+                        <FormField
+                            label={t('phone-number')}
+                            error={errors.phone}
+                        >
                             <Input
                                 {...register('phone', {
                                     required: t('phone-require'),
                                 })}
                                 placeholder="+93 xxx-xxx-xxx"
                                 disabled={isRecipient ? true : false}
-                                className={
+                                className={cn(
+                                    'rtl:text-right',
                                     isRecipient
                                         ? 'bg-grayscale-50 text-grayscale-600'
                                         : ''
-                                }
-                                dir='ltr'
+                                )}
+                                dir="ltr"
                             />
                         </FormField>
                     </div>
@@ -419,7 +432,7 @@ const AddNewAddressModal = ({
                             placeholder={t('delivery-instructions-placeholder')}
                         />
                     </FormField>
-                    <div className="grid lg:grid-cols-2 gap-4">
+                    <div className="grid gap-4 lg:grid-cols-2">
                         <FormField
                             label={t('address-label')}
                             error={errors.label}
@@ -428,18 +441,20 @@ const AddNewAddressModal = ({
                                 name="label"
                                 control={control}
                                 rules={{
-                                    required: t('address-label-require')
+                                    required: t('address-label-require'),
                                 }}
                                 render={({ field }) => (
                                     <Input
                                         {...field}
-                                        placeholder={t('address-label-placeholder')}
+                                        placeholder={t(
+                                            'address-label-placeholder'
+                                        )}
                                     />
                                 )}
                             />
                         </FormField>
                     </div>
-                    <label className="flex items-center gap-2 text-sm text-grayscale-950 px-4">
+                    <label className="flex items-center gap-2 text-sm text-grayscale-950">
                         <Controller
                             name="isDefault"
                             control={control}
@@ -455,7 +470,7 @@ const AddNewAddressModal = ({
                     </label>
                 </div>
 
-                <div className="flex justify-start gap-2 sticky bottom-0 bg-white pt-3 px-4">
+                <div className="sticky bottom-0 flex justify-start gap-2 bg-white pt-3">
                     <Button
                         variant="outline"
                         type="button"
@@ -470,15 +485,15 @@ const AddNewAddressModal = ({
 
             <Modal2
                 component={
-                    <div className='px-4 h-full overflow-y-auto'>
+                    <div className="h-full overflow-y-auto">
                         <MapWithMarker
-                        defaultAddress={`${detailAddress?.address}, ${detailAddress?.city}, ${detailAddress?.state}, ${detailAddress?.country}`}
-                        onChangeValue={(data) => {
-                            setIsPin(false)
-                            setPinAddress(data)
-                        }}
-                        backHandle={() => setIsPin(false)}
-                    />
+                            defaultAddress={`${detailAddress?.address}, ${detailAddress?.city}, ${detailAddress?.state}, ${detailAddress?.country}`}
+                            onChangeValue={(data) => {
+                                setIsPin(false)
+                                setPinAddress(data)
+                            }}
+                            backHandle={() => setIsPin(false)}
+                        />
                     </div>
                 }
                 trigger=""
@@ -494,10 +509,11 @@ type FormFieldProps = {
     label: string
     error?: any
     children: React.ReactNode
+    className?: string
 }
 
-const FormField = ({ label, error, children }: FormFieldProps) => (
-    <label className="block px-4 w-full">
+const FormField = ({ label, error, children, className }: FormFieldProps) => (
+    <label className={cn('block w-full', className)}>
         <p className="text-sm text-grayscale-950">{label}</p>
         {children}
         {error && <p className="text-sm text-red-500">{error.message}</p>}

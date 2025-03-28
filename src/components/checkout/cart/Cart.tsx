@@ -19,6 +19,7 @@ import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import OrderSummary from './OrderSummary'
+import { toZonedTime } from 'date-fns-tz'
 
 const CartPage = dynamic(() => import('./cartPage'))
 const SelectPayment = dynamic(
@@ -33,85 +34,96 @@ const ChooseAnAddress = dynamic(
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
+const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
+    cart: { next: 'address', index: 0 },
+    address: { next: 'delivery', index: 1 },
+    delivery: { next: 'payment', index: 2 },
+    payment: { next: null, index: 3 },
+}
+
+const filterValidParams = (params: Record<string, any>) => {
+    const filtered: Record<string, string> = {}
+    Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+            filtered[key] = value
+        }
+    })
+    return filtered
+}
+
 export default function Cart() {
     const router = useRouter()
     const searchParams = useSearchParams()
+    const [shipmentDay, setShipmentDay] = useState<string>()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { cart, partialAddInfo } = useCartActions()
-
     const { addresses } = useAddresses()
 
     const currentStep = (searchParams.get('step') as StepKey) || 'cart'
-    const addressId = searchParams.get('addressId')
-    const shipmentMethodId = searchParams.get('shipmentMethodId')
-    const paymentMethodId = searchParams.get('paymentMethodId')
-    const scheduleDate = searchParams.get('scheduleDate')
+    const params = useMemo(
+        () => ({
+            addressId: searchParams.get('addressId') || undefined,
+            shipmentMethodId: searchParams.get('shipmentMethodId') || undefined,
+            paymentMethodId: searchParams.get('paymentMethodId') || undefined,
+            shipmentDay: searchParams.get('shipmentDay') || undefined,
+        }),
+        [searchParams]
+    )
 
-    const [passStep, setPassStep] = useState(new Set<StepKey>())
+    const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
-    const steps: Record<StepKey, StepKey | null> = {
-        cart: 'address',
-        address: 'delivery',
-        delivery: 'payment',
-        payment: null,
-    }
-
-    const handleSubmit = async () => {
-        const placeOrderData = await placeOrderAPI()
-        // getData()
-
-        const orderRoutes = {
-            [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.data?.orderId}`,
-            [TypeOfPlaceOrder.ON_DELIVERY]: `/checkout/paymentStatus/${placeOrderData.orderCode}`,
-            [TypeOfPlaceOrder.BANK_TRANSFER]: `/checkout/paymentPending/${placeOrderData.orderCode}`,
-        }
-
-        if (placeOrderData?.type) {
-            router.push(orderRoutes[placeOrderData?.type] as any)
-        }
-    }
-
-    const queries = {
-        ...(addressId && { addressId }),
-        ...(shipmentMethodId && { shipmentMethodId }),
-        ...(paymentMethodId && { paymentMethodId }),
-    }
-
-    const checkoutHandle = useCallback(() => {
-        if (paymentMethodId) return handleSubmit()
-
-        const nextStep = steps[currentStep ?? 'cart']
-        if (nextStep) {
-            router.push({
-                pathname: '/cart',
-                query: {
-                    step: nextStep,
-                    ...queries,
-                },
+    const navigateToStep = useCallback(
+        (step: StepKey, additionalParams = {}) => {
+            const query = filterValidParams({
+                ...params,
+                step,
+                ...additionalParams,
             })
-            setPassStep((prev) => new Set(prev).add(currentStep ?? 'cart'))
-        }
-    }, [
-        router,
-        steps,
-        currentStep,
-        addressId,
-        shipmentMethodId,
-        paymentMethodId,
-    ])
+            router.push({ pathname: '/cart', query }, { scroll: false })
+            setPassedSteps((prev) => new Set(prev).add(currentStep))
+        },
+        [params, currentStep]
+    )
 
     useEffect(() => {
-        if (currentStep === 'address') setPassStep(new Set(['cart']))
-        if (currentStep === 'delivery')
-            setPassStep(new Set(['cart', 'address']))
-        if (currentStep === 'payment')
-            setPassStep(new Set(['cart', 'address', 'delivery']))
+        const stepIndex = STEPS[currentStep].index
+        setPassedSteps(
+            new Set(
+                Object.keys(STEPS)
+                    .filter((key) => STEPS[key as StepKey].index < stepIndex)
+                    .map((key) => key as StepKey)
+            )
+        )
     }, [currentStep])
 
-    const Cart = () => <CartPage className="w-full" />
+    const handleSubmit = useCallback(async () => {
+        try {
+            const placeOrderData = await placeOrderAPI()
+            const orderRoutes: Record<TypeOfPlaceOrder, string> = {
+                [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.data?.orderId}`,
+                [TypeOfPlaceOrder.ON_DELIVERY]: `/checkout/paymentStatus/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.BANK_TRANSFER]: `/checkout/paymentPending/${placeOrderData.orderCode}`,
+            }
+            if (placeOrderData?.type) {
+                router.push(orderRoutes[placeOrderData.type] as any)
+            }
+        } catch (error) {
+            console.error('Error placing order:', error)
+        }
+    }, [router])
 
-    const Addresses = () => (
+    const handleCheckout = useCallback(() => {
+        if (params.paymentMethodId) {
+            handleSubmit()
+        } else {
+            const nextStep = STEPS[currentStep].next
+            if (nextStep) navigateToStep(nextStep)
+        }
+    }, [currentStep, params.paymentMethodId, handleSubmit, navigateToStep])
+
+    const CartStep = () => <CartPage className="w-full" />
+    const AddressStep = () => (
         <div className="relative mb-5 flex w-full flex-col lg:max-h-96 lg:gap-5">
             {addresses?.result?.length ? (
                 <>
@@ -120,89 +132,56 @@ export default function Cart() {
                     </div>
                     <div className="overflow-y-auto lg:pe-5">
                         <ChooseAnAddress
-                            addresses={addresses?.result}
+                            addresses={addresses?.result || []}
                             onSelectAddress={(addressId) =>
-                                router.push({
-                                    pathname: '/cart',
-                                    query: {
-                                        step: 'address',
-                                        addressId,
-                                        ...queries,
-                                    },
-                                })
+                                navigateToStep('address', { addressId })
                             }
-                            addressId={addressId as string}
+                            addressId={params.addressId}
                         />
                     </div>
                 </>
             ) : (
                 <div className="flex w-full flex-col items-center">
-                    <div className="flex max-w-[30rem] flex-col items-center space-y-4">
-                        <Image
-                            src={'/icons/empty-address.svg'}
-                            alt=""
-                            width={250}
-                            height={200}
-                        />
-
-                        <p className="text-2xl font-semibold text-grayscale-950">
-                            {t('address-empty')}
-                        </p>
-
-                        <p className="text-center text-sm font-medium text-grayscale-700">
-                            {t('address-empty-message')}
-                        </p>
-
-                        <AddNewAddressBtn
-                            addToCart
-                            className="bg-primary-700 px-4 text-white"
-                        />
-                    </div>
+                    <Image
+                        src="/icons/empty-address.svg"
+                        alt=""
+                        width={250}
+                        height={200}
+                    />
+                    <p className="text-2xl font-semibold text-grayscale-950">
+                        {t('address-empty')}
+                    </p>
+                    <p className="text-center text-sm font-medium text-grayscale-700">
+                        {t('address-empty-message')}
+                    </p>
+                    <AddNewAddressBtn
+                        addToCart
+                        className="bg-primary-700 px-4 text-white"
+                    />
                 </div>
             )}
         </div>
     )
-    const Delivery = () => (
+    const DeliveryStep = () => (
         <DeliveryShipping
-            onChangeDate={(scheduleDate) => {
-                if (scheduleDate)
-                    router.push({
-                        pathname: '/cart',
-                        query: {
-                            step: currentStep,
-                            scheduleDate: format(scheduleDate, 'yyyy-MMM-dd'),
-                            ...queries,
-                        },
-                    })
+            onChangeDay={(shipmentDay) => {
+                setShipmentDay(
+                    format(toZonedTime(shipmentDay!, 'utc'), 'yyyy-MM-dd')
+                )
             }}
-            onChangeValue={(shipmentMethodId) => {
-                if (shipmentMethodId)
-                    router.push({
-                        pathname: '/cart',
-                        query: {
-                            step: currentStep,
-                            shipmentMethodId,
-                            ...queries,
-                        },
-                    })
-            }}
+            onChangeValue={(shipmentMethodId) =>
+                navigateToStep(currentStep, { shipmentMethodId })
+            }
         />
     )
-    const Payment = () => (
+    const PaymentStep = () => (
         <SelectPayment
             availablePaymentMethods={cart?.availablePaymentMethods}
-            selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}
+            selectedPaymentMethodId={cart?.paymentMethodId!}
             onSelect={(paymentMethodId) => {
                 if (paymentMethodId) {
                     partialAddInfo({ paymentMethodId })
-                    router.push({
-                        pathname: '/cart',
-                        query: {
-                            step: 'payment',
-                            paymentMethodId,
-                            ...queries,
-                        },
-                    })
+                    navigateToStep('payment', { paymentMethodId })
                 }
             }}
         />
@@ -213,7 +192,7 @@ export default function Cart() {
             {
                 title: t('cart'),
                 subtitle: t('cart-review'),
-                component: <Cart />,
+                component: <CartStep />,
                 count: cart?.cartItems?.length,
                 stepKey: 'cart' as StepKey,
             },
@@ -229,119 +208,85 @@ export default function Cart() {
                     </>
                 ),
                 subtitle: t('address-select'),
-                component: <Addresses />,
-                stepKey: 'address',
+                component: <AddressStep />,
+                stepKey: 'address' as StepKey,
             },
             {
                 title: t('delivery-method'),
                 subtitle: t('delivery-method-select'),
-                component: <Delivery />,
-                stepKey: 'delivery',
+                component: <DeliveryStep />,
+                stepKey: 'delivery' as StepKey,
             },
             {
                 title: t('payment'),
                 subtitle: t('payment-select'),
-                component: <Payment />,
-                stepKey: 'payment',
+                component: <PaymentStep />,
+                stepKey: 'payment' as StepKey,
             },
         ],
-        [
-            cart,
-            partialAddInfo,
-            router,
-            currentStep,
-            addressId,
-            shipmentMethodId,
-            scheduleDate,
-        ]
+        [cart, addresses, t, params, navigateToStep, partialAddInfo]
     )
 
     return (
         <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
-            <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:flex-col lg:justify-start lg:border-b-0 lg:pb-0">
-                {stepComponents?.map(
-                    ({ title, subtitle, component, count, stepKey }, index) => (
-                        <>
-                            {isDesktop ? (
-                                <StepVertical
-                                    key={'vertical' + stepKey}
-                                    title={
-                                        <>
-                                            {title}
-                                            {stepKey === currentStep &&
-                                                count !== undefined && (
-                                                    <span className="font-normal">
-                                                        ({count} {t('items')})
-                                                    </span>
-                                                )}
-                                        </>
-                                    }
-                                    subtitle={subtitle}
-                                    active={currentStep === stepKey}
-                                    finish={passStep.has(stepKey as StepKey)}
-                                    onChangeActive={() =>
-                                        router.push({
-                                            pathname: '/cart',
-                                            query: {
-                                                step: stepKey,
-                                                ...queries,
-                                            },
-                                        })
-                                    }
-                                    component={component}
-                                    disable={passStep.has(stepKey as StepKey)}
-                                    className="last:border-none"
-                                />
-                            ) : (
-                                <StepHorizontal
-                                    key={'horizontal' + stepKey}
-                                    title={
-                                        <>
-                                            {index === 0 && t('cart')}
-                                            {index === 1 && t('address')}
-                                            {index === 2 && t('delivery')}
-                                            {index === 3 && t('payment')}
-                                        </>
-                                    }
-                                    active={currentStep === stepKey}
-                                    finish={passStep.has(stepKey as StepKey)}
-                                    onChangeActive={() =>
-                                        router.push({
-                                            pathname: '/cart',
-                                            query: {
-                                                step: stepKey,
-                                                ...queries,
-                                            },
-                                        })
-                                    }
-                                    disable={passStep.has(stepKey as StepKey)}
-                                    className="last:min-w-0"
-                                />
-                            )}
-                        </>
-                    )
+            <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:flex-col lg:border-b-0 lg:pb-0">
+                {stepComponents.map(
+                    ({ title, subtitle, component, count, stepKey }) =>
+                        isDesktop ? (
+                            <StepVertical
+                                key={`vertical-${stepKey}`}
+                                title={
+                                    <>
+                                        {title}
+                                        {stepKey === currentStep &&
+                                            count !== undefined && (
+                                                <span className="font-normal">
+                                                    ({count} {t('items')})
+                                                </span>
+                                            )}
+                                    </>
+                                }
+                                subtitle={subtitle}
+                                active={currentStep === stepKey}
+                                finish={passedSteps.has(stepKey)}
+                                onChangeActive={() => navigateToStep(stepKey)}
+                                component={component}
+                                disable={passedSteps.has(stepKey)}
+                                className="last:border-none"
+                            />
+                        ) : (
+                            <StepHorizontal
+                                key={`horizontal-${stepKey}`}
+                                title={t(stepKey)}
+                                active={currentStep === stepKey}
+                                finish={passedSteps.has(stepKey)}
+                                onChangeActive={() => navigateToStep(stepKey)}
+                                disable={passedSteps.has(stepKey)}
+                                className="last:min-w-0"
+                            />
+                        )
                 )}
             </div>
 
             {!isDesktop && (
                 <div className="my-5">
-                    {currentStep === 'cart' && <Cart />}
-                    {currentStep === 'address' && <Addresses />}
-                    {currentStep === 'delivery' && <Delivery />}
-                    {currentStep === 'payment' && <Payment />}
+                    {currentStep === 'cart' && <CartStep />}
+                    {currentStep === 'address' && <AddressStep />}
+                    {currentStep === 'delivery' && <DeliveryStep />}
+                    {currentStep === 'payment' && <PaymentStep />}
                 </div>
             )}
 
             <OrderSummary
-                className="relative mt-10 w-full lg:sticky lg:top-10 lg:mx-auto lg:mt-0 lg:!max-w-[26.31rem]"
+                className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                 disabledButton={
                     !cart?.cartItems?.length ||
-                    (currentStep === 'address' && !addressId) ||
+                    (currentStep === 'address' && !params.addressId) ||
                     (currentStep === 'delivery' &&
-                        (!shipmentMethodId || !scheduleDate)) ||
-                    (currentStep === 'payment' && !paymentMethodId)
+                        (!params.shipmentMethodId || !shipmentDay)) ||
+                    (currentStep === 'payment' && !params.paymentMethodId)
                 }
-                onClickHandle={checkoutHandle}
+                onClickHandle={handleCheckout}
                 cart={cart!}
             />
         </ContainerPrimary>

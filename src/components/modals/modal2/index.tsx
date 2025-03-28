@@ -14,6 +14,7 @@ import {
     DrawerTitle,
     DrawerTrigger,
 } from '@/components/ui/drawer'
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import * as React from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
@@ -29,7 +30,7 @@ type Props = {
     open?: boolean
     onClose?: () => void
     trigger: React.ReactNode
-    modalName: React.ReactNode
+    modalName?: React.ReactNode
     className?: string
     closeBack?: boolean
     component:
@@ -77,15 +78,15 @@ export default function Modal2({
         setOpen(e)
 
         if (!e) {
-            handleClose();
+            handleClose()
             if (pathname.includes('product')) {
-                router.push((pathname + window.location.search) as any);
+                router.push((pathname + window.location.search) as any)
             }
         }
     }
 
     React.useEffect(() => {
-        if (closeTime && open) {
+        if (typeof closeTime === 'number' && open) {
             const timeoutId = setTimeout(() => {
                 setOpen(false)
             }, closeTime)
@@ -106,16 +107,20 @@ export default function Modal2({
                     className
                 )}
             >
-                {modalName && (
-                    <DialogHeader dir={dir}>
+                <DialogHeader dir={dir}>
+                    {modalName ? (
                         <DialogTitle
                             className="text-start text-2xl font-bold text-black"
                             dir={dir}
                         >
                             {modalName}
                         </DialogTitle>
-                    </DialogHeader>
-                )}
+                    ) : (
+                        <VisuallyHidden>
+                            <DialogTitle>Dialog</DialogTitle>
+                        </VisuallyHidden>
+                    )}
+                </DialogHeader>
 
                 {isAuth && user === null ? (
                     <AuthModal />

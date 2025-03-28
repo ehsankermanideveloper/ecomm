@@ -3,9 +3,9 @@
 import Image from '@/components/image'
 import Modal2 from '@/components/modals/modal2'
 import OptionButton from '@/components/optionButton'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import useDir from '@/hooks/useDir'
+import { Button } from '@/components/ui/button'
 import marker from '@/icons/marker.svg'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
@@ -15,15 +15,13 @@ import {
     Location,
     LocationAdd,
     Map,
-    More,
     Trash,
     User,
 } from 'iconsax-react'
-import { FC, useCallback, useState } from 'react'
-import AddNewAddressModal from '../AddNewAddressModal'
-import { Button } from '@/components/ui/button'
-import { toast } from 'react-toastify'
 import { useTranslations } from 'next-intl'
+import { FC, useCallback, useState } from 'react'
+import { toast } from 'react-toastify'
+import AddNewAddressModal from '../AddNewAddressModal'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -41,134 +39,139 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     addresses,
 }) => {
     const t = useTranslations()
-    const dir = useDir()
-    const [isAddressId, setIsAddressId] = useState<string | undefined>()
-    const [address, setAddress] = useState<AddressType>()
-    const [selected, setSelected] = useState<string | undefined>(addressId)
-    const [deleteId, setDeleteId] = useState<string | undefined>()
+    const { isDesktop } = useResponsive()
+    const [activeType, setActionType] = useState<
+        'edit' | 'delete' | undefined
+    >()
+    const [selectedAddress, setSelectedAddress] = useState<
+        AddressType | undefined
+    >()
 
     const { deleteAddress, refetch } = useAddresses()
     const { partialAddInfo, refetch: refetchCart } = useCartActions()
 
-    const handleSelectAddress = (addressId: string) => {
-        onSelectAddress?.(addressId)
-        setSelected(addressId)
-        partialAddInfo({ addressId }).then(res=>{
-            if(res.success){
-                refetchCart()
-                refetch()
-            }
-        })
-        handleClose?.()
-    }
+    const handleSelectAddress = useCallback(
+        (id: string) => {
+            if (!id) return
+
+            onSelectAddress?.(id)
+
+            partialAddInfo({ addressId: id }).then((res) => {
+                if (res.success) {
+                    refetchCart()
+                    refetch()
+                    handleClose?.()
+                }
+            })
+        },
+        [onSelectAddress, partialAddInfo, handleClose]
+    )
 
     const handleDelete = useCallback(() => {
-        if (!deleteId) return
+        if (!addressId) return
 
-        deleteAddress.mutateAsync(deleteId).then((res) => {
+        deleteAddress.mutateAsync(addressId).then((res) => {
             if (res?.success) {
                 refetchCart()
                 refetch()
-                setDeleteId(undefined)
                 toast.success(res?.snackbar?.message)
             } else {
                 toast.error(res?.snackbar?.message)
             }
         })
-    }, [deleteId])
+    }, [addressId])
 
-    const UpdateModalName = () => (
-        <div className="relative flex flex-col py-3">
+    const UpdateModalHeader = () => (
+        <div className="relative flex flex-col px-4 py-3">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
                 </div>
             </div>
             <div>
-                <p className="text-lg font-semibold">Update New Address</p>
+                <p className="text-lg font-semibold">{t('address-update')}</p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    Add your new address here.
+                    {t('address-add-new-here')}
                 </p>
             </div>
         </div>
     )
-    const DeleteModal = () => (
-        <>
-            <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+
+    const DeleteModalContent = () => (
+        <div className="relative p-6">
+            <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
                 <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                    <Trash className="h-5 w-5 text-error-600" />
                 </div>
             </div>
-            <div className="flex flex-col gap-3 pt-10">
+            <div className="flex flex-col gap-4 pt-10">
                 <p className="text-lg font-semibold text-grayscale-950">
-                {t('address-delete')}
+                    {t('address-delete')}
                 </p>
                 <p className="text-sm text-grayscale-700">
-                    Are you sure you want to delete this Address from your cart?
+                    {t('address-delete-massage')}
                 </p>
-
-                <div className="flex items-center gap-2">
+                <div className="flex justify-end gap-2">
                     <Button
                         variant="outline"
-                        className="text-grayscale-700"
-                        onClick={() => {
-                            setDeleteId(undefined)
-                        }}
+                        onClick={() => setActionType(undefined)}
                     >
-                    {t('cancel')}
+                        {t('cancel')}
                     </Button>
-                    <Button
-                        variant="destructive"
-                        className="text-white"
-                        onClick={handleDelete}
-                    >
-                        {t('address-delete')}
+                    <Button variant="destructive" onClick={handleDelete}>
+                        {deleteAddress.isPending
+                            ? t('deleting')
+                            : t('address-delete')}
                     </Button>
                 </div>
             </div>
-        </>
+        </div>
+    )
+
+    const getMapUrl = useCallback(
+        (latitude?: number, longitude?: number) =>
+            `https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${latitude},${longitude}`,
+        [googleApiKey]
+    )
+
+    const EditAddressModal = () => (
+        <div className="h-full overflow-y-auto">
+            <UpdateModalHeader />
+            <AddNewAddressModal
+                address={selectedAddress}
+                onClose={() => {
+                    setActionType(undefined)
+                    refetchCart()
+                }}
+                className="px-4"
+            />
+        </div>
     )
 
     return (
         <>
             <Modal2
-                open={isAddressId ? true : false}
                 trigger=""
-                modalName=''
+                modalName=""
+                open={!!activeType}
                 onClose={() => {
-                    setIsAddressId(undefined)
+                    setActionType(undefined)
                     refetchCart()
                 }}
                 component={
-                    <div className='h-full overflow-y-auto'>
-                        <UpdateModalName />
-                        <AddNewAddressModal
-                        address={address}
-                        onClose={() => {
-                            setIsAddressId(undefined)
-                            refetchCart()
-                        }}
-                    />
-                    </div>
+                    <>
+                        {activeType === 'edit' && <EditAddressModal />}
+                        {activeType === 'delete' && <DeleteModalContent />}
+                    </>
                 }
-                className="h-auto max-w-[40rem] px-0"
+                className={cn(
+                    'px-0',
+                    activeType === 'delete' ? 'h-auto max-w-[30rem]' : '',
+                    activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
+                )}
             />
 
-            <Modal2
-                open={deleteId ? true : false}
-                onClose={() => setDeleteId(undefined)}
-                trigger=""
-                modalName=""
-                className="h-auto max-w-[30rem]"
-                component={<DeleteModal />}
-            />
-
-            <RadioGroup
-                value={selected}
-                className="flex flex-col gap-3"
-                onValueChange={handleSelectAddress}
-                dir={dir}
-            >
+            <div className="flex flex-col gap-3">
                 {addresses?.map((address) => {
                     const {
                         id,
@@ -186,150 +189,154 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     } = address
 
                     return (
-                        <div
+                        <label
+                            htmlFor={id}
                             key={id}
-                            onClick={() => {handleSelectAddress(id)}}
-                            className="flex cursor-pointer flex-row gap-3"
+                            className="flex cursor-pointer flex-row items-start gap-3"
                         >
-                            <RadioGroupItem
-                                value={id}
-                                id={id}
-                                className="mt-5 hidden lg:block"
-                            />
-                            <div className="flex w-full flex-col gap-5 rounded-2xl border border-[#D3E0E4] p-4">
-                                <div className="flex items-center justify-between font-semibold text-grayscale-950">
-                                    <p className="flex items-center gap-1 truncate font-semibold">
-                                        <RadioGroupItem
-                                            value={id}
-                                            id={id}
-                                            className="me-2 lg:hidden"
-                                        />
-                                        {label}
+                            {isDesktop && (
+                                <input
+                                    type="radio"
+                                    value={id}
+                                    id={id}
+                                    checked={addressId === id}
+                                    className="mt-5"
+                                    name="address"
+                                    onChange={(e) =>
+                                        handleSelectAddress(e.target.value)
+                                    }
+                                />
+                            )}
+                            <div className="flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all hover:border-primary-300">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 truncate">
+                                        {!isDesktop && (
+                                            <input
+                                                type="radio"
+                                                value={id}
+                                                id={id}
+                                                checked={addressId === id}
+                                                name="address"
+                                                onChange={(e) =>
+                                                    handleSelectAddress(
+                                                        e.target.value
+                                                    )
+                                                }
+                                            />
+                                        )}
+                                        <p className="font-semibold text-grayscale-950">
+                                            {label}
+                                        </p>
                                         {isDefault && (
-                                            <span className="rounded-2xl bg-success-50 px-2 py-0.5 text-xs font-medium text-success-700">
+                                            <span className="rounded-full bg-success-50 px-2 py-0.5 text-xs font-medium text-success-700">
                                                 Default
                                             </span>
                                         )}
-                                    </p>
-                                    {selected === id && (
+                                    </div>
+                                    {addressId === id && (
                                         <OptionButton
                                             options={[
                                                 {
                                                     title: (
-                                                        <p className="flex items-center gap-1">
+                                                        <div className="flex items-center gap-1">
                                                             <Edit2 size={18} />
                                                             {t('Edit-Address')}
-                                                        </p>
+                                                        </div>
                                                     ),
-                                                    action() {
-                                                        setIsAddressId(id)
-                                                        setAddress(address)
+                                                    action: () => {
+                                                        setActionType('edit')
+                                                        setSelectedAddress(
+                                                            address
+                                                        )
                                                     },
                                                 },
                                                 {
                                                     title: (
-                                                        <p className="flex items-center gap-1 text-error-600">
+                                                        <div className="flex items-center gap-1 text-error-600">
                                                             <Trash size={18} />
-                                                           {t('address-delete')}
-                                                        </p>
+                                                            {t(
+                                                                'address-delete'
+                                                            )}
+                                                        </div>
                                                     ),
-                                                    action() {
-                                                        setDeleteId(id)
-                                                    },
+                                                    action: () =>
+                                                        setActionType('delete'),
                                                 },
                                             ]}
-                                            button={
-                                                <More
-                                                    className="rotate-90"
-                                                    size={22}
-                                                    color="#2f3237"
-                                                />
-                                            }
                                         />
                                     )}
                                 </div>
 
-                                <div
-                                    className={cn(
-                                        'flex flex-1 transform items-start gap-3'
-                                    )}
-                                >
+                                <div className="flex items-start gap-4">
                                     <Image
-                                        src={`https://maps.googleapis.com/maps/api/staticmap?center=${location?.latitude},${location?.longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${location?.latitude},${location?.longitude}`}
-                                        alt=""
-                                        width={78}
-                                        height={78}
-                                        className={cn(
-                                            'hidden aspect-square transform rounded-lg lg:block',
-                                            selected === id ? 'w-32' : 'w-20'
+                                        src={getMapUrl(
+                                            location?.latitude,
+                                            location?.longitude
                                         )}
+                                        alt={`${label} map`}
+                                        width={addressId === id ? 128 : 80}
+                                        height={addressId === id ? 128 : 80}
+                                        className="hidden aspect-square rounded-lg object-cover lg:block"
                                     />
 
-                                    <div className="flex flex-col gap-1 text-grayscale-950">
-                                        <p className={cn('font-bold')}>
+                                    <div className="flex flex-1 flex-col gap-2">
+                                        <p className="font-medium text-grayscale-950">
                                             {additionalForAddress}
                                         </p>
-                                        <div
-                                            className={cn('flex gap-1 text-sm')}
-                                        >
+                                        <div className="flex items-center gap-1 text-sm text-grayscale-700">
                                             <Location
                                                 size={16}
                                                 variant="Outline"
                                             />
-                                            <p>
-                                                {`${city?.name}, ${country?.name} ${postalCode}`}
-                                            </p>
+                                            <span>{`${city?.name}, ${country?.name} ${postalCode}`}</span>
                                         </div>
-                                        {selected === id && (
+                                        {addressId === id && (
                                             <>
-                                                <p
-                                                    className={cn(
-                                                        'flex gap-1 text-sm font-normal'
-                                                    )}
-                                                >
+                                                <div className="flex items-center gap-1 text-sm text-grayscale-700">
                                                     <User
                                                         size={16}
                                                         variant="Outline"
                                                     />
-                                                    {name}
-                                                </p>
-                                                <p
-                                                    className={cn(
-                                                        'flex gap-1 text-sm font-normal'
-                                                    )}
-                                                >
+                                                    <span>{name}</span>
+                                                </div>
+                                                <div className="flex items-center gap-1 text-sm text-grayscale-700">
                                                     <CallCalling
                                                         size={16}
                                                         variant="Outline"
                                                     />
-                                                    {phone}
-                                                </p>
+                                                    <span>{phone}</span>
+                                                </div>
                                             </>
                                         )}
-                                        <div className="flex items-center gap-1 text-sm font-semibold text-primary-600">
+                                        <a
+                                            href={`https://maps.google.com/?q=${location?.latitude},${location?.longitude}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
+                                        >
                                             <Map size={16} />
-                                            <p className="underline">
-                                                {postalAddress ?? ''}
-                                            </p>
-                                        </div>
+                                            <span>
+                                                {postalAddress || 'View on map'}
+                                            </span>
+                                        </a>
                                     </div>
                                 </div>
-                                {selected === id && (
-                                    <>
-                                        <hr />
-                                        <div className="space-y-1 text-sm font-medium text-grayscale-950">
-                                            <p>Delivery instructions:</p>
-                                            <p className="text-grayscale-700">
-                                                {deliveryDescription}
-                                            </p>
-                                        </div>
-                                    </>
+
+                                {addressId === id && deliveryDescription && (
+                                    <div className="space-y-2 border-t pt-4 text-sm">
+                                        <p className="font-medium text-grayscale-950">
+                                            {t('delivery-instructions-title')}
+                                        </p>
+                                        <p className="text-grayscale-700">
+                                            {deliveryDescription}
+                                        </p>
+                                    </div>
                                 )}
                             </div>
-                        </div>
+                        </label>
                     )
                 })}
-            </RadioGroup>
+            </div>
         </>
     )
 }
