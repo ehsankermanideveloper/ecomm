@@ -4,6 +4,7 @@ import { GoogleMap, Marker } from '@react-google-maps/api'
 import { CSSProperties, useEffect, useRef, useState } from 'react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
+import { useTranslations } from 'next-intl'
 
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
 
@@ -35,6 +36,7 @@ export default function MapWithMarker({
     },
     backHandle,
 }: MapWithMarkerProps) {
+    const t = useTranslations()
     const [markerPosition, setMarkerPosition] = useState(defaultLocation)
     const [address, setAddress] = useState('')
     const [suggestions, setSuggestions] = useState<
@@ -105,11 +107,11 @@ export default function MapWithMarker({
             if (data.results.length > 0) {
                 setAddress(data.results[0].formatted_address)
             } else {
-                setAddress('Address not found')
+                setAddress(t('address-not-found'))
             }
         } catch (error) {
             console.error('Error fetching address:', error)
-            setAddress('Error fetching address')
+            setAddress(t('address-error'))
         }
     }
 
@@ -142,18 +144,17 @@ export default function MapWithMarker({
         <div className="space-y-5 bg-white text-grayscale-950">
             <div>
                 <p className="text-lg font-semibold">
-                    Adjust the Pin on the Map to correctly mark your Address
+                    {t('map-pin-message')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
-                    Make sure to isPin your location accurately on the map for
-                    precise reference.
+                    {t('map-pin-message2')}
                 </p>
             </div>
             <div className="relative mb-2">
                 <Input
                     ref={inputRef}
                     type="text"
-                    placeholder="Search location..."
+                    placeholder={t('map-pin-placeholder')}
                     className="w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
                     onChange={(e) => handleSearchChange(e.currentTarget.value)}
                     value={address}
@@ -184,15 +185,15 @@ export default function MapWithMarker({
                 <Marker position={markerPosition} />
             </GoogleMap>
             <p className="text-sm font-semibold text-grayscale-700">
-                Your shipments will be sent to this location.
+                {t('address-shipment')}
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 sticky bottom-0 bg-white pt-3">
                 <Button type="button" variant="outline" onClick={backHandle}>
-                    Back
+                    {t('back')}
                 </Button>
                 <Button type="button" variant="default" onClick={handleSave}>
-                    Save Information
+                    {t('save-information')}
                 </Button>
             </div>
         </div>

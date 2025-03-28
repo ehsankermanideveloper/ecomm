@@ -34,37 +34,33 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                         onClick={() => setIsOpen(true)}
                     >
                         <LocationAdd size="1.25rem" />
-                        {/* {isDesktop && t('New-Address')} */}
                         {t('New-Address')}
                     </Button>
                 )
             }
-            modalName={
-                <div className="relative flex flex-col px-4">
+            modalName=''
+            onClose={onClose}
+            component={
+                <div className="h-full overflow-y-auto">
+                    <div className="relative flex flex-col py-3 px-4">
                     <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                         <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                             <LocationAdd size={20} />
                         </div>
                     </div>
                     <div>
-                        <p className="text-lg font-semibold">Add New Address</p>
+                        <p className="text-lg font-semibold">{t('address-add-new')}</p>
                         <p className="text-sm font-medium text-grayscale-700">
-                            Add your new address here.
+                            {t('address-add-new-here')}
                         </p>
                     </div>
                 </div>
-            }
-            onClose={onClose}
-            component={
-                <>
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal
-                        onClose={() => setIsOpen(false)}
-                        className="h-full overflow-y-auto px-4"
-                    />
-                </>
+                        onClose={() => setIsOpen(false)} />
+                </div>
             }
-            className="max-w-[40rem] px-0 lg:h-[90vh]"
+            className="max-w-[40rem] px-0 h-[92vh]"
         />
     )
 }

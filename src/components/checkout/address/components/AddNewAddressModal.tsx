@@ -24,6 +24,7 @@ import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
 import { cn } from '@/lib/utils'
 import useDir from '@/hooks/useDir'
+import { useTranslations } from 'next-intl'
 
 export type CardAddress = {
     countryId?: string
@@ -53,6 +54,7 @@ const AddNewAddressModal = ({
     address,
     className,
 }: AddNewAddressModalProps) => {
+    const t = useTranslations()
     const dispatch = useAppDispatch()
     const { userData } = useUserData()
     const dir = useDir()
@@ -195,12 +197,12 @@ const AddNewAddressModal = ({
                 onSubmit={handleSubmit(onSubmit)}
                 className={cn('space-y-4', className)}
             >
-                <div className="grid gap-4 lg:grid-cols-2">
-                    <FormField label="Country" error={errors.countryId}>
+                <div className="grid gap-4 lg:grid-cols-2 ">
+                    <FormField label={t('country')} error={errors.countryId}>
                         <Controller
                             name="countryId"
                             control={control}
-                            rules={{ required: 'Country is required' }}
+                            rules={{ required: t('country-require') }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
@@ -217,7 +219,7 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Select Country" />
+                                        <SelectValue placeholder={t('country-select')} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {countries?.result?.map((country) => (
@@ -231,11 +233,11 @@ const AddNewAddressModal = ({
                         />
                     </FormField>
 
-                    <FormField label="Province" error={errors.stateId}>
+                    <FormField label={t('province')} error={errors.stateId}>
                         <Controller
                             name="stateId"
                             control={control}
-                            rules={{ required: 'Province is required' }}
+                            rules={{ required: t('province-require') }}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
@@ -253,7 +255,7 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Select Province" />
+                                        <SelectValue placeholder={t('province-select')} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {states?.result?.map((state) => (
@@ -267,11 +269,11 @@ const AddNewAddressModal = ({
                         />
                     </FormField>
 
-                    <FormField label="City" error={errors.cityId}>
+                    <FormField label={t('city')} error={errors.cityId}>
                         <Controller
                             name="cityId"
                             control={control}
-                            rules={{ required: 'City is required' }}
+                            rules={{ required: t('city-require')}}
                             render={({ field }) => (
                                 <Select
                                     value={field.value}
@@ -288,7 +290,7 @@ const AddNewAddressModal = ({
                                     dir={dir}
                                 >
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Select City" />
+                                        <SelectValue placeholder={t('city-select')} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {cities?.result?.map((city) => (
@@ -302,26 +304,26 @@ const AddNewAddressModal = ({
                         />
                     </FormField>
 
-                    <FormField label="Postal Code" error={errors.postalCode}>
+                    <FormField label={t('postal-code')} error={errors.postalCode}>
                         <Input
                             {...register('postalCode')}
-                            placeholder="Enter the Postal Code"
+                            placeholder={t('postal-code-placeholder')}
                         />
                     </FormField>
                 </div>
 
                 <FormField
-                    label="Address Details"
+                    label={t('address-details')}
                     error={errors.additionalForAddress}
                 >
                     <Controller
                         name="additionalForAddress"
                         control={control}
-                        rules={{ required: 'Address details are required' }}
+                        rules={{ required: t('address-require-message') }}
                         render={({ field }) => (
-                            <div className="relative flex items-center">
+                            <div className="relative flex items-center ">
                                 <Input
-                                    placeholder="Enter details like House No., Street name, District, Area etc."
+                                    placeholder={t('address-pin-placeholder')}
                                     defaultValue={detailAddress?.address}
                                     onChange={(value) => {
                                         field.onChange(value.target.value)
@@ -349,23 +351,22 @@ const AddNewAddressModal = ({
                 {(detailAddress?.address || address?.postalAddress) && (
                     <button
                         type="button"
-                        className="flex items-center gap-1 text-sm text-primary-600"
+                        className="flex items-start px-4 gap-1 text-sm text-primary-600"
                         onClick={() => setIsPin(true)}
                     >
                         <Map size={16} />
                         <span className="underline">
-                            {pinAddress?.address ??
-                                'Place a Pin on Map for This Address'}
+                            {pinAddress?.address ?? t('address-pin')}
                         </span>
                     </button>
                 )}
 
-                <div className="flex flex-col gap-4">
-                    <p className="text-lg font-semibold text-grayscale-950">
-                        Recipient Details
+                <div className="flex flex-col gap-4 ">
+                    <p className="text-lg font-semibold text-grayscale-950 px-4">
+                        {t('recipient-details')}
                     </p>
 
-                    <label className="flex items-center gap-2">
+                    <label className="flex items-center gap-2 px-4">
                         <Checkbox
                             checked={isRecipient}
                             onCheckedChange={(checked) =>
@@ -373,16 +374,16 @@ const AddNewAddressModal = ({
                             }
                         />
                         <span className="text-grayscale-950">
-                            I am the recipient
+                           {t('recipient-myself')}
                         </span>
                     </label>
                     <div className="grid grid-cols-2 gap-4">
-                        <FormField label="Name" error={errors.name}>
+                        <FormField label={t('name')} error={errors.name}>
                             <Input
                                 {...register('name', {
-                                    required: 'Name is required',
+                                    required: t('name-required'),
                                 })}
-                                placeholder="Enter Name"
+                                placeholder={t('name-placeholder')}
                                 disabled={isRecipient ? true : false}
                                 className={
                                     isRecipient
@@ -392,10 +393,10 @@ const AddNewAddressModal = ({
                             />
                         </FormField>
 
-                        <FormField label="Phone Number" error={errors.phone}>
+                        <FormField label={t('phone-number')} error={errors.phone}>
                             <Input
                                 {...register('phone', {
-                                    required: 'Phone Number is required',
+                                    required: t('phone-require'),
                                 })}
                                 placeholder="+93 xxx-xxx-xxx"
                                 disabled={isRecipient ? true : false}
@@ -404,40 +405,41 @@ const AddNewAddressModal = ({
                                         ? 'bg-grayscale-50 text-grayscale-600'
                                         : ''
                                 }
+                                dir='ltr'
                             />
                         </FormField>
                     </div>
 
                     <FormField
-                        label="Delivery Instructions (Optional)"
+                        label={t('delivery-instructions')}
                         error={errors.deliveryDescription}
                     >
                         <Textarea
                             {...register('deliveryDescription')}
-                            placeholder="Provide detailed instructions for the delivery agent"
+                            placeholder={t('delivery-instructions-placeholder')}
                         />
                     </FormField>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid lg:grid-cols-2 gap-4">
                         <FormField
-                            label="Label This Address"
+                            label={t('address-label')}
                             error={errors.label}
                         >
                             <Controller
                                 name="label"
                                 control={control}
                                 rules={{
-                                    required: 'Label address is required',
+                                    required: t('address-label-require')
                                 }}
                                 render={({ field }) => (
                                     <Input
                                         {...field}
-                                        placeholder="Enter a label for this address"
+                                        placeholder={t('address-label-placeholder')}
                                     />
                                 )}
                             />
                         </FormField>
                     </div>
-                    <label className="flex items-center gap-2 text-sm text-grayscale-950">
+                    <label className="flex items-center gap-2 text-sm text-grayscale-950 px-4">
                         <Controller
                             name="isDefault"
                             control={control}
@@ -449,26 +451,27 @@ const AddNewAddressModal = ({
                                 />
                             )}
                         />
-                        Set this as my default address
+                        {t('address-default')}
                     </label>
                 </div>
 
-                <div className="flex justify-start gap-2">
+                <div className="flex justify-start gap-2 sticky bottom-0 bg-white pt-3 px-4">
                     <Button
                         variant="outline"
                         type="button"
                         onClick={onClose}
                         className="text-grayscale-700"
                     >
-                        Cancel
+                        {t('cancel')}
                     </Button>
-                    <Button type="submit">Add Address</Button>
+                    <Button type="submit">{t('address-add')}</Button>
                 </div>
             </form>
 
             <Modal2
                 component={
-                    <MapWithMarker
+                    <div className='px-4 h-full overflow-y-auto'>
+                        <MapWithMarker
                         defaultAddress={`${detailAddress?.address}, ${detailAddress?.city}, ${detailAddress?.state}, ${detailAddress?.country}`}
                         onChangeValue={(data) => {
                             setIsPin(false)
@@ -476,12 +479,12 @@ const AddNewAddressModal = ({
                         }}
                         backHandle={() => setIsPin(false)}
                     />
+                    </div>
                 }
                 trigger=""
                 modalName=""
                 open={isPin}
-                className="h-auto w-full max-w-[40rem]"
-                isDialog
+                className="h-[92vh] w-full max-w-[40rem] px-0"
             />
         </>
     )
@@ -494,7 +497,7 @@ type FormFieldProps = {
 }
 
 const FormField = ({ label, error, children }: FormFieldProps) => (
-    <label className="block">
+    <label className="block px-4 w-full">
         <p className="text-sm text-grayscale-950">{label}</p>
         {children}
         {error && <p className="text-sm text-red-500">{error.message}</p>}

@@ -23,6 +23,7 @@ import { FC, useCallback, useState } from 'react'
 import AddNewAddressModal from '../AddNewAddressModal'
 import { Button } from '@/components/ui/button'
 import { toast } from 'react-toastify'
+import { useTranslations } from 'next-intl'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -39,6 +40,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     addressId,
     addresses,
 }) => {
+    const t = useTranslations()
     const dir = useDir()
     const [isAddressId, setIsAddressId] = useState<string | undefined>()
     const [address, setAddress] = useState<AddressType>()
@@ -51,7 +53,12 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     const handleSelectAddress = (addressId: string) => {
         onSelectAddress?.(addressId)
         setSelected(addressId)
-        partialAddInfo({ addressId })
+        partialAddInfo({ addressId }).then(res=>{
+            if(res.success){
+                refetchCart()
+                refetch()
+            }
+        })
         handleClose?.()
     }
 
@@ -71,7 +78,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     }, [deleteId])
 
     const UpdateModalName = () => (
-        <div className="relative flex flex-col">
+        <div className="relative flex flex-col py-3">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
@@ -94,7 +101,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             </div>
             <div className="flex flex-col gap-3 pt-10">
                 <p className="text-lg font-semibold text-grayscale-950">
-                    Delete Address
+                {t('address-delete')}
                 </p>
                 <p className="text-sm text-grayscale-700">
                     Are you sure you want to delete this Address from your cart?
@@ -108,14 +115,14 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                             setDeleteId(undefined)
                         }}
                     >
-                        Cancel
+                    {t('cancel')}
                     </Button>
                     <Button
                         variant="destructive"
                         className="text-white"
                         onClick={handleDelete}
                     >
-                        Delete Address
+                        {t('address-delete')}
                     </Button>
                 </div>
             </div>
@@ -127,21 +134,24 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             <Modal2
                 open={isAddressId ? true : false}
                 trigger=""
-                modalName={<UpdateModalName />}
+                modalName=''
                 onClose={() => {
                     setIsAddressId(undefined)
                     refetchCart()
                 }}
                 component={
-                    <AddNewAddressModal
+                    <div className='h-full overflow-y-auto'>
+                        <UpdateModalName />
+                        <AddNewAddressModal
                         address={address}
                         onClose={() => {
                             setIsAddressId(undefined)
                             refetchCart()
                         }}
                     />
+                    </div>
                 }
-                className="h-auto max-w-[40rem]"
+                className="h-auto max-w-[40rem] px-0"
             />
 
             <Modal2
@@ -151,7 +161,6 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 modalName=""
                 className="h-auto max-w-[30rem]"
                 component={<DeleteModal />}
-                isDialog
             />
 
             <RadioGroup
@@ -179,7 +188,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     return (
                         <div
                             key={id}
-                            onClick={() => handleSelectAddress(id)}
+                            onClick={() => {handleSelectAddress(id)}}
                             className="flex cursor-pointer flex-row gap-3"
                         >
                             <RadioGroupItem
@@ -209,7 +218,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                                     title: (
                                                         <p className="flex items-center gap-1">
                                                             <Edit2 size={18} />
-                                                            Edit Address
+                                                            {t('Edit-Address')}
                                                         </p>
                                                     ),
                                                     action() {
@@ -221,7 +230,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                                     title: (
                                                         <p className="flex items-center gap-1 text-error-600">
                                                             <Trash size={18} />
-                                                            Delete Address
+                                                           {t('address-delete')}
                                                         </p>
                                                     ),
                                                     action() {

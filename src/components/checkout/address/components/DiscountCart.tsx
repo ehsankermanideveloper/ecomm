@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input'
 import { useCartActions } from '@/queries/cart/useCart'
 import { getCartData } from '@/redux/cart/cartSlice'
 import { useAppDispatch } from '@/redux/store'
+import { useTranslations } from 'next-intl'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 
@@ -13,6 +14,7 @@ type Inputs = {
 }
 export default function DiscountCart() {
     const dispatch = useAppDispatch()
+    const t = useTranslations()
     const { addDiscountCart, deleteDiscountCart, refetch, cart } =
         useCartActions()
     const {
@@ -55,13 +57,13 @@ export default function DiscountCart() {
                 <Input
                     type="text"
                     {...register('code', {
-                        required: 'Discount code not empty.',
+                        required: t('discount-empty'),
                     })}
-                    placeholder="Discount code or gift card"
+                    placeholder={t('discount-code')}
                     className="bg-white"
                 />
                 <Button className="bg-primary-100 px-4 py-2.5 text-sm text-primary-600">
-                    Apply
+                    {t('apply')}
                 </Button>
             </form>
             {errors.code && (

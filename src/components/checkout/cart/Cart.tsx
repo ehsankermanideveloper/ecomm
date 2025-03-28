@@ -1,24 +1,24 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import dynamic from 'next/dynamic'
+import ContainerPrimary from '@/components/containers/primary'
+import Image from '@/components/image'
+import StepHorizontal from '@/components/step/StepHorizontal'
+import StepVertical from '@/components/step/StepVertical'
+import useResponsive from '@/lib/useResponsive'
 import { useRouter } from '@/navigation'
+import { useAddresses } from '@/queries/addresses/addresses'
 import {
     placeOrderAPI,
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
+import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
-import ContainerPrimary from '@/components/containers/primary'
-import StepVertical from '@/components/step/StepVertical'
-import OrderSummary from './OrderSummary'
-import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
+import dynamic from 'next/dynamic'
 import { useSearchParams } from 'next/navigation'
-import { useAddresses } from '@/queries/addresses/addresses'
-import Image from '@/components/image'
-import useResponsive from '@/lib/useResponsive'
-import StepHorizontal from '@/components/step/StepHorizontal'
-import { format, formatISO } from 'date-fns'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
+import OrderSummary from './OrderSummary'
 
 const CartPage = dynamic(() => import('./cartPage'))
 const SelectPayment = dynamic(
@@ -146,13 +146,11 @@ export default function Cart() {
                         />
 
                         <p className="text-2xl font-semibold text-grayscale-950">
-                            Your Address Book is empty!
+                            {t('address-empty')}
                         </p>
 
                         <p className="text-center text-sm font-medium text-grayscale-700">
-                            Looks like you haven’t added any addresses yet.
-                            Start by adding your address for faster and more
-                            accurate deliveries!
+                            {t('address-empty-message')}
                         </p>
 
                         <AddNewAddressBtn
@@ -213,8 +211,8 @@ export default function Cart() {
     const stepComponents = useMemo(
         () => [
             {
-                title: 'Cart',
-                subtitle: 'Review your items',
+                title: t('cart'),
+                subtitle: t('cart-review'),
                 component: <Cart />,
                 count: cart?.cartItems?.length,
                 stepKey: 'cart' as StepKey,
@@ -222,27 +220,27 @@ export default function Cart() {
             {
                 title: (
                     <>
-                        Shipping Address{' '}
+                        {t('shipping-address')}{' '}
                         {addresses?.result?.length && (
                             <span className="font-medium">
-                                ({addresses?.result?.length} addresses)
+                                ({addresses?.result?.length} {t('addresses')})
                             </span>
                         )}
                     </>
                 ),
-                subtitle: 'Select the address',
+                subtitle: t('address-select'),
                 component: <Addresses />,
                 stepKey: 'address',
             },
             {
-                title: 'Delivery Method',
-                subtitle: 'Select the delivery method',
+                title: t('delivery-method'),
+                subtitle: t('delivery-method-select'),
                 component: <Delivery />,
                 stepKey: 'delivery',
             },
             {
-                title: 'Payment',
-                subtitle: 'Select the payment type',
+                title: t('payment'),
+                subtitle: t('payment-select'),
                 component: <Payment />,
                 stepKey: 'payment',
             },
@@ -273,7 +271,7 @@ export default function Cart() {
                                             {stepKey === currentStep &&
                                                 count !== undefined && (
                                                     <span className="font-normal">
-                                                        ({count} items)
+                                                        ({count} {t('items')})
                                                     </span>
                                                 )}
                                         </>
@@ -296,13 +294,13 @@ export default function Cart() {
                                 />
                             ) : (
                                 <StepHorizontal
-                                    key={stepKey}
+                                    key={'horizontal' + stepKey}
                                     title={
                                         <>
-                                            {index === 0 && 'Cart'}
-                                            {index === 1 && 'Address'}
-                                            {index === 2 && 'Delivery'}
-                                            {index === 3 && 'Payment'}
+                                            {index === 0 && t('cart')}
+                                            {index === 1 && t('address')}
+                                            {index === 2 && t('delivery')}
+                                            {index === 3 && t('payment')}
                                         </>
                                     }
                                     active={currentStep === stepKey}

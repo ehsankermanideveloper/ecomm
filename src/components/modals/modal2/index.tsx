@@ -76,9 +76,11 @@ export default function Modal2({
     const handleDialog = (e: boolean) => {
         setOpen(e)
 
-        if (e === false) {
-            handleClose()
-            router.push((pathname + window.location.search) as any)
+        if (!e) {
+            handleClose();
+            if (pathname.includes('product')) {
+                router.push((pathname + window.location.search) as any);
+            }
         }
     }
 
