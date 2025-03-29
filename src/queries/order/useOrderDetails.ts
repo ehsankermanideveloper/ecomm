@@ -1,29 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 import { ResultOrder } from './type'
 
 export default function useOrderDetails(code: string) {
-    const [result, setResult] = useState<ResultOrder>()
-    const [success, setSuccess] = useState<boolean | null>(null)
-    const [loading, setLoading] = useState<boolean>(false)
+    const { data, isPending } = useQuery({
+        queryKey: ['orderDetails', { code }],
+        queryFn: async (): Promise<Response<ResultOrder>> =>
+            await fetchWithAuth(`/orders/${code}`).then((r) => r.json()),
+    })
 
-    useEffect(() => {
-        setLoading(true)
-
-        fetchWithAuth(`/orders/${code}`)
-            .then((r) => r.json())
-            .then((res) => {
-                setResult(res?.result || [])
-                setSuccess(res?.success || false)
-            })
-            .catch((error) => {
-                console.error('Error fetching orders:', error)
-                setSuccess(false)
-            })
-            .finally(() => {
-                setLoading(false)
-            })
-    }, [])
-
-    return { success, loading, result }
+    return { success: data?.success, loading: isPending, result: data?.result }
 }
