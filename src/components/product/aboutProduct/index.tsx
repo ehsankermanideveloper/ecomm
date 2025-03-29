@@ -65,7 +65,7 @@ export default function AboutProduct({
                         {suggestedInstance?.fieldsValue?.length ? (
                             <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
                                 {suggestedInstance?.fieldsValue?.map(
-                                    ({ id, field, option }) => (
+                                    ({ id, field, option, type, value }) => (
                                         <li
                                             className="capitalize"
                                             key={`specification-item-${id}`}
@@ -74,7 +74,9 @@ export default function AboutProduct({
                                                 {field?.name}:
                                             </span>
                                             <span className="ms-1">
-                                                {option?.name}
+                                                {type === 'select'
+                                                    ? option?.name
+                                                    : value}
                                             </span>
                                         </li>
                                     )
