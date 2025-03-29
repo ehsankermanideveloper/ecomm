@@ -139,7 +139,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 </span> */}
                                                     </div>
                                                     <div>
-                                                        {product.productInstance.fieldsValue.map(
+                                                        {product?.productInstance?.fieldsValue?.map(
                                                             (item) => (
                                                                 <div
                                                                     key={

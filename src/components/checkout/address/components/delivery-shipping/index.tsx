@@ -12,8 +12,8 @@ import { CartData } from '@/redux/cart/cartSlice'
 
 interface DeliveryShippingProps {
     className?: string
-    onChangeValue: (shipmentMethodId?: string) => void
-    onChangeDay: (scheduleDate?: string) => void
+    onChangeValue?: (shipmentMethodId?: string) => void
+    onChangeDay?: (scheduleDate?: string) => void
 }
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({
