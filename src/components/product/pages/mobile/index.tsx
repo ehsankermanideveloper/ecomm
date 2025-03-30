@@ -100,13 +100,7 @@ export default function ProductPageMobile({
 
                     <span>{translateProduct('authenticity-and-health-guarantee')}</span>
 
-                    <Link
-                        // @ts-expect-error
-                        href={`/terms`}
-                        className="ms-4 font-normal text-primary-600 underline underline-offset-2"
-                    >
-                        {t('details')}
-                    </Link>
+                   
                 </div>
             </ContainerPrimary>
 

@@ -58,8 +58,8 @@ export default function ModalProductGallery({
                                 src={file?.link}
                                 priority={false}
                                 alt=""
-                                width={605}
-                                height={605}
+                                width={500}
+                                height={500}
                                 className="h-full w-full"
                             />
                         </SwiperSlide>

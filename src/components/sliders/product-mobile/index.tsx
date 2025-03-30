@@ -30,8 +30,8 @@ export default function SliderProductMobile() {
                         <Image
                             src={item?.file?.link}
                             priority={false}
-                            width={600}
-                            height={600}
+                            width={500}
+                            height={500}
                             className="w-full"
                             alt={''}
                         />

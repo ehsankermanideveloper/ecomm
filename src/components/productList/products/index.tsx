@@ -62,8 +62,8 @@ const Products: FC<ProductsProps> = ({
                             src={'/images/dashboard/NotFoundProduct.svg'}
                             alt="NotFoundProduct"
                             priority={false}
-                            width={600}
-                            height={600}
+                            width={500}
+                            height={500}
                             className="h-[20rem] w-[20rem]"
                         />
                     </div>

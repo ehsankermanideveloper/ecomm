@@ -19,14 +19,14 @@ const toBase64 = (str: string) =>
         ? Buffer.from(str).toString('base64')
         : window.btoa(str)
 
-export default function ({ src, alt, width, height, ...props }: ImageProps) {
+export default function ({ src, alt, width=200, height=200, ...props }: ImageProps) {
     return (
         <Image
-            src={`${src}&x-oss-process=image%2Fresize&h_=200&w_=200`}
+            src={`${src}&x-oss-process=image%2Fresize&h_=${width}&w_=${height}`}
             priority={false}
             alt={alt}
-            width={width ?? '100'}
-            height={height ?? '100'}
+            width={width }
+            height={height }
             placeholder={`data:image/svg+xml;base64,${toBase64(shimmer(width ?? '100', height ?? '100'))}`}
             {...props}
         />
