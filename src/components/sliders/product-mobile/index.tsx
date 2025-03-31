@@ -30,9 +30,11 @@ export default function SliderProductMobile() {
                         <Image
                             src={item?.file?.link}
                             priority={false}
-                            width={500}
-                            height={500}
-                            className="w-full"
+                            width={600}
+                            height={600}
+                            h_={500}
+                            w_={500}
+                            className="h-full w-auto"
                             alt={''}
                         />
                     </SwiperSlide>

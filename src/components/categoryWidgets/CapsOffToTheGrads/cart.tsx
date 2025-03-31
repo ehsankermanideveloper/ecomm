@@ -16,8 +16,8 @@ const Cart: FC<CartProps> = ({ description, image, title, url }) => {
                 alt={title}
                 src={image}
                 priority={false}
-                width={500}
-                height={250}
+                width={612}
+                height={314}
                 className="h-full w-full rounded-xl"
             />
             <span className="text-base font-bold text-[#3a3335] lg:mt-3 lg:text-2xl">

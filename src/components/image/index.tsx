@@ -19,10 +19,15 @@ const toBase64 = (str: string) =>
         ? Buffer.from(str).toString('base64')
         : window.btoa(str)
 
-export default function ({ src, alt, width=200, height=200, ...props }: ImageProps) {
+   type ImagePropsType=ImageProps&{
+    h_?:number,
+    w_?:number
+   }     
+
+export default function ({ src, alt, width, height,h_=200,w_=200, ...props }: ImagePropsType) {
     return (
         <Image
-            src={`${src}&x-oss-process=image%2Fresize&h_=${width}&w_=${height}`}
+            src={`${src}&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`}
             priority={false}
             alt={alt}
             width={width }
