@@ -405,7 +405,7 @@
     "map-pin-message2": "ډاډه شئ چې خپل ځای په نقشه کې په دقیق ډول نښه کړئ ترڅو دقیق حواله ولرئ.",
     "map-pin-placeholder": "د ځای لټون...",
     "back": "بېرته",
-    "address-update": "وی ادرس تازه کړئ.",
+    "address-update": "وی ادرس کړئ.",
     "address-delete-massage": "ایا تاسو باوري یاست چې غواړئ دا ادرس له خپل کارت څخه حذف کړئ؟",
     "delivery-date": "د تحویلۍ نیټه وټاکئ.",
     "deleting": "په حذفولو کې...",
@@ -462,5 +462,12 @@
     "transaction-code-required": "د تراکنش کوډ اړین دی.",
     "amount-paid-required": "تادیه شوې اندازه اړینه ده.",
     "amount-paid-greater": "تادیه شوې اندازه باید له 0 څخه زیاته وي.",
-    "amount-paid-remaining": "تادیه شوې اندازه باید د {remaining} څخه کمه یا برابره وي."
+    "amount-paid-remaining": "تادیه شوې اندازه باید د {remaining} څخه کمه یا برابره وي.",
+    "open-modal": "مودال پرانیزئ",
+    "address-pin-required": "د آدرس پین اړین دی",
+    "saving": "په ذخیره کولو کې...",
+    "default": "پېښ فرض",
+    "select": "وټاکئ",
+    "select-date": "نیټه وټاکئ",
+    "selected-date": "ټاکل شوې نیټه"
 }

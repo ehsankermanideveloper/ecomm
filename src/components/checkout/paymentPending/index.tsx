@@ -10,10 +10,13 @@ import useOrderPaymentContent from '@/queries/bankTransfer/useOrderPaymentConten
 import { useEffect } from 'react'
 import Modal2 from '@/components/modals/modal2'
 import BankPaymentConfirmation from './BankPaymentConfirmation'
+import { useRouter } from '@/navigation'
+import { CreateTicket } from '@/components/ticketing'
 
 type Props = { orderCode: string }
 
 export default function PaymentPending({ orderCode }: Props) {
+    const router = useRouter()
     const t = useTranslations()
     const { result } = useOrderDetails(orderCode as string)
     const { data, isLoading } = useOrderPaymentContent(orderCode as string)
@@ -24,16 +27,27 @@ export default function PaymentPending({ orderCode }: Props) {
                 type="button"
                 variant={'default'}
                 className="gap-2 bg-primary-100 text-primary-600"
+                onClick={() => router.push('/')}
             >
-                <ArrowLeft variant="Outline" size={16} /> {t('go-home')}
+                <ArrowLeft
+                    variant="Outline"
+                    size={16}
+                    className="rtl:rotate-180"
+                />{' '}
+                {t('go-home')}
             </Button>
-            <Button
-                type="button"
-                variant={'default'}
-                className="gap-2 bg-primary-100 text-primary-600"
-            >
-                <Messages3 variant="Outline" size={16} /> {t('contact-support')}
-            </Button>
+            <CreateTicket
+                trigger={
+                    <Button
+                        type="button"
+                        variant={'default'}
+                        className="gap-2 bg-primary-100 text-primary-600"
+                    >
+                        <Messages3 variant="Outline" size={16} />{' '}
+                        {t('contact-support')}
+                    </Button>
+                }
+            />
 
             <Modal2
                 component={

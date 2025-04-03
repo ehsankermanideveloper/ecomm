@@ -19,14 +19,15 @@ import {
     User,
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FC, useCallback, useState } from 'react'
+import { FC, useCallback, useState, useEffect } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+import { useRouter } from '@/navigation'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 interface ChooseAnAddressProps {
-    onSelectAddress?: (addressId: string) => void
+    onChangeAddress?: (addressId: string) => void
     addressId?: string
     addresses?: AddressType[]
     handleClose?: () => void
@@ -34,10 +35,11 @@ interface ChooseAnAddressProps {
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     handleClose,
-    onSelectAddress,
+    onChangeAddress,
     addressId,
     addresses,
 }) => {
+    const router = useRouter()
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const [activeType, setActionType] = useState<
@@ -47,39 +49,70 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
         AddressType | undefined
     >()
 
-    const { deleteAddress, refetch } = useAddresses()
+    const { deleteAddress, refetch: refetchAddress } = useAddresses()
     const { partialAddInfo, refetch: refetchCart } = useCartActions()
+
+    useEffect(() => {
+        if (!addressId && addresses && addresses.length > 0) {
+            const defaultAddress =
+                addresses.find((addr) => addr.isDefault) || addresses[0]
+            const defaultAddressId = defaultAddress.id
+            onChangeAddress?.(defaultAddressId)
+            partialAddInfo({ addressId: defaultAddressId }).then((res) => {
+                if (res.success) {
+                    refetchAddress()
+                    refetchCart()
+                }
+            })
+        }
+    }, [
+        addressId,
+        addresses,
+        onChangeAddress,
+        partialAddInfo,
+        refetchAddress,
+        refetchCart,
+    ])
 
     const handleSelectAddress = useCallback(
         (id: string) => {
-            if (!id) return
-
-            onSelectAddress?.(id)
-
-            partialAddInfo({ addressId: id }).then((res) => {
-                if (res.success) {
-                    refetchCart()
-                    refetch()
-                    handleClose?.()
-                }
-            })
+            if (id) {
+                onChangeAddress?.(id)
+                partialAddInfo({ addressId: id }).then((res) => {
+                    if (res.success) {
+                        refetchAddress()
+                        refetchCart()
+                        handleClose?.()
+                    }
+                })
+            }
         },
-        [onSelectAddress, partialAddInfo, handleClose]
+        [onChangeAddress, partialAddInfo, handleClose]
     )
 
     const handleDelete = useCallback(() => {
-        if (!addressId) return
-
-        deleteAddress.mutateAsync(addressId).then((res) => {
-            if (res?.success) {
-                refetchCart()
-                refetch()
-                toast.success(res?.snackbar?.message)
-            } else {
-                toast.error(res?.snackbar?.message)
-            }
-        })
+        if (addressId)
+            deleteAddress.mutateAsync(addressId).then((res) => {
+                if (res?.success) {
+                    refetchCart()
+                    refetchAddress()
+                    toast.success(res?.snackbar?.message)
+                    setActionType(undefined)
+                    router.push('/cart?step=address' as any)
+                } else {
+                    toast.error(res?.snackbar?.message)
+                    setActionType(undefined)
+                }
+            })
     }, [addressId])
+
+    const sortedAddresses = addresses
+        ? [...addresses].sort((a, b) => {
+              if (a.id === addressId) return -1
+              if (b.id === addressId) return 1
+              return 0
+          })
+        : []
 
     const UpdateModalHeader = () => (
         <div className="relative flex flex-col px-4 py-3">
@@ -98,7 +131,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     )
 
     const DeleteModalContent = () => (
-        <div className="relative p-6">
+        <div className="relative w-full p-6">
             <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
                 <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
                     <Trash className="h-5 w-5 text-error-600" />
@@ -166,13 +199,13 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 }
                 className={cn(
                     'px-0',
-                    activeType === 'delete' ? 'h-auto max-w-[30rem]' : '',
+                    activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
                     activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
                 )}
             />
 
             <div className="flex flex-col gap-3">
-                {addresses?.map((address) => {
+                {sortedAddresses.map((address) => {
                     const {
                         id,
                         postalAddress,
@@ -229,7 +262,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                         </p>
                                         {isDefault && (
                                             <span className="rounded-full bg-success-50 px-2 py-0.5 text-xs font-medium text-success-700">
-                                                Default
+                                                {t('default')}
                                             </span>
                                         )}
                                     </div>
@@ -315,9 +348,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                                             className="flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
                                         >
                                             <Map size={16} />
-                                            <span>
-                                                {postalAddress || 'View on map'}
-                                            </span>
+                                            <span>{postalAddress}</span>
                                         </a>
                                     </div>
                                 </div>

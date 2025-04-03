@@ -405,7 +405,7 @@
     "map-pin-message2": "مطمئن شوید که مکان خود را دقیقاً روی نقشه علامت‌گذاری کرده‌اید تا مرجع دقیقی داشته باشید.",
     "map-pin-placeholder": "جستجوی مکان...",
     "back": "بازگشت",
-    "address-update": "به‌روزرسانی آدرس جدید",
+    "address-update": "به‌روزرسانی آدرس",
     "address-delete-massage": "آیا مطمئن هستید که می‌خواهید این آدرس را از سبد خرید خود حذف کنید؟",
     "delivery-date": "تاریخ تحویل خود را انتخاب کنید.",
     "deleting": "در حال حذف کردن...",
@@ -462,5 +462,12 @@
     "transaction-code-required": "کد تراکنش الزامی است.",
     "amount-paid-required": "مبلغ پرداخت شده الزامی است.",
     "amount-paid-greater": "مبلغ پرداخت شده باید بیشتر از 0 باشد.",
-    "amount-paid-remaining": "مبلغ پرداخت شده باید کمتر یا برابر با {remaining} باشد."
+    "amount-paid-remaining": "مبلغ پرداخت شده باید کمتر یا برابر با {remaining} باشد.",
+    "open-modal": "باز کردن مودال",
+    "address-pin-required": "پین آدرس الزامی است",
+    "saving": "در حال ذخیره‌سازی...",
+    "default": "پیش‌فرض",
+    "select": "انتخاب",
+    "select-date": "انتخاب تاریخ",
+    "selected-date": "تاریخ انتخاب شده"
 }

@@ -7,6 +7,8 @@ import { ArrowLeft, Danger, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import useOrderDetails from '@/queries/order/useOrderDetails'
+import { CreateTicket } from '@/components/ticketing'
+import { useRouter } from 'next/navigation'
 
 export default function PaymentStatus({
     orderCode,
@@ -16,6 +18,7 @@ export default function PaymentStatus({
     className?: string
 }) {
     const t = useTranslations()
+    const router = useRouter()
 
     const { data, isLoading } = usePaymentStatus(orderCode as string)
     const { result } = useOrderDetails(orderCode as string)
@@ -24,16 +27,32 @@ export default function PaymentStatus({
 
     const Buttons = () => (
         <>
-            <Button type="button" variant={'default'} className="gap-2">
-                <ArrowLeft variant="Outline" size={16} /> {t('go-home')}
-            </Button>
             <Button
                 type="button"
                 variant={'default'}
-                className="gap-2 bg-primary-100 text-primary-600"
+                className="gap-2"
+                onClick={() => router.push('/')}
             >
-                <Messages3 variant="Outline" size={16} /> {t('contact-support')}
+                <ArrowLeft
+                    variant="Outline"
+                    size={16}
+                    className="rtl:rotate-180"
+                />{' '}
+                {t('go-home')}
             </Button>
+
+            <CreateTicket
+                trigger={
+                    <Button
+                        type="button"
+                        variant={'default'}
+                        className="gap-2 bg-primary-100 text-primary-600"
+                    >
+                        <Messages3 variant="Outline" size={16} />{' '}
+                        {t('contact-support')}
+                    </Button>
+                }
+            />
         </>
     )
     return (

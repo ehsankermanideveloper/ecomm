@@ -2,11 +2,10 @@
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { CartData, selectCart } from '@/redux/cart/cartSlice'
+import { CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
-import { useSelector } from 'react-redux'
 import DiscountCart from '../address/components/DiscountCart'
 
 interface OrderSummaryProps {
@@ -16,6 +15,7 @@ interface OrderSummaryProps {
     disabledButton?: boolean
     onClickHandle?: () => void
     cart?: CartData
+    isLoading?: boolean // پراپس جدید برای لودینگ
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -25,10 +25,10 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     disabledButton = false,
     onClickHandle,
     cart,
+    isLoading = false, // مقدار پیش‌فرض false
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
-    const discountCode = cart?.discountCode
 
     const discount = cart?.summary?.discount
     const shipmentAndHandling = cart?.summary?.shipmentAndHandling
@@ -76,17 +76,44 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <Button
             type="submit"
             name="checkout"
-            disabled={disabledButton}
+            disabled={disabledButton || isLoading}
             className={cn(commonButtonClasses, className)}
             onClick={onClickHandle}
         >
-            {translateCheckout.rich('continue-checkout', {
-                span: (chunks) => (
-                    <span className="mx-1 hidden lg:inline">{chunks}</span>
-                ),
-            })}
+            {isLoading ? (
+                <span className="flex items-center justify-center">
+                    <svg
+                        className="ms-2 h-5 w-5 animate-spin text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                        />
+                        <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v8h-8z"
+                        />
+                    </svg>
+                    {t('loading')}
+                </span>
+            ) : (
+                translateCheckout.rich('continue-checkout', {
+                    span: (chunks) => (
+                        <span className="mx-1 hidden lg:inline">{chunks}</span>
+                    ),
+                })
+            )}
         </Button>
     )
+
     return (
         <>
             <div

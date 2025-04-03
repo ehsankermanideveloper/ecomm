@@ -36,11 +36,6 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
         [cart?.address]
     )
 
-    // useEffect(() => {
-    //     if (cart?.shipmentMethodId && onChangeValue)
-    //         onChangeValue?.(cart?.shipmentMethodId)
-    // }, [onChangeValue])
-
     return (
         <>
             <RadioGroup

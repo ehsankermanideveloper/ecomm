@@ -1,7 +1,7 @@
 'use client'
 const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -191,12 +191,11 @@ const getAddressWithLocationApi = async (
 export const useAddresses = () => {
     const { data: addresses, refetch } = useQuery({
         queryKey: ['AddressList'],
-        queryFn: async (): Promise<Response<AddressType[]>> => {
-            const response = await fetchWithAuth(
+        queryFn: async (): Promise<Response<AddressType[]>> =>
+            await fetchWithAuth(
                 `/locations/addresses?size=${100}&offset=${0}`
-            )
-            return response.json()
-        },
+            ).then((r) => r.json()),
+        placeholderData: keepPreviousData,
     })
 
     const newAddress = useMutation({

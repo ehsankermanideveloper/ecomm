@@ -3,7 +3,6 @@ import Image from '@/components/image'
 import ShowPrice from '@/components/showPrice'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { format } from 'date-fns'
-import { toZonedTime } from 'date-fns-tz'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 
@@ -26,7 +25,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                 {t('order-summary')}
                             </p>
 
-                            <div className="flex items-center justify-between">
+                            <div className="grid items-center justify-between gap-1 lg:flex">
                                 {[
                                     {
                                         name: t('order-no'),
@@ -36,18 +35,14 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         name: t('date-time'),
                                         value: result?.cart?.scheduleDate
                                             ? format(
-                                                  toZonedTime(
-                                                      result?.cart
-                                                          ?.scheduleDate!,
-                                                      'UTC'
-                                                  ),
+                                                  result?.cart?.scheduleDate!,
                                                   'MMM dd, yyyy - hh:mm aa'
                                               )
                                             : '',
                                     },
                                     {
                                         name: t('payment-method'),
-                                        value: t('Bank-Transfer'),
+                                        value: result?.paymentMethod?.name,
                                     },
                                 ].map((item) => (
                                     <Fragment key={item.name}>
@@ -59,7 +54,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                                 {item.value}
                                             </p>
                                         </div>
-                                        <div className="min-h-10 border-s border-grayscale-200 last:border-none" />
+                                        <div className="border-s border-grayscale-200 last:border-none lg:min-h-10" />
                                     </Fragment>
                                 ))}
                             </div>
@@ -78,7 +73,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
                                     <div className="flex w-full flex-col items-start gap-2">
-                                        <p className="truncate text-sm font-semibold text-grayscale-950">
+                                        <p className="max-w-48 truncate text-sm font-semibold text-grayscale-950">
                                             {item?.productInstance?.title}
                                         </p>
                                         <p className="text-xs font-medium text-grayscale-950">

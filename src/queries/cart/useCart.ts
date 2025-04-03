@@ -380,25 +380,26 @@ export const useCartActions = () => {
             // setLoading(true)
         },
         onSuccess: async (res) => {
-             await getData()
+            await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
         },
     })
-    const { mutateAsync: partialAddInfo } = useMutation({
-        mutationFn: async (data: PartialDataType) =>
-            await partialAddInfoAPI(data),
-        onMutate: () => {
-            // setLoading(true)
-        },
-        onSuccess: async (res) => {
-             await getData()
-        },
-        onError: (error: any) => {
-            console.log(error.message)
-        },
-    })
+    const { mutateAsync: partialAddInfo, isPending: partialAddInfoPending } =
+        useMutation({
+            mutationFn: async (data: PartialDataType) =>
+                await partialAddInfoAPI(data),
+            onMutate: () => {
+                // setLoading(true)
+            },
+            onSuccess: async (res) => {
+                await getData()
+            },
+            onError: (error: any) => {
+                console.log(error.message)
+            },
+        })
 
     const { mutateAsync: getDeliveryDates, data: deliveryDates } = useMutation({
         mutationFn: getDeliveryDateAPI,
@@ -406,7 +407,7 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async (res) => {
-             await getData()
+            await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
@@ -452,5 +453,6 @@ export const useCartActions = () => {
         refetch,
         addDiscountCart,
         deleteDiscountCart,
+        partialAddInfoPending,
     }
 }

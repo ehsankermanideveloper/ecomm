@@ -1,6 +1,5 @@
 'use client'
 
-import useQueryParams from '@/hooks/useQueryParams'
 import { useEffect, useState } from 'react'
 import CaptchaCode from './CaptchaCode'
 import ChangePasswordForm from './ChangePasswordForm'
@@ -62,7 +61,7 @@ export function AuthModal() {
     return (
         <div className="flex h-full w-full flex-col justify-between bg-white p-5">
             <div className="">
-                <LogoWithText className='w-32 ' />
+                <LogoWithText className="w-32" />
             </div>
 
             <div className="h-fit">

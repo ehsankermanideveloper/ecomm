@@ -12,19 +12,17 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import useDir from '@/hooks/useDir'
+import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
 import { Map } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
-import { cn } from '@/lib/utils'
-import useDir from '@/hooks/useDir'
-import { useTranslations } from 'next-intl'
 
 export type CardAddress = {
     countryId?: string
@@ -38,10 +36,12 @@ export type CardAddress = {
     isDefault?: boolean
     deliveryDescription?: string
 }
+
 type LocationType = {
     location?: { lat: number; lng: number }
     address?: string
 }
+
 type AddNewAddressModalProps = {
     isOpen?: boolean
     onClose?: () => void
@@ -55,7 +55,6 @@ const AddNewAddressModal = ({
     className,
 }: AddNewAddressModalProps) => {
     const t = useTranslations()
-    const dispatch = useAppDispatch()
     const { userData } = useUserData()
     const dir = useDir()
     const lastName = userData?.lastName
@@ -65,6 +64,7 @@ const AddNewAddressModal = ({
     const [pinAddress, setPinAddress] = useState<LocationType | undefined>(
         undefined
     )
+    const [pinAddressError, setPinAddressError] = useState<string | null>(null)
     const [detailAddress, setDetailAddress] = useState<{
         country?: string
         state?: string
@@ -87,10 +87,20 @@ const AddNewAddressModal = ({
           }
         : undefined
 
-    const { cities, countries, states, getStates, getCities, updateAddress } =
-        useAddresses()
-
-    const { partialAddInfo, refetch } = useCartActions()
+    const {
+        cities,
+        countries,
+        states,
+        getStates,
+        getCities,
+        updateAddress,
+        refetch: refetchAddress,
+    } = useAddresses()
+    const {
+        partialAddInfo,
+        partialAddInfoPending,
+        refetch: refetchCart,
+    } = useCartActions()
 
     const {
         register,
@@ -103,6 +113,12 @@ const AddNewAddressModal = ({
     const [isRecipient, setIsRecipient] = useState<boolean>(false)
 
     const onSubmit: SubmitHandler<CardAddress> = (data) => {
+        if (!pinAddress?.address) {
+            setPinAddressError(t('address-pin-required'))
+            toast.error(t('address-pin-required'))
+            return
+        }
+
         const {
             countryId,
             stateId,
@@ -117,13 +133,12 @@ const AddNewAddressModal = ({
         } = data
 
         const addressId = address?.id || undefined
-
         const dataInsert = {
             countryId,
             stateId,
             cityId,
             additionalForAddress,
-            postalAddress: pinAddress?.address,
+            postalAddress: pinAddress.address,
             location: {
                 latitude: pinAddress?.location?.lat,
                 longitude: pinAddress?.location?.lng,
@@ -136,39 +151,39 @@ const AddNewAddressModal = ({
             isDefault,
         }
 
-        if (addressId)
+        const handleSuccess = () => {
+            refetchCart()
+            refetchAddress()
+            if (onClose) onClose()
+        }
+
+        const handleError = (message?: string) => toast.error(message)
+
+        if (addressId) {
             updateAddress.mutateAsync(
+                { id: addressId, data: dataInsert },
                 {
-                    id: addressId,
-                    data: dataInsert,
-                },
-                {
-                    onSuccess: async (res) => {
-                        if (res?.success) {
-                            dispatch(getCartData())
-                            if (onClose) onClose()
-                        } else toast.error(res.snackbar?.message)
+                    onSuccess: (res) => {
+                        res?.success
+                            ? handleSuccess()
+                            : handleError(res.snackbar?.message)
                     },
+                    onError: () => handleError(),
                 }
             )
-        else
-            partialAddInfo({
-                addressId,
-                address: dataInsert,
-            }).then((res) => {
-                if (res?.success) {
-                    refetch()
-                    dispatch(getCartData())
-                    if (onClose) onClose()
-                } else toast.error(res.snackbar?.message)
+        } else {
+            partialAddInfo({ addressId, address: dataInsert }).then((res) => {
+                res?.success
+                    ? handleSuccess()
+                    : handleError(res.snackbar?.message)
             })
+        }
     }
 
     useEffect(() => {
         if (!address?.id) return
-
-        if (address?.country?.id) getStates(address?.country?.id)
-        if (address?.state?.id) getCities(address?.state?.id)
+        if (address?.country?.id) getStates(address.country.id)
+        if (address?.state?.id) getCities(address.state.id)
         setDetailAddress({
             country: address?.country?.name,
             state: address?.state?.name,
@@ -182,20 +197,27 @@ const AddNewAddressModal = ({
                 lng: address?.location?.longitude as number,
             },
         })
-    }, [address])
+    }, [address, getStates, getCities])
 
     useEffect(() => {
         if (isRecipient) {
-            setValue('name', firstName + ' ' + lastName)
+            setValue('name', `${firstName} ${lastName}`.trim())
             setValue('phone', phone)
         }
-    }, [isRecipient])
+    }, [isRecipient, firstName, lastName, phone, setValue])
+
+    const handlePinAddressChange = (data: LocationType) => {
+        setPinAddress(data)
+        setPinAddressError(null)
+        setDetailAddress((prev) => ({ ...prev, address: data.address }))
+        setIsPin(false)
+    }
 
     return (
         <>
             <form
                 onSubmit={handleSubmit(onSubmit)}
-                className={cn('space-y-4', className)}
+                className={cn('space-y-6', className)}
             >
                 <div className="grid gap-4 lg:grid-cols-2">
                     <FormField label={t('country')} error={errors.countryId}>
@@ -225,8 +247,11 @@ const AddNewAddressModal = ({
                                     </SelectTrigger>
                                     <SelectContent>
                                         {countries?.result?.map((country) => (
-                                            <SelectItem value={country?.id}>
-                                                {country?.name}
+                                            <SelectItem
+                                                key={country.id}
+                                                value={country.id}
+                                            >
+                                                {country.name}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -246,7 +271,6 @@ const AddNewAddressModal = ({
                                     onValueChange={(value) => {
                                         field.onChange(value)
                                         getCities(value)
-
                                         setDetailAddress((prev) => ({
                                             ...prev,
                                             state: states?.result?.find(
@@ -263,8 +287,11 @@ const AddNewAddressModal = ({
                                     </SelectTrigger>
                                     <SelectContent>
                                         {states?.result?.map((state) => (
-                                            <SelectItem value={state?.id}>
-                                                {state?.name}
+                                            <SelectItem
+                                                key={state.id}
+                                                value={state.id}
+                                            >
+                                                {state.name}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -283,7 +310,6 @@ const AddNewAddressModal = ({
                                     value={field.value}
                                     onValueChange={(value) => {
                                         field.onChange(value)
-
                                         setDetailAddress((prev) => ({
                                             ...prev,
                                             city: cities?.result?.find(
@@ -300,8 +326,11 @@ const AddNewAddressModal = ({
                                     </SelectTrigger>
                                     <SelectContent>
                                         {cities?.result?.map((city) => (
-                                            <SelectItem value={city?.id}>
-                                                {city?.name}
+                                            <SelectItem
+                                                key={city.id}
+                                                value={city.id}
+                                            >
+                                                {city.name}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -333,23 +362,29 @@ const AddNewAddressModal = ({
                             <div className="relative flex items-center">
                                 <Input
                                     placeholder={t('address-pin-placeholder')}
-                                    defaultValue={detailAddress?.address}
-                                    onChange={(value) => {
-                                        field.onChange(value.target.value)
+                                    value={
+                                        field.value ||
+                                        detailAddress?.address ||
+                                        ''
+                                    }
+                                    onChange={(e) => {
+                                        field.onChange(e.target.value)
                                         setDetailAddress((prev) => ({
                                             ...prev,
-                                            address: value.target.value,
+                                            address: e.target.value,
                                         }))
+                                        setPinAddressError(null)
                                     }}
                                 />
-
                                 <GPSbutton
-                                    className="absolute end-0 hover:scale-105 hover:bg-transparent"
+                                    className="absolute end-2 hover:scale-105 hover:bg-transparent"
                                     onChangeValue={(value) => {
                                         setDetailAddress((prev) => ({
                                             ...prev,
                                             address: value,
                                         }))
+                                        setValue('additionalForAddress', value)
+                                        setPinAddressError(null)
                                     }}
                                 />
                             </div>
@@ -358,23 +393,29 @@ const AddNewAddressModal = ({
                 </FormField>
 
                 {(detailAddress?.address || address?.postalAddress) && (
-                    <button
-                        type="button"
-                        className="flex items-start gap-1 text-sm text-primary-600"
-                        onClick={() => setIsPin(true)}
-                    >
-                        <Map size={16} />
-                        <span className="underline">
-                            {pinAddress?.address ?? t('address-pin')}
-                        </span>
-                    </button>
+                    <div className="flex flex-col gap-1">
+                        <button
+                            type="button"
+                            className="flex items-center gap-2 text-sm text-primary-600 hover:underline"
+                            onClick={() => setIsPin(true)}
+                        >
+                            <Map size={16} />
+                            <span>
+                                {pinAddress?.address || t('address-pin')}
+                            </span>
+                        </button>
+                        {pinAddressError && (
+                            <p className="text-sm text-red-500">
+                                {pinAddressError}
+                            </p>
+                        )}
+                    </div>
                 )}
 
-                <div className="flex flex-col gap-4">
+                <div className="space-y-4">
                     <p className="text-lg font-semibold text-grayscale-950">
                         {t('recipient-details')}
                     </p>
-
                     <label className="flex items-center gap-2">
                         <Checkbox
                             checked={isRecipient}
@@ -386,19 +427,19 @@ const AddNewAddressModal = ({
                             {t('recipient-myself')}
                         </span>
                     </label>
-                    <div className="grid grid-cols-2 gap-4">
+
+                    <div className="grid gap-4 lg:grid-cols-2">
                         <FormField label={t('name')} error={errors.name}>
                             <Input
                                 {...register('name', {
                                     required: t('name-required'),
                                 })}
                                 placeholder={t('name-placeholder')}
-                                disabled={isRecipient ? true : false}
-                                className={
-                                    isRecipient
-                                        ? 'bg-grayscale-50 text-grayscale-600'
-                                        : ''
-                                }
+                                disabled={isRecipient}
+                                className={cn(
+                                    isRecipient &&
+                                        'bg-grayscale-50 text-grayscale-600'
+                                )}
                             />
                         </FormField>
 
@@ -411,12 +452,11 @@ const AddNewAddressModal = ({
                                     required: t('phone-require'),
                                 })}
                                 placeholder="+93 xxx-xxx-xxx"
-                                disabled={isRecipient ? true : false}
+                                disabled={isRecipient}
                                 className={cn(
                                     'rtl:text-right',
-                                    isRecipient
-                                        ? 'bg-grayscale-50 text-grayscale-600'
-                                        : ''
+                                    isRecipient &&
+                                        'bg-grayscale-50 text-grayscale-600'
                                 )}
                                 dir="ltr"
                             />
@@ -432,28 +472,21 @@ const AddNewAddressModal = ({
                             placeholder={t('delivery-instructions-placeholder')}
                         />
                     </FormField>
-                    <div className="grid gap-4 lg:grid-cols-2">
-                        <FormField
-                            label={t('address-label')}
-                            error={errors.label}
-                        >
-                            <Controller
-                                name="label"
-                                control={control}
-                                rules={{
-                                    required: t('address-label-require'),
-                                }}
-                                render={({ field }) => (
-                                    <Input
-                                        {...field}
-                                        placeholder={t(
-                                            'address-label-placeholder'
-                                        )}
-                                    />
-                                )}
-                            />
-                        </FormField>
-                    </div>
+
+                    <FormField label={t('address-label')} error={errors.label}>
+                        <Controller
+                            name="label"
+                            control={control}
+                            rules={{ required: t('address-label-require') }}
+                            render={({ field }) => (
+                                <Input
+                                    {...field}
+                                    placeholder={t('address-label-placeholder')}
+                                />
+                            )}
+                        />
+                    </FormField>
+
                     <label className="flex items-center gap-2 text-sm text-grayscale-950">
                         <Controller
                             name="isDefault"
@@ -470,28 +503,26 @@ const AddNewAddressModal = ({
                     </label>
                 </div>
 
-                <div className="sticky bottom-0 flex justify-start gap-2 bg-white pt-3">
-                    <Button
-                        variant="outline"
-                        type="button"
-                        onClick={onClose}
-                        className="text-grayscale-700"
-                    >
+                <div className="sticky bottom-0 flex justify-start gap-3 bg-white pt-4">
+                    <Button variant="outline" type="button" onClick={onClose}>
                         {t('cancel')}
                     </Button>
-                    <Button type="submit">{t('address-add')}</Button>
+                    <Button type="submit" disabled={updateAddress.isPending}>
+                        {updateAddress?.isPending || partialAddInfoPending
+                            ? t('saving')
+                            : address
+                              ? t('address-update')
+                              : t('address-add')}
+                    </Button>
                 </div>
             </form>
 
             <Modal2
                 component={
-                    <div className="h-full overflow-y-auto">
+                    <div className="h-full overflow-y-auto px-4">
                         <MapWithMarker
-                            defaultAddress={`${detailAddress?.address}, ${detailAddress?.city}, ${detailAddress?.state}, ${detailAddress?.country}`}
-                            onChangeValue={(data) => {
-                                setIsPin(false)
-                                setPinAddress(data)
-                            }}
+                            defaultAddress={`${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`}
+                            onChangeValue={handlePinAddressChange}
                             backHandle={() => setIsPin(false)}
                         />
                     </div>
@@ -513,10 +544,12 @@ type FormFieldProps = {
 }
 
 const FormField = ({ label, error, children, className }: FormFieldProps) => (
-    <label className={cn('block w-full', className)}>
+    <label className={cn('block space-y-1', className)}>
         <p className="text-sm text-grayscale-950">{label}</p>
         {children}
-        {error && <p className="text-sm text-red-500">{error.message}</p>}
+        {error && (
+            <p className="text-sm text-red-500">{error.message || error}</p>
+        )}
     </label>
 )
 

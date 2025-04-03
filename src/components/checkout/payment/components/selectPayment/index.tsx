@@ -1,7 +1,6 @@
 'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
-import { cn } from '@/lib/utils'
 import { AvailablePaymentMethod } from '@/redux/cart/cartSlice'
 import { type FC } from 'react'
 
@@ -29,7 +28,6 @@ const SelectPayment: FC<SelectPaymentProps> = ({
             dir={dir}
         >
             {availablePaymentMethods?.map((payment) => {
-                // const isCurrent = selectedPaymentMethodId === payment?.id
                 return (
                     <div className="flex gap-4" key={payment?.id}>
                         <RadioGroupItem
