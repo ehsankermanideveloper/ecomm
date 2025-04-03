@@ -16,7 +16,7 @@ interface AuthLayoutProps {
 const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     const t = useTranslations()
     const { setLoading } = useLoading()
-    const { status } = useUserData()
+    const { status, userData } = useUserData()
     const btnRef = useRef<HTMLButtonElement>(null)
     const { back } = useRouter()
 
@@ -29,7 +29,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
         return <Loading />
     }
 
-    return status !== 'succeeded' ? (
+    return !userData ? (
         <CustomModal
             open
             trigger={
