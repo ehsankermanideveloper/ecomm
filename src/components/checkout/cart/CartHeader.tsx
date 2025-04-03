@@ -44,7 +44,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
-        deleteItemFromCart(itemId)
+        deleteItemFromCart?.mutateAsync(itemId)
     }
 
     return (
