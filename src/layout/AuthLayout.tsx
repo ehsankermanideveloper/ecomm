@@ -1,6 +1,7 @@
 'use client'
 
 import { AuthModal } from '@/components/auth/AuthModal'
+import Loading from '@/components/loading/Loading'
 import CustomModal from '@/components/modals/CustomModal'
 import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
@@ -22,6 +23,10 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
     const handleClose = () => {
         setLoading(false)
         if (status !== 'succeeded') back()
+    }
+
+    if (status === 'loading') {
+        return <Loading />
     }
 
     return status !== 'succeeded' ? (
