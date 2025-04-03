@@ -11,6 +11,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
 import { Shop, Trash } from 'iconsax-react'
 import ShowItemQuantity from './components/ShowItemQuantity'
+import { useTranslations } from 'next-intl'
 
 interface CartPageProps {
     className?: string
@@ -21,11 +22,12 @@ const CartPage: FC<CartPageProps> = ({
     className,
     useActions = useCartActions,
 }) => {
+    const t = useTranslations()
     const { cart, deleteItemFromCart } = useActions()
     const [productId, setProductId] = useState<string | undefined>()
 
     const RenderProductItem = (product: CartItem) => (
-        <div className="flex w-full gap-2 pb-4 lg:gap-6 border-b last:border-none">
+        <div className="flex w-full gap-2 border-b pb-4 last:border-none lg:gap-6">
             <Image
                 priority={false}
                 className="h-40 w-40 rounded-2xl border"
@@ -106,7 +108,7 @@ const CartPage: FC<CartPageProps> = ({
                         <span>{product?.productInstance?.price}</span>
                     </p>
                 </div>
-                <div className="flex w-full flex-row lg:flex-row-reverse justify-between">
+                <div className="flex w-full flex-row justify-between lg:flex-row-reverse">
                     <Button
                         data-testid="trash"
                         className="border"
@@ -124,6 +126,51 @@ const CartPage: FC<CartPageProps> = ({
         </div>
     )
 
+    const ConponentDelete = () => (
+        <>
+            <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                </div>
+            </div>
+            <div className="flex flex-col gap-3 pt-10">
+                <p className="text-lg font-semibold text-grayscale-950">
+                    {t('delete-product')}
+                </p>
+                <p className="text-sm text-grayscale-700">
+                    {t('delete-product-message')}
+                </p>
+
+                <div className="flex items-center gap-2">
+                    <Button
+                        variant="outline"
+                        className="text-grayscale-700"
+                        onClick={() => {
+                            setProductId(undefined)
+                        }}
+                    >
+                        {t('cancel')}
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        className="text-white"
+                        onClick={() => {
+                            if (productId)
+                                deleteItemFromCart
+                                    ?.mutateAsync(productId)
+                                    .then((res) => {
+                                        if (res.success) setProductId(undefined)
+                                    })
+                        }}
+                    >
+                        {deleteItemFromCart?.isPending
+                            ? t('deleting')
+                            : t('delete-product')}
+                    </Button>
+                </div>
+            </div>
+        </>
+    )
     return (
         <>
             <div className={cn('w-full space-y-4 divide-y pb-4', className)}>
@@ -138,51 +185,7 @@ const CartPage: FC<CartPageProps> = ({
                 trigger=""
                 modalName=""
                 className="h-auto max-w-[30rem]"
-                component={
-                    <>
-                        <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
-                            <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                                <Trash className="h-5 w-5 text-[#df5d54]" />
-                            </div>
-                        </div>
-                        <div className="flex flex-col gap-3 pt-10">
-                            <p className="text-lg font-semibold text-grayscale-950">
-                                Delete Product
-                            </p>
-                            <p className="text-sm text-grayscale-700">
-                                Are you sure you want to delete this product
-                                from your cart?
-                            </p>
-
-                            <div className="flex items-center gap-2">
-                                <Button
-                                    variant="outline"
-                                    className="text-grayscale-700"
-                                    onClick={() => {
-                                        setProductId(undefined)
-                                    }}
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    variant="destructive"
-                                    className="text-white"
-                                    onClick={() => {
-                                        if (productId)
-                                            deleteItemFromCart(productId).then(
-                                                (res) => {
-                                                    if (res.success)
-                                                        setProductId(undefined)
-                                                }
-                                            )
-                                    }}
-                                >
-                                    Delete Product
-                                </Button>
-                            </div>
-                        </div>
-                    </>
-                }
+                component={<ConponentDelete />}
             />
         </>
     )

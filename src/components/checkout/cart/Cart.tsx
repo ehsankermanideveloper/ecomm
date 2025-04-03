@@ -192,9 +192,9 @@ export default function Cart() {
         <SelectPayment
             availablePaymentMethods={cart?.availablePaymentMethods}
             selectedPaymentMethodId={cart?.paymentMethodId!}
-            onSelect={(paymentMethodId) => {
+            onSelect={async (paymentMethodId) => {
                 if (paymentMethodId) {
-                    partialAddInfo({ paymentMethodId })
+                    await partialAddInfo({ paymentMethodId })
                     navigateToStep('payment', { paymentMethodId })
                 }
             }}

@@ -463,12 +463,13 @@
     "amount-paid-required": "Amount paid is required.",
     "amount-paid-greater": "Amount paid should be greater than 0",
     "amount-paid-remaining": "Amount paid should be less than or equal to the {remaining}",
-
     "open-modal": "Open Modal",
     "address-pin-required": "Address pin is required",
     "saving": "saving...",
     "default": "Default",
     "select": "Select",
     "select-date": "Select Date",
-    "selected-date": "Select Date"
+    "selected-date": "Select Date",
+    "delete-product": "Delete Product",
+    "delete-product-message": "Are you sure you want to delete this product from your cart?"
 }

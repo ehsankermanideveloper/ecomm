@@ -151,9 +151,8 @@ const AddNewAddressModal = ({
             isDefault,
         }
 
-        const handleSuccess = () => {
-            refetchCart()
-            refetchAddress()
+        const handleSuccess = async () => {
+            await refetchAddress()
             if (onClose) onClose()
         }
 
@@ -507,7 +506,12 @@ const AddNewAddressModal = ({
                     <Button variant="outline" type="button" onClick={onClose}>
                         {t('cancel')}
                     </Button>
-                    <Button type="submit" disabled={updateAddress.isPending}>
+                    <Button
+                        type="submit"
+                        disabled={
+                            updateAddress?.isPending || partialAddInfoPending
+                        }
+                    >
                         {updateAddress?.isPending || partialAddInfoPending
                             ? t('saving')
                             : address

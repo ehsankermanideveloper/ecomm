@@ -58,12 +58,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 addresses.find((addr) => addr.isDefault) || addresses[0]
             const defaultAddressId = defaultAddress.id
             onChangeAddress?.(defaultAddressId)
-            partialAddInfo({ addressId: defaultAddressId }).then((res) => {
-                if (res.success) {
-                    refetchAddress()
-                    refetchCart()
-                }
-            })
+            partialAddInfo({ addressId: defaultAddressId })
         }
     }, [
         addressId,
@@ -75,15 +70,11 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     ])
 
     const handleSelectAddress = useCallback(
-        (id: string) => {
+        async (id: string) => {
             if (id) {
                 onChangeAddress?.(id)
-                partialAddInfo({ addressId: id }).then((res) => {
-                    if (res.success) {
-                        refetchAddress()
-                        refetchCart()
-                        handleClose?.()
-                    }
+                partialAddInfo({ addressId: id }).finally(() => {
+                    handleClose?.()
                 })
             }
         },
@@ -92,13 +83,11 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
 
     const handleDelete = useCallback(() => {
         if (addressId)
-            deleteAddress.mutateAsync(addressId).then((res) => {
+            deleteAddress.mutateAsync(addressId).then(async (res) => {
                 if (res?.success) {
-                    refetchCart()
-                    refetchAddress()
+                    await refetchAddress()
                     toast.success(res?.snackbar?.message)
                     setActionType(undefined)
-                    router.push('/cart?step=address' as any)
                 } else {
                     toast.error(res?.snackbar?.message)
                     setActionType(undefined)
@@ -172,9 +161,9 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             <UpdateModalHeader />
             <AddNewAddressModal
                 address={selectedAddress}
-                onClose={() => {
+                onClose={async () => {
                     setActionType(undefined)
-                    refetchCart()
+                    await refetchCart()
                 }}
                 className="px-4"
             />

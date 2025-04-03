@@ -21,15 +21,17 @@ const SelectPayment: FC<SelectPaymentProps> = ({
             value={selectedPaymentMethodId}
             className="flex flex-col justify-start gap-3"
             onValueChange={(e) => {
-                if (onSelect) {
-                    onSelect(e)
-                }
+                onSelect?.(e)
             }}
             dir={dir}
         >
             {availablePaymentMethods?.map((payment) => {
                 return (
-                    <div className="flex gap-4" key={payment?.id}>
+                    <label
+                        className="flex gap-4"
+                        key={payment?.id}
+                        htmlFor={payment?.id}
+                    >
                         <RadioGroupItem
                             disabled={!payment?.active}
                             value={payment?.id}
@@ -37,10 +39,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                             className="mt-4"
                         />
 
-                        <label
-                            htmlFor={payment?.id}
-                            className="flex flex-1 cursor-pointer flex-row justify-start gap-3 rounded-2xl border border-grayscale-200 p-4"
-                        >
+                        <div className="flex flex-1 cursor-pointer flex-row justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
                             <div className="flex flex-col justify-start gap-1 text-grayscale-950">
                                 <p className="flex flex-row justify-start gap-2 text-sm font-semibold">
                                     {payment?.name}
@@ -49,8 +48,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                                     {payment?.description}
                                 </span>
                             </div>
-                        </label>
-                    </div>
+                        </div>
+                    </label>
                 )
             })}
         </RadioGroup>

@@ -8,7 +8,6 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
 import useDir from '@/hooks/useDir'
-import { CartData } from '@/redux/cart/cartSlice'
 
 interface DeliveryShippingProps {
     className?: string
@@ -65,10 +64,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
                             aria-label={method.title}
                         />
 
-                        <div
-                            onClick={() => handleSelect(method.id)}
-                            className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4"
-                        >
+                        <div className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4">
                             <div className="flex items-start gap-4 text-grayscale-950">
                                 <Truck />
                                 <div>

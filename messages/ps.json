@@ -469,5 +469,7 @@
     "default": "پېښ فرض",
     "select": "وټاکئ",
     "select-date": "نیټه وټاکئ",
-    "selected-date": "ټاکل شوې نیټه"
+    "selected-date": "ټاکل شوې نیټه",
+    "delete-product": "محصول پاک کړئ",
+    "delete-product-message": "آیا تاسو باوري یاست چې غواړئ دا محصول له خپل کارت څخه پاک کړئ؟"
 }

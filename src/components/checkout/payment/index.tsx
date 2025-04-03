@@ -100,8 +100,8 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
                     selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}
-                    onSelect={(paymentMethodId) =>
-                        partialAddInfo({ paymentMethodId })
+                    onSelect={async (paymentMethodId) =>
+                        await partialAddInfo({ paymentMethodId })
                     }
                 />
                 {/* <AddGiftCard />

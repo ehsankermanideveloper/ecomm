@@ -469,5 +469,7 @@
     "default": "پیش‌فرض",
     "select": "انتخاب",
     "select-date": "انتخاب تاریخ",
-    "selected-date": "تاریخ انتخاب شده"
+    "selected-date": "تاریخ انتخاب شده",
+    "delete-product": "حذف محصول",
+    "delete-product-message": "آیا مطمئن هستید که می‌خواهید این محصول را از سبد خرید خود حذف کنید؟"
 }

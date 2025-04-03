@@ -338,7 +338,7 @@ export const useCartActions = () => {
         },
     })
 
-    const { mutateAsync: deleteItemFromCart } = useMutation({
+    const deleteItemFromCart = useMutation({
         mutationFn: deleteFromCartAPI,
         onMutate: () => {
             setLoading(true)
@@ -390,9 +390,9 @@ export const useCartActions = () => {
         useMutation({
             mutationFn: async (data: PartialDataType) =>
                 await partialAddInfoAPI(data),
-            onMutate: () => {
-                // setLoading(true)
-            },
+            // onMutate: () => {
+            //     // setLoading(true)
+            // },
             onSuccess: async (res) => {
                 await getData()
             },

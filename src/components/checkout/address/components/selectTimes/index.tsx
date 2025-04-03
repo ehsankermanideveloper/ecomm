@@ -7,8 +7,6 @@ import {
     getDeliveryDateAPI,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
@@ -32,9 +30,8 @@ const SkeletonLoader: FC = () => (
 
 const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
     const t = useTranslations()
-    const dispatch = useAppDispatch()
     const translateCheckout = useTranslations()
-    const { partialAddInfo, cart } = useCartActions()
+    const { partialAddInfo, cart, refetch } = useCartActions()
 
     const selected = cart?.scheduleDate as string
     const [loadingDate, setLoadingDate] = useState<string | null>(null)
@@ -49,12 +46,10 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
     const handleSelect = async (date: string) => {
         setLoadingDate(date)
         onChangeValue?.(date)
-        try {
-            const res = await partialAddInfo?.({ scheduleDate: date })
-            if (res?.success) dispatch(getCartData())
-        } finally {
+
+        await partialAddInfo?.({ scheduleDate: date }).finally(() =>
             setLoadingDate(null)
-        }
+        )
     }
 
     useEffect(() => {
@@ -65,7 +60,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
     }, [selected, deliveryDates])
 
     const selectedIndex = selected
-        ? deliveryDates?.result?.findIndex(({ date }) => date === selected) ?? 0
+        ? deliveryDates?.result?.findIndex(({ date }) => date === selected)
         : 0
 
     return (
@@ -82,7 +77,8 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
                     650: { slidesPerView: 3, spaceBetween: 8 },
                     992: { slidesPerView: 3.5, spaceBetween: 12 },
                     1280: { slidesPerView: 4, spaceBetween: 12 },
-                    1440: { slidesPerView: 5, spaceBetween: 16 },
+                    1367: { slidesPerView: 4.5, spaceBetween: 12 },
+                    1441: { slidesPerView: 5, spaceBetween: 16 },
                 }}
                 initialSlide={selectedIndex}
                 centeredSlides
