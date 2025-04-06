@@ -21,9 +21,7 @@ export default function ReviewCommentCard({
 }: UserReviewsResultType) {
     const t = useTranslations()
 
-    useEffect(() => {
-        console.log({ product })
-    }, [product])
+  
 
     return (
         <div className="relative flex flex-col gap-5 p-4">

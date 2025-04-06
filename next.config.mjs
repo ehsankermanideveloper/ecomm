@@ -50,6 +50,12 @@ const nextConfig = {
                 protocol: 'https',
                 hostname: 'maps.googleapis.com',
                 port: '',
+            },
+
+            {
+                protocol: 'http',
+                hostname: '192.168.2.178',
+                port: '8080',
                 pathname: '/**',
             },
         ],

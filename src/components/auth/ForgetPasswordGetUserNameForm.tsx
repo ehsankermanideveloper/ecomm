@@ -5,10 +5,14 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { FormType } from '.'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import { FormType } from './AuthModal'
+import TitlePage from './components/TitlePage'
+import Description from './components/Description'
+import { PhoneNumberInput } from '../form/phoneNumberInput'
+import { forgotPassword } from '@/queries/auth/forgotPassword'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -25,6 +29,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     const {
         register,
         handleSubmit,
+        setValue,
         getValues,
         setError,
         formState: { errors },
@@ -34,88 +39,99 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         isPending: sendingCode,
         mutate: sendCode,
     } = useSendOTP()
+
     const { param, setParamsFn } = useParams()
-    const { setLoading } = useLoading()
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const { data, error, isSuccess, isPending, mutate } = useMutation({
-        mutationFn: checkUser,
+        mutationFn: forgotPassword,
     })
-
-    useEffect(() => {
-        setLoading(isPending)
-    }, [isPending])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
 
     useEffect(() => {
-        if (isSuccess && data?.result?.available === true) {
-            if (data.result.needCaptcha)
-                setParamsFn({
-                    emailOrPhoneNumber,
-                    formType: FormType.captchaCode,
-                    type: TypeOfAction.FORGOTPASSWORD,
-                })
-            else {
-                setParamsFn({
-                    emailOrPhoneNumber,
-                    type: TypeOfAction.FORGOTPASSWORD,
-                })
-                sendCode({ emailOrPhoneNumber })
-            }
-        }
-        if (isSuccess && data?.result?.available === false) {
+        if (isSuccess && data?.success === true) {
+            sendCode({ emailOrPhoneNumber })
+        } else if (!data?.success)
             setError('emailOrPhoneNumber', {
                 message: data?.snackbar?.message,
             })
-        }
-
-        if (data?.snackbar?.message)
-            setError('emailOrPhoneNumber', { message: data?.snackbar?.message })
     }, [isSuccess, data, error, isPending])
 
-    const validateInput = (value: string) => {
-        if (!value) return 'Email or phone is required'
-        if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
-        return 'Please enter a valid email address.'
-    }
+    useEffect(() => {
+        if (!sendCodeResult?.success)
+            setError('emailOrPhoneNumber', {
+                message: sendCodeResult?.snackbar?.message,
+            })
+        if (sendCodeResult?.success === true) {
+            setParamsFn({
+                formType: FormType.verifyUserForChangePassword,
+                type: TypeOfAction.FORGOTPASSWORD,
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                codeTime: sendCodeResult?.result?.ts,
+            })
+        }
+    }, [sendCodeResult])
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">{t('password-change')}</span>
-            <span className="text-lg font-normal text-[#4B737E]">
-                {translateAuth('password-change-description')}
-            </span>
-            <div className="flex w-full flex-col">
-                <InputWithActionButton
-                    defaultValue={emailOrPhoneNumber || ''}
-                    style={{ direction: 'ltr' }}
-                    autoFocus
-                    placeholder="test@gmail.com"
-                    label={translateAuth('label')}
-                    {...register('emailOrPhoneNumber', {
-                        validate: validateInput,
-                    })}
+            <div className="flex flex-col justify-start gap-1">
+                <TitlePage title={t('forgot-password')} />
+                <Description
+                    description={translateAuth(
+                        'Use-your-registered-phone-number-to-get-back-into-your-account'
+                    )}
                 />
-                {errors.emailOrPhoneNumber && (
-                    <span className="text-red-500">
-                        {errors.emailOrPhoneNumber.message}
-                    </span>
-                )}
+            </div>
+            <div className="flex w-full flex-col">
+                <PhoneNumberInput
+                    label={t('phone-number')}
+                    style={{ direction: 'ltr' }}
+                    {...register('emailOrPhoneNumber', {
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
+                    onChangeValue={(e) =>
+                        setValue(
+                            'emailOrPhoneNumber',
+                            `${e.country?.phonePrefix}${e.number}`
+                        )
+                    }
+                    error={errors?.emailOrPhoneNumber?.message}
+                />
             </div>
             <Button
-                disabled={isPending}
+                disabled={isPending || sendingCode}
+                loading={sendingCode || isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
             >
-                {t('confirm')}
+                {t('verify-mobile-number')}
             </Button>
+            <Description
+                className="mx-auto mt-10"
+                description={
+                    <>
+                        {t('remember-your-password')}
+                        <span
+                            className="cursor-pointer font-semibold text-primary-600 underline"
+                            onClick={() =>
+                                setParamsFn({ formType: FormType.getUserName })
+                            }
+                        >
+                            {t('sign-in')}
+                        </span>
+                    </>
+                }
+            />
         </form>
     )
 }

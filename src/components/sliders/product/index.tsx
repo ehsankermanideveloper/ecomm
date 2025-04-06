@@ -33,6 +33,8 @@ export default function SliderProduct({ product }: { product?: Product }) {
                                                 src={file.link ?? ''}
                                                 priority={false}
                                                 alt=""
+                                                h_={500}
+                                                w_={500}
                                                 width={200}
                                                 height={200}
                                                 className="h-full w-full"
@@ -75,6 +77,8 @@ export default function SliderProduct({ product }: { product?: Product }) {
                         src={galleries ? galleries[slide]?.file.link : ''}
                         priority={false}
                         alt=""
+                        h_={500}
+                        w_={500}
                         width={605}
                         height={605}
                         className="h-full w-full"

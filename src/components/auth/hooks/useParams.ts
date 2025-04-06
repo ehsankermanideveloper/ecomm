@@ -1,7 +1,9 @@
 import { TypeOfAction } from '@/queries/auth'
-import { FormType } from '..'
+
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
+import { FormType } from '../AuthModal'
+import { InputType } from '../VerifyEmailOrMobile'
 
 type ParamsType = {
     available?: boolean
@@ -10,9 +12,13 @@ type ParamsType = {
     type: TypeOfAction
     formType: FormType
     emailOrPhoneNumber: string
-    codeTime?: string|number
+    codeTime?: string | number
     backUrl?: string
-    token?:string
+    token?: string
+    firstName?: string
+    lastName?: string
+    birthDate?: string
+    typeOfUserName?: InputType
 }
 
 export enum ParamsEnum {
@@ -24,7 +30,11 @@ export enum ParamsEnum {
     emailOrPhoneNumber = 'emailOrPhoneNumber',
     codeTime = 'codeTime',
     backUrl = 'backUrl',
-    token="token"
+    token = 'token',
+    firstName = 'firstName',
+    lastName = 'lastName',
+    birthDate = 'birthDate',
+    typeOfUserName = 'typeOfUserName',
 }
 
 const useParams = () => {

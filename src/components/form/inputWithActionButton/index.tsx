@@ -11,15 +11,13 @@ const InputWithActionButton = forwardRef<
             {label && (
                 <label className="text-sm font-medium text-[#3E5D66]">
                     {label}
-                    {required && (
-                        <span className=" text-error-600">*</span>
-                    )}
+                    {required && <span className="text-error-600">*</span>}
                 </label>
             )}
-            <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] px-3">
+            <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3">
                 {icon}
                 <input
-                    className="h-10 w-full font-normal text-[#5F8D98] focus-within:outline-none"
+                    className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                     ref={ref}
                     {...rest}
                 />

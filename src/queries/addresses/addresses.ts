@@ -96,18 +96,19 @@ export type NewAddress = {
 }
 
 export type CountryType = {
+    countryCode: string
+    flagUrl: string
     id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: null
     name: string
-    phoneCode: string
-    isActive: boolean
-}
-
-export type CountriesType = {
-    success: boolean
-    result: CountryType[]
+    phonePrefix: string
+    phoneValidation: {
+        regex: string
+        length: number
+        placeHolder: string
+    }
+    length: number
+    placeHolder: string
+    regex: string
 }
 
 export type StateType = {
@@ -135,10 +136,6 @@ export type CityType = {
     stateId: string
     tz: string
     isActive: boolean
-}
-export type citiesType = {
-    result: CityType[]
-    success: boolean
 }
 
 const addNewAddressApi = async (item: NewAddress) => {
@@ -235,13 +232,15 @@ export const useAddresses = () => {
 
     const { data: countries } = useQuery({
         queryKey: ['countries'],
-        queryFn: async (): Promise<CountriesType> => {
+        queryFn: async (): Promise<Response<CountryType[]>> => {
             const response = await fetchWithAuth('/locations/countries')
             return await response.json()
         },
     })
     const { data: states, mutate: getStates } = useMutation({
-        mutationFn: async (countryId: string): Promise<StatesType> => {
+        mutationFn: async (
+            countryId: string
+        ): Promise<Response<StateType[]>> => {
             const response = await fetchWithAuth(
                 `/locations/states?countryId=${countryId}`
             )
@@ -249,7 +248,7 @@ export const useAddresses = () => {
         },
     })
     const { data: cities, mutate: getCities } = useMutation({
-        mutationFn: async (stateId: string): Promise<citiesType> => {
+        mutationFn: async (stateId: string): Promise<Response<CityType[]>> => {
             const response = await fetchWithAuth(
                 `/locations/cities?stateId=${stateId}`
             )

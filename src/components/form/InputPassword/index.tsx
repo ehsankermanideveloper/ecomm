@@ -24,10 +24,10 @@ const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
                         {label}
                     </label>
                 )}
-                <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] px-3">
+                <div className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3">
                     <input
                         type={type}
-                        className="h-10 w-full font-normal text-[#5F8D98] focus-within:outline-none"
+                        className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         ref={ref}
                         placeholder={
                             type === 'password' ? '***********' : placeholder

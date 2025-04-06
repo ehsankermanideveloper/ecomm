@@ -1,6 +1,7 @@
 import { Children } from '@/_types'
 import MainLayout from '@/components/layout/mainLayout'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
+import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 import { routing } from '@/i18n/routing'
 import { NextIntlClientProvider } from 'next-intl'
 import {
@@ -47,7 +48,8 @@ export default async function LocaleLayout({
     return (
         <NextIntlClientProvider messages={messages}>
             <MainLayout>
-                {/* <SpinnerMainPage /> */}
+                <SpinnerMainPage />
+                <ShowModalWithRedux />
                 {children}
                 {/* <Script
                                 id="goftino-widget"

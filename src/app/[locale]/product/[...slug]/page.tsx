@@ -92,7 +92,7 @@ export default async function ProductPageComponent({
     })
 
     if (!product?.result) {
-        return <NotFoundPage />
+        return <NotFoundPage/>
     }
 
     return (

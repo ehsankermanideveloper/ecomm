@@ -1,0 +1,194 @@
+import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { InputWithActionButton } from '../form/inputWithActionButton'
+import { Button } from '../ui/button'
+import useParams, { ParamsEnum } from './hooks/useParams'
+
+import { TypeOfAction } from '@/queries/auth'
+import { signupAPI } from '@/queries/auth/SignUp'
+import { Response } from '@/queries/types'
+import { login } from '@/redux/auth/authSlice'
+import { useAppDispatch } from '@/redux/store'
+import { useMutation } from '@tanstack/react-query'
+import { format, parse } from 'date-fns'
+import { toast } from 'react-toastify'
+import { DatePickerInput } from '../form/datePicker'
+import { PhoneNumberInput } from '../form/phoneNumberInput'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+import { AuthModal, FormType } from './AuthModal'
+import Description from './components/Description'
+import TitlePage from './components/TitlePage'
+
+interface SignupWithPhoneFieldProps {
+    className?: string
+}
+interface IFormInput {
+    phone: string
+    firstName: string
+    lastName: string
+    birthDate: string
+    type: TypeOfAction
+}
+
+const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
+    const t = useTranslations()
+    const { setModal } = useShowModal()
+    const dispatch = useAppDispatch()
+    const { param, clearParams } = useParams()
+    const token = param(ParamsEnum.token)
+
+    const {
+        watch,
+        setValue,
+        register,
+        getValues,
+        setError,
+        handleSubmit,
+        formState: { errors },
+    } = useForm<IFormInput>()
+
+    const { setParamsFn } = useParams()
+
+    const { data, mutate, isPending } = useMutation({
+        mutationFn: signupAPI,
+        onError: (err: Response<null>) => {
+            let errorMessage = 'An unexpected error occurred'
+            toast.error(errorMessage)
+        },
+        onSuccess: async (data) => {
+            if (!data.success) toast.error(data?.snackbar?.message)
+            if (data.result?.accessToken && data.result?.refreshToken) {
+                await dispatch(login(data?.result))
+
+                setParamsFn({
+                    emailOrPhoneNumber: getValues('phone'),
+                    formType: FormType.verifyMobile,
+                })
+                setModal(<AuthModal />)
+            }
+        },
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        if (token) mutate({ ...data, token })
+    }
+
+    return (
+        <form
+            className={cn(
+                'flex h-full flex-col items-start justify-start gap-3',
+                className
+            )}
+        >
+            <div className="flex flex-col justify-start">
+                <TitlePage title={t('create-an-account')} />
+                <Description
+                    description={t(
+                        'fill-in-your-details-to-set-up-your-account'
+                    )}
+                />
+            </div>
+            <InputWithActionButton
+                defaultValue={''}
+                placeholder={t('first-name')}
+                label={t('first-name')}
+                className="direction-alternate-reverse"
+                autoFocus
+                {...register('firstName', {
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                })}
+                error={errors?.firstName?.message}
+            />
+            <InputWithActionButton
+                defaultValue={''}
+                placeholder={t('last-name')}
+                label={t('last-name')}
+                className="direction-alternate-reverse"
+                {...register('lastName', {
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                })}
+                error={errors?.lastName?.message}
+            />
+            <PhoneNumberInput
+                label={t('phone-number')}                
+                {...register('phone', {
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                })}
+                onChangeValue={(e) =>
+                    setValue('phone', `${e.country?.phonePrefix}${e.number}`)
+                }
+                error={errors?.phone?.message}
+            />
+
+            <div className="mx-auto flex w-full flex-row items-center justify-center">
+                <DatePickerInput
+                    onSelectDate={(date) =>
+                        setValue(
+                            'birthDate',
+                            format(
+                                parse(
+                                    `${date.year}/${date.month}/${date.day}`,
+                                    'y/m/d',
+                                    new Date()
+                                ),
+                                'yyyy-mm-dd'
+                            )
+                        )
+                    }
+                    calendarPopperPosition="top"
+                    placeholder={t('date-of-birth')}
+                    label={t('select-date-of-birth')}
+                    calendarTodayClassName="calendarToday"
+                    calendarSelectedDayClassName="calendarSelectedDay"
+                    inputClassName="w-full "
+                    maximumDate={{
+                        year: new Date().getFullYear(),
+                        month: new Date().getMonth() + 1,
+                        day: new Date().getDate(),
+                    }}
+                    {...register('birthDate', {
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
+                    error={errors?.birthDate?.message}
+                />
+            </div>
+
+            <Button
+                onClick={handleSubmit(onSubmit)}
+                type="button"
+                className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
+            >
+                {t('sign-up')}
+            </Button>
+
+            {/* <span className="my-5 flex w-full flex-row items-center justify-center text-lg text-grayscale-700">
+                <span className="">{t('already-have-an-account?')}</span>
+                <Button
+                    onClick={() =>
+                        setParamsFn({ formType: FormType.getUserName })
+                    }
+                    type="button"
+                    variant="ghost"
+                    className="p-1 font-bold text-primary-600 underline"
+                >
+                    {t('sign-in')}
+                </Button>
+            </span> */}
+        </form>
+    )
+}
+export default SignupWithPhoneField

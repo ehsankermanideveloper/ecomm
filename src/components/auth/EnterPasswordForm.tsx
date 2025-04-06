@@ -10,13 +10,15 @@ import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import { FormType } from '.'
+
+import useLoading from '@/hooks/useLoading'
 import Captcha from '../captcha'
 import { InputPassword } from '../form/InputPassword'
-import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import { FormType } from './AuthModal'
+import Description from './components/Description'
+import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import useLoading from '@/hooks/useLoading'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -28,7 +30,7 @@ interface IFormInput {
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
-    const pathname = usePathname()
+   
     const translateAuth = useTranslations()
     const { setLoading } = useLoading()
 
@@ -36,6 +38,17 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const [captcha, setCaptcha] = useState<ReactNode>()
 
     const { data, mutate: sendCode } = useSendOTP()
+
+    useEffect(() => {
+        if (data?.success === true) {
+            setParamsFn({
+                codeTime: data?.result?.ts,
+                formType: FormType.getVerificationCode,
+            })
+        }
+        if (!data?.success && data?.error?.code === 9014)
+            setParamsFn({ needCaptcha: true, formType: FormType.captchaCode })
+    }, [data])
 
     const {
         register,
@@ -46,7 +59,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const { param, setParamsFn, clearParams } = useParams()
     const dispatch = useAppDispatch()
-    const router = useRouter()
+   
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
     const needCaptcha = param(ParamsEnum.needCaptcha) === 'true' ? true : false
@@ -75,16 +88,9 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             }
             if (result?.token) {
                 dispatch(login(result.token))
-                    .then(async () => {
-                        clearParams()
-                        if (redirect) {
-                            // @ts-expect-error
-                            router.push(`/${backUrl ?? '/'}`)
-                        } else {
-                            router.replace(pathname)
-                        }
-                    })
+                    .then(async () => {})
                     .finally(() => {
+                        clearParams()
                         setLoading(false)
                     })
             }
@@ -95,7 +101,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 message: error?.message,
             })
         },
-        
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>
@@ -107,47 +112,21 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
         setUid(newUid)
     }
 
-    useEffect(() => {
-        if (needCaptcha) {
-            generateCaptcha()
-        }
-    }, [])
-
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
-            <span className="text-3xl font-bold">
-                {translateAuth('password-title')}
-            </span>
-            <span
-                className="flex cursor-pointer flex-row justify-start gap-1 text-primary-600 underline"
-                onClick={() => setParamsFn({ formType: FormType.getUserName })}
-            >
-                <Edit size="1.5rem" variant="Outline" />
-                {t('change-email-phone')}
-            </span>
+            <div className="flex w-full flex-col justify-start">
+                <TitlePage title={translateAuth('welcome-back')} />
 
-            {needCaptcha && (
-                <>
-                    {captcha}
-                    <div className="flex w-full flex-col">
-                        <InputWithActionButton
-                        style={{direction:'ltr'}}
-                            autoFocus
-                            placeholder="----"
-                            label={translateAuth('captcha-title')}
-                            {...register('captchaCode')}
-                        />
-                        {errors.captchaCode && (
-                            <span className="text-red-500">
-                                {errors.captchaCode.message}
-                            </span>
-                        )}
-                    </div>
-                </>
-            )}
+                <Description
+                    className="w-full"
+                    description={t(
+                        'Please-enter-your-password-to-access-your-account'
+                    )}
+                />
+            </div>
             <div className="flex w-full flex-col">
                 <InputPassword
                     autoFocus
@@ -163,32 +142,35 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                     </span>
                 )}
             </div>
-            <span
-                className="cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParamsFn({
-                        formType: FormType.getUserNameForgetPassword,
-                        type: TypeOfAction.FORGOTPASSWORD,
-                    })
-                }
-            >
-                {t('password-forget')}
-            </span>
+
+            <div className="flex w-full flex-row justify-end">
+                <span
+                    className="float-end cursor-pointer text-[#3570DB] underline"
+                    onClick={() =>
+                        setParamsFn({
+                            formType: FormType.getUserNameForgetPassword,
+                            type: TypeOfAction.FORGOTPASSWORD,
+                        })
+                    }
+                >
+                    {t('password-forget')}
+                </span>
+            </div>
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
             >
                 {t('sign-in')}
             </Button>
             <span
-                className="mx-auto cursor-pointer text-[#3570DB]"
+                className="mx-auto mt-10 cursor-pointer text-[#3570DB]"
                 onClick={() =>
                     needCaptcha
                         ? setParamsFn({
                               formType: FormType.captchaCode,
                           })
-                        : sendCode({ emailOrPhoneNumber })
+                        : sendCode({ emailOrPhoneNumber, otpRequired: true })
                 }
             >
                 {t('sign-otp')}

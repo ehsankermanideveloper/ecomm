@@ -6,29 +6,35 @@ export enum TypeOfAction {
     FORGOTPASSWORD = 'FORGOTPASSWORD',
     SIGNIN = 'SIGNIN',
     SIGNUP = 'SIGNUP',
+    SIGNUP_V2 = 'SIGNUP_V2',
 }
 
 type Props = {
     emailOrPhoneNumber: string
     code: string
     type: TypeOfAction
+    firstName?: string
+    lastName?: string
+    birthDate?: string
 }
-
-export type LoginResponseData = {
+export enum AuthUserNameInputType {
+    'PHONE' = 'PHONE',
+    'EMAIL' = 'EMAIL',
+}
+export type OTPResponse = {
     token: {
+        available?: boolean
         accessToken: string
         refreshToken: string
     }
-    permissions: string[]
-}
-export type ForgetResponseData = {
-    token: string
-    permissions: string[]
+    verified: boolean
+    type: TypeOfAction
+    inputType: AuthUserNameInputType
 }
 
 export const verifyOTP = async (
     data: Props
-): Promise<Response<LoginResponseData | ForgetResponseData>> => {
+): Promise<Response<OTPResponse>> => {
     const response = await fetch(`${apiUrl}/auth/verify-code`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },

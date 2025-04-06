@@ -41,6 +41,7 @@
         "date-fns": "4.1.0",
         "draft-js": "0.11.7",
         "eslint-plugin-prettier": "5.1.3",
+        "framer-motion": "^12.5.0",
         "hex-color-to-color-name": "1.0.2",
         "iconsax-react": "0.0.8",
         "input-otp": "1.2.4",
