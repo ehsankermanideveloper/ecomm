@@ -43,63 +43,7 @@ export default function ProductPage({ product }: Props) {
                 />
             </Suspense>
 
-            {/* <div className="relative hidden flex-1 px-5 lg:block">
-                    <div className="overflow-hidden rounded-xl bg-primary-50 py-3">
-                        <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
-                            <ReviewCount rate={Number(avg)} number={total} />
-
-                            <div className="flex flex-col gap-2">
-                                <p className="text-lg font-normal text-black underline underline-offset-4">
-                                    {name}
-                                </p>
-
-                                <h1 className="w-[26.875rem] text-2xl font-bold text-black">
-                                    {title}
-                                </h1>
-                            </div>
-
-                            {true ? (
-                                <FeatureInfoIsProduct />
-                            ) : (
-                                <FeatureInfoIsNotProduct />
-                            )}
-                        </div>
-
-                        <FeatureColors {...colors} />
-
-                        <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
-                            <Profile2User size="1.5rem" />
-                            <span>{translateProduct('shipping-message')}</span>
-                        </div>
-
-                        <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
-                            <ShieldTick size="1.5rem" />
-                            <span>{translateProduct('authenticity-and-health-guarantee')}</span>
-                            <Link
-                                // @ts-expect-error
-                                href={`#`}
-                                className="ms-4 font-normal underline underline-offset-2"
-                            >
-                                {t('details')}
-                            </Link>
-                        </div>
-                    </div>
-                </div> */}
-            {/* </ContainerPrimary> */}
-
-            {/* <ContainerPrimary className=""> */}
-            {/* <CarouselProducts title="Similar items you might like" /> */}
-            {/* <CarouselProducts title="Recently viewed items" /> */}
-
             <div className="py-10" />
-            {/* </ContainerPrimary> */}
-
-            {/* <Modal
-                modalName="customer-images"
-                closeBack
-                component={<ModalCustomerImages />}
-                className="max-w-2xl"
-            /> */}
         </>
     )
 }
