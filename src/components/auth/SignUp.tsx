@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
@@ -86,22 +86,27 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 sendCode({
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 })
-                setParamsFn({
-                    ...result,
-                    type: TypeOfAction.SIGNUP,
-                    lastName: getValues('lastName'),
-                    firstName: getValues('firstName'),
-                    birthDate: format(
-                        parse(getValues('birthDate'), 'y/m/d', new Date()),
-                        'yyyy-mm-dd'
-                    ),
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.getVerificationCode,
-                })
+
                 return
             }
         },
     })
+
+    useEffect(() => {
+        if (sendCodeResult?.success === true)
+            setParamsFn({
+                type: TypeOfAction.SIGNUP,
+                lastName: getValues('lastName'),
+                firstName: getValues('firstName'),
+                birthDate: format(
+                    parse(getValues('birthDate'), 'y/m/d', new Date()),
+                    'yyyy-mm-dd'
+                ),
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                formType: FormType.getVerificationCode,
+                codeTime: sendCodeResult?.result?.ts,
+            })
+    }, [sendCodeResult])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
@@ -195,6 +200,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             </div>
 
             <Button
+                loading={isPending || sendingCode}
                 onClick={handleSubmit(onSubmit)}
                 type="button"
                 className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
