@@ -30,7 +30,7 @@ interface IFormInput {
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
-   
+
     const translateAuth = useTranslations()
     const { setLoading } = useLoading()
 
@@ -59,7 +59,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const { param, setParamsFn, clearParams } = useParams()
     const dispatch = useAppDispatch()
-   
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
     const needCaptcha = param(ParamsEnum.needCaptcha) === 'true' ? true : false
@@ -119,6 +118,17 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
         >
             <div className="flex w-full flex-col justify-start">
                 <TitlePage title={translateAuth('welcome-back')} />
+                <span
+                    className="cursor-pointer text-primary-600 underline"
+                    onClick={() => {
+                        clearParams()
+                        setParamsFn({
+                            formType: FormType.getUserName,
+                        })
+                    }}
+                >
+                    {` ${emailOrPhoneNumber} `}
+                </span>
 
                 <Description
                     className="w-full"
@@ -159,7 +169,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             <Button
                 disabled={isPending}
                 type="submit"
-                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('sign-in')}
             </Button>

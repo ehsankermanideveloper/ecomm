@@ -170,8 +170,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     description={
                         <>
                             {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                            <span className="m-1 text-primary-600 underline">
-                                {emailOrPhoneNumber}
+                            <span
+                                className="cursor-pointer text-primary-600 underline"
+                                onClick={() => {
+                                    clearParams()
+                                    setParamsFn({
+                                        formType: FormType.getUserName,
+                                    })
+                                }}
+                            >
+                                {` ${emailOrPhoneNumber} `}
                             </span>
                             {t(
                                 'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
