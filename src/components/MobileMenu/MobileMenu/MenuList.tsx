@@ -71,7 +71,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                         {t('sign')}
                                     </Button>
                                 }
-                                component={() => <AuthModal />}
+                                component={(props) => <AuthModal onClose={props.handleClose}  />}
                                 onClose={clearParams}
                                 modalName=""
                                className="h-full w-full p-0 lg:h-fit lg:w-fit"

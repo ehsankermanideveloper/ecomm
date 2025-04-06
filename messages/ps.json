@@ -510,12 +510,16 @@
     "as-the-payment-reference-to-ensure-we-can-match-your-payment-to-your-order": "مهرباني وکړئ خپل د سفارش شمیره د تادیې د حوالې په توګه ولیکئ، ترڅو ستاسو تادیه له سفارش سره تطبیق کړو",
     "Please-include-your-order-number": "مهرباني وکړئ د خپل سفارش شمېره داخل کړئ",
     "Please-transfer-the-total-amount-of": "مهرباني وکړئ د",
-    "to-the-following-bank-account":"ټول مبلغ لاندې بانک حساب ته انتقال کړئ",
+    "to-the-following-bank-account": "ټول مبلغ لاندې بانک حساب ته انتقال کړئ",
     "Account-Name": "د حساب نوم",
     "Account-Number": "د حساب شمېره",
     "Bank-Name": "د بانک نوم",
     "After-you-have-made-the-transfer-please-send-us-the-transfer-details-and-copy-of-the-transfer-slip-through-the-form-on-the-right-to-process-your-order": "کله چې تادیه وکړئ، نو مهرباني وکړئ د تادیې تفصیلات او د رسید کاپي د ښي اړخ فورم له لارې موږ ته واستوئ، ترڅو ستاسو سفارش پروسس شي",
     "Attention": "پاملرنه",
     "View-Order-details": "د سفارش جزئیات وګورئ",
-    "Submit-Bank-Receipt": "د بانک رسید ولیږئ"
+    "Submit-Bank-Receipt": "د بانک رسید ولیږئ",
+    "By-continuing-you-acknowledge-that-you-have-read-and-agree-to-our": "په دوام ورکولو سره، تاسو تاییدوئ چې زموږ شرایط لوستي او منلي دي",
+    "Terms-of-Use": "د استفادې شرایط",
+    "Privacy-policy": "د محرمیت تګلاره",
+    "and": "او"
 }
