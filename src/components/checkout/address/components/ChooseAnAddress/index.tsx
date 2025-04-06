@@ -58,14 +58,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             onChangeAddress?.(defaultAddressId)
             partialAddInfo({ addressId: defaultAddressId })
         }
-    }, [
-        addressId,
-        addresses,
-        onChangeAddress,
-        partialAddInfo,
-        refetchAddress,
-        refetchCart,
-    ])
+    }, [addressId, addresses])
 
     const handleSelectAddress = useCallback(
         async (id: string) => {

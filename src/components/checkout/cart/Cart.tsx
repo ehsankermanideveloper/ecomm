@@ -51,7 +51,7 @@ export default function Cart() {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { cart, partialAddInfo } = useCartActions()
-    const { addresses, refetch: refetchAddressess } = useAddresses()
+    const { addresses, refetch: refetchAddresses } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
@@ -95,7 +95,7 @@ export default function Cart() {
     }, [currentStep])
 
     useEffect(() => {
-        if (userStatus === 'succeeded') refetchAddressess()
+        if (userStatus === 'succeeded') refetchAddresses()
     }, [userStatus])
 
     const handleSubmit = useCallback(async () => {
@@ -175,9 +175,10 @@ export default function Cart() {
             onChangeDay={(shipmentDay) => {
                 setShipmentDay(format(shipmentDay!, 'yyyy-MM-dd'))
             }}
-            onChangeValue={(shipmentMethodId) =>
-                navigateToStep(currentStep, { shipmentMethodId })
-            }
+            onChangeValue={(shipmentMethodId) => {
+                if (shipmentMethodId)
+                    navigateToStep(currentStep, { shipmentMethodId })
+            }}
         />
     )
     const PaymentStep = () => (
@@ -293,8 +294,9 @@ export default function Cart() {
                     disabledButton={
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !params.addressId) ||
-                        (currentStep === 'delivery' &&
-                            (!params.shipmentMethodId || !shipmentDay)) ||
+                        // (currentStep === 'delivery' &&
+                        //     (!params.shipmentMethodId || !shipmentDay)) ||
+                        (currentStep === 'delivery' && !shipmentDay) ||
                         (currentStep === 'payment' && !params.paymentMethodId)
                     }
                     onClickHandle={handleCheckout}
