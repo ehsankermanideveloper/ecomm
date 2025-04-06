@@ -26,7 +26,7 @@ export default function Page({
 
     if (orderCode)
         return (
-            <div className="flex flex-col items-center justify-center lg:pb-10 lg:pt-24">
+            <div className="bg-grayscale-50">
                 <React.Suspense fallback={<SkeletonCard />}>
                     <AuthLayout>
                         <Header mobile mobileMenu />

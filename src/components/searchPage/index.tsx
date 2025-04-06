@@ -19,7 +19,6 @@ export default function Search() {
     const [sort, setSort] = useState('')
 
     const searchParams = useSearchParams()
-    const { setLoading } = useLoading()
     const q = searchParams.get('q')
     const url = searchParams.get('url')
 

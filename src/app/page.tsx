@@ -3,5 +3,4 @@ import { defaultLocale } from '@/config'
 
 export default function RootPage() {
     redirect(`/${defaultLocale}`)
-    return
 }

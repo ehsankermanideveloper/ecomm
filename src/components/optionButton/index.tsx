@@ -1,0 +1,66 @@
+'use client'
+import { Button } from '@/components/ui/button'
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover'
+import { cn } from '@/lib/utils'
+import { More } from 'iconsax-react'
+import { Fragment, ReactNode, useState } from 'react'
+
+export type OptionButtonType = {
+    title: ReactNode
+    action: () => void
+}
+
+type Props = {
+    options: OptionButtonType[]
+    divider?: boolean
+    button?: ReactNode
+    className?: string
+    position?: 'end' | 'start' | 'center'
+}
+
+export default function OptionButton({
+    options,
+    divider,
+    button,
+    className,
+    position = 'end',
+}: Props) {
+    return (
+        options?.length > 0 && (
+            <Popover>
+                <PopoverTrigger asChild>
+                    {button ?? (
+                        <Button type="button" variant="ghost" className="p-0">
+                            <More size="1.2rem" className="rotate-90" />
+                        </Button>
+                    )}
+                </PopoverTrigger>
+                <PopoverContent
+                    align={position}
+                    className={cn('w-[10.5rem] p-1', className)}
+                >
+                    <div className="grid">
+                        {options?.map((option, index) => (
+                            <Fragment key={`option-button-${index}`}>
+                                <Button
+                                    className="justify-start font-normal"
+                                    variant="ghost"
+                                    onClick={() => {
+                                        option?.action()
+                                    }}
+                                >
+                                    {option?.title}
+                                </Button>
+                                {divider && <hr />}
+                            </Fragment>
+                        ))}
+                    </div>
+                </PopoverContent>
+            </Popover>
+        )
+    )
+}

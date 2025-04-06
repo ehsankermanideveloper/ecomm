@@ -1,6 +1,6 @@
 import {
     AddressType,
-        GetAddressWithLocationType,
+    GetAddressWithLocationType,
     Location,
 } from '@/queries/addresses/addresses'
 import { useEffect, useState, type FC } from 'react'
@@ -8,8 +8,8 @@ import NewAddressForm from './newAddressForm'
 import SelectLocation from './SelectLocation'
 
 interface NewAddressProps {
-    handleClose: () => void
-    address?: AddressType|null
+    handleClose?: () => void
+    address?: AddressType | null
     addToCart?: boolean
 }
 
@@ -43,8 +43,6 @@ const NewAddress: FC<NewAddressProps> = ({
                 longitude: address?.location?.longitude,
             })
     }, [address])
-
-   
 
     if (selectedLocation)
         return (

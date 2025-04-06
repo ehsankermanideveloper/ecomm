@@ -1,7 +1,7 @@
 'use client'
 const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -16,14 +16,32 @@ export type AddressType = {
     id: string
     createdAt: string
     postalAddress: string
-    additionalForAddress:string
+    additionalForAddress: string
     postalCode: string
-    location: {
-        latitude: number
-        longitude: number
+    location?: {
+        address?: {
+            address?: string
+            location?: {
+                country: {
+                    name: string
+                    id: string
+                }
+                state: {
+                    name: string
+                    id: string
+                }
+                city: {
+                    name: string
+                    id: string
+                    zipCode: number
+                }
+            }
+        }
+        latitude?: number
+        longitude?: number
     }
-    name:string
-    phone:string
+    name: string
+    phone: string
     type: string
     city: {
         id: string
@@ -39,13 +57,10 @@ export type AddressType = {
         id: string
         name: string
     }
+    label?: string
+    isDefault?: boolean
+    deliveryDescription?: string
 }
-
-
-
-
-
-
 
 export type GetAddressWithLocationType = {
     address: string
@@ -67,32 +82,33 @@ export type GetAddressWithLocationType = {
 }
 
 export type NewAddress = {
-    id: string
-    countryId: string
-    cityId: string
-    stateId: string
-    postalAddress: string
-    additionalForAddress: string
-    location: Location
-    postalCode: string
-    name: string
-    phone: string
-    type: 'user' | 'store'
+    id?: string
+    countryId?: string
+    cityId?: string
+    stateId?: string
+    postalAddress?: string
+    additionalForAddress?: string
+    location?: Location
+    postalCode?: string
+    name?: string
+    phone?: string
+    type?: 'user' | 'store'
 }
 
 export type CountryType = {
+    countryCode: string
+    flagUrl: string
     id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: null
     name: string
-    phoneCode: string
-    isActive: boolean
-}
-
-export type CountriesType = {
-    success: boolean
-    result: CountryType[]
+    phonePrefix: string
+    phoneValidation: {
+        regex: string
+        length: number
+        placeHolder: string
+    }
+    length: number
+    placeHolder: string
+    regex: string
 }
 
 export type StateType = {
@@ -105,8 +121,6 @@ export type StateType = {
     countryId: string
     location: {}
 }
-
-
 
 export type StatesType = {
     success: boolean
@@ -122,10 +136,6 @@ export type CityType = {
     stateId: string
     tz: string
     isActive: boolean
-}
-export type citiesType = {
-    result: CityType[]
-    success: boolean
 }
 
 const addNewAddressApi = async (item: NewAddress) => {
@@ -143,7 +153,7 @@ const updateAddressApi = async ({
 }: {
     id: string
     data: NewAddress
-}) => {
+}): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/locations/addresses/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -160,6 +170,12 @@ const deleteAddressApi = async (id: string): Promise<Response<null>> => {
     return response.json()
 }
 
+const defaultAddressApi = async (addressId: string): Promise<Response<null>> =>
+    await fetchWithAuth(`/locations/addresses/set-default/${addressId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+    }).then((r) => r.json())
+
 const getAddressWithLocationApi = async (
     location: Location
 ): Promise<Response<GetAddressWithLocationType>> => {
@@ -172,12 +188,11 @@ const getAddressWithLocationApi = async (
 export const useAddresses = () => {
     const { data: addresses, refetch } = useQuery({
         queryKey: ['AddressList'],
-        queryFn: async (): Promise<Response<AddressType[]>> => {
-            const response = await fetchWithAuth(
+        queryFn: async (): Promise<Response<AddressType[]>> =>
+            await fetchWithAuth(
                 `/locations/addresses?size=${100}&offset=${0}`
-            )
-            return response.json()
-        },
+            ).then((r) => r.json()),
+        placeholderData: keepPreviousData,
     })
 
     const newAddress = useMutation({
@@ -193,6 +208,8 @@ export const useAddresses = () => {
         },
     })
 
+    const defaultAddress = useMutation({ mutationFn: defaultAddressApi })
+
     const updateAddress = useMutation({
         mutationFn: updateAddressApi,
         onSuccess: (data) => {
@@ -201,33 +218,29 @@ export const useAddresses = () => {
                 toast.success(data?.snackbar?.message)
             } else toast.error(data?.snackbar?.message)
         },
-        onError: (error) => {
+        onError: () => {
             toast.error('Something went wrong!')
         },
     })
 
     const deleteAddress = useMutation({
         mutationFn: deleteAddressApi,
-        onSuccess: (data) => {
-            if (data?.success) {
-                refetch()
-                toast.success(data?.snackbar?.message)
-            } else toast.error(data?.snackbar?.message)
-        },
-        onError: (error) => {
+        onError: () => {
             toast.error('Something went wrong!')
         },
     })
 
     const { data: countries } = useQuery({
         queryKey: ['countries'],
-        queryFn: async (): Promise<CountriesType> => {
+        queryFn: async (): Promise<Response<CountryType[]>> => {
             const response = await fetchWithAuth('/locations/countries')
             return await response.json()
         },
     })
     const { data: states, mutate: getStates } = useMutation({
-        mutationFn: async (countryId: string): Promise<StatesType> => {
+        mutationFn: async (
+            countryId: string
+        ): Promise<Response<StateType[]>> => {
             const response = await fetchWithAuth(
                 `/locations/states?countryId=${countryId}`
             )
@@ -235,7 +248,7 @@ export const useAddresses = () => {
         },
     })
     const { data: cities, mutate: getCities } = useMutation({
-        mutationFn: async (stateId: string): Promise<citiesType> => {
+        mutationFn: async (stateId: string): Promise<Response<CityType[]>> => {
             const response = await fetchWithAuth(
                 `/locations/cities?stateId=${stateId}`
             )
@@ -267,5 +280,6 @@ export const useAddresses = () => {
         deleteAddress,
         updateAddress,
         refetch,
+        defaultAddress,
     }
 }

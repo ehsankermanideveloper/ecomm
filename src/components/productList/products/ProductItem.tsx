@@ -46,19 +46,19 @@ const ProductItem: FC<ProductItemProps> = ({
         >
             <div
                 className={cn(
-                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#F0F0F0]',
+                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#fff]',
                     direction == 'horizontal'
                         ? 'col-span-12 rounded-b-none'
                         : 'col-span-6 rounded-e-none'
                 )}
             >
                 <Image
-                    src={gallery[0]?.url ?? ''}
+                    src={`${gallery[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250` }
                     width={230}
                     priority={false}
                     height={230}
                     alt=""
-                    className="m-auto aspect-square h-[320px] w-[320px]"
+                    className="m-auto aspect-square h-[320px] w-[320px] p-5"
                 />
 
                 {/* <ColorBullets colors={colorOptions} /> */}

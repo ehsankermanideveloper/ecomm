@@ -1,104 +1,121 @@
 'use client'
+import ContainerPrimary from '@/components/containers/primary'
 import { SkeletonCard } from '@/components/loading/skeleton'
-import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
+import { Button } from '@/components/ui/button'
 import { usePaymentStatus } from '@/queries/order/orderStatus'
-import { format } from 'date-fns'
+import { ArrowLeft, Danger, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import OrderSummaryView from '../cart/OrderSummaryView'
+import useOrderDetails from '@/queries/order/useOrderDetails'
+import { CreateTicket } from '@/components/ticketing'
+import { useRouter } from 'next/navigation'
 
-export default function PaymentStatus({ orderCode,className }: { orderCode: string,className?:string }) {
+export default function PaymentStatus({
+    orderCode,
+    className,
+}: {
+    orderCode: string
+    className?: string
+}) {
     const t = useTranslations()
+    const router = useRouter()
 
     const { data, isLoading } = usePaymentStatus(orderCode as string)
-
-    const orderData = data?.result
+    const { result } = useOrderDetails(orderCode as string)
 
     if (isLoading) return <SkeletonCard className="mx-auto" />
 
+    const Buttons = () => (
+        <>
+            <Button
+                type="button"
+                variant={'default'}
+                className="gap-2"
+                onClick={() => router.push('/')}
+            >
+                <ArrowLeft
+                    variant="Outline"
+                    size={16}
+                    className="rtl:rotate-180"
+                />{' '}
+                {t('go-home')}
+            </Button>
+
+            <CreateTicket
+                trigger={
+                    <Button
+                        type="button"
+                        variant={'default'}
+                        className="gap-2 bg-primary-100 text-primary-600"
+                    >
+                        <Messages3 variant="Outline" size={16} />{' '}
+                        {t('contact-support')}
+                    </Button>
+                }
+            />
+        </>
+    )
     return (
-        <div className={cn("mx-auto w-full max-w-md rounded-lg p-6 shadow-lg",className)}>
-            <div className="flex justify-center">
-                <div className="rounded-full bg-green-100 p-3">
-                    <svg
-                        className="h-8 w-8 text-green-500"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d="M5 13l4 4L19 7"
-                        />
-                    </svg>
+        <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
+            <div className="grid gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
+                <div className="flex flex-col gap-4 font-medium text-grayscale-700">
+                    <p className="text-4xl font-bold text-grayscale-950">
+                        {t('purchase-thank')}
+                    </p>
+                    <p>
+                        {t('confirmed-thank', {
+                            name: result?.cart?.address?.name,
+                        })}
+                    </p>
+                    <p>
+                        <strong className="text-grayscale-950">
+                            📧 {t('order-updates')}
+                        </strong>{' '}
+                        <br /> {t('order-updates-message')}
+                    </p>
+
+                    <div>
+                        <strong className="text-grayscale-950">
+                            💰 {t('cash-delivery-cod')}
+                        </strong>
+                        <br />
+                        <ul className="list-inside list-disc px-4">
+                            <li>
+                                {t('cash-delivery-price-message', {
+                                    price: `${
+                                        result?.cart?.invoice?.total?.fixed
+                                            ?.currency?.symbol
+                                    } ${
+                                        result?.cart?.invoice?.total?.fixed
+                                            ?.value
+                                    }`,
+                                })}
+                            </li>
+                            <li>{t('cash-delivery-note-1')}</li>
+                            <li>{t('cash-delivery-note-2')}</li>
+                            <li>{t('cash-delivery-note-3')}</li>
+                            <li>{t('cash-delivery-note-4')}</li>
+                        </ul>
+                    </div>
+
+                    <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm font-normal text-yellow-700">
+                        <Danger />
+                        <p>
+                            <strong>{t('important')}</strong>
+                            <br />
+                            {t('cash-delivery-important')}
+                        </p>
+                    </div>
+
+                    <div className="hidden items-center gap-6 lg:flex">
+                        <Buttons />
+                    </div>
+                </div>
+                <OrderSummaryView orderCode={orderCode as string} />
+                <div className="flex items-center justify-center gap-6 lg:hidden">
+                    <Buttons />
                 </div>
             </div>
-
-            <div className="mt-6 space-y-4 text-sm">
-                <div className="flex justify-between">
-                    <span className="font-medium text-grayscale-400">
-                        {t('order-number')}:
-                    </span>
-                    <Link
-                        className="text-blue-500 underline"
-                        // @ts-expect-error
-                        href={`/dashboard/order/1/details/${orderData?.orderCode}`}
-                    >
-                        {orderData?.orderCode}
-                    </Link>
-                </div>
-
-                <div className="flex justify-between">
-                    <span className="font-medium text-grayscale-400">
-                        {t('date')}:
-                    </span>
-                    <span className="font-medium text-grayscale-950">
-                        {orderData?.createdAt &&
-                            format(
-                                new Date(orderData?.createdAt),
-                                'dd  MMM  yyyy'
-                            )}
-                    </span>
-                </div>
-
-                <div className="flex justify-between">
-                    <span className="font-medium text-grayscale-400">
-                        {t('status')}:
-                    </span>
-                    <span className="font-medium text-green-600">
-                        {t('successful')}
-                    </span>
-                </div>
-
-                <div className="flex justify-between">
-                    <span className="font-medium text-grayscale-400">
-                        {t('method')}:
-                    </span>
-                    <span className="font-medium text-black">
-                        {orderData?.cart?.paymentMethod?.name}
-                    </span>
-                </div>
-
-                <div className="flex justify-between">
-                    <span className="font-medium text-grayscale-400">
-                        {t('payment-amount')}:
-                    </span>
-                    <span className="font-medium text-black">{`$${orderData?.cart?.invoice?.total}`}</span>
-                </div>
-            </div>
-
-            <div className="mt-6">
-                <Link
-                    className="text-blue-500 underline"
-                    // @ts-expect-error
-                    href={`/dashboard/order/1/details/${orderData?.orderCode}`}
-                >
-                    <button className="w-full rounded-lg bg-blue-600 py-2 text-white transition hover:bg-blue-700">
-                        {t('order-visit')}
-                    </button>
-                </Link>
-            </div>
-        </div>
+        </ContainerPrimary>
     )
 }

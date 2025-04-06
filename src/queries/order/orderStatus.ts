@@ -1,7 +1,7 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Price, Response } from '../types'
 
 export type OrderStatusResult = {
     createdAt: string
@@ -13,12 +13,12 @@ export type OrderStatusResult = {
             createdAt: string
             updatedAt: string
             deletedAt: string
-            total: string
-            subTotal: string
-            discount: string
+            total: FormattedPrice
+            subTotal: FormattedPrice
+            discount: FormattedPrice
             vatPercent: string
-            vat: string
-            shipmentAndHandling: string
+            vat: FormattedPrice
+            shipmentAndHandling: FormattedPrice
             cartId: string
         }
         paymentMethod: {
@@ -39,7 +39,7 @@ export const getOrderStatusByIdAPI = async (
 
 export const usePaymentStatus = (orderCode: string) => {
     return useQuery({
-        queryKey: [{orderCode}],
+        queryKey: [{ orderCode }],
         queryFn: () => getOrderStatusByIdAPI(orderCode),
     })
 }

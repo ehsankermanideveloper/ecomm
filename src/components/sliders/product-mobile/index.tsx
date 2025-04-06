@@ -32,7 +32,9 @@ export default function SliderProductMobile() {
                             priority={false}
                             width={600}
                             height={600}
-                            className="w-full"
+                            h_={500}
+                            w_={500}
+                            className="h-full w-auto"
                             alt={''}
                         />
                     </SwiperSlide>

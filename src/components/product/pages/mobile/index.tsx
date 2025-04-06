@@ -35,9 +35,9 @@ export default function ProductPageMobile({
 
     return (
         <>
-            <HeaderProductMobile />
+            <HeaderProductMobile className='fixed top-0 left-0 right-0 bg-white z-50 ' />
 
-            <ContainerPrimary className="mt-4">
+            <ContainerPrimary className="mt-20">
                 <SliderProductMobile />
             </ContainerPrimary>
 
@@ -98,15 +98,9 @@ export default function ProductPageMobile({
                 <div className="my-3 flex items-start gap-2 font-bold text-black">
                     <ShieldTick size="1.5rem" />
 
-                    <span>{translateProduct('90-day')}</span>
+                    <span>{translateProduct('authenticity-and-health-guarantee')}</span>
 
-                    <Link
-                        // @ts-expect-error
-                        href={`/terms`}
-                        className="ms-4 font-normal text-primary-600 underline underline-offset-2"
-                    >
-                        {t('details')}
-                    </Link>
+                   
                 </div>
             </ContainerPrimary>
 

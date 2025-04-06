@@ -1,8 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
-import { Response } from '../types'
-import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import { FormType } from '@/components/auth'
 import { toast } from 'react-toastify'
+import { Response } from '../types'
+import { InputType } from '@/components/auth/VerifyEmailOrMobile'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -10,12 +10,18 @@ type Props = {
     emailOrPhoneNumber: string
     captchaCode?: string
     captchaKey?: string
+    otpRequired?:boolean
 }
 
-type Result = { ts: number; message?: string }
+type Result = {
+     ts: number;
+      message?: string 
+      hasPassword?:boolean
+      type:InputType
+    }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
-    const response = await fetch(`${apiUrl}/auth/send-code`, {
+    const response = await fetchWithAuth(`/auth/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -25,22 +31,12 @@ export async function sendOTP(data: Props): Promise<Response<Result>> {
 }
 
 export const useSendOTP = () => {
-    const { param, setParamsFn } = useParams()
-    const type = param(ParamsEnum.type)
+   
     const { data, mutate, error, isPending } = useMutation({
         mutationFn: sendOTP,
-        onSuccess: ({ success, result }) => {
-            if (success) {
-                setParamsFn({
-                    codeTime: result?.ts ?? '',
-                    formType: FormType.getVerificationCode,
-                })
-            } else {
+        onSuccess: ({ success,error, result }) => {
+            if (!success) {                
                 toast.info(result?.message)
-                setParamsFn({
-                    codeTime: result?.ts ?? '',
-                    formType: FormType.getVerificationCode,
-                })
             }
         },
     })

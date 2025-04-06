@@ -37,6 +37,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import BankPaymentModal from '../modal'
 import disableOnWheel from '@/lib/disableOnWheel'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     orderDate: string | undefined
@@ -52,6 +53,7 @@ export default function BankPaymentConfirmation({
     maxHeightForm,
     handleClose,
 }: Props) {
+    const t = useTranslations()
     const queryClient = useQueryClient()
     const [filesID, setFilesID] = useState<FileType[]>([])
     const [errorFile, setErrorFile] = useState<string | undefined>()
@@ -73,29 +75,32 @@ export default function BankPaymentConfirmation({
 
     const FormSchema = z.object({
         date: z.date({
-            required_error: 'Date of payment is required.',
+            required_error: t('date-payment-required'),
         }),
         bank: z.string({
-            required_error: 'Name of bank is required.',
+            required_error: t('name-bank-required'),
         }),
         code: z
             .string({
-                required_error: 'Code of transaction is required.',
+                required_error: t('transaction-code-required'),
             })
             .default(String(orderCode) ?? ''),
         amount: z
             .string({
-                required_error: 'Amount paid is required.',
+                required_error: t('amount-paid-required'),
             })
             .refine(
                 (val) => {
                     const remainingAmount =
                         data?.result?.remaining?.pending?.fixed?.value ?? 0
-                    return Number(val) > 0 && Number(val) <= Number(remainingAmount)
+                    return (
+                        Number(val) > 0 &&
+                        Number(val) <= Number(remainingAmount)
+                    )
                 },
                 () => {
                     return {
-                        message: `Amount paid should be less than or equal to the ${remaining} `,
+                        message: t('amount-paid-remaining', { remaining }),
                     }
                 }
             )
@@ -105,7 +110,7 @@ export default function BankPaymentConfirmation({
                 },
                 () => {
                     return {
-                        message: `Amount paid should be greater than 0`,
+                        message: t('amount-paid-greater'),
                     }
                 }
             )
@@ -137,7 +142,7 @@ export default function BankPaymentConfirmation({
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
         if (!filesID?.[0]?.id) {
-            setErrorFile('Please enter your receipt image.')
+            setErrorFile(t('receipt-image-placeholder'))
             return
         }
 
@@ -196,7 +201,7 @@ export default function BankPaymentConfirmation({
     return (
         <div
             className={cn(
-                'flex w-full flex-col items-start lg:w-[470px]',
+                'flex w-full flex-col items-start overflow-y-auto',
                 className
             )}
         >
@@ -205,21 +210,21 @@ export default function BankPaymentConfirmation({
             </div>
 
             <p className="text-lg font-semibold text-base-black">
-                Bank Payment Confirmation
+                {t('bank-payment-confirmation')}
             </p>
 
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
                     <div
                         className={cn(
-                            'relative w-full overflow-y-auto',
+                            'relative w-full space-y-6 overflow-y-auto',
                             maxHeightForm ? 'py-4' : ''
                         )}
                         style={{ maxHeight: maxHeightForm ?? 'auto' }}
                     >
                         <FormItem className="relative col-span-12 flex flex-col">
                             <FormLabel className="text-grayscale-800">
-                                Payment Transfer Date
+                                {t('payment-transfer-date')}
                             </FormLabel>
                             <FormControl>
                                 <Button
@@ -234,7 +239,7 @@ export default function BankPaymentConfirmation({
                                     {date ? (
                                         format(date, 'PPP')
                                     ) : (
-                                        <span>Pick a date</span>
+                                        <span>{t('pick-date')}</span>
                                     )}
                                     <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
@@ -268,7 +273,7 @@ export default function BankPaymentConfirmation({
                             render={({ field }) => (
                                 <FormItem className="flex flex-col gap-2">
                                     <FormLabel className="text-grayscale-800">
-                                        Bank Name
+                                        {t('bank-name')}
                                     </FormLabel>
                                     <div>
                                         <Select
@@ -276,7 +281,9 @@ export default function BankPaymentConfirmation({
                                             onValueChange={field.onChange}
                                         >
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Bank Name" />
+                                                <SelectValue
+                                                    placeholder={t('bank-name')}
+                                                />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {countryData?.result?.map(
@@ -303,11 +310,13 @@ export default function BankPaymentConfirmation({
                             render={({ field }) => (
                                 <FormItem className="flex flex-col gap-2">
                                     <FormLabel className="text-grayscale-800">
-                                        Transaction Reference No.
+                                        {t('transaction-reference-no')}
                                     </FormLabel>
                                     <div style={{ direction: 'ltr' }}>
                                         <Input
-                                            placeholder="Transaction Reference No."
+                                            placeholder={t(
+                                                'transaction-reference-no'
+                                            )}
                                             className="focus-visible:ring-0"
                                             value={field.value}
                                             onChange={field.onChange}
@@ -324,11 +333,13 @@ export default function BankPaymentConfirmation({
                             render={({ field }) => (
                                 <FormItem className="flex flex-col gap-2">
                                     <FormLabel className="text-grayscale-800">
-                                        Amount Paid
+                                        {t('amount-paid')}
                                     </FormLabel>
                                     <div>
                                         <Input
-                                            placeholder="Please Enter Amount Paid"
+                                            placeholder={t(
+                                                'amount-paid-placeholder'
+                                            )}
                                             className="focus-visible:ring-0"
                                             value={field.value}
                                             onChange={field.onChange}
@@ -347,11 +358,11 @@ export default function BankPaymentConfirmation({
                             render={({ field }) => (
                                 <FormItem className="flex flex-col gap-2">
                                     <FormLabel className="text-grayscale-800">
-                                        Notes
+                                        {t('note')}
                                     </FormLabel>
                                     <div>
                                         <Input
-                                            placeholder="Notes"
+                                            placeholder={t('note')}
                                             className="focus-visible:ring-0"
                                             value={field.value}
                                             onChange={field.onChange}
@@ -365,7 +376,7 @@ export default function BankPaymentConfirmation({
 
                         <div>
                             <UploadImage
-                                label="Upload Receipt"
+                                label={t('upload-receipt')}
                                 filesID={setFilesID}
                             />
                             {errorFile && (
@@ -385,7 +396,7 @@ export default function BankPaymentConfirmation({
                             {isPending ? (
                                 <div className="aspect-square w-5 animate-spin rounded-full border-b-2 border-t-2 border-white" />
                             ) : (
-                                'Submit'
+                                t('submit')
                             )}
                         </Button>
                     </div>

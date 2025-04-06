@@ -2,18 +2,20 @@
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
-import { selectCart } from '@/redux/cart/cartSlice'
+import { CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
-import { useSelector } from 'react-redux'
+import DiscountCart from '../address/components/DiscountCart'
 
 interface OrderSummaryProps {
     className?: string
-    url: string
+    url?: string
     submit?: boolean
     disabledButton?: boolean
+    onClickHandle?: () => void
+    cart?: CartData
+    isLoading?: boolean // پراپس جدید برای لودینگ
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -21,12 +23,12 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     url,
     submit = false,
     disabledButton = false,
+    onClickHandle,
+    cart,
+    isLoading = false, // مقدار پیش‌فرض false
 }) => {
-    const router = useRouter()
     const t = useTranslations()
     const translateCheckout = useTranslations()
-    const cartData = useSelector(selectCart)
-    const cart = cartData?.cart
 
     const discount = cart?.summary?.discount
     const shipmentAndHandling = cart?.summary?.shipmentAndHandling
@@ -42,9 +44,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         name: string
         value: string | number | ReactNode
     }) => (
-        <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]">
+        <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-grayscale-700">
             {name}
-            <span className="font-medium text-[#000]">{value}</span>
+            <span className="font-semibold text-grayscale-950">{value}</span>
         </span>
     )
     const Total = ({
@@ -56,21 +58,17 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     }) => (
         <span
             className={cn(
-                'mt-10 flex w-full flex-row items-center justify-between text-lg font-normal text-[#A5A5A5]',
+                'mt-10 flex w-full flex-row items-center justify-between text-lg font-normal text-success-600',
                 className
             )}
         >
             {t('total')}
-            <span className="text-xl font-bold text-[#000]">{value}</span>
+            <span className="text-xl font-semibold text-success-600">
+                {value}
+            </span>
         </span>
     )
 
-    const handleBtn = () => {
-        if (!submit) {
-            // @ts-expect-error
-            router?.push(url)
-        }
-    }
     const commonButtonClasses =
         'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg'
 
@@ -78,30 +76,58 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <Button
             type="submit"
             name="checkout"
-            disabled={disabledButton || cart?.cartItems?.length === 0}
+            disabled={disabledButton || isLoading}
             className={cn(commonButtonClasses, className)}
-            onClick={handleBtn}
+            onClick={onClickHandle}
         >
-            {translateCheckout.rich('continue-checkout', {
-                span: (chunks) => (
-                    <span className="mx-1 hidden lg:inline">{chunks}</span>
-                ),
-            })}
-            {/* <span className="mx-1 hidden lg:inline">Continue to </span>
-            Checkout */}
+            {isLoading ? (
+                <span className="flex items-center justify-center gap-1.5">
+                    <svg
+                        className="ms-2 h-5 w-5 animate-spin text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <circle
+                            className="opacity-25"
+                            cx="12"
+                            cy="12"
+                            r="10"
+                            stroke="currentColor"
+                            strokeWidth="4"
+                        />
+                        <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8v8h-8z"
+                        />
+                    </svg>
+                    {t('loading')}
+                </span>
+            ) : (
+                translateCheckout.rich('continue-checkout', {
+                    span: (chunks) => (
+                        <span className="mx-1 hidden lg:inline">{chunks}</span>
+                    ),
+                })
+            )}
         </Button>
     )
+
     return (
         <>
             <div
                 className={cn(
-                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 shadow-sm lg:max-w-[26.875rem] lg:rounded-3xl lg:bg-white',
+                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
                     className
                 )}
             >
-                <span className="text-2xl font-bold text-[#212121]">
+                <span className="text-xl font-bold text-grayscale-950">
                     {t('order-summary')}
                 </span>
+
+                <DiscountCart />
+
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
                         name={t('subtotal')}
@@ -122,8 +148,18 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                         }
                     />
                     <Field
-                        name={!!vatPercent?.fixed?.value?`${t('vat')}(${vatPercent?.fixed?.value}%)`:`${t('vat')}`}
-                        value={!!vatPercent?.fixed?.value?<ShowPrice data-testid="vat" price={vat} />:t('free')}
+                        name={
+                            !!vatPercent?.fixed?.value
+                                ? `${t('vat')}(${vatPercent?.fixed?.value}%)`
+                                : `${t('vat')}`
+                        }
+                        value={
+                            !!vatPercent?.fixed?.value ? (
+                                <ShowPrice data-testid="vat" price={vat} />
+                            ) : (
+                                t('free')
+                            )
+                        }
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
@@ -147,7 +183,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className="m-0 flex-col items-start justify-start"
                     value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}
                 />
-                <ActionButton className="" />
+                <ActionButton />
             </div>
         </>
     )

@@ -1,86 +1,364 @@
 'use client'
-import PageTitle from '@/components/checkout/pageTitle'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import useDir from '@/hooks/useDir'
+
+import Image from '@/components/image'
+import Modal2 from '@/components/modals/modal2'
+import OptionButton from '@/components/optionButton'
+import { Button } from '@/components/ui/button'
+import marker from '@/icons/marker.svg'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useEffect, useState, type FC } from 'react'
+import {
+    CallCalling,
+    Edit2,
+    Location,
+    LocationAdd,
+    Map,
+    Trash,
+    User,
+} from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { FC, useCallback, useState, useEffect } from 'react'
+import { toast } from 'react-toastify'
+import AddNewAddressModal from '../AddNewAddressModal'
+import { useRouter } from '@/navigation'
+
+const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 interface ChooseAnAddressProps {
-    onSelectAddress?: (addressId: string) => void
+    onChangeAddress?: (addressId: string) => void
+    addressId?: string
     addresses?: AddressType[]
     handleClose?: () => void
 }
 
-const ChooseAnAddress: FC<ChooseAnAddressProps> = ({ handleClose }) => {
-    const dir = useDir()
-    const { partialAddInfo } = useCartActions()
-    const { addresses: addressList } = useAddresses()
-    const [selected, setSelected] = useState<string>()
-    const addresses = addressList?.result ?? []
+const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
+    handleClose,
+    onChangeAddress,
+    addressId,
+    addresses,
+}) => {
+    const router = useRouter()
+    const t = useTranslations()
+    const { isDesktop } = useResponsive()
+    const [activeType, setActionType] = useState<
+        'edit' | 'delete' | undefined
+    >()
+    const [selectedAddress, setSelectedAddress] = useState<
+        AddressType | undefined
+    >()
 
-    const handleSelectAddress = async (addressId: string) => {
-        setSelected(addressId)
-        await partialAddInfo({ addressId })
-        handleClose?.()
-    }
+    const { deleteAddress, refetch: refetchAddress } = useAddresses()
+    const { partialAddInfo, refetch: refetchCart } = useCartActions()
 
-    return (
-        <div className="p-6">
-            <RadioGroup
-                value={selected}
-                className="flex flex-col justify-start gap-3"
-                onValueChange={(e) => handleSelectAddress(e)}
-                dir={dir}
-            >
-                {addresses &&
-                    addresses?.map((address) => (
-                        <div
-                            onClick={() => handleSelectAddress(address?.id)}
-                            key={address?.id}
-                            className={cn(
-                                'flex flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
-                                selected === address?.id &&
-                                    'border-[0.125rem] border-[#2a4ba3] text-[#2A4BA3]'
-                            )}
-                        >
-                            <RadioGroupItem
-                                value={address?.id}
-                                id={address?.id}
-                            />
-                            <div className="flex flex-col justify-start gap-1">
-                                <span
-                                    className={cn(
-                                        'flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]',
-                                        selected === address?.id &&
-                                            'text-[#2B59C3]'
-                                    )}
-                                >
-                                    {` ${address?.postalAddress} ,
-                                    ${address?.additionalForAddress}`}
-                                </span>
-                                <span
-                                    className={cn(
-                                        'text-sm font-normal text-[#4B737E]',
-                                        selected === address.id &&
-                                            'text-[#2B59C3]'
-                                    )}
-                                >
-                                    {address?.name}
-                                </span>
-                                {/* <span
-                                    className={cn(
-                                        'text-sm font-semibold text-[#2B59C3]'
-                                    )}
-                                >
-                                    Edit Address
-                                </span> */}
-                            </div>
-                        </div>
-                    ))}
-            </RadioGroup>
+    useEffect(() => {
+        if (!addressId && addresses && addresses.length > 0) {
+            const defaultAddress =
+                addresses.find((addr) => addr.isDefault) || addresses[0]
+            const defaultAddressId = defaultAddress.id
+            onChangeAddress?.(defaultAddressId)
+            partialAddInfo({ addressId: defaultAddressId })
+        }
+    }, [
+        addressId,
+        addresses,
+        onChangeAddress,
+        partialAddInfo,
+        refetchAddress,
+        refetchCart,
+    ])
+
+    const handleSelectAddress = useCallback(
+        async (id: string) => {
+            if (id) {
+                onChangeAddress?.(id)
+                partialAddInfo({ addressId: id }).finally(() => {
+                    handleClose?.()
+                })
+            }
+        },
+        [onChangeAddress, partialAddInfo, handleClose]
+    )
+
+    const handleDelete = useCallback(() => {
+        if (addressId)
+            deleteAddress.mutateAsync(addressId).then(async (res) => {
+                if (res?.success) {
+                    await refetchAddress()
+                    toast.success(res?.snackbar?.message)
+                    setActionType(undefined)
+                } else {
+                    toast.error(res?.snackbar?.message)
+                    setActionType(undefined)
+                }
+            })
+    }, [addressId])
+
+    const sortedAddresses = addresses
+        ? [...addresses].sort((a, b) => {
+              if (a.id === addressId) return -1
+              if (b.id === addressId) return 1
+              return 0
+          })
+        : []
+
+    const UpdateModalHeader = () => (
+        <div className="relative flex flex-col px-4 py-3">
+            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                    <LocationAdd size={20} />
+                </div>
+            </div>
+            <div>
+                <p className="text-lg font-semibold">{t('address-update')}</p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    {t('address-add-new-here')}
+                </p>
+            </div>
         </div>
     )
+
+    const DeleteModalContent = () => (
+        <div className="relative w-full p-6">
+            <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                    <Trash className="h-5 w-5 text-error-600" />
+                </div>
+            </div>
+            <div className="flex flex-col gap-4 pt-10">
+                <p className="text-lg font-semibold text-grayscale-950">
+                    {t('address-delete')}
+                </p>
+                <p className="text-sm text-grayscale-700">
+                    {t('address-delete-massage')}
+                </p>
+                <div className="flex justify-end gap-2">
+                    <Button
+                        variant="outline"
+                        onClick={() => setActionType(undefined)}
+                    >
+                        {t('cancel')}
+                    </Button>
+                    <Button variant="destructive" onClick={handleDelete}>
+                        {deleteAddress.isPending
+                            ? t('deleting')
+                            : t('address-delete')}
+                    </Button>
+                </div>
+            </div>
+        </div>
+    )
+
+    const getMapUrl = useCallback(
+        (latitude?: number, longitude?: number) =>
+            `https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${latitude},${longitude}`,
+        [googleApiKey]
+    )
+
+    const EditAddressModal = () => (
+        <div className="h-full overflow-y-auto">
+            <UpdateModalHeader />
+            <AddNewAddressModal
+                address={selectedAddress}
+                onClose={async () => {
+                    setActionType(undefined)
+                    await refetchCart()
+                }}
+                className="px-4"
+            />
+        </div>
+    )
+
+    return (
+        <>
+            <Modal2
+                trigger=""
+                modalName=""
+                open={!!activeType}
+                onClose={() => {
+                    setActionType(undefined)
+                    refetchCart()
+                }}
+                component={
+                    <>
+                        {activeType === 'edit' && <EditAddressModal />}
+                        {activeType === 'delete' && <DeleteModalContent />}
+                    </>
+                }
+                className={cn(
+                    'px-0',
+                    activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
+                    activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
+                )}
+            />
+
+            <div className="flex flex-col gap-3">
+                {sortedAddresses.map((address) => {
+                    const {
+                        id,
+                        postalAddress,
+                        name,
+                        location,
+                        phone,
+                        city,
+                        country,
+                        postalCode,
+                        additionalForAddress,
+                        isDefault,
+                        deliveryDescription,
+                        label,
+                    } = address
+
+                    return (
+                        <label
+                            htmlFor={id}
+                            key={id}
+                            className="flex cursor-pointer flex-row items-start gap-3"
+                        >
+                            {isDesktop && (
+                                <input
+                                    type="radio"
+                                    value={id}
+                                    id={id}
+                                    checked={addressId === id}
+                                    className="mt-5"
+                                    name="address"
+                                    onChange={(e) =>
+                                        handleSelectAddress(e.target.value)
+                                    }
+                                />
+                            )}
+                            <div className="flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all hover:border-primary-300">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-2 truncate">
+                                        {!isDesktop && (
+                                            <input
+                                                type="radio"
+                                                value={id}
+                                                id={id}
+                                                checked={addressId === id}
+                                                name="address"
+                                                onChange={(e) =>
+                                                    handleSelectAddress(
+                                                        e.target.value
+                                                    )
+                                                }
+                                            />
+                                        )}
+                                        <p className="font-semibold text-grayscale-950">
+                                            {label}
+                                        </p>
+                                        {isDefault && (
+                                            <span className="rounded-full bg-success-50 px-2 py-0.5 text-xs font-medium text-success-700">
+                                                {t('default')}
+                                            </span>
+                                        )}
+                                    </div>
+                                    {addressId === id && (
+                                        <OptionButton
+                                            options={[
+                                                {
+                                                    title: (
+                                                        <div className="flex items-center gap-1">
+                                                            <Edit2 size={18} />
+                                                            {t('Edit-Address')}
+                                                        </div>
+                                                    ),
+                                                    action: () => {
+                                                        setActionType('edit')
+                                                        setSelectedAddress(
+                                                            address
+                                                        )
+                                                    },
+                                                },
+                                                {
+                                                    title: (
+                                                        <div className="flex items-center gap-1 text-error-600">
+                                                            <Trash size={18} />
+                                                            {t(
+                                                                'address-delete'
+                                                            )}
+                                                        </div>
+                                                    ),
+                                                    action: () =>
+                                                        setActionType('delete'),
+                                                },
+                                            ]}
+                                        />
+                                    )}
+                                </div>
+
+                                <div className="flex items-start gap-4">
+                                    <Image
+                                        src={getMapUrl(
+                                            location?.latitude,
+                                            location?.longitude
+                                        )}
+                                        alt={`${label} map`}
+                                        width={addressId === id ? 128 : 80}
+                                        height={addressId === id ? 128 : 80}
+                                        className="hidden aspect-square rounded-lg object-cover lg:block"
+                                    />
+
+                                    <div className="flex flex-1 flex-col gap-2">
+                                        <p className="font-medium text-grayscale-950">
+                                            {additionalForAddress}
+                                        </p>
+                                        <div className="flex items-center gap-1 text-sm text-grayscale-700">
+                                            <Location
+                                                size={16}
+                                                variant="Outline"
+                                            />
+                                            <span>{`${city?.name}, ${country?.name} ${postalCode}`}</span>
+                                        </div>
+                                        {addressId === id && (
+                                            <>
+                                                <div className="flex items-center gap-1 text-sm text-grayscale-700">
+                                                    <User
+                                                        size={16}
+                                                        variant="Outline"
+                                                    />
+                                                    <span>{name}</span>
+                                                </div>
+                                                <div className="flex items-center gap-1 text-sm text-grayscale-700">
+                                                    <CallCalling
+                                                        size={16}
+                                                        variant="Outline"
+                                                    />
+                                                    <span>{phone}</span>
+                                                </div>
+                                            </>
+                                        )}
+                                        <a
+                                            href={`https://maps.google.com/?q=${location?.latitude},${location?.longitude}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-1 text-sm font-medium text-primary-600 hover:underline"
+                                        >
+                                            <Map size={16} />
+                                            <span>{postalAddress}</span>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                {addressId === id && deliveryDescription && (
+                                    <div className="space-y-2 border-t pt-4 text-sm">
+                                        <p className="font-medium text-grayscale-950">
+                                            {t('delivery-instructions-title')}
+                                        </p>
+                                        <p className="text-grayscale-700">
+                                            {deliveryDescription}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        </label>
+                    )
+                })}
+            </div>
+        </>
+    )
 }
+
 export default ChooseAnAddress

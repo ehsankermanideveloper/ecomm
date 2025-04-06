@@ -82,9 +82,9 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
         setValue('additionalForAddress', address?.additionalForAddress ?? '')
     }, [address, location])
 
-    const onSubmit: SubmitHandler<NewAddress> = (data) => {
+    const onSubmit: SubmitHandler<NewAddress> = async (data) => {
         if (address?.id && addToCart)
-            updateAddress.mutate(
+            updateAddress.mutateAsync(
                 {
                     data: {
                         ...data,
@@ -102,7 +102,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 }
             )
         else if (!address?.id && addToCart) {
-            partialAddInfo({
+            await partialAddInfo({
                 address: {
                     ...data,
                     location: {

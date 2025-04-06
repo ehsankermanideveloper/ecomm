@@ -8,7 +8,6 @@ import {
 } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -54,7 +53,7 @@ const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
     return response.json()
 }
 
-const deleteFromCartAPI = async (itemId: string): Promise<any> => {
+const deleteFromCartAPI = async (itemId: string): Promise<Response<null>> => {
     const response = await fetchWithAuth(`/carts/item/${itemId}`, {
         method: 'DELETE',
     })
@@ -123,7 +122,7 @@ export const getCartAPI = async (): Promise<GetResponseCart> => {
 export type GetDeliveryDate = {
     success: boolean
     result: {
-        available:boolean
+        available: boolean
         timeStart: number
         timeEnd: number
         date: string
@@ -131,6 +130,70 @@ export type GetDeliveryDate = {
         dayOfWeek: string
     }[]
 }
+
+export type DiscountCartResult = {
+    status?: number
+    userId?: string
+    countryId?: string
+    invoiceId?: string
+    discountCodeId?: string
+    shipmentMethodId?: string
+    address?: {
+        userId: string
+        countryId: string
+        stateId: string
+        cityId: string
+        postalAddress: string
+        additionalForAddress: string
+        postalCode: string
+        location: {}
+        name: string
+        label: string
+        deliveryDescription: string
+        isDefault: boolean
+        phone: string
+        type: string
+        isActive: boolean
+    }
+    paymentMethodId?: string
+    paymentMethodType?: string
+    scheduleDate?: string
+    addressId?: string
+    summary?: {
+        subTotal: {}
+        discount: {}
+        vat: {}
+        vatPercent: {}
+        shipmentAndHandling: {}
+        total: {}
+    }
+    availableShipmentMethods?: {
+        title: string
+        description: string
+        duration: {
+            days: number
+            hours: number
+        }
+        cost: number
+        active: boolean
+        APIKey: string
+        APIKeyName: string
+        sendBoxRoute: string
+        syncBoxRoute: string
+        DeliveryBaseUrl: string
+        secretKey: string
+        baseUrl: string
+        successRoute: string
+        failRoute: string
+    }[]
+    availablePaymentMethods: {
+        name: string
+        description: string
+        active: boolean
+        handlerName: string
+    }[]
+}
+
 export const getDeliveryDateAPI = async (
     shipmentMethodId: string
 ): Promise<GetDeliveryDate> => {
@@ -143,7 +206,9 @@ export const getDeliveryDateAPI = async (
     return response.json()
 }
 
-const partialAddInfoAPI = async (data: PartialDataType) => {
+const partialAddInfoAPI = async (
+    data: PartialDataType
+): Promise<Response<null>> => {
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/info/${cartId}`, {
         method: 'POST',
@@ -151,6 +216,29 @@ const partialAddInfoAPI = async (data: PartialDataType) => {
         body: JSON.stringify(data),
     })
     return await response.json()
+}
+
+const addDiscountCartApi = async ({
+    code,
+}: {
+    code: string
+}): Promise<Response<DiscountCartResult>> => {
+    const cartId = await getCartId()
+    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+    }).then((r) => r.json())
+}
+
+const deleteDiscountCartApi = async (): Promise<
+    Response<DiscountCartResult>
+> => {
+    const cartId = await getCartId()
+    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+    }).then((r) => r.json())
 }
 
 export enum TypeOfPlaceOrder {
@@ -189,7 +277,9 @@ type PlaceOrderResponseOffline = {
     success: boolean
     orderId: string
     data: {
-        message: string
+        message?: string
+        clientSecret?: string
+        orderId?: string
     }
     type: TypeOfPlaceOrder.ON_DELIVERY | TypeOfPlaceOrder.BANK_TRANSFER
     orderCode: string
@@ -248,7 +338,7 @@ export const useCartActions = () => {
         },
     })
 
-    const { mutate: deleteItemFromCart } = useMutation({
+    const deleteItemFromCart = useMutation({
         mutationFn: deleteFromCartAPI,
         onMutate: () => {
             setLoading(true)
@@ -267,7 +357,7 @@ export const useCartActions = () => {
             await getData()
             if (!res?.success) toast.error(res.snackbar?.message)
         },
-        onError: async (error:Response<any>) => {
+        onError: async (error: Response<any>) => {
             await getData()
             toast.error(error?.snackbar?.message)
         },
@@ -289,30 +379,36 @@ export const useCartActions = () => {
         onMutate: () => {
             // setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (res) => {
+            await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
     })
-    const { mutate: partialAddInfo } = useMutation({
-        mutationFn: async (data: PartialDataType) =>
-            await partialAddInfoAPI(data),
-        onMutate: () => {
-            setLoading(true)
-        },
-        onSuccess: async () => await getData(),
-        onError: (error: any) => {
-            console.log(error.message)
-        },
-    })
+    const { mutateAsync: partialAddInfo, isPending: partialAddInfoPending } =
+        useMutation({
+            mutationFn: async (data: PartialDataType) =>
+                await partialAddInfoAPI(data),
+            // onMutate: () => {
+            //     // setLoading(true)
+            // },
+            onSuccess: async (res) => {
+                await getData()
+            },
+            onError: (error: any) => {
+                console.log(error.message)
+            },
+        })
 
-    const { mutate: getDeliveryDates, data: deliveryDates } = useMutation({
-        mutationFn: async (shipmentMethodId: string) =>
-            await getDeliveryDateAPI(shipmentMethodId),
+    const { mutateAsync: getDeliveryDates, data: deliveryDates } = useMutation({
+        mutationFn: getDeliveryDateAPI,
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (res) => {
+            await getData()
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -332,6 +428,13 @@ export const useCartActions = () => {
         },
     })
 
+    const { mutateAsync: addDiscountCart } = useMutation({
+        mutationFn: addDiscountCartApi,
+    })
+    const { mutateAsync: deleteDiscountCart } = useMutation({
+        mutationFn: deleteDiscountCartApi,
+    })
+
     return {
         getData,
         addToCart,
@@ -347,5 +450,9 @@ export const useCartActions = () => {
         getDeliveryDates,
         placeOrder,
         placeOrderData,
+        refetch,
+        addDiscountCart,
+        deleteDiscountCart,
+        partialAddInfoPending,
     }
 }

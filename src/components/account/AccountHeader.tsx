@@ -11,18 +11,21 @@ import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
+import { useParams as nextUseParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { AuthModal } from '../auth/AuthModal'
 import CustomModal from '../modals/CustomModal'
 import PopoverCustom from '../popover'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
+import useParams from '../auth/hooks/useParams'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
-    const { locale } = useParams()
+    const { locale } = nextUseParams()
+    const { clearParams } = useParams()
     const router = useRouter()
 
     const { userData, user } = useUserData()
@@ -45,7 +48,6 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             router.push('/')
         })
     }
-
     return userData ? (
         <PopoverCustom>
             <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
@@ -183,7 +185,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             }
             component={() => <AuthModal />}
             modalName=""
-            className="h-[80vh] max-w-md p-0"
+             className="h-full w-full p-0 lg:h-fit lg:w-fit"
+            onClose={clearParams}
         />
     )
 }

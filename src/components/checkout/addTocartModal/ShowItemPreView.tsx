@@ -24,7 +24,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     const { cart, deleteItemFromCart } = useActions()
 
     const handleDeleteItem = (itemId: string) => {
-        deleteItemFromCart(itemId)
+        deleteItemFromCart?.mutateAsync(itemId)
     }
 
     const renderProductItem = (product: CartItem) => (

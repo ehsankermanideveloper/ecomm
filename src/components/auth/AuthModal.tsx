@@ -1,7 +1,5 @@
 'use client'
 
-import useQueryParams from '@/hooks/useQueryParams'
-import { useEffect, useState } from 'react'
 import CaptchaCode from './CaptchaCode'
 import ChangePasswordForm from './ChangePasswordForm'
 import EnterPasswordForm from './EnterPasswordForm'
@@ -9,11 +7,18 @@ import ForgetPasswordGetUserNameForm from './ForgetPasswordGetUserNameForm'
 import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
-import { Link } from '@/navigation'
-import { useTranslations } from 'next-intl'
-import LogoWithText from '../logo/logoWithText'
-import Welcome from '../welcome'
+import { cn } from '@/lib/utils'
+import CreatePasswordForm from '../dashboard/CustomerProfile/component/CreatePasswordForm'
+import AddEmailAddress from './AddEmailAddress'
+import AddPhoneNumber from './AddPhoneNumber'
+import AuthMainLayout from './components/AuthMainLayout'
+import Congratulations from './Congratulations'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import SignUp from './SignUp'
+import SignupWithEmailField from './SignupWithEmailField'
+import SignupWithPhoneField from './SignupWithPhoneField'
+import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
+import VerifyCodeForgotPassword from './VerifyCodeForgotPassword'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -23,20 +28,26 @@ export enum FormType {
     changePassword = 'changePassword',
     captchaCode = 'captchaCode',
     welcome = 'welcome',
+    signup = 'signup',
+    signupWithEmailField = 'signupWithEmailField',
+    signupWithMobileField = 'signupWithMobileField',
+    setPassword = 'setPassword',
+    AddEmailAddress = 'AddEmailAddress',
+    AddPhoneNumber = 'AddPhoneNumber',
+    verifyEmail = 'verifyEmail',
+    verifyMobile = 'verifyMobile',
+    verifyUserForChangePassword = 'verifyUserForChangePassword',
 }
 
-export function AuthModal() {
-    const { param } = useParams()
-    const translateAuth = useTranslations()
-    const [welcome, setWelcome] = useState(false)
-
+export function AuthModal({
+    className,
+    onClose = () => {},
+}: {
+    className?: string
+    onClose?: () => void
+}) {
+    const { param, clearParams } = useParams()
     const formType = param(ParamsEnum.formType)
-
-    useEffect(() => {
-        if (formType === FormType.welcome) {
-            setWelcome(true)
-        }
-    }, [formType])
 
     const ShowForm = () => {
         switch (formType as FormType) {
@@ -50,41 +61,34 @@ export function AuthModal() {
                 return <ChangePasswordForm />
             case FormType.captchaCode:
                 return <CaptchaCode />
+            case FormType.AddEmailAddress:
+                return <AddEmailAddress onClose={onClose} />
+            case FormType.AddPhoneNumber:
+                return <AddPhoneNumber onClose={onClose} />
+            case FormType.setPassword:
+                return <CreatePasswordForm handleClose={onClose} />
+            case FormType.signup:
+                return <SignUp />
+            case FormType.signupWithEmailField:
+                return <SignupWithEmailField />
+            case FormType.signupWithMobileField:
+                return <SignupWithPhoneField />
+            case FormType.welcome:
+                return <Congratulations />
+            case FormType.verifyMobile:
+                return <VerifyEmailOrMobile inputType={InputType.VerifyPhone} />
+            case FormType.verifyEmail:
+                return <VerifyEmailOrMobile inputType={InputType.VerifyEmail} />
+            case FormType.verifyUserForChangePassword:
+                return <VerifyCodeForgotPassword />
             default:
                 return <GetNumberOrEmailForm />
         }
     }
 
-    if (welcome) {
-        return <Welcome />
-    }
-
     return (
-        <div className="flex h-full w-full flex-col justify-between bg-white p-5">
-            <div className="">
-                <LogoWithText className='w-32 ' />
-            </div>
-
-            <div className="h-fit">
-                <ShowForm />
-            </div>
-
-            <div className="flex flex-col items-center">
-                <p className="text-sm font-normal text-[#4b737e]">
-                    {translateAuth('terms-1')}
-                </p>
-                <Link
-                    // @ts-expect-error
-                    href={'/terms'}
-                    className="flex gap-1 text-grayscale-950"
-                >
-                    <div
-                        dangerouslySetInnerHTML={{
-                            __html: translateAuth.raw('terms-2'),
-                        }}
-                    />
-                </Link>
-            </div>
-        </div>
+        <AuthMainLayout className={cn('', className)}>
+            <ShowForm />
+        </AuthMainLayout>
     )
 }

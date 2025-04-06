@@ -1,5 +1,7 @@
+'use client'
 import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 type Props = {
@@ -13,6 +15,7 @@ export default function BankPaymentModal({
     referenceCode,
     amount,
 }: Props) {
+    const t = useTranslations()
     return (
         <div className="">
             <div className="flex justify-center">
@@ -27,29 +30,32 @@ export default function BankPaymentModal({
 
             <div className="mt-5 border-b border-grayscale-100 pb-5 text-center">
                 <p className="text-2xl font-bold text-base-black">
-                    Successful Upload of Receipt
+                    {t('upload-successfull-receipt')}
                 </p>
                 <p className="mt-2 text-sm text-grayscale-800">
-                    Your bank transfer receipt has been successfully uploaded.
-                    We will review and update your payment status soon.
+                    {t('upload-successfull-receipt-message')}
                 </p>
             </div>
 
             <ul>
                 <li className="flex justify-between border-b border-gray-100 py-5 text-sm text-base-black">
                     <span className="text-grayscale-700">
-                        Transaction Reference No:
+                        {t('transaction-reference-no')}
                     </span>
                     <span>{referenceCode}</span>
                 </li>
 
                 <li className="flex justify-between border-b border-gray-100 py-5 text-sm text-base-black">
-                    <span className="text-grayscale-700">Date Uploaded:</span>
+                    <span className="text-grayscale-700">
+                        {t('date-uploaded')}:
+                    </span>
                     <span>{format(new Date(), 'dd/MMM/yyyy - hh:mm aa')}</span>
                 </li>
 
                 <li className="flex justify-between border-b border-gray-100 py-5 text-sm text-base-black">
-                    <span className="text-grayscale-700">Amount Paid:</span>
+                    <span className="text-grayscale-700">
+                        {t('amount-paid')}:
+                    </span>
                     <span>{amount}</span>
                 </li>
             </ul>
@@ -60,7 +66,7 @@ export default function BankPaymentModal({
                     className="flex items-center justify-center rounded-xl border border-grayscale-300 py-2 text-sm text-base-black"
                     onClick={() => handleClose?.()}
                 >
-                    close
+                    {t('close')}
                 </button>
 
                 <button
@@ -70,7 +76,7 @@ export default function BankPaymentModal({
                         window.location.reload()
                     }}
                 >
-                    Add New Receipt
+                    {t('add-new-receipt')}
                 </button>
             </div>
         </div>

@@ -44,7 +44,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
     }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
-        deleteItemFromCart(itemId)
+        deleteItemFromCart?.mutateAsync(itemId)
     }
 
     return (
@@ -139,7 +139,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 </span> */}
                                                     </div>
                                                     <div>
-                                                        {product.productInstance.fieldsValue.map(
+                                                        {product?.productInstance?.fieldsValue?.map(
                                                             (item) => (
                                                                 <div
                                                                     key={
@@ -212,7 +212,12 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                     </span>
                                 </div>
                                 {cart?.cartItems?.length > 0 ? (
-                                    <Link href={'/cart'}>
+                                    <Link
+                                        href={{
+                                            pathname: '/cart',
+                                            query: { step: 'cart' },
+                                        }}
+                                    >
                                         <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">
                                             {t('checkout')}
                                         </Button>

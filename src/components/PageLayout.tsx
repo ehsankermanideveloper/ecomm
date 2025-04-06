@@ -1,12 +1,15 @@
+'use client'
 import { ReactNode } from 'react'
-import { Link } from '@/navigation'
+import useLocale from '@/hooks/useLocale'
+import Link from 'next/link'
 
 type Props = {
     children?: ReactNode
     title: ReactNode
+    locale?: string
 }
 
-export default function PageLayout({ children, title }: Props) {
+export default function PageLayout({ children, title, locale }: Props) {
     return (
         <div className="relative flex grow flex-col bg-slate-850 py-36">
             <div className="absolute inset-0 overflow-hidden">
@@ -19,7 +22,7 @@ export default function PageLayout({ children, title }: Props) {
                 <div className="mt-6 text-gray-400 md:text-lg">{children}</div>
                 <div className="mt-auto grid grid-cols-1 gap-4 pt-20 md:grid-cols-2 lg:gap-12">
                     <Link
-                        href={'/'}
+                        href={`/${locale}/`}
                         className="text-white underline underline-offset-4"
                     >
                         Back to home page

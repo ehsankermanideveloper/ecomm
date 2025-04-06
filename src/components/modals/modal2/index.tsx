@@ -14,6 +14,7 @@ import {
     DrawerTitle,
     DrawerTrigger,
 } from '@/components/ui/drawer'
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import * as React from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
@@ -29,7 +30,7 @@ type Props = {
     open?: boolean
     onClose?: () => void
     trigger: React.ReactNode
-    modalName: React.ReactNode
+    modalName?: React.ReactNode
     className?: string
     closeBack?: boolean
     component:
@@ -38,6 +39,7 @@ type Props = {
     componentProps?: any
     isAuth?: boolean
     closeTime?: number
+    isDialog?: boolean
 }
 
 export default function Modal2({
@@ -50,11 +52,12 @@ export default function Modal2({
     componentProps,
     isAuth,
     closeTime,
+    isDialog,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
     const dir = useDir()
-    const [open, setOpen] = React.useState(false)
+    const [open, setOpen] = React.useState<boolean>(false)
     const authData = useAppSelector(selectAuth)
     const user = authData?.user
     const { isDesktop } = useResponsive()
@@ -65,7 +68,7 @@ export default function Modal2({
     }
 
     React.useEffect(() => {
-        if (openComponent) setOpen(openComponent)
+        setOpen(openComponent ?? false)
     }, [openComponent])
 
     const ComponentWithClose =
@@ -74,13 +77,16 @@ export default function Modal2({
     const handleDialog = (e: boolean) => {
         setOpen(e)
 
-        if (e === false) handleClose()
-
-        if (!!open) router.push(pathname)
+        if (!e) {
+            handleClose()
+            if (pathname.includes('product')) {
+                router.push((pathname + window.location.search) as any)
+            }
+        }
     }
 
     React.useEffect(() => {
-        if (closeTime && open) {
+        if (typeof closeTime === 'number' && open) {
             const timeoutId = setTimeout(() => {
                 setOpen(false)
             }, closeTime)
@@ -89,69 +95,77 @@ export default function Modal2({
         }
     }, [closeTime, open])
 
-    if (isDesktop) {
-        return (
-            <Dialog open={open} onOpenChange={handleDialog}>
-                <DialogTrigger asChild dir={dir}>
-                    {trigger}
-                </DialogTrigger>
-                <DialogContent
-                    dir={dir}
-                    className={cn(
-                        'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
-                        className
-                    )}
-                >
-                    <DialogHeader dir={dir}>
+    return isDesktop || isDialog ? (
+        <Dialog open={open} onOpenChange={handleDialog}>
+            <DialogTrigger asChild dir={dir}>
+                {trigger}
+            </DialogTrigger>
+            <DialogContent
+                dir={dir}
+                className={cn(
+                    'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    className
+                )}
+            >
+                <DialogHeader dir={dir}>
+                    {modalName ? (
                         <DialogTitle
                             className="text-start text-2xl font-bold text-black"
                             dir={dir}
                         >
                             {modalName}
                         </DialogTitle>
-                    </DialogHeader>
-                    {isAuth && user === null ? (
-                        <AuthModal />
                     ) : (
-                        <ComponentWithClose
-                            handleClose={handleClose}
-                            {...componentProps}
-                        />
+                        <VisuallyHidden>
+                            <DialogTitle>Dialog</DialogTitle>
+                        </VisuallyHidden>
                     )}
-                </DialogContent>
-            </Dialog>
-        )
-    }
+                </DialogHeader>
 
-    return (
+                {isAuth && user === null ? (
+                    <AuthModal />
+                ) : (
+                    <ComponentWithClose
+                        handleClose={handleClose}
+                        {...componentProps}
+                    />
+                )}
+            </DialogContent>
+        </Dialog>
+    ) : (
         <Drawer open={open} onOpenChange={handleDialog}>
-            <DrawerTrigger asChild>{trigger}</DrawerTrigger>
+            <DrawerTrigger asChild dir={dir}>
+                {trigger}
+            </DrawerTrigger>
             <DrawerContent
                 className={cn(
-                    'start-0 flex h-auto w-full max-w-[100vw] justify-start rounded-t-3xl bg-white p-4',
+                    'max-w-screen start-0 flex max-h-screen w-full justify-start rounded-t-3xl bg-white p-4',
                     className
                 )}
                 dir={dir}
             >
-                <DrawerHeader
-                    className="flex flex-row justify-between text-start"
-                    dir={dir}
-                >
-                    <Button
-                        variant="ghost"
-                        onClick={handleClose}
-                        className="hidden rtl:rotate-180"
-                    >
-                        <ArrowLeft />
-                    </Button>
-                    <DrawerTitle
-                        className="text-2xl font-bold text-black"
+                {modalName && (
+                    <DrawerHeader
+                        className="flex flex-row justify-between text-start"
                         dir={dir}
                     >
-                        {modalName}
-                    </DrawerTitle>
-                    <div />
-                </DrawerHeader>
+                        <Button
+                            variant="ghost"
+                            onClick={handleClose}
+                            className="hidden rtl:rotate-180"
+                        >
+                            <ArrowLeft />
+                        </Button>
+                        <DrawerTitle
+                            className="text-2xl font-bold text-black"
+                            dir={dir}
+                        >
+                            {modalName}
+                        </DrawerTitle>
+                        <div />
+                    </DrawerHeader>
+                )}
+
                 {isAuth && user === null ? (
                     <AuthModal />
                 ) : (

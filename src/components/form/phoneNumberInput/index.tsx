@@ -1,0 +1,147 @@
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { cn } from '@/lib/utils'
+import { CountryType } from '@/queries/addresses/addresses'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { useQuery } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
+import { Response } from '@/queries/types'
+import {
+    forwardRef,
+    InputHTMLAttributes,
+    ReactNode,
+    useEffect,
+    useState,
+} from 'react'
+
+export type PhoneNumberInputProps = {
+    label?: string
+    button?: ReactNode
+    onChangeValue?: ({
+        country,
+        number,
+    }: {
+        number: string
+        country: CountryType
+    }) => void
+    icon?: ReactNode
+    error?: string
+    className?: string
+} & InputHTMLAttributes<HTMLInputElement>
+
+const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
+    (
+        {
+            icon,
+            required,
+            label,
+            onChangeValue = () => {},
+            button,
+            error,
+
+            className,
+            ...rest
+        },
+        ref
+    ) => {
+        const t = useTranslations()
+        const [country, setCountry] = useState<CountryType>()
+        const [errorState, setErrorState] = useState<string | false>(false)
+        const errorMessage = t('phone-valid')
+
+        const { data: countries, isSuccess } = useQuery({
+            queryKey: ['countries'],
+            queryFn: async (): Promise<Response<CountryType[]>> => {
+                const response = await fetchWithAuth('/locations/countries')
+                return await response.json()
+            },
+        })
+
+        useEffect(() => {
+            if (isSuccess) {
+                const defaultCountry = countries?.result?.filter(
+                    (item) => item.countryCode === 'AFN'
+                )?.[0]
+
+                if (defaultCountry) setCountry(defaultCountry)
+            }
+        }, [isSuccess])
+
+        const handleChange = (number: string) => {
+            if (
+                country?.phoneValidation?.regex &&
+                RegExp(country?.phoneValidation?.regex)?.test(
+                    country.phonePrefix + number
+                )
+            ) {
+                setErrorState(false)
+                onChangeValue({ country, number })
+            } else setErrorState(errorMessage)
+        }
+
+        return (
+            <div
+                className={cn('relative flex w-full flex-col gap-1', className)}
+            >
+                {label && (
+                    <label className="text-sm font-medium text-[#3E5D66]">
+                        {label}
+                        {required && <span className="text-error-600">*</span>}
+                    </label>
+                )}
+                <div
+                    className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3"
+                    style={{ direction: 'ltr' }}
+                >
+                    <Select
+                        value={country?.id}
+                        onValueChange={(e) => {
+                            const selected = countries?.result?.filter(
+                                (cu) => cu.id === e
+                            )?.[0]
+
+                            if (selected) setCountry(selected)
+                        }}
+                    >
+                        <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
+                            <SelectValue placeholder="...." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectGroup>
+                                {countries?.result?.map((item) => (
+                                    <SelectItem
+                                        className="text-grayscale-700"
+                                        value={item?.id}
+                                    >{`${item?.countryCode} ${item?.phonePrefix}`}</SelectItem>
+                                ))}
+                            </SelectGroup>
+                        </SelectContent>
+                    </Select>
+                    <input
+                        onChange={(e) => handleChange(e.target.value)}
+                        className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
+                        type="tel"
+                        placeholder={country?.phoneValidation?.placeHolder}
+                        // ref={ref}
+                        // {...rest}
+                    />
+                    {button}
+                </div>
+                {error && <span className="text-red-500">{error}</span>}
+                {errorState && (
+                    <span className="text-red-500">{errorState}</span>
+                )}
+            </div>
+        )
+    }
+)
+
+PhoneNumberInput.displayName = 'PhoneNumberInput'
+
+export { PhoneNumberInput }
