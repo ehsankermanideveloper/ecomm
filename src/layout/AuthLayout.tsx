@@ -53,20 +53,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
                     onClose={handleClose}
                 />
             )}
-            return !userData ? (
-            <CustomModal
-                open
-                trigger={
-                    <button ref={btnRef} className="hidden">
-                        {t('open-modal')}
-                    </button>
-                }
-                component={() => <AuthModal />}
-                modalName=""
-                className="h-[80vh] max-w-md p-0"
-                onClose={handleClose}
-            />
-            ) : ( children )
+            {children}
         </>
     )
 }

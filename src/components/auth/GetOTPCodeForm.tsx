@@ -254,14 +254,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     ? t('Verify-Email-Address')
                     : t('Verify-Mobile-Number')}
             </Button>
-            <span
+            {/* <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>
                     setParamsFn({ formType: FormType.enterPassword })
                 }
             >
                 {t('sign-password')}
-            </span>
+            </span> */}
         </form>
     )
 }
