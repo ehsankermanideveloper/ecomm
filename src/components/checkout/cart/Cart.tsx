@@ -19,19 +19,13 @@ import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import OrderSummary from './OrderSummary'
-import AuthLayout from '@/layout/AuthLayout'
 import useUserData from '@/queries/user/useUserData'
-
-const CartPage = dynamic(() => import('./cartPage'))
-const SelectPayment = dynamic(
-    () => import('../payment/components/selectPayment')
-)
-const DeliveryShipping = dynamic(
-    () => import('../address/components/delivery-shipping')
-)
-const ChooseAnAddress = dynamic(
-    () => import('../address/components/ChooseAnAddress')
-)
+import React from 'react'
+import CartPage from './cartPage'
+import DeliveryShipping from '../address/components/delivery-shipping'
+import SelectPayment from '../payment/components/selectPayment'
+import AuthLayout from '@/layout/AuthLayout'
+import ChooseAnAddress from '../address/components/ChooseAnAddress'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 

@@ -148,7 +148,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 placeholder={t('last-name')}
                 label={t('last-name')}
                 className="direction-alternate-reverse"
-                autoFocus
                 {...register('lastName', {
                     required: {
                         message: t('ThisFieldIsRequired'),
