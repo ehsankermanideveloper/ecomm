@@ -183,9 +183,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
                     </span>
                 </Button>
             }
-            component={() => <AuthModal />}
+            component={(props) => <AuthModal onClose={props.handleClose} />}
             modalName=""
-             className="h-full w-full p-0 lg:h-fit lg:w-fit"
+            className="h-full w-full p-0 lg:h-fit lg:w-fit"
             onClose={clearParams}
         />
     )

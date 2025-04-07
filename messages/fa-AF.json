@@ -279,7 +279,7 @@
     "cart-is-empty": "سبد خرید خالی است.",
     "wishlist-is-empty": "لیست علاقه‌مندی‌ها خالی است.",
     "Load-more": "بارگذاری بیشتر",
-    "contact-us": "با ما تماس",
+    "contact-us": "تماس با ما",
     "dashboard": "داشبورد",
     "profile-info": "اطلاعات پروفایل",
     "wishlist": "لیست علاقه‌مندی‌ها",
@@ -516,5 +516,9 @@
     "After-you-have-made-the-transfer-please-send-us-the-transfer-details-and-copy-of-the-transfer-slip-through-the-form-on-the-right-to-process-your-order": "پس از انجام انتقال، لطفاً جزئیات پرداخت و کاپی رسید را از طریق فورم سمت راست برای ما ارسال کنید تا سفارش شما پردازش شود",
     "Attention": "توجه",
     "View-Order-details": "مشاهده جزئیات سفارش",
-    "Submit-Bank-Receipt": "ارسال رسید بانکی"
+    "Submit-Bank-Receipt": "ارسال رسید بانکی",
+    "By-continuing-you-acknowledge-that-you-have-read-and-agree-to-our": "با ادامه دادن، تأیید می‌کنید که شرایط و مقررات ما را خوانده و قبول کرده‌اید",
+    "Terms-of-Use": "شرایط استفاده",
+    "Privacy-policy": "سیاست حفظ حریم خصوصی",
+    "and": "و"
 }

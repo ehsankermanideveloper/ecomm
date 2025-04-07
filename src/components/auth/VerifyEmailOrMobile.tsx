@@ -119,7 +119,13 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 description={
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                        <span className="text-primary-600 underline">
+                        <span
+                            className="text-primary-600 underline cursor-pointer"
+                            onClick={() => {
+                                clearParams()
+                                setParamsFn({ formType: FormType.getUserName })
+                            }}
+                        >
                             {` ${emailOrPhoneNumber} `}
                         </span>
                         {t(
