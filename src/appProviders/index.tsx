@@ -1,7 +1,7 @@
 'use client'
 import { Children } from '@/_types'
 import store, { persistor } from '@/redux/store'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { keepPreviousData, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import 'animate.css'
 import { Provider } from 'react-redux'
@@ -37,8 +37,9 @@ export default function AppProviders({ children }: Props) {
         defaultOptions: {
             queries: {
                 refetchOnWindowFocus: false,
-                // refetchInterval: 120000,
-                // staleTime: 60000,
+                staleTime: 1000 * 60 * 10,
+                placeholderData: keepPreviousData,
+                refetchOnMount: false,
             },
         },
     })

@@ -109,13 +109,17 @@ export const useGetProductList = ({
 }) => {
     const data = useInfiniteQuery({
         queryKey: ['productList', query, slug, sort],
+
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
             const response = await fetchWithAuth(
                 `/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },
-
+        refetchOnWindowFocus: false,
+        staleTime: 1000 * 60 * 10,
+        placeholderData: keepPreviousData,
+        refetchOnMount: false,
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             firstPage?.pagination?.currentPage || 1 - 1,
@@ -125,7 +129,6 @@ export const useGetProductList = ({
             lastPage.pagination.currentPage !== undefined
                 ? lastPage.pagination.currentPage + 1
                 : null,
-        placeholderData: keepPreviousData,
     })
 
     return data

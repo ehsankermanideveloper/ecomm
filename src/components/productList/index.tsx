@@ -44,9 +44,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const [filters, setFilters] = useState<ResultPLP['filters'] | null>(null)
 
-    useEffect(() => {
-        refetch()
-    }, [query])
+  
 
     const total = data?.pages[0]?.pagination?.total ?? 0
 
