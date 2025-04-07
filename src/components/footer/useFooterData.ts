@@ -33,7 +33,7 @@ const useFooterData = () => {
         items: [
             { name: t('about-us'), link: '/about-us' },
             { name: t('contact-us'), link: '/contact-us' },
-            { name: t('help-&-support'), link: '/tutorial' },
+            // { name: t('help-&-support'), link: '/tutorial' },
             {
                 name: t('seller-center'),
                 link: 'https://ecomm-dev-seller.liara.run',
