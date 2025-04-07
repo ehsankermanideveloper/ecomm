@@ -8,7 +8,7 @@ interface HeadUpProps {}
 
 const HeadUp: FC<HeadUpProps> = ({}) => {
     return (
-        <ContainerPrimary className="flex justify-between gap-2 py-2">
+        <ContainerPrimary className="flex justify-between gap-2 pt-6 pb-4">
             <LogoWithText />
             <SearchInput />
             <UserInfo />

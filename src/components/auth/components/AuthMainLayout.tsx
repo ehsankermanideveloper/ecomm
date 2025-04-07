@@ -30,7 +30,7 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
             }}
         >
             <div className="px-5">
-                <LogoWithText className="w-32" />
+                <LogoWithText link={false} />
             </div>
 
             <div className="h-full p-5">{children}</div>
