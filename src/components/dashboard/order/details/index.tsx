@@ -386,19 +386,24 @@ export default function OrderDetails() {
                 </div>
             </div>
 
-            <div className="mb-5 rounded-2xl border p-4">
-                <p className="text-lg font-bold text-grayscale-950">
-                    {t('bank-details')}
-                </p>
-                <div className="mt-5 overflow-hidden rounded-2xl border">
-                    {bankTransferData?.result &&
-                    bankTransferData?.result?.length > 0 ? (
-                        <BankTransferTable data={bankTransferData.result} />
-                    ) : (
-                        <p className="p-5">{t('notfound-record')}</p>
-                    )}
-                </div>
-            </div>
+            {bankTransferData?.result &&
+                bankTransferData?.result?.length > 0 && (
+                    <div className="mb-5 rounded-2xl border p-4">
+                        <p className="text-lg font-bold text-grayscale-950">
+                            {t('bank-details')}
+                        </p>
+                        <div className="mt-5 overflow-hidden rounded-2xl border">
+                            {bankTransferData?.result &&
+                            bankTransferData?.result?.length > 0 ? (
+                                <BankTransferTable
+                                    data={bankTransferData.result}
+                                />
+                            ) : (
+                                <p className="p-5">{t('notfound-record')}</p>
+                            )}
+                        </div>
+                    </div>
+                )}
 
             {/* buttons */}
             {status?.type !== OrderStatusTypeEnum.CANCELLED && (

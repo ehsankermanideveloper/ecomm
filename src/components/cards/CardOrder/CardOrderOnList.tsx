@@ -65,7 +65,7 @@ export default function CardOrder(order: ResultOrder) {
                 </div>
             </div>
 
-            {status?.type === OrderStatusTypeEnum.DELIVERED && <OrderReceipt />}
+            {/* {status?.type === OrderStatusTypeEnum.DELIVERED && <OrderReceipt />} */}
         </div>
     )
 }
