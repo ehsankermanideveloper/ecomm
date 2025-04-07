@@ -3,9 +3,7 @@ import { loginByPassword, TypeOfAction, useSendOTP } from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { Edit } from 'iconsax-react'
 
-import { usePathname, useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -86,12 +84,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                dispatch(login(result.token))
-                    .then(async () => {})
-                    .finally(() => {
-                        clearParams()
-                        setLoading(false)
-                    })
+                dispatch(login(result.token)).finally(() => {
+                    clearParams()
+                    setLoading(false)
+                })
             }
         },
         onError: (error) => {
