@@ -1,7 +1,12 @@
 'use client'
+<<<<<<< HEAD
 // import Cart from '@/components/checkout/cart/Cart'
 import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
+=======
+
+import Cart from '@/components/checkout/cart/Cart'
+>>>>>>> 6c8779a79cb7f25bfd0b2535e38ddb693895f453
 
 // export async function generateMetadata({
 //     params,
