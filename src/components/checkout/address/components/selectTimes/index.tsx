@@ -16,7 +16,6 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface SelectTimesProps {
     className?: string
-    onChangeValue?: (date: string) => void
 }
 
 const SkeletonLoader: FC = () => (
@@ -28,7 +27,7 @@ const SkeletonLoader: FC = () => (
     </div>
 )
 
-const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
+const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
     const { partialAddInfo, cart, refetch } = useCartActions()
@@ -45,7 +44,6 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, onChangeValue }) => {
 
     const handleSelect = async (date: string) => {
         setLoadingDate(date)
-        onChangeValue?.(date)
 
         await partialAddInfo?.({ scheduleDate: date }).finally(() =>
             setLoadingDate(null)

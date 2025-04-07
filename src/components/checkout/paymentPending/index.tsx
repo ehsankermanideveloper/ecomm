@@ -19,7 +19,6 @@ export default function PaymentPending({ orderCode }: Props) {
     const router = useRouter()
     const t = useTranslations()
     const { result } = useOrderDetails(orderCode as string)
-    const { data, isLoading } = useOrderPaymentContent(orderCode as string)
 
     const Buttons = () => (
         <>
@@ -78,7 +77,7 @@ export default function PaymentPending({ orderCode }: Props) {
         <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
             <div className="grid gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
                 <div className="flex flex-col gap-4 font-medium text-grayscale-700">
-                    <p className="text-4xl font-bold text-grayscale-950">
+                    <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
                         {t('purchase-thank')}
                     </p>
                     <p>
