@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
 import { InputType } from './VerifyEmailOrMobile'
 
 interface GetVerificationCodeFormProps {
-    redirect?: boolean,
+    redirect?: boolean
 }
 
 interface IFormInput {
@@ -74,8 +74,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 return
             }
             if (result?.token?.available === true) {
-                dispatch(login(result.token)).then(async () => {
-                    // clearParams()
+                dispatch(login(result.token)).finally(() => {
+                    clearParams()
                 })
             } else if (
                 result?.token?.available === false &&
@@ -123,7 +123,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
 
                 const differenceInMilliseconds =
-                    (codeTimestamp-currentTime ) / 1000
+                    (codeTimestamp - currentTime) / 1000
                 const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
                 return differenceInSeconds > 0 ? differenceInSeconds : 0

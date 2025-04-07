@@ -86,12 +86,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                dispatch(login(result.token))
-                    .then(async () => {})
-                    .finally(() => {
-                        clearParams()
-                        setLoading(false)
-                    })
+                dispatch(login(result.token)).finally(() => {
+                    clearParams()
+                    setLoading(false)
+                })
             }
         },
         onError: (error) => {
