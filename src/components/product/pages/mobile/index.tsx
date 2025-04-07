@@ -1,7 +1,6 @@
 'use client'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
-import { Link } from '@/navigation'
 import { ShieldTick } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
@@ -35,7 +34,7 @@ export default function ProductPageMobile({
 
     return (
         <>
-            <HeaderProductMobile className='fixed top-0 left-0 right-0 bg-white z-50 ' />
+            <HeaderProductMobile className="fixed left-0 right-0 top-0 z-50 bg-white" />
 
             <ContainerPrimary className="mt-20">
                 <SliderProductMobile />
@@ -98,9 +97,9 @@ export default function ProductPageMobile({
                 <div className="my-3 flex items-start gap-2 font-bold text-black">
                     <ShieldTick size="1.5rem" />
 
-                    <span>{translateProduct('authenticity-and-health-guarantee')}</span>
-
-                   
+                    <span>
+                        {translateProduct('authenticity-and-health-guarantee')}
+                    </span>
                 </div>
             </ContainerPrimary>
 

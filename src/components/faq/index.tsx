@@ -1,7 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import Image from '@/components/image'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import Image from 'next/image'
 import {
     Accordion,
     AccordionContent,

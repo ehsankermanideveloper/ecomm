@@ -1,7 +1,7 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import Image from '@/components/image'
+import Image from 'next/image'
 import StepHorizontal from '@/components/step/StepHorizontal'
 import StepVertical from '@/components/step/StepVertical'
 import useResponsive from '@/lib/useResponsive'

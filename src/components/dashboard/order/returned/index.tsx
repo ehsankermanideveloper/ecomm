@@ -1,5 +1,6 @@
 'use client'
-import Image from '@/components/image'
+import Image from 'next/image'
+
 import { ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, InfoCircle, TickCircle } from 'iconsax-react'
 import { useState } from 'react'

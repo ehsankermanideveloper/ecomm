@@ -10,16 +10,16 @@ import {
     Profile,
 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import ContainerPrimary from '../containers/primary'
-import Image from '../image'
-import HeaderMobile from '../mobileLayout/headerMobile'
-import aboutUsData from './aboutUsData'
+
 import { Locale } from '@/i18n/routing'
 import LayoutMobile from '../mobileLayout'
+import aboutUsData from './aboutUsData'
 
 const dataCardOffer = [
     {
