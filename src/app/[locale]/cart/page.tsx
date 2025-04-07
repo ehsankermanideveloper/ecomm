@@ -1,6 +1,5 @@
 'use client'
-import Cart from '@/components/checkout/cart/Cart'
-// import dynamic from 'next/dynamic'
+import dynamic from 'next/dynamic'
 
 // export async function generateMetadata({
 //     params,
@@ -15,7 +14,7 @@ import Cart from '@/components/checkout/cart/Cart'
 // }
 
 export default function CartPage() {
-    // const Cart = dynamic(() => import('@/components/checkout/cart/Cart'))
+    const Cart = dynamic(() => import('@/components/checkout/cart/Cart'))
 
     return <Cart />
 }

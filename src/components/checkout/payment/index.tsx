@@ -37,8 +37,6 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
 
     const { getData } = useCartActions()
 
-    const { partialAddInfo } = useCartActions()
-
     if (cart?.cartItems?.length === 0) push('/cart')
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -100,9 +98,6 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
                 <SelectPayment
                     availablePaymentMethods={cart?.availablePaymentMethods}
                     selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}
-                    onSelect={async (paymentMethodId) =>
-                        await partialAddInfo({ paymentMethodId })
-                    }
                 />
                 {/* <AddGiftCard />
                 <AddDiscount /> */}
