@@ -329,8 +329,8 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+            } else toast.error(data?.snackbar?.message)
             await getData()
         },
         onError: (error: any) => {
@@ -355,7 +355,6 @@ export const useCartActions = () => {
         },
         onSuccess: async (res) => {
             await getData()
-            if (!res?.success) toast.error(res.snackbar?.message)
         },
         onError: async (error: Response<any>) => {
             await getData()
