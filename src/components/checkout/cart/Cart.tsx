@@ -1,6 +1,7 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
+import Image from 'next/image'
 import StepHorizontal from '@/components/step/StepHorizontal'
 import StepVertical from '@/components/step/StepVertical'
 import AuthLayout from '@/layout/AuthLayout'
@@ -22,7 +23,6 @@ import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
 import OrderSummary from './OrderSummary'
-import Image from 'next/image'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -87,6 +87,7 @@ export default function Cart() {
     }, [userStatus])
 
     const handleSubmit = useCallback(async () => {
+        setIsLoading(true)
         try {
             const placeOrderData = await placeOrderAPI()
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
@@ -96,6 +97,7 @@ export default function Cart() {
             }
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
+                setIsLoading(false)
             }
         } catch (error) {
             console.error('Error placing order:', error)
@@ -103,7 +105,6 @@ export default function Cart() {
     }, [router])
 
     const handleCheckout = useCallback(async () => {
-        setIsLoading(true)
         try {
             if (cart?.paymentMethodId) {
                 await handleSubmit()
@@ -113,8 +114,6 @@ export default function Cart() {
             }
         } catch (error) {
             console.error('Error in checkout:', error)
-        } finally {
-            setIsLoading(false)
         }
     }, [currentStep, cart?.paymentMethodId, handleSubmit, navigateToStep])
 

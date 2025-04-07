@@ -18,10 +18,10 @@ const fa = {
             title: 'روش‌های پرداخت',
             description: `ما از پرداخت آنلاین از طریق کارت‌های بانکی پشتیبانی می‌کنیم. همچنین می‌توانید در صورت نیاز، از روش پرداخت در محل برای برخی مناطق استفاده کنید. برای اطلاعات بیشتر، به صفحه روش‌های پرداخت مراجعه نمایید.`,
         },
-        {
-            title: 'شرایط بازگشت کالا',
-            description: ` در صورت وجود مشکل در محصول، می‌توانید تا ۷ روز پس از دریافت کالا درخواست بازگشت یا تعویض ثبت کنید. لطفاً شرایط و ضوابط بازگشت کالا را در صفحه «سیاست بازگشت کالا» مطالعه کنید.`,
-        },
+        // {
+        //     title: 'شرایط بازگشت کالا',
+        //     description: ` در صورت وجود مشکل در محصول، می‌توانید تا ۷ روز پس از دریافت کالا درخواست بازگشت یا تعویض ثبت کنید. لطفاً شرایط و ضوابط بازگشت کالا را در صفحه «سیاست بازگشت کالا» مطالعه کنید.`,
+        // },
     ],
 }
 
@@ -42,11 +42,11 @@ const ps = {
             description:
                 'موږ د بانکي کارتونو له لارې آنلاین تادیه ملاتړ کوو. تاسو همدارنګه کولی شئ د اړتیا په صورت کې، د ځینو سیمو لپاره د تحویل پر مهال تادیه (COD) وکاروئ. د نورو معلوماتو لپاره، مهرباني وکړئ د تادیې میتودونو پاڼې ته لاړ شئ.',
         },
-        {
-            title: 'د محصول د بیرته راستنیدو شرایط',
-            description:
-                "که محصول کومه ستونزه ولري، تاسو کولی شئ د ترلاسه کولو څخه ۷ ورځې دننه د بیرته راستنیدو یا تبادلې غوښتنه وکړئ. مهرباني وکړئ د 'د بیرته راستنیدو پالیسۍ' پاڼې ته لاړ شئ او شرایط ولولئ.",
-        },
+        // {
+        //     title: 'د محصول د بیرته راستنیدو شرایط',
+        //     description:
+        //         "که محصول کومه ستونزه ولري، تاسو کولی شئ د ترلاسه کولو څخه ۷ ورځې دننه د بیرته راستنیدو یا تبادلې غوښتنه وکړئ. مهرباني وکړئ د 'د بیرته راستنیدو پالیسۍ' پاڼې ته لاړ شئ او شرایط ولولئ.",
+        // },
     ],
 }
 
@@ -67,11 +67,11 @@ const en = {
             description:
                 'We support online payments via bank cards. You can also use cash on delivery (COD) for certain areas if needed. For more details, please visit the Payment Methods page.',
         },
-        {
-            title: 'Return Policy',
-            description:
-                "If there is an issue with the product, you can request a return or exchange within 7 days of receiving the item. Please read the terms and conditions on the 'Return Policy' page.",
-        },
+        // {
+        //     title: 'Return Policy',
+        //     description:
+        //         "If there is an issue with the product, you can request a return or exchange within 7 days of receiving the item. Please read the terms and conditions on the 'Return Policy' page.",
+        // },
     ],
 }
 

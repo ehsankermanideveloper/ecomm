@@ -75,7 +75,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
 
                 const differenceInMilliseconds =
-                    120 - (currentTime - codeTimestamp) / 1000
+                    (codeTimestamp-currentTime ) / 1000
                 const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
                 return differenceInSeconds > 0 ? differenceInSeconds : 0

@@ -29,8 +29,8 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
                 backgroundRepeat: 'no-repeat',
             }}
         >
-            <div className="px-5">
-                <LogoWithText className="w-32" />
+            <div className="px-5 py-4">
+                <LogoWithText link={false} />
             </div>
 
             <div className="h-full p-5">{children}</div>
