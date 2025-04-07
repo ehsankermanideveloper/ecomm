@@ -7,15 +7,20 @@ import bgImage from '../../../../public/images/auth/bgAuth.png'
 
 interface AuthMainLayoutProps {
     children: ReactNode
+    onClose?: () => void
     className?: string
 }
 
-const AuthMainLayout: FC<AuthMainLayoutProps> = ({ children, className }) => {
+const AuthMainLayout: FC<AuthMainLayoutProps> = ({
+    children,
+    className,
+    onClose = () => {},
+}) => {
     const translateAuth = useTranslations()
     return (
         <div
             className={cn(
-                '-mt-5 flex h-[95%] w-full flex-col justify-between bg-white p-5 pt-0  lg:h-[740px] lg:w-[400px]',
+                '-mt-5 flex h-[95%] w-full flex-col justify-between bg-white lg:h-[740px] lg:w-[400px]',
                 className
             )}
             style={{
@@ -24,26 +29,33 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({ children, className }) => {
                 backgroundRepeat: 'no-repeat',
             }}
         >
-            <div className="">
-                <LogoWithText className="w-32" />
+            <div className="px-5 py-4">
+                <LogoWithText link={false} />
             </div>
 
-            <div className="h-full py-5">{children}</div>
+            <div className="h-full p-5">{children}</div>
 
-            <div className="flex flex-col items-center">
-                <p className="text-sm font-normal text-[#4b737e]">
-                    {translateAuth('terms-1')}
-                </p>
+            <div className="border-t-[1px] border-grayscale-100 p-3 text-center text-sm text-grayscale-700">
+                {translateAuth(
+                    'By-continuing-you-acknowledge-that-you-have-read-and-agree-to-our'
+                )}
+
                 <Link
-                    // @ts-expect-error
+                    //@ts-ignore
                     href={'/terms'}
-                    className="flex gap-1 text-grayscale-950"
+                    className="font-semibold text-primary-600 underline"
+                    onClick={onClose}
                 >
-                    <div
-                        dangerouslySetInnerHTML={{
-                            __html: translateAuth.raw('terms-2'),
-                        }}
-                    />
+                    {` ${translateAuth('Terms-of-Use')} `}
+                </Link>
+                {` ${translateAuth('and')} `}
+                <Link
+                    className="font-semibold text-primary-600 underline"
+                    //@ts-ignore
+                    href={'/policy'}
+                    onClick={onClose}
+                >
+                    {` ${translateAuth('Privacy-policy')} `}
                 </Link>
             </div>
         </div>

@@ -7,14 +7,15 @@ import useLoading from '@/hooks/useLoading'
 import useLocale from '@/hooks/useLocale'
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/navigation'
 
 import { useRef, type FC, type ReactNode } from 'react'
 interface AuthLayoutProps {
     children: ReactNode
+    directUrl?: string
 }
 
-const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
+const AuthLayout: FC<AuthLayoutProps> = ({ children, directUrl }) => {
     const t = useTranslations()
     const { setLoading } = useLoading()
     const { locale } = useLocale()
@@ -27,22 +28,21 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
 
     const handleClose = async () => {
         setLoading(false)
-        back()
-        push(`/${locale?.localeCode}`)
+        directUrl ? push(directUrl as any) : back()
     }
     return (
         <>
-            {(status !== 'succeeded' ||
-                formType === FormType.welcome ||
-                formType === FormType.setPassword ||
-                formType === FormType.AddEmailAddress ||
-                formType === FormType.verifyEmail ||
-                formType === FormType.verifyMobile) && (
+            {status !== 'succeeded' ||
+            formType === FormType.welcome ||
+            formType === FormType.setPassword ||
+            formType === FormType.AddEmailAddress ||
+            formType === FormType.verifyEmail ||
+            formType === FormType.verifyMobile ? (
                 <CustomModal
                     open
                     trigger={
                         <button ref={btnRef} className="hidden">
-                            Open Modal
+                            {t('open-modal')}
                         </button>
                     }
                     component={(props) => (
@@ -52,21 +52,10 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children }) => {
                     className="h-full w-full p-0 lg:h-fit lg:w-fit"
                     onClose={handleClose}
                 />
+            ) : (
+                children
             )}
-            return !userData ? (
-            <CustomModal
-                open
-                trigger={
-                    <button ref={btnRef} className="hidden">
-                        {t('open-modal')}
-                    </button>
-                }
-                component={() => <AuthModal />}
-                modalName=""
-                className="h-[80vh] max-w-md p-0"
-                onClose={handleClose}
-            />
-            ) : ( children )
+            {/* {children} */}
         </>
     )
 }

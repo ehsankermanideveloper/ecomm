@@ -11,15 +11,9 @@ import useDir from '@/hooks/useDir'
 
 interface DeliveryShippingProps {
     className?: string
-    onChangeValue?: (shipmentMethodId?: string) => void
-    onChangeDay?: (scheduleDate?: string) => void
 }
 
-const DeliveryShipping: FC<DeliveryShippingProps> = ({
-    className,
-    onChangeValue,
-    onChangeDay,
-}) => {
+const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     const t = useTranslations()
     const dir = useDir()
 
@@ -28,7 +22,6 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
     const handleSelect = useCallback(
         (shipmentMethodId: string) => {
             if (cart?.address) {
-                onChangeValue?.(shipmentMethodId)
                 partialAddInfo?.({ shipmentMethodId })
             }
         },
@@ -87,10 +80,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({
                             </div>
 
                             {cart?.shipmentMethodId === method.id && (
-                                <SelectTimes
-                                    className="mt-6"
-                                    onChangeValue={onChangeDay}
-                                />
+                                <SelectTimes className="mt-6" />
                             )}
                         </div>
                     </div>

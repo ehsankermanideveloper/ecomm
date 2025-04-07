@@ -395,7 +395,7 @@ const AddNewAddressModal = ({
                     <div className="flex flex-col gap-1">
                         <button
                             type="button"
-                            className="flex items-center gap-2 text-sm text-primary-600 hover:underline"
+                            className="flex items-start gap-2 text-start text-sm text-primary-600 hover:underline"
                             onClick={() => setIsPin(true)}
                         >
                             <Map size={16} />

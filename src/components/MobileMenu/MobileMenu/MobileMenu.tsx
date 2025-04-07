@@ -45,7 +45,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                                     </span>
                                 </Button>
                             }
-                            component={() => <AuthModal />}
+                            component={(props) => <AuthModal onClose={props.handleClose}/>}
                             onClose={clearParams}
                             modalName=""
                             className="h-full w-full p-0 lg:h-fit lg:w-fit"
@@ -59,7 +59,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4',
+                'sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4 py-2 pb-1',
                 className
             )}
         >

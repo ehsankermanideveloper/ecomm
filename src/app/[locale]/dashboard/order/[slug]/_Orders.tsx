@@ -1,11 +1,11 @@
 'use client'
 import CardOrder from '@/components/cards/CardOrder/CardOrderOnList'
 import CardOrderReturned from '@/components/dashboard/order/returned'
-import Image from '@/components/image'
 import useLoading from '@/hooks/useLoading'
 import useOrderCount from '@/queries/order/useOrderCount'
 import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
+import Image from 'next/image'
 
 export default function Orders() {
     const { slug } = useParams()

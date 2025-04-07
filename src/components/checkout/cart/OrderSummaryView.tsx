@@ -19,7 +19,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
             <div>
                 <div className="h-8 rounded-2xl bg-grayscale-200 shadow-md" />
                 <div className="-mt-4 px-3">
-                    <div className="flex flex-col bg-grayscale-50 px-6">
+                    <div className="flex flex-col rounded-b-xl bg-grayscale-50 px-6">
                         <div className="flex flex-col gap-6 border-b border-gray-200 py-6 last:border-none">
                             <p className="text-xl font-bold text-grayscale-950">
                                 {t('order-summary')}

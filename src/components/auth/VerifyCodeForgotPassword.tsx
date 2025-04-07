@@ -43,7 +43,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     const { mutate, isPending, isError } = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, snackbar, result }) => {
-            if (success === true &&result?.token?.accessToken)
+            if (success === true && result?.token?.accessToken)
                 setParamsFn({
                     formType: FormType.changePassword,
                     token: result?.token.accessToken,
@@ -61,7 +61,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
 
                 const differenceInMilliseconds =
-                    120 - (currentTime - codeTimestamp) / 1000
+                    (codeTimestamp-currentTime ) / 1000
                 const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
                 return differenceInSeconds > 0 ? differenceInSeconds : 0
@@ -94,16 +94,23 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     }, [code])
 
     return (
-        <form 
-        onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col items-start justify-center gap-4">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-start justify-center gap-4"
+        >
             <TitlePage title={t('enter-your-otp')} />
 
             <Description
                 description={
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                        <span className="text-primary-600 underline">
+                        <span
+                            className="text-primary-600 underline cursor-pointer"
+                            onClick={() => {
+                                clearParams()
+                                setParamsFn({ formType: FormType.getUserName })
+                            }}
+                        >
                             {` ${emailOrPhoneNumber} `}
                         </span>
                         {t(

@@ -1,3 +1,4 @@
+'use client'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'

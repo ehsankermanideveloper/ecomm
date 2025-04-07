@@ -1,5 +1,6 @@
 'use client'
-import Image from '@/components/image'
+
+import Image from 'next/image'
 
 type Props = { user: any }
 
@@ -7,7 +8,7 @@ export default function UserInfo({ user }: Props) {
     return (
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">
             <Image
-                src={user?.avatarUrl ?? '/images/dashboard/user.jpg'}
+                src={'/images/dashboard/user.jpg'}
                 priority={false}
                 alt={''}
                 width={48}

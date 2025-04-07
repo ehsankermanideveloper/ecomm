@@ -1,24 +1,23 @@
-import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import useParams, { ParamsEnum } from './hooks/useParams'
 import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
+import { useEffect, type FC } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
+import useParams from './hooks/useParams'
 
-import { DateType } from '@/_types/date'
-import { CountryType, useAddresses } from '@/queries/addresses/addresses'
+import { CountryType } from '@/queries/addresses/addresses'
+import { checkUser, TypeOfAction } from '@/queries/auth'
+import { useSendOTP } from '@/queries/auth/sendOTP'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { Response } from '@/queries/types'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { format, parse } from 'date-fns'
 import { DatePickerInput } from '../form/datePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { FormType } from './AuthModal'
-import { useSendOTP } from '@/queries/auth/sendOTP'
-import { checkUser, TypeOfAction } from '@/queries/auth'
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { format, parse } from 'date-fns'
-import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
-import { Response } from '@/queries/types'
-import TitlePage from './components/TitlePage'
 import Description from './components/Description'
+import TitlePage from './components/TitlePage'
 
 interface SignUpProps {
     className?: string
@@ -33,16 +32,8 @@ interface IFormInput {
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
-    const { data: countries } = useQuery({
-        queryKey: ['countries'],
-        queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/locations/countries')
-            return await response.json()
-        },
-    })
 
     const {
-        watch,
         setValue,
         register,
         getValues,
@@ -61,7 +52,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
     const { isPending, mutate } = useMutation({
         mutationFn: checkUser,
-        onSuccess: async({ result, success, snackbar }) => {
+        onSuccess: async ({ result, success, snackbar }) => {
             if (!success) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
@@ -95,24 +86,27 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 sendCode({
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 })
-                setParamsFn({
-                    ...result,
-                    type: TypeOfAction.SIGNUP,
-                    lastName: getValues('lastName'),
-                    firstName: getValues('firstName'),
-                    birthDate: format(
-                        parse(getValues('birthDate'), 'y/m/d', new Date()),
-                        'yyyy-mm-dd'
-                    ),
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    formType: FormType.getVerificationCode,
-                })
+
                 return
             }
         },
     })
-   
-    
+
+    useEffect(() => {
+        if (sendCodeResult?.success === true)
+            setParamsFn({
+                type: TypeOfAction.SIGNUP,
+                lastName: getValues('lastName'),
+                firstName: getValues('firstName'),
+                birthDate: format(
+                    parse(getValues('birthDate'), 'y/m/d', new Date()),
+                    'yyyy-mm-dd'
+                ),
+                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                formType: FormType.getVerificationCode,
+                codeTime: sendCodeResult?.result?.ts,
+            })
+    }, [sendCodeResult])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
@@ -148,7 +142,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 placeholder={t('last-name')}
                 label={t('last-name')}
                 className="direction-alternate-reverse"
-                autoFocus
                 {...register('lastName', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -166,23 +159,25 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         value: true,
                     },
                 })}
-                onChangeValue={(e) =>
+                onChangeValue={(e) => {
+                    setError('emailOrPhoneNumber', { message: '' })
                     setValue(
                         'emailOrPhoneNumber',
                         `${e.country?.phonePrefix}${e.number}`
                     )
-                }
+                }}
                 error={errors?.emailOrPhoneNumber?.message}
             />
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                    onSelectDate={(date) =>
+                    onSelectDate={(date) => {
+                        setError('birthDate', { message: '' })
                         setValue(
                             'birthDate',
                             `${date?.year}/${date?.month}/${date?.day}`
                         )
-                    }
+                    }}
                     calendarPopperPosition="top"
                     placeholder={t('date-of-birth')}
                     label={t('select-date-of-birth')}
@@ -205,9 +200,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             </div>
 
             <Button
+                loading={isPending || sendingCode}
                 onClick={handleSubmit(onSubmit)}
                 type="button"
-                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold text-[#fff] lg:h-fit lg:px-7 mt-4  lg:text-lg"
+                className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('sign-up')}
             </Button>

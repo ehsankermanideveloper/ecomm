@@ -1,27 +1,27 @@
 'use client'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
+import { useCartActions } from '@/queries/cart/useCart'
 import { AvailablePaymentMethod } from '@/redux/cart/cartSlice'
 import { type FC } from 'react'
 
 interface SelectPaymentProps {
     availablePaymentMethods?: AvailablePaymentMethod[]
-    onSelect?: (id: AvailablePaymentMethod['id']) => void
     selectedPaymentMethodId?: string
 }
 
 const SelectPayment: FC<SelectPaymentProps> = ({
     availablePaymentMethods = [],
-    onSelect,
     selectedPaymentMethodId,
 }) => {
     const dir = useDir()
+    const { partialAddInfo } = useCartActions()
     return (
         <RadioGroup
             value={selectedPaymentMethodId}
             className="flex flex-col justify-start gap-3"
-            onValueChange={(e) => {
-                onSelect?.(e)
+            onValueChange={async (e) => {
+                await partialAddInfo({ paymentMethodId: e })
             }}
             dir={dir}
         >

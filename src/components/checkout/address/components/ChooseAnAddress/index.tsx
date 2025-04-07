@@ -19,15 +19,13 @@ import {
     User,
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FC, useCallback, useState, useEffect } from 'react'
+import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
-import { useRouter } from '@/navigation'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 interface ChooseAnAddressProps {
-    onChangeAddress?: (addressId: string) => void
     addressId?: string
     addresses?: AddressType[]
     handleClose?: () => void
@@ -35,11 +33,9 @@ interface ChooseAnAddressProps {
 
 const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     handleClose,
-    onChangeAddress,
     addressId,
     addresses,
 }) => {
-    const router = useRouter()
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const [activeType, setActionType] = useState<
@@ -57,28 +53,19 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             const defaultAddress =
                 addresses.find((addr) => addr.isDefault) || addresses[0]
             const defaultAddressId = defaultAddress.id
-            onChangeAddress?.(defaultAddressId)
             partialAddInfo({ addressId: defaultAddressId })
         }
-    }, [
-        addressId,
-        addresses,
-        onChangeAddress,
-        partialAddInfo,
-        refetchAddress,
-        refetchCart,
-    ])
+    }, [addressId, addresses])
 
     const handleSelectAddress = useCallback(
         async (id: string) => {
             if (id) {
-                onChangeAddress?.(id)
                 partialAddInfo({ addressId: id }).finally(() => {
                     handleClose?.()
                 })
             }
         },
-        [onChangeAddress, partialAddInfo, handleClose]
+        [partialAddInfo, handleClose]
     )
 
     const handleDelete = useCallback(() => {

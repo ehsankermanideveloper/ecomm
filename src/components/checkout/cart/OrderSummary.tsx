@@ -15,7 +15,7 @@ interface OrderSummaryProps {
     disabledButton?: boolean
     onClickHandle?: () => void
     cart?: CartData
-    isLoading?: boolean // پراپس جدید برای لودینگ
+    isLoading?: boolean
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -25,7 +25,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     disabledButton = false,
     onClickHandle,
     cart,
-    isLoading = false, // مقدار پیش‌فرض false
+    isLoading = false,
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()

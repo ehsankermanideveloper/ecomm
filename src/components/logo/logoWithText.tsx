@@ -6,19 +6,30 @@ import { cn } from '@/lib/utils'
 
 interface LogoWithTextProps {
     className?: string
+    link?: boolean
 }
 
-const LogoWithText: FC<LogoWithTextProps> = ({ className }) => {
+const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
+    if (link)
+        return (
+            <Link href={'/'} className="flex min-w-fit flex-row gap-2">
+                <Image
+                    src={Logo}
+                    alt=""
+                    className={cn('h-10 w-32 lg:h-12 lg:w-36', className)}
+                    width={200}
+                    height={100}
+                />
+            </Link>
+        )
     return (
-        <Link href={'/'} className="flex min-w-fit flex-row gap-2">
-            <Image
-                src={Logo}
-                alt=""
-                className={cn('h-20 w-24 lg:h-20 lg:w-36', className)}
-                width={200}
-                height={100}
-            />
-        </Link>
+        <Image
+            src={Logo}
+            alt=""
+            className={cn('h-10 w-32 lg:h-12 lg:w-36', className)}
+            width={200}
+            height={100}
+        />
     )
 }
 export default LogoWithText

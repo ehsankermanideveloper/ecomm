@@ -39,16 +39,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
     const t = useTranslations()
     const translateAuth = useTranslations()
-    const pathname = usePathname()
-    const { setModal } = useShowModal()
+
     const dispatch = useAppDispatch()
 
     const { param, setParamsFn, clearParams } = useParams()
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
-    const backUrl = param(ParamsEnum.backUrl)
-    const router = useRouter()
+
     const codeTime = param(ParamsEnum.codeTime)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
@@ -60,12 +58,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         watch,
         setValue,
         setError,
-        register,
+
         clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { mutate, isError, isSuccess, data, error, isPending } = useMutation({
+    const { mutate, isError, isPending } = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, result, snackbar }) => {
             if (success === false) {
@@ -76,7 +74,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 return
             }
             if (result?.token?.available === true) {
-                dispatch(login(result.token)).then(async () => {
+                dispatch(login(result.token)).finally(() => {
                     clearParams()
                 })
             } else if (
@@ -125,7 +123,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
 
                 const differenceInMilliseconds =
-                    120 - (currentTime - codeTimestamp) / 1000
+                    (codeTimestamp - currentTime) / 1000
                 const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
                 return differenceInSeconds > 0 ? differenceInSeconds : 0
@@ -170,8 +168,16 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     description={
                         <>
                             {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                            <span className="m-1 text-primary-600 underline">
-                                {emailOrPhoneNumber}
+                            <span
+                                className="cursor-pointer text-primary-600 underline"
+                                onClick={() => {
+                                    clearParams()
+                                    setParamsFn({
+                                        formType: FormType.getUserName,
+                                    })
+                                }}
+                            >
+                                {` ${emailOrPhoneNumber} `}
                             </span>
                             {t(
                                 'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
@@ -254,14 +260,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     ? t('Verify-Email-Address')
                     : t('Verify-Mobile-Number')}
             </Button>
-            <span
+            {/* <span
                 className="mx-auto cursor-pointer text-[#3570DB]"
                 onClick={() =>
                     setParamsFn({ formType: FormType.enterPassword })
                 }
             >
                 {t('sign-password')}
-            </span>
+            </span> */}
         </form>
     )
 }

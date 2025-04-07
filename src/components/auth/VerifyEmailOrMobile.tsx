@@ -75,7 +75,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 const codeTimestamp = parseInt(codeTime ?? '0', 10)
 
                 const differenceInMilliseconds =
-                    120 - (currentTime - codeTimestamp) / 1000
+                    (codeTimestamp-currentTime ) / 1000
                 const differenceInSeconds = Math.floor(differenceInMilliseconds)
 
                 return differenceInSeconds > 0 ? differenceInSeconds : 0
@@ -119,7 +119,13 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 description={
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
-                        <span className="text-primary-600 underline">
+                        <span
+                            className="text-primary-600 underline cursor-pointer"
+                            onClick={() => {
+                                clearParams()
+                                setParamsFn({ formType: FormType.getUserName })
+                            }}
+                        >
                             {` ${emailOrPhoneNumber} `}
                         </span>
                         {t(

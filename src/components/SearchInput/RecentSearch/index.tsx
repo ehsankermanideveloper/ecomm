@@ -1,4 +1,5 @@
-import Image from '@/components/image'
+import Image from 'next/image'
+
 import { Button } from '@/components/ui/button'
 import useSearchDeleteHistory from '@/queries/search/useSearchDeleteHistory'
 import { useQueryClient } from '@tanstack/react-query'

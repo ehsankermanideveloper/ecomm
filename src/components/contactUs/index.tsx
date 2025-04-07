@@ -3,8 +3,8 @@
 import { FormEvent, useState } from 'react'
 import ContainerPrimary from '../containers/primary'
 import { Input, TextArea } from '../form'
-import Image from '../image'
-import HeaderMobile from '../mobileLayout/headerMobile'
+import Image from 'next/image'
+
 import ContactUsButton from './button'
 import useContactUs from '@/queries/contact-us/useContactUs'
 import { useTranslations } from 'next-intl'
