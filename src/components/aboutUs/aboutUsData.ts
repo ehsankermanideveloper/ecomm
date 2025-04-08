@@ -1,6 +1,8 @@
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
-const supportAddress = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS
+const supportAddressEN = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_EN
+const supportAddressDARI = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_DARI
+const supportAddressPS = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_PS
 
 export default {
     en: `
@@ -42,7 +44,7 @@ We’re always eager to hear from you\! If you have any suggestions or would lik
 
 📧 **Email:** \` ${supportEmail} \`  
 📞 **Phone:** \` ${supportPhone} \`  
-📍 **Address:** \` ${supportAddress} \`  
+📍 **Address:** \` ${supportAddressEN} \`  
 
 We’re here to enhance your online shopping experience\! 
 
@@ -87,7 +89,7 @@ We’re here to enhance your online shopping experience\!
 
 📧 **ایمیل:** \` ${supportEmail} \`  
 📞 **تلفن:** \` ${supportPhone} \`  
-📍 **آدرس:** \` ${supportAddress} \`  
+📍 **آدرس:** \` ${supportAddressDARI} \`  
 
 ما اینجاییم تا تجربه خرید آنلاین شما را بهبود ببخشیم! 🚀  
 
@@ -131,7 +133,7 @@ We’re here to enhance your online shopping experience\!
 
 📧 **بریښنالیک:** \` ${supportEmail} \`  
 📞 **تلیفون:** \` ${supportPhone} \`  
-📍 **پته:** \` ${supportAddress} \`  
+📍 **پته:** \` ${supportAddressPS} \`  
 
 موږ دلته یو ترڅو ستاسو د آنلاین پیرود تجربه لا ښه کړو! 🚀  
 
