@@ -9,9 +9,9 @@ import {
 import { cn } from '@/lib/utils'
 import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { Response } from '@/queries/types'
 import {
     forwardRef,
     InputHTMLAttributes,
@@ -110,10 +110,13 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         }}
                     >
                         <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
-                            <SelectValue placeholder="...." />
+                            <SelectValue
+                                placeholder="...."
+                                onClick={() => console.log('hello')}
+                            />
                         </SelectTrigger>
-                        <SelectContent>
-                            <SelectGroup>
+                        <SelectContent className="!z-[100]">
+                            <SelectGroup className="">
                                 {countries?.result?.map((item) => (
                                     <SelectItem
                                         className="text-grayscale-700"
