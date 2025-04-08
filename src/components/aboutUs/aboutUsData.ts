@@ -36,14 +36,6 @@ We believe that online shopping should be **easy, transparent, and trustworthy.*
 
 ---
 
-### **Looking Ahead**
-
-Our goal is not just to build an online store but to **transform Afghanistan’s e-commerce landscape.** Over time, 4Sough will expand its product categories, develop a **marketplace model, launch online auctions, and even invest in local manufacturing of high-demand products.**
-
-We firmly believe that **the future of shopping in Afghanistan is digital, and 4Sough is at the forefront of this transformation.**
-
----
-
 ### **Get in Touch**
 
 We’re always eager to hear from you\! If you have any suggestions or would like to learn more about 4Sough, feel free to reach out to us:
@@ -89,14 +81,6 @@ We’re here to enhance your online shopping experience\!
 
 ---
 
-## چشم‌انداز آینده  
-
-هدف ما فقط ایجاد یک فروشگاه آنلاین نیست، بلکه **تحول در فضای تجارت الکترونیک افغانستان** است. با گذر زمان، **4Sough** دسته‌بندی محصولات خود را گسترش خواهد داد، مدل بازار (Marketplace) را توسعه خواهد داد، حراج‌های آنلاین را راه‌اندازی خواهد کرد، و حتی در تولید داخلی محصولات پرتقاضا سرمایه‌گذاری خواهد کرد.  
-
-ما معتقدیم که آینده خرید در افغانستان **دیجیتالی** است، و **4Sough** در خط مقدم این تحول قرار دارد.  
-
----
-
 ## با ما در تماس باشید  
 
 ما همیشه مشتاق شنیدن نظرات شما هستیم! اگر پیشنهادی دارید یا می‌خواهید درباره **4Sough** بیشتر بدانید، با ما در تماس باشید:  
@@ -138,14 +122,6 @@ We’re here to enhance your online shopping experience\!
 ✔ **وفاداري او انعامونه:** پیرودونکي د هر پیرود له لارې امتیازونه ترلاسه کوي، چې بیا یې د تخفیفونو او ځانګړو وړاندیزونو لپاره کارولی شي.  
 
 ✔ **دوامداره نوښت:** موږ د خپلو پیرودونکو نظریات ته غوږ نیسو او د هغوی اړتیاو ته په کتو خپل خدمات ښه کوو.  
-
----
-
-## راتلونکی لید  
-
-زموږ موخه یوازې د یو آنلاین پلورنځي جوړول نه دي، بلکې **د افغانستان د ای-کامرس بازار بدلون** دی. د وخت په تیریدو سره، **4Sough** به د محصولاتو کټګورۍ پراخې کړي، د بازار (Marketplace) ماډل ته وده ورکړي، آنلاین حراجونه پیل کړي، او حتی د لوړ تقاضا لرونکو محصولاتو په محلي تولید کې پانګونه وکړي.  
-
-موږ کلک باور لرو چې د افغانستان د پیرود راتلونکی **ډیجیټلي** دی، او **4Sough** د دې بدلون په لومړي صف کې دی.  
 
 ---
 
