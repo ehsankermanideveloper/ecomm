@@ -97,7 +97,7 @@ export default function Cart() {
             }
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
-                setIsLoading(false)
+                // setIsLoading(false)
             }
         } catch (error) {
             console.error('Error placing order:', error)
@@ -106,7 +106,7 @@ export default function Cart() {
 
     const handleCheckout = useCallback(async () => {
         try {
-            if (cart?.paymentMethodId) {
+            if (currentStep === 'payment' && cart?.paymentMethodId) {
                 await handleSubmit()
             } else {
                 const nextStep = STEPS[currentStep].next

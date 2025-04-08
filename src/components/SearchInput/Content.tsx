@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams, useRouter, useSearchParams } from 'next/navigation'
 
 const Icon = () => (
     <svg
@@ -40,13 +40,15 @@ const Content: FC<ContentProps> = ({
     handelRedirectToUrl = () => {},
     className,
 }) => {
+    const searchParams = useSearchParams()
+    const q = searchParams.get('q') as string
     const { locale } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
     const [searchKey, setSearchKey] = useState<string>('')
-    const [searchInputText, setSearchInputText] = useState<string>('')
+    const [searchInputText, setSearchInputText] = useState<string>(q)
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
@@ -74,10 +76,11 @@ const Content: FC<ContentProps> = ({
             <Icon />
             <input
                 ref={searchRef}
-                className="w-full h-10 bg-transparent hover:bg-transparent focus:outline-none"
+                className="h-10 w-full bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder={t('Search-Any-things-at-Chaharsough-online-Store')}
                 onFocus={() => setOpenSuggestions(true)}
                 onChange={(e) => setSearchInputText(e.target.value)}
+                value={searchInputText}
             />
             {openSuggestions && (
                 <Suggestions

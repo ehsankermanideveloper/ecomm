@@ -49,13 +49,18 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     const { partialAddInfo, refetch: refetchCart } = useCartActions()
 
     useEffect(() => {
-        if (!addressId && addresses && addresses.length > 0) {
-            const defaultAddress =
-                addresses.find((addr) => addr.isDefault) || addresses[0]
-            const defaultAddressId = defaultAddress.id
-            partialAddInfo({ addressId: defaultAddressId })
+        if (addresses && addresses.length > 0) {
+            const isAddressIdValid = addresses.some(
+                (addr) => addr.id === addressId
+            )
+            if (!addressId || !isAddressIdValid) {
+                const defaultAddress =
+                    addresses.find((addr) => addr.isDefault) || addresses[0]
+                const defaultAddressId = defaultAddress.id
+                partialAddInfo({ addressId: defaultAddressId })
+            }
         }
-    }, [addressId, addresses])
+    }, [addressId, addresses, partialAddInfo])
 
     const handleSelectAddress = useCallback(
         async (id: string) => {
@@ -73,6 +78,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
             deleteAddress.mutateAsync(addressId).then(async (res) => {
                 if (res?.success) {
                     await refetchAddress()
+                    await refetchCart()
                     toast.success(res?.snackbar?.message)
                     setActionType(undefined)
                 } else {

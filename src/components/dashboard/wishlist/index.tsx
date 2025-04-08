@@ -11,7 +11,7 @@ export default function Wishlist() {
     const { data } = useFavorites()
 
     return (
-        <React.Suspense fallback={<SkeletonProductList/>}>
+        <React.Suspense fallback={<SkeletonProductList />}>
             <LayoutMobile
                 title={t('my-list')}
                 backUrl="dashboard"
