@@ -27,7 +27,7 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const userData = useSelector(selectAuth, shallowEqual)
-    const {clearParams}=useParams()
+    const { clearParams } = useParams()
     const user = userData?.user
     const authStatus = userData?.status
 
@@ -35,10 +35,12 @@ export default function ButtonFavorite({
 
     const { data: dataFav, refetch } = useFavorites()
     useEffect(() => {
-        const favoriteItem = dataFav?.result?.find(
-            (item: any) => item.productInstance.id === productInstanceId
-        )
-        setStatus(!!favoriteItem)
+        if (dataFav) {
+            const favoriteItem = dataFav?.result?.find(
+                (item: any) => item.productInstance.id === productInstanceId
+            )
+            setStatus(!!favoriteItem)
+        }
     }, [dataFav, productInstanceId])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
