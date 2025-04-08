@@ -35,14 +35,14 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
 
             <div className="h-full p-5">{children}</div>
 
-            <div className="border-t-[1px] border-grayscale-100 p-3 text-center text-sm text-grayscale-700">
+            <div className="mx-auto max-w-[400px] whitespace-normal break-normal border-t border-grayscale-100 p-3 text-center text-sm leading-relaxed text-grayscale-700">
                 {translateAuth(
                     'By-continuing-you-acknowledge-that-you-have-read-and-agree-to-our'
                 )}
 
                 <Link
-                    //@ts-ignore
-                    href={'/terms'}
+                //@ts-ignore
+                    href="/terms"
                     className="font-semibold text-primary-600 underline"
                     onClick={onClose}
                 >
@@ -50,9 +50,9 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
                 </Link>
                 {` ${translateAuth('and')} `}
                 <Link
+                //@ts-ignore
+                    href="/policy"
                     className="font-semibold text-primary-600 underline"
-                    //@ts-ignore
-                    href={'/policy'}
                     onClick={onClose}
                 >
                     {` ${translateAuth('Privacy-policy')} `}
