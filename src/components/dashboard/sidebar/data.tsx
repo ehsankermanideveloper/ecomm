@@ -113,7 +113,7 @@ export const menuData_fa = [
     },
     {
         icon: <Heart size="1.5rem" variant="Outline" />,
-        name: 'فهرست من',
+        name: 'لیست علاقه مندی ها',
         link: '/dashboard/myList',
     },
     {
