@@ -1,5 +1,6 @@
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+const supportAddress = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS
 
 export default {
     en: `
@@ -47,9 +48,9 @@ We firmly believe that **the future of shopping in Afghanistan is digital, and 4
 
 We’re always eager to hear from you\! If you have any suggestions or would like to learn more about 4Sough, feel free to reach out to us:
 
-📧 **Email:** [${supportEmail}](mailto:${supportEmail})  
-📞 **Phone:** [${supportPhone}](tel:${supportPhone})  
-📍 **Address:** Herat, Afghanistan  
+📧 **Email:** \` ${supportEmail} \`  
+📞 **Phone:** \` ${supportPhone} \`  
+📍 **Address:** \` ${supportAddress} \`  
 
 We’re here to enhance your online shopping experience\! 
 
@@ -100,9 +101,9 @@ We’re here to enhance your online shopping experience\!
 
 ما همیشه مشتاق شنیدن نظرات شما هستیم! اگر پیشنهادی دارید یا می‌خواهید درباره **4Sough** بیشتر بدانید، با ما در تماس باشید:  
 
-📧 **ایمیل:** [${supportEmail}](mailto:${supportEmail})  
-📞 **تلفن:** [${supportPhone}](tel:${supportPhone})  
-📍 **آدرس:** هرات، افغانستان  
+📧 **ایمیل:** \` ${supportEmail} \`  
+📞 **تلفن:** \` ${supportPhone} \`  
+📍 **آدرس:** \` ${supportAddress} \`  
 
 ما اینجاییم تا تجربه خرید آنلاین شما را بهبود ببخشیم! 🚀  
 
@@ -152,9 +153,9 @@ We’re here to enhance your online shopping experience\!
 
 موږ تل ستاسو نظریات اورېدو ته لیواله یو! که تاسو کومه مشوره لرئ یا د **4Sough** په اړه نور معلومات ترلاسه کول غواړئ، له موږ سره اړیکه ونیسئ:  
 
-📧 **بریښنالیک:** [${supportEmail}](mailto:${supportEmail})  
-📞 **تلیفون:** [${supportPhone}](tel:${supportPhone})  
-📍 **پته:** هرات، افغانستان  
+📧 **بریښنالیک:** \` ${supportEmail} \`  
+📞 **تلیفون:** \` ${supportPhone} \`  
+📍 **پته:** \` ${supportAddress} \`  
 
 موږ دلته یو ترڅو ستاسو د آنلاین پیرود تجربه لا ښه کړو! 🚀  
 
