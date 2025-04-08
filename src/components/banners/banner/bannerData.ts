@@ -6,11 +6,11 @@ export default {
         },
         '2': {
             image: '/images/banners/2.png',
-            link: '/search?q=school',
+            link: '/search?q=art',
         },
         '3': {
             image: '/images/banners/3.png',
-            link: '/search?q=art',
+            link: '/search?q=school',
         },
         '4': {
             image: '/images/banners/4.png',
@@ -44,11 +44,11 @@ export default {
         },
         '2': {
             image: '/images/banners-fa/2.png',
-            link: '/search?q=school',
+            link: '/search?q=art',
         },
         '3': {
             image: '/images/banners-fa/3.png',
-            link: '/search?q=art',
+            link: '/search?q=school',
         },
         '4': {
             image: '/images/banners-fa/4.png',
@@ -82,11 +82,11 @@ export default {
         },
         '2': {
             image: '/images/banners-ps/2.png',
-            link: '/search?q=school',
+            link: '/search?q=art',
         },
         '3': {
             image: '/images/banners-ps/3.png',
-            link: '/search?q=art',
+            link: '/search?q=school',
         },
         '4': {
             image: '/images/banners-ps/4.png',
