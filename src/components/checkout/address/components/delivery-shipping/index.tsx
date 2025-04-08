@@ -1,28 +1,31 @@
 'use client'
 
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import { Truck } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
-import useDir from '@/hooks/useDir'
+import useLoading from '@/hooks/useLoading'
 
 interface DeliveryShippingProps {
     className?: string
 }
 
 const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
-    const t = useTranslations()
     const dir = useDir()
+    const { setLoading } = useLoading()
 
     const { partialAddInfo, cart } = useCartActions()
 
     const handleSelect = useCallback(
         (shipmentMethodId: string) => {
             if (cart?.address) {
-                partialAddInfo?.({ shipmentMethodId })
+                setLoading(true)
+                partialAddInfo?.({ shipmentMethodId }).then((res) => {
+                    if (res.success) setLoading(false)
+                })
             }
         },
         [cart?.address]

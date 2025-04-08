@@ -35,12 +35,20 @@ export default function ContactUs() {
         e.preventDefault()
 
         const mailtoLink = `mailto:support@bsla.com?subject=Contact Form Submission&body=Name: ${encodeURIComponent(
-            form.name as string
-        )}%0APhone: ${encodeURIComponent(form.phone as string)}%0AMessage: ${encodeURIComponent(
-            form.message as string
+            form.name
+        )}%0APhone: ${encodeURIComponent(form.phone)}%0AMessage: ${encodeURIComponent(
+            form.message
         )}`
 
-        window.location.href = mailtoLink
+        const link = document.createElement('a')
+        link.href = mailtoLink
+        link.style.display = 'none'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+
+        // window.open(mailtoLink, '_self')
+
         setForm({
             name: '',
             phone: '',
@@ -49,8 +57,8 @@ export default function ContactUs() {
     }
     return (
         <LayoutMobile title={t('contact-us')} backUrl="/">
-            <ContainerPrimary className="py-20">
-                <div className="relative mx-auto flex max-w-[39rem] items-center justify-center">
+            <ContainerPrimary className="lg:py-20">
+                <div className="relative flex items-center justify-center md:mx-auto md:max-w-[39rem]">
                     <Image
                         src={'/images/map-pattern.png'}
                         priority={false}
@@ -60,14 +68,14 @@ export default function ContactUs() {
                     />
 
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 text-center">
-                        <h2 className="text-5xl font-bold">
+                        <h2 className="text-3xl font-bold lg:text-5xl">
                             <div
                                 dangerouslySetInnerHTML={{
                                     __html: data?.title,
                                 }}
                             />
                         </h2>
-                        <p className="text-lg font-medium text-grayscale-950">
+                        <p className="font-medium text-grayscale-950 lg:text-lg">
                             {data?.description}
                         </p>
                     </div>
@@ -76,10 +84,11 @@ export default function ContactUs() {
                 <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
                     <div>
                         <form
-                            className="grid grid-cols-2 gap-6"
+                            className="flex grid-cols-1 flex-col gap-6 pt-4 md:grid md:grid-cols-2 md:pt-0"
                             onSubmit={handleSubmit}
                         >
                             <Input
+                                type="text"
                                 label={t('name-full')}
                                 value={form.name}
                                 onChange={handleChange}
@@ -87,6 +96,7 @@ export default function ContactUs() {
                                 name="name"
                             />
                             <Input
+                                type="tel"
                                 label={t('phone-number')}
                                 value={form.phone}
                                 onChange={handleChange}
@@ -119,7 +129,7 @@ export default function ContactUs() {
                             </div>
                         </form>
 
-                        <div className="mt-10 flex gap-10">
+                        <div className="mt-10 flex flex-col gap-10 md:flex-row">
                             <ContactUsButton
                                 type="tel"
                                 title={t('call')}
@@ -144,7 +154,7 @@ export default function ContactUs() {
 
                 <div className="mt-10 flex flex-col gap-10">
                     <div className="flex flex-col items-center gap-5">
-                        <h2 className="text-5xl font-bold">
+                        <h2 className="text-3xl font-bold lg:text-5xl">
                             {data?.popularInquiries}
                         </h2>
                         <p className="text-xl text-grayscale-950">

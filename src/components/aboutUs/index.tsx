@@ -1,14 +1,7 @@
 'use client'
 
 import useAboutUs from '@/queries/about-us/useAboutUs'
-import {
-    Airplane,
-    ArrowLeft2,
-    ArrowRight2,
-    Card,
-    I3Dcube,
-    Profile,
-} from 'iconsax-react'
+import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Markdown from 'react-markdown'
@@ -20,56 +13,6 @@ import ContainerPrimary from '../containers/primary'
 import { Locale } from '@/i18n/routing'
 import LayoutMobile from '../mobileLayout'
 import aboutUsData from './aboutUsData'
-
-const dataCardOffer = [
-    {
-        title: 'Diverse Selection',
-        description:
-            'From handcrafted items to vintage finds and everyday essentials, our marketplace features products across various categories, ensuring there’s something for everyone.',
-    },
-    {
-        title: 'Empowering Sellers',
-        description:
-            'We are committed to empowering small businesses and artisans by providing them with the tools they need to reach a broader audience.',
-    },
-    {
-        title: 'Community Focused',
-        description:
-            'We are more than just a marketplace; we are a community. We believe in fostering connections between buyers and sellers, encouraging dialogue, and promoting collaboration. ',
-    },
-    {
-        title: 'User Focus',
-        description:
-            'Your satisfaction is our priority. Our user-friendly platform, secure payment options, and responsive customer service are designed to make your shopping experience seamless and enjoyable.',
-    },
-]
-
-const dataCardValues = [
-    {
-        icon: <Airplane variant="Bold" size={48} />,
-        title: 'Fully integrated',
-        description:
-            'We get insulted by others, lose trust for those We get back freezes',
-    },
-    {
-        icon: <Card variant="Bold" size={48} />,
-        title: 'Payments functionality',
-        description:
-            'We get insulted by others, lose trust for those We get back freezes',
-    },
-    {
-        icon: <I3Dcube variant="Bold" size={48} />,
-        title: 'Prebuilt components',
-        description:
-            'We get insulted by others, lose trust for those We get back freezes',
-    },
-    {
-        icon: <Profile variant="Bold" size={48} />,
-        title: 'Improved platform',
-        description:
-            'We get insulted by others, lose trust for those We get back freezes',
-    },
-]
 
 const dataSlide = [
     {
