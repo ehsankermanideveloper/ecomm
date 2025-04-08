@@ -44,7 +44,8 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                 dir={dir}
             >
                 {cart?.availableShipmentMethods?.map((method) => (
-                    <div
+                    <label
+                        htmlFor={method.id}
                         key={method.id}
                         className={cn(
                             'flex w-full items-start gap-5',
@@ -86,7 +87,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                 <SelectTimes className="mt-6" />
                             )}
                         </div>
-                    </div>
+                    </label>
                 ))}
             </RadioGroup>
         </>
