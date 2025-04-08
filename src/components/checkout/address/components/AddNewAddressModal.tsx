@@ -35,6 +35,7 @@ export type CardAddress = {
     label?: string
     isDefault?: boolean
     deliveryDescription?: string
+    isRecipientMyself?: boolean
 }
 
 type LocationType = {
@@ -84,6 +85,7 @@ const AddNewAddressModal = ({
               label: address?.label,
               deliveryDescription: address?.deliveryDescription,
               isDefault: address?.isDefault,
+              isRecipientMyself: address?.isRecipientMyself,
           }
         : undefined
 
@@ -96,11 +98,7 @@ const AddNewAddressModal = ({
         updateAddress,
         refetch: refetchAddress,
     } = useAddresses()
-    const {
-        partialAddInfo,
-        partialAddInfoPending,
-        refetch: refetchCart,
-    } = useCartActions()
+    const { partialAddInfo, partialAddInfoPending } = useCartActions()
 
     const {
         register,
@@ -110,7 +108,9 @@ const AddNewAddressModal = ({
         setValue,
         getValues,
     } = useForm<CardAddress>({ defaultValues })
-    const [isRecipient, setIsRecipient] = useState<boolean>(false)
+    const [isRecipient, setIsRecipient] = useState<boolean>(
+        defaultValues?.isRecipientMyself as boolean
+    )
 
     const onSubmit: SubmitHandler<CardAddress> = (data) => {
         if (!pinAddress?.address) {
@@ -149,6 +149,7 @@ const AddNewAddressModal = ({
             deliveryDescription,
             label,
             isDefault,
+            isRecipientMyself: isRecipient,
         }
 
         const handleSuccess = async () => {
