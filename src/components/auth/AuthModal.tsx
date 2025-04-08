@@ -83,18 +83,6 @@ export function AuthModal({
                 return <VerifyCodeForgotPassword />
             default:
                 return <GetNumberOrEmailForm />
-                    return <ChangePasswordForm />
-                    // return <CaptchaCode />
-                    // return <AddEmailAddress onClose={onClose} />
-                    // return <AddPhoneNumber onClose={onClose} />
-                    // return <CreatePasswordForm handleClose={onClose} />
-                    // return <SignUp />
-                    // return <SignupWithEmailField />
-                    // return <SignupWithPhoneField />
-                    // return <Congratulations />
-                    // return <VerifyEmailOrMobile inputType={InputType.VerifyPhone} />
-                    // return <VerifyEmailOrMobile inputType={InputType.VerifyEmail} />
-                    // return <VerifyCodeForgotPassword />
         }
     }
 

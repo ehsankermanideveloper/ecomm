@@ -13,6 +13,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import TitlePage from './components/TitlePage'
+import useTimeLeft from './hooks/useTimeLeft'
 
 interface VerifyCodeForgotPasswordProps {}
 
@@ -22,15 +23,15 @@ interface IFormInput {
 }
 
 const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
-    const [timeLeft, setTimeLeft] = useState<number>(120)
+   
 
     const t = useTranslations()
-    const translateAuth = useTranslations()
 
     const { param, setParamsFn, clearParams } = useParams()
 
     const codeTime = param(ParamsEnum.codeTime)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
+    const { time, timeLeft } = useTimeLeft({ codeTime })
 
     const {
         handleSubmit,
@@ -54,21 +55,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
         },
     })
 
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setTimeLeft(() => {
-                const currentTime = Math.floor(Date.now())
-                const codeTimestamp = parseInt(codeTime ?? '0', 10)
-
-                const differenceInMilliseconds =
-                    (codeTimestamp-currentTime ) / 1000
-                const differenceInSeconds = Math.floor(differenceInMilliseconds)
-
-                return differenceInSeconds > 0 ? differenceInSeconds : 0
-            })
-        }, 1000)
-        return () => clearInterval(timerId)
-    }, [])
+    
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         if (emailOrPhoneNumber)
@@ -159,7 +146,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={120}
+                seconds={time}
                 className="mx-auto"
             />
 

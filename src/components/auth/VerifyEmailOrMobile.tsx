@@ -13,6 +13,7 @@ import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { cn } from '@/lib/utils'
 import TitlePage from './components/TitlePage'
+import useTimeLeft from './hooks/useTimeLeft'
 
 export enum InputType {
     VerifyEmail = 'VerifyEmail',
@@ -29,16 +30,13 @@ interface IFormInput {
 }
 
 const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
-    const [timeLeft, setTimeLeft] = useState<number>(120)
-
     const t = useTranslations()
-    const translateAuth = useTranslations()
 
     const { param, setParamsFn, clearParams } = useParams()
 
     const codeTime = param(ParamsEnum.codeTime)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
-
+    const { time, timeLeft } = useTimeLeft({ codeTime })
     const {
         handleSubmit,
         watch,
@@ -68,21 +66,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         },
     })
 
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setTimeLeft(() => {
-                const currentTime = Math.floor(Date.now())
-                const codeTimestamp = parseInt(codeTime ?? '0', 10)
-
-                const differenceInMilliseconds =
-                    (codeTimestamp-currentTime ) / 1000
-                const differenceInSeconds = Math.floor(differenceInMilliseconds)
-
-                return differenceInSeconds > 0 ? differenceInSeconds : 0
-            })
-        }, 1000)
-        return () => clearInterval(timerId)
-    }, [])
+   
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         if (emailOrPhoneNumber)
@@ -120,7 +104,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                         <span
-                            className="text-primary-600 underline cursor-pointer"
+                            className="cursor-pointer text-primary-600 underline"
                             onClick={() => {
                                 clearParams()
                                 setParamsFn({ formType: FormType.getUserName })
@@ -174,7 +158,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={120}
+                seconds={time}
                 className="mx-auto"
             />
 
