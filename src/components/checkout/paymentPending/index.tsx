@@ -1,17 +1,15 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import { Button } from '@/components/ui/button'
-import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
-import OrderSummaryView from '../cart/OrderSummaryView'
-import useOrderDetails from '@/queries/order/useOrderDetails'
-import { useTranslations } from 'next-intl'
-import useOrderPaymentContent from '@/queries/bankTransfer/useOrderPaymentContent'
-import { useEffect } from 'react'
 import Modal2 from '@/components/modals/modal2'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
-import { useRouter } from '@/navigation'
 import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
+import { useRouter } from '@/navigation'
+import useOrderDetails from '@/queries/order/useOrderDetails'
+import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import OrderSummaryView from '../cart/OrderSummaryView'
+import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 type Props = { orderCode: string }
 
@@ -95,18 +93,22 @@ export default function PaymentPending({ orderCode }: Props) {
 
                     <div className="flex flex-col gap-2 font-bold text-grayscale-950">
                         {[
-                            { name: t('bank-name'), value: t('azizi-bank') },
+                            {
+                                name: t('bank-name'),
+                                value: process.env.NEXT_PUBLIC_Bank_Name,
+                            },
                             {
                                 name: t('account-name'),
-                                value: '4Sough eCommerce',
+                                value: process.env.NEXT_PUBLIC_Account_Name,
                             },
                             {
                                 name: t('account-number'),
-                                value: '1234-5678-9101-1121',
+                                value: process.env
+                                    .NEXT_PUBLIC_AFN_Account_Number,
                             },
                             {
                                 name: t('IBAN'),
-                                value: 'AZIZIBAN Number',
+                                value: process.env.NEXT_PUBLIC_IBAN,
                             },
                         ].map((item, index) => (
                             <p
