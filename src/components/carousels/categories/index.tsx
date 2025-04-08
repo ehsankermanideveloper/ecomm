@@ -5,18 +5,20 @@ import useWidgets from '@/queries/widgets/useWidgets'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
 import { Link } from '@/navigation'
+import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
 
-export default function CarouselCategories() {
-    const { data } = useWidgets()
-
-    const categories = data?.productCategoryWidget
+export default function CarouselCategories({
+    data,
+}: {
+    data: WidgetsDataType['productCategoryWidget']
+}) {
+    if (data?.data?.length === 0) return null
 
     return (
         <ContainerPrimary className="relative mt-10 lg:mt-20">
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
-                
                 responsive={{
                     320: {
                         slidesPerView: 3.5,
@@ -28,7 +30,7 @@ export default function CarouselCategories() {
                     },
                 }}
             >
-                {categories?.data?.map((category: any) => {
+                {data?.data?.map((category: any) => {
                     const slug = category?.slug
                     const image =
                         category?.image?.link ||

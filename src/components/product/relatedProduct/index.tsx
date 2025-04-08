@@ -11,13 +11,13 @@ interface RelatedProductProps {
 }
 
 const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
-    const { slug } = useParams()
+    const { slug, locale } = useParams()
     const translateProduct = useTranslations()
     const { data } = useProductRelated({
+        locale: locale as string,
         categorySlug,
         productId: slug[0],
     })
-
 
     return (
         <ContainerPrimary className="pb-10">

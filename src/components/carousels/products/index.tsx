@@ -21,11 +21,11 @@ export default function CarouselProducts({
     data,
     className,
 }: Props) {
-    // Utility function to generate IDs
+    if (data?.length === 0) return null
+
     const generateId = (base: string) =>
         base.toLocaleLowerCase().split(' ').join('-')
 
-    // Define navigation IDs based on title
     const name = generateId(title ?? 'carousel')
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`

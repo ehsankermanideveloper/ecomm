@@ -1,7 +1,6 @@
+'use client'
 import useDir from '@/hooks/useDir'
 import useMegaCategories from '@/queries/categories/useMegaCategories'
-import { HambergerMenu } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import {
     Menubar,
@@ -10,20 +9,14 @@ import {
     MenubarTrigger,
 } from '../ui/menubar'
 import ShowCategory from './ShowCategory'
+import { useParams } from 'next/navigation'
 
 interface CategoryMenuProps {}
 
 const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
-    const t = useTranslations()
-    const categoryData = useMegaCategories()
+    const {locale}=useParams()
+    const categoryData = useMegaCategories(locale as string)
     const dir = useDir()
-
-    // const data = {
-    //     name: t('all-Categories'),
-    //     id: 'All-Categories',
-    //     url: '',
-    //     children: [],
-    // }
 
     return (
         <Menubar className="border-none bg-transparent" dir={dir}>

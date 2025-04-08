@@ -1,7 +1,6 @@
 'use client'
 
 import Image from '@/components/image'
-import SearchInput from '@/components/SearchInput'
 import useResponsive from '@/lib/useResponsive'
 import { Link, redirect } from '@/navigation'
 import useMegaCategories from '@/queries/categories/useMegaCategories'
@@ -10,9 +9,10 @@ import { useMemo, useState } from 'react'
 
 export default function CategoryMobile() {
     const { isDesktop } = useResponsive()
-    const { data } = useMegaCategories()
-    const categories = data?.result || []
     const locale = useLocale()
+    const { data } = useMegaCategories(locale as string)
+
+    const categories = data?.result || []
 
     const [categoryId, setCategoryId] = useState<string>()
 

@@ -1,6 +1,6 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
-import { Price, Response } from '../types'
+import { Response } from '../types'
 
 export type MainCategory = {
     id: string
@@ -53,11 +53,16 @@ export type WidgetsResultType = (
     | ProductCategoryWidget
 )[]
 
-export default async function getWidgetsData(): Promise<WidgetsDataType> {
+export default async function getWidgetsData({
+    locale,
+}: {
+    locale?: string
+}): Promise<WidgetsDataType> {
     const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
         '/market/widgets',
         {
-            next: { revalidate: 60 },
+            headers: locale ? { 'Accept-Language': locale } : {},
+            next: { revalidate: 2 * 60 },
         }
     ).then((r) => r?.json())
 

@@ -10,8 +10,8 @@ export default async function fetchWithAuth(
     options: RequestInit = {}
 ): Promise<Response> {
     const { store } = await import('@/redux/store')
-
-    const language = Cookies.get('NEXT_LOCALE') || defaultLocale
+    const locale = Cookies.get('NEXT_LOCALE')
+    const language = locale
 
     const token = await getSession()
     const accessToken = token.accessToken
@@ -20,7 +20,10 @@ export default async function fetchWithAuth(
     if (accessToken) {
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
-    headers.set('Accept-Language', language)
+
+    if (language) {
+        headers.set('Accept-Language', language)
+    }
     const optionsWithAuth = {
         ...options,
         headers,

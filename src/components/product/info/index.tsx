@@ -1,8 +1,8 @@
+'use client'
 import ButtonFavorite from '@/components/buttons/favorite'
 import Modal2 from '@/components/modals/modal2'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
-import { Link } from '@/navigation'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Share, ShieldTick } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
@@ -136,8 +136,9 @@ export default function InformationProduct({
 
                 <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
                     <ShieldTick size="1.5rem" />
-                    <span>{translateProduct('authenticity-and-health-guarantee')}</span>
-                    
+                    <span>
+                        {translateProduct('authenticity-and-health-guarantee')}
+                    </span>
                 </div>
             </div>
 

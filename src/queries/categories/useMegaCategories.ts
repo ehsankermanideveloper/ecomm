@@ -29,11 +29,14 @@ export type MenuTreeCategoriesItemType = {
     children?: MenuTreeCategoriesItemType[]
 }
 
-export default function useMegaCategories() {
+export default function useMegaCategories(locale?: string) {
     return useQuery({
-        queryKey: ['megaCategories'],
+        queryKey: ['megaCategories',locale],
         queryFn: async (): Promise<Response<MenuTreeCategoriesItemType[]>> => {
-            return await fetchWithAuth('/categories/tree').then((r) => r.json())
+            return await fetchWithAuth('/categories/tree', {
+                headers: locale ? { 'Accept-Language': locale } : {},
+                next: { revalidate: 2 * 60 },
+            }).then((r) => r.json())
         },
     })
 }
