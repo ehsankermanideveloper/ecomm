@@ -80,8 +80,13 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 ) => (
                                     <li key={`company-item-${index}`}>
                                         <Link
-                                            // @ts-expect-error
-                                            href={item.link}
+                                            href={item.link as any}
+                                            target={
+                                                item.link ===
+                                                'https://ecomm-dev-seller.liara.run'
+                                                    ? '_blank'
+                                                    : '_self'
+                                            }
                                         >
                                             {item.name}
                                         </Link>

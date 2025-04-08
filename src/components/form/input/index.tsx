@@ -2,7 +2,7 @@ import { type Input } from './type'
 
 export function Input({ label, required, ...rest }: Input) {
     return (
-        <label className="relative flex flex-col gap-1.5">
+        <label className="relative flex w-full flex-col gap-1.5">
             <p className="flex items-center gap-1.5 text-sm font-medium text-[#3E5D66]">
                 {label}
                 {required && <span className="text-error-600">*</span>}

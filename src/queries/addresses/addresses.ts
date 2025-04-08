@@ -60,6 +60,7 @@ export type AddressType = {
     label?: string
     isDefault?: boolean
     deliveryDescription?: string
+    isRecipientMyself?: boolean
 }
 
 export type GetAddressWithLocationType = {
