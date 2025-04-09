@@ -42,7 +42,7 @@ export default function useOrderList(
         enabled: !!status,
         queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
             const response = await fetchWithAuth(
-                `/orders?size=${size}&offset=${pageParam}&${status && arrayToQueryString({ name: 'status', value: status })}`
+                `/orders?size=100&offset=${pageParam}&${status && arrayToQueryString({ name: 'status', value: status })}`
             )
             return await response.json()
         },

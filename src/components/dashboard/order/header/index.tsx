@@ -1,23 +1,21 @@
 'use client'
 import { cn } from '@/lib/utils'
 
-import useOrderCount from '@/queries/order/useOrderCount'
-import { useTranslations } from 'next-intl'
+import useOrderList from '@/queries/order/useOrderCount'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
 export default function OrderHeader() {
-    const t = useTranslations()
     const { locale, slug } = useParams()
 
-    const { orderCounts } = useOrderCount()
+    const { orderCounts } = useOrderList()
 
     return (
         <>
             <nav className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]">
                 {orderCounts?.data?.result
                     ?.filter((tab) => Number(tab?.count) > 0)
-                    .map((tab) => (
+                    ?.map((tab) => (
                         <Link
                             key={`tab-${tab?.type}`}
                             href={`/${locale}/dashboard/order/${String(tab?.type)}`}

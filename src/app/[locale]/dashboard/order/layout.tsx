@@ -22,9 +22,7 @@ export default function OrderLayout({ children }: Children) {
     )
     return (
         <LayoutMobile title={t('order-history')} backUrl="/dashboard">
-            <React.Suspense>
-                <OrderHeader />
-            </React.Suspense>
+            <OrderHeader />
             {children}
         </LayoutMobile>
     )
