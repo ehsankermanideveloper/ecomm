@@ -7,6 +7,7 @@ import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { startTransition, useEffect, type FC } from 'react'
+
 import {
     Select,
     SelectContent,
@@ -14,6 +15,7 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
+import Cookies from 'js-cookie'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -27,6 +29,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
 
     const handleChangeLocale = async (locale: LocaleCode) => {
         startTransition(() => {
+            Cookies.set('NEXT_LOCALE', locale)
             replace(
                 // @ts-expect-error
                 { pathname: pathname + window.location.search, params },

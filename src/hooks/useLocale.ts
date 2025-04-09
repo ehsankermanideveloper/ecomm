@@ -49,7 +49,8 @@ const LOCALE_COOKIE_NAME = 'NEXT_LOCALE'
 
 const useLocale = () => {
     const params = useParams()
-    const localeCode = (params?.locale ?? DEFAULT_LOCALE.locale) as LocaleCode
+    const localeCode = ((Cookies.get('NEXT_LOCALE') || params?.locale) ??
+        DEFAULT_LOCALE.locale) as LocaleCode
 
     const { data } = useLanguages()
     const locales: LanguagesResultType[] = data?.result ?? []
