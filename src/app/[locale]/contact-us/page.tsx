@@ -1,5 +1,4 @@
 import ContactUs from '@/components/contactUs'
-import React from 'react'
 
 export async function generateMetadata({
     params,

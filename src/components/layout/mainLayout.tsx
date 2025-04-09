@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, type FC, type ReactNode } from 'react'
+import { Suspense, useEffect, type FC, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import Footer from '../footer'
 import dynamic from 'next/dynamic'
@@ -46,7 +46,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
         }
     }, [])
 
-    const Header = dynamic(() => import('@/components/headers/header'))
+    const Header = dynamic(() => import('@/components/headers/header'),{ ssr: false })
 
     return (
         <div
@@ -55,7 +55,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-            <Header lg />
+            <Suspense>
+                <Header lg />
+            </Suspense>
             <div className="pb-24 lg:pb-0">{children}</div>
             <Footer />
         </div>

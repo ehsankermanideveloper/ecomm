@@ -1,7 +1,4 @@
-import { useEffect } from 'react'
-
-import useLocale from '@/hooks/useLocale'
-import { useState } from 'react'
+import { LocaleCode } from '@/hooks/useLocale'
 
 const fa = {
     title: `درباره ای‌کام!`,
@@ -231,24 +228,15 @@ const en = {
     descriptionFooter: `Thank you for being a part of the [Your Marketplace Name] family. Together, let’s celebrate creativity, craftsmanship, and community! For any inquiries, feel free to contact us at [contact information]. Follow us on [social media links] to stay updated on new arrivals, promotions, and more. Happy shopping!`,
 }
 
-export default function useAboutUs() {
-    const { locale } = useLocale()
-    const [data, setData] = useState<any>({})
+export default async function getAboutUsData(locale: LocaleCode) {
+    switch (locale) {
+        case 'fa-AF':
+            return fa
 
-    useEffect(() => {
-        switch (locale?.localeCode) {
-            case 'fa-AF':
-                setData(fa)
-                break
-            case 'ps':
-                setData(ps)
-                break
+        case 'ps':
+            return ps
 
-            case 'en':
-                setData(en)
-                break
-        }
-    }, [locale])
-
-    return data as typeof data
+        case 'en':
+            return en
+    }
 }
