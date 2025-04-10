@@ -88,14 +88,18 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
         >
             <TitlePage title={translateAuth('captcha-title')} />
 
-            <div className="h-20">{captcha}</div>
+            <div className="m-auto flex h-20 w-full flex-row justify-center text-center">
+                {captcha}
+            </div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
+                className='text-2xl'
                     style={{ direction: 'ltr' }}
                     autoFocus
                     placeholder="----"
                     label={translateAuth('captcha-title')}
                     {...register('captchaCode')}
+                    icon={captcha}
                 />
                 {errors.captchaCode && (
                     <span className="text-red-500">

@@ -33,6 +33,7 @@ export type PhoneNumberInputProps = {
     icon?: ReactNode
     error?: string
     className?: string
+    value?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
@@ -44,7 +45,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             onChangeValue = () => {},
             button,
             error,
-
+            value,
             className,
             ...rest
         },
@@ -112,7 +113,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
                             <SelectValue
                                 placeholder="...."
-                                onClick={() => console.log('hello')}
                             />
                         </SelectTrigger>
                         <SelectContent className="!z-[100]">
@@ -127,6 +127,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         </SelectContent>
                     </Select>
                     <input
+                        value={value}
                         onChange={(e) => handleChange(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"

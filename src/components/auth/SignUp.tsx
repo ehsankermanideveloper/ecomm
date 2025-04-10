@@ -6,13 +6,11 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams from './hooks/useParams'
 
-import { CountryType } from '@/queries/addresses/addresses'
 import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
-import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
-import { Response } from '@/queries/types'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
+import moment from 'moment-jalaali'
 import { DatePickerInput } from '../form/datePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { FormType } from './AuthModal'
@@ -34,6 +32,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
 
     const {
+        watch,
         setValue,
         register,
         getValues,
@@ -171,23 +170,51 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
+                    locale="fa"
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
                         setValue(
                             'birthDate',
-                            `${date?.year}/${date?.month}/${date?.day}`
+                            moment(
+                                `${date?.year}-${date?.month}-${date?.day}`,
+                                'jYYYY-jMM-jDD'
+                            ).format('YYYY-MM-DD')
                         )
                     }}
+                    value={
+                        watch('birthDate')
+                            ? {
+                                  year: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jYear(),
+                                  day: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jDate(),
+                                  month:
+                                      moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jMonth() + 1,
+                              }
+                            : undefined
+                    }
                     calendarPopperPosition="top"
                     placeholder={t('date-of-birth')}
                     label={t('select-date-of-birth')}
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
+                    defaultDate={{
+                        year: Number(moment(new Date()).format('jYYYY')) - 20,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
+                    }}
                     maximumDate={{
-                        year: new Date().getFullYear(),
-                        month: new Date().getMonth() + 1,
-                        day: new Date().getDate(),
+                        year: Number(moment(new Date()).format('jYYYY')) - 13,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
                     }}
                     {...register('birthDate', {
                         required: {

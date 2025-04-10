@@ -1,8 +1,8 @@
 'use client'
 
 import useUserData from '@/queries/user/useUserData'
-import { format } from 'date-fns'
 import { Edit, Lock } from 'iconsax-react'
+import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import ChangePasswordForm from './component/ChangePasswordForm'
@@ -96,7 +96,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                         label={t('birthday-your')}
                         value={
                             userData?.birthDate
-                                ? format(userData?.birthDate, 'yyyy,MMM,dd')
+                                ? moment(userData?.birthDate).format('jYYYY/jMM/jDD')
                                 : ''
                         }
                         editForm={EditBirthDateForm}

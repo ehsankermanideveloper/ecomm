@@ -5,6 +5,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import moment from 'moment-jalaali'
 
 import { emailRegex } from '@/lib/regex'
 import { TypeOfAction } from '@/queries/auth'
@@ -46,6 +47,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         register,
         getValues,
         unregister,
+        setError,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -156,18 +158,35 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                    onSelectDate={(date) =>
+                    locale="fa"
+                    onSelectDate={(date) => {
+                        setError('birthDate', { message: '' })
                         setValue(
                             'birthDate',
-                            format(
-                                parse(
-                                    `${date.year}/${date.month}/${date.day}`,
-                                    'y/m/d',
-                                    new Date()
-                                ),
-                                'yyyy-mm-dd'
-                            )
+                            moment(
+                                `${date?.year}-${date?.month}-${date?.day}`,
+                                'jYYYY-jMM-jDD'
+                            ).format('YYYY-MM-DD')
                         )
+                    }}
+                    value={
+                        watch('birthDate')
+                            ? {
+                                  year: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jYear(),
+                                  day: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jDate(),
+                                  month:
+                                      moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jMonth() + 1,
+                              }
+                            : undefined
                     }
                     calendarPopperPosition="top"
                     placeholder={t('date-of-birth')}
@@ -175,10 +194,15 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
+                    defaultDate={{
+                        year: Number(moment(new Date()).format('jYYYY')) - 20,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
+                    }}
                     maximumDate={{
-                        year: new Date().getFullYear(),
-                        month: new Date().getMonth() + 1,
-                        day: new Date().getDate(),
+                        year: Number(moment(new Date()).format('jYYYY')) - 13,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
                     }}
                     {...register('birthDate', {
                         required: {
@@ -193,7 +217,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
-                className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
+                className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('sign-up')}
             </Button>

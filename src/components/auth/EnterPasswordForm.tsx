@@ -17,6 +17,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -34,6 +35,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
+    const {hideModal}=useShowModal()
 
     const { data, mutate: sendCode } = useSendOTP()
 
@@ -87,6 +89,8 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 dispatch(login(result.token)).finally(() => {
                     clearParams()
                     setLoading(false)
+                    hideModal()
+                    
                 })
             }
         },
@@ -115,9 +119,11 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
             <div className="flex w-full flex-col justify-start">
                 <TitlePage title={translateAuth('welcome-back')} />
                 <span
+                    dir="ltr"
+                   
                     className="cursor-pointer text-primary-600 underline"
                     onClick={() => {
-                        clearParams()
+                       
                         setParamsFn({
                             formType: FormType.getUserName,
                         })

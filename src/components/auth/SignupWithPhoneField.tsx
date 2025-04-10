@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -12,7 +13,6 @@ import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { format, parse } from 'date-fns'
 import { toast } from 'react-toastify'
 import { DatePickerInput } from '../form/datePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
@@ -118,7 +118,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
-                label={t('phone-number')}                
+                label={t('phone-number')}
                 {...register('phone', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -133,18 +133,35 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                    onSelectDate={(date) =>
+                    locale="fa"
+                    onSelectDate={(date) => {
+                        setError('birthDate', { message: '' })
                         setValue(
                             'birthDate',
-                            format(
-                                parse(
-                                    `${date.year}/${date.month}/${date.day}`,
-                                    'y/m/d',
-                                    new Date()
-                                ),
-                                'yyyy-mm-dd'
-                            )
+                            moment(
+                                `${date?.year}-${date?.month}-${date?.day}`,
+                                'jYYYY-jMM-jDD'
+                            ).format('YYYY-MM-DD')
                         )
+                    }}
+                    value={
+                        watch('birthDate')
+                            ? {
+                                  year: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jYear(),
+                                  day: moment(
+                                      watch('birthDate'),
+                                      'YYYY-MM-DD'
+                                  ).jDate(),
+                                  month:
+                                      moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jMonth() + 1,
+                              }
+                            : undefined
                     }
                     calendarPopperPosition="top"
                     placeholder={t('date-of-birth')}
@@ -152,10 +169,15 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
+                    defaultDate={{
+                        year: Number(moment(new Date()).format('jYYYY')) - 20,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
+                    }}
                     maximumDate={{
-                        year: new Date().getFullYear(),
-                        month: new Date().getMonth() + 1,
-                        day: new Date().getDate(),
+                        year: Number(moment(new Date()).format('jYYYY')) - 13,
+                        month: Number(moment(new Date()).format('jMM')),
+                        day: Number(moment(new Date()).format('jDD')),
                     }}
                     {...register('birthDate', {
                         required: {

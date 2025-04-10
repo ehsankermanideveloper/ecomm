@@ -32,12 +32,19 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
         register,
         getValues,
         setError,
+        setValue,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
 
     const { setParamsFn, param } = useParams()
     const needCaptcha = param(ParamsEnum.needCaptcha)
+    const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
+
+    useEffect(() => {
+        if (emailOrPhoneNumber)
+            setValue('emailOrPhoneNumber', emailOrPhoneNumber)
+    }, [])
 
     const {
         data: sendCodeResult,

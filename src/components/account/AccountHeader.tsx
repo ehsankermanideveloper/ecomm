@@ -3,7 +3,6 @@ import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 
 import { useRouter } from '@/navigation'
 
-import useDir from '@/hooks/useDir'
 import showUserName from '@/lib/showUserName'
 import useUserData from '@/queries/user/useUserData'
 import { getUser, logout } from '@/redux/auth/authSlice'
@@ -14,19 +13,18 @@ import Link from 'next/link'
 import { useParams as nextUseParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { AuthModal } from '../auth/AuthModal'
-import CustomModal from '../modals/CustomModal'
 import PopoverCustom from '../popover'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
-import useParams from '../auth/hooks/useParams'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface AccountHeaderProps {}
 
 const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const { locale } = nextUseParams()
-    const { clearParams } = useParams()
+
     const router = useRouter()
+    const { hideModal, setModal } = useShowModal()
 
     const { userData, user } = useUserData()
 
@@ -173,20 +171,13 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             </PopoverContent>
         </PopoverCustom>
     ) : (
-        <CustomModal
-            trigger={
-                <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
-                    <ProfileCircle size="1.5rem" />
-                    <span className="underline underline-offset-4">
-                        {t('sign-in')}
-                    </span>
-                </Button>
-            }
-            component={(props) => <AuthModal onClose={props.handleClose} />}
-            modalName=""
-            className="h-full w-full p-0 lg:h-fit lg:w-fit"
-            onClose={clearParams}
-        />
+        <Button
+            className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
+            onClick={() => setModal(<AuthModal onClose={hideModal} />)}
+        >
+            <ProfileCircle size="1.5rem" />
+            <span className="underline underline-offset-4">{t('sign-in')}</span>
+        </Button>
     )
 }
 export default AccountHeader

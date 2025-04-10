@@ -17,13 +17,10 @@ import {
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import * as React from 'react'
 
-import { AuthModal } from '@/components/auth/AuthModal'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { usePathname, useRouter } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
 import { ArrowLeft } from 'iconsax-react'
 
 type Props = {
@@ -37,7 +34,6 @@ type Props = {
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     componentProps?: any
-    isAuth?: boolean
     closeTime?: number
     isDialog?: boolean
 }
@@ -50,7 +46,6 @@ export default function Modal2({
     modalName,
     trigger,
     componentProps,
-    isAuth,
     closeTime,
     isDialog,
 }: Props) {
@@ -58,8 +53,6 @@ export default function Modal2({
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState<boolean>(false)
-    const authData = useAppSelector(selectAuth)
-    const user = authData?.user
     const { isDesktop } = useResponsive()
 
     const handleClose = () => {
@@ -122,14 +115,10 @@ export default function Modal2({
                     )}
                 </DialogHeader>
 
-                {isAuth && user === null ? (
-                    <AuthModal />
-                ) : (
-                    <ComponentWithClose
-                        handleClose={handleClose}
-                        {...componentProps}
-                    />
-                )}
+                <ComponentWithClose
+                    handleClose={handleClose}
+                    {...componentProps}
+                />
             </DialogContent>
         </Dialog>
     ) : (
@@ -166,14 +155,10 @@ export default function Modal2({
                     </DrawerHeader>
                 )}
 
-                {isAuth && user === null ? (
-                    <AuthModal />
-                ) : (
-                    <ComponentWithClose
-                        handleClose={handleClose}
-                        {...componentProps}
-                    />
-                )}
+                <ComponentWithClose
+                    handleClose={handleClose}
+                    {...componentProps}
+                />
             </DrawerContent>
         </Drawer>
     )

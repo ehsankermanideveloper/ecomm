@@ -23,8 +23,6 @@ interface IFormInput {
 }
 
 const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
-   
-
     const t = useTranslations()
 
     const { param, setParamsFn, clearParams } = useParams()
@@ -43,7 +41,20 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
 
     const { mutate, isPending, isError } = useMutation({
         mutationFn: verifyOTP,
+        onError: (err: any) => {
+            setError('code', {
+                type: 'manual',
+                message: err.message,
+            })
+        },
         onSuccess: ({ success, snackbar, result }) => {
+            if (success === false) {
+                setError('code', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
+                return
+            }
             if (success === true && result?.token?.accessToken)
                 setParamsFn({
                     formType: FormType.changePassword,
@@ -54,8 +65,6 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
             }
         },
     })
-
-    
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         if (emailOrPhoneNumber)
@@ -92,9 +101,9 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                     <>
                         {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                         <span
-                            className="text-primary-600 underline cursor-pointer"
+                            dir="ltr"
+                            className="cursor-pointer text-primary-600 underline"
                             onClick={() => {
-                                clearParams()
                                 setParamsFn({ formType: FormType.getUserName })
                             }}
                         >
