@@ -31,7 +31,7 @@ const Products: FC<ProductsProps> = ({
     productCount,
     fetchNextPage,
 }) => {
-    const t=useTranslations()
+    const t = useTranslations()
     const [direction, setDirection] = useState<ProductDirection>('horizontal')
     const { ref, inView } = useInView()
 
@@ -59,7 +59,7 @@ const Products: FC<ProductsProps> = ({
                 {items?.[0]?.result?.products?.length === 0 && (
                     <div className="col-span-12 row-span-12 flex h-full w-full flex-row items-center justify-center lg:col-span-8">
                         <Image
-                            src={'/images/dashboard/NotFoundProduct.svg'}
+                            src={'/images/dashboard/NotFoundProduct.png'}
                             alt="NotFoundProduct"
                             priority={false}
                             width={500}

@@ -4,6 +4,7 @@ import LayoutMobile from '@/components/mobileLayout'
 import SkeletonProductList from '@/components/productList/SkeletonProductList'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import React from 'react'
 
 export default function Wishlist() {
@@ -33,7 +34,12 @@ export default function Wishlist() {
 
                 {!data?.result?.length ? (
                     <div className="flex h-[60vh] flex-col items-center justify-center">
-                        <img src="/images/dashboard/no-mylist.svg" alt="" />
+                        <Image
+                            src="/images/dashboard/no-mylist.png"
+                            alt=""
+                            width={400}
+                            height={360}
+                        />
                         <p className="mt-10 text-2xl font-medium">
                             {t('wishlist-empty')}
                         </p>
