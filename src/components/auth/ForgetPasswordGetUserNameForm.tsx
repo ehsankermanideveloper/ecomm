@@ -27,6 +27,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     const t = useTranslations()
     const translateAuth = useTranslations()
     const {
+        watch,
         register,
         handleSubmit,
         setValue,
@@ -44,6 +45,10 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
+    useEffect(() => {
+        if (emailOrPhoneNumber)
+            setValue('emailOrPhoneNumber', emailOrPhoneNumber)
+    }, [])
     const { data, error, isSuccess, isPending, mutate } = useMutation({
         mutationFn: forgotPassword,
     })
@@ -76,6 +81,12 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         }
     }, [sendCodeResult])
 
+    const validateInput = (value: string) => {
+        if (!value) return translateAuth('message-email-required')
+        if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
+        return translateAuth('message-email-valid')
+    }
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -90,7 +101,24 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 />
             </div>
             <div className="flex w-full flex-col">
-                <PhoneNumberInput
+                <InputWithActionButton
+                    placeholder={'+93-7XX-XXX-XXX'}
+                    label={t('Mobile-number-or-Email-Address')}
+                    className="direction-alternate-reverse"
+                    value={watch('emailOrPhoneNumber')}
+                    autoFocus
+                    style={{ direction: 'ltr' }}
+                    {...register('emailOrPhoneNumber', {
+                        validate: validateInput,
+                    })}
+                />
+                {errors.emailOrPhoneNumber && (
+                    <span className="text-red-500">
+                        {errors?.emailOrPhoneNumber?.message}
+                    </span>
+                )}
+                {/* <PhoneNumberInput
+                    value={watch('emailOrPhoneNumber')}
                     label={t('phone-number')}
                     style={{ direction: 'ltr' }}
                     {...register('emailOrPhoneNumber', {
@@ -106,13 +134,13 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                         )
                     }
                     error={errors?.emailOrPhoneNumber?.message}
-                />
+                /> */}
             </div>
             <Button
                 disabled={isPending || sendingCode}
                 loading={sendingCode || isPending}
                 type="submit"
-                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3  text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7  lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('verify-mobile-number')}
             </Button>

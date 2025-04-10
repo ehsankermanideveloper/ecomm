@@ -4,21 +4,21 @@ import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 
-import { usePathname, useRouter } from '@/navigation'
+import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import { cn } from '@/lib/utils'
-import { InputType } from './VerifyEmailOrMobile'
 import useTimeLeft from './hooks/useTimeLeft'
+import { InputType } from './VerifyEmailOrMobile'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -38,6 +38,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 }) => {
     const t = useTranslations()
     const translateAuth = useTranslations()
+    const {hideModal}=useShowModal()
 
     const dispatch = useAppDispatch()
 
@@ -77,6 +78,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             if (result?.token?.available === true) {
                 dispatch(login(result.token)).finally(() => {
                     clearParams()
+                    hideModal()
                 })
             } else if (
                 result?.token?.available === false &&
@@ -154,9 +156,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         <>
                             {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
                             <span
+                                dir="ltr"
                                 className="cursor-pointer text-primary-600 underline"
+                               
                                 onClick={() => {
-                                    clearParams()
                                     setParamsFn({
                                         formType: FormType.getUserName,
                                     })

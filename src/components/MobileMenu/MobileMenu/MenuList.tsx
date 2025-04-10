@@ -1,9 +1,8 @@
 'use client'
 import { AuthModal } from '@/components/auth/AuthModal'
-import useParams from '@/components/auth/hooks/useParams'
 import useFooterData from '@/components/footer/useFooterData'
-import CustomModal from '@/components/modals/CustomModal'
 import SelectLanguage from '@/components/selectLanguage'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
@@ -11,7 +10,7 @@ import { Link } from '@/navigation'
 import { logout, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
-import { Add, ProfileCircle } from 'iconsax-react'
+import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { FC, ReactNode } from 'react'
@@ -23,10 +22,10 @@ interface MenuListProps {
 }
 
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
-    const { clearParams } = useParams()
     const data = useSelector(selectAuth, shallowEqual)
     const userData = data?.user?.user
 
+    const { setModal, hideModal } = useShowModal()
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
     const t = useTranslations()
@@ -65,17 +64,14 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                 {t('welcome')}
                             </span>
 
-                            <CustomModal
-                                trigger={
-                                    <Button className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600">
-                                        {t('sign')}
-                                    </Button>
-                                }
-                                component={(props) => <AuthModal onClose={props.handleClose}  />}
-                                onClose={clearParams}
-                                modalName=""
-                               className="h-full w-full p-0 lg:h-fit lg:w-fit"
-                            />
+                            <Button
+                                onClick={() => {
+                                    setModal(<AuthModal onClose={hideModal} />)
+                                }}
+                                className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
+                            >
+                                {t('sign')}
+                            </Button>
                         </>
                     )}
                 </div>
@@ -99,7 +95,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     return (
         <ul
             className={cn(
-                'fixed bottom-0 left-0 right-0 top-0 z-[55] flex h-full w-full transform flex-col gap-6 overflow-y-auto bg-white px-4 pt-16 pb-10 transition-all duration-500 ease-in-out ',
+                'fixed bottom-0 left-0 right-0 top-0 z-[55] flex h-full w-full transform flex-col gap-6 overflow-y-auto bg-white px-4 pb-10 pt-16 transition-all duration-500 ease-in-out',
                 open
                     ? 'pointer-events-auto translate-y-0 opacity-100'
                     : 'pointer-events-none translate-y-4 opacity-0'
