@@ -1,4 +1,4 @@
-import { defaultLocale } from '@/config'
+import { Locale } from '@/i18n/routing'
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import { getSession } from '@/utils/session'
 import Cookies from 'js-cookie'
@@ -10,8 +10,8 @@ export default async function fetchWithAuth(
     options: RequestInit = {}
 ): Promise<Response> {
     const { store } = await import('@/redux/store')
-    const locale = Cookies.get('NEXT_LOCALE')
-    const language = locale
+
+    const language = Cookies.get('NEXT_LOCALE') as Locale
 
     const token = await getSession()
     const accessToken = token.accessToken

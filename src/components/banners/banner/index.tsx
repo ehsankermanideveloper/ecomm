@@ -30,34 +30,6 @@ export default function Banner(props: Props) {
                 width={1080}
                 height={275}
             />
-
-            {false && (
-                <div
-                    className={cn(
-                        'absolute inset-5 z-10 flex flex-col text-black lg:inset-x-10',
-                        props?.classContent
-                    )}
-                >
-                    <div
-                        className={cn(
-                            `text-sm font-black leading-none lg:text-[2rem] lg:leading-tight`,
-                            props?.classTitle
-                        )}
-                    >
-                        {props['title-content']}
-                    </div>
-
-                    <Link
-                        href={props?.url as any}
-                        className={cn(
-                            'mt-4 text-xs font-medium underline lg:mt-0 lg:text-base',
-                            props?.classBtn
-                        )}
-                    >
-                        {props['btn-content'] ?? 'Shop Now'}
-                    </Link>
-                </div>
-            )}
         </Link>
     )
 }

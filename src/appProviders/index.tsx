@@ -1,5 +1,11 @@
 'use client'
-import { ReactNode, createContext, Dispatch, SetStateAction, useState } from 'react'
+import {
+    ReactNode,
+    createContext,
+    Dispatch,
+    SetStateAction,
+    useState,
+} from 'react'
 import store, { persistor } from '@/redux/store'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -14,6 +20,9 @@ import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 import 'animate.css'
 import 'react-toastify/dist/ReactToastify.css'
+import { useLocale } from 'next-intl'
+import Cookies from 'js-cookie'
+import { Locale, routing } from '@/i18n/routing'
 
 type HeaderType = {
     title: string
@@ -31,6 +40,12 @@ const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP ?? ''
 type Props = { children: ReactNode }
 
 export default function AppProviders({ children }: Props) {
+    const locale = useLocale() as Locale
+
+    if (locale) {
+        Cookies.set('NEXT_LOCALE', locale)
+    }
+
     const [header, setHeader] = useState<HeaderType | undefined>()
     const value: ValueType = { header, setHeader }
 
@@ -49,7 +64,10 @@ export default function AppProviders({ children }: Props) {
             <PersistGate persistor={persistor} loading={null}>
                 <dashboardCTX.Provider value={value}>
                     {GOOGLE_MAPS_API_KEY ? (
-                        <LoadScript googleMapsApiKey={GOOGLE_MAPS_API_KEY} libraries={['places']}>
+                        <LoadScript
+                            googleMapsApiKey={GOOGLE_MAPS_API_KEY}
+                            libraries={['places']}
+                        >
                             <QueryClientProvider client={queryClient}>
                                 {children}
                                 <ToastContainer position="top-center" />

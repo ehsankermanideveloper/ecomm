@@ -1,7 +1,7 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse } from 'next/server'
 import { defaultLocale, locales } from './config'
-import { routing } from './i18n/routing'
+import { Locale, routing } from './i18n/routing'
 
 const intlMiddleware = createMiddleware(routing)
 
@@ -12,7 +12,8 @@ export default async function middleware(request: NextRequest) {
             '/'
         )[1] as (typeof locales)[number]
 
-        const lang = request.cookies.get('NEXT_LOCALE')?.value || defaultLocale
+        const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
+            defaultLocale) as Locale
         request.headers.set('accept-language', lang)
 
         const accessToken = request.cookies.get('accessToken')?.value

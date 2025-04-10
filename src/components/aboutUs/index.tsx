@@ -1,5 +1,7 @@
 'use client'
+import { LocaleCode } from '@/hooks/useLocale'
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -7,9 +9,7 @@ import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import ContainerPrimary from '../containers/primary'
 import LayoutMobile from '../mobileLayout'
-import { useTranslations } from 'next-intl'
 import aboutUsData from './aboutUsData'
-import { Locale, LocaleCode } from '@/hooks/useLocale'
 
 const dataSlide = [
     {
@@ -34,8 +34,6 @@ export default function AboutUs({
     data: any
 }) {
     const t = useTranslations()
-
-    console.log({ data })
 
     return (
         <LayoutMobile backUrl="/" title={t('about-us')}>
