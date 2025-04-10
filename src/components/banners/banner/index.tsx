@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils'
 import { useLocale } from 'next-intl'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import { ReactNode } from 'react'
@@ -22,10 +23,12 @@ export default function Banner(props: Props) {
             href={locale + props?.url}
             className={cn('relative block flex-grow', props?.className)}
         >
-            <img
+            <Image
                 src={props?.image}
                 alt=""
                 className={cn('h-full w-full', props?.classImage)}
+                width={1080}
+                height={275}
             />
 
             {false && (
