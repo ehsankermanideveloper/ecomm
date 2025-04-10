@@ -1,7 +1,9 @@
-import React from 'react'
+'use client'
+import dynamic from 'next/dynamic'
 
 export default function OrderSlug() {
-    const Orders = React.lazy(() => import('./_Orders'))
-
+    const Orders = dynamic(() => import('./_Orders'), {
+        ssr: false,
+    })
     return <Orders />
 }
