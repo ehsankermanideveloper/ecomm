@@ -2,7 +2,7 @@
 import CardOrder from '@/components/cards/CardOrder/CardOrderOnList'
 import CardOrderReturned from '@/components/dashboard/order/returned'
 import useLoading from '@/hooks/useLoading'
-import useOrderCount from '@/queries/order/useOrderCount'
+import useOrderList from '@/queries/order/useOrderCount'
 import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
 import Image from 'next/image'
@@ -10,7 +10,7 @@ import Image from 'next/image'
 export default function Orders() {
     const { slug } = useParams()
     const { setLoading } = useLoading()
-    const { orders } = useOrderCount(slug)
+    const { orders } = useOrderList(slug)
 
     useEffect(() => {
         if (orders?.isLoading) setLoading(orders?.isLoading)
@@ -43,4 +43,3 @@ export default function Orders() {
         </div>
     )
 }
-

@@ -2,7 +2,7 @@ import { Children } from '@/_types'
 
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
-import { routing } from '@/i18n/routing'
+import { Locale, routing } from '@/i18n/routing'
 import { NextIntlClientProvider } from 'next-intl'
 import {
     getMessages,
@@ -13,7 +13,7 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
 type Props = {
-    params: { locale: string }
+    params: { locale: Locale }
 } & Children
 
 export function generateStaticParams() {

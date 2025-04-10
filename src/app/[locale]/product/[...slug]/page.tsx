@@ -4,12 +4,13 @@ import type { ProductResult } from '@/components/product/type'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import NotFoundPage from '../../not-found'
+import { Locale, routing } from '@/i18n/routing'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
     const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
-    const locales = ['en', 'fa-AF', 'pa']
+    const locales = routing?.locales
 
     return res?.result?.flatMap(
         (product: { slug: string; productId: string }) =>
@@ -25,7 +26,7 @@ async function getProductData({
     locale,
 }: {
     slug: string[]
-    locale: string
+    locale: Locale
 }): Promise<Response<ProductResult>> {
     const headers = new Headers()
 
@@ -50,7 +51,7 @@ export async function generateMetadata({
     const t = await getTranslations()
     const product = await getProductData({
         slug: params.slug,
-        locale: params?.locale,
+        locale: params?.locale as Locale,
     })
 
     if (!product?.result) {
@@ -88,11 +89,11 @@ export default async function ProductPageComponent({
 }) {
     const product = await getProductData({
         slug: params.slug,
-        locale: params?.locale,
+        locale: params?.locale as Locale,
     })
 
     if (!product?.result) {
-        return <NotFoundPage/>
+        return <NotFoundPage />
     }
 
     return (

@@ -30,7 +30,7 @@ export default function ModalProductGallery({
                 </p>
             </div>
 
-            <div className="relative mt-auto aspect-square rounded-2xl px-6 lg:mt-5 lg:flex-1">
+            <div className="relative mt-auto aspect-square max-h-[65vh] rounded-2xl px-6 lg:mt-5 lg:flex-1">
                 <Swiper
                     initialSlide={defaultIndex}
                     modules={[Navigation, EffectFade, Pagination]}

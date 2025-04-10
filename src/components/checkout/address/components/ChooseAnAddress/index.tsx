@@ -22,6 +22,7 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+import { setLoading } from '@/redux/loading/loadingSlice'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -77,13 +78,13 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
         if (addressId)
             deleteAddress.mutateAsync(addressId).then(async (res) => {
                 if (res?.success) {
+                    setActionType(undefined)
+                    toast.success(res?.snackbar?.message)
                     await refetchAddress()
                     await refetchCart()
-                    toast.success(res?.snackbar?.message)
-                    setActionType(undefined)
                 } else {
-                    toast.error(res?.snackbar?.message)
                     setActionType(undefined)
+                    toast.error(res?.snackbar?.message)
                 }
             })
     }, [addressId])
@@ -133,7 +134,11 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     >
                         {t('cancel')}
                     </Button>
-                    <Button variant="destructive" onClick={handleDelete}>
+                    <Button
+                        variant="destructive"
+                        onClick={handleDelete}
+                        disabled={deleteAddress.isPending}
+                    >
                         {deleteAddress.isPending
                             ? t('deleting')
                             : t('address-delete')}
@@ -169,9 +174,9 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 trigger=""
                 modalName=""
                 open={!!activeType}
-                onClose={() => {
+                onClose={async () => {
                     setActionType(undefined)
-                    refetchCart()
+                    // await refetchCart()
                 }}
                 component={
                     <>

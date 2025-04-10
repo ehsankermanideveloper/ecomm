@@ -7,6 +7,7 @@ import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
 import { useParams } from 'next/navigation'
 import { startTransition, useEffect, type FC } from 'react'
+
 import {
     Select,
     SelectContent,
@@ -51,26 +52,25 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
             >
                 <SelectTrigger
                     className={cn(
-                        'w-max gap-1 bg-transparent focus:border-none focus:outline-none',
+                        'flex w-max items-center gap-2 bg-transparent focus:border-none focus:outline-none',
                         variant === 'secondary' && 'border-none'
                     )}
                 >
-                    <button type="button" className="flex items-center gap-2">
-                        {variant === 'primary' && (
-                            <img
-                                src={`https://flagsapi.com/${locale?.countryCode}/flat/24.png`}
-                                alt=""
-                            />
-                        )}
+                    {variant === 'primary' && (
+                        <img
+                            src={`https://flagsapi.com/${locale?.countryCode}/flat/24.png`}
+                            alt=""
+                        />
+                    )}
 
-                        {variant === 'secondary' && (
-                            <Global variant="Outline" size={20} />
-                        )}
+                    {variant === 'secondary' && (
+                        <Global variant="Outline" size={20} />
+                    )}
 
-                        {locale?.localeName}
-                    </button>
+                    {locale?.localeName}
                 </SelectTrigger>
-                <SelectContent className="z-[99]">
+
+                <SelectContent className="z-50">
                     <SelectGroup>
                         {locales?.map((language) => (
                             <SelectItem
@@ -87,24 +87,6 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                             </SelectItem>
                         ))}
                     </SelectGroup>
-                </SelectContent>
-            </Select>
-            <Select>
-                <SelectContent>
-                    {locales?.map((language) => (
-                        <SelectItem
-                            key={language?.localeCode}
-                            value={language?.localeCode}
-                        >
-                            <div className="flex items-center gap-1">
-                                <img
-                                    src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
-                                    alt=""
-                                />
-                                {language?.localeName}
-                            </div>
-                        </SelectItem>
-                    ))}
                 </SelectContent>
             </Select>
         </>

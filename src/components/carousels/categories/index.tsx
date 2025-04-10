@@ -1,11 +1,10 @@
 'use client'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import useWidgets from '@/queries/widgets/useWidgets'
-import { SwiperSlide } from 'swiper/react'
-import Card from './card'
 import { Link } from '@/navigation'
 import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
+import { SwiperSlide } from 'swiper/react'
+import Card from './card'
 
 export default function CarouselCategories({
     data,

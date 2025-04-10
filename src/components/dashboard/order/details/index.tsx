@@ -39,6 +39,7 @@ import { useTranslations } from 'next-intl'
 import BankTransferTable from '../bankTransfer/table'
 import CardOrderShipping from '../shipping'
 import ShowFieldValue from './ShowFieldValue'
+import useOrderList from '@/queries/order/useOrderCount'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -59,11 +60,17 @@ export default function OrderDetails() {
     const router = useRouter()
     const { locale, slug, code } = useParams()
 
+    const { orderCounts, orders } = useOrderList()
+
     const cancelMutation = useMutation({
         mutationKey: ['cancel order'],
         mutationFn: cancelOrder,
-        onSuccess: (res) => {
-            if (res?.success) router.push(`/${locale}/dashboard/order/1`)
+        onSuccess: async (res) => {
+            if (res?.success) {
+                await orders.refetch()
+                await orderCounts.refetch()
+                router.push(`/${locale}/dashboard/order/1`)
+            }
         },
     })
 
