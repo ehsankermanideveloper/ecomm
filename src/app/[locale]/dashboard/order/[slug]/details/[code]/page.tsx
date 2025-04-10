@@ -1,14 +1,12 @@
 'use client'
-import React from 'react'
+import dynamic from 'next/dynamic'
 
 export default function Details() {
-    const OrderDetails = React.lazy(
-        () => import('@/components/dashboard/order/details')
+    const OrderDetails = dynamic(
+        () => import('@/components/dashboard/order/details'),
+        {
+            ssr: false,
+        }
     )
-
-    return (
-        <React.Suspense>
-            <OrderDetails />
-        </React.Suspense>
-    )
+    return <OrderDetails />
 }

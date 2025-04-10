@@ -1,25 +1,21 @@
+'use client'
 import { Children } from '@/_types'
-import LayoutMobile from '@/components/mobileLayout'
 import { useTranslations } from 'next-intl'
-import React from 'react'
-
-export async function generateMetadata({
-    params,
-}: {
-    params: { locale: string }
-}) {
-    const t = await import(`../../../../../messages/${params.locale}.json`)
-
-    return {
-        title: t['orders'],
-    }
-}
+import dynamic from 'next/dynamic'
 
 export default function OrderLayout({ children }: Children) {
     const t = useTranslations()
-    const OrderHeader = React.lazy(
-        () => import('@/components/dashboard/order/header')
+
+    const OrderHeader = dynamic(
+        () => import('@/components/dashboard/order/header'),
+        {
+            ssr: false,
+        }
     )
+    const LayoutMobile = dynamic(() => import('@/components/mobileLayout'), {
+        ssr: false,
+    })
+
     return (
         <LayoutMobile title={t('order-history')} backUrl="/dashboard">
             <OrderHeader />

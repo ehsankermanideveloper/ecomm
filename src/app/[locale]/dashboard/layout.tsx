@@ -1,12 +1,13 @@
+'use client'
+import dynamic from 'next/dynamic'
 import type { FC, ReactNode } from 'react'
-import React from 'react'
 
 interface layoutProps {
     children: ReactNode
 }
 
 const Layout: FC<layoutProps> = ({ children }) => {
-    const DashboardLayout = React.lazy(() => import('@/layout/DashboardLayout'))
+    const DashboardLayout = dynamic(() => import('@/layout/DashboardLayout'))
 
     return <DashboardLayout>{children}</DashboardLayout>
 }

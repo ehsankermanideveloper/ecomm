@@ -1,24 +1,10 @@
-import SkeletonProductList from '@/components/productList/SkeletonProductList'
-import React from 'react'
-
-export async function generateMetadata({
-    params,
-}: {
-    params: { locale: string }
-}) {
-    const t = await import(`../../../../../messages/${params.locale}.json`)
-
-    return {
-        title: t['notifications'],
-    }
-}
+'use client'
+import dynamic from 'next/dynamic'
 
 export default function NotificationPage() {
-    const Notifications = React.lazy(() => import('@/components/notifications'))
+    const Notifications = dynamic(() => import('@/components/notifications'), {
+        ssr: false,
+    })
 
-    return (
-        <React.Suspense fallback={<SkeletonProductList/>}>
-            <Notifications />
-        </React.Suspense>
-    )
+    return <Notifications />
 }

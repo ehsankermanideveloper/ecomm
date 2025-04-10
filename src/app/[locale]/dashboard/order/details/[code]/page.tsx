@@ -1,27 +1,12 @@
-import SkeletonProductList from '@/components/productList/SkeletonProductList';
-import React from 'react'
-
-export async function generateMetadata({
-    params,
-}: {
-    params: { locale: string; code: string }
-}) {
-    const t = await import(
-        `../../../../../../../messages/${params.locale}.json`
-    )
-
-    return {
-        title: `${t['order']}:${params.code}`,
-    }
-}
+'use client'
+import dynamic from 'next/dynamic'
 
 export default function Details() {
-    const OrderDetails = React.lazy(
-        () => import('@/components/dashboard/order/details')
+    const OrderDetails = dynamic(
+        () => import('@/components/dashboard/order/details'),
+        {
+            ssr: false,
+        }
     )
-    return (
-        <React.Suspense fallback={<SkeletonProductList/>}>
-            <OrderDetails />
-        </React.Suspense>
-    )
+    return <OrderDetails />
 }

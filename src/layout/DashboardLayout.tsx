@@ -1,15 +1,8 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import DashboardSidebar from '@/components/dashboard/sidebar'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
-import {
-    createContext,
-    Dispatch,
-    SetStateAction,
-    useState,
-    type FC,
-    type ReactNode,
-} from 'react'
+import dynamic from 'next/dynamic'
+import { type FC, type ReactNode } from 'react'
 import AuthLayout from './AuthLayout'
 
 interface DashboardLayoutProps {
