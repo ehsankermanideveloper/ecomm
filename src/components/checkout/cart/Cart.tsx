@@ -14,7 +14,6 @@ import {
 } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'

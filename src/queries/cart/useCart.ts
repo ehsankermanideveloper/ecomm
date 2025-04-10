@@ -7,7 +7,7 @@ import {
     selectCart,
 } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -311,7 +311,11 @@ export const useCartActions = () => {
         isLoading: isCartLoading,
         isError: isCartError,
         refetch,
-    } = useQuery({ queryKey: ['cartData'], queryFn: getCartAPI })
+    } = useQuery({
+        queryKey: ['cartData'],
+        queryFn: getCartAPI,
+        placeholderData: keepPreviousData,
+    })
 
     // useEffect(() => {
     //     setLoading(isCartLoading)

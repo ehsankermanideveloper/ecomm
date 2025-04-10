@@ -8,7 +8,7 @@ export default function NoCart() {
     return (
         <div className="mx-auto flex flex-col items-center gap-4 py-20">
             <Image
-                src="/images/cart-empty.svg"
+                src="/images/cart-empty.png"
                 alt="Empty cart"
                 width={248}
                 height={200}
