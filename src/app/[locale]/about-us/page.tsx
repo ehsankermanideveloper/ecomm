@@ -1,6 +1,16 @@
 import AboutUs from '@/components/aboutUs'
-import React from 'react'
+import { LocaleCode } from '@/hooks/useLocale'
+import getAboutUsData from '@/queries/about-us/useAboutUs'
+export default async function Page({
+    params: { locale },
+}: {
+    params: { locale: LocaleCode }
+}) {
+    const data = await getAboutUsData(locale)
 
-export default function page() {
-    return <AboutUs />
+    return (
+        <div>
+            <AboutUs locale={locale} data={data} />
+        </div>
+    )
 }

@@ -1,18 +1,15 @@
 'use client'
-
-import useAboutUs from '@/queries/about-us/useAboutUs'
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
-import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import ContainerPrimary from '../containers/primary'
-
-import { Locale } from '@/i18n/routing'
 import LayoutMobile from '../mobileLayout'
+import { useTranslations } from 'next-intl'
 import aboutUsData from './aboutUsData'
+import { Locale, LocaleCode } from '@/hooks/useLocale'
 
 const dataSlide = [
     {
@@ -28,10 +25,17 @@ const dataSlide = [
             'It is long established fact that reader will distract by the readable content a page when looking atten layout. The point of using and that it has a normal distribution of letters',
     },
 ]
-export default function AboutUs() {
-    const data = useAboutUs()
-    const locale = useLocale() as Locale
+
+export default function AboutUs({
+    locale,
+    data,
+}: {
+    locale: LocaleCode
+    data: any
+}) {
     const t = useTranslations()
+
+    console.log({ data })
 
     return (
         <LayoutMobile backUrl="/" title={t('about-us')}>

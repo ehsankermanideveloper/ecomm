@@ -1,44 +1,33 @@
-import PaymentStatus from '@/components/checkout/placeOrder/paymentStatus'
-import Header from '@/components/headers/header'
-import { SkeletonCard } from '@/components/loading/skeleton'
-import AuthLayout from '@/layout/AuthLayout'
+'use client'
+import { LocaleCode } from '@/hooks/useLocale'
 import { redirect } from '@/navigation'
-import React from 'react'
+import dynamic from 'next/dynamic'
 
-export async function generateMetadata({
-    params,
-}: {
-    params: { locale: string }
-}) {
-    const t = await import(`../../../../../../messages/${params.locale}.json`)
 
-    return {
-        title: t['payment-success'],
-    }
-}
 
 export default function Page({
-    params,
+    params: { locale, orderCode },
 }: {
-    params: { orderCode: string; locale: string }
+    params: { locale: LocaleCode; orderCode: string }
 }) {
-    const orderCode = params?.orderCode
+    const Header = dynamic(() => import('@/components/headers/header'))
+    const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
+    const PaymentStatus = dynamic(
+        () => import('@/components/checkout/placeOrder/paymentStatus')
+    )
 
     if (orderCode)
         return (
             <div className="bg-grayscale-50">
-                <React.Suspense fallback={<SkeletonCard />}>
-                    <AuthLayout>
-                        <Header mobile mobileMenu />
-
-                        <PaymentStatus
-                            orderCode={orderCode}
-                            className="mt-14"
-                        />
-                    </AuthLayout>
-                </React.Suspense>
+                <AuthLayout>
+                    <Header mobile mobileMenu />
+                    <PaymentStatus
+                        orderCode={orderCode as string}
+                        className="mt-14"
+                    />
+                </AuthLayout>
             </div>
         )
 
-    redirect({ href: '/', locale: params?.locale as string })
+    redirect({ href: '/', locale: locale as string })
 }

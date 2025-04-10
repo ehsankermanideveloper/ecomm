@@ -5,6 +5,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { updateUserDataAPI } from './getUserData'
+import { useEffect } from 'react'
 
 export default function useUserData() {
     const data = useSelector(selectAuth)
@@ -14,11 +15,16 @@ export default function useUserData() {
         dispatch(getUser())
     }
 
-    // useEffect(() => {
-    //     if (!data?.user) {
-    //         dispatch(getUser())
-    //     }
-    // }, [data?.user, dispatch])
+    useEffect(() => {
+        if (
+            !data?.user &&
+            data?.status !== 'loading' &&
+            data?.status !== 'succeeded' &&
+            data?.status !== 'failed'
+        ) {
+            dispatch(getUser())
+        }
+    }, [])
 
     const { mutate: updateUserData } = useMutation({
         mutationFn: updateUserDataAPI,

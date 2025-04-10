@@ -154,6 +154,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <strong
                         className="cursor-pointer text-[#3570DB]"
                         onClick={() =>
+                            timeLeft > 0 &&
                             setParam([
                                 { name: 'form', value: FormType.captchaCode },
                             ])

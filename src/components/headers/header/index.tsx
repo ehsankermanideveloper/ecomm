@@ -1,3 +1,4 @@
+'use client'
 import { MegaMenu } from '@/components/megaMenu'
 import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'

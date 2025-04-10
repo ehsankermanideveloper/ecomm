@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import useLocale from '@/hooks/useLocale'
+import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { useState } from 'react'
 
 const fa = {
@@ -75,24 +75,14 @@ const en = {
     ],
 }
 
-export default function useContactUs() {
-    const { locale } = useLocale()
-    const [data, setData] = useState<any>({})
+export default function getContactUsData(locale: LocaleCode) {
+    switch (locale) {
+        case 'fa-AF':
+            return fa
+        case 'ps':
+            return ps
 
-    useEffect(() => {
-        switch (locale?.localeCode) {
-            case 'fa-AF':
-                setData(fa)
-                break
-            case 'ps':
-                setData(ps)
-                break
-
-            case 'en':
-                setData(en)
-                break
-        }
-    }, [locale])
-
-    return data as typeof data
+        case 'en':
+            return en
+    }
 }

@@ -1,6 +1,5 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import Image from 'next/image'
 import {
     Accordion,
     AccordionContent,
@@ -9,15 +8,16 @@ import {
 } from '@/components/ui/accordion'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
-import useFAQ from '@/queries/faq/useFAQ'
+import getFAQdata from '@/queries/faq/useFAQ'
 import { useTranslations } from 'next-intl'
-import React from 'react'
+import Image from 'next/image'
 import LayoutMobile from '../mobileLayout'
+import { LocaleCode } from '@/hooks/useLocale'
 
-export default function FAQ() {
+export default function FAQ({locale}:{locale:LocaleCode}) {
     const t = useTranslations()
     const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
-    const data = useFAQ()
+    const data = getFAQdata(locale)
     return (
         <LayoutMobile title={t('FAQ')} backUrl="/">
             <ContainerPrimary className="py-20">

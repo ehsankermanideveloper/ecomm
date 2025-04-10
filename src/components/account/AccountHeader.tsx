@@ -32,7 +32,6 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
-    const dir = useDir()
 
     useEffect(() => {
         dispatch(getUser())
