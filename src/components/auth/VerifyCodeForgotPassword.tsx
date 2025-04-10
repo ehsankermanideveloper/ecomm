@@ -48,7 +48,6 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
             })
         },
         onSuccess: ({ success, snackbar, result }) => {
-            console.log({ result })
             if (success === false) {
                 setError('code', {
                     type: 'manual',

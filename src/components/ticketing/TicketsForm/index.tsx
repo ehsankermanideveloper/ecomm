@@ -5,6 +5,10 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 import CreateTicketForm from './CreateTicketForm'
+import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { AuthModal } from '@/components/auth/AuthModal'
 
 interface indexProps {
     handleClose?: () => void
@@ -26,6 +30,12 @@ const CreateTicket: FC<indexProps> = ({
     className,
 }) => {
     const t = useTranslations()
+    const { setModal } = useShowModal()
+    const authData = useAppSelector(selectAuth)
+    const user = authData?.user
+    if (!user)
+        return <div onClick={() => setModal(<AuthModal />)}>{trigger}</div>
+
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
             <CreateTicketForm
@@ -45,7 +55,6 @@ const CreateTicket: FC<indexProps> = ({
             onClose={handleClose}
             component={Component}
             modalName={t('createTicket')}
-            isAuth
         />
     )
 }

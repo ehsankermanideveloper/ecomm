@@ -13,6 +13,7 @@ export type DatePickerProps = {
     icon?: ReactNode
     error?: string
     value?: DateType
+    defaultDate?: DateType
     calendarPopperPosition?: 'top' | 'auto' | 'bottom'
     maximumDate?: DateType
     inputClassName?: string
@@ -21,29 +22,29 @@ export type DatePickerProps = {
     calendarSelectedDayClassName?: string
     onSelectDate?: (date: DateType) => void
     className?: string
-} & InputHTMLAttributes<HTMLInputElement>
+    locale?: 'en' | 'fa'
+    required?: boolean
+}
 
 const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
-    (
-        {
-            icon,
-            required,
-            maximumDate,
-            calendarSelectedDayClassName,
-            calendarPopperPosition,
-            calendarTodayClassName,
-            onSelectDate,
-            inputClassName,
-            label,
-            placeholder,
-            button,
-            error,
-            value,
-            className,
-            ...rest
-        },
-        ref
-    ) => {
+    ({
+        defaultDate,
+        icon,
+        required,
+        maximumDate,
+        calendarSelectedDayClassName,
+        calendarPopperPosition,
+        calendarTodayClassName,
+        onSelectDate,
+        inputClassName,
+        label,
+        placeholder,
+        button,
+        error,
+        value,
+        className,
+        locale = 'en',
+    }) => {
         const [date, setDate] = useState<DateType>()
 
         useEffect(() => {
@@ -74,11 +75,12 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
                             'h-10 !w-full !font-normal !text-start !cursor-pointer !flex !flex-row !items-start !text-[#5F8D98] focus-within:!outline-none !bg-transparent !text-base  !border-none',
                             inputClassName
                         )}
-                        value={value ?? date}
+                        value={value ?? defaultDate ?? date}
                         onChange={(e) => {
                             if (e) setDate(e)
                         }}
                         maximumDate={maximumDate}
+                        locale={locale}
                     />
                     <Calendar size={'1rem'} />
                 </div>

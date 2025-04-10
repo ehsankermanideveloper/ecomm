@@ -9,6 +9,10 @@ import { useParams } from 'next/navigation'
 import ReviewCount from '../reviewCount'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { AuthModal } from '@/components/auth/AuthModal'
 
 export default function CustomerRatings({
     productInstanceId,
@@ -22,6 +26,9 @@ export default function CustomerRatings({
     const [open, setOpen] = useState(false)
 
     const productInstanceSlug = slug[1]
+    const { setModal } = useShowModal()
+    const authData = useAppSelector(selectAuth)
+    const user = authData?.user
 
     const data = useReviewRating(productInstanceSlug)
 
@@ -69,7 +76,12 @@ export default function CustomerRatings({
                         <button
                             type="button"
                             className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
-                            onClick={() => setOpen(true)}
+                            onClick={() => {
+                                if (user) setOpen(true)
+                                else {
+                                    setModal(<AuthModal />)
+                                }
+                            }}
                         >
                             {t('writeAReview')}
                         </button>
@@ -88,7 +100,6 @@ export default function CustomerRatings({
                                 )}
                                 modalName=""
                                 className="max-w-md p-0 lg:h-[90vh]"
-                                isAuth
                             />
                         )}
                         {false && (

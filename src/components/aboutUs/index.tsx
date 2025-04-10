@@ -35,7 +35,6 @@ export default function AboutUs({
 }) {
     const t = useTranslations()
 
-    console.log({ data })
 
     return (
         <LayoutMobile backUrl="/" title={t('about-us')}>

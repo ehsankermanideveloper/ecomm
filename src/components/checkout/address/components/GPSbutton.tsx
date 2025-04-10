@@ -15,8 +15,8 @@ export default function GPSbutton({ className, onChangeValue }: Props) {
         if ('geolocation' in navigator) {
             navigator.geolocation.getCurrentPosition(
                 (position) => {
-                    console.log('Latitude:', position.coords.latitude)
-                    console.log('Longitude:', position.coords.longitude)
+                    // console.log('Latitude:', position.coords.latitude)
+                    // console.log('Longitude:', position.coords.longitude)
                     mutateAsync({
                         lat: position.coords.latitude,
                         lng: position.coords.longitude,

@@ -113,7 +113,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
                             <SelectValue
                                 placeholder="...."
-                                onClick={() => console.log('hello')}
                             />
                         </SelectTrigger>
                         <SelectContent className="!z-[100]">
