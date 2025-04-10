@@ -28,6 +28,7 @@ const SkeletonLoader: FC = () => (
 )
 
 const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
+    const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0)
     const t = useTranslations()
     const translateCheckout = useTranslations()
     const { partialAddInfo, cart, refetch } = useCartActions()
@@ -52,15 +53,28 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
 
     useEffect(() => {
         if (!selected && deliveryDates?.result?.length) {
-            const firstDate = deliveryDates.result[0].date
-            handleSelect(firstDate)
+            const availableIndex = deliveryDates.result.findIndex(
+                (item) => item.available
+            )
+            const dateToSelect =
+                availableIndex === -1
+                    ? deliveryDates.result[0].date
+                    : deliveryDates.result[availableIndex].date
+
+            setSelectedIndex(availableIndex)
+            handleSelect(dateToSelect)
         }
     }, [selected, deliveryDates])
 
-    const selectedIndex = selected
-        ? deliveryDates?.result?.findIndex(({ date }) => date === selected)
-        : 0
-
+    const breakpoints = {
+        320: { slidesPerView: 2.2, spaceBetween: 4 },
+        420: { slidesPerView: 2.8, spaceBetween: 4 },
+        650: { slidesPerView: 3, spaceBetween: 8 },
+        992: { slidesPerView: 3.5, spaceBetween: 12 },
+        1280: { slidesPerView: 4, spaceBetween: 12 },
+        1367: { slidesPerView: 4.5, spaceBetween: 12 },
+        1441: { slidesPerView: 5, spaceBetween: 16 },
+    }
     return (
         <div className="relative max-w-2xl 2xl:max-w-3xl">
             <div className="relative mb-4 mt-6 h-0.5 w-full bg-grayscale-200">
@@ -69,17 +83,9 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
                 </p>
             </div>
             <Swiper
-                breakpoints={{
-                    320: { slidesPerView: 2.2, spaceBetween: 4 },
-                    420: { slidesPerView: 2.8, spaceBetween: 4 },
-                    650: { slidesPerView: 3, spaceBetween: 8 },
-                    992: { slidesPerView: 3.5, spaceBetween: 12 },
-                    1280: { slidesPerView: 4, spaceBetween: 12 },
-                    1367: { slidesPerView: 4.5, spaceBetween: 12 },
-                    1441: { slidesPerView: 5, spaceBetween: 16 },
-                }}
+                centeredSlides={true}
+                breakpoints={breakpoints}
                 initialSlide={selectedIndex}
-                centeredSlides
                 className="w-full"
             >
                 {isFetchingDates
