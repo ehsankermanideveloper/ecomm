@@ -20,6 +20,7 @@ export default function SliderProduct({ product }: { product?: Product }) {
                         ({ file }, index) =>
                             index < previewCountImage && (
                                 <Modal2
+                                    key={file?.id}
                                     trigger={
                                         <button
                                             type="button"

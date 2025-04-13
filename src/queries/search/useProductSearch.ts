@@ -23,14 +23,16 @@ export default function useProductSearch({
     url,
     query,
     sort,
+    keyword,
 }: {
     q: string | null
     url: string | null
     query: string
     sort?: string
+    keyword?: string
 }) {
     return useInfiniteQuery({
-        queryKey: ['productSearch', q, query, url, sort],
+        queryKey: ['productSearch', { q, query, url, sort, keyword }],
         queryFn: async ({ pageParam }) => {
             const offset = pageParam
             return await searchProduct({
@@ -39,6 +41,7 @@ export default function useProductSearch({
                 offset,
                 size,
                 sort,
+                keyword,
             })
         },
         initialPageParam: 0,

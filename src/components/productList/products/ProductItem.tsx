@@ -10,7 +10,7 @@ import Image from 'next/image'
 
 interface ProductItemProps {
     product: ProductPLP
-    locale: string
+    locale?: string
     className?: string
     direction?: 'horizontal' | 'vertical'
 }
@@ -52,7 +52,7 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
-                    src={`${gallery[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`}
+                    src={`${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`}
                     width={230}
                     priority={false}
                     height={230}

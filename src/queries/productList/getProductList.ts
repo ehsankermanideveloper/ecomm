@@ -18,24 +18,24 @@ export enum FieldTypeEnum {
 }
 
 export type ProductPLP = {
-    title: string
-    productName: string
-    productModel: string
-    productId: string
-    slug: string
-    instanceCount: string
-    salesCount: string
-    colorOptions: string[]
-    gallery: {
+    title?: string
+    productName?: string
+    productModel?: string
+    productId?: string
+    slug?: string
+    instanceCount?: string
+    salesCount?: string
+    colorOptions?: string[]
+    gallery?: {
         url: string
         fileId: string
     }[]
-    viewsCount: string
-    review: {
+    viewsCount?: string
+    review?: {
         avg: number
         count: number
     }
-    formattedPrice: {
+    formattedPrice?: {
         min: Price
         max: Price
         fixed: Price

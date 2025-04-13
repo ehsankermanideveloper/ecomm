@@ -3,24 +3,23 @@ import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import { FilterSearch } from 'iconsax-react'
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 import ContainerPrimary from '@/components/containers/primary'
 import Products from '@/components/productList/products'
-import useProductSearch from '@/queries/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import useLoading from '@/hooks/useLoading'
-import RowFilterSection from '../productList/filters/rowFilterSection'
-import { useSearchByURL } from '@/queries/search/useSearchByUrl'
-import SkeletonProductList from '../productList/SkeletonProductList'
+import useProductSearch from '@/queries/search/useProductSearch'
 import { SkeletonCard } from '../loading/skeleton'
+import RowFilterSection from '../productList/filters/rowFilterSection'
+import SkeletonProductList from '../productList/SkeletonProductList'
 
 export default function Search() {
     const [sort, setSort] = useState('')
 
     const searchParams = useSearchParams()
-    const q = searchParams.get('q')
-    const url = searchParams.get('url')
+    const q = searchParams.get('q') as string
+    const url = searchParams.get('url') as string
+    const keyword = searchParams.get('keyword') as string
 
     const { query } = useFilterQuery()
 
@@ -34,6 +33,7 @@ export default function Search() {
         query,
         url,
         sort,
+        keyword,
     })
 
     const filters = data?.pages?.[0]?.result?.filters ?? null
