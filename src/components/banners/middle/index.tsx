@@ -10,7 +10,7 @@ export default function BannersMiddle() {
     const locale = useLocale() as Locale
     const banner = bannerData[locale]
     return (
-        <ContainerPrimary className="mt-10 grid columns-12 gap-3 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
+        <ContainerPrimary className="mt-10 grid columns-12 gap-3 md:aspect-[16/6] lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
             <Banner
                 title-content=""
                 image={banner?.[4]?.image}

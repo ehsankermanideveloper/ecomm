@@ -19,25 +19,26 @@ export type MainCategory = {
     ]
 }
 
-type MostPopularProductsWidget = {
-    title: string
-    typeName: 'most_popular_products'
-    data: ProductPLP[]
+export interface WidgetsType {
+    title?: string
+    typeName?: string
+    data?: ProductPLP[]
+    viewAll?: {
+        exist: boolean
+        url: string
+    }
 }
-type MostSoldProductsWidget = {
-    title: string
-    typeName: 'most_sold_products'
-    data: ProductPLP[]
+export interface MostPopularProductsWidget extends WidgetsType {
+    typeName?: 'most_popular_products'
 }
-type MostViewedProductsWidget = {
-    title: string
-    typeName: 'most_viewed_products'
-    data: ProductPLP[]
+export interface MostSoldProductsWidget extends WidgetsType {
+    typeName?: 'most_sold_products'
 }
-type ProductCategoryWidget = {
-    title: string
-    typeName: 'product_categories'
-    data: MainCategory[]
+export interface MostViewedProductsWidget extends WidgetsType {
+    typeName?: 'most_viewed_products'
+}
+export interface ProductCategoryWidget extends WidgetsType {
+    typeName?: 'product_categories'
 }
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget
@@ -46,19 +47,18 @@ export type WidgetsDataType = {
     productCategoryWidget: ProductCategoryWidget
 }
 
-export type WidgetsResultType = (
+export type WidgetsResultType =
     | MostPopularProductsWidget
     | MostSoldProductsWidget
     | MostViewedProductsWidget
     | ProductCategoryWidget
-)[]
 
 export default async function getWidgetsData({
     locale,
 }: {
     locale?: string
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType> = await fetchWithAuth(
+    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
         '/market/widgets',
         {
             headers: locale ? { 'Accept-Language': locale } : {},

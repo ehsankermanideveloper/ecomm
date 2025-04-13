@@ -523,7 +523,8 @@
     "Terms-of-Use": "Terms of Use",
     "Privacy-policy": "Privacy policy",
     "and": "and",
-
     "cart-empty": "Your Cart is empty!",
-    "cart-empty-description": "Looks like you haven’t added any items to your cart yet. Browse around and add some items to get started."
+    "cart-empty-description": "Looks like you haven’t added any items to your cart yet. Browse around and add some items to get started.",
+
+    "view-all": "View all"
 }

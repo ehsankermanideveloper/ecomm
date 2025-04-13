@@ -1,11 +1,18 @@
-import { Link } from '@/navigation'
-import React from 'react'
+'use client'
+import { useRouter } from '@/navigation'
+import { useTranslations } from 'next-intl'
 
 type Props = { title?: string; url?: string; subTitle?: string }
 
-export default function Title({ title, url, subTitle }: Props) {
+export default async function Title({ title, url, subTitle }: Props) {
+    const t = useTranslations()
+    const router = useRouter()
+
+    const handleClick = () => {
+        router.push(url as any)
+    }
     return (
-        <div className="mb-4 flex items-center justify-between text-black lg:mb-7">
+        <div className="mb-4 flex items-end justify-between text-black lg:mb-7">
             <div>
                 <p className="text-xl font-bold capitalize leading-tight lg:text-[2rem]">
                     {title}
@@ -15,13 +22,13 @@ export default function Title({ title, url, subTitle }: Props) {
                 )}
             </div>
             {url && (
-                <Link
-                    // @ts-expect-error
-                    href={url}
+                <button
+                    type="button"
+                    onClick={handleClick}
                     className="text-base font-medium underline-offset-4 hover:underline lg:text-2xl"
                 >
-                    View all
-                </Link>
+                    {t('view-all')}
+                </button>
             )}
         </div>
     )

@@ -52,6 +52,7 @@ export type Product = {
         id: string
         priority: number
         file: {
+            id?: string
             mimeType: 'image/jpeg'
             link: string
             type: 'IMAGE' | 'VIDEO'

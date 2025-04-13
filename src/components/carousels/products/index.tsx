@@ -6,19 +6,19 @@ import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 
-type Props = {
-    title: string
-    subTitle?: string
-    data?: ProductPLP[]
+type Props = WidgetsType & {
     className?: string
+    subTitle?: string
 }
 
 export default function CarouselProducts({
     title,
     subTitle,
     data,
+    viewAll,
     className,
 }: Props) {
     if (data?.length === 0) return null
@@ -55,18 +55,23 @@ export default function CarouselProducts({
                         spaceBetween: 16,
                     },
                     1024: {
+                        slidesPerView: 4,
+                        spaceBetween: 24,
+                    },
+                    1280: {
                         slidesPerView: 4.5,
                         spaceBetween: 30,
                     },
                 }}
+                url={viewAll?.exist ? viewAll?.url : ''}
             >
                 {data?.map((product, index) => (
                     <SwiperSlide key={`product-${index}`}>
                         <Link
                             // @ts-expect-error
-                            href={`/product/${product.productId}/${product.slug}`}
+                            href={`/product/${product?.productId}/${product?.slug}`}
                         >
-                            <ProductItem product={product} locale="" />
+                            <ProductItem product={product} />
                             {/* <CardProduct {...product} /> */}
                         </Link>
                     </SwiperSlide>

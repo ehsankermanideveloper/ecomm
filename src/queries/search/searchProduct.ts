@@ -4,11 +4,12 @@ import { Response } from '../types'
 
 type Props = {
     query?: string
-    url?: string|null
-    q?: string|null
+    url?: string | null
+    q?: string | null
     offset: number
     size?: string
     sort?: string
+    keyword?: string
 }
 
 export const searchProduct = async ({
@@ -18,10 +19,17 @@ export const searchProduct = async ({
     size,
     sort,
     url,
+    keyword,
 }: Props): Promise<Response<ResultPLP>> => {
-    let searchUrl = `/search/global?offset=${offset ?? 0}&size=${size ?? 20}${query ? '&' + query : ''} ${q ? '&q=' + q : ''}${sort ? '&sort=' + sort : ''}`
-    if (url)
-        searchUrl = `${url}?offset=${offset ?? 0}&size=${size ?? 20}&${query ? '&' + query : ''} ${q ? '&q=' + q : ''} ${sort ? '&sort=' + sort : ''}`
+    const o = `offset=${offset ?? 0}`
+    const s = `&size=${size ?? 20}`
+    const k = keyword ? `&keyword=${keyword}` : ''
+    const search = q ? '&q=' + q : ''
+    const qu = query ? '&' + query : ''
+    const sor = sort ? '&sort=' + sort : ''
+
+    let searchUrl = `/search/global?${o}${s}${qu}${search}${sor}${k}`
+    if (url) searchUrl = `${url}?${o}${s}${qu}${search}${sor}${k}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }

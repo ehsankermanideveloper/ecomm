@@ -1,3 +1,4 @@
+'use client'
 import React, { useEffect, useState } from 'react'
 import { Popover } from '../ui/popover'
 import { Children } from '@/_types'
