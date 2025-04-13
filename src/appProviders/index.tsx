@@ -5,6 +5,7 @@ import {
     Dispatch,
     SetStateAction,
     useState,
+    useEffect,
 } from 'react'
 import store, { persistor } from '@/redux/store'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -42,9 +43,9 @@ type Props = { children: ReactNode }
 export default function AppProviders({ children }: Props) {
     const locale = useLocale() as Locale
 
-    if (locale) {
-        Cookies.set('NEXT_LOCALE', locale)
-    }
+    useEffect(() => {
+        if (locale) Cookies.set('NEXT_LOCALE', locale)
+    }, [locale])
 
     const [header, setHeader] = useState<HeaderType | undefined>()
     const value: ValueType = { header, setHeader }
