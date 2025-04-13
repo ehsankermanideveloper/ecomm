@@ -26,7 +26,7 @@ type Props = {
 export default function ModalWriteReview({
     productId,
     productInstanceId,
-    onClose=()=>{},
+    onClose = () => {},
 }: Props) {
     const t = useTranslations()
     const searchParams = useSearchParams()
@@ -51,7 +51,7 @@ export default function ModalWriteReview({
     const { suggestedInstance, product } = useProductData({
         field,
         value,
-        productId
+        productId,
     })
 
     const url = useUrl()
@@ -69,7 +69,7 @@ export default function ModalWriteReview({
             } else {
                 toast.error(res?.snackbar?.message)
             }
-           
+
             if (onClose) onClose()
         },
     })
@@ -213,12 +213,14 @@ export default function ModalWriteReview({
                         </div>
                     </div>
                 </div>
-                <div className="absolute bottom-0 z-30 w-full bg-white p-4 shadow-lg-medium">
+                <div className="absolute bottom-0 z-30 flex w-full items-start gap-4 bg-white p-4 shadow-lg-medium">
+                    <Button type="button" variant="outline" onClick={onClose}>
+                        {t('cancel')}
+                    </Button>
                     <Button
                         loading={addReviewMutation.isPending}
                         type="button"
                         onClick={handleSubmit(submitForm)}
-                        className="w-full"
                     >
                         {t('review-register')}
                     </Button>
