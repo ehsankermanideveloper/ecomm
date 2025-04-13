@@ -1,4 +1,3 @@
-import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { FormattedPrice, Response } from '../types'
 

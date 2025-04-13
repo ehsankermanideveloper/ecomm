@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import getFavorite from './getFavorite'
 import useUserData from '../user/useUserData'
+import getFavorite from './getFavorite'
 
 export default function useFavorites() {
     const { user } = useUserData()

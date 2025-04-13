@@ -3,19 +3,18 @@
 import { cn } from '@/lib/utils'
 import addFavorite from '@/queries/wishlists/addFavorite'
 import deleteFavorite from '@/queries/wishlists/deleteFavorite'
-import getFavorite from '@/queries/wishlists/getFavorite'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
+import useParams from '@/components/auth/hooks/useParams'
 import Modal2 from '@/components/modals/modal2'
+import useFavorites from '@/queries/wishlists/useFavorites'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
-import useFavorites from '@/queries/wishlists/useFavorites'
-import useParams from '@/components/auth/hooks/useParams'
 
 export default function ButtonFavorite({
     place,
@@ -34,6 +33,7 @@ export default function ButtonFavorite({
     const [status, setStatus] = useState(false)
 
     const { data: dataFav, refetch } = useFavorites()
+
     useEffect(() => {
         if (dataFav) {
             const favoriteItem = dataFav?.result?.find(
@@ -44,7 +44,7 @@ export default function ButtonFavorite({
     }, [dataFav, productInstanceId])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
-        refetch()
+        await refetch()
         setStatus(newStatus)
     }
 
@@ -83,11 +83,6 @@ export default function ButtonFavorite({
 
         status ? deleteFav.mutate() : addFav.mutate(mutationData)
     }, [status, place, productInstanceId, productId, productInstanceSlug, user])
-
-    useEffect(() => {
-        if (authStatus === 'succeeded' && user !== null) {
-        }
-    }, [authStatus, user])
 
     if (authStatus === 'succeeded' && user !== null)
         return (
@@ -128,7 +123,7 @@ export default function ButtonFavorite({
                         title="Delete this product to your wish list"
                     >
                         {deleteFav?.isPending ? (
-                            <Loader2 className="animate-spin text-primary-600" />
+                            <Loader2 className="text-border-[#DF5D54] animate-spin" />
                         ) : (
                             <Trash variant="Outline" size="1.5rem" />
                         )}
