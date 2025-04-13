@@ -1,7 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import DashboardSidebar from '@/components/dashboard/sidebar'
-import dynamic from 'next/dynamic'
 import { type FC, type ReactNode } from 'react'
 import AuthLayout from './AuthLayout'
 
