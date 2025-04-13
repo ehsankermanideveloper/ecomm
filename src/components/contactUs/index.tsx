@@ -7,11 +7,12 @@ import { LocaleCode } from '@/hooks/useLocale'
 import getContactUsData from '@/queries/contact-us/useContactUs'
 import ContactForm from './ContactForm'
 import LayoutMobile from '../mobileLayout'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 export default function ContactUs() {
-    const data = getContactUsData('en' as LocaleCode)
+    const locale = useLocale()
     const t = useTranslations()
+    const data = getContactUsData(locale as LocaleCode)
 
     return (
         <LayoutMobile title={t('contact-us')} backUrl="/">
