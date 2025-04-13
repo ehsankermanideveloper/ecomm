@@ -70,7 +70,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                     {locale?.localeName}
                 </SelectTrigger>
 
-                <SelectContent className="z-50">
+                <SelectContent className="z-[61]">
                     <SelectGroup>
                         {locales?.map((language) => (
                             <SelectItem
