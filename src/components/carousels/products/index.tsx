@@ -6,6 +6,7 @@ import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { useEffect } from 'react'
 import { SwiperSlide } from 'swiper/react'
 
 type Props = {
@@ -55,10 +56,15 @@ export default function CarouselProducts({
                         spaceBetween: 16,
                     },
                     1024: {
+                        slidesPerView: 4,
+                        spaceBetween: 24,
+                    },
+                    1280: {
                         slidesPerView: 4.5,
                         spaceBetween: 30,
                     },
                 }}
+                url="ddd"
             >
                 {data?.map((product, index) => (
                     <SwiperSlide key={`product-${index}`}>
