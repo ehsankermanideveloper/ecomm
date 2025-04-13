@@ -1,13 +1,12 @@
-import ColorBullets from '@/components/color__bullets'
 import { Link } from '@/navigation'
 import type { FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
+import { ProductPLP } from '@/queries/productList/getProductList'
 import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { ProductPLP } from '@/queries/productList/getProductList'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -46,19 +45,19 @@ const ProductItem: FC<ProductItemProps> = ({
         >
             <div
                 className={cn(
-                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#fff]',
+                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#fff] p-5',
                     direction == 'horizontal'
                         ? 'col-span-12 rounded-b-none'
                         : 'col-span-6 rounded-e-none'
                 )}
             >
                 <Image
-                    src={`${gallery[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250` }
+                    src={`${gallery[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`}
                     width={230}
                     priority={false}
                     height={230}
                     alt=""
-                    className="m-auto aspect-square h-[320px] w-[320px] p-5"
+                    className="m-auto aspect-square w-full"
                 />
 
                 {/* <ColorBullets colors={colorOptions} /> */}
@@ -95,7 +94,7 @@ const ProductItem: FC<ProductItemProps> = ({
                                 <div />
                             )}
                         </div>
-                        <div className=" flex h-6">
+                        <div className="flex h-6">
                             <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                                 <TruckFast size="1.125rem" />
                                 {t('Free-Shipping')}
