@@ -1,5 +1,6 @@
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 export enum TypeOfAction {
@@ -35,7 +36,7 @@ export type OTPResponse = {
 export const verifyOTP = async (
     data: Props
 ): Promise<Response<OTPResponse>> => {
-    const response = await fetch(`${apiUrl}/auth/verify-code`, {
+    const response = await fetchWithAuth(`/auth/verify-code`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
