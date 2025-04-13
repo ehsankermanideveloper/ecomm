@@ -322,7 +322,7 @@ export const useCartActions = () => {
     // }, [isCartLoading])
 
     const getData = async () => {
-        setLoading(false)
+        setLoading(true)
         refetch()
         await dispatchFunc(getCartData()).finally(() => setLoading(false))
     }
