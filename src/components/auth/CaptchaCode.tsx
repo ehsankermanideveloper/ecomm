@@ -99,7 +99,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
                     placeholder="----"
                     label={translateAuth('captcha-title')}
                     {...register('captchaCode')}
-                    icon={captcha}
+                    // icon={captcha}
                 />
                 {errors.captchaCode && (
                     <span className="text-red-500">
