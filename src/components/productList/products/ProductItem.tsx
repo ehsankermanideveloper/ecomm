@@ -1,3 +1,4 @@
+'use client'
 import { Link } from '@/navigation'
 import type { FC } from 'react'
 
@@ -36,16 +37,16 @@ const ProductItem: FC<ProductItemProps> = ({
 
     return (
         <Link
-            // @ts-expect-error
-            href={`/product/${productId}/${slug}`}
+            href={`/product/${productId}/${slug}` as any}
             className={cn(
-                'grid grid-cols-12 gap-4 rounded-md border-[1px] border-gray-300 hover:shadow-sm',
-                className
+                'grid w-full grid-cols-12 overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
+                className,
+                direction == 'horizontal' ? '' : 'gap-4'
             )}
         >
             <div
                 className={cn(
-                    'relative block h-fit w-full overflow-hidden rounded-md bg-[#fff] p-5',
+                    'relative rounded-md bg-white p-2 md:p-5',
                     direction == 'horizontal'
                         ? 'col-span-12 rounded-b-none'
                         : 'col-span-6 rounded-e-none'
@@ -54,10 +55,9 @@ const ProductItem: FC<ProductItemProps> = ({
                 <Image
                     src={`${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`}
                     width={230}
-                    priority={false}
                     height={230}
                     alt=""
-                    className="m-auto aspect-square w-full"
+                    className="aspect-square w-full"
                 />
 
                 {/* <ColorBullets colors={colorOptions} /> */}
@@ -65,20 +65,20 @@ const ProductItem: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    'col-span-6 flex flex-col gap-6 p-3',
+                    'col-span-6 flex flex-col p-3',
                     direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
                 )}
             >
                 <section>
-                    <h2 className="line-clamp-2 flex min-h-12 max-w-[80%] flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-base">
+                    <h2 className="line-clamp-2 flex h-8 flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 md:h-12 lg:text-base">
                         {productName}
                     </h2>
-                    <span className="line-clamp-1 text-sm font-normal text-grayscale-500">
+                    <span className="my-1 line-clamp-1 text-xs font-normal text-grayscale-500 md:text-sm">
                         {title}
                     </span>
                 </section>
                 <div className="flex flex-col justify-start sm:flex-row sm:justify-between">
-                    <div className="flex flex-col items-end justify-center">
+                    <div className="flex flex-col justify-center md:items-end">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
                             {review?.count && review?.count == 0 ? (
                                 <>
@@ -94,7 +94,7 @@ const ProductItem: FC<ProductItemProps> = ({
                                 <div />
                             )}
                         </div>
-                        <div className="flex h-6">
+                        <div className="flex">
                             <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
                                 <TruckFast size="1.125rem" />
                                 {t('Free-Shipping')}
@@ -104,7 +104,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     <ShowPrice
                         price={formattedPrice}
                         className={cn(
-                            'font-bold text-grayscale-700',
+                            'mt-1 font-bold text-grayscale-700',
                             formattedPrice?.max?.value ? 'text-xl' : 'text-sm'
                         )}
                     />

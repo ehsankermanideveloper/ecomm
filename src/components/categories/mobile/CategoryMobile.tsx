@@ -52,6 +52,8 @@ export default function CategoryMobile() {
                                 src={cat?.image?.link as string}
                                 alt={cat?.name as string}
                                 className="aspect-square w-10"
+                                width={200}
+                                height={200}
                             />
                             {cat?.name}
                         </button>

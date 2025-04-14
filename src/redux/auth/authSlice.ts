@@ -1,4 +1,3 @@
-'use client'
 import { InitUserDataType } from '@/_types/user'
 import { logoutUser } from '@/queries/auth/logout'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'

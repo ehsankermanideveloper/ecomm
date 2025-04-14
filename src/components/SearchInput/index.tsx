@@ -50,7 +50,10 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     useOnClickOutside(containerRef, () => setOpenSuggestions(false))
 
     return (
-        <div ref={containerRef} className='w-full lg:max-w-[30rem] m-auto'>
+        <div
+            ref={containerRef}
+            className={cn('w-full lg:m-auto lg:max-w-[30rem]', className)}
+        >
             <Content
                 setSelectRecentSearch={handelSetSelectRecentSearch}
                 setSelectTrendingSearch={handelSetSelectTrendingSearch}
@@ -86,7 +89,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                 <Content
                     setSelectRecentSearch={handelSetSelectRecentSearch}
                     setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                    className="mx-auto  max-w-[90%]"
+                    className="mx-auto max-w-[90%]"
                     openSuggestions={openSuggestions}
                     handelRedirectToUrl={handelRedirectToUrl}
                     setOpenSuggestions={(e) => e && handleSetOpenSuggestions(e)}

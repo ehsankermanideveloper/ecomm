@@ -3,17 +3,19 @@
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
 import { Home, ProfileCircle, SearchStatus } from 'iconsax-react'
-import { useState, type FC } from 'react'
-import WishlistIcon from '../wishListIcon/wishlistIcon'
 import { useTranslations } from 'next-intl'
+import { useState, type FC } from 'react'
+// import WishlistIcon from '../wishListIcon/wishlistIcon'
+// import useFavorites from '@/queries/wishlists/useFavorites'
+import { useAppSelector } from '@/redux/store'
+import { selectAuth } from '@/redux/auth/authSlice'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
-    const t=useTranslations()
+    const t = useTranslations()
+    // const { data } = useFavorites()
     const pathname = usePathname()
     const userData = useAppSelector(selectAuth)
     const user = userData?.user
@@ -21,29 +23,30 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const [selected, setSelected] = useState('Home')
 
     const items = [
-        // {
-        //     icon: (
-        //         <ProfileCircle
-        //             variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
-        //             className="h-6 w-6"
-        //         />
-        //     ),
-        //     title: t('account'),
-        //     url: user ? '/dashboard' : '/auth',
-        // },
         {
             icon: (
-                <WishlistIcon
-                    variant={
-                        (pathname as string) === '/dashboard/myList'
-                            ? 'Bold'
-                            : 'Outline'
-                    }
+                <ProfileCircle
+                    variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
+                    className="h-6 w-6"
                 />
             ),
-            title: t('favorites'),
-            url: '/dashboard/myList',
+            title: t('account'),
+            url: user ? '/dashboard' : '/auth',
         },
+        // {
+        //     icon: (
+        //         <WishlistIcon
+        //             variant={
+        //                 (pathname as string) === '/dashboard/myList'
+        //                     ? 'Bold'
+        //                     : 'Outline'
+        //             }
+        //             count={data?.result?.length as number}
+        //         />
+        //     ),
+        //     title: t('favorites'),
+        //     url: '/dashboard/myList',
+        // },
         {
             icon: (
                 <ShoppingCartIcon
@@ -77,7 +80,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
 
     return (
         <ul
-            className="fixed bottom-0 z-50 flex h-24 w-full flex-row-reverse items-start justify-around bg-[#fff] px-1 pt-4 text-[#797979]"
+            className="fixed bottom-0 z-50 flex h-20 w-full flex-row-reverse items-start justify-around bg-[#fff] px-1 pt-4 text-[#797979]"
             style={{
                 boxShadow: '0 -4px 4px 0 rgba(208,208,208, 0.25)',
             }}

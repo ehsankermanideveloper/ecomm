@@ -35,7 +35,7 @@ export default async function IndexPage({
             {/* <CarouselTrendingProducts /> */}
 
             <BannersMiddle />
-            <CarouselProducts {...mostViewedProductsWidget} className="mt-0" />
+            <CarouselProducts {...mostViewedProductsWidget} className="mt-6" />
 
             <CarouselProducts {...mostSoldProductsWidget} />
 

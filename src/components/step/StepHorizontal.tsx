@@ -30,7 +30,7 @@ export default function StepHorizontal({
         >
             <button
                 type="button"
-                className="absolute start-0 top-0 -translate-y-1/2 -translate-x-1/2 rtl:translate-x-1/2"
+                className="absolute start-0 top-0 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2"
                 onClick={onChangeActive}
                 disabled={!disable}
             >
@@ -38,17 +38,13 @@ export default function StepHorizontal({
             </button>
 
             <div
-                className={
-                    cn('text-lg font-semibold absolute top-6 start-0 z-50 -translate-x-1/2 rtl:translate-x-1/2',
-                        active
-                        ? 'font-bold text-primary-600'
-                        : 'text-grayscale-800'
-                    )
-                }
+                className={cn(
+                    'absolute start-0 top-6 z-50 -translate-x-1/2 text-lg font-semibold rtl:translate-x-1/2',
+                    active ? 'font-bold text-primary-600' : 'text-grayscale-800'
+                )}
             >
                 {title}
             </div>
-
         </div>
     )
 }

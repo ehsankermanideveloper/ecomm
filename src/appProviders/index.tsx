@@ -1,29 +1,29 @@
 'use client'
-import {
-    ReactNode,
-    createContext,
-    Dispatch,
-    SetStateAction,
-    useState,
-    useEffect,
-} from 'react'
 import store, { persistor } from '@/redux/store'
+import { LoadScript } from '@react-google-maps/api'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import {
+    createContext,
+    Dispatch,
+    ReactNode,
+    SetStateAction,
+    useEffect,
+    useState,
+} from 'react'
 import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
 import { ToastContainer } from 'react-toastify'
-import { LoadScript } from '@react-google-maps/api'
+import { PersistGate } from 'redux-persist/integration/react'
 
+import { Locale } from '@/i18n/routing'
+import 'animate.css'
+import Cookies from 'js-cookie'
+import { useLocale } from 'next-intl'
+import 'react-toastify/dist/ReactToastify.css'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
-import 'animate.css'
-import 'react-toastify/dist/ReactToastify.css'
-import { useLocale } from 'next-intl'
-import Cookies from 'js-cookie'
-import { Locale, routing } from '@/i18n/routing'
 
 type HeaderType = {
     title: string
@@ -50,15 +50,18 @@ export default function AppProviders({ children }: Props) {
     const [header, setHeader] = useState<HeaderType | undefined>()
     const value: ValueType = { header, setHeader }
 
-    const queryClient = new QueryClient({
-        defaultOptions: {
-            queries: {
-                refetchOnWindowFocus: false,
-                staleTime: 1000 * 60 * 10,
-                refetchOnMount: false,
-            },
-        },
-    })
+    const [queryClient] = useState(
+        () =>
+            new QueryClient({
+                defaultOptions: {
+                    queries: {
+                        refetchOnWindowFocus: false,
+                        staleTime: 1000 * 60 * 10,
+                        refetchOnMount: false,
+                    },
+                },
+            })
+    )
 
     return (
         <Provider store={store}>

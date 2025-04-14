@@ -6,6 +6,9 @@ import SearchInput from '@/components/SearchInput'
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import HeadUp from './HeadUp'
+import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
+import useFavorites from '@/queries/wishlists/useFavorites'
+import { Link } from '@/navigation'
 
 interface indexProps {
     mobile?: boolean
@@ -18,6 +21,7 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
+    const { data } = useFavorites()
     return (
         <>
             <div
@@ -29,20 +33,26 @@ const Header: FC<indexProps> = ({
                 <HeadUp />
                 <MegaMenu />
             </div>
+
             <div
                 className={cn(
-                    'hidden w-full flex-col gap-4 bg-white py-4',
-                    mobile && 'flex lg:hidden',
-                    mobileMenu&&'pt-20'
+                    'sticky top-0 z-50 hidden w-full flex-col gap-2 bg-white py-2',
+                    mobile && 'flex lg:hidden'
+                    // mobileMenu && 'pt-20'
                 )}
             >
-            
-
-                
-                {mobileMenu && <MobileMenu className="fixed top-0 left-0 right-0" />}
-                <div className="w-full px-4 pt-2">
-                    <SearchInput className="m-auto" />
+                {mobileMenu && <MobileMenu />}
+                <div className="flex w-full items-stretch gap-3 px-4">
+                    <SearchInput />
+                    <Link
+                        href={'/dashboard/myList' as any}
+                        className="flex items-center justify-center rounded-lg border p-1.5"
+                    >
+                        <WishlistIcon count={data?.result?.length as number} />
+                    </Link>
                 </div>
+            </div>
+            <div className="lg:hidden">
                 {mobileMenu && <MobileFeaturedCategories />}
             </div>
         </>

@@ -35,7 +35,7 @@ export default function ButtonFavorite({
     const { data: dataFav, refetch } = useFavorites()
 
     useEffect(() => {
-        if (dataFav) {
+        if (dataFav?.result?.length) {
             const favoriteItem = dataFav?.result?.find(
                 (item: any) => item.productInstance.id === productInstanceId
             )
@@ -44,12 +44,12 @@ export default function ButtonFavorite({
     }, [dataFav, productInstanceId])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
-        await refetch()
+        refetch()
         setStatus(newStatus)
     }
 
     const addFav = useMutation({
-        mutationKey: ['add-favorite', productInstanceId],
+        mutationKey: ['add-favorite', { productInstanceId }],
         mutationFn: addFavorite,
         onSuccess: (res) => {
             if (res?.success) {
@@ -59,11 +59,8 @@ export default function ButtonFavorite({
     })
 
     const deleteFav = useMutation({
-        mutationKey: ['delete-favorite', productInstanceId],
-        mutationFn: () =>
-            productInstanceId
-                ? deleteFavorite(productInstanceId)
-                : Promise.resolve(),
+        mutationKey: ['delete-favorite', { productInstanceId }],
+        mutationFn: deleteFavorite,
         onSuccess: (res) => {
             if (res?.success) {
                 handleMutationSuccess(false)
@@ -72,16 +69,14 @@ export default function ButtonFavorite({
     })
 
     const handleFavoriteClick = useCallback(() => {
-        if (user === null) {
-            return
-        }
-
         const mutationData =
             place === 'page'
                 ? { productInstanceId }
                 : { productId, productInstanceSlug }
 
-        status ? deleteFav.mutate() : addFav.mutate(mutationData)
+        status
+            ? deleteFav.mutateAsync(productInstanceId as string)
+            : addFav.mutateAsync(mutationData)
     }, [status, place, productInstanceId, productId, productInstanceSlug, user])
 
     if (authStatus === 'succeeded' && user !== null)
@@ -101,6 +96,7 @@ export default function ButtonFavorite({
                             boxShadow: '0px 4px 24px 0px #0000001A',
                         }}
                         {...rest}
+                        disabled={addFav.isPending || deleteFav?.isPending}
                     >
                         {addFav.isPending || deleteFav?.isPending ? (
                             <Loader2 className="animate-spin text-primary-600" />
@@ -118,9 +114,10 @@ export default function ButtonFavorite({
                     <button
                         className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
                         onClick={() => {
-                            deleteFav.mutate()
+                            deleteFav.mutateAsync(productInstanceId as string)
                         }}
                         title="Delete this product to your wish list"
+                        disabled={deleteFav?.isPending}
                     >
                         {deleteFav?.isPending ? (
                             <Loader2 className="text-border-[#DF5D54] animate-spin" />
