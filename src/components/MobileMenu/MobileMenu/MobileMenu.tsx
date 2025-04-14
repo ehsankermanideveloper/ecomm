@@ -1,6 +1,9 @@
 'use client'
+import { AuthModal } from '@/components/auth/AuthModal'
+import useParams from '@/components/auth/hooks/useParams'
+import CustomModal from '@/components/modals/CustomModal'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { HambergerMenu, ProfileCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -8,10 +11,6 @@ import { useState, type FC } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
-import CustomModal from '@/components/modals/CustomModal'
-import { Button } from '@/components/ui/button'
-import { AuthModal } from '@/components/auth/AuthModal'
-import useParams from '@/components/auth/hooks/useParams'
 
 interface MobileMenuProps {
     className?: string
@@ -45,7 +44,9 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                                     </span>
                                 </Button>
                             }
-                            component={(props) => <AuthModal onClose={props.handleClose}/>}
+                            component={(props) => (
+                                <AuthModal onClose={props.handleClose} />
+                            )}
                             onClose={clearParams}
                             modalName=""
                             className="h-full w-full p-0 lg:h-fit lg:w-fit"
@@ -59,7 +60,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4 py-2 pb-1',
+                'sticky top-0 z-[60] flex flex-row items-center justify-between bg-white px-4',
                 className
             )}
         >

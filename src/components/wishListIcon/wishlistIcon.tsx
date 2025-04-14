@@ -1,6 +1,5 @@
 'use client'
 import { cn } from '@/lib/utils'
-import useFavorites from '@/queries/wishlists/useFavorites'
 import { Heart } from 'iconsax-react'
 
 interface indexProps {
