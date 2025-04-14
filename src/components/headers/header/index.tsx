@@ -31,15 +31,13 @@ const Header: FC<indexProps> = ({
             </div>
             <div
                 className={cn(
-                    'hidden w-full flex-col gap-4 bg-white py-4',
-                    mobile && 'flex lg:hidden',
-                    mobileMenu&&'pt-20'
+                    'sticky top-0 z-50 hidden w-full flex-col gap-4 bg-white py-4',
+                    mobile && 'flex lg:hidden'
+                    // mobileMenu && 'pt-20'
                 )}
             >
-            
-
-                
-                {mobileMenu && <MobileMenu className="fixed top-0 left-0 right-0" />}
+                {/* {mobileMenu && <MobileMenu className="fixed top-0 left-0 right-0" />} */}
+                {mobileMenu && <MobileMenu />}
                 <div className="w-full px-4 pt-2">
                     <SearchInput className="m-auto" />
                 </div>
