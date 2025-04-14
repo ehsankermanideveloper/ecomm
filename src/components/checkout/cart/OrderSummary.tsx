@@ -178,7 +178,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 
                 <ActionButton className="mb-4 hidden lg:inline-block" />
             </div>
-            <div className="sticky bottom-24 flex flex-row items-center justify-center gap-2 bg-white p-2 lg:hidden">
+            <div className="sticky bottom-20 flex flex-row items-center justify-center gap-2 bg-white p-2 lg:hidden">
                 <Total
                     className="m-0 flex-col items-start justify-start"
                     value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}
