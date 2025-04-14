@@ -4,8 +4,6 @@ import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
-import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 
@@ -39,7 +37,7 @@ export default function CarouselProducts({
                 prevID={prevID}
                 responsive={{
                     320: {
-                        slidesPerView: 1.3,
+                        slidesPerView: 2.3,
                         spaceBetween: 8,
                     },
                     420: {
@@ -65,15 +63,10 @@ export default function CarouselProducts({
                 }}
                 url={viewAll?.exist ? viewAll?.url : ''}
             >
-                {data?.map((product, index) => (
-                    <SwiperSlide key={`product-${index}`}>
-                        <Link
-                            // @ts-expect-error
-                            href={`/product/${product?.productId}/${product?.slug}`}
-                        >
-                            <ProductItem product={product} />
-                            {/* <CardProduct {...product} /> */}
-                        </Link>
+                {data?.map((product) => (
+                    <SwiperSlide key={product?.productId}>
+                        <ProductItem product={product} className="h-full" />
+                        {/* <CardProduct {...product} /> */}
                     </SwiperSlide>
                 ))}
             </Carousel>

@@ -1,5 +1,4 @@
 'use client'
-
 import { Children } from '@/_types'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'

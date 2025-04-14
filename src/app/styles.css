@@ -259,3 +259,7 @@ a[href^='tel:*'] {
     @apply bg-background text-foreground;
     }
 } */
+
+.swiper-wrapper {
+    align-items: stretch !important;
+}

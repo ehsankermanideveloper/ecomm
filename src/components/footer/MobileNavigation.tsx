@@ -3,20 +3,20 @@
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { useAppSelector } from '@/redux/store'
-import { Home, ProfileCircle, SearchStatus } from 'iconsax-react'
+import { Home, SearchStatus } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useState, type FC } from 'react'
 import WishlistIcon from '../wishListIcon/wishlistIcon'
-import { useTranslations } from 'next-intl'
+import useFavorites from '@/queries/wishlists/useFavorites'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
-    const t=useTranslations()
+    const t = useTranslations()
+    const { data } = useFavorites()
     const pathname = usePathname()
-    const userData = useAppSelector(selectAuth)
-    const user = userData?.user
+    // const userData = useAppSelector(selectAuth)
+    // const user = userData?.user
 
     const [selected, setSelected] = useState('Home')
 
@@ -39,6 +39,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                             ? 'Bold'
                             : 'Outline'
                     }
+                    count={data?.result?.length as number}
                 />
             ),
             title: t('favorites'),

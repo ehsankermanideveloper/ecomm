@@ -93,8 +93,8 @@ export default function MyListCard({
                             )}
                         </div>
 
-                        <p className="font-medium text-[#666465] lg:text-lg">
-                            <TruncateText text={title} maxLength={50} />
+                        <p className="truncate font-medium text-[#666465] lg:text-lg">
+                            {title}
                         </p>
 
                         <div className="mt-auto">
