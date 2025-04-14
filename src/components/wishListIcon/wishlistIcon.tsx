@@ -6,19 +6,19 @@ import { Heart } from 'iconsax-react'
 interface indexProps {
     className?: string
     variant?: 'Bold' | 'Outline'
+    count: number
 }
 
 export default function WishlistIcon({
     className,
     variant = 'Outline',
+    count,
 }: indexProps) {
-    const { data, isPending } = useFavorites()
-
     return (
-        <div className={cn('relative', className)}>
-            {!isPending && data?.result && data?.result?.length > 0 && (
+        <div className={cn('relative inline-block w-6', className)}>
+            {count > 0 && (
                 <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
-                    {data?.result?.length}
+                    {count}
                 </div>
             )}
 

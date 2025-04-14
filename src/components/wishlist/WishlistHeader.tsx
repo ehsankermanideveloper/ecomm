@@ -26,7 +26,7 @@ const WishlistHeader = () => {
     return (
         <PopoverCustom>
             <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 font-medium text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
-                <WishlistIcon />
+                <WishlistIcon count={data?.result?.length as number} />
                 {favorites('favorites')}
             </PopoverTrigger>
 
