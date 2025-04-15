@@ -13,7 +13,7 @@ export default function BannersTop() {
             <Banner
                 image={banner?.[2]?.image}
                 title-content=""
-                url={banner?.[2]?.link}
+                query={banner?.[2]?.query}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
@@ -21,7 +21,7 @@ export default function BannersTop() {
             <Banner
                 image={banner?.[3]?.image}
                 title-content=""
-                url={banner?.[3]?.link}
+                query={banner?.[3]?.query}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
