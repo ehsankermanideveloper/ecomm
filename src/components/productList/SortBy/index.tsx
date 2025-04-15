@@ -1,3 +1,4 @@
+'use client'
 import {
     Select,
     SelectContent,
@@ -17,11 +18,7 @@ interface SortByProps {
     onSelect?: (value: string) => void
 }
 
-const SortBy: FC<SortByProps> = ({
-    value,
-    sortOptions,
-    onSelect = () => {},
-}) => {
+const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
     const t = useTranslations()
     return (
         <div className="flex min-w-[16.875rem] flex-row items-center justify-start gap-4">
@@ -29,7 +26,7 @@ const SortBy: FC<SortByProps> = ({
                 {t('sortBy')}:
             </span>
 
-            <Select value={String(value)} onValueChange={(e) => onSelect(e)}>
+            <Select value={String(value)} onValueChange={onSelect}>
                 <SelectTrigger className="w-[11.25rem]">
                     <SelectValue placeholder={t('sortBy')} />
                 </SelectTrigger>

@@ -15,6 +15,7 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import SkeletonProductList from './SkeletonProductList'
 import Head from 'next/head'
+import { useTranslations } from 'next-intl'
 
 export interface ProductsListProps {
     title: string
@@ -24,6 +25,7 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
+    const t = useTranslations()
     const {
         query,
         clearPriceFilter,
@@ -69,9 +71,9 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     <MobileFilterLayout
-                        text={`Filters (${attributes.length + brands.length})`}
+                        text={`${t('filters')} (${attributes.length + brands.length})`}
                         className="flex flex-row justify-start lg:hidden"
-                        title="Sort and Filters"
+                        title={t('sort-and-filters')}
                         Arrow={true}
                         icon={<FilterSearch className="ms-2" />}
                         selected={attributes.length > 0 || brands.length > 0}
@@ -80,9 +82,11 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                         <FilterSidebar filters={filters} />
                     </MobileFilterLayout>
                     <MobileFilterLayout
-                        text={price ? `$${price?.min}-$${price?.max}` : 'Price'}
+                        text={
+                            price ? `$${price?.min}-$${price?.max}` : t('price')
+                        }
                         className={cn('flex flex-row justify-start lg:hidden')}
-                        title="What’s your Price range?"
+                        title={t('what-price-range')}
                         Arrow={true}
                         icon={<FilterSearch className="ms-2" />}
                         selected={
@@ -97,9 +101,9 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
                         <FilterSidebar priceRange={filters?.priceRange} />
                     </MobileFilterLayout>
                     <MobileFilterLayout
-                        text={`Brands (${brands?.length})`}
+                        text={`${t('brands')} (${brands?.length})`}
                         className="flex flex-row justify-start lg:hidden"
-                        title="Brands"
+                        title={t('brands')}
                         Arrow={true}
                         icon={<FilterSearch className="ms-2" />}
                         selected={brands?.length > 0}

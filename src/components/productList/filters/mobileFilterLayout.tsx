@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/drawer'
 import { cn } from '@/lib/utils'
 import { Add, ArrowDown2 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { ReactNode } from 'react'
 
 export interface MobileFilterLayoutProps {
@@ -33,6 +34,7 @@ export function MobileFilterLayout({
     selected,
     clear,
 }: MobileFilterLayoutProps) {
+    const t = useTranslations()
     return (
         <Drawer>
             <DrawerTrigger asChild className={cn(className)}>
@@ -50,8 +52,8 @@ export function MobileFilterLayout({
                     {Arrow && <ArrowDown2 className="ms-2" />}
                 </Button>
             </DrawerTrigger>
-            <DrawerContent>
-                <div className="mx-auto w-full max-w-lg px-4">
+            <DrawerContent className="max-h-[90vh] rounded-t-3xl">
+                <div className="mx-auto h-full w-full max-w-lg overflow-y-auto px-4">
                     <div className="flex w-full flex-row items-center justify-between">
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
                             {title}
@@ -59,7 +61,7 @@ export function MobileFilterLayout({
                                 className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
                                 onClick={clear}
                             >
-                                Clear all
+                                {t('clear-all')}
                             </button>
                         </span>
                         <DrawerClose asChild>
@@ -72,10 +74,10 @@ export function MobileFilterLayout({
                     <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
                     {children}
 
-                    <DrawerFooter>
+                    <DrawerFooter className="fixed bottom-0 left-0 right-0 w-full bg-white">
                         <DrawerClose asChild>
                             <Button className="w-full rounded-[0.75rem] bg-[#3570DB] text-white">
-                                View Results
+                                {t('view-results')}
                             </Button>
                         </DrawerClose>
                     </DrawerFooter>
