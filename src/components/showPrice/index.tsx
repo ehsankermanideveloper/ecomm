@@ -34,9 +34,9 @@ export default function ShowPrice(props: ShowPriceType) {
                 ${price?.max?.value}`}
             </div>
         )
-    return (
-        <p className="text-xs">
-            <Loading />
-        </p>
-    )
+    // return (
+    //     <p className="text-xs">
+    //         <Loading />
+    //     </p>
+    // )
 }

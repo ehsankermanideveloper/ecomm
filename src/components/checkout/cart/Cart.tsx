@@ -91,13 +91,13 @@ export default function Cart() {
         try {
             const placeOrderData = await placeOrderAPI()
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
-                [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.data?.orderId}`,
+                [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.ON_DELIVERY]: `/checkout/paymentStatus/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.BANK_TRANSFER]: `/checkout/paymentPending/${placeOrderData.orderCode}`,
             }
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
-                // setIsLoading(false)
+                setIsLoading(false)
             }
         } catch (error) {
             console.error('Error placing order:', error)
@@ -260,7 +260,7 @@ export default function Cart() {
                             }
                             onClickHandle={handleCheckout}
                             cart={cart!}
-                            isLoading={isLoading}
+                            // isLoading={isLoading}
                         />
                     </>
                 ) : (

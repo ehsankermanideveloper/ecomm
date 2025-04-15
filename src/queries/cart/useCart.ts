@@ -427,6 +427,7 @@ export const useCartActions = () => {
             setLoading(false)
         },
         onError: (error: any) => {
+            setLoading(false)
             console.log(error.message)
         },
     })

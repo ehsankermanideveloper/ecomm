@@ -11,6 +11,7 @@ export default function Gateway({ params }: { params: { slug: string[] } }) {
     const { push } = useRouter()
     const t = useTranslations()
     const clientSecret = params?.slug?.[0]
+    console.log({params})
     if (!clientSecret) push('/cart')
 
     if (clientSecret)

@@ -2,17 +2,21 @@
 import { useRouter } from '@/navigation'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import { useParams } from 'next/navigation'
-import { useState } from 'react'
 import OrderSummary from '../../cart/OrderSummary'
+import useLoading from '@/hooks/useLoading'
+import { useEffect } from 'react'
 
 const CheckoutForm = () => {
     const stripe = useStripe()
     const elements = useElements()
     const router = useRouter()
-    const { params } = useParams()
-    const orderCode = params?.[1]
+    const { slug } = useParams()
+    const orderCode = slug?.[1]
 
-    const [isLoading, setIsLoading] = useState(false)
+    const { setLoading } = useLoading()
+    useEffect(() => {
+        setLoading(false)
+    }, [])
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
@@ -20,8 +24,6 @@ const CheckoutForm = () => {
         if (!stripe || !elements) {
             return 'Stripe.js has not yet loaded'
         }
-
-        setIsLoading(true)
 
         const { error, paymentIntent } = await stripe.confirmPayment({
             elements,
@@ -31,10 +33,9 @@ const CheckoutForm = () => {
             redirect: 'if_required',
         })
 
-        setIsLoading(false)
         // @ts-expect-error
         if (orderCode) router.push(`/checkout/paymentStatus/${orderCode}`)
-        else router.push(`/`)
+        // else router.push(`/`)
     }
 
     return (
@@ -45,6 +46,7 @@ const CheckoutForm = () => {
             <div className="w-full">
                 <PaymentElement />
             </div>
+
             <OrderSummary
                 url="#"
                 submit
