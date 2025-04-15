@@ -24,7 +24,7 @@ const UserInfo: FC<UserInfoProps> = ({ className }) => {
     return (
         <div
             className={cn(
-                'flex w-full flex-col gap-2 items-start lg:items-center justify-start lg:flex-row lg:gap-5 lg:px-2',
+                'flex w-full flex-col items-start justify-start gap-2 lg:flex-row lg:items-center lg:gap-5 lg:px-2',
                 className
             )}
         >

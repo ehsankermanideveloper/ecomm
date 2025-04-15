@@ -30,7 +30,9 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
         else clearBrandFilter(value)
     }
 
-    const options = brands.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase()))
+    const options = brands.filter((item) =>
+        item.name.toLowerCase().includes(filter.toLowerCase())
+    )
 
     return (
         <div className="flex w-full flex-col justify-start gap-2">
@@ -41,7 +43,12 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
                     placeholder={`${t('search')} ${t('brand')}`}
                 />
             )}
-            <ul className={cn('flex max-h-40 w-full flex-col gap-4 overflow-x-auto', className)}>
+            <ul
+                className={cn(
+                    'flex max-h-40 w-full flex-col gap-4 overflow-x-auto',
+                    className
+                )}
+            >
                 {options?.map((brand) => (
                     <li
                         key={brand.id}

@@ -1,4 +1,3 @@
-
 import FAQ from '@/components/faq'
 import { LocaleCode } from '@/hooks/useLocale'
 

@@ -200,8 +200,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
-                        value === watch('newPassword') ||
-                        t('password-match'),
+                        value === watch('newPassword') || t('password-match'),
                 })}
             />
             {errors.newPassword && (

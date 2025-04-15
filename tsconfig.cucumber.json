@@ -7,8 +7,5 @@
         "esModuleInterop": true,
         "outDir": "dist"
     },
-    "include": [
-        "test/login/*.ts",
-        "test/login/*.ts"
-    ]
+    "include": ["test/login/*.ts", "test/login/*.ts"]
 }

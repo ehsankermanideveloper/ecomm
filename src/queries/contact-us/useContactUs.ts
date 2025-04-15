@@ -1,7 +1,4 @@
-import { useEffect } from 'react'
-
-import useLocale, { LocaleCode } from '@/hooks/useLocale'
-import { useState } from 'react'
+import { LocaleCode } from '@/hooks/useLocale'
 
 const fa = {
     title: 'بیایید با هم  <span style="color:#4a8ce7;">تماس </span>بگیریم',

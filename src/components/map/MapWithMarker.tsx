@@ -143,9 +143,7 @@ export default function MapWithMarker({
     return (
         <div className="space-y-5 bg-white text-grayscale-950">
             <div>
-                <p className="text-lg font-semibold">
-                    {t('map-pin-message')}
-                </p>
+                <p className="text-lg font-semibold">{t('map-pin-message')}</p>
                 <p className="text-sm font-medium text-grayscale-700">
                     {t('map-pin-message2')}
                 </p>
@@ -188,7 +186,7 @@ export default function MapWithMarker({
                 {t('address-shipment')}
             </p>
 
-            <div className="flex items-center gap-3 sticky bottom-0 bg-white pt-3">
+            <div className="sticky bottom-0 flex items-center gap-3 bg-white pt-3">
                 <Button type="button" variant="outline" onClick={backHandle}>
                     {t('back')}
                 </Button>

@@ -8,11 +8,16 @@ interface LogoTextProps {
     height?: number
 }
 
-const Logo: FC<LogoTextProps> = ({ height =80, width = 200 }) => {
+const Logo: FC<LogoTextProps> = ({ height = 80, width = 200 }) => {
     return (
         <Link href={'/'}>
-            <Image className='' src={logo}
-            alt="" width={width} height={height} />
+            <Image
+                className=""
+                src={logo}
+                alt=""
+                width={width}
+                height={height}
+            />
         </Link>
     )
 }

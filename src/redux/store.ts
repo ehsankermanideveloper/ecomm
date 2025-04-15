@@ -1,4 +1,3 @@
-
 import { configureStore } from '@reduxjs/toolkit'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { combineReducers } from 'redux'
@@ -17,13 +16,13 @@ const rootReducer = combineReducers({
     cart: cartReducer,
     loading: loadingReducer,
     order: orderReducer,
-    modal: modalSlice
+    modal: modalSlice,
 })
 
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['auth','modal','loading'],
+    blacklist: ['auth', 'modal', 'loading'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)

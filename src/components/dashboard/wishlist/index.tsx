@@ -17,7 +17,6 @@ export default function Wishlist() {
     return (
         <LayoutMobile
             title={t('my-list')}
-            backUrl="dashboard"
             className="flex h-full flex-col rounded-2xl bg-white px-6 py-7"
         >
             <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">

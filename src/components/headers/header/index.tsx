@@ -52,9 +52,12 @@ const Header: FC<indexProps> = ({
                     </Link>
                 </div>
             </div>
-            <div className="lg:hidden">
-                {mobileMenu && <MobileFeaturedCategories />}
-            </div>
+
+            {mobileMenu && (
+                <div className="lg:hidden">
+                    <MobileFeaturedCategories />
+                </div>
+            )}
         </>
     )
 }

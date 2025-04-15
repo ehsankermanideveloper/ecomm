@@ -3,11 +3,5 @@
         "styles.css": "tailwindcss",
         "globals.css": "tailwindcss"
     },
-    "cSpell.words": [
-        "DARI",
-        "FORGOTPASSWORD",
-        "SIGNIN",
-        "Swiper",
-        "uuidv"
-    ]
+    "cSpell.words": ["DARI", "FORGOTPASSWORD", "SIGNIN", "Swiper", "uuidv"]
 }

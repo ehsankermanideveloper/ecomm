@@ -191,14 +191,14 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
                     {errors.confirmPassword.message}
                 </span>
             )}
-            
-                <Button
-                    type="submit"
-                    variant="default"
-                    className="w-full rounded-xl"
-                >
-                    {t('password-create')}
-                </Button>
+
+            <Button
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl"
+            >
+                {t('password-create')}
+            </Button>
         </form>
     )
 }

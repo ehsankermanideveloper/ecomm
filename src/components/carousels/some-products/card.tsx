@@ -60,7 +60,7 @@ export default function Card({
                     width={200}
                     height={200}
                     src={image}
-                                        priority={false}
+                    priority={false}
                     alt=""
                     className="aspect-square w-full"
                 />

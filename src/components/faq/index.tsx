@@ -14,7 +14,7 @@ import Image from 'next/image'
 import LayoutMobile from '../mobileLayout'
 import { LocaleCode } from '@/hooks/useLocale'
 
-export default function FAQ({locale}:{locale:LocaleCode}) {
+export default function FAQ({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
     const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
     const data = getFAQdata(locale)

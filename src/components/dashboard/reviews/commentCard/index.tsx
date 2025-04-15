@@ -21,8 +21,6 @@ export default function ReviewCommentCard({
 }: UserReviewsResultType) {
     const t = useTranslations()
 
-  
-
     return (
         <div className="relative flex flex-col gap-5 p-4">
             <ReviewOptionButton

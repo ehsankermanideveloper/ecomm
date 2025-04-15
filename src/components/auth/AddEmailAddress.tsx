@@ -64,7 +64,7 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
         }
     }, [sendCodeResult])
 
-    if (needCaptcha==='true')
+    if (needCaptcha === 'true')
         return (
             <CaptchaCode
                 onSuccess={() =>
@@ -83,7 +83,7 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                 className
             )}
         >
-            <div className='flex flex-col justify-start '>
+            <div className="flex flex-col justify-start">
                 <TitlePage
                     title="Add an Email Address"
                     className="flex w-full flex-row items-start justify-start"

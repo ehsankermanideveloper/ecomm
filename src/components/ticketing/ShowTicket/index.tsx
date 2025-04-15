@@ -29,7 +29,7 @@ const ShowTicket: FC<ShowTicketProps> = ({ className }) => {
         <div
             ref={messageContainerRef}
             id="messageLayout"
-            className={cn('w-full h-[500px] overflow-y-auto', className)} 
+            className={cn('h-[500px] w-full overflow-y-auto', className)}
         >
             {messages &&
                 messages.map((message) => (

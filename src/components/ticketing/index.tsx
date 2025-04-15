@@ -1,7 +1,6 @@
+'use client'
 
-"use client"
+import CreateTicket from './TicketsForm'
+import UserTicketsList from './userTicketList'
 
-import CreateTicket from "./TicketsForm";
-import UserTicketsList from "./userTicketList";
-
-export { UserTicketsList,CreateTicket };
+export { UserTicketsList, CreateTicket }

@@ -55,7 +55,7 @@ const ShowLocationMap: React.FC<Props> = ({ marker, className, zoom = 9 }) => {
 
         // Add a new marker and update lastMarkerRef
         const newMarker = new mapboxgl.Marker()
-            .setLngLat([marker?.longitude||0, marker?.latitude||0])
+            .setLngLat([marker?.longitude || 0, marker?.latitude || 0])
             .setPopup(new mapboxgl.Popup().setHTML('<BiHome/>'))
             .addTo(mapRef.current)
 

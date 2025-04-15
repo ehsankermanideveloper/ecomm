@@ -9,7 +9,9 @@ import { ResultPLP } from '@/queries/productList/getProductList'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/categories?offset=0&size=300`).then((r) => r.json())
+    const res = await fetch(`${apiBase}/categories?offset=0&size=300`).then(
+        (r) => r.json()
+    )
     const locales = ['en', 'fa-AF', 'pa']
 
     return res?.result?.map((product: { slug: string; productId: string }) =>

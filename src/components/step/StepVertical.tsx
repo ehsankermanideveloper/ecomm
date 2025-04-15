@@ -41,13 +41,10 @@ export default function StepVertical({
                 <StepIcon active={active} finish={finish} />
             </button>
             <div
-                className={
-                    cn('text-lg font-semibold',
-                        active
-                        ? 'font-bold text-primary-600'
-                        : 'text-grayscale-800'
-                    )
-                }
+                className={cn(
+                    'text-lg font-semibold',
+                    active ? 'font-bold text-primary-600' : 'text-grayscale-800'
+                )}
             >
                 {title}
             </div>

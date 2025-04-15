@@ -62,7 +62,7 @@ export default function CardProductSkincare(props: Props) {
             >
                 <Image
                     src={image || ''}
-                                        priority={false}
+                    priority={false}
                     alt=""
                     className="aspect-square w-full"
                 />

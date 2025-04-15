@@ -6,7 +6,7 @@ import { dashboardCTX } from '@/appProviders'
 
 type Props = {
     title: string
-    backUrl: string
+    backUrl?: string
     className?: string
     component?: ReactNode
 } & Children

@@ -4,8 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
-        "lint": "eslint src && tsc",
-        "format": "prettier src",
+        "lint": "eslint src --ext .ts,.tsx --ignore-path .gitignore && tsc",
+        "format": "prettier src --write",
         "test": "cucumber-js -f @cucumber/pretty-formatter",
         "build": "next build",
         "start": "next start",

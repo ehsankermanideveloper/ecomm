@@ -1,5 +1,4 @@
-import { InitUserDataType } from "@/_types/user"
-
+import { InitUserDataType } from '@/_types/user'
 
 type ShowNameOfUserProps = Pick<
     InitUserDataType['user'],

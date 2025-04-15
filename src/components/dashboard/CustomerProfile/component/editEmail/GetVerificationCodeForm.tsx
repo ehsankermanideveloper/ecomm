@@ -50,7 +50,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         return () => clearInterval(timerId)
     }, [])
 
-    
     const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
         onSuccess: (data) => {

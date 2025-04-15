@@ -29,7 +29,9 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
         if (status) addAttributeFilter({ f: fieldName, v: value })
         else clearAttributeFilter({ f: fieldName, v: value })
     }
-    const options = data.options.filter((item) => item.name.toLowerCase().includes(filter.toLowerCase()))
+    const options = data.options.filter((item) =>
+        item.name.toLowerCase().includes(filter.toLowerCase())
+    )
 
     return (
         <div className="flex w-full flex-col justify-start gap-2">

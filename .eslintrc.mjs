@@ -1,5 +1,3 @@
-// eslint-disable-next-line
-
 export default {
     env: {
         node: true,

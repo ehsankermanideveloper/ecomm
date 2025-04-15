@@ -390,6 +390,5 @@ export default function getFAQdata(locale: LocaleCode) {
             return ps
         case 'en':
             return en
-            
     }
 }

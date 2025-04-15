@@ -16,7 +16,7 @@ export async function generateMetadata({
 export default function SearchPage() {
     return (
         <>
-            <Header mobile mobileMenu  />
+            <Header mobile mobileMenu />
             <Search />
         </>
     )

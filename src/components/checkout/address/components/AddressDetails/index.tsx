@@ -6,13 +6,10 @@ interface AddressDetailsProps {}
 
 const AddressDetails: FC<AddressDetailsProps> = ({}) => {
     const [selected, setSelected] = useState<string>('')
-   
 
     return (
         <div className="p-6">
             <PageTitle title="Address Details" />
-
-            
         </div>
     )
 }

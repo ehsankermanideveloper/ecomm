@@ -1,11 +1,11 @@
-import { ArrowBigLeft, ArrowBigRight } from "lucide-react";
-import React from "react";
+import { ArrowBigLeft, ArrowBigRight } from 'lucide-react'
+import React from 'react'
 
 interface PaginationProps {
-    currentPage: number;
-    totalItems: number;
-    itemsPerPage?: number;
-    onPageChange: (page: number) => void;
+    currentPage: number
+    totalItems: number
+    itemsPerPage?: number
+    onPageChange: (page: number) => void
 }
 
 const Pagination: React.FC<PaginationProps> = ({
@@ -14,38 +14,38 @@ const Pagination: React.FC<PaginationProps> = ({
     itemsPerPage = 10, // Default items per page
     onPageChange,
 }) => {
-    const totalPages = Math.ceil(totalItems / itemsPerPage);
-    const pages = [];
+    const totalPages = Math.ceil(totalItems / itemsPerPage)
+    const pages = []
 
     for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
+        pages.push(i)
     }
 
     const handleClick = (page: number) => {
         if (page >= 1 && page <= totalPages) {
-            onPageChange(page);
+            onPageChange(page)
         }
-    };
+    }
 
     const ButtonPageNumber = ({ page }: { page: number }) => (
         <button
             onClick={() => handleClick(page)}
-            className={`aspect-square w-10 flex items-center justify-center rounded-full text-sm ${
+            className={`flex aspect-square w-10 items-center justify-center rounded-full text-sm ${
                 page === currentPage
-                    ? "bg-gray-300 text-gray-900 font-bold"
-                    : "bg-gray-100 text-gray-700"
+                    ? 'bg-gray-300 font-bold text-gray-900'
+                    : 'bg-gray-100 text-gray-700'
             }`}
         >
             {page}
         </button>
-    );
-    if (pages.length === 1) return null;
+    )
+    if (pages.length === 1) return null
     return (
-        <div className="flex flex-row justify-center items-center  w-full gap-3">
+        <div className="flex w-full flex-row items-center justify-center gap-3">
             <button
                 onClick={() => handleClick(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-4 py-2 flex flex-row items-center bg-gray-100 text-gray-700 rounded-lg disabled:opacity-50 text-sm"
+                className="flex flex-row items-center rounded-lg bg-gray-100 px-4 py-2 text-sm text-gray-700 disabled:opacity-50"
             >
                 <ArrowBigLeft size={20} />
                 Previous
@@ -78,12 +78,12 @@ const Pagination: React.FC<PaginationProps> = ({
             <button
                 onClick={() => handleClick(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg disabled:opacity-50 flex flex-row text-sm items-center"
+                className="flex flex-row items-center rounded-lg bg-gray-100 px-4 py-2 text-sm text-gray-700 disabled:opacity-50"
             >
                 Next <ArrowBigRight size={20} />
             </button>
         </div>
-    );
-};
+    )
+}
 
-export default Pagination;
+export default Pagination

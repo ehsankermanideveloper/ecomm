@@ -1,7 +1,7 @@
 'use client'
 import { Button } from '@/components/ui/button'
 
-import {  AddressType, useAddresses } from '@/queries/addresses/addresses'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 

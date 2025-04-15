@@ -3,8 +3,6 @@ import { LocaleCode } from '@/hooks/useLocale'
 import { redirect } from '@/navigation'
 import dynamic from 'next/dynamic'
 
-
-
 export default function Page({
     params: { locale, orderCode },
 }: {

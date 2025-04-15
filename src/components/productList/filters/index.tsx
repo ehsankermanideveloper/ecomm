@@ -36,7 +36,6 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         setPriceFilter({ max: to, min: from })
     }
 
-
     return (
         <ul
             className={cn(

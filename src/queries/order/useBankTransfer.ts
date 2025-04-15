@@ -17,7 +17,7 @@ export type BankTransferResultType = {
     transactionDate?: string
     bankName?: string
     price?: number
-    formattedPrice?:FormattedPrice
+    formattedPrice?: FormattedPrice
     id?: string
     createdAt?: string
     updatedAt?: string

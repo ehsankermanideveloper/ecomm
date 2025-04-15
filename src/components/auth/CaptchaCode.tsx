@@ -93,7 +93,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             </div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                className='text-2xl'
+                    className="text-2xl"
                     style={{ direction: 'ltr' }}
                     autoFocus
                     placeholder="----"

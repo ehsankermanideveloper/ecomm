@@ -1,7 +1,4 @@
-import { FormattedPrice } from "../types"
-
-
-
+import { FormattedPrice } from '../types'
 
 export type CartProductProps = {
     success: boolean
@@ -14,7 +11,7 @@ export type CartProductProps = {
             uniqueSlug: string
             amount: number
             price: number
-            formattedPrice:FormattedPrice
+            formattedPrice: FormattedPrice
             fieldsValue: {
                 id: string
                 fieldId: string

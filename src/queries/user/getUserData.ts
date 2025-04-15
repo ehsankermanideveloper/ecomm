@@ -88,8 +88,6 @@ export const changePasswordAPI = async (
     return await response.json()
 }
 
-
-
 export type CreatePasswordProps = {
     password: string
 }
@@ -116,7 +114,6 @@ type UserCheckResult = {
     needCaptcha: boolean
 }
 
-
 export const userCheck = async ({
     emailOrPhoneNumber,
     lang = 'en',
@@ -128,7 +125,6 @@ export const userCheck = async ({
             emailOrPhoneNumber,
         }),
     })
- 
 
     return await response.json()
 }

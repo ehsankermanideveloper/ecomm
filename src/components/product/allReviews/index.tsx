@@ -24,8 +24,6 @@ export default function AllReviews() {
 
     const { status, data } = useReviews(slug[1])
 
-  
-
     return (
         <div>
             <p className="mt-5 text-2xl font-bold text-black">{t('reviews')}</p>
@@ -47,10 +45,9 @@ export default function AllReviews() {
                 </div>
             )}
 
-            <div className="w-full p-2 ">
+            <div className="w-full p-2">
                 <Swiper
                     title={t('reviews')}
-
                     breakpoints={{
                         320: {
                             slidesPerView: 1.2,
@@ -80,7 +77,7 @@ export default function AllReviews() {
                                 index < more && (
                                     <SwiperSlide key={`product-${index}`}>
                                         <CardProductReview
-                                        className='w-full min-w-[200px]'
+                                            className="w-full min-w-[200px]"
                                             key={`product-all-review-${index}`}
                                             {...item}
                                         />

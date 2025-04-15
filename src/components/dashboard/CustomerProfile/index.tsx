@@ -96,7 +96,9 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                         label={t('birthday-your')}
                         value={
                             userData?.birthDate
-                                ? moment(userData?.birthDate).format('jYYYY/jMM/jDD')
+                                ? moment(userData?.birthDate).format(
+                                      'jYYYY/jMM/jDD'
+                                  )
                                 : ''
                         }
                         editForm={EditBirthDateForm}

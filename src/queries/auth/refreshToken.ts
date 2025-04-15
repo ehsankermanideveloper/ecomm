@@ -1,4 +1,4 @@
-import fetchWithAuth from "../fetchWithAuth/fetchWithAuth"
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 

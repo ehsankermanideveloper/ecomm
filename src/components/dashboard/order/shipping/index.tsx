@@ -37,10 +37,10 @@ export default function CardOrderShipping({ status, cart }: Props) {
             next: t('progress-in'),
             percent: 35,
         },
-        
+
         3: { color: '#EF233C', name: t('canceled'), next: '', percent: 100 },
         4: { color: '#EF233C', name: t('rejected'), next: '', percent: 100 },
-        
+
         5: {
             color: '#3570DB',
             name: t('shipping'),
@@ -54,7 +54,6 @@ export default function CardOrderShipping({ status, cart }: Props) {
             percent: 100,
         },
         7: { color: '#EF233C', name: t('returned'), next: '', percent: 100 },
-
     }
 
     useEffect(() => {
