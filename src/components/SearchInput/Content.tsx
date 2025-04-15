@@ -76,7 +76,7 @@ const Content: FC<ContentProps> = ({
             <Icon />
             <input
                 ref={searchRef}
-                className="h-10 w-full bg-transparent hover:bg-transparent focus:outline-none"
+                className="h-10 w-full truncate bg-transparent hover:bg-transparent focus:outline-none"
                 placeholder={t('Search-Any-things-at-Chaharsough-online-Store')}
                 onFocus={() => setOpenSuggestions(true)}
                 onChange={(e) => setSearchInputText(e.target.value)}

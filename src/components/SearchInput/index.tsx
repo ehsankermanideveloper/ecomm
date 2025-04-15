@@ -89,7 +89,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                 <Content
                     setSelectRecentSearch={handelSetSelectRecentSearch}
                     setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                    className="mx-auto max-w-[90%]"
+                    className="mx-auto lg:max-w-[90%]"
                     openSuggestions={openSuggestions}
                     handelRedirectToUrl={handelRedirectToUrl}
                     setOpenSuggestions={(e) => e && handleSetOpenSuggestions(e)}
