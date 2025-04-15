@@ -9,6 +9,7 @@ import { useAppSelector } from '@/redux/store'
 import { selectAuth } from '@/redux/auth/authSlice'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { AuthModal } from '@/components/auth/AuthModal'
+import CustomModal from '@/components/modals/CustomModal'
 
 interface indexProps {
     handleClose?: () => void
@@ -49,8 +50,8 @@ const CreateTicket: FC<indexProps> = ({
     }
 
     return (
-        <Modal2
-            className={cn('h-[90vh] max-w-lg', className)}
+        <CustomModal
+            className={cn('max-w-lg', className)}
             trigger={trigger}
             onClose={handleClose}
             component={Component}
