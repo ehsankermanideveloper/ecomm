@@ -15,7 +15,7 @@ export default function SliderLanding() {
             <Banner
                 image={banner?.[1]?.image}
                 title-content=""
-                url={banner?.[1]?.link}
+                query={banner?.[1]?.query}
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"

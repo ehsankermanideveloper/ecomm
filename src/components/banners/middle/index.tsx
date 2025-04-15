@@ -14,7 +14,7 @@ export default function BannersMiddle() {
             <Banner
                 title-content=""
                 image={banner?.[4]?.image}
-                url={banner?.[4]?.link}
+                query={banner?.[4]?.query}
                 classTitle="text-xl"
                 className="col-span-12 lg:col-span-6 lg:row-span-2"
                 classContent="hidden"
@@ -23,7 +23,7 @@ export default function BannersMiddle() {
             <Banner
                 title-content=""
                 image={banner?.[5]?.image}
-                url={banner?.[5]?.link}
+                query={banner?.[5]?.query}
                 className="col-span-12 row-span-1 lg:col-span-4"
                 classContent="hidden"
             />
@@ -32,7 +32,7 @@ export default function BannersMiddle() {
                 classTitle="lg:text-base"
                 image={banner?.[6]?.image}
                 classBtn="lg:text-xs hidden"
-                url={banner?.[6]?.link}
+                query={banner?.[6]?.query}
                 classContent="w-[13ch] text-white lg:inset-x-6 "
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
@@ -42,14 +42,14 @@ export default function BannersMiddle() {
                 classBtn="lg:text-xs"
                 classContent="lg:inset-x-6 hidden"
                 image={banner?.[7]?.image}
-                url={banner?.[7]?.link}
+                query={banner?.[7]?.query}
                 className="col-span-6 row-span-1 lg:col-span-2"
             />
 
             <Banner
                 title-content=""
                 image={banner?.[8]?.image}
-                url={banner?.[8]?.link}
+                query={banner?.[8]?.query}
                 className="col-span-12 row-span-2 overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
                 classContent="text-end lg:text-start text-base-white hidden"
                 classImage="w-full aspect-square lg:aspect-auto lg:mt-0"
