@@ -30,8 +30,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         clearAllFilters,
     } = useFilterQuery()
     const { price } = selectedFilters
-    const priceRangeData = filters?.priceRange ?? priceRange
-    const brandsData = filters?.brands ?? brands
+    const priceRangeData = priceRange || filters?.priceRange
+    const brandsData = brands || filters?.brands
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
@@ -39,7 +39,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     return (
         <ul
             className={cn(
-                'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-6 lg:h-max',
+                'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-6',
                 className
             )}
         >
@@ -51,7 +51,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                         className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
                         onClick={clearAllFilters}
                     >
-                        Clear all
+                        {t('clear-all')}
                     </button>
                     <span className="text-gray-400">
                         {selectedFilters.attributes.length +
@@ -61,35 +61,39 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                 </li>
             )}
             {priceRangeData && (
-                <li key={'price'} className="w-full">
-                    <CollapsibleLayoutItem name={t('price')} open>
-                        <PriceRangSlider
-                            from={price?.min}
-                            to={price?.max}
-                            onChange={onchange}
-                            className={className}
-                            max={priceRangeData?.max}
-                            min={priceRangeData?.min}
-                        />
-                    </CollapsibleLayoutItem>
-                </li>
+                <>
+                    <li key={'price'} className="w-full">
+                        <CollapsibleLayoutItem name={t('price')} open>
+                            <PriceRangSlider
+                                from={price?.min}
+                                to={price?.max}
+                                onChange={onchange}
+                                className={className}
+                                max={priceRangeData?.max}
+                                min={priceRangeData?.min}
+                            />
+                        </CollapsibleLayoutItem>
+                    </li>
+                    <div className="my-4 h-px max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
+                </>
             )}
-            <div className="my-4 h-[0.0625rem] max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
             {brandsData && (
-                <li key={'filter'} className="w-full">
-                    <CollapsibleLayoutItem
-                        name={t('brand')}
-                        open={
-                            (brands?.length && brands?.length > 0) ||
-                            selectedFilters?.brands?.length > 0
-                        }
-                    >
-                        <BrandFilters brands={brandsData} />
-                    </CollapsibleLayoutItem>
-                </li>
+                <>
+                    <li key={'filter'} className="w-full">
+                        <CollapsibleLayoutItem
+                            name={t('brand')}
+                            open={
+                                (brands?.length && brands?.length > 0) ||
+                                selectedFilters?.brands?.length > 0
+                            }
+                        >
+                            <BrandFilters brands={brandsData} />
+                        </CollapsibleLayoutItem>
+                    </li>
+                    <div className="my-4 h-px w-full bg-[#E0E0E0]" />
+                </>
             )}
 
-            <div className="my-4 h-px w-full bg-[#E0E0E0]" />
             {filters?.attributes &&
                 filters?.attributes?.map((attribute, index) => (
                     <Fragment key={attribute?.id}>

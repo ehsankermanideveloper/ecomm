@@ -45,7 +45,7 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
             )}
             <ul
                 className={cn(
-                    'flex max-h-40 w-full flex-col gap-4 overflow-x-auto',
+                    'flex max-h-96 w-full flex-col gap-4 overflow-x-auto lg:max-h-40',
                     className
                 )}
             >
