@@ -17,7 +17,7 @@ export type Response<T> = {
 }
 
 export type Price = {
-    value: number|string
+    value: number | string
     currency: {
         name: string
         symbol: string

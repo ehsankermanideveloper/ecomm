@@ -15,10 +15,11 @@ const ProductListTitle: FC<ProductListTitleProps> = ({
     description,
     productCount,
     title,
-    productModel,productName,
+    productModel,
+    productName,
     className,
 }) => {
-    const t=useTranslations()
+    const t = useTranslations()
     return (
         <div className={cn('flex flex-col justify-start gap-2', className)}>
             <span className="flex flex-row items-center justify-start gap-1 text-xl font-bold text-grayscale-950 lg:text-2xl">

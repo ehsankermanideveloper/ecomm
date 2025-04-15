@@ -14,7 +14,6 @@ export default function ButtonBack({ route, className }: Props) {
     const router = useRouter()
     const { locale } = useLocale()
 
-    
     const handleBack = () => {
         if (route) router.push(route ?? '/')
         else router.back()

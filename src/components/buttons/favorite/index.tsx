@@ -8,8 +8,7 @@ import { Heart, Trash } from 'iconsax-react'
 import { useCallback, useEffect, useState } from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
-import useParams from '@/components/auth/hooks/useParams'
-import Modal2 from '@/components/modals/modal2'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
@@ -25,8 +24,8 @@ export default function ButtonFavorite({
     style = 1,
     ...rest
 }: ButtonFavoriteProps) {
+    const { setModal } = useShowModal()
     const userData = useSelector(selectAuth, shallowEqual)
-    const { clearParams } = useParams()
     const user = userData?.user
     const authStatus = userData?.status
 
@@ -130,32 +129,27 @@ export default function ButtonFavorite({
         )
 
     return (
-        <Modal2
-            trigger={
-                <button
-                    type="button"
-                    aria-label="favorite"
-                    title="Add this product to your wish list"
-                    className={cn(
-                        'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
-                        className
-                    )}
-                    style={{
-                        boxShadow: '0px 4px 24px 0px #0000001A',
-                    }}
-                    {...rest}
-                >
-                    <Heart
-                        color={status ? '#F02D3A' : '#292D32'}
-                        variant={status ? 'Bold' : 'Outline'}
-                        className="aspect-square w-[1em] lg:w-[1.2em]"
-                    />
-                </button>
-            }
-            component={(props) => <AuthModal onClose={props.handleClose} />}
-            modalName=""
-            className="h-full w-full p-0 lg:h-fit lg:w-fit"
-            onClose={clearParams}
-        />
+        <button
+            type="button"
+            aria-label="favorite"
+            title="Add this product to your wish list"
+            className={cn(
+                'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
+                className
+            )}
+            style={{
+                boxShadow: '0px 4px 24px 0px #0000001A',
+            }}
+            {...rest}
+            onClick={() => {
+                setModal(<AuthModal />)
+            }}
+        >
+            <Heart
+                color={status ? '#F02D3A' : '#292D32'}
+                variant={status ? 'Bold' : 'Outline'}
+                className="aspect-square w-[1em] lg:w-[1.2em]"
+            />
+        </button>
     )
 }

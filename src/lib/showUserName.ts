@@ -1,7 +1,7 @@
 import { InitUserDataType } from '@/_types/user'
 
 interface showUserNameProps {
-    user: InitUserDataType|null
+    user: InitUserDataType | null
 }
 
 const showUserName = ({ user }: showUserNameProps) => {

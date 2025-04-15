@@ -2,5 +2,5 @@ import { ButtonAddToCart } from './type'
 
 export default {
     className: '',
-    productInstanceId:''
+    productInstanceId: '',
 } satisfies ButtonAddToCart

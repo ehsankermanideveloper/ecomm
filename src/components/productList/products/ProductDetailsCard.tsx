@@ -30,7 +30,7 @@ const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
                 className
             )}
         >
-            <p className="line-clamp-2 flex max-w-[80%] flex-row flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-lg min-h-16">
+            <p className="line-clamp-2 flex min-h-16 max-w-[80%] flex-row flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-lg">
                 {title}
             </p>
 
@@ -47,7 +47,10 @@ const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
                 </div>
                 <ShowPrice
                     price={formattedPrice}
-                    className={cn(" font-bold text-grayscale-700",formattedPrice?.fixed?.value?'text-xl':'text-lg')}
+                    className={cn(
+                        'font-bold text-grayscale-700',
+                        formattedPrice?.fixed?.value ? 'text-xl' : 'text-lg'
+                    )}
                 />
             </div>
         </div>

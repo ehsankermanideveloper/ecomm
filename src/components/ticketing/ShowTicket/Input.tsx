@@ -5,16 +5,14 @@ import { cn } from '@/lib/utils'
 import {
     CreateMessageRequestType,
     useMessages,
-    useTicketingData,
 } from '@/queries/ticketing/useTicketingData'
 
+import useLocale from '@/hooks/useLocale'
 import { Send } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useTicketId } from '../lib/useTicketId'
-import { Direction } from 'react-toastify/dist/utils'
-import { useTranslations } from 'next-intl'
-import useLocale from '@/hooks/useLocale'
 
 interface InputProps {
     onSuccess?: () => void

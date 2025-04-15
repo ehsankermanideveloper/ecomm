@@ -525,6 +525,13 @@
     "and": "and",
     "cart-empty": "Your Cart is empty!",
     "cart-empty-description": "Looks like you haven’t added any items to your cart yet. Browse around and add some items to get started.",
+    "view-all": "View all",
+    "back-home": "Back to home page",
+    "view-results": "View Results",
+    "clear-all": "Clear all",
+    "sort-and-filters": "Sort and Filters",
 
-    "view-all": "View all"
+    "filters": "Filters",
+    "what-price-range": "What’s your Price range?",
+    "brands": "Brands"
 }

@@ -36,7 +36,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
 
     return (
         <AuthLayout>
-            <ContainerPrimary className="relative  flex w-full flex-col gap-6 lg:px-5 pb-20 lg:pt-10">
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-20 lg:px-5 lg:pt-10">
                 <HeaderWithBackBtn
                     urlLink={`/cart`}
                     title={translateCheckout('delivery-shipping')}

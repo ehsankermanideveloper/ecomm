@@ -25,8 +25,6 @@ interface SelectLocationProps {
     }) => void
 }
 
-
-
 const SelectLocation: FC<SelectLocationProps> = ({
     onSelectLocation = () => {},
     location: defaultLocation,
@@ -64,15 +62,15 @@ const SelectLocation: FC<SelectLocationProps> = ({
     }, [defaultLocation])
 
     return (
-        <div className=" flex w-full flex-col justify-between gap-4 overflow-hidden bg-white relative h-full">
+        <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <span className="text-xl font-bold lg:text-2xl">
                 {isNew ? t('New-Address') : t('Edit-Address')}
             </span>
             <div className="flex flex-1 flex-col rounded-2xl border p-4">
                 <div className="relative w-full flex-1 overflow-hidden rounded-2xl">
                     <SearchBox
-                    placeholder={t('address-search-placeholder')}
-                        className="lg:absolute z-10 mx-6 mt-6"
+                        placeholder={t('address-search-placeholder')}
+                        className="z-10 mx-6 mt-6 lg:absolute"
                         callbackLocation={(item) => {
                             setLocation({
                                 latitude: item?.lat,
@@ -89,7 +87,7 @@ const SelectLocation: FC<SelectLocationProps> = ({
                         onSelectLocation={setLocation}
                     />
                 </div>
-                <p className="pt-4 text-sm font-semibold text-[#515151] hidden lg:block">
+                <p className="hidden pt-4 text-sm font-semibold text-[#515151] lg:block">
                     {t('address-shipment')}
                 </p>
             </div>

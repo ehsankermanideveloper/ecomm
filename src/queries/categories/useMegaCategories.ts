@@ -31,7 +31,7 @@ export type MenuTreeCategoriesItemType = {
 
 export default function useMegaCategories(locale?: string) {
     return useQuery({
-        queryKey: ['megaCategories',locale],
+        queryKey: ['megaCategories', locale],
         queryFn: async (): Promise<Response<MenuTreeCategoriesItemType[]>> => {
             return await fetchWithAuth('/categories/tree', {
                 headers: locale ? { 'Accept-Language': locale } : {},

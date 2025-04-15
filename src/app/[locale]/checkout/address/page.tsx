@@ -19,7 +19,7 @@ export default function Address() {
     )
 
     return (
-        <React.Suspense fallback={<SkeletonProductList/>}>
+        <React.Suspense fallback={<SkeletonProductList />}>
             <AddressPage />
         </React.Suspense>
     )

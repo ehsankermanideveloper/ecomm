@@ -1,8 +1,3 @@
-
-
 export default function Default() {
-    return (
-        <div>
-          .....ooooOPS        </div>
-    )
+    return <div>.....ooooOPS </div>
 }

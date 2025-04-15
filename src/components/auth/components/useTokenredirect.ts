@@ -12,7 +12,7 @@ function getTokenExpiration(token: string): number | null {
     }
 }
 
-export function useTokenRedirect(token: string|null) {
+export function useTokenRedirect(token: string | null) {
     const { setParamsFn } = useParams()
 
     useEffect(() => {

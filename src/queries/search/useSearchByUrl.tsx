@@ -7,7 +7,7 @@ const searchByUrlApi = async (url: string): Promise<Response<null>> => {
     return response.json()
 }
 
-export const useSearchByURL = (url?: string|null) => {
+export const useSearchByURL = (url?: string | null) => {
     return useQuery({
         queryKey: ['search-by-url', url],
         queryFn: () => searchByUrlApi(url ?? ''),

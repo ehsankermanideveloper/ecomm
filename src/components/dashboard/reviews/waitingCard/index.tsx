@@ -56,7 +56,10 @@ export default function ReviewWaitingCard({
                         </p>
                         <p className="flex items-center gap-2">
                             {t('date')}:
-                            <span className="capitalize text-grayscale-950" dir='ltr'>
+                            <span
+                                className="capitalize text-grayscale-950"
+                                dir="ltr"
+                            >
                                 {product?.createdAt &&
                                     format(product.createdAt, 'dd MMM yyyy')}
                             </span>

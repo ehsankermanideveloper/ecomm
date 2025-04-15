@@ -11,7 +11,7 @@ test.describe('Order Register', () => {
     let browser: Browser
     let page: Page
     let context: BrowserContext
-    
+
     const heratLocation = {
         latitude: 34.352865,
         longitude: 62.20402869999999,
@@ -35,7 +35,7 @@ test.describe('Order Register', () => {
 
         await page.waitForTimeout(3000)
         await page.getByRole('button', { name: 'View cart' }).click()
-        
+
         await page.waitForTimeout(3000)
 
         await page.getByRole('button', { name: 'Continue to Checkout' }).click()

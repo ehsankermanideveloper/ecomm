@@ -19,7 +19,6 @@ import useTimeLeft from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 
-
 interface GetVerificationCodeFormProps {
     redirect?: boolean
 }
@@ -38,7 +37,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 }) => {
     const t = useTranslations()
     const translateAuth = useTranslations()
-    const {hideModal}=useShowModal()
+    const { hideModal } = useShowModal()
 
     const dispatch = useAppDispatch()
 
@@ -158,7 +157,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                             <span
                                 dir="ltr"
                                 className="cursor-pointer text-primary-600 underline"
-                               
                                 onClick={() => {
                                     setParamsFn({
                                         formType: FormType.getUserName,

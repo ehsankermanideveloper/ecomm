@@ -26,7 +26,7 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
             )}
         >
             <span
-                className="flex cursor-pointer flex-row items-center justify-between my-2"
+                className="my-2 flex cursor-pointer flex-row items-center justify-between"
                 onClick={handelClick}
             >
                 {name}

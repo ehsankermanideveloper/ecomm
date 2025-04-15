@@ -28,12 +28,12 @@ export default function CategoryMobile() {
         })
 
     return (
-        <div className="relative flex flex-1 flex-col gap-4 pb-24 text-center">
+        <div className="relative flex flex-1 flex-col gap-4 pb-20 text-center">
             <div className="sticky top-0 z-10">
                 {/* Sidebar */}
                 <div
                     className="scroll-0 absolute start-0 top-full z-10 w-24 overflow-y-auto bg-[#f0f0f1]"
-                    style={{ height: 'calc(100vh - 100px)' }}
+                    style={{ height: 'calc(100vh - 80px)' }}
                 >
                     {categories?.map((cat, index) => (
                         <button

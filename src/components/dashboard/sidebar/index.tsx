@@ -6,7 +6,7 @@ import SidebarMenu from './menu'
 import UserInfo from './userInfo'
 
 export default function DashboardSidebar() {
-    const data = useSelector(selectAuth,shallowEqual)
+    const data = useSelector(selectAuth, shallowEqual)
 
     const userData = data?.user
 

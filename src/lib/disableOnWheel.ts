@@ -1,9 +1,9 @@
 export default function disableOnWheel(e: React.FocusEvent<HTMLInputElement>) {
     e.target.addEventListener(
-        "wheel",
+        'wheel',
         (event) => {
-            event.preventDefault();
+            event.preventDefault()
         },
         { passive: false }
-    );
+    )
 }

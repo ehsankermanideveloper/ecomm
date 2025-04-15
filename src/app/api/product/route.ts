@@ -15,7 +15,7 @@ export async function POST(req: Request) {
                     { error: 'Path is required' },
                     { status: 400 }
                 )
-           
+
             revalidatePath(url)
         })
         console.info('revalidate done')

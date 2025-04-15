@@ -13,7 +13,7 @@ const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
     if (component && isVisible)
         return (
             <CustomModal
-                className="h-full w-full p-0 lg:h-fit lg:w-fit z-[61]"
+                className="z-[61] h-full w-full p-0 lg:h-fit lg:w-fit"
                 modalName=""
                 trigger={''}
                 open={isVisible}

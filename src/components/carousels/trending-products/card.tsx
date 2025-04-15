@@ -48,7 +48,7 @@ export default function Card({
                     width={320}
                     height={604}
                     src={gallery[1]}
-                                        priority={false}
+                    priority={false}
                     alt=""
                     className="h-auto w-14"
                 />

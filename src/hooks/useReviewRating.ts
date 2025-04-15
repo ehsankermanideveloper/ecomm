@@ -18,7 +18,6 @@ type Data = {
 }
 
 export default function useReviewRating(productInstanceSlug: string): Data {
-
     const [result, setResult] = useState<Result>()
     const [success, setSuccess] = useState<boolean>()
 

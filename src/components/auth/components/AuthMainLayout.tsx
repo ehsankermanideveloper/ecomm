@@ -41,7 +41,7 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
                 )}
 
                 <Link
-                //@ts-ignore
+                    //@ts-ignore
                     href="/terms"
                     className="font-semibold text-primary-600 underline"
                     onClick={onClose}
@@ -50,7 +50,7 @@ const AuthMainLayout: FC<AuthMainLayoutProps> = ({
                 </Link>
                 {` ${translateAuth('and')} `}
                 <Link
-                //@ts-ignore
+                    //@ts-ignore
                     href="/policy"
                     className="font-semibold text-primary-600 underline"
                     onClick={onClose}

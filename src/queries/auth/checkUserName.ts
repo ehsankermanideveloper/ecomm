@@ -14,7 +14,6 @@ type Result = {
     needCaptcha: boolean
 }
 
-
 export const checkUser = async ({
     emailOrPhoneNumber,
     lang = 'en',

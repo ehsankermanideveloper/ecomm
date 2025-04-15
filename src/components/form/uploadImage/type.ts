@@ -6,7 +6,7 @@ export type FileType = {
 }
 
 export type UploadImage = {
-    filesID: (ids:FileType[])=>void
+    filesID: (ids: FileType[]) => void
     label: string
     className?: string
 } & InputHTMLAttributes<HTMLInputElement>

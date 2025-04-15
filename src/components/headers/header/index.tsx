@@ -42,7 +42,7 @@ const Header: FC<indexProps> = ({
                 )}
             >
                 {mobileMenu && <MobileMenu />}
-                <div className="flex w-full items-stretch gap-3 px-4">
+                <div className="flex w-full items-stretch gap-3">
                     <SearchInput />
                     <Link
                         href={'/dashboard/myList' as any}
@@ -52,9 +52,12 @@ const Header: FC<indexProps> = ({
                     </Link>
                 </div>
             </div>
-            <div className="lg:hidden">
-                {mobileMenu && <MobileFeaturedCategories />}
-            </div>
+
+            {mobileMenu && (
+                <div className="lg:hidden">
+                    <MobileFeaturedCategories />
+                </div>
+            )}
         </>
     )
 }

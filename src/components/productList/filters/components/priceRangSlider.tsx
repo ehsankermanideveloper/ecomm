@@ -26,7 +26,6 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
         to: max?.value,
     })
 
-
     useEffect(() => {
         if (from !== price?.from || to !== price?.to) {
             if (from && from < min?.value)

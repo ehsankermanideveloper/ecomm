@@ -1,6 +1,6 @@
 'use client'
 import Check from '@/components/icons/check'
-import { ChangeEvent, useState } from 'react'
+import { ChangeEvent } from 'react'
 import { Checkbox } from './type'
 
 export function CheckBox({

@@ -35,7 +35,6 @@ export default function AboutUs({
 }) {
     const t = useTranslations()
 
-
     return (
         <LayoutMobile backUrl="/" title={t('about-us')}>
             <ContainerPrimary className="hidden flex-col gap-16 py-20">

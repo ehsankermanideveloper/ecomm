@@ -9,7 +9,10 @@ interface DescriptionProps {
 const Description: FC<DescriptionProps> = ({ description, className }) => {
     return (
         <p
-            className={cn('text-sm font-normal text-grayscale-700 text-start max-w-[380x] break-words whitespace-normal', className)}
+            className={cn(
+                'max-w-[380x] whitespace-normal break-words text-start text-sm font-normal text-grayscale-700',
+                className
+            )}
         >
             {description}
         </p>

@@ -29,7 +29,6 @@ test.describe('Cart Actions', () => {
             .textContent()
         const qtyText = await page.getByTestId('qty').nth(0).textContent()
 
-
         const productPrice = Number(productPriceText?.trim())
         const subtotalPrice = Number(subtotalPriceText?.trim())
         const qty = Number(qtyText?.trim())

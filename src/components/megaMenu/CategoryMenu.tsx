@@ -14,7 +14,7 @@ import { useParams } from 'next/navigation'
 interface CategoryMenuProps {}
 
 const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
-    const {locale}=useParams()
+    const { locale } = useParams()
     const categoryData = useMegaCategories(locale as string)
     const dir = useDir()
 

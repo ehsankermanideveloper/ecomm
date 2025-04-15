@@ -10,15 +10,15 @@ type Props = {
     emailOrPhoneNumber: string
     captchaCode?: string
     captchaKey?: string
-    otpRequired?:boolean
+    otpRequired?: boolean
 }
 
 type Result = {
-     ts: number;
-      message?: string 
-      hasPassword?:boolean
-      type:InputType
-    }
+    ts: number
+    message?: string
+    hasPassword?: boolean
+    type: InputType
+}
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
     const response = await fetchWithAuth(`/auth/send-code`, {
@@ -31,11 +31,10 @@ export async function sendOTP(data: Props): Promise<Response<Result>> {
 }
 
 export const useSendOTP = () => {
-   
     const { data, mutate, error, isPending } = useMutation({
         mutationFn: sendOTP,
-        onSuccess: ({ success,error, result }) => {
-            if (!success) {                
+        onSuccess: ({ success, error, result }) => {
+            if (!success) {
                 toast.info(result?.message)
             }
         },

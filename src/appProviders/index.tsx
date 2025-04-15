@@ -27,7 +27,7 @@ import 'swiper/css/scrollbar'
 
 type HeaderType = {
     title: string
-    backUrl: string
+    backUrl?: string
 }
 
 type ValueType = {

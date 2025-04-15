@@ -11,7 +11,7 @@ export default function CardProduct({
     title,
 }: ProductPLP) {
     return (
-        <div className="grid grid-cols-12  w-full gap-3 border-[1px] rounded-md border-gray-300 p-5 hover:shadow-2xl">
+        <div className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl">
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
                     src={gallery?.[0]?.url || ''}
@@ -25,7 +25,6 @@ export default function CardProduct({
             </div>
 
             <ProductDetailsCard
-
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}

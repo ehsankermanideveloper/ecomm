@@ -6,7 +6,7 @@ import { ReactNode } from 'react'
 
 type Props = {
     image: string
-    url: string
+    query: string
     'title-content': ReactNode
     'btn-content'?: ReactNode
     classTitle?: string
@@ -18,7 +18,10 @@ type Props = {
 export default function Banner(props: Props) {
     return (
         <Link
-            href={props?.url as any}
+            href={{
+                pathname: '/search',
+                query: { q: props?.query },
+            }}
             className={cn('relative block flex-grow', props?.className)}
         >
             <Image

@@ -1,7 +1,9 @@
 'use client'
-import { InitUserDataType } from "@/_types/user"
+import { InitUserDataType } from '@/_types/user'
 
-export const showNameOfUser = (user: InitUserDataType['user']): string | null => {
+export const showNameOfUser = (
+    user: InitUserDataType['user']
+): string | null => {
     if (!user) return null
 
     const { firstName, lastName, email, phone } = user

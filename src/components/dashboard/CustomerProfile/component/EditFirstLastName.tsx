@@ -19,7 +19,7 @@ interface IFormInput {
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const t = useTranslations()
-    const { updateUserData, user:userData } = useUserData()
+    const { updateUserData, user: userData } = useUserData()
 
     const { refetch } = useUser()
 

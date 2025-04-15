@@ -46,7 +46,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
         }
     }, [])
 
-    const Header = dynamic(() => import('@/components/headers/header'),{ ssr: false })
+    const Header = dynamic(() => import('@/components/headers/header'), {
+        ssr: false,
+    })
 
     return (
         <div

@@ -412,7 +412,7 @@ export const filters = [
     },
 ]
 
-export const products  = {
+export const products = {
     title: 'Apple Deal',
     filters: filters,
     description: 'Price when purchased online',

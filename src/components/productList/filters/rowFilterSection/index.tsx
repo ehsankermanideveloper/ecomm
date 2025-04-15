@@ -21,9 +21,7 @@ const RowFilterSection: FC<indexProps> = ({
     onSelectSort,
 }) => {
     return (
-        <div
-            className={cn('flex w-full flex-row justify-start', className)}
-        >
+        <div className={cn('flex w-full flex-row justify-start', className)}>
             <SortBy
                 value={currentSort}
                 sortOptions={sortOptions}
