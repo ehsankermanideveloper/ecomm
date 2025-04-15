@@ -15,15 +15,17 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import SkeletonProductList from './SkeletonProductList'
 import Head from 'next/head'
+import { useParams } from 'next/navigation'
 
 export interface ProductsListProps {
     title: string
     description: string
-    slug: string
     search?: string
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
+    const {slug}=useParams()
+
     const {
         query,
         clearPriceFilter,
@@ -38,7 +40,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
         query,
-        slug,
+        slug:slug[0],
         sort,
     })
 
@@ -56,18 +58,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title, slug }) => {
 
     return (
         <>
-            {data?.pages?.[0]?.result?.category?.name && (
-                <Head>
-                    {/* <title>{`${data?.pages?.[0]?.result?.category?.name}`}</title> */}
-                    <title>{`hello`}</title>
-                    <meta
-                        name="description"
-                        content={
-                            data?.pages?.[0]?.result?.category?.description
-                        }
-                    />
-                </Head>
-            )}
+         
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     <MobileFilterLayout

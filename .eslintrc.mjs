@@ -1,21 +1,16 @@
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
 
-export default {
-    env: {
-        node: true,
-    },
-    extends: ['next/core-web-vitals', 'plugin:prettier/recommended'],
-    rules: {
-        'prettier/prettier': ['warn'],
-        'no-console': 'off',
-        'no-unused-vars': 'off',
-        'react/prop-types': 'off',
-    },
-    overrides: [
-        {
-            files: ['*.spec.tsx'],
-            rules: {
-                'no-undef': 'off',
-            },
-        },
-    ],
-}
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const compat = new FlatCompat({
+  baseDirectory: __dirname,
+});
+
+const eslintConfig = [
+  ...compat.extends("next/core-web-vitals", "next/typescript"),
+];
+
+export default eslintConfig;
