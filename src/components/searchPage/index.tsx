@@ -44,7 +44,7 @@ export default function Search() {
             {/* <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} /> */}
 
             <div className="grid w-full grid-cols-12 gap-6">
-                <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                <div className="scroll-0 col-span-12 mt-4 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     <MobileFilterLayout
                         text="Filters(2)"
                         className="flex flex-row justify-start lg:hidden"
