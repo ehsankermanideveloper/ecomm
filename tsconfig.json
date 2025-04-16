@@ -22,7 +22,6 @@
         },
         "strict": true,
         "types": ["@cucumber/cucumber", "node"],
-        // "noImplicitAny": false
     },
     "include": [
         "next-env.d.ts",
