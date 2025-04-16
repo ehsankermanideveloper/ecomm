@@ -8,6 +8,7 @@ export default function NotificationMenu({
     type,
     onClick,
     active,
+    label,
 }: Props) {
     return (
         <button
@@ -19,7 +20,7 @@ export default function NotificationMenu({
             aria-label={`${type} notifications, ${count} new`}
             onClick={onClick}
         >
-            <span className={`capitalize`}>{type}</span>
+            <span className={`capitalize`}>{label}</span>
 
             <span className="flex min-w-5 items-center justify-center rounded-full bg-primary-600 px-1.5 py-0.5 text-xs text-white">
                 {count}

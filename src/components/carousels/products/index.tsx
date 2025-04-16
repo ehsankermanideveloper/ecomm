@@ -41,7 +41,7 @@ export default function CarouselProducts({
                         spaceBetween: 8,
                     },
                     420: {
-                        slidesPerView: 1.5,
+                        slidesPerView: 2.5,
                         spaceBetween: 8,
                     },
                     768: {
