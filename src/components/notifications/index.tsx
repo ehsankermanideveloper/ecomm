@@ -50,6 +50,7 @@ export default function Notifications() {
                             count={String(totalCount ?? 0)}
                             onClick={() => setDataType('all')}
                             active={dataType}
+                            label={t('all')}
                         />
                         {menuData?.map((item) => (
                             <NotificationMenu
@@ -57,6 +58,7 @@ export default function Notifications() {
                                 {...item}
                                 onClick={() => setDataType(item.type)}
                                 active={dataType}
+                                label={item.label}
                             />
                         ))}
                     </div>

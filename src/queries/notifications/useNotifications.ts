@@ -5,6 +5,7 @@ import { Response } from '../types'
 export type NotificationsMenuType = {
     count: string
     type: 'account' | 'all'
+    label: string
 }
 export type NotificationsType = {
     id: string
@@ -16,6 +17,7 @@ export type NotificationsType = {
     status: 'READ' | 'UNREAD'
     priority: 'HIGH' | 'LOW' | 'MEDIUM'
     createdBy: 'SYSTEM' | 'ADMIN'
+    label?: string
 }
 
 export type NotificationsResultType = {
