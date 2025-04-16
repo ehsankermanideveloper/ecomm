@@ -39,16 +39,16 @@ const ProductItem: FC<ProductItemProps> = ({
         <Link
             href={`/product/${productId}/${slug}` as any}
             className={cn(
-                'grid w-full grid-cols-12 overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
+                'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
                 className,
-                direction == 'horizontal' ? '' : 'gap-4'
+                direction == 'horizontal' ? 'flex flex-col gap-2 justify-between' : 'grid grid-cols-12 gap-4'
             )}
         >
             <div
                 className={cn(
                     'relative rounded-md bg-white p-2 md:p-5',
                     direction == 'horizontal'
-                        ? 'col-span-12 rounded-b-none'
+                        ? 'w-full rounded-b-none'
                         : 'col-span-6 rounded-e-none'
                 )}
             >
@@ -65,8 +65,8 @@ const ProductItem: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    'col-span-6 flex flex-col p-3',
-                    direction == 'horizontal' ? 'col-span-12' : 'col-span-6'
+                    ' flex flex-col p-3 justify-around',
+                    direction == 'horizontal' ? 'w-full' : 'col-span-6'
                 )}
             >
                 <section>
