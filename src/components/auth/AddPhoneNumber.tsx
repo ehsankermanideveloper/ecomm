@@ -74,6 +74,7 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
             setParamsFn({
                 emailOrPhoneNumber: getValues('phone'),
                 codeTime: sendCodeResult?.result?.ts ?? '',
+                ttl: sendCodeResult?.result?.ttl,
                 formType: FormType.verifyMobile,
             })
         }

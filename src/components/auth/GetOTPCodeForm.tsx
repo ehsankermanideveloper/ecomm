@@ -47,6 +47,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
     const codeTime = param(ParamsEnum.codeTime)
+    const ttl = param(ParamsEnum.ttl)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
     const firstName = param(ParamsEnum.firstName) ?? undefined
@@ -215,7 +216,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={time}
+                seconds={Number(ttl??120)}
                 className="mx-auto"
             />
 

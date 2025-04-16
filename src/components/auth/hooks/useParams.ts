@@ -19,6 +19,7 @@ type ParamsType = {
     lastName?: string
     birthDate?: string
     typeOfUserName?: InputType
+    ttl?: number
 }
 
 export enum ParamsEnum {
@@ -35,6 +36,7 @@ export enum ParamsEnum {
     lastName = 'lastName',
     birthDate = 'birthDate',
     typeOfUserName = 'typeOfUserName',
+    ttl = 'ttl',
 }
 
 const useParams = () => {

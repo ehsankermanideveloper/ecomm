@@ -59,6 +59,7 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
             setParamsFn({
                 emailOrPhoneNumber: getValues('email'),
                 codeTime: sendCodeResult?.result?.ts ?? '',
+                ttl: sendCodeResult?.result?.ttl,
                 formType: FormType.verifyEmail,
             })
         }

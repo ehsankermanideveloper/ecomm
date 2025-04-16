@@ -14,6 +14,7 @@ type Props = {
 }
 
 type Result = {
+    ttl: number
     ts: number
     message?: string
     hasPassword?: boolean

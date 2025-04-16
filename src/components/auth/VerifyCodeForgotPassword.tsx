@@ -28,6 +28,8 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     const { param, setParamsFn, clearParams } = useParams()
 
     const codeTime = param(ParamsEnum.codeTime)
+    const ttl = param(ParamsEnum.ttl)
+
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const { time, timeLeft } = useTimeLeft({ codeTime })
 
@@ -155,7 +157,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={time}
+                seconds={Number(ttl??120)}
                 className="mx-auto"
             />
 

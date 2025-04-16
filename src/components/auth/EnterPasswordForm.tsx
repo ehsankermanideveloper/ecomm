@@ -43,6 +43,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
         if (data?.success === true) {
             setParamsFn({
                 codeTime: data?.result?.ts,
+                ttl: data.result?.ttl,
                 formType: FormType.getVerificationCode,
             })
         }

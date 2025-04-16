@@ -104,6 +104,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
                 codeTime: sendCodeResult?.result?.ts,
+                ttl: sendCodeResult?.result?.ttl,
             })
     }, [sendCodeResult])
 

@@ -72,6 +72,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
             setParamsFn({
                 typeOfUserName: sendCodeResult?.result?.type,
                 codeTime: sendCodeResult?.result?.ts ?? '',
+                ttl: sendCodeResult?.result?.ttl,
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
             })

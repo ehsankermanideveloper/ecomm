@@ -35,6 +35,8 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
     const { param, setParamsFn, clearParams } = useParams()
 
     const codeTime = param(ParamsEnum.codeTime)
+    const ttl = param(ParamsEnum.ttl)
+
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const { time, timeLeft } = useTimeLeft({ codeTime })
     const {
@@ -156,7 +158,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={time}
+                seconds={Number(ttl??120)}
                 className="mx-auto"
             />
 

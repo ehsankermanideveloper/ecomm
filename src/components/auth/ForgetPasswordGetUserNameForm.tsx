@@ -77,6 +77,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 type: TypeOfAction.FORGOTPASSWORD,
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 codeTime: sendCodeResult?.result?.ts,
+                ttl: sendCodeResult?.result?.ttl,
             })
         }
     }, [sendCodeResult])
