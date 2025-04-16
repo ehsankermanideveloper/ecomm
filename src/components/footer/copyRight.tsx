@@ -13,7 +13,7 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
         <div className="border-t border-grayscale-300 bg-grayscale-200">
             <ContainerPrimary className="flex flex-row items-center justify-between py-4 text-sm">
                 <div className="flex items-center gap-3">
-                    <img src="/logo-black.svg" alt="" />
+                    <img src="/footerLogo.png" alt="" />
                     <span>{t('copyright')}</span>
                 </div>
                 <div className="flex items-center">
