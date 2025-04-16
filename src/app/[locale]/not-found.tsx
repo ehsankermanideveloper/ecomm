@@ -16,7 +16,6 @@ export default function NotFoundPage() {
             title={t('not-found-page-title')}
         >
             <p className="max-w-[28.75rem]">{t('not-found-page-content')}</p>
-            hhakshdakhdkhakjhsdkhkajd
         </PageLayout>
     )
 }

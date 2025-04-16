@@ -11,7 +11,7 @@ const SelectedShippingMethod: FC<SelectedShippingMethodProps> = ({}) => {
     const cartData = useSelector(selectCart)
     const cart = cartData?.cart
     const selectedShipmentMethod = cart?.availableShipmentMethods?.filter(
-        (item) => item?.id === cart?.shipmentMethodId
+        (item: any) => item?.id === cart?.shipmentMethodId
     )?.[0]
 
     if (cart?.address)

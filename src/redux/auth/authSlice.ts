@@ -1,3 +1,5 @@
+'use client'
+
 import { InitUserDataType } from '@/_types/user'
 import { logoutUser } from '@/queries/auth/logout'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
@@ -25,7 +27,7 @@ const initialState: AuthState = {
     user: null,
     accessToken: null,
     refreshToken: null,
-    status: 'loading',
+    status: 'idle',
     error: null,
 }
 
@@ -59,6 +61,7 @@ export const login = createAsyncThunk(
 export const getUser = createAsyncThunk(
     'auth/getUser',
     async (_, { dispatch }) => {
+        console.log('hello')
         const response = await getUserDataInit()
         if (response && response?.success && response?.result) {
             dispatch(setUser(response?.result))

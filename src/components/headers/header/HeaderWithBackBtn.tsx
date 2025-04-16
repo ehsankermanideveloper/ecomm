@@ -1,4 +1,3 @@
-'use client'
 import { cn } from '@/lib/utils'
 import { ArrowLeft } from 'iconsax-react'
 import type { FC } from 'react'

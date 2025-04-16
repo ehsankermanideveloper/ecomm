@@ -1,32 +1,38 @@
-'use client'
+import useLoading from '@/hooks/useLoading'
 import { Elements } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
-import type { FC } from 'react'
-import CheckoutForm from './CechoutForm'
+import { useEffect, type FC } from 'react'
+import CheckoutForm from './CacheoutForm'
 
 interface StripeProps {
     clientSecret: string
 }
 
-const stripePromise = loadStripe(
-    'pk_test_51PqB9VBEJhnAR39jG9KoOWz1AhT8TXiuF1L753s7tF0idYEWniqV3ACjEG40nvKRnd0cWt9yarA19tsgCD6C9yWB00WLKJAszM'
-)
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_stripe_pk || '')
 
 const Stripe: FC<StripeProps> = ({ clientSecret }) => {
+    const { setLoading } = useLoading()
+    useEffect(() => {
+        setLoading(false)
+    }, [])
     const options = {
+        fields: {
+            name: 'never',
+            email: 'never',
+            phone: 'never',
+            address: 'never',
+        },
         layout: {
-            type: 'tabs',
+            type: 'accordion',
             defaultCollapsed: false,
         },
         confirm: {},
         clientSecret,
     }
     return (
-        <div className="w-full">
-            <Elements stripe={stripePromise} options={options}>
-                <CheckoutForm />
-            </Elements>
-        </div>
+        <Elements stripe={stripePromise} options={options}>
+            <CheckoutForm />
+        </Elements>
     )
 }
 export default Stripe

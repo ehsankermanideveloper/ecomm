@@ -1,3 +1,4 @@
+'use client'
 import { configureStore } from '@reduxjs/toolkit'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { combineReducers } from 'redux'
@@ -22,7 +23,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['auth', 'modal', 'loading'],
+    blacklist: ['modal', 'loading'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)

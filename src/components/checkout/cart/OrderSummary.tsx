@@ -1,4 +1,3 @@
-'use client'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -14,7 +13,7 @@ interface OrderSummaryProps {
     submit?: boolean
     disabledButton?: boolean
     onClickHandle?: () => void
-    cart?: CartData
+    summary?: CartData['summary']
     isLoading?: boolean
 }
 
@@ -24,18 +23,18 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     submit = false,
     disabledButton = false,
     onClickHandle,
-    cart,
+    summary,
     isLoading = false,
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
 
-    const discount = cart?.summary?.discount
-    const shipmentAndHandling = cart?.summary?.shipmentAndHandling
-    const subTotal = cart?.summary?.subTotal
-    const total = cart?.summary?.total
-    const vat = cart?.summary?.vat
-    const vatPercent = cart?.summary?.vatPercent
+    const discount = summary?.discount
+    const shipmentAndHandling = summary?.shipmentAndHandling
+    const subTotal = summary?.subTotal
+    const total = summary?.total
+    const vat = summary?.vat
+    const vatPercent = summary?.vatPercent
 
     const Field = ({
         name,

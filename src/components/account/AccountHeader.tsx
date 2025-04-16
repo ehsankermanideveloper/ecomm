@@ -31,9 +31,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
 
-    useEffect(() => {
-        dispatch(getUser())
-    }, [])
+    // useEffect(() => {
+    //     dispatch(getUser())
+    // }, [])
 
     const t = useTranslations()
 

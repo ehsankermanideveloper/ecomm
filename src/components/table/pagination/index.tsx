@@ -14,8 +14,8 @@ const Pagination: React.FC<PaginationProps> = ({
     itemsPerPage = 10, // Default items per page
     onPageChange,
 }) => {
-    const totalPages = Math.ceil(totalItems / itemsPerPage)
-    const pages = []
+    const totalPages = Math.ceil(totalItems / itemsPerPage);
+    const pages:number[] = [];
 
     for (let i = 1; i <= totalPages; i++) {
         pages.push(i)

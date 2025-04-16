@@ -21,7 +21,7 @@
             "@/*": ["./src/*", "./public/*"]
         },
         "strict": true,
-        "types": ["@cucumber/cucumber", "node"]
+        "types": ["@cucumber/cucumber", "node"],
     },
     "include": [
         "next-env.d.ts",

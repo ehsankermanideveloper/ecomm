@@ -43,7 +43,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                 disabled={!cart?.address}
                 dir={dir}
             >
-                {cart?.availableShipmentMethods?.map((method) => (
+                {cart?.availableShipmentMethods?.map((method: any) => (
                     <label
                         htmlFor={method.id}
                         key={method.id}

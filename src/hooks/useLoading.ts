@@ -1,4 +1,3 @@
-'use client'
 import { setLoading as setLoadingState } from '@/redux/loading/loadingSlice'
 import { useDispatch } from 'react-redux'
 
