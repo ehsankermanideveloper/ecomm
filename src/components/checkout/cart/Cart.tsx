@@ -259,7 +259,7 @@ export default function Cart() {
                                     !cart?.paymentMethodId)
                             }
                             onClickHandle={handleCheckout}
-                            cart={cart!}
+                            summary={cart?.summary}
                             isLoading={isLoading}
                         />
                     </>

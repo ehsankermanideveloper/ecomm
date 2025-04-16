@@ -1,17 +1,19 @@
 'use client'
-
-import Stripe from '@/components/checkout/placeOrder/stripe/stripe'
 import ContainerPrimary from '@/components/containers/primary'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
-import AuthLayout from '@/layout/AuthLayout'
 import { useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
 
 export default function Gateway({ params }: { params: { slug: string[] } }) {
+    const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
+    const Stripe = dynamic(
+        () => import('@/components/checkout/placeOrder/stripe/stripe')
+    )
+    
     const { push } = useRouter()
     const t = useTranslations()
     const clientSecret = params?.slug?.[0]
-
     if (!clientSecret) push('/cart')
 
     if (clientSecret)
@@ -22,7 +24,6 @@ export default function Gateway({ params }: { params: { slug: string[] } }) {
                         urlLink={`/checkout/payment`}
                         title={t('payment-gateway')}
                     />
-
                     <Stripe clientSecret={clientSecret} />
                 </ContainerPrimary>
             </AuthLayout>

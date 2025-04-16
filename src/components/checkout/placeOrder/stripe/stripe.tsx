@@ -1,10 +1,8 @@
-'use client'
+import useLoading from '@/hooks/useLoading'
 import { Elements } from '@stripe/react-stripe-js'
 import { loadStripe } from '@stripe/stripe-js'
 import { useEffect, type FC } from 'react'
-import CheckoutForm from './CechoutForm'
-import ContainerPrimary from '@/components/containers/primary'
-import useLoading from '@/hooks/useLoading'
+import CheckoutForm from './CacheoutForm'
 
 interface StripeProps {
     clientSecret: string
@@ -18,20 +16,23 @@ const Stripe: FC<StripeProps> = ({ clientSecret }) => {
         setLoading(false)
     }, [])
     const options = {
+        fields: {
+            name: 'never',
+            email: 'never',
+            phone: 'never',
+            address: 'never',
+        },
         layout: {
-            type: 'tabs',
+            type: 'accordion',
             defaultCollapsed: false,
         },
         confirm: {},
         clientSecret,
     }
-   
     return (
-        <ContainerPrimary>
-            <Elements stripe={stripePromise} options={options}>
-                <CheckoutForm />
-            </Elements>
-        </ContainerPrimary>
+        <Elements stripe={stripePromise} options={options}>
+            <CheckoutForm />
+        </Elements>
     )
 }
 export default Stripe

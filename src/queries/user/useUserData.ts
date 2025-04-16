@@ -1,4 +1,3 @@
-'use client'
 import { getUser, selectAuth } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
@@ -6,8 +5,10 @@ import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { updateUserDataAPI } from './getUserData'
 import { useEffect } from 'react'
+import useLoading from '@/hooks/useLoading'
 
 export default function useUserData() {
+    const { setLoading } = useLoading()
     const data = useSelector(selectAuth)
     const dispatch = useAppDispatch()
 
@@ -16,6 +17,11 @@ export default function useUserData() {
     }
 
     useEffect(() => {
+
+        if (data?.status == 'loading') setLoading(true)
+        else setLoading(false)
+
+
         if (
             !data?.user &&
             data?.status !== 'loading' &&

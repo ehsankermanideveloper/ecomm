@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import { Children } from '@/_types'
 import { cn } from '@/lib/utils'

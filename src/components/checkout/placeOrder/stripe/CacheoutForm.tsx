@@ -1,10 +1,11 @@
-'use client'
+import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
+import useOrderDetails from '@/queries/order/useOrderDetails'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import { useParams } from 'next/navigation'
-import OrderSummary from '../../cart/OrderSummary'
-import useLoading from '@/hooks/useLoading'
 import { useEffect } from 'react'
+import OrderSummary from '../../cart/OrderSummary'
+import { CartData } from '@/redux/cart/cartSlice'
 
 const CheckoutForm = () => {
     const stripe = useStripe()
@@ -12,6 +13,8 @@ const CheckoutForm = () => {
     const router = useRouter()
     const { slug } = useParams()
     const orderCode = slug?.[1]
+
+    const { result, loading } = useOrderDetails(orderCode)
 
     const { setLoading } = useLoading()
     useEffect(() => {
@@ -35,7 +38,7 @@ const CheckoutForm = () => {
 
         // @ts-expect-error
         if (orderCode) router.push(`/checkout/paymentStatus/${orderCode}`)
-        // else router.push(`/`)
+        else router.push(`/`)
     }
 
     return (
@@ -43,11 +46,12 @@ const CheckoutForm = () => {
             onSubmit={handleSubmit}
             className="mt-5 flex w-full flex-col justify-between gap-20 lg:flex-row"
         >
-            <div className="w-full">
+            <div dir="ltr" className="w-full">
                 <PaymentElement />
             </div>
-
             <OrderSummary
+                isLoading={loading}
+                summary={result?.cart?.invoice}
                 url="#"
                 submit
                 className="mx-auto max-w-[31.25rem] lg:sticky"

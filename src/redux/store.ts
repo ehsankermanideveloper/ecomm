@@ -23,7 +23,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['auth', 'modal', 'loading'],
+    blacklist: ['modal', 'loading'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)
