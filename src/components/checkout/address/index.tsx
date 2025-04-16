@@ -6,20 +6,20 @@ import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
 import { useEffect, type FC } from 'react'
 import OrderSummary from '../cart/OrderSummary'
 import PageTitle from '../pageTitle'
 import AddNewAddressBtn from './components/AddNewAddressBtn'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
-import React from 'react'
-import AuthLayout from '@/layout/AuthLayout'
 
 interface AddressPageProps {
     className?: string
 }
 
 const AddressPage: FC<AddressPageProps> = ({ className }) => {
+    const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
     const t = useTranslations()
     const translateCheckout = useTranslations()
 

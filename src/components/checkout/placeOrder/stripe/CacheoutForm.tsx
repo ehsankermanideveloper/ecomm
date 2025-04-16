@@ -28,17 +28,20 @@ const CheckoutForm = () => {
             return 'Stripe.js has not yet loaded'
         }
 
-        const { error, paymentIntent } = await stripe.confirmPayment({
-            elements,
-            confirmParams: {
-                return_url: `${window.location.origin}/checkout/payment-result`,
-            },
-            redirect: 'if_required',
-        })
-
-        // @ts-expect-error
-        if (orderCode) router.push(`/checkout/paymentStatus/${orderCode}`)
-        else router.push(`/`)
+        await stripe
+            .confirmPayment({
+                elements,
+                confirmParams: {
+                    return_url: `${window.location.origin}/checkout/payment-result`,
+                },
+                redirect: 'if_required',
+            })
+            .then(({ error, paymentIntent }) => {
+                if (paymentIntent?.status === 'succeeded') {
+                    // @ts-expect-error
+                    router.push(`/checkout/paymentStatus/${orderCode}`)
+                }
+            })
     }
 
     return (

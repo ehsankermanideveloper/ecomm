@@ -1,9 +1,9 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
+import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import StepHorizontal from '@/components/step/StepHorizontal'
 import StepVertical from '@/components/step/StepVertical'
-import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
 import { useRouter } from '@/navigation'
 import { useAddresses } from '@/queries/addresses/addresses'
@@ -14,15 +14,15 @@ import {
 } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
+import dynamic from 'next/dynamic'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
-import OrderSummary from './OrderSummary'
 import NoCart from './components/NoCart'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import OrderSummary from './OrderSummary'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -44,6 +44,7 @@ const filterValidParams = (params: Record<string, any>) => {
 }
 
 export default function Cart() {
+    const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
     const router = useRouter()
     const searchParams = useSearchParams()
     const { isDesktop } = useResponsive()
