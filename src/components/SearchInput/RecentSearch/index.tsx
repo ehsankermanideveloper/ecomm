@@ -1,11 +1,11 @@
 import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
+import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import useSearchDeleteHistory from '@/queries/search/useSearchDeleteHistory'
-import { useQueryClient } from '@tanstack/react-query'
 import { Loader } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useState } from 'react'
+import { useCallback } from 'react'
 
 type RecentSearchType = {
     keyword: string
@@ -16,24 +16,20 @@ export default function RecentSearch({
     keyword,
     selectRecentSearch,
 }: RecentSearchType) {
-    const queryClient = useQueryClient()
     const { mutateAsync, isPending } = useSearchDeleteHistory()
+    const { refetch } = useSearchAutocomplete()
 
     const t = useTranslations()
 
-    const [deleteKey, setDeleteKey] = useState<string | null>()
-
-    useEffect(() => {
-        if (deleteKey) {
-            mutateAsync(deleteKey).then((res) => {
+    const handleDelete = useCallback(() => {
+        if (keyword) {
+            mutateAsync(keyword).then(async (res) => {
                 if (res.success) {
-                    queryClient.refetchQueries({
-                        queryKey: ['search-autocomplete', {}],
-                    })
+                    await refetch()
                 }
             })
         }
-    }, [deleteKey])
+    }, [keyword])
 
     return (
         <div className="flex flex-row items-center justify-between rounded-xl text-base font-normal">
@@ -51,7 +47,7 @@ export default function RecentSearch({
                 />
                 {keyword}
             </span>
-            <Button onClick={(e) => setDeleteKey(keyword)} variant="ghost">
+            <Button type="button" onClick={handleDelete} variant="ghost">
                 {isPending ? <Loader /> : t('remove')}
             </Button>
         </div>

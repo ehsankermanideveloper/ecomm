@@ -1,7 +1,7 @@
 'use client'
 import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import RecentSearch from './RecentSearch'
 import { SuggestionsProps } from './type'
 
@@ -12,26 +12,26 @@ const Suggestions: FC<SuggestionsProps> = ({
     setOpenSuggestions,
     handelRedirectToUrl = () => {},
 }) => {
-    const { data: searchData } = useSearchAutocomplete({ q: searchKey })
+    const { data } = useSearchAutocomplete({ q: searchKey })
 
     const t = useTranslations()
     const categoryWords = useTranslations()
 
-    useEffect(() => {
-        if (searchData?.success) setOpenSuggestions(true)
-    }, [searchData])
+    // useEffect(() => {
+    //     if (data?.result) setOpenSuggestions(true)
+    // }, [data])
 
-    return searchData?.result?.categories?.length ||
-        searchData?.result?.trends?.length ||
-        searchData?.result?.histories?.length ? (
+    return data?.result?.categories?.length ||
+        data?.result?.trends?.length ||
+        data?.result?.histories?.length ? (
         <div className="absolute left-0 top-12 z-[99] flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
-            {searchData?.result?.categories?.length > 0 && (
+            {data?.result?.categories?.length > 0 && (
                 <section className="flex flex-col gap-3 ps-2">
                     <span className="text-base font-bold text-black">
                         {t('categories')}
                     </span>
                     <ul className="flex max-h-60 flex-col gap-1 overflow-x-auto">
-                        {searchData?.result?.categories?.map((item) => (
+                        {data?.result?.categories?.map((item) => (
                             <li
                                 onClick={() =>
                                     handelRedirectToUrl(
@@ -58,13 +58,13 @@ const Suggestions: FC<SuggestionsProps> = ({
                 </section>
             )}
 
-            {searchData?.result?.trends?.length > 0 && (
+            {data?.result?.trends?.length > 0 && (
                 <section className="flex flex-col gap-3 ps-2">
                     <span className="text-base font-bold text-black">
                         {categoryWords('trending-search')}
                     </span>
                     <ul className="flex flex-row gap-2 overflow-x-auto lg:flex-wrap">
-                        {searchData?.result?.trends?.map((item) => (
+                        {data?.result?.trends?.map((item) => (
                             <li
                                 onClick={() =>
                                     setSelectTrendingSearch(item.keyword)
@@ -79,13 +79,13 @@ const Suggestions: FC<SuggestionsProps> = ({
                 </section>
             )}
 
-            {searchData?.result?.histories?.length > 0 && (
+            {data?.result?.histories?.length > 0 && (
                 <section className="flex flex-col gap-3">
                     <span className="ps-2 text-base font-bold text-black">
                         {categoryWords('recent-searches')}
                     </span>
                     <ul className="flex flex-col gap-2">
-                        {searchData?.result?.histories?.map((item, index) => (
+                        {data?.result?.histories?.map((item, index) => (
                             <li key={`recent-item-${index}`}>
                                 <RecentSearch
                                     keyword={item.keyword}
