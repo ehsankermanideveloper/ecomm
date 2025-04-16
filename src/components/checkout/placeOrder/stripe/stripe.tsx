@@ -10,9 +10,7 @@ interface StripeProps {
     clientSecret: string
 }
 
-const stripePromise = loadStripe(
-    'pk_test_51RDfbWQh5iUjmtyV5UFuaU4EvbZ993ZrIMGelBbJLhEfBYIF9iEIVjgiAdB8UD3Dt4lilKA9Kf18yNsjns4JPjae00M9tt4F7o'
-)
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_stripe_pk || '')
 
 const Stripe: FC<StripeProps> = ({ clientSecret }) => {
     const { setLoading } = useLoading()
@@ -27,6 +25,7 @@ const Stripe: FC<StripeProps> = ({ clientSecret }) => {
         confirm: {},
         clientSecret,
     }
+   
     return (
         <ContainerPrimary>
             <Elements stripe={stripePromise} options={options}>

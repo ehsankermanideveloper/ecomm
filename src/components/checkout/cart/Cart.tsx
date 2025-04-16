@@ -260,7 +260,7 @@ export default function Cart() {
                             }
                             onClickHandle={handleCheckout}
                             cart={cart!}
-                            // isLoading={isLoading}
+                            isLoading={isLoading}
                         />
                     </>
                 ) : (
