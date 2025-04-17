@@ -3,21 +3,33 @@
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
-import { useCartActions } from '@/queries/cart/useCart'
+import { PartialDataType, useCartActions } from '@/queries/cart/useCart'
 import { Truck } from 'iconsax-react'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
 import useLoading from '@/hooks/useLoading'
+import { CartData } from '@/redux/cart/cartSlice'
+import { UseMutateAsyncFunction } from '@tanstack/react-query'
+import { Response } from '@/queries/types'
 
 interface DeliveryShippingProps {
     className?: string
+    cart: CartData
+    partialAddInfo: UseMutateAsyncFunction<
+        Response<null>,
+        any,
+        PartialDataType,
+        unknown
+    >
 }
 
-const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
+const DeliveryShipping: FC<DeliveryShippingProps> = ({
+    className,
+    cart,
+    partialAddInfo,
+}) => {
     const dir = useDir()
     const { setLoading } = useLoading()
-
-    const { partialAddInfo, cart } = useCartActions()
 
     const handleSelect = useCallback(
         (shipmentMethodId: string) => {
@@ -43,7 +55,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                 disabled={!cart?.address}
                 dir={dir}
             >
-                {cart?.availableShipmentMethods?.map((method: any) => (
+                {cart?.availableShipmentMethods?.map((method, index) => (
                     <label
                         htmlFor={method.id}
                         key={method.id}
@@ -84,7 +96,11 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                             </div>
 
                             {cart?.shipmentMethodId === method.id && (
-                                <SelectTimes className="mt-6" />
+                                <SelectTimes
+                                    className="mt-6"
+                                    cart={cart as CartData}
+                                    partialAddInfo={partialAddInfo}
+                                />
                             )}
                         </div>
                     </label>

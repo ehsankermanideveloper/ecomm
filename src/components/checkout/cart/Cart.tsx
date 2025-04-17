@@ -6,7 +6,7 @@ import StepHorizontal from '@/components/step/StepHorizontal'
 import StepVertical from '@/components/step/StepVertical'
 import useResponsive from '@/lib/useResponsive'
 import { useRouter } from '@/navigation'
-import { useAddresses } from '@/queries/addresses/addresses'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import {
     placeOrderAPI,
     TypeOfPlaceOrder,
@@ -23,6 +23,7 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
+import { type CartData } from '@/redux/cart/cartSlice'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -146,13 +147,23 @@ export default function Cart() {
                     </>
                 ),
                 subtitle: t('address-select'),
-                component: <AddressStep />,
+                component: (
+                    <AddressStep
+                        addresses={addresses?.result as AddressType[]}
+                        cart={cart as CartData}
+                    />
+                ),
                 stepKey: 'address' as StepKey,
             },
             {
                 title: t('delivery-method'),
                 subtitle: t('delivery-method-select'),
-                component: <DeliveryShipping />,
+                component: (
+                    <DeliveryShipping
+                        cart={cart as CartData}
+                        partialAddInfo={partialAddInfo}
+                    />
+                ),
                 stepKey: 'delivery' as StepKey,
             },
             {
@@ -236,10 +247,18 @@ export default function Cart() {
                                 )}
                                 <AuthLayout>
                                     {currentStep === 'address' && (
-                                        <AddressStep />
+                                        <AddressStep
+                                            addresses={
+                                                addresses?.result as AddressType[]
+                                            }
+                                            cart={cart as CartData}
+                                        />
                                     )}
                                     {currentStep === 'delivery' && (
-                                        <DeliveryShipping />
+                                        <DeliveryShipping
+                                            cart={cart as CartData}
+                                            partialAddInfo={partialAddInfo}
+                                        />
                                     )}
                                     {currentStep === 'payment' && (
                                         <PaymentStep />

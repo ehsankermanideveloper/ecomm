@@ -5,9 +5,16 @@ import { cn } from '@/lib/utils'
 import {
     GetDeliveryDate,
     getDeliveryDateAPI,
+    PartialDataType,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { Response } from '@/queries/types'
+import { CartData } from '@/redux/cart/cartSlice'
+import {
+    keepPreviousData,
+    UseMutateAsyncFunction,
+    useQuery,
+} from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -16,6 +23,13 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 
 interface SelectTimesProps {
     className?: string
+    cart: CartData
+    partialAddInfo: UseMutateAsyncFunction<
+        Response<null>,
+        any,
+        PartialDataType,
+        unknown
+    >
 }
 
 const SkeletonLoader: FC = () => (
@@ -27,11 +41,14 @@ const SkeletonLoader: FC = () => (
     </div>
 )
 
-const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
-    const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0)
+const SelectTimes: FC<SelectTimesProps> = ({
+    className,
+    cart,
+    partialAddInfo,
+}) => {
+    // const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0)
     const t = useTranslations()
     const translateCheckout = useTranslations()
-    const { partialAddInfo, cart, refetch } = useCartActions()
 
     const selected = cart?.scheduleDate as string
     const [loadingDate, setLoadingDate] = useState<string | null>(null)
@@ -41,6 +58,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
         queryFn: async (): Promise<GetDeliveryDate> =>
             await getDeliveryDateAPI(cart?.shipmentMethodId as string),
         placeholderData: keepPreviousData,
+        enabled: !!cart?.shipmentMethodId,
     })
 
     const handleSelect = async (date: string) => {
@@ -51,20 +69,20 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
         )
     }
 
-    useEffect(() => {
-        if (!selected && deliveryDates?.result?.length) {
-            const availableIndex = deliveryDates.result.findIndex(
-                (item) => item.available
-            )
-            const dateToSelect =
-                availableIndex === -1
-                    ? deliveryDates.result[0].date
-                    : deliveryDates.result[availableIndex].date
+    // useEffect(() => {
+    //     if (!selected && deliveryDates?.result?.length) {
+    //         const availableIndex = deliveryDates?.result?.findIndex(
+    //             (item) => item.available
+    //         )
+    //         const dateToSelect =
+    //             availableIndex === -1
+    //                 ? deliveryDates?.result[0].date
+    //                 : deliveryDates?.result[availableIndex].date
 
-            setSelectedIndex(availableIndex)
-            handleSelect(dateToSelect)
-        }
-    }, [selected, deliveryDates])
+    //         setSelectedIndex(availableIndex)
+    //         handleSelect(dateToSelect!)
+    //     }
+    // }, [selected, deliveryDates])
 
     const breakpoints = {
         320: { slidesPerView: 2.2, spaceBetween: 4 },
@@ -85,7 +103,6 @@ const SelectTimes: FC<SelectTimesProps> = ({ className }) => {
             <Swiper
                 centeredSlides={true}
                 breakpoints={breakpoints}
-                initialSlide={selectedIndex}
                 className="w-full"
             >
                 {isFetchingDates

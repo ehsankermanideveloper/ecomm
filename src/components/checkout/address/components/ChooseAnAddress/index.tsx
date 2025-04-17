@@ -22,7 +22,6 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
-import { setLoading } from '@/redux/loading/loadingSlice'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
