@@ -24,15 +24,17 @@ const Header: FC<indexProps> = ({
     const { data } = useFavorites()
     return (
         <>
-            <div
-                className={cn(
-                    'hidden w-full flex-col bg-white',
-                    lg && 'lg:flex'
-                )}
-            >
-                <HeadUp />
-                <MegaMenu />
-            </div>
+            {lg && (
+                <div
+                    className={cn(
+                        'hidden w-full flex-col bg-white',
+                        lg && 'lg:flex'
+                    )}
+                >
+                    <HeadUp />
+                    <MegaMenu />
+                </div>
+            )}
 
             <div
                 className={cn(

@@ -23,9 +23,8 @@ export default async function IndexPage({
 
     return (
         <>
-            <Header mobile mobileMenu />
+            <Header mobile mobileMenu/>
             <SliderLanding />
-
             <BannersTop />
             <CarouselCategories data={productCategoryWidget} />
 
