@@ -1,47 +1,24 @@
 'use client'
-import Image from 'next/image'
-import { Fragment, useEffect, useState, type FC } from 'react'
+import PopoverCustom from '@/components/popover'
 import ShoppingCartIcon from '@/components/ShoppingCartIcon.tsx'
-import { Trash } from 'iconsax-react'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover'
+import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
+import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { Fragment, type FC } from 'react'
 import ShowItemQuantity from './components/ShowItemQuantity'
-import PopoverCustom from '@/components/popover'
 
 interface CartHeaderProps {}
 
 const CartHeader: FC<CartHeaderProps> = ({}) => {
-    const dispatch = useAppDispatch()
-
-    const { cart, updateCartItemQuantity, deleteItemFromCart } =
-        useCartActions()
+    const { cart, deleteItemFromCart } = useCartActions()
 
     const cartT = useTranslations()
     const t = useTranslations()
-
-    useEffect(() => {
-        dispatch(getCartData())
-    }, [])
-
-    const handleUpdateQuantity = ({
-        itemId,
-        qty,
-    }: {
-        itemId: string
-        qty: number
-    }) => {
-        updateCartItemQuantity.mutate({ itemId, qty })
-    }
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
         deleteItemFromCart?.mutateAsync(itemId)

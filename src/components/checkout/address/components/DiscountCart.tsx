@@ -3,8 +3,6 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useCartActions } from '@/queries/cart/useCart'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAppDispatch } from '@/redux/store'
 import { useTranslations } from 'next-intl'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -13,7 +11,6 @@ type Inputs = {
     code: string
 }
 export default function DiscountCart() {
-    const dispatch = useAppDispatch()
     const t = useTranslations()
     const { addDiscountCart, deleteDiscountCart, refetch, cart } =
         useCartActions()
@@ -30,7 +27,6 @@ export default function DiscountCart() {
         addDiscountCart({ code: data.code }).then((res) => {
             if (res.success) {
                 refetch()
-                dispatch(getCartData())
                 toast.success(res.snackbar?.message)
             } else toast.error(res.snackbar?.message)
         })
@@ -42,7 +38,6 @@ export default function DiscountCart() {
         deleteDiscountCart().then((res) => {
             if (res.success) {
                 refetch()
-                dispatch(getCartData())
                 toast.success(res.snackbar?.message)
             } else toast.error(res.snackbar?.message)
         })

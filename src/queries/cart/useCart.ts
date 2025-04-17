@@ -101,12 +101,13 @@ export const mergeCartAPI = async ({
 }
 
 export const getCartAPI = async (): Promise<GetResponseCart> => {
+    console.log('getCartAPI')
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
     })
         .then(async (data) => {
-            if (data.status == 400 || data.status == 404) {
+            if (data.status == 400 || data.status == 404||data.status == 500) {
                 await newCartId()
             }
             return data
@@ -306,25 +307,14 @@ export const useCartActions = () => {
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
-    const {
-        data: cart,
-        isLoading: isCartLoading,
-        isError: isCartError,
-        refetch,
-    } = useQuery({
-        queryKey: ['cartData'],
-        queryFn: getCartAPI,
-        placeholderData: keepPreviousData,
-    })
-
-    // useEffect(() => {
-    //     setLoading(isCartLoading)
-    // }, [isCartLoading])
-
     const getData = async () => {
         setLoading(true)
-        refetch()
         await dispatchFunc(getCartData()).finally(() => setLoading(false))
+    }
+    const refetch = async () => {
+        setLoading(true)
+        await getData()
+        setLoading(false)
     }
 
     const addToCart = useMutation({
@@ -446,8 +436,6 @@ export const useCartActions = () => {
         clearCartItems,
         mergeCartItems,
         cart: cartData?.cart,
-        isCartLoading,
-        isCartError,
         updateCartItemQuantity,
         partialAddInfo,
         deliveryDates,

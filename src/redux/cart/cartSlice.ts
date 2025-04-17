@@ -168,6 +168,7 @@ const initialState: CartState = {
 export const getCartData = createAsyncThunk(
     'cart/getCart',
     async (_, { rejectWithValue }) => {
+        console.log('hello')
         try {
             const response: GetResponseCart = await getCartAPI()
             if (response.success) {
