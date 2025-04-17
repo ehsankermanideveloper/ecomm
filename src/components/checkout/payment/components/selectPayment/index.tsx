@@ -21,8 +21,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({
 
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
-    const { status } = useCheckStripe()
-
+    const { data: status, isPending } = useCheckStripe()
 
     return (
         <RadioGroup
@@ -39,9 +38,13 @@ const SelectPayment: FC<SelectPaymentProps> = ({
             {availablePaymentMethods?.map((payment) => {
                 return (
                     <label
-                        className={cn("flex gap-4 ",(status === false &&
-                            payment.id ===
-                                '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d')&&'opacity-40')}
+                        className={cn(
+                            'flex gap-4',
+                            status === false &&
+                                payment.id ===
+                                    '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d' &&
+                                'opacity-40'
+                        )}
                         key={payment?.id}
                         htmlFor={payment?.id}
                     >

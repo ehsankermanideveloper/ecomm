@@ -1,3 +1,4 @@
+'use client'
 // import { routing } from '@/i18n/routing'
 // import { ResultPLP } from '@/queries/productList/getProductList'
 // import { Response } from '@/queries/types'
@@ -72,11 +73,7 @@ import dynamic from 'next/dynamic'
 //     }
 // }
 
-export default async function ProductListPage({
-    params,
-}: {
-    params: { slug: string; locale: string }
-}) {
+export default async function ProductListPage() {
 
 
     const ProductsList = dynamic(() => import('@/components/productList'))

@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useStripePaymentLink } from '@/queries/order/useStripePaymentLink'
+import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 
@@ -14,6 +15,7 @@ const CreateStripePaymentLink: FC<CreateStripePaymentLinkProps> = ({
     className,
 }) => {
     const { locale } = useParams()
+    const t = useTranslations()
     const { push } = useRouter()
     const {
         mutate: createPaymentLink,
@@ -40,10 +42,13 @@ const CreateStripePaymentLink: FC<CreateStripePaymentLinkProps> = ({
         <Button
             variant={'ghost'}
             loading={isPending}
-            className={cn('text-primary-600 bg-primary-100 min-w-24 underline hover:bg-primary-100 hover:text-primary-600', className)}
+            className={cn(
+                'min-w-24 bg-primary-100 text-primary-600 underline hover:bg-primary-100 hover:text-primary-600',
+                className
+            )}
             onClick={handleCreatePaymentLink}
         >
-            payment
+            {t('payment')}
         </Button>
     )
 }

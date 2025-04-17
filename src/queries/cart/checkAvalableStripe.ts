@@ -1,13 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo, useState } from 'react'
 import Stripe from 'stripe'
 
 const sk = process.env.NEXT_PUBLIC_stripe_sk
 
 const stripe = new Stripe(sk ?? '')
 
-async function checkStripeStatus() {
+const checkStripeStatus = async (): Promise<boolean> => {
     try {
         const account = await stripe.accounts.retrieve()
         console.log('Stripe account is active:', account.id)
@@ -19,9 +20,5 @@ async function checkStripeStatus() {
 }
 
 export const useCheckStripe = () => {
-    const [status, setStatus] = useState(false)
-
-    checkStripeStatus().then((res) => setStatus(res))
-
-    return { status }
+    return useQuery({ queryKey: ['checkStripe'], queryFn: checkStripeStatus })
 }
