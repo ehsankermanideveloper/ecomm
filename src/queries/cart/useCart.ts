@@ -101,13 +101,16 @@ export const mergeCartAPI = async ({
 }
 
 export const getCartAPI = async (): Promise<GetResponseCart> => {
-    console.log('getCartAPI')
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/carts/${cartId}`, {
         method: 'GET',
     })
         .then(async (data) => {
-            if (data.status == 400 || data.status == 404||data.status == 500) {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
                 await newCartId()
             }
             return data

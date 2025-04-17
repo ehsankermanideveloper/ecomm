@@ -49,11 +49,15 @@ export default function StepVertical({
                 {title}
             </div>
 
-            {active ? (
-                component
-            ) : (
-                <p className="text-grayscale-800">{subtitle}</p>
-            )}
+            <div
+                className={cn(
+                    'relative overflow-hidden',
+                    active ? 'h-auto' : 'h-0'
+                )}
+            >
+                {component}
+            </div>
+            {!active && <p className="text-grayscale-800">{subtitle}</p>}
         </div>
     )
 }

@@ -12,7 +12,7 @@ import {
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
-import useUserData from '@/queries/user/useUserData'
+import { type CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
 import { useSearchParams } from 'next/navigation'
@@ -23,7 +23,6 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
-import { type CartData } from '@/redux/cart/cartSlice'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -51,11 +50,10 @@ export default function Cart() {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { cart, partialAddInfo } = useCartActions()
-    const { addresses, refetch: refetchAddresses } = useAddresses()
+
+    const { addresses } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
-
-    const { status: userStatus } = useUserData()
 
     const currentStep = (searchParams.get('step') as StepKey) || 'cart'
 
@@ -74,19 +72,19 @@ export default function Cart() {
     )
 
     useEffect(() => {
-        const stepIndex = STEPS[currentStep].index
-        setPassedSteps(
-            new Set(
-                Object.keys(STEPS)
-                    .filter((key) => STEPS[key as StepKey].index < stepIndex)
-                    .map((key) => key as StepKey)
+        if (currentStep) {
+            const stepIndex = STEPS[currentStep].index
+            setPassedSteps(
+                new Set(
+                    Object.keys(STEPS)
+                        .filter(
+                            (key) => STEPS[key as StepKey].index < stepIndex
+                        )
+                        .map((key) => key as StepKey)
+                )
             )
-        )
+        }
     }, [currentStep])
-
-    useEffect(() => {
-        if (userStatus === 'succeeded') refetchAddresses()
-    }, [userStatus])
 
     const handleSubmit = useCallback(async () => {
         setIsLoading(true)
@@ -117,7 +115,7 @@ export default function Cart() {
         } catch (error) {
             console.error('Error in checkout:', error)
         }
-    }, [currentStep, cart?.paymentMethodId, handleSubmit, navigateToStep])
+    }, [currentStep, cart?.paymentMethodId])
 
     const PaymentStep = () => (
         <SelectPayment
@@ -176,116 +174,106 @@ export default function Cart() {
         [cart, addresses, t, navigateToStep, partialAddInfo]
     )
 
+    if (!cart?.cartItems?.length)
+        return (
+            <>
+                <HeaderMobile />
+                <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
+                    <NoCart />
+                </ContainerPrimary>
+            </>
+        )
+
     return (
         <>
             <HeaderMobile />
             <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
-                {cart?.cartItems?.length ? (
-                    <>
-                        <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
-                            {stepComponents.map(
-                                ({
-                                    title,
-                                    subtitle,
-                                    component,
-                                    count,
-                                    stepKey,
-                                }) =>
-                                    isDesktop ? (
-                                        <StepVertical
-                                            key={`vertical-${stepKey}`}
-                                            title={
-                                                <>
-                                                    {title}
-                                                    {stepKey === currentStep &&
-                                                        count !== undefined && (
-                                                            <span className="font-normal">
-                                                                ({count}{' '}
-                                                                {t('items')})
-                                                            </span>
-                                                        )}
-                                                </>
-                                            }
-                                            subtitle={subtitle}
-                                            active={currentStep === stepKey}
-                                            finish={passedSteps.has(stepKey)}
-                                            onChangeActive={() =>
-                                                navigateToStep(stepKey)
-                                            }
-                                            component={
-                                                stepKey == 'cart' ? (
-                                                    component
-                                                ) : (
-                                                    <AuthLayout>
-                                                        {component}
-                                                    </AuthLayout>
-                                                )
-                                            }
-                                            disable={passedSteps.has(stepKey)}
-                                            className="last:border-none"
-                                        />
-                                    ) : (
-                                        <StepHorizontal
-                                            key={`horizontal-${stepKey}`}
-                                            title={t(stepKey)}
-                                            active={currentStep === stepKey}
-                                            finish={passedSteps.has(stepKey)}
-                                            onChangeActive={() =>
-                                                navigateToStep(stepKey)
-                                            }
-                                            disable={passedSteps.has(stepKey)}
-                                            className="last:min-w-0"
-                                        />
-                                    )
-                            )}
-                        </div>
+                <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
+                    {stepComponents?.map(
+                        ({ title, subtitle, component, count, stepKey }) =>
+                            isDesktop ? (
+                                <StepVertical
+                                    key={`vertical-${stepKey}`}
+                                    title={
+                                        <>
+                                            {title}
+                                            {stepKey === currentStep &&
+                                                count !== undefined && (
+                                                    <span className="font-normal">
+                                                        ({count} {t('items')})
+                                                    </span>
+                                                )}
+                                        </>
+                                    }
+                                    subtitle={subtitle}
+                                    active={currentStep === stepKey}
+                                    finish={passedSteps.has(stepKey)}
+                                    onChangeActive={() =>
+                                        navigateToStep(stepKey)
+                                    }
+                                    component={
+                                        stepKey == 'cart' ? (
+                                            component
+                                        ) : (
+                                            <AuthLayout>{component}</AuthLayout>
+                                        )
+                                    }
+                                    disable={passedSteps.has(stepKey)}
+                                    className="last:border-none"
+                                />
+                            ) : (
+                                <StepHorizontal
+                                    key={`horizontal-${stepKey}`}
+                                    title={t(stepKey)}
+                                    active={currentStep === stepKey}
+                                    finish={passedSteps.has(stepKey)}
+                                    onChangeActive={() =>
+                                        navigateToStep(stepKey)
+                                    }
+                                    disable={passedSteps.has(stepKey)}
+                                    className="last:min-w-0"
+                                />
+                            )
+                    )}
+                </div>
 
-                        {!isDesktop && (
-                            <div className="my-5">
-                                {currentStep === 'cart' && (
-                                    <CartPage className="w-full" />
-                                )}
-                                <AuthLayout>
-                                    {currentStep === 'address' && (
-                                        <AddressStep
-                                            addresses={
-                                                addresses?.result as AddressType[]
-                                            }
-                                            cart={cart as CartData}
-                                        />
-                                    )}
-                                    {currentStep === 'delivery' && (
-                                        <DeliveryShipping
-                                            cart={cart as CartData}
-                                            partialAddInfo={partialAddInfo}
-                                        />
-                                    )}
-                                    {currentStep === 'payment' && (
-                                        <PaymentStep />
-                                    )}
-                                </AuthLayout>
-                            </div>
+                {!isDesktop && (
+                    <div className="my-5">
+                        {currentStep === 'cart' && (
+                            <CartPage className="w-full" />
                         )}
-
-                        <OrderSummary
-                            className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
-                            disabledButton={
-                                !cart?.cartItems?.length ||
-                                (currentStep === 'address' &&
-                                    !cart?.address?.id) ||
-                                (currentStep === 'delivery' &&
-                                    !cart?.scheduleDate) ||
-                                (currentStep === 'payment' &&
-                                    !cart?.paymentMethodId)
-                            }
-                            onClickHandle={handleCheckout}
-                            summary={cart?.summary}
-                            isLoading={isLoading}
-                        />
-                    </>
-                ) : (
-                    <NoCart />
+                        <AuthLayout>
+                            {currentStep === 'address' && (
+                                <AddressStep
+                                    addresses={
+                                        addresses?.result as AddressType[]
+                                    }
+                                    cart={cart as CartData}
+                                />
+                            )}
+                            {currentStep === 'delivery' && (
+                                <DeliveryShipping
+                                    cart={cart as CartData}
+                                    partialAddInfo={partialAddInfo}
+                                />
+                            )}
+                            {currentStep === 'payment' && <PaymentStep />}
+                        </AuthLayout>
+                    </div>
                 )}
+
+                <OrderSummary
+                    className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
+                    disabledButton={
+                        !cart?.cartItems?.length ||
+                        (currentStep === 'address' && !cart?.address?.id) ||
+                        (currentStep === 'delivery' && !cart?.scheduleDate) ||
+                        (currentStep === 'payment' && !cart?.paymentMethodId)
+                    }
+                    onClickHandle={handleCheckout}
+                    summary={cart?.summary}
+                    isLoading={isLoading}
+                />
             </ContainerPrimary>
         </>
     )
