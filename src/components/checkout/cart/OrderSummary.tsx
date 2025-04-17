@@ -163,10 +163,14 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     <Field
                         name={translateCheckout('price-shipping')}
                         value={
-                            <ShowPrice
-                                data-testid="shipping-price"
-                                price={shipmentAndHandling}
-                            />
+                            !!shipmentAndHandling ? (
+                                <ShowPrice
+                                    data-testid="shipping-price"
+                                    price={shipmentAndHandling}
+                                />
+                            ) : (
+                                t('free')
+                            )
                         }
                     />
 

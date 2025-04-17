@@ -4,8 +4,6 @@ import { Response } from '../types'
 import { InputType } from '@/components/auth/VerifyEmailOrMobile'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL
-
 type Props = {
     emailOrPhoneNumber: string
     captchaCode?: string
