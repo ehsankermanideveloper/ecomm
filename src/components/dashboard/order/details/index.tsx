@@ -40,6 +40,7 @@ import BankTransferTable from '../bankTransfer/table'
 import CardOrderShipping from '../shipping'
 import ShowFieldValue from './ShowFieldValue'
 import useOrderList from '@/queries/order/useOrderCount'
+import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -255,6 +256,12 @@ export default function OrderDetails() {
                                 />
                             </span>
                         </div>
+                    )}
+                {paymentMethod?.handlerName === 'STRIPE' &&
+                    result?.paymentStatus === 'PAYMENT_PENDING' && (
+                        <CreateStripePaymentLink
+                            orderCode={result?.orderCode}
+                        />
                     )}
             </div>
             <div className="flex flex-col-reverse lg:flex-col">

@@ -11,6 +11,7 @@ import {
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
+import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
 
 export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
@@ -61,6 +62,9 @@ export default function HeaderOrderCard(order: ResultOrder) {
                             ? t('payment-awaiting')
                             : label}
                     </span>
+                    {order?.paymentMethod?.handlerName === 'STRIPE' &&order?.paymentStatus === 'PAYMENT_PENDING'&& (
+                        <CreateStripePaymentLink orderCode={order?.orderCode} />
+                    )}
                 </div>
 
                 {/* price */}
