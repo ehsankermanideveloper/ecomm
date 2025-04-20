@@ -1,19 +1,24 @@
 import { LocaleCode } from '@/hooks/useLocale'
 
 const fa = {
-    title: 'بیایید با هم  <span style="color:#4a8ce7;">تماس </span>بگیریم',
+    title: 'با ما  <span style="color:#4a8ce7;">تماس </span>بگیرید',
     description:
-        'آیا یک سوال دارید یا به کمک نیاز دارید؟ از طریق ایمیل، تلیفون، یا فورم تماس ذیل با ما تماس بگیرید. ما مشتاق کمک به شما هستیم.',
-    popularInquiries: 'پرسش های محبوب',
-    popularInquiriesDescription: `ما بشکل دوامدار تلاش میکنیم تا خود را بیان کنیم و رویاهای خود را تحقق بخشیم.`,
+        'سوالی دارید یا نیاز به راهنمایی دارید؟ از طریق ایمیل، تلفن یا فرم تماس زیر با ما در ارتباط باشید. تیم ما همیشه آماده پاسخ‌گویی و همراهی با شماست.',
+    popularInquiries: 'سوالات پرتکرار',
+    popularInquiriesDescription:
+        'در ادامه پاسخ برخی از سوالات پرتکرار را خواهید یافت. اگر سوال شما اینجا نیست، خوشحال می‌شویم از طریق فرم تماس راهنمایی‌تان کنیم',
     popularInquiriesItem: [
         {
             title: 'ارسال سفارش و پیگیری آن',
-            description: `شما می‌توانید با مراجعه به صفحه محصولات، محصول موردنظر خود را انتخاب و به سبد خرید اضافه کنید. سپس با تکمیل اطلاعات و پرداخت، سفارش خود را نهایی کنید. برای پیگیری سفارش، به بخش «پیگیری سفارش» در حساب کاربری خود مراجعه نمایید.`,
+            description: `برای خرید، به صفحه محصولات بروید، کالاهای موردنظرتان را به سبد اضافه کنید و پس از تکمیل اطلاعات و پرداخت، سفارش خود را نهایی نمایید.`,
         },
         {
             title: 'روش‌های پرداخت',
-            description: `ما از پرداخت آنلاین از طریق کارت‌های بانکی پشتیبانی می‌کنیم. همچنین می‌توانید در صورت نیاز، از روش پرداخت در محل برای برخی مناطق استفاده کنید. برای اطلاعات بیشتر، به صفحه روش‌های پرداخت مراجعه نمایید.`,
+            description: `در حال حاضر، پرداخت‌ها از دو روش
+۱. پرداخت در محل برای برخی مناطق 
+۲. واریز به حساب بانکی و ارسال رسید (فیش) پرداخت 
+
+انجام می‌شوند.`,
         },
         // {
         //     title: 'شرایط بازگشت کالا',
@@ -23,21 +28,22 @@ const fa = {
 }
 
 const ps = {
-    title: 'اجازه راکړئ چې <span style="color:#4a8ce7;">ټچ کړئ!</span>',
+    title: 'له موږ سره <span style="color:#4a8ce7;">اړیکه</span> ونیسئ',
     description:
-        'پوښتنه لرئ یا مرستې ته اړتیا لرئ؟ موږ ته د بریښنالیک، تلیفون، یا لاندې د اړیکو فورمې له لارې اړیکه ونیسئ. موږ ستاسو سره مرستې ته لیواله یو.',
-    popularInquiries: 'مشهورې پوښتنې',
-    popularInquiriesDescription: `موږ په دوامداره توګه هڅه کوو چې خپل ځان څرګند کړو او خپل خوبونه رښتیا کړو.`,
+        'کومه پوښتنه لرئ یا مرستې ته اړتیا لرئ؟ له موږ سره د ایمیل، ټیلیفون یا لاندې د اړیکې فورم له لارې اړیکه ونیسئ. زموږ ټیم تل ستاسو د پوښتنو ځواب ویلو او مرستې لپاره چمتو دی.',
+    popularInquiries: 'اکثر پوښتنې',
+    popularInquiriesDescription:
+        'دلته به د ځینو معمول پوښتنو ځوابونه پیدا کړئ. که ستاسو پوښتنه دلته نه وي، موږ به خوښ شو چې د اړیکې فورم له لارې تاسو ته لارښوونه وکړو.',
     popularInquiriesItem: [
         {
             title: 'د فرمایش ثبت او تعقیب',
-            description:
-                "تاسو کولی شئ د محصولاتو پاڼې ته لاړ شئ، خپل خوښ محصول وټاکئ او په سبد کې یې اضافه کړئ. بیا، خپل معلومات بشپړ کړئ او تادیه وکړئ تر څو فرمایش نهایی شي. د فرمایش د تعقیب لپاره، مهرباني وکړئ د خپل حساب 'د فرمایش تعقیب' برخه ته لاړ شئ.",
+            description: `د پیرودلو لپاره، د محصولاتو پاڼې ته لاړ شئ، خپلې خوښې توکي په سبد کې واچوئ، او د معلوماتو د بشپړولو او پیسو ورکولو وروسته، خپله غوښتنه تایید کړئ.`,
         },
         {
             title: 'د تادیې میتودونه',
-            description:
-                'موږ د بانکي کارتونو له لارې آنلاین تادیه ملاتړ کوو. تاسو همدارنګه کولی شئ د اړتیا په صورت کې، د ځینو سیمو لپاره د تحویل پر مهال تادیه (COD) وکاروئ. د نورو معلوماتو لپاره، مهرباني وکړئ د تادیې میتودونو پاڼې ته لاړ شئ.',
+            description: `په اوسني وخت کې، پیسې په دوه طریقو ورکول کیدی شي:
+۱. د ځینو سیمو لپاره د تحویلي پر مهال نغدي پیسې ورکول 
+۲. بانکي حساب ته پیسې انتقالول او د رسید (فیش) استول`,
         },
         // {
         //     title: 'د محصول د بیرته راستنیدو شرایط',
@@ -48,21 +54,24 @@ const ps = {
 }
 
 const en = {
-    title: `Lets Get in <span style="color:#4a8ce7;">Touch!</span>`,
+    title: 'Contact <span style="color:#4a8ce7;">Us</span>',
     description:
-        "Have a question or need assistance? Reach out to us via email, phone, or the contact form below. We're eager to assist you.",
-    popularInquiries: 'Popular Inquiries',
-    popularInquiriesDescription: `We're constantly trying to express ourselves and actualize our dreams.`,
+        'Have a question or need assistance? Get in touch with us via email, phone, or the contact form below. Our team is always ready to respond and assist you.',
+    popularInquiries: 'Frequently Asked Questions',
+    popularInquiriesDescription:
+        'Here you’ll find answers to some frequently asked questions. If your question isn’t listed here, we’d be happy to assist you through the contact form.',
     popularInquiriesItem: [
         {
             title: 'Order Placement and Tracking',
-            description:
-                "You can visit the product page, select your desired item, and add it to the cart. Then, complete your information and payment to finalize your order. To track your order, go to the 'Order Tracking' section in your user account.",
+            description: `To make a purchase, go to the products page, add your desired items to the cart, and finalize your order after completing the information and payment.`,
         },
         {
             title: 'Payment Methods',
-            description:
-                'We support online payments via bank cards. You can also use cash on delivery (COD) for certain areas if needed. For more details, please visit the Payment Methods page.',
+            description: `Currently, payments can be made through two methods:
+
+1. Cash on delivery (COD) for selected areas 
+
+2. Bank transfer with submission of the payment receipt`,
         },
         // {
         //     title: 'Return Policy',

@@ -1,17 +1,15 @@
-'use client'
-
 import Image from 'next/image'
 import ContainerPrimary from '../containers/primary'
 
 import { LocaleCode } from '@/hooks/useLocale'
 import getContactUsData from '@/queries/contact-us/useContactUs'
-import ContactForm from './ContactForm'
+import { getLocale, getTranslations } from 'next-intl/server'
 import LayoutMobile from '../mobileLayout'
-import { useLocale, useTranslations } from 'next-intl'
+import ContactForm from './ContactForm'
 
-export default function ContactUs() {
-    const locale = useLocale()
-    const t = useTranslations()
+export default async function ContactUs() {
+    const locale = await getLocale()
+    const t = await getTranslations()
     const data = getContactUsData(locale as LocaleCode)
 
     return (
@@ -36,7 +34,7 @@ export default function ContactUs() {
                                 />
                             )}
                         </h2>
-                        <p className="font-medium text-grayscale-950 lg:text-lg">
+                        <p className="font-medium text-grayscale-950 lg:text-center lg:text-lg">
                             {data?.description}
                         </p>
                     </div>
@@ -48,7 +46,7 @@ export default function ContactUs() {
                         <h2 className="text-3xl font-bold lg:text-5xl">
                             {data?.popularInquiries}
                         </h2>
-                        <p className="text-xl text-grayscale-950">
+                        <p className="max-w-2xl text-xl text-grayscale-950 lg:text-center">
                             {data?.popularInquiriesDescription}
                         </p>
                     </div>
