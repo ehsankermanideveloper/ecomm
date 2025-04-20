@@ -1,7 +1,11 @@
 import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
+import {
+    PaymentElement,
+    useElements,
+    useStripe,
+} from '@stripe/react-stripe-js'
 import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
 import OrderSummary from '../../cart/OrderSummary'
@@ -23,6 +27,7 @@ const CheckoutForm = () => {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
+        setLoading(true)
 
         if (!stripe || !elements) {
             return 'Stripe.js has not yet loaded'
@@ -37,10 +42,15 @@ const CheckoutForm = () => {
                 redirect: 'if_required',
             })
             .then(({ error, paymentIntent }) => {
+                setLoading(false)
+
                 if (paymentIntent?.status === 'succeeded') {
                     // @ts-expect-error
                     router.push(`/checkout/paymentStatus/${orderCode}`)
                 }
+            })
+            .finally(() => {
+                setLoading(false)
             })
     }
 
@@ -50,7 +60,21 @@ const CheckoutForm = () => {
             className="mt-5 flex w-full flex-col justify-between gap-20 lg:flex-row"
         >
             <div dir="ltr" className="w-full">
-                <PaymentElement />
+                {/* <AddressElement options={{ mode: 'billing' ,fields:{phone:'never'}}} /> */}
+                {/* <CardElement/> */}
+                <PaymentElement
+                    options={{
+                        layout: { type: 'accordion' },
+                        fields: {
+                            billingDetails: {
+                                address: 'auto',
+                                email: 'auto',
+                                name: 'auto',
+                                phone: 'auto',
+                            },
+                        },
+                    }}
+                />
             </div>
             <OrderSummary
                 isLoading={loading}

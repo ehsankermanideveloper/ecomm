@@ -1,18 +1,19 @@
 'use client'
 import { cn } from '@/lib/utils'
+import useFavorites from '@/queries/wishlists/useFavorites'
 import { Heart } from 'iconsax-react'
 
 interface indexProps {
     className?: string
     variant?: 'Bold' | 'Outline'
-    count: number
 }
 
 export default function WishlistIcon({
     className,
     variant = 'Outline',
-    count,
 }: indexProps) {
+    const { data } = useFavorites()
+    const count = data?.result?.length || 0
     return (
         <div className={cn('relative inline-block w-6', className)}>
             {count > 0 && (

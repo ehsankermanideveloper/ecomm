@@ -1,4 +1,3 @@
-'use client'
 import { MegaMenu } from '@/components/megaMenu'
 import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
@@ -21,7 +20,6 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
-    const { data } = useFavorites()
     return (
         <>
             {lg && (
@@ -50,7 +48,7 @@ const Header: FC<indexProps> = ({
                         href={'/dashboard/myList' as any}
                         className="flex items-center justify-center rounded-lg border p-1.5"
                     >
-                        <WishlistIcon count={data?.result?.length as number} />
+                        <WishlistIcon />
                     </Link>
                 </div>
             </div>
