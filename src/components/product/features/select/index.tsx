@@ -2,7 +2,7 @@
 
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
 
