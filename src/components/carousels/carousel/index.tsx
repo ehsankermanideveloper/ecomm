@@ -1,12 +1,12 @@
 'use client'
 import { Children } from '@/_types'
+import useDir from '@/hooks/useDir'
+import { Locale } from '@/i18n/routing'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import CarouselNavigationButton from './NavigationButton'
 import Title from './Title'
-import { useLocale } from 'next-intl'
-import { Locale } from '@/i18n/routing'
 
 type Props = Children & {
     title?: string
@@ -20,7 +20,7 @@ type Props = Children & {
 }
 
 export default function Carousel(props: Props) {
-    const locale = useLocale() as Locale
+    const dir = useDir() as Locale
     const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
         props
 
@@ -41,7 +41,7 @@ export default function Carousel(props: Props) {
                 //     disableOnInteraction: false,
                 // }}
                 onSlideChange={onSlideChange}
-                dir={locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'}
+                dir={dir}
             >
                 {props.children}
             </Swiper>

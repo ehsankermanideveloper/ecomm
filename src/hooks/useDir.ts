@@ -1,7 +1,7 @@
-import { useLocale } from 'next-intl'
+import { useParams } from 'next/navigation'
 
 export default function useDir() {
-    const locale = useLocale()
+    const { locale } = useParams()
 
     return locale === 'ps' || locale === 'fa-AF' ? 'rtl' : 'ltr'
 }
