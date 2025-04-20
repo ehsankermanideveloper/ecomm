@@ -1,5 +1,4 @@
 'use client'
-
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductItem from '@/components/productList/products/ProductItem'

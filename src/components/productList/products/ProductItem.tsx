@@ -41,7 +41,9 @@ const ProductItem: FC<ProductItemProps> = ({
             className={cn(
                 'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
                 className,
-                direction == 'horizontal' ? 'flex flex-col gap-2 justify-between' : 'grid grid-cols-12 gap-4'
+                direction == 'horizontal'
+                    ? 'flex flex-col justify-between gap-2'
+                    : 'grid grid-cols-12 gap-4'
             )}
         >
             <div
@@ -65,7 +67,7 @@ const ProductItem: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    ' flex flex-col p-3 justify-around',
+                    'flex flex-col justify-around p-3',
                     direction == 'horizontal' ? 'w-full' : 'col-span-6'
                 )}
             >
