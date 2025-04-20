@@ -534,5 +534,6 @@
     "filters": "Filters",
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
-    "all": "All"
+    "all": "All",
+    "cart-number":"Cart Number"
 }

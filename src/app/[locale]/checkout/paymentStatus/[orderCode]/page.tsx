@@ -1,4 +1,4 @@
-'use client'
+
 import { LocaleCode } from '@/hooks/useLocale'
 import { redirect } from '@/navigation'
 import dynamic from 'next/dynamic'

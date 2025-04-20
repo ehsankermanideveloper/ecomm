@@ -1,3 +1,4 @@
+'use client'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query'
