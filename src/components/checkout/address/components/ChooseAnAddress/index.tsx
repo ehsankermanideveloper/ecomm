@@ -22,6 +22,7 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+import AddNewAddressBtn from '../AddNewAddressBtn'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -189,6 +190,26 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
                 )}
             />
+            {sortedAddresses?.length === 0 && (
+                <div className="flex w-full flex-col items-center gap-4">
+                    <Image
+                        src="/icons/empty-address.svg"
+                        alt=""
+                        width={250}
+                        height={200}
+                    />
+                    <p className="text-2xl font-semibold text-grayscale-950">
+                        {t('address-empty')}
+                    </p>
+                    <p className="text-center text-sm font-medium text-grayscale-700">
+                        {t('address-empty-message')}
+                    </p>
+                    <AddNewAddressBtn
+                        addToCart
+                        className="bg-primary-700 px-4 text-white"
+                    />
+                </div>
+            )}
 
             <div className="flex flex-col gap-3">
                 {sortedAddresses.map((address) => {

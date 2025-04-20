@@ -23,6 +23,7 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
+import AuthLayout from '@/layout/AuthLayout'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -44,18 +45,22 @@ const filterValidParams = (params: Record<string, any>) => {
 }
 
 export default function Cart() {
-    const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
     const router = useRouter()
     const searchParams = useSearchParams()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart, partialAddInfo } = useCartActions()
+    const { cart } = useCartActions()
+    const [currentStep, setCurrentStep] = useState<StepKey>('cart')
 
     const { addresses } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
-    const currentStep = (searchParams.get('step') as StepKey) || 'cart'
+    const step = (searchParams.get('step') as StepKey) || 'cart'
+
+    useEffect(() => {
+        if (step !== currentStep) setCurrentStep(step)
+    }, [step])
 
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
@@ -124,55 +129,54 @@ export default function Cart() {
         />
     )
 
-    const stepComponents = useMemo(
-        () => [
-            {
-                title: t('cart'),
-                subtitle: t('cart-review'),
-                component: <CartPage className="w-full" />,
-                count: cart?.cartItems?.length,
-                stepKey: 'cart' as StepKey,
-            },
-            {
-                title: (
-                    <>
-                        {t('shipping-address')}{' '}
-                        {addresses?.result?.length && (
-                            <span className="font-medium">
-                                ({addresses?.result?.length} {t('addresses')})
-                            </span>
-                        )}
-                    </>
-                ),
-                subtitle: t('address-select'),
-                component: (
-                    <AddressStep
-                        addresses={addresses?.result as AddressType[]}
-                        cart={cart as CartData}
-                    />
-                ),
-                stepKey: 'address' as StepKey,
-            },
-            {
-                title: t('delivery-method'),
-                subtitle: t('delivery-method-select'),
-                component: (
-                    <DeliveryShipping
-                        cart={cart as CartData}
-                        partialAddInfo={partialAddInfo}
-                    />
-                ),
-                stepKey: 'delivery' as StepKey,
-            },
-            {
-                title: t('payment'),
-                subtitle: t('payment-select'),
-                component: <PaymentStep />,
-                stepKey: 'payment' as StepKey,
-            },
-        ],
-        [cart, addresses, t, navigateToStep, partialAddInfo]
-    )
+    const stepComponents = [
+        {
+            title: t('cart'),
+            subtitle: t('cart-review'),
+            component: <CartPage className="w-full" />,
+            count: cart?.cartItems?.length,
+            stepKey: 'cart' as StepKey,
+        },
+        {
+            title: (
+                <>
+                    {t('shipping-address')}{' '}
+                    {addresses?.result?.length && (
+                        <span className="font-medium">
+                            ({addresses?.result?.length} {t('addresses')})
+                        </span>
+                    )}
+                </>
+            ),
+            subtitle: t('address-select'),
+            component: (
+                <AuthLayout>
+                    <AddressStep />
+                </AuthLayout>
+            ),
+            stepKey: 'address' as StepKey,
+        },
+        {
+            title: t('delivery-method'),
+            subtitle: t('delivery-method-select'),
+            component: (
+                <AuthLayout>
+                    <DeliveryShipping />
+                </AuthLayout>
+            ),
+            stepKey: 'delivery' as StepKey,
+        },
+        {
+            title: t('payment'),
+            subtitle: t('payment-select'),
+            component: (
+                <AuthLayout>
+                    <PaymentStep />
+                </AuthLayout>
+            ),
+            stepKey: 'payment' as StepKey,
+        },
+    ]
 
     if (!cart?.cartItems?.length)
         return (
@@ -211,13 +215,7 @@ export default function Cart() {
                                     onChangeActive={() =>
                                         navigateToStep(stepKey)
                                     }
-                                    component={
-                                        stepKey == 'cart' ? (
-                                            component
-                                        ) : (
-                                            <AuthLayout>{component}</AuthLayout>
-                                        )
-                                    }
+                                    component={component}
                                     disable={passedSteps.has(stepKey)}
                                     className="last:border-none"
                                 />
@@ -243,20 +241,8 @@ export default function Cart() {
                             <CartPage className="w-full" />
                         )}
                         <AuthLayout>
-                            {currentStep === 'address' && (
-                                <AddressStep
-                                    addresses={
-                                        addresses?.result as AddressType[]
-                                    }
-                                    cart={cart as CartData}
-                                />
-                            )}
-                            {currentStep === 'delivery' && (
-                                <DeliveryShipping
-                                    cart={cart as CartData}
-                                    partialAddInfo={partialAddInfo}
-                                />
-                            )}
+                            {currentStep === 'address' && <AddressStep />}
+                            {currentStep === 'delivery' && <DeliveryShipping />}
                             {currentStep === 'payment' && <PaymentStep />}
                         </AuthLayout>
                     </div>

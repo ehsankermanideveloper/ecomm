@@ -2,33 +2,21 @@
 
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
+import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
-import { PartialDataType, useCartActions } from '@/queries/cart/useCart'
+import { useCartActions } from '@/queries/cart/useCart'
+import { CartData } from '@/redux/cart/cartSlice'
 import { Truck } from 'iconsax-react'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
-import useLoading from '@/hooks/useLoading'
-import { CartData } from '@/redux/cart/cartSlice'
-import { UseMutateAsyncFunction } from '@tanstack/react-query'
-import { Response } from '@/queries/types'
 
 interface DeliveryShippingProps {
     className?: string
-    cart: CartData
-    partialAddInfo: UseMutateAsyncFunction<
-        Response<null>,
-        any,
-        PartialDataType,
-        unknown
-    >
 }
 
-const DeliveryShipping: FC<DeliveryShippingProps> = ({
-    className,
-    cart,
-    partialAddInfo,
-}) => {
+const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
     const dir = useDir()
+    const { cart, partialAddInfo } = useCartActions()
     const { setLoading } = useLoading()
 
     const handleSelect = useCallback(
