@@ -1,6 +1,5 @@
 'use client'
-
-import Image from '@/components/image'
+import Image from 'next/image'
 import Modal2 from '@/components/modals/modal2'
 import OptionButton from '@/components/optionButton'
 import { Button } from '@/components/ui/button'
