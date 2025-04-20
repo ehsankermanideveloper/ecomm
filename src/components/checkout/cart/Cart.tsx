@@ -187,7 +187,7 @@ export default function Cart() {
     return (
         <>
             <HeaderMobile />
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:items-start lg:pt-16">
                 <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
                     {stepComponents?.map(
                         ({ title, subtitle, component, count, stepKey }) =>

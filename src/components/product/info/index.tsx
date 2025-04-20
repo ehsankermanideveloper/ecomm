@@ -1,4 +1,3 @@
-'use client'
 import ButtonFavorite from '@/components/buttons/favorite'
 import Modal2 from '@/components/modals/modal2'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
@@ -6,18 +5,18 @@ import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { Share, ShieldTick } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import Breadcrumb from '../../breadcrumb'
 import FeatureColors from '../features/colors'
 import FeatureProtection from '../features/protection'
 import FeatureSelect from '../features/select'
 
+import { getTranslations } from 'next-intl/server'
 import { AttributesProps, Product, SuggestedInstanceProps } from '../type'
 import FeatureInfoIsNotProduct from './isNotProduct'
 import FeatureInfoIsProduct from './isProduct'
 
-export default function InformationProduct({
+export default async function InformationProduct({
     product,
     suggestedInstance,
     attributes,
@@ -26,9 +25,10 @@ export default function InformationProduct({
     suggestedInstance?: SuggestedInstanceProps
     attributes?: AttributesProps[]
 }) {
+    /*  */
     // const ReviewCount = dynamic(() => import('../reviewCount'))
-    const t = useTranslations()
-    const translateProduct = useTranslations()
+    const t = await getTranslations()
+    const translateProduct = await getTranslations()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
@@ -113,7 +113,7 @@ export default function InformationProduct({
                     )}
                 </div>
 
-                {attributes?.map((item, index) => {
+                {/* {attributes?.map((item, index) => {
                     return (
                         <Fragment key={index}>
                             {item?.field.type === 'select' && (
@@ -125,7 +125,7 @@ export default function InformationProduct({
                             )}
                         </Fragment>
                     )
-                })}
+                })} */}
 
                 {false && <FeatureProtection />}
 
