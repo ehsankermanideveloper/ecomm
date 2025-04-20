@@ -13,7 +13,6 @@ import PageTitle from '../pageTitle'
 import AddNewAddressBtn from './components/AddNewAddressBtn'
 import DeliveryShipping from './components/delivery-shipping'
 import SelectedAddress from './components/selectedAddress'
-import { CartData } from '@/redux/cart/cartSlice'
 
 interface AddressPageProps {
     className?: string
@@ -26,7 +25,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
 
     const { push } = useRouter()
 
-    const { cart, partialAddInfo } = useCartActions()
+    const { cart } = useCartActions()
 
     const { isDesktop } = useResponsive()
 
@@ -64,10 +63,7 @@ const AddressPage: FC<AddressPageProps> = ({ className }) => {
                             )}
                             title={translateCheckout('delivery-shipping')}
                         />
-                        <DeliveryShipping
-                            cart={cart as CartData}
-                            partialAddInfo={partialAddInfo}
-                        />
+                        <DeliveryShipping />
                     </div>
                     <OrderSummary
                         disabledButton={
