@@ -538,5 +538,7 @@
     "cart-number": "Cart Number",
 
     "contact-placeholder-name": "Ahmad Yar",
-    "contact-placeholder-message": "Your message..."
+    "contact-placeholder-message": "Your message...",
+
+    "discount-no": "-"
 }

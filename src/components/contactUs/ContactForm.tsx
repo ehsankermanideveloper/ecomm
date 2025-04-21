@@ -109,7 +109,10 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                             type="submit"
                             className={cn(
                                 'rounded-lg bg-primary-600 px-10 py-1.5 text-white duration-200 hover:bg-primary-700',
-                                form.name && form.phone && form.message
+                                form.name &&
+                                    form.phone &&
+                                    form.message &&
+                                    form.email
                                     ? ''
                                     : 'pointer-events-none opacity-70'
                             )}
