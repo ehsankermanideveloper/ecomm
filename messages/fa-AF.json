@@ -531,5 +531,7 @@
     "filters": "فیلترها",
     "what-price-range": "رنج قیمت مورد نظر شما چیست؟",
     "brands": "برندها",
-    "all": "همه"
+    "all": "همه",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "پیام شما..."
 }

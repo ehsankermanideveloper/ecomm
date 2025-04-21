@@ -6,6 +6,8 @@ import { TextArea } from '../form/textArea'
 import { cn } from '@/lib/utils'
 import ContactUsButton from './button'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
+import useSendEmail from '@/queries/contact-us/useSendEmail'
+import { toast } from 'react-toastify'
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
@@ -17,10 +19,12 @@ interface ContactFormProps {}
 
 const ContactForm: FC<ContactFormProps> = ({}) => {
     const t = useTranslations()
+    const { mutateAsync, isPending } = useSendEmail()
 
     const [form, setForm] = useState({
         name: '',
         phone: '',
+        email: '',
         message: '',
     })
 
@@ -32,25 +36,25 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
 
-        const mailtoLink = `mailto:support@bsla.com?subject=Contact Form Submission&body=Name: ${encodeURIComponent(
-            form.name
-        )}%0APhone: ${encodeURIComponent(form.phone)}%0AMessage: ${encodeURIComponent(
-            form.message
-        )}`
+        if (!form.name || !form.phone || !form.email || !form.message) return
 
-        const link = document.createElement('a')
-        link.href = mailtoLink
-        link.style.display = 'none'
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-
-        // window.open(mailtoLink, '_self')
-
-        setForm({
-            name: '',
-            phone: '',
-            message: '',
+        mutateAsync({
+            name: form.name,
+            phone: form.phone,
+            email: form.email,
+            content: form.message,
+        }).then((res) => {
+            if (res) {
+                setForm({
+                    name: '',
+                    phone: '',
+                    message: '',
+                    email: '',
+                })
+            }
+            res.success
+                ? toast.success(res?.snackbar?.message)
+                : toast.error(res?.snackbar?.message)
         })
     }
 
@@ -59,7 +63,7 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
             <div>
                 <form
                     className="flex grid-cols-1 flex-col gap-6 pt-4 md:grid md:grid-cols-2 md:pt-0"
-                    // onSubmit={handleSubmit}
+                    onSubmit={handleSubmit}
                 >
                     <Input
                         type="text"
@@ -68,6 +72,7 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                         onChange={handleChange}
                         required
                         name="name"
+                        placeholder={t('contact-placeholder-name')}
                     />
                     <Input
                         type="tel"
@@ -76,6 +81,16 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                         onChange={handleChange}
                         required
                         name="phone"
+                        placeholder="+93 79 ... ...."
+                    />
+                    <Input
+                        type="email"
+                        label={t('email')}
+                        value={form.email}
+                        onChange={handleChange}
+                        required
+                        name="email"
+                        placeholder="username@mail.com"
                     />
 
                     <div className="col-span-2">
@@ -85,6 +100,7 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                             onChange={handleChange}
                             required
                             name="message"
+                            placeholder={t('contact-placeholder-message')}
                         />
                     </div>
 
@@ -97,8 +113,9 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                                     ? ''
                                     : 'pointer-events-none opacity-70'
                             )}
+                            disabled={isPending}
                         >
-                            {t('send')}
+                            {isPending ? t('send') + '...' : t('send')}
                         </button>
                     </div>
                 </form>

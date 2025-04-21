@@ -532,5 +532,7 @@
     "filters": "فلټرونه",
     "what-price-range": "ستاسو د بیې حدود څه دي؟",
     "brands": "برانډونه",
-    "all": "ټول"
+    "all": "ټول",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "ستاسو پیغام..."
 }

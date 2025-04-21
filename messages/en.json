@@ -535,5 +535,8 @@
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
     "all": "All",
-    "cart-number": "Cart Number"
+    "cart-number": "Cart Number",
+
+    "contact-placeholder-name": "Ahmad Yar",
+    "contact-placeholder-message": "Your message..."
 }
