@@ -535,5 +535,10 @@
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
     "all": "All",
-    "cart-number":"Cart Number"
+    "cart-number":"Cart Number",
+    "full-name":"Full Name",
+    "expiration-date":"Expiration Date",
+    "payment-error":"Payment Error:"
+    
+    
 }

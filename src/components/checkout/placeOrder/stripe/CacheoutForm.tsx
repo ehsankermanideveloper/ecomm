@@ -2,17 +2,26 @@ import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import {
+    CardNumberElement,
     PaymentElement,
     useElements,
     useStripe,
 } from '@stripe/react-stripe-js'
 import { useParams } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import OrderSummary from '../../cart/OrderSummary'
 import { CartData } from '@/redux/cart/cartSlice'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { useTranslations } from 'next-intl'
 
-const CheckoutForm = () => {
+interface CheckoutFormByNameProps {
+    clientSecret: string
+}
+
+const CheckoutForm = ({ clientSecret }: CheckoutFormByNameProps) => {
     const stripe = useStripe()
+    const [cardholderName, setCardholderName] = useState('')
+    const t = useTranslations()
     const elements = useElements()
     const router = useRouter()
     const { slug } = useParams()
@@ -28,18 +37,19 @@ const CheckoutForm = () => {
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
         setLoading(true)
+        if (!stripe || !elements) return
 
-        if (!stripe || !elements) {
-            return 'Stripe.js has not yet loaded'
-        }
+        const card = elements.getElement(CardNumberElement)
+        if (!card) return
 
         await stripe
-            .confirmPayment({
-                elements,
-                confirmParams: {
-                    return_url: `${window.location.origin}/checkout/payment-result`,
+            .confirmCardPayment(clientSecret, {
+                payment_method: {
+                    card,
+                    billing_details: {
+                        name: cardholderName,
+                    },
                 },
-                redirect: 'if_required',
             })
             .then(({ error, paymentIntent }) => {
                 setLoading(false)
@@ -62,6 +72,16 @@ const CheckoutForm = () => {
             <div dir="ltr" className="w-full">
                 {/* <AddressElement options={{ mode: 'billing' ,fields:{phone:'never'}}} /> */}
                 {/* <CardElement/> */}
+                <InputWithActionButton
+                    className=""
+                    id="cardholder-name"
+                    type="text"
+                    value={cardholderName}
+                    onChange={(e) => setCardholderName(e.target.value)}
+                    placeholder={t('name-full')}
+                    required
+                    label={t('full-name')}
+                />
                 <PaymentElement
                     options={{
                         layout: { type: 'accordion' },

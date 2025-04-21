@@ -531,5 +531,9 @@
     "filters": "فیلترها",
     "what-price-range": "رنج قیمت مورد نظر شما چیست؟",
     "brands": "برندها",
-    "all": "همه"
+    "all": "همه",
+    "cart-number": "شماره کارت",
+    "full-name": "نام کامل",
+    "expiration-date": "تاریخ انقضا",
+    "payment-error": "خطای پرداخت:"
 }

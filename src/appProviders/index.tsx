@@ -1,5 +1,5 @@
 'use client'
-import store, { persistor } from '@/redux/store'
+import store, { persistor, useAppDispatch } from '@/redux/store'
 import { LoadScript } from '@react-google-maps/api'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
@@ -24,6 +24,7 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
+import { getUser } from '@/redux/auth/authSlice'
 
 type HeaderType = {
     title: string
@@ -49,6 +50,8 @@ export default function AppProviders({ children }: Props) {
 
     const [header, setHeader] = useState<HeaderType | undefined>()
     const value: ValueType = { header, setHeader }
+
+  
 
     const [queryClient] = useState(
         () =>

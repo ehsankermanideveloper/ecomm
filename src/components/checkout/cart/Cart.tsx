@@ -49,7 +49,7 @@ export default function Cart() {
     const searchParams = useSearchParams()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart } = useCartActions()
+    const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
 
     const { addresses } = useAddresses()
@@ -95,11 +95,13 @@ export default function Cart() {
         setIsLoading(true)
         try {
             const placeOrderData = await placeOrderAPI()
+            
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
                 [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.ON_DELIVERY]: `/checkout/paymentStatus/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.BANK_TRANSFER]: `/checkout/paymentPending/${placeOrderData.orderCode}`,
             }
+            refetch()
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
                 setIsLoading(false)

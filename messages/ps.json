@@ -532,5 +532,9 @@
     "filters": "فلټرونه",
     "what-price-range": "ستاسو د بیې حدود څه دي؟",
     "brands": "برانډونه",
-    "all": "ټول"
+    "all": "ټول",
+    "cart-number": "د کارت شمېره",
+    "full-name": "بشپړ نوم",
+    "expiration-date": "د پای نېټه",
+    "payment-error": "د پیسو ورکولو تېروتنه:"
 }

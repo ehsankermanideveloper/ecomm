@@ -416,7 +416,7 @@ export const useCartActions = () => {
         },
         onSuccess: async () => {
             // await newCartId()
-            // await getData()
+            await getData()
             setLoading(false)
         },
         onError: (error: any) => {

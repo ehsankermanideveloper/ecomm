@@ -31,7 +31,7 @@ const Stripe: FC<StripeProps> = ({ clientSecret }) => {
     }
     return (
         <Elements stripe={stripePromise} options={options}>
-            <CheckoutForm />
+            <CheckoutForm clientSecret={clientSecret} />
         </Elements>
     )
 }

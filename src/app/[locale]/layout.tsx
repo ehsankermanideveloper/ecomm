@@ -1,5 +1,4 @@
 import { Children } from '@/_types'
-import Header from '@/components/headers/header'
 
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'

@@ -263,3 +263,6 @@ a[href^='tel:*'] {
 .swiper-wrapper {
     align-items: stretch !important;
 }
+.AnimatePresence {
+    display: none !important;
+}
