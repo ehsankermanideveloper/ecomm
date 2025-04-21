@@ -63,7 +63,7 @@ For any inquiries or concerns regarding delivery, please contact our customer su
 ### Return Policy
 
 1. **General Return Conditions**  
-   1.1. Customers can request a return within 7 days of receiving their order, provided the item meets the eligibility criteria.  
+   1.1. Customers can request a return within 2 days of receiving their order, provided the item meets the eligibility criteria.  
    1.2. Items must be returned in their original condition, unused, and with all original packaging, accessories, and tags intact.  
    1.3. Customers must provide proof of purchase for all return requests.  
    1.4. The company reserves the right to reject return requests if the product does not meet the return conditions.  
@@ -394,7 +394,7 @@ By placing an order on the platform, you acknowledge that you have read, underst
 ### د توکو د بیرته ستنیدو پالیسي
 
 **عمومي د بیرته ستنیدو شرایط**  
-1.1. پیرودونکي کولی شي د خپل فرمایش ترلاسه کولو څخه 3 ورځې وروسته د توکو بیرته ستنیدو غوښتنه وکړي، په شرط چې توکی د بیرته ستنیدو لپاره شرایط پوره کړي.  
+1.1. پیرودونکي کولی شي د خپل فرمایش ترلاسه کولو څخه 2 ورځې وروسته د توکو بیرته ستنیدو غوښتنه وکړي، په شرط چې توکی د بیرته ستنیدو لپاره شرایط پوره کړي.  
 1.2. توکي باید په خپل اصلي حالت کې، بې کاره، او د ټولو اصلي بسته بندۍ، لوازم، او ټګونو سره پاتې شي.  
 1.3. پیرودونکي باید د ټولو بیرته ستنیدو غوښتنو لپاره د خرید اثبات وړاندې کړي.  
 1.4. شرکت حق لري چې د توکو د بیرته ستنیدو غوښتنې رد کړي که چېرې توکی د بیرته ستنیدو شرایط پوره نه کړي.
