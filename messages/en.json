@@ -1,5 +1,5 @@
 {
-    "websiteName": "4sough Online Store",
+    "websiteName": "4Sough - Online Commerce",
     "cart": "Cart",
     "favorites": "Favorites",
     "View-All-Favorites": "View All Favorites",
@@ -535,5 +535,10 @@
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
     "all": "All",
-    "cart-number":"Cart Number"
+    "cart-number": "Cart Number",
+
+    "contact-placeholder-name": "Ahmad Yar",
+    "contact-placeholder-message": "Your message...",
+
+    "discount-no": "-"
 }

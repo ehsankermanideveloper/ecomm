@@ -1,5 +1,5 @@
 {
-    "websiteName": "د چهارسوق آنلاین پلورنځی",
+    "websiteName": "چهارسوق - آنلاین سوداګري",
     "price-shipping": "لیږد او لاس ته راوړل",
     "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
     "delivery-shipping": "تحویلي او لېږد",
@@ -532,5 +532,8 @@
     "filters": "فلټرونه",
     "what-price-range": "ستاسو د بیې حدود څه دي؟",
     "brands": "برانډونه",
-    "all": "ټول"
+    "all": "ټول",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "ستاسو پیغام...",
+    "discount-no": "نشته"
 }

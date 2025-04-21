@@ -140,10 +140,14 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     <Field
                         name={t('discount')}
                         value={
-                            <ShowPrice
-                                data-testid="discount"
-                                price={discount}
-                            />
+                            discount?.fixed?.value === 0 ? (
+                                t('discount-no')
+                            ) : (
+                                <ShowPrice
+                                    data-testid="discount"
+                                    price={discount}
+                                />
+                            )
                         }
                     />
                     <Field
@@ -152,18 +156,12 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                                 ? `${t('vat')}(${vatPercent?.fixed?.value}%)`
                                 : `${t('vat')}`
                         }
-                        value={
-                            !!vatPercent?.fixed?.value ? (
-                                <ShowPrice data-testid="vat" price={vat} />
-                            ) : (
-                                t('free')
-                            )
-                        }
+                        value={<ShowPrice data-testid="vat" price={vat} />}
                     />
                     <Field
                         name={translateCheckout('price-shipping')}
                         value={
-                            !!shipmentAndHandling ? (
+                            shipmentAndHandling?.fixed?.value !== 0 ? (
                                 <ShowPrice
                                     data-testid="shipping-price"
                                     price={shipmentAndHandling}

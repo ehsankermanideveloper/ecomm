@@ -1,5 +1,5 @@
 {
-    "websiteName": "فروشگاه اینترنتی چهارسوق",
+    "websiteName": "چهارسوق - تجارت آنلاین",
     "cart": "سبد خرید",
     "favorites": "علاقه‌مندی‌ها",
     "View-All-Favorites": "مشاهده همه علاقه‌مندی‌ها",
@@ -531,5 +531,8 @@
     "filters": "فیلترها",
     "what-price-range": "رنج قیمت مورد نظر شما چیست؟",
     "brands": "برندها",
-    "all": "همه"
+    "all": "همه",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "پیام شما...",
+    "discount-no": "ندارد"
 }
