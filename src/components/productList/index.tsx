@@ -25,8 +25,8 @@ export interface ProductsListProps {
 }
 
 const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
-    const {slug}=useParams()
-    const t=useTranslations()
+    const { slug } = useParams()
+    const t = useTranslations()
 
     const {
         query,
@@ -42,7 +42,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
 
     const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
         query,
-        slug:slug[0],
+        slug: slug as string,
         sort,
     })
 
@@ -58,7 +58,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
 
     return (
         <>
-         
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     <MobileFilterLayout
