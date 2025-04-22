@@ -122,12 +122,7 @@ export default function Cart() {
         }
     }, [currentStep, cart?.paymentMethodId])
 
-    const PaymentStep = () => (
-        <SelectPayment
-            availablePaymentMethods={cart?.availablePaymentMethods}
-            selectedPaymentMethodId={cart?.paymentMethodId!}
-        />
-    )
+  
 
     const stepComponents = [
         {
@@ -171,7 +166,7 @@ export default function Cart() {
             subtitle: t('payment-select'),
             component: (
                 <AuthLayout>
-                    <PaymentStep />
+                   <SelectPayment/>
                 </AuthLayout>
             ),
             stepKey: 'payment' as StepKey,
@@ -191,7 +186,7 @@ export default function Cart() {
     return (
         <>
             <HeaderMobile />
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:items-start lg:pt-16">
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:pt-16 pb-60">
                 <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
                     {stepComponents?.map(
                         ({ title, subtitle, component, count, stepKey }) =>
@@ -243,7 +238,7 @@ export default function Cart() {
                         <AuthLayout>
                             {currentStep === 'address' && <AddressStep />}
                             {currentStep === 'delivery' && <DeliveryShipping />}
-                            {currentStep === 'payment' && <PaymentStep />}
+                            {currentStep === 'payment' && <SelectPayment/>}
                         </AuthLayout>
                     </div>
                 )}

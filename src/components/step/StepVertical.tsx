@@ -26,7 +26,7 @@ export default function StepVertical({
     return (
         <div
             className={cn(
-                'relative flex min-h-24 flex-col border-s-2 py-1.5 ps-10',
+                'relative flex min-h-20 flex-col border-s-2 py-1.5 ps-10',
                 finish ? 'border-primary-600' : 'border-grayscale-100',
                 active ? 'gap-5' : '',
                 className

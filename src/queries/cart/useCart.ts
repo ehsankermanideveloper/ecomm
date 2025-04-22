@@ -305,6 +305,17 @@ export const placeOrderAPI = async (): Promise<
     return response.json()
 }
 
+export const getSecretKeyByCartIdAPI = async (): Promise<
+    GetResponsePlaceOrderDataType
+> => {
+    const cartId = await getCartId()
+    const response = await fetchWithAuth(`/carts/${cartId}/payment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+    })
+    return response.json()
+}
+
 export const useCartActions = () => {
     const { setLoading } = useLoading()
     const dispatchFunc = useAppDispatch()
@@ -409,6 +420,22 @@ export const useCartActions = () => {
             console.log(error.message)
         },
     })
+    const secretKeyByCartId=useMutation({
+        mutationFn: async () => await getSecretKeyByCartIdAPI(),
+        onMutate: () => {
+            setLoading(true)
+        },
+        onSuccess: async () => {
+            // await newCartId()
+            setLoading(false)
+        },
+        onError: (error: any) => {
+            setLoading(false)
+            console.log(error.message)
+        },
+    })
+
+
     const { mutate: placeOrder, data: placeOrderData } = useMutation({
         mutationFn: async () => await placeOrderAPI(),
         onMutate: () => {
@@ -449,5 +476,6 @@ export const useCartActions = () => {
         addDiscountCart,
         deleteDiscountCart,
         partialAddInfoPending,
+        secretKeyByCartId
     }
 }
