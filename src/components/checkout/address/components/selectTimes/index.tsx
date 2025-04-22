@@ -123,8 +123,7 @@ const SelectTimes: FC<SelectTimesProps> = ({
                               index
                           ) => {
                               const isCurrentDate = selected
-                                  ? selected === date
-                                  : index === 0
+                                  &&selected === date
                               const isLoading = loadingDate === date
 
                               return (
