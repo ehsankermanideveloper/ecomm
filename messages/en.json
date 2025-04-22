@@ -1,5 +1,5 @@
 {
-    "websiteName": "4sough Online Store",
+    "websiteName": "4Sough - Online Commerce",
     "cart": "Cart",
     "favorites": "Favorites",
     "View-All-Favorites": "View All Favorites",
@@ -530,15 +530,15 @@
     "view-results": "View Results",
     "clear-all": "Clear all",
     "sort-and-filters": "Sort and Filters",
-
     "filters": "Filters",
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
     "all": "All",
-    "cart-number":"Cart Number",
-    "full-name":"Full Name",
-    "expiration-date":"Expiration Date",
-    "payment-error":"Payment Error:"
-    
-    
+    "cart-number": "Cart Number",
+    "full-name": "Full Name",
+    "expiration-date": "Expiration Date",
+    "payment-error": "Payment Error:",
+    "contact-placeholder-name": "Ahmad Yar",
+    "contact-placeholder-message": "Your message...",
+    "discount-no": "-"
 }

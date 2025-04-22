@@ -1,5 +1,5 @@
 {
-    "websiteName": "فروشگاه اینترنتی چهارسوق",
+    "websiteName": "چهارسوق - تجارت آنلاین",
     "cart": "سبد خرید",
     "favorites": "علاقه‌مندی‌ها",
     "View-All-Favorites": "مشاهده همه علاقه‌مندی‌ها",
@@ -535,5 +535,8 @@
     "cart-number": "شماره کارت",
     "full-name": "نام کامل",
     "expiration-date": "تاریخ انقضا",
-    "payment-error": "خطای پرداخت:"
+    "payment-error": "خطای پرداخت:",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "پیام شما...",
+    "discount-no": "ندارد"
 }

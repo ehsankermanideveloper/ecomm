@@ -1,5 +1,5 @@
 {
-    "websiteName": "د چهارسوق آنلاین پلورنځی",
+    "websiteName": "چهارسوق - آنلاین سوداګري",
     "price-shipping": "لیږد او لاس ته راوړل",
     "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
     "delivery-shipping": "تحویلي او لېږد",
@@ -536,5 +536,8 @@
     "cart-number": "د کارت شمېره",
     "full-name": "بشپړ نوم",
     "expiration-date": "د پای نېټه",
-    "payment-error": "د پیسو ورکولو تېروتنه:"
+    "payment-error": "د پیسو ورکولو تېروتنه:",
+    "contact-placeholder-name": "احمد یار",
+    "contact-placeholder-message": "ستاسو پیغام...",
+    "discount-no": "نشته"
 }

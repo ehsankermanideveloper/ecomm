@@ -1,4 +1,3 @@
-import AppProviders from '@/appProviders'
 import { Metadata, Viewport } from 'next'
 import { ReactNode } from 'react'
 import { DM_Sans, Vazirmatn, Yekan } from './fonts'
@@ -18,8 +17,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-    title: 'PWA 4Sough',
-    description: 'PWA application with Next 14',
+    title: '4Sough - Online Commerce',
+    description: '4Sough - Online Commerce',
     generator: 'Next.js',
     manifest: '/manifest.json',
     keywords: ['4Sough'],
