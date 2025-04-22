@@ -532,6 +532,10 @@
     "what-price-range": "رنج قیمت مورد نظر شما چیست؟",
     "brands": "برندها",
     "all": "همه",
+    "cart-number": "شماره کارت",
+    "full-name": "نام کامل",
+    "expiration-date": "تاریخ انقضا",
+    "payment-error": "خطای پرداخت:",
     "contact-placeholder-name": "احمد یار",
     "contact-placeholder-message": "پیام شما...",
     "discount-no": "ندارد"

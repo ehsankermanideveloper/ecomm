@@ -2,12 +2,11 @@ import { MegaMenu } from '@/components/megaMenu'
 import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 import SearchInput from '@/components/SearchInput'
+import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import type { FC } from 'react'
 import HeadUp from './HeadUp'
-import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import useFavorites from '@/queries/wishlists/useFavorites'
-import { Link } from '@/navigation'
 
 interface indexProps {
     mobile?: boolean

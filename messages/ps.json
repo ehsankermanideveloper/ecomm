@@ -533,6 +533,10 @@
     "what-price-range": "ستاسو د بیې حدود څه دي؟",
     "brands": "برانډونه",
     "all": "ټول",
+    "cart-number": "د کارت شمېره",
+    "full-name": "بشپړ نوم",
+    "expiration-date": "د پای نېټه",
+    "payment-error": "د پیسو ورکولو تېروتنه:",
     "contact-placeholder-name": "احمد یار",
     "contact-placeholder-message": "ستاسو پیغام...",
     "discount-no": "نشته"

@@ -16,22 +16,12 @@ const Stripe: FC<StripeProps> = ({ clientSecret }) => {
         setLoading(false)
     }, [])
     const options = {
-        fields: {
-            name: 'never',
-            email: 'never',
-            phone: 'never',
-            address: 'never',
-        },
-        layout: {
-            type: 'accordion',
-            defaultCollapsed: false,
-        },
-        confirm: {},
         clientSecret,
+        
     }
     return (
         <Elements stripe={stripePromise} options={options}>
-            <CheckoutForm />
+            <CheckoutForm clientSecret={clientSecret} />
         </Elements>
     )
 }

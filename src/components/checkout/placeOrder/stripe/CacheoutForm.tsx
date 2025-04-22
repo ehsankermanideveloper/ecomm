@@ -2,17 +2,32 @@ import useLoading from '@/hooks/useLoading'
 import { useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import {
+    CardNumberElement,
     PaymentElement,
     useElements,
     useStripe,
 } from '@stripe/react-stripe-js'
 import { useParams } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import OrderSummary from '../../cart/OrderSummary'
 import { CartData } from '@/redux/cart/cartSlice'
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { useTranslations } from 'next-intl'
 
-const CheckoutForm = () => {
+interface CheckoutFormByNameProps {
+    clientSecret: string
+}
+
+const CheckoutForm = ({ clientSecret }: CheckoutFormByNameProps) => {
     const stripe = useStripe()
+    const [cardholderName, setCardholderName] = useState('')
+    const [cardholderNameError, setCardholderNameError] = useState<
+        string | undefined
+    >(undefined)
+
+    const [message, setMessage] = useState('')
+
+    const t = useTranslations()
     const elements = useElements()
     const router = useRouter()
     const { slug } = useParams()
@@ -27,24 +42,30 @@ const CheckoutForm = () => {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        setLoading(true)
-
-        if (!stripe || !elements) {
-            return 'Stripe.js has not yet loaded'
+        if (!stripe || !elements) return
+        if (cardholderName.length < 2) {
+            setCardholderNameError('This Field Required')
+            return
         }
-
+        setLoading(true)
         await stripe
             .confirmPayment({
                 elements,
                 confirmParams: {
-                    return_url: `${window.location.origin}/checkout/payment-result`,
+                    return_url: `${window.location.origin}/checkout/paymentStatus/${orderCode}`,
+                    payment_method_data: {
+                        billing_details: {
+                            name: cardholderName,
+                        },
+                    },
                 },
-                redirect: 'if_required',
+                redirect: 'if_required', // از redirect جلوگیری می‌کنه مگر اینکه لازم باشه
             })
             .then(({ error, paymentIntent }) => {
                 setLoading(false)
-
-                if (paymentIntent?.status === 'succeeded') {
+                if (error) {
+                    setMessage(`❌ ${t('payment-error')} ${error.message}`)
+                } else if (paymentIntent?.status === 'succeeded') {
                     // @ts-expect-error
                     router.push(`/checkout/paymentStatus/${orderCode}`)
                 }
@@ -59,23 +80,47 @@ const CheckoutForm = () => {
             onSubmit={handleSubmit}
             className="mt-5 flex w-full flex-col justify-between gap-20 lg:flex-row"
         >
-            <div dir="ltr" className="w-full">
-                {/* <AddressElement options={{ mode: 'billing' ,fields:{phone:'never'}}} /> */}
-                {/* <CardElement/> */}
-                <PaymentElement
-                    options={{
-                        layout: { type: 'accordion' },
-                        fields: {
-                            billingDetails: {
-                                address: 'auto',
-                                email: 'auto',
-                                name: 'auto',
-                                phone: 'auto',
+            <div className="flex w-full flex-row justify-center">
+                <div dir="ltr" className="m-auto my-auto w-full max-w-96">
+                    <PaymentElement
+                        options={{
+                            wallets: {
+                                applePay: 'never',
+                                googlePay: 'never',
+                                //@ts-ignore
+                                link: 'never',
                             },
-                        },
-                    }}
-                />
+                            layout: { type: 'tabs' },
+                            fields: {
+                                billingDetails: {
+                                    address: 'auto',
+                                    email: 'auto',
+                                    name: 'auto',
+                                    phone: 'auto',
+                                },
+                            },
+                        }}
+                    />
+                    <InputWithActionButton
+                        error={cardholderNameError}
+                        className="my-6"
+                        id="cardholder-name"
+                        type="text"
+                        value={cardholderName}
+                        onChange={(e) => {
+                            setCardholderNameError(undefined)
+                            setCardholderName(e.target.value)
+                        }}
+                        placeholder={t('name-full')}
+                        required
+                        label='Card Holder Name'
+                    />
+                </div>
+                <div className="col-span-12 text-sm text-error-600">
+                    {message}
+                </div>
             </div>
+
             <OrderSummary
                 isLoading={loading}
                 summary={result?.cart?.invoice}

@@ -1,4 +1,5 @@
 'use client'
+import StripeByName from '@/components/checkout/placeOrder/stripe/stripeByName'
 import ContainerPrimary from '@/components/containers/primary'
 import HeaderWithBackBtn from '@/components/headers/header/HeaderWithBackBtn'
 import { useRouter } from '@/navigation'
@@ -10,7 +11,7 @@ export default function Gateway({ params }: { params: { slug: string[] } }) {
     const Stripe = dynamic(
         () => import('@/components/checkout/placeOrder/stripe/stripe')
     )
-    
+
     const { push } = useRouter()
     const t = useTranslations()
     const clientSecret = params?.slug?.[0]
