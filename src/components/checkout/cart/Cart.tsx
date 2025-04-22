@@ -3,7 +3,7 @@
 import ContainerPrimary from '@/components/containers/primary'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import StepHorizontal from '@/components/step/StepHorizontal'
-import StepVertical from '@/components/step/StepVertical'
+
 import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
 import { useRouter } from '@/navigation'
@@ -15,13 +15,16 @@ import {
 } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
+import React from 'react'
+import { steps } from 'framer-motion'
+import StepVertical from '@/components/step/StepVertical'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -49,16 +52,24 @@ export default function Cart() {
     const t = useTranslations()
     const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
+    const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+
+    const handleScrollToStep = (index: number) => {
+        console.log({ stepRefs })
+        const ref = stepRefs.current[index]
+        if (ref) {
+            ref.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+            })
+        }
+    }
 
     const { addresses } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
     const step = (searchParams.get('step') as StepKey) || 'cart'
-
-    useEffect(() => {
-        if (step !== currentStep) setCurrentStep(step)
-    }, [step])
 
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
@@ -122,8 +133,6 @@ export default function Cart() {
         }
     }, [currentStep, cart?.paymentMethodId])
 
-  
-
     const stepComponents = [
         {
             title: t('cart'),
@@ -166,12 +175,23 @@ export default function Cart() {
             subtitle: t('payment-select'),
             component: (
                 <AuthLayout>
-                   <SelectPayment/>
+                    <SelectPayment />
                 </AuthLayout>
             ),
             stepKey: 'payment' as StepKey,
         },
     ]
+
+    useEffect(() => {
+        if (step !== currentStep) {
+            stepComponents?.map((step, index) => {
+                if (step.stepKey === currentStep) {
+                    handleScrollToStep(index)
+                }
+            })
+            setCurrentStep(step)
+        }
+    }, [step])
 
     if (!cart?.cartItems?.length)
         return (
@@ -186,19 +206,26 @@ export default function Cart() {
     return (
         <>
             <HeaderMobile />
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:pt-16 pb-60">
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
                 <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
                     {stepComponents?.map(
-                        ({ title, subtitle, component, count, stepKey }) =>
+                        (
+                            { title, subtitle, component, count, stepKey },
+                            index
+                        ) =>
                             isDesktop ? (
                                 <StepVertical
+                                    ref={(el: HTMLDivElement) => {
+                                        console.log({ el })
+                                        stepRefs.current[index] = el
+                                    }}
                                     key={`vertical-${stepKey}`}
-                                    title={
+                                    titleStep={
                                         <>
                                             {title}
                                             {stepKey === currentStep &&
                                                 count !== undefined && (
-                                                    <span className="font-normal">
+                                                    <span className="font-normal underline">
                                                         ({count} {t('items')})
                                                     </span>
                                                 )}
@@ -207,9 +234,9 @@ export default function Cart() {
                                     subtitle={subtitle}
                                     active={currentStep === stepKey}
                                     finish={passedSteps.has(stepKey)}
-                                    onChangeActive={() =>
+                                    onChangeActive={() => {
                                         navigateToStep(stepKey)
-                                    }
+                                    }}
                                     component={component}
                                     disable={passedSteps.has(stepKey)}
                                     className="last:border-none"
@@ -238,7 +265,7 @@ export default function Cart() {
                         <AuthLayout>
                             {currentStep === 'address' && <AddressStep />}
                             {currentStep === 'delivery' && <DeliveryShipping />}
-                            {currentStep === 'payment' && <SelectPayment/>}
+                            {currentStep === 'payment' && <SelectPayment />}
                         </AuthLayout>
                     </div>
                 )}
