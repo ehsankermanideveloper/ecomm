@@ -45,9 +45,15 @@ const OrderReceipt: FC<OrderReceiptProps> = ({}) => {
                             dir={dir}
                             className="relative h-full overflow-y-auto px-4 print:mx-auto print:block print:h-auto print:max-w-xl print:overflow-auto print:p-6"
                         >
-                            <h2 className="hidden py-2 text-center print:block">
-                                {t('websiteName')}
-                            </h2>
+                            <div className="hidden text-clip py-2 text-center print:block">
+                                <h2 className="text-xl">{t('websiteName')}</h2>
+                                <a
+                                    href="https://4sough.com"
+                                    className="text-primary-600 underline"
+                                >
+                                    https://4sough.com
+                                </a>
+                            </div>
                             <OrderSummaryView orderCode={code as string} />
 
                             <div className="sticky bottom-0 left-0 right-0 z-10 mt-4 flex w-full items-center justify-start gap-2 bg-white px-5 pt-3 print:hidden">

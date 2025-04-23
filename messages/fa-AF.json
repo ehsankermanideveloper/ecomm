@@ -540,5 +540,6 @@
     "contact-placeholder-message": "پیام شما...",
     "discount-no": "ندارد",
     "print-receipt": "چاپ رسید",
-    "get-order-receipt": "دریافت رسید سفارش"
+    "get-order-receipt": "دریافت رسید سفارش",
+    "order-items": "اقلام سفارش"
 }

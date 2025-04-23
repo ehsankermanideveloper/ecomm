@@ -542,5 +542,6 @@
     "contact-placeholder-message": "Your message...",
     "discount-no": "-",
     "print-receipt": "Print receipt",
-    "get-order-receipt": "Get Order Receipt"
+    "get-order-receipt": "Get Order Receipt",
+    "order-items": "Order Items"
 }
