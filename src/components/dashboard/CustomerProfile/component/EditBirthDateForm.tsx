@@ -1,6 +1,5 @@
 'use client'
 
-import { DateType } from '@/_types/date'
 import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import moment from 'moment-jalaali'
@@ -62,13 +61,15 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                     {t('edit-description')}
                 </p>
             </div>
+
             <div className="m-auto flex flex-row items-center justify-center">
                 <Calendar
                     locale={'fa'}
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     maximumDate={{
-                        year: Number(moment(new Date()).format('jYYYY')) - 13,
+                        // year: Number(moment(new Date()).format('jYYYY')) - 13,
+                        year: Number(moment(new Date()).format('jYYYY')),
                         month: Number(moment(new Date()).format('jMM')),
                         day: Number(moment(new Date()).format('jDD')),
                     }}
