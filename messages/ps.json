@@ -542,5 +542,7 @@
     "discount-no": "نشته",
     "print-receipt": "رسید چاپ کړئ",
     "get-order-receipt": "د فرمایش رسید ترلاسه کړئ",
-    "order-items": "د فرمایش توکي"
+    "order-items": "د فرمایش توکي",
+    "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي.  نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
+    "Credit-Card-Payment-Confirmation": "د کریډیټ کارت د پیسو تایید"
 }

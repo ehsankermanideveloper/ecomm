@@ -1,31 +1,63 @@
 'use client'
+import Stripe from '@/components/checkout/placeOrder/stripe/stripe'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import { useCheckStripe } from '@/queries/cart/checkAvalableStripe'
 import { useCartActions } from '@/queries/cart/useCart'
-import { AvailablePaymentMethod } from '@/redux/cart/cartSlice'
-import { useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
+import Image from 'next/image'
 
-interface SelectPaymentProps {
-    availablePaymentMethods?: AvailablePaymentMethod[]
-    selectedPaymentMethodId?: string
-}
+interface SelectPaymentProps {}
 
-const SelectPayment: FC<SelectPaymentProps> = ({
-    availablePaymentMethods = [],
-    selectedPaymentMethodId,
-}) => {
+const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const dir = useDir()
-
+    const { cart, secretKeyByCartId } = useCartActions()
+    const [clientSecret, setClientSecret] = useState<string | null>(null)
+    const availablePaymentMethods = cart?.availablePaymentMethods
+    const selectedPaymentMethodId = cart?.paymentMethodId
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
-    const { data: status, isPending } = useCheckStripe()
+    const { data: status } = useCheckStripe()
+
+    const selectedStripeById = (id: string): boolean => {
+        if (
+            selectedPaymentMethodId === id &&
+            selectedPaymentMethodId ===
+                availablePaymentMethods?.filter(
+                    (item) => item?.handlerName === 'STRIPE'
+                )?.[0]?.id
+        )
+            return true
+        return false
+    }
+    const selectedStripe = (): boolean => {
+        if (
+            selectedPaymentMethodId ===
+            availablePaymentMethods?.filter(
+                (item) => item.handlerName === 'STRIPE'
+            )?.[0].id
+        )
+            return true
+        return false
+    }
+
+    useEffect(() => {
+        if (selectedStripe()) secretKeyByCartId.mutate()
+    }, [selectedPaymentMethodId])
+
+
+    useEffect(() => {
+        if (secretKeyByCartId.data?.result?.client_secret)
+            setClientSecret(secretKeyByCartId.data?.result.client_secret)
+    }, [secretKeyByCartId])
+
+  
 
     return (
         <RadioGroup
-            value={selectedPaymentMethodId}
+            value={selectedPaymentMethodId ?? undefined}
             className="flex flex-col justify-start gap-3"
             onValueChange={async (e) => {
                 setLoading(true)
@@ -60,15 +92,34 @@ const SelectPayment: FC<SelectPaymentProps> = ({
                             className="mt-4"
                         />
 
-                        <div className="flex flex-1 cursor-pointer flex-row justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
-                            <div className="flex flex-col justify-start gap-1 text-grayscale-950">
-                                <p className="flex flex-row justify-start gap-2 text-sm font-semibold">
-                                    {payment?.name}
-                                </p>
-                                <span className="text-xs font-medium text-grayscale-700">
-                                    {payment?.description}
-                                </span>
+                        <div className="flex w-full flex-col justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
+                            <div className="flex flex-row justify-start gap-3">
+                                {payment?.iconLink && (
+                                    <Image
+                                        className="h-6 w-6"
+                                        src={payment?.iconLink}
+                                        width={20}
+                                        height={20}
+                                        alt={payment?.name}
+                                    />
+                                )}
+                                <div className="flex cursor-pointer flex-col justify-start gap-1 text-grayscale-950">
+                                    <p className="flex flex-row items-center justify-start gap-4 text-sm font-semibold">
+                                        {payment?.name}
+                                    </p>
+                                    <span className="text-xs font-medium text-grayscale-700">
+                                        {payment?.description}
+                                    </span>
+                                </div>
                             </div>
+
+                            {selectedStripeById(payment?.id) &&
+                                clientSecret && 
+                                    <Stripe
+                                        showOrderSummery={false}
+                                        clientSecret={clientSecret}
+                                    />
+                                }
                         </div>
                     </label>
                 )
