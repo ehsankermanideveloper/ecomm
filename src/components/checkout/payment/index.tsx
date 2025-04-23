@@ -95,10 +95,7 @@ const PaymentPage: FC<PaymentPageProps> = ({ className }) => {
                 </div>
                 <SelectedShippingMethod />
                 <PageTitle title={t('payment-method')} />
-                <SelectPayment
-                    availablePaymentMethods={cart?.availablePaymentMethods}
-                    selectedPaymentMethodId={cart?.paymentMethodId ?? undefined}
-                />
+                <SelectPayment />
                 {/* <AddGiftCard />
                 <AddDiscount /> */}
             </div>

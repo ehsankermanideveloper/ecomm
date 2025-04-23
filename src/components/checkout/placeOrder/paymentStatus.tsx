@@ -1,14 +1,14 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
 import { SkeletonCard } from '@/components/loading/skeleton'
+import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import { usePaymentStatus } from '@/queries/order/orderStatus'
+import useOrderDetails from '@/queries/order/useOrderDetails'
 import { ArrowLeft, Danger, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import { useParams, useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import useOrderDetails from '@/queries/order/useOrderDetails'
-import { CreateTicket } from '@/components/ticketing'
-import { useRouter } from 'next/navigation'
 
 export default function PaymentStatus({
     orderCode,
@@ -18,11 +18,11 @@ export default function PaymentStatus({
 }) {
     const t = useTranslations()
     const router = useRouter()
+    const { locale } = useParams()
 
-    const { isLoading } = usePaymentStatus(orderCode as string)
-    const { result } = useOrderDetails(orderCode as string)
+    const { loading, result } = useOrderDetails(orderCode as string)
 
-    if (isLoading) return <SkeletonCard className="mx-auto" />
+    if (loading) return <SkeletonCard className="mx-auto" />
 
     const Buttons = () => (
         <>
@@ -54,9 +54,54 @@ export default function PaymentStatus({
             />
         </>
     )
-    return (
-        <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
-            <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
+
+    const ResultContent = ({ handlerName }: { handlerName?: string }) => {
+        if (handlerName === 'STRIPE')
+            return (
+                <>
+                    <div className="flex flex-col gap-4 font-medium text-grayscale-700">
+                        <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
+                            {t('purchase-thank')}
+                        </p>
+                        <p>
+                            {t('confirmed-thank', {
+                                name: result?.cart?.address?.name,
+                            })}
+                        </p>
+                        <p>
+                            {result?.paymentStatus === 'PAID' ? (
+                                <strong className="text-grayscale-950">
+                                    💳 {t('Credit-Card-Payment-Confirmation')}
+                                </strong>
+                            ) : (
+                                ` ❌ ${t('payment-error')}`
+                            )}
+                            <br />
+                            {t(
+                                'your-payment-has-been-successfully-processed-using-credit-card',
+                                { cart: '4242' }
+                            )}
+                        </p>
+
+                        <ul className="list-inside px-4">
+                            <li>{t('cash-delivery-note-4')}</li>
+                        </ul>
+
+                        <div className="hidden items-center gap-6 lg:flex">
+                            {result?.paymentStatus === 'PAID' ? (
+                                <Buttons />
+                            ) : (
+                                <CreateStripePaymentLink
+                                    className="mx-auto w-full max-w-[400px]"
+                                    orderCode={orderCode}
+                                />
+                            )}
+                        </div>
+                    </div>
+                </>
+            )
+        if (handlerName === 'ON_DELIVERY')
+            return (
                 <div className="flex flex-col gap-4 font-medium text-grayscale-700">
                     <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
                         {t('purchase-thank')}
@@ -110,6 +155,15 @@ export default function PaymentStatus({
                         <Buttons />
                     </div>
                 </div>
+            )
+        return null
+    }
+    return (
+        <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
+            <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
+                <ResultContent
+                    handlerName={result?.paymentMethod?.handlerName}
+                />
                 <OrderSummaryView orderCode={orderCode as string} />
                 <div className="flex items-center justify-center gap-6 lg:hidden">
                     <Buttons />

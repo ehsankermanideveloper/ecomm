@@ -3,27 +3,26 @@
 import ContainerPrimary from '@/components/containers/primary'
 import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import StepHorizontal from '@/components/step/StepHorizontal'
+
 import StepVertical from '@/components/step/StepVertical'
+import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
-import { useRouter } from '@/navigation'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
+
+import { useAddresses } from '@/queries/addresses/addresses'
 import {
     placeOrderAPI,
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { type CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
-import dynamic from 'next/dynamic'
-import { useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useParams, useRouter } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
-import AuthLayout from '@/layout/AuthLayout'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -34,47 +33,36 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
     payment: { next: null, index: 3 },
 }
 
-const filterValidParams = (params: Record<string, any>) => {
-    const filtered: Record<string, string> = {}
-    Object.entries(params).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-            filtered[key] = value
-        }
-    })
-    return filtered
-}
-
 export default function Cart() {
+    // const stripe = useStripe()
+    const { locale, step } = useParams()
     const router = useRouter()
-    const searchParams = useSearchParams()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart } = useCartActions()
+    const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
+    const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+
+    const handleScrollToStep = (index: number) => {
+        const ref = stepRefs.current[index]
+        if (ref) {
+            ref.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+            })
+        }
+    }
 
     const { addresses } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
-    const step = (searchParams.get('step') as StepKey) || 'cart'
-
-    useEffect(() => {
-        if (step !== currentStep) setCurrentStep(step)
-    }, [step])
-
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
-    const navigateToStep = useCallback(
-        (step: StepKey, additionalParams = {}) => {
-            const query = filterValidParams({
-                step,
-                ...additionalParams,
-            })
-            router.push({ pathname: '/cart', query }, { scroll: false })
-            setPassedSteps((prev) => new Set(prev).add(currentStep))
-        },
-        [currentStep]
-    )
+    const navigateToStep = (step: StepKey) => {
+        router.push(`/${locale}/cart/${step}`, { scroll: false })
+        setPassedSteps((prev) => new Set(prev).add(currentStep))
+    }
 
     useEffect(() => {
         if (currentStep) {
@@ -95,11 +83,13 @@ export default function Cart() {
         setIsLoading(true)
         try {
             const placeOrderData = await placeOrderAPI()
+
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
-                [TypeOfPlaceOrder.STRIPE]: `/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.ON_DELIVERY]: `/checkout/paymentStatus/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.BANK_TRANSFER]: `/checkout/paymentPending/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData.orderCode}`,
             }
+            refetch()
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
                 setIsLoading(false)
@@ -109,8 +99,23 @@ export default function Cart() {
         }
     }, [router])
 
+    const selectedStripe = (): boolean => {
+        if (
+            cart?.paymentMethodId ===
+            cart?.availablePaymentMethods?.filter(
+                (item) => item.handlerName === 'STRIPE'
+            )?.[0].id
+        )
+            return true
+        return false
+    }
+
     const handleCheckout = useCallback(async () => {
         try {
+            if (currentStep === 'payment' && selectedStripe()) {
+                document.getElementById('stripeSubmitButton')?.click()
+                return
+            }
             if (currentStep === 'payment' && cart?.paymentMethodId) {
                 await handleSubmit()
             } else {
@@ -121,13 +126,6 @@ export default function Cart() {
             console.error('Error in checkout:', error)
         }
     }, [currentStep, cart?.paymentMethodId])
-
-    const PaymentStep = () => (
-        <SelectPayment
-            availablePaymentMethods={cart?.availablePaymentMethods}
-            selectedPaymentMethodId={cart?.paymentMethodId!}
-        />
-    )
 
     const stepComponents = [
         {
@@ -171,12 +169,24 @@ export default function Cart() {
             subtitle: t('payment-select'),
             component: (
                 <AuthLayout>
-                    <PaymentStep />
+                    <SelectPayment />
                 </AuthLayout>
             ),
             stepKey: 'payment' as StepKey,
         },
     ]
+
+    useEffect(() => {
+        if (step !== currentStep) {
+            stepComponents?.map((step, index) => {
+                if (step.stepKey === currentStep) {
+                    handleScrollToStep(index)
+                }
+            })
+            if (!step) setCurrentStep('cart')
+            else setCurrentStep(step as StepKey)
+        }
+    }, [step])
 
     if (!cart?.cartItems?.length)
         return (
@@ -191,19 +201,25 @@ export default function Cart() {
     return (
         <>
             <HeaderMobile />
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:items-start lg:pt-16">
+            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
                 <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
                     {stepComponents?.map(
-                        ({ title, subtitle, component, count, stepKey }) =>
+                        (
+                            { title, subtitle, component, count, stepKey },
+                            index
+                        ) =>
                             isDesktop ? (
                                 <StepVertical
+                                    ref={(el: HTMLDivElement) => {
+                                        stepRefs.current[index] = el
+                                    }}
                                     key={`vertical-${stepKey}`}
-                                    title={
+                                    titleStep={
                                         <>
                                             {title}
                                             {stepKey === currentStep &&
                                                 count !== undefined && (
-                                                    <span className="font-normal">
+                                                    <span className="font-normal underline">
                                                         ({count} {t('items')})
                                                     </span>
                                                 )}
@@ -212,9 +228,9 @@ export default function Cart() {
                                     subtitle={subtitle}
                                     active={currentStep === stepKey}
                                     finish={passedSteps.has(stepKey)}
-                                    onChangeActive={() =>
+                                    onChangeActive={() => {
                                         navigateToStep(stepKey)
-                                    }
+                                    }}
                                     component={component}
                                     disable={passedSteps.has(stepKey)}
                                     className="last:border-none"
@@ -243,7 +259,7 @@ export default function Cart() {
                         <AuthLayout>
                             {currentStep === 'address' && <AddressStep />}
                             {currentStep === 'delivery' && <DeliveryShipping />}
-                            {currentStep === 'payment' && <PaymentStep />}
+                            {currentStep === 'payment' && <SelectPayment />}
                         </AuthLayout>
                     </div>
                 )}
@@ -256,6 +272,7 @@ export default function Cart() {
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
                         (currentStep === 'payment' && !cart?.paymentMethodId)
                     }
+                    submit={currentStep === 'payment' && selectedStripe()}
                     onClickHandle={handleCheckout}
                     summary={cart?.summary}
                     isLoading={isLoading}
