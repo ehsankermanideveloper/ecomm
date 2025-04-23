@@ -37,7 +37,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
             selectedPaymentMethodId ===
             availablePaymentMethods?.filter(
                 (item) => item.handlerName === 'STRIPE'
-            )?.[0].id
+            )?.[0]?.id
         )
             return true
         return false
