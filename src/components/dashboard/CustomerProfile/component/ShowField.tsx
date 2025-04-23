@@ -67,7 +67,7 @@ const ShowField: FC<ShowFieldProps> = ({
                             <Button
                                 type="button"
                                 variant="ghost"
-                                className="ms-3 p-0 text-grayscale-800"
+                                className="ms-3 p-0 text-grayscale-800 hover:bg-transparent"
                             >
                                 {value ? (
                                     <Edit2 size="1.5rem" />
