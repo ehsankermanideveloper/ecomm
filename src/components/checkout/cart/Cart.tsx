@@ -5,9 +5,8 @@ import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import StepHorizontal from '@/components/step/StepHorizontal'
 
 import StepVertical from '@/components/step/StepVertical'
+import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
-import { useRouter } from '@/navigation'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 
 import { useAddresses } from '@/queries/addresses/addresses'
 import {
@@ -15,11 +14,7 @@ import {
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { type CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
-import dynamic from 'next/dynamic'
-import { useSearchParams } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
@@ -28,7 +23,6 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
-import AuthLayout from '@/layout/AuthLayout'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -45,7 +39,7 @@ export default function Cart() {
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart } = useCartActions()
+    const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -89,11 +83,13 @@ export default function Cart() {
         setIsLoading(true)
         try {
             const placeOrderData = await placeOrderAPI()
+
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
                 [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData.orderCode}`,
                 [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData.orderCode}`,
             }
+            refetch()
             if (placeOrderData?.type) {
                 router.push(orderRoutes[placeOrderData.type] as any)
                 setIsLoading(false)
