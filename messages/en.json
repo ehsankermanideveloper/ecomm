@@ -541,5 +541,6 @@
     "contact-placeholder-name": "Ahmad Yar",
     "contact-placeholder-message": "Your message...",
     "discount-no": "-",
-    "print-receipt": "Print receipt"
+    "print-receipt": "Print receipt",
+    "get-order-receipt": "Get Order Receipt"
 }

@@ -96,7 +96,7 @@ export default function Modal2({
             <DialogContent
                 dir={dir}
                 className={cn(
-                    'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    'flex max-h-[70vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
                     className
                 )}
             >
