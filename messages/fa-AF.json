@@ -538,5 +538,6 @@
     "payment-error": "خطای پرداخت:",
     "contact-placeholder-name": "احمد یار",
     "contact-placeholder-message": "پیام شما...",
-    "discount-no": "ندارد"
+    "discount-no": "ندارد",
+    "print-receipt": "چاپ رسید"
 }

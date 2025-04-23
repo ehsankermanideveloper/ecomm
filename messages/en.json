@@ -540,5 +540,6 @@
     "payment-error": "Payment Error:",
     "contact-placeholder-name": "Ahmad Yar",
     "contact-placeholder-message": "Your message...",
-    "discount-no": "-"
+    "discount-no": "-",
+    "print-receipt": "Print receipt"
 }
