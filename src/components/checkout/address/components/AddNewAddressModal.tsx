@@ -48,12 +48,14 @@ type AddNewAddressModalProps = {
     onClose?: () => void
     address?: AddressType
     className?: string
+    addToCart?: boolean
 }
 
 const AddNewAddressModal = ({
     onClose,
     address,
     className,
+    addToCart,
 }: AddNewAddressModalProps) => {
     const t = useTranslations()
     const { userData } = useUserData()
@@ -97,6 +99,7 @@ const AddNewAddressModal = ({
         getCities,
         updateAddress,
         refetch: refetchAddress,
+        newAddress,
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
 
@@ -172,11 +175,25 @@ const AddNewAddressModal = ({
                 }
             )
         } else {
-            partialAddInfo({ addressId, address: dataInsert }).then((res) => {
-                res?.success
-                    ? handleSuccess()
-                    : handleError(res.snackbar?.message)
-            })
+            addToCart
+                ? partialAddInfo({ addressId, address: dataInsert }).then(
+                      (res) => {
+                          res?.success
+                              ? handleSuccess()
+                              : handleError(res.snackbar?.message)
+                      }
+                  )
+                : newAddress.mutateAsync(
+                      { ...dataInsert, type: 'user' },
+                      {
+                          onSuccess: (res) => {
+                              res?.success
+                                  ? handleSuccess()
+                                  : handleError(res.snackbar?.message)
+                          },
+                          onError: () => handleError(),
+                      }
+                  )
         }
     }
 

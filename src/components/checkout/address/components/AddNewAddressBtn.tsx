@@ -2,14 +2,16 @@
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { LocationAdd } from 'iconsax-react'
+import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
+import useResponsive from '@/lib/useResponsive'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
+    isResponsive?: boolean
     className?: string
     triggerComponent?: ReactNode
     onClose?: () => void
@@ -19,8 +21,11 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     className,
     triggerComponent,
     onClose,
+    isResponsive,
+    addToCart,
 }) => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const [isOpen, setIsOpen] = useState(false)
 
     const HeaderComponent = () => (
@@ -39,23 +44,39 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
         </div>
     )
 
+    const ButtonDesktop = () => (
+        <Button
+            className={cn(
+                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 p-3 text-[#2B59C3]',
+                className
+            )}
+            onClick={() => setIsOpen(true)}
+        >
+            <LocationAdd size="1.25rem" />
+            {t('New-Address')}
+        </Button>
+    )
+    const Trigger = () =>
+        isResponsive ? (
+            isDesktop ? (
+                <ButtonDesktop />
+            ) : (
+                <Button
+                    variant="default"
+                    className="fixed bottom-24 end-7 z-50 h-14 w-14 rounded-full p-0 lg:hidden"
+                    onClick={() => setIsOpen(true)}
+                >
+                    <Add size={50} />
+                </Button>
+            )
+        ) : (
+            <ButtonDesktop />
+        )
+
     return (
         <Modal2
             open={isOpen}
-            trigger={
-                triggerComponent ?? (
-                    <Button
-                        className={cn(
-                            'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 p-3 text-[#2B59C3]',
-                            className
-                        )}
-                        onClick={() => setIsOpen(true)}
-                    >
-                        <LocationAdd size="1.25rem" />
-                        {t('New-Address')}
-                    </Button>
-                )
-            }
+            trigger={triggerComponent ?? <Trigger />}
             modalName=""
             onClose={onClose}
             component={
@@ -65,10 +86,11 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     <AddNewAddressModal
                         onClose={() => setIsOpen(false)}
                         className="px-4"
+                        addToCart={addToCart}
                     />
                 </div>
             }
-            className="h-[92vh] max-w-[40rem] px-0"
+            className="max-h-[92vh] max-w-[40rem] px-0"
         />
     )
 }
