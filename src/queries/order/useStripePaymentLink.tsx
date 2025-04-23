@@ -23,7 +23,7 @@ export const useStripePaymentLink = () => {
         mutationFn: getStripeSecretKeyApI,
         mutationKey: ['stripePaymentLink'],
         onSuccess: (data) => {
-            console.log('Stripe Payment Link Created Successfully:', data)
+            // console.log('Stripe Payment Link Created Successfully:', data)
         },
         onError: (error) => {
             console.error('Error creating Stripe Payment Link:', error)

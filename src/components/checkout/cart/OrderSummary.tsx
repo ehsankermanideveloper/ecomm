@@ -73,43 +73,18 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 
     const ActionButton = ({ className }: { className?: string }) => (
         <Button
-            type="submit"
+            loading={isLoading}
+            type={submit ? 'submit' : 'button'}
             name="checkout"
             disabled={disabledButton || isLoading}
             className={cn(commonButtonClasses, className)}
             onClick={onClickHandle}
         >
-            {isLoading ? (
-                <span className="flex items-center justify-center gap-1.5">
-                    <svg
-                        className="ms-2 h-5 w-5 animate-spin text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                    >
-                        <circle
-                            className="opacity-25"
-                            cx="12"
-                            cy="12"
-                            r="10"
-                            stroke="currentColor"
-                            strokeWidth="4"
-                        />
-                        <path
-                            className="opacity-75"
-                            fill="currentColor"
-                            d="M4 12a8 8 0 018-8v8h-8z"
-                        />
-                    </svg>
-                    {t('loading')}
-                </span>
-            ) : (
-                translateCheckout.rich('continue-checkout', {
-                    span: (chunks) => (
-                        <span className="mx-1 hidden lg:inline">{chunks}</span>
-                    ),
-                })
-            )}
+            {translateCheckout.rich('continue-checkout', {
+                span: (chunks) => (
+                    <span className="mx-1 hidden lg:inline">{chunks}</span>
+                ),
+            })}
         </Button>
     )
 

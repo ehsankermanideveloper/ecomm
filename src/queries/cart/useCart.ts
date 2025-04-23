@@ -262,7 +262,7 @@ export type GetResponsePlaceOrderDataType = {
     success: boolean
     snackbar: {
         type: string
-        message: {}
+        message: string
     }
     type: TypeOfPlaceOrder.STRIPE
     orderId: string
@@ -278,6 +278,10 @@ export type GetResponsePlaceOrderDataType = {
     }
 }
 type PlaceOrderResponseOffline = {
+    snackbar: {
+        type: string
+        message: string
+    }
     success: boolean
     orderId: string
     data: {
@@ -301,6 +305,21 @@ export const placeOrderAPI = async (): Promise<
             await newCartId()
         }
         return data
+    })
+    return response.json()
+}
+
+type GetSecretKeyByCartIdAPIResult = {
+    client_secret: string
+}
+
+export const getSecretKeyByCartIdAPI = async (): Promise<
+    Response<GetSecretKeyByCartIdAPIResult>
+> => {
+    const cartId = await getCartId()
+    const response = await fetchWithAuth(`/carts/${cartId}/payment`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
     })
     return response.json()
 }
@@ -409,14 +428,29 @@ export const useCartActions = () => {
             console.log(error.message)
         },
     })
-    const { mutate: placeOrder, data: placeOrderData } = useMutation({
+    const secretKeyByCartId = useMutation({
+        mutationFn: async () => await getSecretKeyByCartIdAPI(),
+        onMutate: () => {
+            setLoading(true)
+        },
+        onSuccess: async () => {
+            // await newCartId()
+            setLoading(false)
+        },
+        onError: (error: any) => {
+            setLoading(false)
+            console.log(error.message)
+        },
+    })
+
+    const placeOrder= useMutation({
         mutationFn: async () => await placeOrderAPI(),
         onMutate: () => {
             setLoading(true)
         },
         onSuccess: async () => {
             // await newCartId()
-            await getData()
+            // await getData()
             setLoading(false)
         },
         onError: (error: any) => {
@@ -444,10 +478,10 @@ export const useCartActions = () => {
         deliveryDates,
         getDeliveryDates,
         placeOrder,
-        placeOrderData,
         refetch,
         addDiscountCart,
         deleteDiscountCart,
         partialAddInfoPending,
+        secretKeyByCartId,
     }
 }

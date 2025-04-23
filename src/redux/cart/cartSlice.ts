@@ -84,6 +84,8 @@ export type AvailablePaymentMethod = {
     name: string
     description: string
     active: boolean
+    iconLink: string
+    handlerName: string
 }
 
 export interface CartData {
