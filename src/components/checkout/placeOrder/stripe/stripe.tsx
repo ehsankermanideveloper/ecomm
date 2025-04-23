@@ -5,7 +5,7 @@ import { useEffect, type FC } from 'react'
 import CheckoutForm from './CacheoutForm'
 
 interface StripeProps {
-    clientSecret: string
+    clientSecret?: string
     showOrderSummery?: boolean
 }
 
@@ -19,10 +19,13 @@ const Stripe: FC<StripeProps> = ({ clientSecret, showOrderSummery = true }) => {
     const options = {
         clientSecret,
     }
-    return (
-        <Elements stripe={stripePromise} options={options}>
-            <CheckoutForm showOrderSummery={showOrderSummery} />
-        </Elements>
-    )
+
+    if (clientSecret)
+        return (
+            <Elements stripe={stripePromise} options={options}>
+                <CheckoutForm showOrderSummery={showOrderSummery} />
+            </Elements>
+        )
+    return null
 }
 export default Stripe

@@ -18,6 +18,13 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
+                hostname: 'lian.storage.c2.liara.space',
+                port: '',
+                pathname: '/**',
+
+            },
+            {
+                protocol: 'https',
                 hostname: 'api-dev.bsla.shop',
                 port: '',
                 pathname: '/**',

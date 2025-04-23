@@ -6,30 +6,54 @@ import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import { useCheckStripe } from '@/queries/cart/checkAvalableStripe'
 import { useCartActions } from '@/queries/cart/useCart'
-import { type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
+import Image from 'next/image'
 
 interface SelectPaymentProps {}
 
 const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const dir = useDir()
-    const { cart } = useCartActions()
+    const { cart, secretKeyByCartId } = useCartActions()
+    const [clientSecret, setClientSecret] = useState<string | null>(null)
     const availablePaymentMethods = cart?.availablePaymentMethods
     const selectedPaymentMethodId = cart?.paymentMethodId
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
     const { data: status } = useCheckStripe()
 
-    const selectedStripe = (id: string): boolean => {
+    const selectedStripeById = (id: string): boolean => {
         if (
-            selectedPaymentMethodId == id &&
+            selectedPaymentMethodId === id &&
             selectedPaymentMethodId ===
                 availablePaymentMethods?.filter(
-                    (item) => item.id === '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d'
-                )?.[0].id
+                    (item) => item?.handlerName === 'STRIPE'
+                )?.[0]?.id
         )
             return true
         return false
     }
+    const selectedStripe = (): boolean => {
+        if (
+            selectedPaymentMethodId ===
+            availablePaymentMethods?.filter(
+                (item) => item.handlerName === 'STRIPE'
+            )?.[0].id
+        )
+            return true
+        return false
+    }
+
+    useEffect(() => {
+        if (selectedStripe()) secretKeyByCartId.mutate()
+    }, [selectedPaymentMethodId])
+
+
+    useEffect(() => {
+        if (secretKeyByCartId.data?.result?.client_secret)
+            setClientSecret(secretKeyByCartId.data?.result.client_secret)
+    }, [secretKeyByCartId])
+
+  
 
     return (
         <RadioGroup
@@ -68,21 +92,34 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                             className="mt-4"
                         />
 
-                        <div className="flex  flex-col w-full justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
-                            <div className="flex flex-col cursor-pointer justify-start gap-1 text-grayscale-950">
-                                <p className="flex flex-row justify-start gap-2 text-sm font-semibold">
-                                    {payment?.name}
-                                </p>
-                                <span className="text-xs font-medium text-grayscale-700">
-                                    {payment?.description}
-                                </span>
+                        <div className="flex w-full flex-col justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
+                            <div className="flex flex-row justify-start gap-3">
+                                {payment?.iconLink && (
+                                    <Image
+                                        className="h-6 w-6"
+                                        src={payment?.iconLink}
+                                        width={20}
+                                        height={20}
+                                        alt={payment?.name}
+                                    />
+                                )}
+                                <div className="flex cursor-pointer flex-col justify-start gap-1 text-grayscale-950">
+                                    <p className="flex flex-row items-center justify-start gap-4 text-sm font-semibold">
+                                        {payment?.name}
+                                    </p>
+                                    <span className="text-xs font-medium text-grayscale-700">
+                                        {payment?.description}
+                                    </span>
+                                </div>
                             </div>
-                            {selectedStripe(payment?.id) && (
-                                <Stripe
-                                    showOrderSummery={false}
-                                    clientSecret="pi_3RFqyPQh5iUjmtyV0i0mLxpF_secret_cpOgSpn5nHcOSlvBQdKRgjn2f"
-                                />
-                            )}
+
+                            {selectedStripeById(payment?.id) &&
+                                clientSecret && 
+                                    <Stripe
+                                        showOrderSummery={false}
+                                        clientSecret={clientSecret}
+                                    />
+                                }
                         </div>
                     </label>
                 )
