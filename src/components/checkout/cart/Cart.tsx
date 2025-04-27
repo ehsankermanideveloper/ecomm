@@ -34,7 +34,6 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
 }
 
 export default function Cart() {
-    // const stripe = useStripe()
     const { locale, step } = useParams()
     const router = useRouter()
     const { isDesktop } = useResponsive()
