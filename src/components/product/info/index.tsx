@@ -76,19 +76,8 @@ export default async function InformationProduct({
                         refType={TicketTypeEnum.PRODUCT}
                     />
 
-                    <Modal2
-                        className="h-auto max-w-sm"
-                        component={ModalShareLinkSocial}
-                        modalName={t('share')}
-                        trigger={
-                            <button
-                                className="absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12"
-                                title="Share This Product"
-                            >
-                                <Share className="aspect-square w-5 text-black lg:w-6" />
-                            </button>
-                        }
-                    />
+                    <ModalShareLinkSocial />
+
                     {/* <Suspense>
                         <ReviewCount />
                     </Suspense> */}

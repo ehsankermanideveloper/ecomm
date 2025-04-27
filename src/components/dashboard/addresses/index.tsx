@@ -1,15 +1,11 @@
 'use client'
-import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
+import AddNewAddressBtn from '@/components/checkout/address/components/AddNewAddressBtn'
 import LayoutMobile from '@/components/mobileLayout'
-import CustomModal from '@/components/modals/CustomModal'
-import { Button } from '@/components/ui/button'
-import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
-import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import ShowAddress from './ShowAddress'
 import Image from 'next/image'
+import ShowAddress from './ShowAddress'
 
 type Props = {
     className?: string
@@ -17,7 +13,6 @@ type Props = {
 export default function Addresses({ className }: Props) {
     const t = useTranslations()
     const { addresses: addressList, refetch } = useAddresses()
-    const { isDesktop } = useResponsive()
     const addresses = addressList?.result
 
     return (
@@ -40,37 +35,7 @@ export default function Addresses({ className }: Props) {
                         </button>
                     </li>
                     <li className="w-fit">
-                        <CustomModal
-                            trigger={
-                                isDesktop ? (
-                                    <Button
-                                        variant="outline"
-                                        className="rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
-                                    >
-                                        <span className="hidden flex-row justify-start gap-1 lg:flex">
-                                            <LocationAdd size="1.25rem" />
-                                            {t('address-add-new')}
-                                        </span>
-                                    </Button>
-                                ) : (
-                                    <Button
-                                        variant="default"
-                                        className="fixed bottom-24 end-7 z-50 h-14 w-14 rounded-full p-0 lg:hidden"
-                                    >
-                                        <Add size={50} />
-                                    </Button>
-                                )
-                            }
-                            modalName={''}
-                            component={(props) => (
-                                <NewAddress
-                                    handleClose={() => {
-                                        props.handleClose()
-                                    }}
-                                />
-                            )}
-                            className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
-                        />
+                        <AddNewAddressBtn isResponsive />
                     </li>
                 </ul>
 
@@ -85,26 +50,8 @@ export default function Addresses({ className }: Props) {
                         <p className="mt-10 text-2xl font-medium">
                             {t('address-not-register')}
                         </p>
-                        <CustomModal
-                            trigger={
-                                <Button
-                                    variant="outline"
-                                    className="mt-4 rounded-lg bg-primary-50 p-3 text-[#2B59C3]"
-                                >
-                                    <LocationAdd size="1.25rem" />
-                                    {t('address-add-new')}
-                                </Button>
-                            }
-                            modalName={''}
-                            component={(props) => (
-                                <NewAddress
-                                    handleClose={() => {
-                                        props.handleClose()
-                                    }}
-                                />
-                            )}
-                            className="top-0 max-w-[40rem] lg:top-[50%] lg:h-[85vh]"
-                        />
+
+                        {/* <AddNewAddressBtn /> */}
                     </div>
                 ) : (
                     <div className="flex flex-col divide-y-2">

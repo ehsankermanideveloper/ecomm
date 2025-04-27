@@ -5,13 +5,13 @@ import { useRouter } from '@/navigation'
 
 import showUserName from '@/lib/showUserName'
 import useUserData from '@/queries/user/useUserData'
-import { getUser, logout } from '@/redux/auth/authSlice'
+import { logout } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams as nextUseParams } from 'next/navigation'
-import { use, useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import { AuthModal } from '../auth/AuthModal'
 import PopoverCustom from '../popover'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
@@ -26,13 +26,12 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const router = useRouter()
     const { hideModal, setModal } = useShowModal()
 
-    const { userData, user, status } = useUserData()
+    const { userData, user,status } = useUserData()
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
 
     // useEffect(() => {
-    //     if(status!=='loading')
     //     dispatch(getUser())
     // }, [])
 
@@ -46,14 +45,9 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             router.push('/')
         })
     }
-    if (status === 'loading')
-        return (
-            <Button
-                loading
-                variant={'ghost'}
-                className="min-w-36 hover:bg-transparent"
-            ></Button>
-        )
+if(status === 'loading') return <Button loading variant={'ghost'} className='hover:bg-transparent min-w-36 '>
+
+</Button>
     return userData ? (
         <PopoverCustom>
             <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
