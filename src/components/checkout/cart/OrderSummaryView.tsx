@@ -17,9 +17,9 @@ export default function OrderSummaryView({ orderCode }: Props) {
     return (
         result && (
             <div>
-                <div className="h-8 rounded-2xl bg-grayscale-200 shadow-md" />
+                <div className="h-8 rounded-2xl bg-grayscale-200 shadow-md print:hidden" />
                 <div className="-mt-4 px-3">
-                    <div className="flex flex-col rounded-b-xl bg-grayscale-50 px-6">
+                    <div className="flex flex-col rounded-b-xl bg-grayscale-50 px-6 print:bg-transparent">
                         <div className="flex flex-col gap-6 border-b border-gray-200 py-6 last:border-none">
                             <p className="text-xl font-bold text-grayscale-950">
                                 {t('order-summary')}
@@ -60,6 +60,9 @@ export default function OrderSummaryView({ orderCode }: Props) {
                             </div>
                         </div>
                         <div className="flex flex-col gap-3 border-b border-gray-200 py-6 last:border-none">
+                            <p className="mb-3 hidden font-bold text-grayscale-950 underline underline-offset-4 print:block">
+                                {t('order-items')}
+                            </p>
                             {result?.items?.map((item) => (
                                 <section key={item.id} className="flex gap-3">
                                     <Image
@@ -73,7 +76,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
                                     <div className="flex w-full flex-col items-start gap-2">
-                                        <p className="max-w-48 truncate text-sm font-semibold text-grayscale-950">
+                                        <p className="max-w-64 truncate text-sm font-semibold text-grayscale-950 print:max-w-none">
                                             {item?.productInstance?.title}
                                         </p>
                                         <p className="text-xs font-medium text-grayscale-950">

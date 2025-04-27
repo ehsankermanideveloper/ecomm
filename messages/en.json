@@ -541,6 +541,9 @@
     "contact-placeholder-name": "Ahmad Yar",
     "contact-placeholder-message": "Your message...",
     "discount-no": "-",
+    "print-receipt": "Print receipt",
+    "get-order-receipt": "Get Order Receipt",
+    "order-items": "Order Items",
     "your-payment-has-been-successfully-processed-using-credit-card": "Your payment has been successfully processed using credit card ending {cart} .  No further action is needed — we’re preparing your order!",
     "Credit-Card-Payment-Confirmation":"Credit Card Payment Confirmation"
 }

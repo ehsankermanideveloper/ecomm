@@ -539,6 +539,9 @@
     "contact-placeholder-name": "احمد یار",
     "contact-placeholder-message": "پیام شما...",
     "discount-no": "ندارد",
+    "print-receipt": "چاپ رسید",
+    "get-order-receipt": "دریافت رسید سفارش",
+    "order-items": "اقلام سفارش",
     "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود.  نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
     "Credit-Card-Payment-Confirmation": "تأیید پرداخت با کارت اعتباری"
 }

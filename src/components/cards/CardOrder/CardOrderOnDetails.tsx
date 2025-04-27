@@ -72,9 +72,9 @@ export default function CardOrder({ ...order }: ResultOrder) {
                 </div>
             </div>
 
-            {/* {order?.status?.type === OrderStatusTypeEnum.DELIVERED && (
+            {order?.status?.type === OrderStatusTypeEnum.DELIVERED && (
                 <OrderReceipt />
-            )} */}
+            )}
         </div>
     )
 }
