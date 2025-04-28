@@ -12,10 +12,10 @@ import OrderSummary from '../../cart/OrderSummary'
 import { Button } from '@/components/ui/button'
 
 interface CheckoutFormByNameProps {
-    showOrderSummery?: boolean
+    showButton?: boolean
 }
 
-const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
+const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
     const { placeOrder, refetch } = useCartActions()
     const stripe = useStripe()
     const [cardholderName, setCardholderName] = useState('')
@@ -30,8 +30,6 @@ const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
     const router = useRouter()
     const { slug } = useParams()
     const orderCode = slug?.[1]
-
-    const { result, loading } = useOrderDetails(orderCode)
 
     const { setLoading } = useLoading()
 
@@ -52,6 +50,7 @@ const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
             setCardholderNameError('This Field Required')
             return
         }
+        
 
         setLoading(true)
         await stripe
@@ -82,12 +81,14 @@ const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
                 setLoading(false)
             })
     }
+
     useEffect(() => {
         if (placeOrder?.data?.success === true) handleSubmitPayment()
         else if (placeOrder?.data?.snackbar?.message)
             setMessage(placeOrder?.data?.snackbar?.message)
-        else if(placeOrder?.data?.success === false) setMessage(`❌ ${t('payment-error')}`)
-            else setMessage('')
+        else if (placeOrder?.data?.success === false)
+            setMessage(`❌ ${t('payment-error')}`)
+        else setMessage('')
     }, [placeOrder])
 
     return (
@@ -98,10 +99,7 @@ const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
                 </div>
                 <div
                     dir="ltr"
-                    className={cn(
-                        'm-auto my-auto w-full',
-                        showOrderSummery ? 'max-w-96' : 'max-w-full'
-                    )}
+                    className={cn('m-auto my-auto w-full', 'max-w-full')}
                 >
                     <PaymentElement
                         options={{
@@ -144,18 +142,20 @@ const CheckoutForm = ({ showOrderSummery }: CheckoutFormByNameProps) => {
                     >
                         payment
                     </Button>
+                    {showButton && (
+                        <Button
+                            type="button"
+                            className="w-full"
+                            onClick={(e) => {
+                                e.preventDefault()
+                                handleSubmitPayment()
+                            }}
+                        >
+                            Pay
+                        </Button>
+                    )}
                 </div>
             </div>
-
-            {showOrderSummery && (
-                <OrderSummary
-                    isLoading={loading}
-                    summary={result?.cart?.invoice}
-                    url="#"
-                    submit
-                    className="mx-auto max-w-[31.25rem] lg:sticky"
-                />
-            )}
         </form>
     )
 }

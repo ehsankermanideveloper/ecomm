@@ -1,22 +1,27 @@
-import { Button } from '@/components/ui/button'
+import Stripe from '@/components/checkout/placeOrder/stripe/stripe'
+import Modal2 from '@/components/modals/modal2'
+import { Button, ButtonProps } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useStripePaymentLink } from '@/queries/order/useStripePaymentLink'
+import { CardCoin } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
-import { useEffect, type FC } from 'react'
+import { ReactNode, RefAttributes, useEffect, useState, type FC } from 'react'
 
 interface CreateStripePaymentLinkProps {
     className?: string
     orderCode: string
+    children?: ReactNode
 }
 
-const CreateStripePaymentLink: FC<CreateStripePaymentLinkProps> = ({
-    orderCode,
-    className,
-}) => {
-    const { locale } = useParams()
+const CreateStripePaymentLink: FC<
+    CreateStripePaymentLinkProps &
+        ButtonProps &
+        RefAttributes<HTMLButtonElement>
+> = ({ orderCode, className, children, ...props }) => {
+    const [open, setOpen] = useState<boolean>(false)
+
     const t = useTranslations()
-    const { push } = useRouter()
+
     const {
         mutate: createPaymentLink,
         data,
@@ -24,9 +29,7 @@ const CreateStripePaymentLink: FC<CreateStripePaymentLinkProps> = ({
     } = useStripePaymentLink()
     useEffect(() => {
         if (data?.success === true && data?.result?.client_secret) {
-            push(
-                `/${locale}/checkout/gateway/${data?.result?.client_secret}/${orderCode}`
-            )
+            setOpen(true)
         }
     }, [data])
 
@@ -39,17 +42,49 @@ const CreateStripePaymentLink: FC<CreateStripePaymentLinkProps> = ({
     }
 
     return (
-        <Button
-            variant={'ghost'}
-            loading={isPending}
-            className={cn(
-                'min-w-24 bg-primary-100 text-primary-600 underline hover:bg-primary-100 hover:text-primary-600',
-                className
-            )}
-            onClick={handleCreatePaymentLink}
-        >
-            {t('payment')}
-        </Button>
+        <>
+            <Modal2
+                onClose={() => setOpen(false)}
+                open={open}
+                className="w-full max-w-[600px]"
+                modalName={
+                    <div className="flex flex-col justify-start text-lg font-medium">
+                        <div className="w-fit rounded-full bg-success-50 p-2">
+                            <CardCoin
+                                size={'2.5rem'}
+                                className="rounded-full bg-success-100 p-2 text-success-500"
+                            />
+                        </div>
+                        <span className="mt-4 text-grayscale-950">
+                            {t('Pay-using-Debit/Credit-Card')}
+                        </span>
+                        <span className="mt-1 text-sm font-medium text-grayscale-700">
+                            {t(
+                                'retry-payment-for-your-oder-with-Debit/Credit-Card'
+                            )}{' '}
+                        </span>
+                    </div>
+                }
+                component={
+                    <div className="-mt-10">
+                        <Stripe
+                            showButton={true}
+                            clientSecret={data?.result?.client_secret}
+                        />
+                    </div>
+                }
+                trigger={<button></button>}
+            />
+            <Button
+                {...props}
+                // variant={'ghost'}
+                loading={isPending}
+                className={cn(' ', className)}
+                onClick={handleCreatePaymentLink}
+            >
+                {children ?? t('payment')}
+            </Button>
+        </>
     )
 }
 export default CreateStripePaymentLink

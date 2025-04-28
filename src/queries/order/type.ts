@@ -165,6 +165,49 @@ type User = {
     email: string | null
 }
 
+type OnlinePaymentDetails = {
+    card: {
+        amount_authorized: number
+        authorization_code: string | null
+        brand: string
+        checks: {
+            address_line1_check: string | null
+            address_postal_code_check: string | null
+            cvc_check: string
+        }
+        country: string
+        exp_month: number
+        exp_year: number
+        extended_authorization: {
+            status: string
+        }
+        fingerprint: string
+        funding: string
+        incremental_authorization: {
+            status: string
+        }
+        installments: string | null
+        last4: string | null
+        mandate: string
+        multicapture: {
+            status: string
+        }
+        network: string
+        network_token: {
+            used: boolean
+        }
+        network_transaction_id: string
+        overcapture: {
+            maximum_amount_capturable: number
+            status: string
+        }
+        regulated_status: string
+        three_d_secure: string | null
+        wallet: string | null
+    }
+    type: string
+}
+
 export type ResultOrder = {
     sentAt?: null
     trackingCode?: null
@@ -174,6 +217,9 @@ export type ResultOrder = {
     deliveredAt: string | null
     orderCode: string
     paymentStatus: string
+    paymentDetails: {
+        online?: OnlinePaymentDetails
+    }
     instanceStatusType: number
     status: OrderStatus
     cart?: Cart

@@ -116,7 +116,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                             {selectedStripeById(payment?.id) &&
                                 clientSecret && 
                                     <Stripe
-                                        showOrderSummery={false}
+                                        showButton={false}
                                         clientSecret={clientSecret}
                                     />
                                 }

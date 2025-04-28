@@ -6,12 +6,12 @@ import CheckoutForm from './CacheoutForm'
 
 interface StripeProps {
     clientSecret?: string
-    showOrderSummery?: boolean
+    showButton?: boolean
 }
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_stripe_pk || '')
 
-const Stripe: FC<StripeProps> = ({ clientSecret, showOrderSummery = true }) => {
+const Stripe: FC<StripeProps> = ({ clientSecret, showButton = true }) => {
     const { setLoading } = useLoading()
     useEffect(() => {
         setLoading(false)
@@ -23,7 +23,7 @@ const Stripe: FC<StripeProps> = ({ clientSecret, showOrderSummery = true }) => {
     if (clientSecret)
         return (
             <Elements stripe={stripePromise} options={options}>
-                <CheckoutForm showOrderSummery={showOrderSummery} />
+                <CheckoutForm showButton={showButton} />
             </Elements>
         )
     return null
