@@ -1,14 +1,12 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+
 import { useCartActions } from '@/queries/cart/useCart'
-import useOrderDetails from '@/queries/order/useOrderDetails'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import OrderSummary from '../../cart/OrderSummary'
 import { Button } from '@/components/ui/button'
 
 interface CheckoutFormByNameProps {
@@ -28,7 +26,7 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
     const t = useTranslations()
     const elements = useElements()
     const router = useRouter()
-    const { slug } = useParams()
+    const { slug, locale } = useParams()
     const orderCode = slug?.[1]
 
     const { setLoading } = useLoading()
@@ -50,7 +48,6 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
             setCardholderNameError('This Field Required')
             return
         }
-        
 
         setLoading(true)
         await stripe
@@ -71,12 +68,15 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
                 // if (error) {
                 //     setMessage(`❌ ${t('payment-error')} ${error.message}`)
                 // } else if (paymentIntent?.status === 'succeeded') {
-                // @ts-expect-error
-                router.push(`/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
+                router.push(
+                    `/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
                 )
                 // }
             })
             .finally(() => {
+                router.push(
+                    `/${locale}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
+                )
                 refetch()
                 setLoading(false)
             })

@@ -47,13 +47,10 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
         if (selectedStripe()) secretKeyByCartId.mutate()
     }, [selectedPaymentMethodId])
 
-
     useEffect(() => {
         if (secretKeyByCartId.data?.result?.client_secret)
             setClientSecret(secretKeyByCartId.data?.result.client_secret)
     }, [secretKeyByCartId])
-
-  
 
     return (
         <RadioGroup
@@ -114,12 +111,12 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                             </div>
 
                             {selectedStripeById(payment?.id) &&
-                                clientSecret && 
+                                clientSecret && (
                                     <Stripe
                                         showButton={false}
                                         clientSecret={clientSecret}
                                     />
-                                }
+                                )}
                         </div>
                     </label>
                 )
