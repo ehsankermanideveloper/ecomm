@@ -88,19 +88,22 @@ export type SuggestedInstanceProps = {
         }
     }
     fieldsValue: {
+        type: 'select' | 'color' | 'multi_select'
+
         id: string
         fieldId: string
-        optionId: string
-        value: string
-        type: 'select' | 'color'
+
         field: {
             name: string
             fieldName: string
             affectPrice: boolean
         }
-        option: {
-            name: string
-        }
+        options: [
+            {
+                name: string
+                value: string
+            },
+        ]
     }[]
     isInFavoriteWishlist: boolean
 }

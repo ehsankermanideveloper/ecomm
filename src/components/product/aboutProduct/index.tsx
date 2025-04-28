@@ -63,20 +63,45 @@ export default function AboutProduct({
                     </AccordionTrigger>
                     <AccordionContent aria-label="Specification">
                         {suggestedInstance?.fieldsValue?.length ? (
-                            <ul className="grid w-full list-disc grid-cols-2 gap-y-2.5 ps-5">
+                            <ul className="grid w-full list-disc grid-cols-1 md:grid-cols-2 gap-y-2.5 ps-5 text-wrap">
                                 {suggestedInstance?.fieldsValue?.map(
-                                    ({ id, field, option, type, value }) => (
+                                    ({ id, field, type, options }) => (
                                         <li
-                                            className="capitalize"
+                                            className="capitalize flex flex-row justify-start items-center "
                                             key={`specification-item-${id}`}
                                         >
                                             <span className="font-semibold">
                                                 {field?.name}:
                                             </span>
-                                            <span className="ms-1">
-                                                {type === 'select'
-                                                    ? option?.name
-                                                    : value}
+                                            <span className="ms-1 text-wrap">
+                                                {type === 'select' &&
+                                                    options
+                                                        ?.map(
+                                                            (item) =>
+                                                                item?.value
+                                                        )
+                                                        .join(', ')}
+                                            </span>
+
+                                            {type === 'color' &&
+                                                options?.map((item) => (
+                                                    <div
+                                                        className="h-5 w-5 rounded-full"
+                                                        style={{
+                                                            backgroundColor:
+                                                                item?.value,
+                                                        }}
+                                                    />
+                                                ))}
+
+                                            <span className="ms-1 text-wrap">
+                                                {type === 'multi_select' &&
+                                                    options
+                                                        ?.map(
+                                                            (item) =>
+                                                                item?.value
+                                                        )
+                                                        .join(', ')}
                                             </span>
                                         </li>
                                     )
