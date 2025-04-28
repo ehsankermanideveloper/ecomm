@@ -9,7 +9,7 @@ import { Locale, routing } from '@/i18n/routing'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/market/cache`).then((r) => r.json())
+    const res = await fetch(`${apiBase}/market/cache`,{headers:{"accept-language":"fa-AF"}}).then((r) => r.json())
     const locales = routing?.locales
 
     return res?.result?.flatMap(
