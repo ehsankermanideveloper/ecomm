@@ -1,10 +1,9 @@
 'use client'
-import { Link } from '@/navigation'
+import { cn } from '@/lib/utils'
 import { Copy, Share } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import Modal2 from '../modal2'
-import { cn } from '@/lib/utils'
 
 type Props = {
     className?: string
@@ -26,7 +25,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
         // },
         {
             image: '/images/icons/whatsup.png',
-            link: `https://api.whatsapp.com/send/?text=%20${currentURL}`,
+            link: `https://api.whatsapp.com/send/?text=${currentURL}`,
         },
         {
             image: '/images/icons/x.png',
@@ -71,8 +70,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
 
                             <div className="flex gap-2.5">
                                 {dataSocials?.map((social, index) => (
-                                    <Link
-                                        // @ts-expect-error
+                                    <a
                                         href={social.link}
                                         key={`social-icon-${index}`}
                                         target="_blank"
@@ -83,7 +81,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
                                             alt=""
                                             className="aspect-square w-16"
                                         />
-                                    </Link>
+                                    </a>
                                 ))}
                             </div>
                         </div>
