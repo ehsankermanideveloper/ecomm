@@ -11,13 +11,14 @@ interface CreateStripePaymentLinkProps {
     className?: string
     orderCode: string
     children?: ReactNode
+    refetch?: () => void
 }
 
 const CreateStripePaymentLink: FC<
     CreateStripePaymentLinkProps &
         ButtonProps &
         RefAttributes<HTMLButtonElement>
-> = ({ orderCode, className, children, ...props }) => {
+> = ({ orderCode, className, refetch = () => {}, children, ...props }) => {
     const [open, setOpen] = useState<boolean>(false)
 
     const t = useTranslations()
@@ -31,6 +32,7 @@ const CreateStripePaymentLink: FC<
         if (data?.success === true && data?.result?.client_secret) {
             setOpen(true)
         }
+        refetch()
     }, [data])
 
     const handleCreatePaymentLink = (

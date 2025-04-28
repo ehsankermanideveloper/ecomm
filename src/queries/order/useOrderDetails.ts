@@ -4,11 +4,11 @@ import { Response } from '../types'
 import { ResultOrder } from './type'
 
 export default function useOrderDetails(code: string) {
-    const { data, isPending } = useQuery({
+    const { data, isPending,refetch } = useQuery({
         queryKey: ['orderDetails', { code }],
         queryFn: async (): Promise<Response<ResultOrder>> =>
             await fetchWithAuth(`/orders/${code}`).then((r) => r.json()),
     })
 
-    return { success: data?.success, loading: isPending, result: data?.result }
+    return { success: data?.success, loading: isPending, result: data?.result,refetch }
 }

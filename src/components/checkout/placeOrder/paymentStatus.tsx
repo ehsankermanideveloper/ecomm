@@ -19,7 +19,7 @@ export default function PaymentStatus({
     const t = useTranslations()
     const router = useRouter()
 
-    const { loading, result } = useOrderDetails(orderCode as string)
+    const { loading, result, refetch } = useOrderDetails(orderCode as string)
 
     if (loading) return <SkeletonCard className="mx-auto" />
 
@@ -233,6 +233,7 @@ export default function PaymentStatus({
                                 {t('contact-support')}
                             </Button>
                             <CreateStripePaymentLink
+                                refetch={refetch}
                                 variant={'default'}
                                 className="flex w-48 flex-row justify-center gap-3"
                                 orderCode={orderCode}
