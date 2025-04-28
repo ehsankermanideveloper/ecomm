@@ -23,6 +23,7 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
+import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -136,14 +137,20 @@ export default function Cart() {
         },
         {
             title: (
-                <>
+                <div className="flex items-center">
                     {t('shipping-address')}{' '}
-                    {addresses?.result?.length && (
-                        <span className="font-medium">
-                            ({addresses?.result?.length} {t('addresses')})
-                        </span>
+                    {addresses?.result && addresses?.result?.length > 0 && (
+                        <>
+                            <span className="font-medium">
+                                ({addresses?.result?.length} {t('addresses')})
+                            </span>
+                            <AddNewAddressBtn
+                                addToCart
+                                className="me-5 ms-auto"
+                            />
+                        </>
                     )}
-                </>
+                </div>
             ),
             subtitle: t('address-select'),
             component: (
