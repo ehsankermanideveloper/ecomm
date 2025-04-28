@@ -544,5 +544,14 @@
     "get-order-receipt": "د فرمایش رسید ترلاسه کړئ",
     "order-items": "د فرمایش توکي",
     "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي.  نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
-    "Credit-Card-Payment-Confirmation": "د کریډیټ کارت د پیسو تایید"
+    "Credit-Card-Payment-Confirmation": "د کریډیټ کارت د پیسو تایید",
+    "payment-issue–action-needed": "د تادیې ستونزه – اقدام ته اړتیا ده!",
+    "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "مننه {name} د 4Sough د انتخاب لپاره. له بده مرغه، ستاسو فرمایش بریالی نه و.",
+    "there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart": "ستاسې د تادیې په پروسه کې د کارت له {cart} سره ستونزه رامنځته شوې ده.",
+    "please-update-your-payment-information-to-complete-your-order": "مهرباني وکړئ د تادیې معلومات تازه کړئ څو فرمایش مو بشپړ شي.",
+    "if-you-need-assistance-or-have-any-questions-our-support-team-is-ready-to-help": "که مرسته ته اړتیا لرئ یا پوښتنه لرئ، زموږ د ملاتړ ټیم چمتو دی چې مرسته وکړي.",
+    "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted": "که په راتلونکو دوو ساعتونو کې تادیه ونه رسېږي، فرمایش به لغوه شي او راتلونکي فرمایشونه به محدود شي.",
+    "retry-payment": "د تادیې بیا هڅه وکړئ",
+    "Pay-using-Debit/Credit-Card": "د دبیت/کریډیټ کارت له لارې پیسې ورکړئ",
+    "retry-payment-for-your-oder-with-Debit/Credit-Card": "خپل فرمایش د دبیت/کریډیټ کارت له لارې بیا تادیه کړئ."
 }

@@ -543,5 +543,14 @@
     "get-order-receipt": "دریافت رسید سفارش",
     "order-items": "اقلام سفارش",
     "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود.  نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
-    "Credit-Card-Payment-Confirmation": "تأیید پرداخت با کارت اعتباری"
+    "Credit-Card-Payment-Confirmation": "تأیید پرداخت با کارت اعتباری",
+    "payment-issue–action-needed": "مشکل پرداخت – اقدام ضروری!",
+    "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "تشکر {name} از انتخاب چهارسوق. متأسفانه ثبت سفارش شما موفق نبود.",
+    "there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart": "در پردازش پرداخت شما با کارت اعتباری که به {cart} ختم می‌شود، مشکلی پیش آمد.",
+    "please-update-your-payment-information-to-complete-your-order": "لطفاً اطلاعات پرداخت خود را به‌روزرسانی کنید تا سفارش شما تکمیل شود.",
+    "if-you-need-assistance-or-have-any-questions-our-support-team-is-ready-to-help": "اگر به کمک نیاز دارید یا سوالی دارید، تیم پشتیبانی ما آماده کمک است.",
+    "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted": "اگر پرداخت ظرف دو ساعت آینده انجام نشود، سفارش لغو شده و سفارشات بعدی ممکن است محدود شوند.",
+    "retry-payment": "دوباره پرداخت کنید",
+    "Pay-using-Debit/Credit-Card": "پرداخت با کارت اعتباری",
+    "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری."
 }

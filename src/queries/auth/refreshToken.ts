@@ -16,11 +16,13 @@ type DataType = {
 
 // check user exist
 export const refreshTokenApi = async ({ token }: Props) => {
-    return await fetchWithAuth(`/auth/refresh`, {
+    const response= await fetchWithAuth(`/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             token,
         }),
-    }).then((r) => r.json())
+        
+    })
+    return response.json()
 }

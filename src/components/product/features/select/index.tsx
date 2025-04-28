@@ -30,7 +30,7 @@ export default function FeatureSelect({
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
             ? value?.[selectedIndex].name
-            : fieldSuggest?.option?.name
+            : fieldSuggest?.options?.[0]?.name
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
@@ -63,7 +63,7 @@ export default function FeatureSelect({
 
                 <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
-                        const isSelected = item?.value === fieldSuggest?.value
+                        const isSelected = item?.value === fieldSuggest?.options?.[0]?.value
                         return (
                             <button
                                 type="button"

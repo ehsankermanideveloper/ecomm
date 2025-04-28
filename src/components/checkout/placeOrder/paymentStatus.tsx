@@ -5,7 +5,7 @@ import { SkeletonCard } from '@/components/loading/skeleton'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { ArrowLeft, Danger, Messages3 } from 'iconsax-react'
+import { ArrowLeft, Danger, Messages3, Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
@@ -18,7 +18,6 @@ export default function PaymentStatus({
 }) {
     const t = useTranslations()
     const router = useRouter()
-    const { locale } = useParams()
 
     const { loading, result } = useOrderDetails(orderCode as string)
 
@@ -56,49 +55,106 @@ export default function PaymentStatus({
     )
 
     const ResultContent = ({ handlerName }: { handlerName?: string }) => {
-        if (handlerName === 'STRIPE')
+        if (handlerName === 'STRIPE' && result?.paymentStatus !== 'PAID')
             return (
-                <>
-                    <div className="flex flex-col gap-4 font-medium text-grayscale-700">
-                        <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
-                            {t('purchase-thank')}
-                        </p>
-                        <p>
-                            {t('confirmed-thank', {
+                <div className="mx-auto flex max-w-[600px] flex-col gap-4 font-medium text-grayscale-700">
+                    <p className="text-2xl font-bold text-error-600 lg:text-4xl">
+                        {t('payment-issue–action-needed')}
+                    </p>
+
+                    <p>
+                        {t(
+                            'Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful',
+                            {
                                 name: result?.cart?.address?.name,
-                            })}
-                        </p>
+                            }
+                        )}
+                    </p>
+                    <p>
+                        <strong className="text-error-600">
+                            ❌ {t('payment-error')}
+                        </strong>
+
+                        <br />
+                        {t(
+                            'there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart',
+                            {
+                                cart: result?.paymentDetails?.online?.card
+                                    ?.last4,
+                            }
+                        )}
+                    </p>
+                    <p>
+                        {t(
+                            'please-update-your-payment-information-to-complete-your-order'
+                        )}
+                    </p>
+
+                    <p>
+                        {t(
+                            'if-you-need-assistance-or-have-any-questions-our-support-team-is-ready-to-help'
+                        )}
+                    </p>
+                    <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm font-normal text-yellow-700">
+                        <Danger />
                         <p>
-                            {result?.paymentStatus === 'PAID' ? (
-                                <strong className="text-grayscale-950">
-                                    💳 {t('Credit-Card-Payment-Confirmation')}
-                                </strong>
-                            ) : (
-                                ` ❌ ${t('payment-error')}`
-                            )}
+                            <strong>{t('important')}</strong>
                             <br />
                             {t(
-                                'your-payment-has-been-successfully-processed-using-credit-card',
-                                { cart: '4242' }
+                                'if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted'
                             )}
                         </p>
-
-                        <ul className="list-inside px-4">
-                            <li>{t('cash-delivery-note-4')}</li>
-                        </ul>
-
-                        <div className="hidden items-center gap-6 lg:flex">
-                            {result?.paymentStatus === 'PAID' ? (
-                                <Buttons />
-                            ) : (
-                                <CreateStripePaymentLink
-                                    className="mx-auto w-full max-w-[400px]"
-                                    orderCode={orderCode}
-                                />
-                            )}
-                        </div>
                     </div>
-                </>
+
+                    <div className="hidden items-center justify-end gap-6 lg:flex lg:flex-row">
+                        <Button
+                            variant="ghost"
+                            className="flex w-48 flex-row justify-center gap-3 bg-primary-100 text-primary-600 hover:bg-primary-100 hover:text-primary-600"
+                        >
+                            <Messages3 size={'1.2rem'} /> {t('contact-support')}
+                        </Button>
+                        <CreateStripePaymentLink
+                            variant={'default'}
+                            className="flex w-48 flex-row justify-center gap-3"
+                            orderCode={orderCode}
+                        >
+                            <Refresh size={'1.2rem'} /> {t('retry-payment')}
+                        </CreateStripePaymentLink>
+                    </div>
+                </div>
+            )
+        if (handlerName === 'STRIPE' && result?.paymentStatus === 'PAID')
+            return (
+                <div className="flex flex-col gap-4 font-medium text-grayscale-700">
+                    <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
+                        {t('purchase-thank')}
+                    </p>
+
+                    <p>
+                        {t('confirmed-thank', {
+                            name: result?.cart?.address?.name,
+                        })}
+                    </p>
+                    <p>
+                        <strong className="text-grayscale-950">
+                            💳 {t('Credit-Card-Payment-Confirmation')}
+                        </strong>
+
+                        <br />
+                        {t(
+                            'your-payment-has-been-successfully-processed-using-credit-card',
+                            { cart: '4242' }
+                        )}
+                    </p>
+
+                    <ul className="list-inside px-4">
+                        <li>{t('cash-delivery-note-4')}</li>
+                    </ul>
+
+                    <div className="hidden items-center gap-6 lg:flex">
+                        <Buttons />
+                    </div>
+                </div>
             )
         if (handlerName === 'ON_DELIVERY')
             return (
@@ -166,7 +222,27 @@ export default function PaymentStatus({
                 />
                 <OrderSummaryView orderCode={orderCode as string} />
                 <div className="flex items-center justify-center gap-6 lg:hidden">
-                    <Buttons />
+                    {result?.paymentMethod?.handlerName === 'STRIPE' &&
+                    result?.paymentStatus !== 'PAID' ? (
+                        <div className="flex flex-row items-center justify-end gap-6">
+                            <Button
+                                variant="ghost"
+                                className="flex w-48 flex-row justify-center gap-3 bg-primary-100 text-primary-600 hover:bg-primary-100 hover:text-primary-600"
+                            >
+                                <Messages3 size={'1.2rem'} />{' '}
+                                {t('contact-support')}
+                            </Button>
+                            <CreateStripePaymentLink
+                                variant={'default'}
+                                className="flex w-48 flex-row justify-center gap-3"
+                                orderCode={orderCode}
+                            >
+                                <Refresh size={'1.2rem'} /> {t('retry-payment')}
+                            </CreateStripePaymentLink>
+                        </div>
+                    ) : (
+                        <Buttons />
+                    )}
                 </div>
             </div>
         </ContainerPrimary>

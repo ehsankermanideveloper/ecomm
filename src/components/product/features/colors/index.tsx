@@ -39,7 +39,7 @@ export default function FeatureColors({
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
             ? value?.[selectedIndex]?.name
-            : fieldSuggest?.option?.name
+            : fieldSuggest?.options?.[0]?.name
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
@@ -71,7 +71,8 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const isSelected = item?.value === fieldSuggest?.value
+                    const isSelected =
+                        item?.value === fieldSuggest?.options?.[0]?.value
                     return (
                         <button
                             type="button"
