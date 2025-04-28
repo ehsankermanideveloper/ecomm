@@ -50,11 +50,11 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
         }
 
         setLoading(true)
+
         await stripe
             .confirmPayment({
                 elements,
                 confirmParams: {
-                    return_url: `${window.location.origin}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`,
                     payment_method_data: {
                         billing_details: {
                             name: cardholderName,
@@ -63,22 +63,29 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
                 },
                 redirect: 'if_required',
             })
-            .then(({ error, paymentIntent }) => {
-                setLoading(false)
-                // if (error) {
-                //     setMessage(`❌ ${t('payment-error')} ${error.message}`)
-                // } else if (paymentIntent?.status === 'succeeded') {
-                router.push(
-                    `/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
-                )
-                // }
-            })
             .finally(() => {
                 router.push(
                     `/${locale}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
                 )
                 refetch()
                 setLoading(false)
+            })
+    }
+
+    const placeOrderCart = async () => {
+        await elements
+            ?.submit()
+            .then((data) => {
+                if (data?.error) return
+                if (cardholderName.length < 2) {
+                    setCardholderNameError('This Field Required')
+                    return
+                } else {
+                    placeOrder.mutate()
+                }
+            })
+            .catch((err) => {
+                console.log(err)
             })
     }
 
@@ -138,7 +145,7 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
                         id="stripeSubmitButton"
                         className="hidden"
                         type="button"
-                        onClick={() => placeOrder.mutate()}
+                        onClick={placeOrderCart}
                     >
                         payment
                     </Button>
