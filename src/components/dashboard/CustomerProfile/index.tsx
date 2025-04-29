@@ -1,9 +1,11 @@
 'use client'
 
+import LayoutMobile from '@/components/mobileLayout'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { type FC } from 'react'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
@@ -12,14 +14,17 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import LayoutMobile from '@/components/mobileLayout'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
+    const { locale } = useParams()
     const t = useTranslations()
     const { user } = useUserData()
     const userData = user?.user
+
+    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+
     return (
         userData && (
             <LayoutMobile title={t('profile')} backUrl="/dashboard">
@@ -96,9 +101,13 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                         label={t('birthday-your')}
                         value={
                             userData?.birthDate
-                                ? moment(userData?.birthDate).format(
-                                      'jYYYY/jMM/jDD'
-                                  )
+                                ? isJalaali
+                                    ? moment(userData?.birthDate).format(
+                                          'jYYYY/jMM/jDD'
+                                      )
+                                    : moment(userData?.birthDate).format(
+                                          'YYYY/MM/DD'
+                                      )
                                 : ''
                         }
                         editForm={EditBirthDateForm}

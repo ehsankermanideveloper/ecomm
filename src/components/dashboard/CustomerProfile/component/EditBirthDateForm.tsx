@@ -2,15 +2,12 @@
 
 import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
-import moment from 'moment-jalaali'
 
-import { Calendar, Locale } from '@amir04lm26/react-modern-calendar-date-picker'
+import CustomCalendar from '@/components/customCalendar'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
-import { calendarDari, calendarEN, calendarPS } from './CustomCalendarLocal'
-import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -23,7 +20,6 @@ interface IFormInput {
 }
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
-    const { locale } = useParams()
     const t = useTranslations()
     const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
@@ -32,17 +28,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const { handleSubmit } = useForm<IFormInput>({
         defaultValues: {},
     })
-
-    const calendarLocale = useMemo(() => {
-        switch (locale) {
-            case 'fa-AF':
-                return calendarDari
-            case 'ps':
-                return calendarPS
-            default:
-                return calendarEN
-        }
-    }, [locale])
 
     useEffect(() => {
         if (userData?.birthDate) setDate(userData.birthDate)
@@ -62,9 +47,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
         refetchUserData && refetchUserData()
     }
 
-    const isJalaali =
-        calendarLocale === calendarDari || calendarLocale === calendarPS
-
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -80,62 +62,13 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
             </div>
 
             <div className="m-auto flex flex-row items-center justify-center">
-                <Calendar
-                    locale={calendarLocale as Locale}
+                <CustomCalendar
+                    date={date}
+                    setDate={setDate}
+                    minAge={5}
+                    maxAge={100}
                     // calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="!bg-green-500 text-white"
-                    maximumDate={{
-                        year: isJalaali
-                            ? Number(moment(new Date()).format('jYYYY')) - 13
-                            : moment(new Date()).year() - 13,
-                        month: isJalaali
-                            ? Number(moment(new Date()).format('jMM'))
-                            : moment(new Date()).month() + 1,
-                        day: isJalaali
-                            ? Number(moment(new Date()).format('jDD'))
-                            : moment(new Date()).date(),
-                    }}
-                    value={
-                        date
-                            ? {
-                                  year: isJalaali
-                                      ? moment(date).jYear()
-                                      : moment(date).year(),
-                                  month: isJalaali
-                                      ? moment(date).jMonth() + 1
-                                      : moment(date).month() + 1,
-                                  day: isJalaali
-                                      ? moment(date).jDate()
-                                      : moment(date).date(),
-                              }
-                            : {
-                                  year: isJalaali
-                                      ? Number(
-                                            moment(new Date()).format('jYYYY')
-                                        ) - 15
-                                      : moment(new Date()).year() - 15,
-                                  month: isJalaali
-                                      ? Number(moment(new Date()).format('jMM'))
-                                      : moment(new Date()).month() + 1,
-                                  day: isJalaali
-                                      ? Number(moment(new Date()).format('jDD'))
-                                      : moment(new Date()).date(),
-                              }
-                    }
-                    onChange={(e) => {
-                        if (e)
-                            setDate(
-                                isJalaali
-                                    ? moment(
-                                          `${e?.year}-${e?.month}-${e?.day}`,
-                                          'jYYYY-jM-jD'
-                                      ).format('YYYY-MM-DD')
-                                    : moment(
-                                          `${e?.year}-${e?.month}-${e?.day}`,
-                                          'YYYY-M-D'
-                                      ).format('YYYY-MM-DD')
-                            )
-                    }}
                 />
             </div>
 
