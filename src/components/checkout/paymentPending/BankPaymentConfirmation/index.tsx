@@ -6,6 +6,7 @@ import { format } from 'date-fns'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
+import calendarLocalDayPicker from '@/components/customCalendar/calendarLocalDayPicker'
 import { UploadImage } from '@/components/form'
 import { FileType } from '@/components/form/uploadImage/type'
 import Modal2 from '@/components/modals/modal2'
@@ -27,17 +28,20 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import useDir from '@/hooks/useDir'
+import { Locale } from '@/i18n/routing'
+import disableOnWheel from '@/lib/disableOnWheel'
 import { cn } from '@/lib/utils'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
 import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
 import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
 import { useQueryClient } from '@tanstack/react-query'
 import { CalendarIcon } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import BankPaymentModal from '../modal'
-import disableOnWheel from '@/lib/disableOnWheel'
-import { useTranslations } from 'next-intl'
 
 type Props = {
     orderDate: string | undefined
@@ -53,6 +57,8 @@ export default function BankPaymentConfirmation({
     maxHeightForm,
     handleClose,
 }: Props) {
+    const { locale } = useParams()
+    const dir = useDir()
     const t = useTranslations()
     const queryClient = useQueryClient()
     const [filesID, setFilesID] = useState<FileType[]>([])
@@ -241,7 +247,7 @@ export default function BankPaymentConfirmation({
                                     ) : (
                                         <span>{t('pick-date')}</span>
                                     )}
-                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                    <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
                                 </Button>
                             </FormControl>
                             {openCalendar && (
@@ -251,17 +257,17 @@ export default function BankPaymentConfirmation({
                                     selected={date}
                                     onSelect={setDate}
                                     disabled={(date) => {
-                                        const today = new Date()
-                                        today.setHours(0, 0, 0, 0)
                                         const orderDateObj = new Date(
                                             orderDate ?? ''
                                         )
                                         orderDateObj.setHours(0, 0, 0, 0)
-                                        return (
-                                            date < orderDateObj || date > today
-                                        )
+                                        return date < orderDateObj // غیرفعال کردن روزهای قبل از orderDate
                                     }}
                                     initialFocus
+                                    locale={
+                                        calendarLocalDayPicker[locale as Locale]
+                                    }
+                                    dir={dir}
                                 />
                             )}
                             <FormMessage />
@@ -408,7 +414,7 @@ export default function BankPaymentConfirmation({
                 component={BankPaymentModal}
                 componentProps={{ amount, referenceCode }}
                 trigger={''}
-                className="h-auto max-w-md"
+                className="h-full max-h-[80vh] max-w-md"
                 open={isModal}
             />
         </div>

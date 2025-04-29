@@ -14,7 +14,7 @@ export default function HeaderProductMobile({
 }) {
     const { suggestedInstance, product } = useProductData()
     return (
-        <div className={cn('flex items-center px-4 py-3', className)}>
+        <div className={cn('flex items-center gap-4 px-4 py-3', className)}>
             <ButtonBack />
 
             <ButtonFavorite
@@ -26,7 +26,7 @@ export default function HeaderProductMobile({
             />
             <Link href={'/cart'}>
                 <button
-                    className="relative ms-4 flex aspect-square w-12 items-center justify-center overflow-hidden rounded-full bg-white"
+                    className="relative flex aspect-square w-12 items-center justify-center overflow-hidden rounded-full bg-white"
                     style={{
                         boxShadow: '0px 4px 24px 0px #0000001A',
                     }}
@@ -34,10 +34,10 @@ export default function HeaderProductMobile({
                     <ShoppingCartIcon className="text-grayscale-900" />
                 </button>
             </Link>
-            <ModalShareLinkSocial className="static ms-4 w-12 text-grayscale-900" />
+            <ModalShareLinkSocial className="static w-12 text-grayscale-900" />
 
             {/* <button
-                className="relative ms-4 flex aspect-square w-12 rotate-90 items-center justify-center overflow-hidden rounded-full bg-white"
+                className="relative  flex aspect-square w-12 rotate-90 items-center justify-center overflow-hidden rounded-full bg-white"
                 style={{
                     boxShadow: '0px 4px 24px 0px #0000001A',
                 }}
