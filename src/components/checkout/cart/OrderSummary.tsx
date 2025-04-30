@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import type { FC, ReactNode } from 'react'
 import DiscountCart from '../address/components/DiscountCart'
+import { useParams } from 'next/navigation'
 
 interface OrderSummaryProps {
     className?: string
@@ -28,6 +29,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
+    const { step } = useParams()
 
     const discount = summary?.discount
     const shipmentAndHandling = summary?.shipmentAndHandling
@@ -154,7 +156,12 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 
                 <ActionButton className="mb-4 hidden lg:inline-block" />
             </div>
-            <div className="sticky bottom-20 flex flex-row items-center justify-center gap-2 bg-white p-2 lg:hidden">
+            <div
+                className={cn(
+                    'fixed bottom-20 left-0 right-0 flex flex-row items-center justify-center gap-2 bg-white p-2 lg:hidden',
+                    step && step !== 'cart' && 'bottom-0'
+                )}
+            >
                 <Total
                     className="m-0 flex-col items-start justify-start"
                     value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}

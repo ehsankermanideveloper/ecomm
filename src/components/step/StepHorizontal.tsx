@@ -34,13 +34,13 @@ export default function StepHorizontal({
                 onClick={onChangeActive}
                 disabled={!disable}
             >
-                <StepIcon active={active} finish={finish} />
+                <StepIcon className='w-6 h-6' active={active} finish={finish} />
             </button>
 
             <div
                 className={cn(
-                    'absolute start-0 top-6 z-50 -translate-x-1/2 text-lg font-semibold rtl:translate-x-1/2',
-                    active ? 'font-bold text-primary-600' : 'text-grayscale-800'
+                    'absolute start-0 top-3 z-50 -translate-x-1/2 text-sm font-medium rtl:translate-x-1/2',
+                    active ? 'font-semibold text-primary-600' : 'text-grayscale-800'
                 )}
             >
                 {title}

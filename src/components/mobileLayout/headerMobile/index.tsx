@@ -15,7 +15,7 @@ export default function HeaderMobile({ component, className }: Props) {
     return (
         <div
             className={cn(
-                'sticky top-0 z-50 flex w-full items-center justify-between bg-white px-4 py-3 lg:hidden',
+                'sticky top-0 z-50 flex w-full items-center justify-between bg-white px-4 py-1 lg:hidden',
                 className
             )}
         >

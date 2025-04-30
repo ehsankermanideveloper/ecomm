@@ -26,21 +26,23 @@ export interface CartItem {
             slug: string
             code: string
         }
-        fieldsValue?: {
+        fieldsValue: {
+            type: 'select' | 'color' | 'multi_select'
+
             id: string
             fieldId: string
-            optionId: string
-            value: string
-            type: string
-            field?: {
+
+            field: {
                 name: string
                 fieldName: string
                 affectPrice: boolean
             }
-            option?: {
-                name: string
-                value: string
-            }
+            options: [
+                {
+                    name: string
+                    value: string
+                },
+            ]
         }[]
         product: {
             id: string

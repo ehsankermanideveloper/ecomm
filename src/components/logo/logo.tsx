@@ -1,24 +1,22 @@
-import type { FC } from 'react'
 import Image from 'next/image'
+import type { FC } from 'react'
 import logo from '../../../public/logo.svg'
-import { Link } from '@/navigation'
 
 interface LogoTextProps {
     width?: number
     height?: number
+    className?: string
 }
 
-const Logo: FC<LogoTextProps> = ({ height = 80, width = 200 }) => {
+const Logo: FC<LogoTextProps> = ({ height = 80, width = 200, className }) => {
     return (
-        <Link href={'/'}>
-            <Image
-                className=""
-                src={logo}
-                alt=""
-                width={width}
-                height={height}
-            />
-        </Link>
+        <Image
+            className={className}
+            src={logo}
+            alt=""
+            width={width}
+            height={height}
+        />
     )
 }
 export default Logo

@@ -58,7 +58,7 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
                         {t('cart-view')}
                     </Button>
                 </Link>
-                <Link href={{ pathname: '/cart', query: { step: 'address' } }}>
+                <Link href={{ pathname: '/cart' }}>
                     <Button className="flex w-full items-center justify-center">
                         {t('checkout')} ({cartItems?.length})
                     </Button>

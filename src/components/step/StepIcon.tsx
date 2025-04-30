@@ -1,14 +1,17 @@
 import { cn } from '@/lib/utils'
 import React from 'react'
 import Tick from '../icons/tick'
+import useResponsive from '@/lib/useResponsive'
 
 type StepIconProps = {
     active?: boolean
     finish?: boolean
     className?: string
+
 }
 
 export default function StepIcon({ active, finish, className }: StepIconProps) {
+    const {isDesktop}=useResponsive()
     return (
         <div
             className={cn(
@@ -22,7 +25,7 @@ export default function StepIcon({ active, finish, className }: StepIconProps) {
             )}
         >
             {finish ? (
-                <Tick />
+                <Tick size={isDesktop?"1.2rem":"0.8rem"}  />
             ) : (
                 <div
                     className={cn(

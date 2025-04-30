@@ -24,8 +24,17 @@ import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
+import { cn } from '@/lib/utils'
+import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 
 type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
+
+enum HeaderContent {
+    'cart' = '',
+    'address' = 'Select Shipping Address',
+    'delivery' = 'Select Delivery Method',
+    'payment' = 'Select Payment Method',
+}
 
 const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
     cart: { next: 'address', index: 0 },
@@ -103,8 +112,8 @@ export default function Cart() {
         if (
             cart?.paymentMethodId ===
             cart?.availablePaymentMethods?.filter(
-                (item) => item.handlerName === 'STRIPE'
-            )?.[0].id
+                (item: any) => item?.handlerName === 'STRIPE'
+            )?.[0]?.id
         )
             return true
         return false
@@ -197,7 +206,7 @@ export default function Cart() {
     if (!cart?.cartItems?.length)
         return (
             <>
-                <HeaderMobile />
+                <HeaderMobileMinimal />
                 <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
                     <NoCart />
                 </ContainerPrimary>
@@ -205,10 +214,26 @@ export default function Cart() {
         )
 
     return (
-        <>
-            <HeaderMobile />
+        <div
+            className={cn(
+                !isDesktop &&
+                    currentStep !== 'cart' &&
+                    'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-x-auto'
+            )}
+        >
+            {currentStep === 'cart' ? (
+                <HeaderMobileMinimal />
+            ) : (
+                <HeaderMobile
+                    component={
+                        <span className="w-full text-center text-base font-semibold text-grayscale-950">
+                            {HeaderContent[currentStep]}
+                        </span>
+                    }
+                />
+            )}
             <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
-                <div className="sticky top-[4.4rem] z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-16 pt-8 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0">
+                <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
                     {stepComponents?.map(
                         (
                             { title, subtitle, component, count, stepKey },
@@ -284,6 +309,6 @@ export default function Cart() {
                     isLoading={isLoading}
                 />
             </ContainerPrimary>
-        </>
+        </div>
     )
 }

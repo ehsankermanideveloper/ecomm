@@ -22,7 +22,7 @@ const SearchButtonMobile: FC<SearchButtonMobileProps> = ({
                     className
                 )}
             >
-                <SearchIcon className="text-2xl" color="#2F3237" />
+                <SearchIcon className="text-2xl text-grayscale-950" />
             </Link>
         )
 }

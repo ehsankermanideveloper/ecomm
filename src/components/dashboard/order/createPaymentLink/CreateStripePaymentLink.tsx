@@ -70,6 +70,7 @@ const CreateStripePaymentLink: FC<
                 component={
                     <div className="-mt-10">
                         <Stripe
+                            orderCode={orderCode}
                             showButton={true}
                             clientSecret={data?.result?.client_secret}
                         />

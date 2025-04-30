@@ -26,6 +26,7 @@ const CartPage: FC<CartPageProps> = ({
     const { cart, deleteItemFromCart } = useActions()
     const [productId, setProductId] = useState<string | undefined>()
 
+    
     const RenderProductItem = (product: CartItem) => (
         <div className="flex w-full gap-2 border-b pb-4 last:border-none lg:gap-6">
             <Image
@@ -72,35 +73,54 @@ const CartPage: FC<CartPageProps> = ({
                 </div>
 
                 <div className="flex w-full items-center justify-between">
-                    {product?.productInstance?.fieldsValue?.map((item) =>
-                        item?.type === 'color' ? (
-                            <div
-                                key={item?.id}
-                                className="flex flex-row items-center justify-start gap-1 text-sm font-normal text-[#888] lg:text-lg"
-                            >
-                                {item?.field?.name}:
-                                {item?.type === 'color' ? (
-                                    <>
-                                        <span
-                                            className="h-5 w-5 rounded-full"
-                                            style={{
-                                                backgroundColor: item?.value,
-                                            }}
-                                        />{' '}
-                                        <span className="font-medium text-grayscale-950">
-                                            {item?.option?.name}
-                                        </span>
-                                    </>
-                                ) : (
-                                    <span className="font-medium text-[#070707]">
-                                        {item?.value}
-                                    </span>
+                    {product?.productInstance?.fieldsValue?.length ? (
+                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 ps-5 text-wrap">
+                                {product?.productInstance?.fieldsValue?.map(
+                                    ({ id, field, type, options }) => (
+                                        <li
+                                            className="capitalize flex flex-row justify-start items-center "
+                                            key={`specification-item-${id}`}
+                                        >
+                                            <span className="font-semibold">
+                                                {field?.name}:
+                                            </span>
+                                            <span className="ms-1 text-wrap">
+                                                {type === 'select' &&
+                                                    options
+                                                        ?.map(
+                                                            (item) =>
+                                                                item?.value
+                                                        )
+                                                        .join(', ')}
+                                            </span>
+
+                                            {type === 'color' &&
+                                                options?.map((item) => (
+                                                    <div
+                                                        className="h-5 w-5 rounded-full"
+                                                        style={{
+                                                            backgroundColor:
+                                                                item?.value,
+                                                        }}
+                                                    />
+                                                ))}
+
+                                            <span className="ms-1 text-wrap">
+                                                {type === 'multi_select' &&
+                                                    options
+                                                        ?.map(
+                                                            (item) =>
+                                                                item?.value
+                                                        )
+                                                        .join(', ')}
+                                            </span>
+                                        </li>
+                                    )
                                 )}
-                            </div>
+                            </ul>
                         ) : (
-                            ''
-                        )
-                    )}
+                            <p>{t('not-specification')}</p>
+                        )}
                     <p className="flex items-center gap-2 text-lg">
                         <span>
                             {product?.productInstance?.currency?.symbol}

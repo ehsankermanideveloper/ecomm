@@ -11,9 +11,10 @@ import { Button } from '@/components/ui/button'
 
 interface CheckoutFormByNameProps {
     showButton?: boolean
+    orderCode?:string
 }
 
-const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
+const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
     const { placeOrder, refetch } = useCartActions()
     const stripe = useStripe()
     const [cardholderName, setCardholderName] = useState('')
@@ -26,9 +27,8 @@ const CheckoutForm = ({ showButton }: CheckoutFormByNameProps) => {
     const t = useTranslations()
     const elements = useElements()
     const router = useRouter()
-    const { slug, locale } = useParams()
-    const orderCode = slug?.[1]
-
+    const {locale } = useParams()
+    
     const { setLoading } = useLoading()
 
     useEffect(() => {

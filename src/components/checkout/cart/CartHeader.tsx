@@ -116,38 +116,84 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                 </span> */}
                                                     </div>
                                                     <div>
-                                                        {product?.productInstance?.fieldsValue?.map(
-                                                            (item) => (
-                                                                <div
-                                                                    key={
-                                                                        item?.id
-                                                                    }
-                                                                    className="flex flex-row items-center justify-start gap-1 text-sm font-normal text-[#888]"
-                                                                >
-                                                                    {
-                                                                        item
-                                                                            ?.field
-                                                                            ?.name
-                                                                    }
-                                                                    :
-                                                                    {item?.type ===
-                                                                    'color' ? (
-                                                                        <span
-                                                                            className="h-4 w-4 rounded-full"
-                                                                            style={{
-                                                                                backgroundColor:
-                                                                                    item?.value,
-                                                                            }}
-                                                                        ></span>
-                                                                    ) : (
-                                                                        <span className="font-medium text-[#070707]">
-                                                                            {
-                                                                                item?.value
-                                                                            }
-                                                                        </span>
-                                                                    )}
-                                                                </div>
-                                                            )
+                                                        {product
+                                                            ?.productInstance
+                                                            ?.fieldsValue
+                                                            ?.length ? (
+                                                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5">
+                                                                {product?.productInstance?.fieldsValue?.map(
+                                                                    ({
+                                                                        id,
+                                                                        field,
+                                                                        type,
+                                                                        options,
+                                                                    }) => (
+                                                                        <li
+                                                                            className="flex flex-row items-center justify-start capitalize"
+                                                                            key={`specification-item-${id}`}
+                                                                        >
+                                                                            <span className="font-semibold">
+                                                                                {
+                                                                                    field?.name
+                                                                                }
+
+                                                                                :
+                                                                            </span>
+                                                                            <span className="ms-1 text-wrap">
+                                                                                {type ===
+                                                                                    'select' &&
+                                                                                    options
+                                                                                        ?.map(
+                                                                                            (
+                                                                                                item
+                                                                                            ) =>
+                                                                                                item?.value
+                                                                                        )
+                                                                                        .join(
+                                                                                            ', '
+                                                                                        )}
+                                                                            </span>
+
+                                                                            {type ===
+                                                                                'color' &&
+                                                                                options?.map(
+                                                                                    (
+                                                                                        item
+                                                                                    ) => (
+                                                                                        <div
+                                                                                            className="h-5 w-5 rounded-full"
+                                                                                            style={{
+                                                                                                backgroundColor:
+                                                                                                    item?.value,
+                                                                                            }}
+                                                                                        />
+                                                                                    )
+                                                                                )}
+
+                                                                            <span className="ms-1 text-wrap">
+                                                                                {type ===
+                                                                                    'multi_select' &&
+                                                                                    options
+                                                                                        ?.map(
+                                                                                            (
+                                                                                                item
+                                                                                            ) =>
+                                                                                                item?.value
+                                                                                        )
+                                                                                        .join(
+                                                                                            ', '
+                                                                                        )}
+                                                                            </span>
+                                                                        </li>
+                                                                    )
+                                                                )}
+                                                            </ul>
+                                                        ) : (
+                                                            <p>
+                                                                {t(
+                                                                    'not-specification'
+                                                                )}
+                                                            </p>
                                                         )}
                                                     </div>
                                                     <div className="flex w-full flex-row justify-between">
@@ -192,7 +238,6 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                     <Link
                                         href={{
                                             pathname: '/cart',
-                                            query: { step: 'cart' },
                                         }}
                                     >
                                         <Button className="w-[10rem] rounded-[0.75rem] border-primary-600 bg-primary-600 px-3 py-5 text-base font-semibold text-[#fff]">

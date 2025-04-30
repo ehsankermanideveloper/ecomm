@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { ArrowLeft, Danger, Messages3, Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
 
 export default function PaymentStatus({

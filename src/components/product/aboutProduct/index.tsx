@@ -61,6 +61,7 @@ export default function AboutProduct({
                     <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>
+                    
                     <AccordionContent aria-label="Specification">
                         {suggestedInstance?.fieldsValue?.length ? (
                             <ul className="grid w-full list-disc grid-cols-1 md:grid-cols-2 gap-y-2.5 ps-5 text-wrap">
