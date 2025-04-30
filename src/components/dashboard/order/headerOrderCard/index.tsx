@@ -62,9 +62,12 @@ export default function HeaderOrderCard(order: ResultOrder) {
                             ? t('payment-awaiting')
                             : label}
                     </span>
-                    {order?.paymentMethod?.handlerName === 'STRIPE' &&order?.paymentStatus === 'PAYMENT_PENDING'&& (
-                        <CreateStripePaymentLink orderCode={order?.orderCode} />
-                    )}
+                    {order?.paymentMethod?.handlerName === 'STRIPE' &&
+                        order?.paymentStatus !== 'PAID' && (
+                            <CreateStripePaymentLink
+                                orderCode={order?.orderCode}
+                            />
+                        )}
                 </div>
 
                 {/* price */}

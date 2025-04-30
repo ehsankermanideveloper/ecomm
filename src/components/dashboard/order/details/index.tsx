@@ -257,8 +257,9 @@ export default function OrderDetails() {
                             </span>
                         </div>
                     )}
-                {paymentMethod?.handlerName === 'STRIPE' &&
-                    result?.paymentStatus === 'PAYMENT_PENDING' && (
+                {result?.orderCode &&
+                    paymentMethod?.handlerName === 'STRIPE' &&
+                    result?.paymentStatus !== 'PAID' && (
                         <CreateStripePaymentLink
                             orderCode={result?.orderCode}
                         />
