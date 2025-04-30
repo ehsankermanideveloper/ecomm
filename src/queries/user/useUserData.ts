@@ -1,9 +1,14 @@
-import { getUser, selectAuth } from '@/redux/auth/authSlice'
+import {
+    getUser,
+    selectAuth,
+    refreshToken,
+    logout,
+} from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
-import { updateUserDataAPI } from './getUserData'
+import { changeLanguageAPI, updateUserDataAPI } from './getUserData'
 import { useEffect } from 'react'
 import useLoading from '@/hooks/useLoading'
 
@@ -15,12 +20,15 @@ export default function useUserData() {
     const refetch = () => {
         dispatch(getUser())
     }
-
+    const refetchToken = async () => {
+        return await dispatch(refreshToken()).then((data) => data)
+    }
+    const logoutUser = async () => {
+        await dispatch(logout())
+    }
     useEffect(() => {
-
         if (data?.status == 'loading') setLoading(true)
         else setLoading(false)
-
 
         if (
             !data?.user &&
@@ -43,12 +51,21 @@ export default function useUserData() {
             toast.error('Something went wrong!')
         },
     })
+    const changeLanguage = useMutation({
+        mutationFn: changeLanguageAPI,
+        onSuccess: () => {
+            refetch()
+        },
+    })
 
     return {
+        changeLanguage,
         user: data?.user,
         status: data?.status,
         userData: data?.user?.user,
         refetch,
         updateUserData,
+        refetchToken,
+        logoutUser,
     }
 }

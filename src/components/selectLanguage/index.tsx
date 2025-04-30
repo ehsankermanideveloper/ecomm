@@ -15,6 +15,7 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
+import useUserData from '@/queries/user/useUserData'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -25,6 +26,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
+    const { user, changeLanguage } = useUserData()
 
     const handleChangeLocale = async (locale: LocaleCode) => {
         startTransition(() => {
@@ -35,6 +37,15 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
             )
         })
     }
+    const handleChange = (language: LocaleCode) => {
+        if (user?.user?.defaultLanguage) changeLanguage.mutate(language)
+        else handleChangeLocale(language)
+    }
+
+    useEffect(() => {
+        if (user?.user?.defaultLanguage)
+            handleChangeLocale(user.user.defaultLanguage)
+    }, [user?.user?.defaultLanguage])
 
     useEffect(() => {
         if (locale) {
@@ -48,7 +59,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
             <Select
                 defaultValue={defaultLocale}
                 value={locale?.localeCode}
-                onValueChange={handleChangeLocale}
+                onValueChange={handleChange}
             >
                 <SelectTrigger
                     className={cn(

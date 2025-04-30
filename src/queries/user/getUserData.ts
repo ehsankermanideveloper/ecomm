@@ -1,7 +1,8 @@
 import { InitUserDataType } from '@/_types/user'
+import { LocaleCode } from '@/hooks/useLocale'
+import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
-import { getSession } from '@/utils/session'
 
 export const getUserDataInit =
     async (): Promise<Response<InitUserDataType> | null> => {
@@ -84,6 +85,16 @@ export const changePasswordAPI = async (
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
+    })
+    return await response.json()
+}
+
+export const changeLanguageAPI = async (
+    language: LocaleCode
+): Promise<null> => {
+    const response = await fetchWithAuth(`/user/change-language/${language}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
     })
     return await response.json()
 }

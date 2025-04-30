@@ -1,3 +1,4 @@
+import { LocaleCode } from '@/hooks/useLocale'
 import { NotificationType } from './notification'
 
 export enum VerifyStatus {
@@ -8,6 +9,7 @@ export enum VerifyStatus {
 
 export type InitUserDataType = {
     user: {
+        defaultLanguage: LocaleCode
         firstName: string
         lastName: string
         birthDate: string
@@ -25,13 +27,38 @@ export type InitUserDataType = {
         suspendReason: string
         suspendReasonTitle: string
     }
+    address?: {
+        isActive: boolean
+        id: string
+        postalAddress: string
+        additionalForAddress: string
+        postalCode: string
+        location: {
+            latitude: number
+            longitude: number
+        }
+        city: {
+            id: string
+            name: string
+            zipCode: number
+        }
+        state: {
+            isActive: boolean
+            id: string
+            name: string
+        }
+        country: {
+            id: string
+            name: string
+        }
+    }
     dateTime: string
     isLoggedIn: boolean
     notification: NotificationType
     order: {
-        count: 0
+        count: number
     }
     review: {
-        count: 0
+        count: number
     }
 }
