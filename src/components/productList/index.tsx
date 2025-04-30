@@ -5,8 +5,9 @@ import {
     ResultPLP,
     useGetProductList,
 } from '@/queries/productList/getProductList'
-import { Price } from '@/queries/types'
 import { FilterSearch } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { useEffect, useState, type FC } from 'react'
 import { SkeletonCard } from '../loading/skeleton'
 import FilterSidebar from './filters'
@@ -14,9 +15,6 @@ import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import SkeletonProductList from './SkeletonProductList'
-import Head from 'next/head'
-import { useParams } from 'next/navigation'
-import { useTranslations } from 'next-intl'
 
 export interface ProductsListProps {
     title: string

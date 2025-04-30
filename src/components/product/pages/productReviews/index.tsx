@@ -27,26 +27,6 @@ const productReviews: FC<productReviewsProps> = ({
     if (data?.result?.length ?? 0)
         return (
             <ContainerPrimary className="flex flex-row items-start justify-start">
-                {/* <ContainerPrimary className="mt-10">
-                <div className="flex items-center justify-between">
-                    <p className="text-lg font-bold">Most relative Comments</p>
-                    <Link
-                        href={`${locale}/reviews/ddd`}
-                        className="pointer-events-none underline underline-offset-1 opacity-30"
-                        >
-                        See More
-                    </Link>
-                </div>
-
-                <div className="scroll-0 flex w-full flex-nowrap gap-3 overflow-x-auto py-3">
-                    {data?.result?.map((item, index) => (
-                        <CardProductReview
-                        key={`card-review-${index}`}
-                        {...item}
-                        />
-                    ))}
-                </div>
-            </ContainerPrimary> */}
                 <ContainerProduct className="ms-0 mt-10 text-start">
                     <CustomerRatings productInstanceId={instanceId} />
 

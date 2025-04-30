@@ -24,6 +24,8 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
+import useUserData from '@/queries/user/useUserData'
+import GetInitialData from './GetInitialData'
 
 type HeaderType = {
     title: string
@@ -73,6 +75,7 @@ export default function AppProviders({ children }: Props) {
                             libraries={['places']}
                         >
                             <QueryClientProvider client={queryClient}>
+                                <GetInitialData />
                                 {children}
                                 <ToastContainer position="top-center" />
                                 <ReactQueryDevtools initialIsOpen={false} />
@@ -80,6 +83,8 @@ export default function AppProviders({ children }: Props) {
                         </LoadScript>
                     ) : (
                         <QueryClientProvider client={queryClient}>
+                            <GetInitialData />
+
                             {children}
                             <ToastContainer position="top-center" />
                             <ReactQueryDevtools initialIsOpen={false} />

@@ -1,0 +1,21 @@
+/** @type {import('next-sitemap').IConfig} */
+const siteUrl = process.env.NEXT_PUBLIC_CLIENT_URL
+
+module.exports = {
+    siteUrl,
+    generateRobotsTxt: true,
+    exclude: [
+        '/en/checkout/*',
+        '/fa-AF/checkout/*',
+        '/ps/checkout/*',
+        '/en/dashboard/*',
+        '/fa-AF/dashboard/*',
+        '/ps/dashboard/*',
+        '/fa-AF/cart/*/',
+        '/en/cart/*/',
+        '/ps/cart/*/',
+       '/fa-AF/cart/',
+        '/en/cart/',
+        '/ps/cart/',
+    ],
+}

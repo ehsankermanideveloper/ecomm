@@ -26,19 +26,6 @@ export default function useUserData() {
     const logoutUser = async () => {
         await dispatch(logout())
     }
-    useEffect(() => {
-        if (data?.status == 'loading') setLoading(true)
-        else setLoading(false)
-
-        if (
-            !data?.user &&
-            data?.status !== 'loading' &&
-            data?.status !== 'succeeded' &&
-            data?.status !== 'failed'
-        ) {
-            dispatch(getUser())
-        }
-    }, [])
 
     const { mutate: updateUserData } = useMutation({
         mutationFn: updateUserDataAPI,

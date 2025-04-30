@@ -3,6 +3,7 @@
     "version": "0.0.1",
     "private": true,
     "scripts": {
+        "postbuild": "next-sitemap",
         "dev": "next dev",
         "lint": "eslint src --ext .ts,.tsx --ignore-path .gitignore && tsc",
         "format": "prettier src --write",
@@ -55,6 +56,7 @@
         "next": "14.2.4",
         "next-intl": "3.22.0",
         "next-pwa": "5.6.0",
+        "next-sitemap": "^4.2.3",
         "quill": "2.0.2",
         "react": "18.3.1",
         "react-day-picker": "8.10.1",

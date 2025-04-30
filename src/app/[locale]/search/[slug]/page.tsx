@@ -1,9 +1,9 @@
 'use client'
-import ProductListPage from '@/components/productList/ProductListPage'
+import dynamic from 'next/dynamic'
 // import { routing } from '@/i18n/routing'
 // import { ResultPLP } from '@/queries/productList/getProductList'
 // import { Response } from '@/queries/types'
-import dynamic from 'next/dynamic'
+// import dynamic from 'next/dynamic'
 
 // const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -75,5 +75,6 @@ import dynamic from 'next/dynamic'
 // }
 
 export default async function Page() {
+    const ProductListPage=dynamic(()=>import('@/components/productList/ProductListPage'))
     return <ProductListPage />
 }

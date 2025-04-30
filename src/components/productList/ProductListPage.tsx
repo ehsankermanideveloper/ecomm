@@ -1,3 +1,4 @@
+'use client'
 import type { FC } from 'react'
 import Header from '../headers/header'
 import ContainerPrimary from '../containers/primary'
@@ -10,7 +11,7 @@ const ProductListPage: FC<ProductListPageProps> = ({}) => {
         <ContainerPrimary className="relative flex flex-col gap-8">
             <Header mobile />
             <ProductsList description="" title="" />
-         </ContainerPrimary>
+        </ContainerPrimary>
     )
 }
 export default ProductListPage
