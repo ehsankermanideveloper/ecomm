@@ -11,10 +11,10 @@ import { Button } from '@/components/ui/button'
 
 interface CheckoutFormByNameProps {
     showButton?: boolean
-    orderCode?:string
+    orderCode?: string
 }
 
-const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
+const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
     const { placeOrder, refetch } = useCartActions()
     const stripe = useStripe()
     const [cardholderName, setCardholderName] = useState('')
@@ -27,8 +27,8 @@ const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
     const t = useTranslations()
     const elements = useElements()
     const router = useRouter()
-    const {locale } = useParams()
-    
+    const { locale } = useParams()
+
     const { setLoading } = useLoading()
 
     useEffect(() => {
@@ -92,13 +92,13 @@ const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
     useEffect(() => {
         if (placeOrder?.data?.success === true) {
             setMessage('')
-            handleSubmitPayment()}
-        else if (placeOrder?.data?.snackbar?.message)
+            handleSubmitPayment()
+        } else if (placeOrder?.data?.snackbar?.message)
             setMessage(placeOrder?.data?.snackbar?.message)
         else if (placeOrder?.data?.success === false)
             setMessage(`❌ ${t('payment-error')}`)
         else setMessage('')
-    }, [placeOrder])
+    }, [placeOrder.data?.success])
 
     return (
         <form className="mt-5 flex w-full flex-col justify-between gap-20 lg:flex-row">
@@ -160,7 +160,7 @@ const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
                                 handleSubmitPayment()
                             }}
                         >
-                            Pay
+                           { t('pay')}
                         </Button>
                     )}
                 </div>

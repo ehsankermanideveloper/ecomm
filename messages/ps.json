@@ -554,5 +554,6 @@
     "retry-payment": "د تادیې بیا هڅه وکړئ",
     "Pay-using-Debit/Credit-Card": "د دبیت/کریډیټ کارت له لارې پیسې ورکړئ",
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "خپل فرمایش د دبیت/کریډیټ کارت له لارې بیا تادیه کړئ.",
-    "proceed-to-checkout": "مخکې لاړ شئ د تادیې لپاره"
+    "proceed-to-checkout": "مخکې لاړ شئ د تادیې لپاره",
+    "pay": "تادیه"
 }

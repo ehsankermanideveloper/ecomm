@@ -545,15 +545,16 @@
     "get-order-receipt": "Get Order Receipt",
     "order-items": "Order Items",
     "your-payment-has-been-successfully-processed-using-credit-card": "Your payment has been successfully processed using credit card ending {cart} .  No further action is needed — we’re preparing your order!",
-    "Credit-Card-Payment-Confirmation":"Credit Card Payment Confirmation",
-    "payment-issue–action-needed":"Payment Issue – Action Needed!",
-    "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful":"Thank you, {name}, for choosing 4Sough. Unfortunately, your order was not successful.",
-    "there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart":"There was an issue processing your payment with the credit card ending in {cart}",
-    "please-update-your-payment-information-to-complete-your-order":"Please update your payment information to complete your order.",
-    "if-you-need-assistance-or-have-any-questions-our-support-team-is-ready-to-help":"If you need assistance or have any questions, our support team is ready to help",
-    "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted":"If the payment is not received within next 2 hours, the order may be canceled, and future orders may be restricted",
-    "retry-payment":"Retry Payment",
-    "Pay-using-Debit/Credit-Card":"Pay using Debit/Credit Card",
-    "retry-payment-for-your-oder-with-Debit/Credit-Card":"Retry payment for your oder with a Debit/Credit-Card.",
-    "proceed-to-checkout":"Proceed to Checkout"
+    "Credit-Card-Payment-Confirmation": "Credit Card Payment Confirmation",
+    "payment-issue–action-needed": "Payment Issue – Action Needed!",
+    "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "Thank you, {name}, for choosing 4Sough. Unfortunately, your order was not successful.",
+    "there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart": "There was an issue processing your payment with the credit card ending in {cart}",
+    "please-update-your-payment-information-to-complete-your-order": "Please update your payment information to complete your order.",
+    "if-you-need-assistance-or-have-any-questions-our-support-team-is-ready-to-help": "If you need assistance or have any questions, our support team is ready to help",
+    "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted": "If the payment is not received within next 2 hours, the order may be canceled, and future orders may be restricted",
+    "retry-payment": "Retry Payment",
+    "Pay-using-Debit/Credit-Card": "Pay using Debit/Credit Card",
+    "retry-payment-for-your-oder-with-Debit/Credit-Card": "Retry payment for your oder with a Debit/Credit-Card.",
+    "proceed-to-checkout": "Proceed to Checkout",
+    "pay": "Pay"
 }

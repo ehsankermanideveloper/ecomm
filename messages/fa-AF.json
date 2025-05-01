@@ -553,5 +553,6 @@
     "retry-payment": "دوباره پرداخت کنید",
     "Pay-using-Debit/Credit-Card": "پرداخت با کارت اعتباری",
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری.",
-    "proceed-to-checkout": "ادامه به پرداخت"
+    "proceed-to-checkout": "ادامه به پرداخت",
+    "pay": "پرداخت"
 }
