@@ -21,7 +21,7 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
                     height={100}
                 />
                 {process?.env?.NEXT_PUBLIC_ENV && (
-                    <div className="absolute right-0 top-0 z-10 -translate-y-1/2 rounded-full bg-success-100 px-2 text-sm font-semibold capitalize text-success-600">
+                    <div className="text-md absolute right-0 top-0 z-10 -translate-y-1/2 rounded-full bg-success-100 px-2 font-semibold capitalize text-success-600">
                         {process.env.NEXT_PUBLIC_ENV}
                     </div>
                 )}

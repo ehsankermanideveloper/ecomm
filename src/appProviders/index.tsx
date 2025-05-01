@@ -24,8 +24,8 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
-import useUserData from '@/queries/user/useUserData'
 import GetInitialData from './GetInitialData'
+import Loading from '@/components/loading/Loading'
 
 type HeaderType = {
     title: string
@@ -73,6 +73,7 @@ export default function AppProviders({ children }: Props) {
                         <LoadScript
                             googleMapsApiKey={GOOGLE_MAPS_API_KEY}
                             libraries={['places']}
+                            loadingElement={<Loading />}
                         >
                             <QueryClientProvider client={queryClient}>
                                 <GetInitialData />

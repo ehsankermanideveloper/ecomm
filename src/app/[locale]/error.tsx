@@ -1,8 +1,7 @@
 'use client'
 
-import { useTranslations } from 'next-intl'
-import { useEffect } from 'react'
 import PageLayout from '@/components/PageLayout'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     error: Error
@@ -11,10 +10,6 @@ type Props = {
 
 export default function Error({ error, reset }: Props) {
     const t = useTranslations()
-
-    useEffect(() => {
-        console.error(error)
-    }, [error])
 
     return (
         <PageLayout title={t('error-page-title')}>
