@@ -552,5 +552,6 @@
     "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted": "اگر پرداخت ظرف دو ساعت آینده انجام نشود، سفارش لغو شده و سفارشات بعدی ممکن است محدود شوند.",
     "retry-payment": "دوباره پرداخت کنید",
     "Pay-using-Debit/Credit-Card": "پرداخت با کارت اعتباری",
-    "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری."
+    "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری.",
+    "proceed-to-checkout": "ادامه به پرداخت"
 }

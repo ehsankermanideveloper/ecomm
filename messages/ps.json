@@ -553,5 +553,6 @@
     "if-the-payment-is-not-received-within-next-2-hours-the-order-may-be-canceled-and-future-orders-may-be-restricted": "که په راتلونکو دوو ساعتونو کې تادیه ونه رسېږي، فرمایش به لغوه شي او راتلونکي فرمایشونه به محدود شي.",
     "retry-payment": "د تادیې بیا هڅه وکړئ",
     "Pay-using-Debit/Credit-Card": "د دبیت/کریډیټ کارت له لارې پیسې ورکړئ",
-    "retry-payment-for-your-oder-with-Debit/Credit-Card": "خپل فرمایش د دبیت/کریډیټ کارت له لارې بیا تادیه کړئ."
+    "retry-payment-for-your-oder-with-Debit/Credit-Card": "خپل فرمایش د دبیت/کریډیټ کارت له لارې بیا تادیه کړئ.",
+    "proceed-to-checkout": "مخکې لاړ شئ د تادیې لپاره"
 }
