@@ -38,6 +38,7 @@ export interface ButtonProps
         VariantProps<typeof buttonVariants> {
     asChild?: boolean
     loading?: boolean
+    textLoading?: boolean
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -48,6 +49,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             loading,
             size,
             children,
+            textLoading = true,
             variant,
             ...props
         },
@@ -64,7 +66,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             >
                 {loading ? (
                     <span className="inset-0 flex items-center justify-center">
-                        {t('loading')}
+                        {textLoading && t('loading')}
                         <svg
                             className="h-5 w-5 animate-spin text-primary-600"
                             xmlns="http://www.w3.org/2000/svg"

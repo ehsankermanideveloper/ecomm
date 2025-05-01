@@ -92,6 +92,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                 <Minus className="h-5 w-5" />
             </Button>
             <Button
+                textLoading={false}
                 loading={updateCartItemQuantity.isPending}
                 data-testid="qty"
                 variant="outline"
