@@ -36,7 +36,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     {t('cart-is-empty')}
                 </PopoverContent>
             ) : (
-                <PopoverContent className="relative flex max-h-[28rem] w-80 flex-col gap-4 overflow-hidden bg-white p-4">
+                <PopoverContent className="relative flex max-h-[30rem] w-80 flex-col gap-4 overflow-hidden bg-white p-4">
                     <div className="sticky top-0 w-full text-xl font-bold text-gray-950">
                         {cartT('shopping-cart')} (
                         {cart?.cartItems?.length
@@ -44,39 +44,40 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                             : 0}
                         )
                     </div>
-
-                    {cart?.cartItems?.map((product, index) => (
-                        <>
-                            {index > 0 && (
-                                <hr className="w-full border-t border-grayscale-300" />
-                            )}
-                            <div
-                                key={product?.id}
-                                className="flex flex-col items-center justify-start gap-2"
-                            >
-                                <div className="flex w-full justify-start gap-2">
-                                    <Image
-                                        priority={false}
-                                        className="h-20 w-20 rounded-lg bg-gray-400"
-                                        src={
-                                            product?.productInstance?.product
-                                                ?.galleries?.[0]?.file?.link
-                                        }
-                                        alt=""
-                                        width={80}
-                                        height={80}
-                                    />
-                                    <section className="flex w-full flex-col justify-between">
-                                        <div className="line-clamp-2 flex justify-between overflow-hidden text-ellipsis text-xs font-semibold text-grayscale-950">
-                                            <Link
-                                                // @ts-expect-error
-                                                href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
-                                            >
-                                                {
-                                                    product?.productInstance
-                                                        ?.product?.name
-                                                }
-                                                {/* <span className="text-base font-light text-[#101622]">
+                    <div className='flex flex-col h-full overflow-y-auto gap-4 '>
+                        {cart?.cartItems?.map((product, index) => (
+                            <>
+                                {index > 0 && (
+                                    <hr className="w-full border-t border-grayscale-300" />
+                                )}
+                                <div
+                                    key={product?.id}
+                                    className="flex flex-col items-center justify-start gap-2"
+                                >
+                                    <div className="flex w-full justify-start gap-2">
+                                        <Image
+                                            priority={false}
+                                            className="h-20 w-20 rounded-lg bg-gray-400"
+                                            src={
+                                                product?.productInstance
+                                                    ?.product?.galleries?.[0]
+                                                    ?.file?.link
+                                            }
+                                            alt=""
+                                            width={80}
+                                            height={80}
+                                        />
+                                        <section className="flex w-full flex-col justify-between">
+                                            <div className="line-clamp-2 flex justify-between overflow-hidden text-ellipsis text-xs font-semibold text-grayscale-950">
+                                                <Link
+                                                    // @ts-expect-error
+                                                    href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
+                                                >
+                                                    {
+                                                        product?.productInstance
+                                                            ?.product?.name
+                                                    }
+                                                    {/* <span className="text-base font-light text-[#101622]">
                                                                 {
                                                                     product
                                                                     ?.productInstance
@@ -84,18 +85,18 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                     ?.modelName
                                                                     }
                                                                     </span> */}
-                                            </Link>
-                                        </div>
+                                                </Link>
+                                            </div>
 
-                                        <ShowPrice
-                                            className="text-sm font-bold"
-                                            price={
-                                                product?.productInstance
-                                                    ?.formattedPrice
-                                            }
-                                        />
+                                            <ShowPrice
+                                                className="text-sm font-bold"
+                                                price={
+                                                    product?.productInstance
+                                                        ?.formattedPrice
+                                                }
+                                            />
 
-                                        {/* <div>
+                                            {/* <div>
                                                         {product
                                                         ?.productInstance
                                                         ?.fieldsValue
@@ -176,27 +177,28 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                                                                             </p>
                                                                                                                             )}
                                                                                                                             </div> */}
-                                    </section>
-                                </div>
-                                <div className="flex w-full flex-row justify-between">
-                                    <ShowItemQuantity product={product} />
+                                        </section>
+                                    </div>
+                                    <div className="flex w-full flex-row justify-between">
+                                        <ShowItemQuantity product={product} />
 
-                                    <Button
-                                        onClick={() =>
-                                            handleDeleteItem({
-                                                itemId: product?.id,
-                                            })
-                                        }
-                                        className="h-9 w-9 border-[#b0b0b0]"
-                                        variant="outline"
-                                        size="icon"
-                                    >
-                                        <Trash className="h-5 w-5 text-[#df5d54]" />
-                                    </Button>
+                                        <Button
+                                            onClick={() =>
+                                                handleDeleteItem({
+                                                    itemId: product?.id,
+                                                })
+                                            }
+                                            className="h-9 w-9 border-[#b0b0b0]"
+                                            variant="outline"
+                                            size="icon"
+                                        >
+                                            <Trash className="h-5 w-5 text-[#df5d54]" />
+                                        </Button>
+                                    </div>
                                 </div>
-                            </div>
-                        </>
-                    ))}
+                            </>
+                        ))}
+                    </div>
 
                     <div className="flex flex-row justify-between text-xs font-semibold text-grayscale-950">
                         <span>{t('subtotal')}</span>
