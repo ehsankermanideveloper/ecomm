@@ -54,7 +54,7 @@ export default function Cart() {
 
     const handleScrollToStep = (index: number) => {
         const ref = stepRefs.current[index]
-        if (ref) {
+        if (ref && isDesktop) {
             ref.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start',
