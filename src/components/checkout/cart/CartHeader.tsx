@@ -15,10 +15,9 @@ import ShowItemQuantity from './components/ShowItemQuantity'
 interface CartHeaderProps {}
 
 const CartHeader: FC<CartHeaderProps> = ({}) => {
-    const { cart, deleteItemFromCart } = useCartActions()
-
-    const cartT = useTranslations()
     const t = useTranslations()
+
+    const { cart, deleteItemFromCart } = useCartActions()
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
         deleteItemFromCart?.mutateAsync(itemId)
@@ -28,7 +27,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
         <PopoverCustom>
             <PopoverTrigger className="data-[state=open] flex items-center gap-2 ps-0 text-base-black hover:!bg-transparent">
                 <ShoppingCartIcon />
-                {cartT('cart')}
+                {t('cart')}
             </PopoverTrigger>
 
             {(cart?.cartItems?.length ?? 0) == 0 ? (
@@ -38,13 +37,13 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
             ) : (
                 <PopoverContent className="relative flex max-h-[30rem] w-80 flex-col gap-4 overflow-hidden bg-white p-4">
                     <div className="sticky top-0 w-full text-xl font-bold text-gray-950">
-                        {cartT('shopping-cart')} (
+                        {t('shopping-cart')} (
                         {cart?.cartItems?.length
                             ? `${cart?.cartItems?.length} ${t('total')} `
                             : 0}
                         )
                     </div>
-                    <div className='flex flex-col h-full overflow-y-auto gap-4 '>
+                    <div className="flex h-full flex-col gap-4 overflow-y-auto">
                         {cart?.cartItems?.map((product, index) => (
                             <>
                                 {index > 0 && (
