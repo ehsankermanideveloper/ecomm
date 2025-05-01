@@ -12,7 +12,7 @@ interface LogoWithTextProps {
 const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
     if (link)
         return (
-            <Link href={'/'} className="flex min-w-fit flex-row gap-2">
+            <Link href={'/'} className="relative flex min-w-fit flex-row gap-2">
                 <Image
                     src={Logo}
                     alt=""
@@ -20,6 +20,11 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
                     width={200}
                     height={100}
                 />
+                {process?.env?.NEXT_PUBLIC_ENV && (
+                    <div className="absolute right-0 top-0 z-10 -translate-y-1/2 rounded-full bg-success-100 px-2 text-sm font-semibold capitalize text-success-600">
+                        {process.env.NEXT_PUBLIC_ENV}
+                    </div>
+                )}
             </Link>
         )
     return (
