@@ -153,10 +153,12 @@ export default function Cart() {
                             <span className="font-medium">
                                 ({addresses?.result?.length} {t('addresses')})
                             </span>
-                            <AddNewAddressBtn
-                                addToCart
-                                className="me-5 ms-auto"
-                            />
+                            {currentStep === 'address' && (
+                                <AddNewAddressBtn
+                                    addToCart
+                                    className="me-5 ms-auto"
+                                />
+                            )}
                         </>
                     )}
                 </div>

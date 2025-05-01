@@ -520,7 +520,7 @@ const AddNewAddressModal = ({
                     </label>
                 </div>
 
-                <div className="sticky bottom-0 flex justify-start gap-3 bg-white pt-4">
+                <div className="sticky -bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4">
                     <Button variant="outline" type="button" onClick={onClose}>
                         {t('cancel')}
                     </Button>
@@ -540,6 +540,7 @@ const AddNewAddressModal = ({
             </form>
 
             <Modal2
+                onClose={() => setIsPin(false)}
                 component={
                     <div className="h-full overflow-y-auto px-4">
                         <MapWithMarker

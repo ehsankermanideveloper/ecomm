@@ -186,7 +186,7 @@ export default function MapWithMarker({
                 {t('address-shipment')}
             </p>
 
-            <div className="sticky bottom-0 flex items-center gap-3 bg-white pt-3">
+            <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
                 <Button type="button" variant="outline" onClick={backHandle}>
                     {t('back')}
                 </Button>

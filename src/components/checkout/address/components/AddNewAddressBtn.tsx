@@ -5,9 +5,9 @@ import { cn } from '@/lib/utils'
 import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
+import useResponsive from '@/lib/useResponsive'
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
-import useResponsive from '@/lib/useResponsive'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -78,7 +78,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             open={isOpen}
             trigger={triggerComponent ?? <Trigger />}
             modalName=""
-            onClose={onClose}
+            onClose={() => setIsOpen(false)}
             component={
                 <div className="h-full overflow-y-auto">
                     <HeaderComponent />
@@ -90,7 +90,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     />
                 </div>
             }
-            className="max-h-[92vh] max-w-[40rem] px-0"
+            className="h-full max-h-[92vh] max-w-[40rem] px-0"
         />
     )
 }
