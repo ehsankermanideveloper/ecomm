@@ -10,11 +10,14 @@ import { useState, type FC } from 'react'
 // import useFavorites from '@/queries/wishlists/useFavorites'
 import { useAppSelector } from '@/redux/store'
 import { selectAuth } from '@/redux/auth/authSlice'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+import { AuthModal } from '../auth/AuthModal'
 
 interface MobileNavigationProps {}
 
 const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const t = useTranslations()
+    const { hideModal, setModal } = useShowModal()
     // const { data } = useFavorites()
     const pathname = usePathname()
     const userData = useAppSelector(selectAuth)
@@ -22,16 +25,21 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
 
     const [selected, setSelected] = useState('Home')
 
+    const showAuthForm = () => {
+        if (!user) setModal(<AuthModal onClose={hideModal} />)
+    }
+
     const items = [
         {
             icon: (
                 <ProfileCircle
+                    onClick={showAuthForm}
                     variant={pathname === '/dashboard' ? 'Bold' : 'Outline'}
                     className="h-6 w-6"
                 />
             ),
             title: t('account'),
-            url: user ? '/dashboard' : '/auth',
+            url: user ? '/dashboard' : '',
         },
         // {
         //     icon: (
