@@ -2,16 +2,14 @@
 import { WalletCheck } from 'iconsax-react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { format } from 'date-fns'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-import calendarLocalDayPicker from '@/components/customCalendar/calendarLocalDayPicker'
+import CustomCalendar from '@/components/customCalendar'
 import { UploadImage } from '@/components/form'
 import { FileType } from '@/components/form/uploadImage/type'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import { Calendar } from '@/components/ui/calendar'
 import {
     Form,
     FormControl,
@@ -28,8 +26,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import useDir from '@/hooks/useDir'
-import { Locale } from '@/i18n/routing'
 import disableOnWheel from '@/lib/disableOnWheel'
 import { cn } from '@/lib/utils'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
@@ -37,10 +33,12 @@ import useOrderCountry from '@/queries/bankTransfer/useOrderContary'
 import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
 import { useQueryClient } from '@tanstack/react-query'
 import { CalendarIcon } from 'lucide-react'
+import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
+import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
 
 type Props = {
@@ -58,7 +56,6 @@ export default function BankPaymentConfirmation({
     handleClose,
 }: Props) {
     const { locale } = useParams()
-    const dir = useDir()
     const t = useTranslations()
     const queryClient = useQueryClient()
     const [filesID, setFilesID] = useState<FileType[]>([])
@@ -66,8 +63,14 @@ export default function BankPaymentConfirmation({
     const [isSubmit, setIsSubmit] = useState(false)
     const [referenceCode, setReferenceCode] = useState<string | undefined>()
     const [amount, setAmount] = useState<string | undefined>()
-    const [date, setDate] = useState<Date>()
+    const [date, setDate] = useState<string | undefined>()
     const [openCalendar, setOpenCalendar] = useState<boolean>(false)
+
+    const refCalendar = useRef<HTMLDivElement>(null)
+
+    useOnClickOutside(refCalendar, () => {
+        setOpenCalendar(false)
+    })
 
     const { data: countryData } = useOrderCountry(orderCode)
 
@@ -142,8 +145,9 @@ export default function BankPaymentConfirmation({
     }, [data?.result?.remaining?.pending?.fixed?.value])
 
     useEffect(() => {
+        console.log({ date })
         setOpenCalendar(false)
-        if (date) setValue('date', date)
+        if (date) setValue('date', new Date(date))
     }, [date])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
@@ -204,6 +208,8 @@ export default function BankPaymentConfirmation({
         }
     }, [filesID])
 
+    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+
     return (
         <div
             className={cn(
@@ -243,7 +249,11 @@ export default function BankPaymentConfirmation({
                                     )}
                                 >
                                     {date ? (
-                                        format(date, 'PPP')
+                                        isJalaali ? (
+                                            moment(date).format('jYYYY/jMM/jDD')
+                                        ) : (
+                                            moment(date).format('YYYY/MM/DD')
+                                        )
                                     ) : (
                                         <span>{t('pick-date')}</span>
                                     )}
@@ -251,24 +261,19 @@ export default function BankPaymentConfirmation({
                                 </Button>
                             </FormControl>
                             {openCalendar && (
-                                <Calendar
-                                    className="absolute top-12 z-50 rounded-2xl border border-grayscale-300 bg-white"
-                                    mode="single"
-                                    selected={date}
-                                    onSelect={setDate}
-                                    disabled={(date) => {
-                                        const orderDateObj = new Date(
-                                            orderDate ?? ''
-                                        )
-                                        orderDateObj.setHours(0, 0, 0, 0)
-                                        return date < orderDateObj // غیرفعال کردن روزهای قبل از orderDate
-                                    }}
-                                    initialFocus
-                                    locale={
-                                        calendarLocalDayPicker[locale as Locale]
-                                    }
-                                    dir={dir}
-                                />
+                                <div
+                                    ref={refCalendar}
+                                    className="absolute start-4 top-full mt-2 inline-block max-w-max"
+                                >
+                                    <CustomCalendar
+                                        date={date}
+                                        setDate={setDate}
+                                        // calendarTodayClassName="calendarToday"
+                                        calendarSelectedDayClassName="!bg-green-500 text-white"
+                                        minAge={0}
+                                        maxAge={1}
+                                    />
+                                </div>
                             )}
                             <FormMessage />
                         </FormItem>

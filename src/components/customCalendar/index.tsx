@@ -25,7 +25,7 @@ type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
 
 interface CustomCalendarProps
     extends Optional<CalendarProps<DayValue>, 'value'> {
-    date?: string
+    date?: string | undefined
     setDate?: Dispatch<SetStateAction<string | undefined>>
     dateFormat?: string
     minAge?: number
@@ -47,7 +47,7 @@ export const CustomCalendar = React.memo(
         onDateChange,
         ...props
     }: CustomCalendarProps) => {
-        const { locale = 'en' } = useParams()
+        const { locale } = useParams()
         const isJalaali = locale === 'fa-AF' || locale === 'ps'
 
         const getDateObject = useCallback(
@@ -87,7 +87,7 @@ export const CustomCalendar = React.memo(
             [isJalaali, minAge, onError]
         )
 
-        const maximumDate = useMemo(
+        const minimumDate = useMemo(
             () => ({
                 year: isJalaali
                     ? Number(moment().format('jYYYY')) - minAge
@@ -102,17 +102,11 @@ export const CustomCalendar = React.memo(
             [isJalaali, minAge]
         )
 
-        const minimumDate = useMemo(
+        const maximumDate = useMemo(
             () => ({
-                year: isJalaali
-                    ? Number(moment().format('jYYYY')) - maxAge
-                    : moment().year() - maxAge,
-                month: isJalaali
-                    ? Number(moment().format('jMM'))
-                    : moment().month() + 1,
-                day: isJalaali
-                    ? Number(moment().format('jDD'))
-                    : moment().date(),
+                year: minimumDate.year + maxAge,
+                month: minimumDate.month,
+                day: minimumDate.day,
             }),
             [isJalaali, maxAge]
         )
@@ -150,7 +144,7 @@ export const CustomCalendar = React.memo(
                 locale={
                     calendarLocale[locale as keyof CalendarLocale] || calendarEN
                 }
-                value={getDateObject(date)}
+                value={getDateObject(date as string)}
                 onChange={handleDateChange}
                 maximumDate={maximumDate}
                 minimumDate={minimumDate}
