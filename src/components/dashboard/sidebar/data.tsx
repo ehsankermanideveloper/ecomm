@@ -24,7 +24,7 @@ export const menuData = [
     {
         icon: <Bag2 size="1.5rem" variant="Outline" />,
         name: 'Order & Return',
-        link: '/dashboard/order/1',
+        link: '/dashboard/order',
     },
     {
         icon: <Heart size="1.5rem" variant="Outline" />,
@@ -67,7 +67,7 @@ export const menuData_ps = [
     {
         icon: <Bag2 size="1.5rem" variant="Outline" />,
         name: 'امر وکړئ او بیرته راشئ',
-        link: '/dashboard/order/1',
+        link: '/dashboard/order',
     },
     {
         icon: <Heart size="1.5rem" variant="Outline" />,
@@ -109,7 +109,7 @@ export const menuData_fa = [
     {
         icon: <Bag2 size="1.5rem" variant="Outline" />,
         name: 'سفارش و بازگشت',
-        link: '/dashboard/order/1',
+        link: '/dashboard/order',
     },
     {
         icon: <Heart size="1.5rem" variant="Outline" />,

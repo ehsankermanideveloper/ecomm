@@ -1,6 +1,6 @@
 'use client'
 import { Link } from '@/navigation'
-import useOrderCount from '@/queries/order/useOrderCount'
+import useOrderCount, { OrderTabEnum } from '@/queries/order/useOrderCount'
 import { BoxTick, Convert3DCube } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { Fragment, ReactNode } from 'react'
@@ -15,7 +15,7 @@ export default function OrderDashboard() {
             color: '#417FE6',
             count:
                 orderCounts?.data?.result?.filter(
-                    (item) => item.type === 1
+                    (item) => item.type === OrderTabEnum.PENDING
                 )?.[0]?.count ?? 0,
             icon: <Convert3DCube size="3rem" variant="Outline" />,
         },
@@ -24,7 +24,7 @@ export default function OrderDashboard() {
             color: '#7CCE56',
             count:
                 orderCounts?.data?.result?.filter(
-                    (item) => item.type === 6
+                    (item) => item.type === OrderTabEnum.DELIVERED
                 )?.[0]?.count ?? 0,
             icon: <BoxTick size="3rem" variant="Outline" />,
         },
@@ -33,7 +33,7 @@ export default function OrderDashboard() {
             color: '#FF4747',
             count:
                 orderCounts?.data?.result?.filter(
-                    (item) => item.type === 3
+                    (item) => item.type === OrderTabEnum.CANCELLED
                 )?.[0]?.count ?? 0,
             icon: <BoxTick size="3rem" variant="Outline" />,
         },
