@@ -40,7 +40,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
     const copyURL = () => {
         setIsCopy(true)
         navigator.clipboard
-            .writeText(currentURL)
+            .writeText(decodeURIComponent(currentURL))
             .then(() => {
                 setTimeout(() => {
                     setIsCopy(false)
