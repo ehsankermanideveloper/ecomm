@@ -13,7 +13,7 @@ const HamburgerMenu: FC<HamburgerMenuProps> = ({}) => {
     }
     return (
         <>
-            <MenuList open={isOpen} onClose={toggleMenu} />
+            {isOpen && <MenuList open={isOpen} onClose={toggleMenu} />}
 
             <button
                 onClick={toggleMenu}

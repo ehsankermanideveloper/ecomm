@@ -22,6 +22,11 @@ export const languages = async (): Promise<Response<LanguagesResultType[]>> =>
 
 export default function useLanguages() {
     return useQuery({
+        refetchOnMount: false,
+        refetchOnReconnect: false,
+        refetchOnWindowFocus: false,
+        staleTime: 1000 * 60 * 60,
+
         queryKey: ['languages'],
         queryFn: languages,
     })

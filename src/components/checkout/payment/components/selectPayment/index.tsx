@@ -8,11 +8,14 @@ import { useCheckStripe } from '@/queries/cart/checkAvalableStripe'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useEffect, useState, type FC } from 'react'
 import Image from 'next/image'
+import { useParams } from 'next/navigation'
 
 interface SelectPaymentProps {}
 
 const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const dir = useDir()
+    const { step } = useParams()
+
     const { cart, secretKeyByCartId } = useCartActions()
     const [clientSecret, setClientSecret] = useState<string | null>(null)
     const availablePaymentMethods = cart?.availablePaymentMethods
@@ -44,7 +47,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     }
 
     useEffect(() => {
-        if (selectedStripe()) secretKeyByCartId.mutate()
+        if (selectedStripe() && step === 'payment') secretKeyByCartId.mutate()
     }, [selectedPaymentMethodId])
 
     useEffect(() => {

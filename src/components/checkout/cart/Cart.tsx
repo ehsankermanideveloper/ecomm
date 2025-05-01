@@ -27,7 +27,7 @@ import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import { cn } from '@/lib/utils'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 
-type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
+export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
 enum HeaderContent {
     'cart' = '',
