@@ -135,10 +135,6 @@ export default function ProductPageMobile({
 
             <hr className="border-t-8" />
 
-            <RelatedProduct categorySlug={product?.product?.category?.slug} />
-
-            <hr className="border-t-8" />
-
             <ContainerPrimary className="p-5">
                 <div className="rounded-2xl p-5 shadow-xl">
                     <AboutProduct
@@ -156,6 +152,9 @@ export default function ProductPageMobile({
                 />
             </ContainerPrimary> */}
 
+            <RelatedProduct categorySlug={product?.product?.category?.slug} />
+
+            <hr className="border-t-8" />
             <ProductReviews
                 productId={product?.suggestedInstance?.slug ?? ''}
                 instanceId={product?.suggestedInstance?.id ?? ''}

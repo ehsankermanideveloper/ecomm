@@ -65,8 +65,8 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <CustomCalendar
                     date={date}
                     setDate={setDate}
-                    minAge={5}
-                    maxAge={100}
+                    minAge={80}
+                    maxAge={73}
                     // calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="!bg-green-500 text-white"
                 />

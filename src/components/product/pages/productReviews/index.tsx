@@ -27,7 +27,7 @@ const productReviews: FC<productReviewsProps> = ({
     if (data?.result?.length ?? 0)
         return (
             <ContainerPrimary className="flex flex-row items-start justify-start">
-                <ContainerProduct className="ms-0 mt-10 text-start">
+                <ContainerProduct className="ms-0 mt-10 pt-3 text-start">
                     <CustomerRatings productInstanceId={instanceId} />
 
                     {(data?.result?.length ?? 0) > 0 && (
