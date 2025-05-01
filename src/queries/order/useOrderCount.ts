@@ -9,14 +9,23 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { ResultOrder } from './type'
 
+export enum OrderTabEnum {
+    DELIVERED = 'DELIVERED',
+    CANCELLED = 'CANCELLED',
+    RETURNED = 'RETURNED',
+    PAYMENT_PENDING = 'PAYMENT_PENDING',
+    PENDING = 'PENDING',
+}
+
 type OrderCount = {
     count: string
-    type: 1 | 2 | 3 | 4 | 5 | 6
+    query: string
     title: string
+    type: OrderTabEnum
 }
 
 export const getOrdersCountApi = async (): Promise<Response<OrderCount[]>> => {
-    const res = await fetchWithAuth('/orders/status')
+    const res = await fetchWithAuth('/orders/tabs')
     return res.json()
 }
 
@@ -29,20 +38,27 @@ export const getOrdersApi = async (
     return res.json()
 }
 
-export default function useOrderList(
-    status?: string | number | (number | string)[]
-) {
+export default function useOrderList(type?: string | null) {
+ 
+
     const orderCounts = useQuery({
         queryKey: ['orders-Status'],
         queryFn: getOrdersCountApi,
     })
 
+   
+
     const orders = useInfiniteQuery({
-        queryKey: ['Orders', status],
-        enabled: !!status,
+        queryKey: ['Orders', type],
+        enabled: !!type,
         queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
+            const params = new URLSearchParams({
+                size: '50',
+                offset: pageParam?.toString() || '0',
+            })
+
             const response = await fetchWithAuth(
-                `/orders?size=100&offset=${pageParam}&${status && arrayToQueryString({ name: 'status', value: status })}`
+                `/orders/tabs/${type}?${params.toString()}`
             )
             return await response.json()
         },

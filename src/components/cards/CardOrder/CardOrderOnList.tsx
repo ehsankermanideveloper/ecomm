@@ -1,21 +1,20 @@
 'use client'
 import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
-import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
 import { useRouter } from '@/navigation'
-import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
+import { ResultOrder } from '@/queries/order/type'
 import { useParams } from 'next/navigation'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 
 export default function CardOrder(order: ResultOrder) {
     const router = useRouter()
-    const { slug, code } = useParams()
+    const { type, code } = useParams()
     const { status, items: products, orderCode, cart } = order
     // const [showProduct, setShowProduct] = useState<boolean>(true)
 
     const handleClick = (id: string) => {
         // @ts-expect-error
-        if (!code) router.push(`/dashboard/order/${slug}/details/${id}`)
+        if (!code) router.push(`/dashboard/order/${type}/details/${id}`)
     }
 
     return (

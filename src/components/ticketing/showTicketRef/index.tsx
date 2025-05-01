@@ -1,5 +1,6 @@
 const clientUrl = process.env.NEXT_PUBLIC_CLIENT_URL
 import { cn } from '@/lib/utils'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
 
 import {
     OrderReference,
@@ -44,7 +45,7 @@ const ShowTicketRef: FC<ShowTicketRefProps> = ({ ticket, className }) => {
                         'text-xs text-blue-400 underline lg:text-base',
                         className
                     )}
-                    href={`/${locale}/dashboard/order/1/details/${orderRef?.orderCode}`}
+                    href={`/${locale}/dashboard/order/${OrderTabEnum.PENDING}/details/${orderRef?.orderCode}`}
                 >
                     Order #{orderRef?.orderCode}
                 </Link>

@@ -70,7 +70,7 @@ export default function OrderDetails() {
             if (res?.success) {
                 await orders.refetch()
                 await orderCounts.refetch()
-                router.push(`/${locale}/dashboard/order/1`)
+                router.push(`/${locale}/dashboard/order`)
             }
         },
     })
