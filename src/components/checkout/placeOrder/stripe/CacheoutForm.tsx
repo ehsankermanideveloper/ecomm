@@ -90,7 +90,9 @@ const CheckoutForm = ({ showButton,orderCode}: CheckoutFormByNameProps) => {
     }
 
     useEffect(() => {
-        if (placeOrder?.data?.success === true) handleSubmitPayment()
+        if (placeOrder?.data?.success === true) {
+            setMessage('')
+            handleSubmitPayment()}
         else if (placeOrder?.data?.snackbar?.message)
             setMessage(placeOrder?.data?.snackbar?.message)
         else if (placeOrder?.data?.success === false)
