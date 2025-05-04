@@ -104,7 +104,9 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                                         src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
                                         alt=""
                                     />
-                                    {language?.localeName}
+                                    <span id="language-text">
+                                        {language?.localeName}
+                                    </span>
                                 </div>
                             </SelectItem>
                         ))}

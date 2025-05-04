@@ -97,9 +97,9 @@
     "checkout-calculated": "د چیک آوټ په وخت محاسبه شوی",
     "total-estimated": "ټاکل شوی مجموعه",
     "order-my": "زما فرمایش",
-    "order-canceled": "فرمایش لغوه شوی",
-    "order-delivered": "فرمایش تحویل شوی",
-    "order-progress": "فرمایش پرمختګ کې دی",
+    "order-canceled": "لغوه شوی",
+    "order-delivered": "تحویل شوی",
+    "order-progress": "جاري",
     "order": "فرمایش",
     "orders": "فرمایشونه",
     "favorite-my-list": "زما خوښ لیست",
@@ -259,7 +259,7 @@
     "View-All-Favorites": "ټولې خوښې وګورئ",
     "Signin": "ننوتل",
     "profile": "پروفایل",
-    "logout": "وتل",
+    "logout": "له حسابه وتل",
     "category": "کټګورۍ",
     "all-Categories": "ټولې کټګورۍ",
     "Search-Any-things-at-Chaharsough-online-Store": "په څلورسوغ آنلاین پلورنځي کې هر څه وپلټئ",
@@ -555,5 +555,6 @@
     "Pay-using-Debit/Credit-Card": "د دبیت/کریډیټ کارت له لارې پیسې ورکړئ",
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "خپل فرمایش د دبیت/کریډیټ کارت له لارې بیا تادیه کړئ.",
     "proceed-to-checkout": "مخکې لاړ شئ د تادیې لپاره",
-    "pay": "تادیه"
+    "pay": "تادیه",
+    "write-review": "نظر ولیکئ"
 }

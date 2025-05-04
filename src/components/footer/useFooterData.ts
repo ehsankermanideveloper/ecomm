@@ -34,10 +34,10 @@ const useFooterData = () => {
             { name: t('about-us'), link: '/about-us' },
             { name: t('contact-us'), link: '/contact-us' },
             // { name: t('help-&-support'), link: '/tutorial' },
-            {
-                name: t('seller-center'),
-                link: 'https://ecomm-dev-seller.liara.run',
-            },
+            // {
+            //     name: t('seller-center'),
+            //     link: 'https://ecomm-dev-seller.liara.run',
+            // },
         ],
     }
 
@@ -45,10 +45,10 @@ const useFooterData = () => {
         title: t('account'),
         items: [
             { name: t('your-account'), link: '/dashboard/profile' },
-            { name: t('your-orders'), link: '/dashboard/order/current' },
+            { name: t('your-orders'), link: '/dashboard/order' },
             {
                 name: t('return-&-replacements'),
-                link: '/dashboard/order',
+                link: '/dashboard/order/RETURNED',
             },
         ],
     }

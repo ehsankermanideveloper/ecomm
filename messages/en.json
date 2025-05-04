@@ -179,9 +179,9 @@
     "checkout-calculated": "Calculated at checkout",
     "total-estimated": "Estimated total",
     "order-my": "Order My",
-    "order-canceled": "Order Canceled",
-    "order-delivered": "Order Delivered",
-    "order-progress": "Order Progress",
+    "order-canceled": "Canceled",
+    "order-delivered": "Delivered",
+    "order-progress": "Progress",
     "order": "Order",
     "orders": "Orders",
     "favorite-my-list": "My Favorite List",
@@ -556,5 +556,7 @@
     "Pay-using-Debit/Credit-Card": "Pay using Debit/Credit Card",
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "Retry payment for your oder with a Debit/Credit-Card.",
     "proceed-to-checkout": "Proceed to Checkout",
-    "pay": "Pay"
+    "pay": "Pay",
+
+    "write-review": "Write Review"
 }
