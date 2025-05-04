@@ -88,7 +88,7 @@ export type SuggestedInstanceProps = {
         }
     }
     fieldsValue: {
-        type: 'select' | 'color' | 'multi_select'
+        type: 'select' | 'color' | 'multi_select' | 'text'
 
         id: string
         fieldId: string

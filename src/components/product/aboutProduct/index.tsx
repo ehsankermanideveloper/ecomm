@@ -61,21 +61,24 @@ export default function AboutProduct({
                     <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>
-                    
+
                     <AccordionContent aria-label="Specification">
-                        {suggestedInstance?.fieldsValue?.length ? (
-                            <ul className="grid w-full list-disc grid-cols-1 md:grid-cols-2 gap-y-2.5 ps-5 text-wrap">
+                        {(suggestedInstance?.fieldsValue ?? [])?.length > 0 ? (
+                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5 md:grid-cols-2">
                                 {suggestedInstance?.fieldsValue?.map(
                                     ({ id, field, type, options }) => (
                                         <li
-                                            className="capitalize flex flex-row justify-start items-center "
+                                            className="flex flex-row items-center justify-start capitalize"
                                             key={`specification-item-${id}`}
                                         >
                                             <span className="font-semibold">
                                                 {field?.name}:
                                             </span>
+
                                             <span className="ms-1 text-wrap">
-                                                {type === 'select' &&
+                                                {(type === 'select' ||
+                                                    type === 'text' ||
+                                                    type === 'multi_select') &&
                                                     options
                                                         ?.map(
                                                             (item) =>
@@ -94,16 +97,6 @@ export default function AboutProduct({
                                                         }}
                                                     />
                                                 ))}
-
-                                            <span className="ms-1 text-wrap">
-                                                {type === 'multi_select' &&
-                                                    options
-                                                        ?.map(
-                                                            (item) =>
-                                                                item?.value
-                                                        )
-                                                        .join(', ')}
-                                            </span>
                                         </li>
                                     )
                                 )}
