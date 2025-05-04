@@ -45,10 +45,10 @@ const useFooterData = () => {
         title: t('account'),
         items: [
             { name: t('your-account'), link: '/dashboard/profile' },
-            { name: t('your-orders'), link: '/dashboard/order/current' },
+            { name: t('your-orders'), link: '/dashboard/order' },
             {
                 name: t('return-&-replacements'),
-                link: '/dashboard/order',
+                link: '/dashboard/order/RETURNED',
             },
         ],
     }

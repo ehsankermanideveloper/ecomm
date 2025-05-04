@@ -59,20 +59,21 @@ export function MegaMenu() {
                         <NavigationMenuItem>
                             <CategoryMenu />
                         </NavigationMenuItem>
-                        {menuData?.result?.map((item) => (
-                            <NavigationMenuItem key={item.slug}>
-                                <Link
-                                    className={cn(
-                                        navigationMenuTriggerStyle(),
-                                        'bg-transparent'
-                                    )}
-                                    // @ts-expect-error
-                                    href={`/search/${item.slug}`}
-                                >
-                                    {item.name}
-                                </Link>
-                            </NavigationMenuItem>
-                        ))}
+                        {menuData?.result?.length &&
+                            menuData?.result?.map((item) => (
+                                <NavigationMenuItem key={item.slug}>
+                                    <Link
+                                        className={cn(
+                                            navigationMenuTriggerStyle(),
+                                            'bg-transparent'
+                                        )}
+                                        // @ts-expect-error
+                                        href={`/search/${item.slug}`}
+                                    >
+                                        {item.name}
+                                    </Link>
+                                </NavigationMenuItem>
+                            ))}
                     </NavigationMenuList>
                 </NavigationMenu>
 
