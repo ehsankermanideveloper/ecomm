@@ -59,7 +59,7 @@ export function MegaMenu() {
                         <NavigationMenuItem>
                             <CategoryMenu />
                         </NavigationMenuItem>
-                        {menuData?.result?.length &&
+                        {(menuData?.result ?? [])?.length > 0 &&
                             menuData?.result?.map((item) => (
                                 <NavigationMenuItem key={item.slug}>
                                     <Link

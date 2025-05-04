@@ -19,7 +19,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
     const dir = useDir()
 
     return (
-        categoryData.data?.result?.length && (
+        (categoryData.data?.result ?? [])?.length && (
             <Menubar className="border-none bg-transparent" dir={dir}>
                 {categoryData.data?.result?.map((item) => (
                     <MenubarMenu key={item?.id}>

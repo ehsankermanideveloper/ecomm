@@ -9,28 +9,30 @@ interface indexProps {}
 const MobileFeaturedCategories: FC<indexProps> = ({}) => {
     const t = useTranslations()
     const { data } = useMenuCategories()
-    const menuItems = data?.result
+    const menuItems = data?.result ?? []
     return (
-        <ul className="scroll-0 flex h-12 w-full flex-row items-center justify-start gap-4 overflow-auto bg-primary-50 px-4 text-sm font-normal text-grayscale-950">
-            <li className="font-bold">
-                <Link href={'/'}>{t('categories')}</Link>
-            </li>
-            <li>
-                <div className="h-4 w-[0.125rem] bg-grayscale-950" />
-            </li>
-            {menuItems?.map((item) => (
-                <li key={item?.id}>
-                    <Link
-                        key={item?.name}
-                        // @ts-expect-error
-                        href={`/search/${item?.slug}`}
-                        className="truncate"
-                    >
-                        {item?.name}
-                    </Link>
+        menuItems?.length > 0 && (
+            <ul className="scroll-0 flex h-12 w-full flex-row items-center justify-start gap-4 overflow-auto bg-primary-50 px-4 text-sm font-normal text-grayscale-950">
+                <li className="font-bold">
+                    <Link href={'/'}>{t('categories')}</Link>
                 </li>
-            ))}
-        </ul>
+                <li>
+                    <div className="h-4 w-[0.125rem] bg-grayscale-950" />
+                </li>
+                {menuItems?.map((item) => (
+                    <li key={item?.id}>
+                        <Link
+                            key={item?.name}
+                            // @ts-expect-error
+                            href={`/search/${item?.slug}`}
+                            className="truncate"
+                        >
+                            {item?.name}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        )
     )
 }
 export default MobileFeaturedCategories
