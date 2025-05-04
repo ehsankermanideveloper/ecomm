@@ -83,7 +83,7 @@ export default function ReviewWaitingCard({
                         modalName=""
                         trigger={
                             <button className="flex items-center justify-center gap-2 rounded-xl border border-primary-600 py-2 text-primary-600 md:w-80 lg:w-full">
-                                <Messages2 /> Write Review
+                                <Messages2 /> {t('write-review')}
                             </button>
                         }
                         component={(props) => (

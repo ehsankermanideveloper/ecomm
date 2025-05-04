@@ -554,5 +554,7 @@
     "Pay-using-Debit/Credit-Card": "پرداخت با کارت اعتباری",
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری.",
     "proceed-to-checkout": "ادامه به پرداخت",
-    "pay": "پرداخت"
+    "pay": "پرداخت",
+
+    "write-review": "نوشتن نظر"
 }

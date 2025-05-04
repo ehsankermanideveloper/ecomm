@@ -33,7 +33,7 @@ export const menuData = [
     },
     {
         icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'Write & Reviews',
+        name: 'Write Reviews',
         link: '/dashboard/reviews',
     },
     {
@@ -76,7 +76,7 @@ export const menuData_ps = [
     },
     {
         icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'ولیکئ او بیاکتنې وکړئ',
+        name: 'تبصرې ولیکئ',
         link: '/dashboard/reviews',
     },
     {
@@ -118,7 +118,7 @@ export const menuData_fa = [
     },
     {
         icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'نوشتن و نظرات',
+        name: 'نوشتن نظرات',
         link: '/dashboard/reviews',
     },
     {
