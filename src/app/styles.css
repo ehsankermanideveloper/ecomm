@@ -97,6 +97,10 @@
         text-align: start;
     }
 
+    #language-text {
+        font-family: var(--Vazirmatn);
+    }
+
     /* width */
     ::-webkit-scrollbar {
         @apply h-2 w-1.5;
