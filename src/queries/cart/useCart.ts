@@ -446,16 +446,8 @@ export const useCartActions = () => {
     const placeOrder = useMutation({
         mutationFn: async () => await placeOrderAPI(),
         onSuccess: async (data) => {
-            let retryCount = 0
-            while (retryCount < 5 && data?.success !== true) {
-                retryCount++
-                data = await placeOrderAPI()
-            }
-            if (data?.success === true) {
-                await newCartId()
-            } else {
-                toast.error('Failed to place order after 5 retries.')
-            }
+            if (data.success === true) await newCartId()
+
             setLoading(false)
         },
         onMutate: () => {

@@ -6,7 +6,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 interface CheckoutFormByNameProps {
@@ -16,6 +16,8 @@ interface CheckoutFormByNameProps {
 
 const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
     const { placeOrder, refetch } = useCartActions()
+    const renderCount = useRef(0)
+
     const stripe = useStripe()
     const [cardholderName, setCardholderName] = useState('')
     const [cardholderNameError, setCardholderNameError] = useState<
@@ -93,7 +95,16 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
         if (placeOrder?.data?.success === true) {
             setMessage('')
             handleSubmitPayment()
-        } else if (placeOrder?.data?.snackbar?.message)
+        } else if (
+            renderCount.current < 5 &&
+            placeOrder?.data?.snackbar?.message
+        ) {
+            setMessage('')
+            placeOrder.mutate()
+        } else if (
+            renderCount.current >= 5 &&
+            placeOrder?.data?.snackbar?.message
+        )
             setMessage(placeOrder?.data?.snackbar?.message)
         else if (placeOrder?.data?.success === false)
             setMessage(`❌ ${t('payment-error')}`)
@@ -160,7 +171,7 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
                                 handleSubmitPayment()
                             }}
                         >
-                           { t('pay')}
+                            {t('pay')}
                         </Button>
                     )}
                 </div>

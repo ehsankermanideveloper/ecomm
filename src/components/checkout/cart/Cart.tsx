@@ -36,6 +36,8 @@ enum HeaderContent {
     'payment' = 'Select Payment Method',
 }
 
+
+
 const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
     cart: { next: 'address', index: 0 },
     address: { next: 'delivery', index: 1 },

@@ -196,7 +196,7 @@
     "my-list": "زما لیست",
     "my-comments": "زما تبصرې",
     "comments-waiting": "د تبصرې انتظار",
-    "write-review": "لیکلو & کتنې",
+    "write-reviews": "لیکلو & کتنې",
     "loading": "بار کول...",
     "no-comments": "هیڅ تبصره شتون نلري.",
     "checking-in": "چک کول",
@@ -557,5 +557,9 @@
     "proceed-to-checkout": "مخکې لاړ شئ د تادیې لپاره",
     "pay": "تادیه",
     "write-review": "نظر ولیکئ",
-    "out-of-stock": "ذخیره نه لري"
+    "out-of-stock": "ذخیره نه لري",
+    "Proceed-to-Checkout": "مخکې لاړ شئ تر چیک آوټ",
+    "Confirm-Shipping-Address": "د لېږدونې پته تایید کړئ",
+    "Confirm-Delivery-Method": "د سپارلو طریقه تایید کړئ",
+    "Place-Your-Order": "خپل فرمایش ثبت کړئ"
 }

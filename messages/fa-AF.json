@@ -210,7 +210,7 @@
     "my-list": "لیست من",
     "my-comments": "نظرات من",
     "comments-waiting": "منتظر نظر هستیم",
-    "write-review": "دیدگاه‌ها",
+    "write-reviews": "دیدگاه‌ها",
     "loading": "در حال بارگذاری...",
     "no-comments": "هیچ نظری موجود نیست.",
     "checking-in": "در حال بررسی",
@@ -555,7 +555,10 @@
     "retry-payment-for-your-oder-with-Debit/Credit-Card": "پرداخت مجدد سفارش خود با کارت اعتباری.",
     "proceed-to-checkout": "ادامه به پرداخت",
     "pay": "پرداخت",
-
     "write-review": "نوشتن نظر",
-    "out-of-stock": "ناموجود"
+    "out-of-stock": "ناموجود",
+    "Proceed-to-Checkout": "ادامه به پرداخت",
+    "Confirm-Shipping-Address": "تأیید آدرس ارسال",
+    "Confirm-Delivery-Method": "تأیید روش تحویل",
+    "Place-Your-Order": "ثبت سفارش شما"
 }

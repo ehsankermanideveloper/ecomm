@@ -33,7 +33,7 @@ export default function ReviewPage() {
 
     return (
         <LayoutMobile
-            title={t('write-review')}
+            title={t('write-reviews')}
             backUrl="/dashboard"
             className="rounded-2xl bg-white p-6"
         >

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 import DiscountCart from '../address/components/DiscountCart'
 import { useParams } from 'next/navigation'
+import { BoxTick, Location, ShoppingCart, Truck } from 'iconsax-react'
 
 interface OrderSummaryProps {
     className?: string
@@ -70,31 +71,54 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         </span>
     )
 
-    const commonButtonClasses =
-        'float-right h-12 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:py-4 lg:text-lg'
+    const ButtonText = (step: string): { text: string; icon: ReactNode } => {
+        switch (step) {
+            case 'cart':
+                return {
+                    text: t('Proceed-to-Checkout'),
+                    icon: <ShoppingCart />,
+                }
+            case 'address':
+                return {
+                    text: t('Confirm-Shipping-Address'),
+                    icon: <Location />,
+                }
 
-    const ActionButton = ({ className }: { className?: string }) => (
-        <Button
-            loading={isLoading}
-            type={submit ? 'submit' : 'button'}
-            name="checkout"
-            disabled={disabledButton || isLoading}
-            className={cn(commonButtonClasses, className)}
-            onClick={onClickHandle}
-        >
-            {translateCheckout.rich('continue-checkout', {
-                span: (chunks) => (
-                    <span className="mx-1 hidden lg:inline">{chunks}</span>
-                ),
-            })}
-        </Button>
-    )
+            case 'delivery':
+                return { text: t('Confirm-Delivery-Method'), icon: <Truck /> }
+            case 'payment':
+                return { text: t('Place-Your-Order'), icon: <BoxTick /> }
+            default:
+                return {
+                    text: t('Proceed-to-Checkout'),
+                    icon: <ShoppingCart />,
+                }
+        }
+    }
+    const ActionButton = ({ className }: { className?: string }) => {
+        return (
+            <Button
+                loading={isLoading}
+                type={submit ? 'submit' : 'button'}
+                name="checkout"
+                disabled={disabledButton || isLoading}
+                className={cn(
+                    'flex w-full flex-row justify-center gap-4 rounded-[0.75rem] text-base font-semibold lg:h-fit lg:text-lg',
+                    className
+                )}
+                onClick={onClickHandle}
+            >
+                <span>{ButtonText(step as string)?.icon}</span>
+                <span>{ButtonText(step as string)?.text}</span>
+            </Button>
+        )
+    }
 
     return (
         <>
             <div
                 className={cn(
-                    'flex h-fit w-full flex-col items-start justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
+                    'flex h-fit w-full flex-col items-center justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
                     className
                 )}
             >
@@ -154,7 +178,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                <ActionButton className="mb-4 hidden lg:inline-block" />
+                <ActionButton className="mb-4 hidden lg:flex py-3" />
             </div>
             <div
                 className={cn(
