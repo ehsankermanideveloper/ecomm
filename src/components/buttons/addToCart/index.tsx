@@ -9,6 +9,7 @@ import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
 import useGetProduct from '@/queries/useGetProduct'
 import { useParams } from 'next/navigation'
+import Loading from '@/components/loading/Loading'
 
 export default function ButtonAddToCart({
     className,
@@ -20,7 +21,7 @@ export default function ButtonAddToCart({
     const t = useTranslations()
     const [open, setOpen] = useState<boolean>(false)
     const { addToCart, cart } = useCartActions()
-    const { data } = useGetProduct(productId, productSlug)
+    const { data, isPending } = useGetProduct(productId, productSlug)
 
     const amount = data?.result?.suggestedInstance?.amount as number
 
@@ -36,6 +37,8 @@ export default function ButtonAddToCart({
         if (addToCart.isSuccess && addToCart.data.success)
             setOpen(addToCart.isSuccess)
     }, [addToCart.isSuccess])
+
+    if (isPending) return <Loading />
 
     if (amount > 0)
         return (
