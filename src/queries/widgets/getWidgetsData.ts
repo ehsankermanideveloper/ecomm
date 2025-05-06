@@ -41,10 +41,10 @@ export interface ProductCategoryWidget extends WidgetsType {
     typeName?: 'product_categories'
 }
 export type WidgetsDataType = {
-    mostPopularProductsWidget: MostPopularProductsWidget
-    mostSoldProductsWidget: MostSoldProductsWidget
-    mostViewedProductsWidget: MostViewedProductsWidget
-    productCategoryWidget: ProductCategoryWidget
+    mostPopularProductsWidget: MostPopularProductsWidget|null
+    mostSoldProductsWidget: MostSoldProductsWidget|null
+    mostViewedProductsWidget: MostViewedProductsWidget|null
+    productCategoryWidget: ProductCategoryWidget|null
 }
 
 export type WidgetsResultType =
@@ -93,19 +93,12 @@ export default async function getWidgetsData({
             widget?.typeName === 'product_categories'
     )
 
-    if (
-        !mostPopularProductsWidget ||
-        !mostSoldProductsWidget ||
-        !mostViewedProductsWidget ||
-        !productCategoryWidget
-    ) {
-        throw new Error('Some widgets are missing in the response.')
-    }
+ 
 
     return {
-        mostPopularProductsWidget,
-        mostSoldProductsWidget,
-        mostViewedProductsWidget,
-        productCategoryWidget,
+        mostPopularProductsWidget:mostPopularProductsWidget??null,
+        mostSoldProductsWidget:mostSoldProductsWidget??null,
+        mostViewedProductsWidget:mostViewedProductsWidget??null,
+        productCategoryWidget:productCategoryWidget??null,
     }
 }

@@ -53,6 +53,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     ) => {
         const t = useTranslations()
         const [country, setCountry] = useState<CountryType>()
+        const [number, setNumber] = useState<string>()
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
 
@@ -86,6 +87,11 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             } else setErrorState(errorMessage)
         }
 
+        useEffect(()=>{        
+            if(number&&country)
+            handleChange(number)
+         },[country,number])
+
         return (
             <div
                 className={cn('relative flex w-full flex-col gap-1', className)}
@@ -103,6 +109,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     <Select
                         value={country?.id}
                         onValueChange={(e) => {
+
                             const selected = countries?.result?.filter(
                                 (cu) => cu.id === e
                             )?.[0]
@@ -126,7 +133,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     </Select>
                     <input
                         value={value}
-                        onChange={(e) => handleChange(e.target.value)}
+                        onChange={(e) => setNumber(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
                         placeholder={country?.phoneValidation?.placeHolder}
