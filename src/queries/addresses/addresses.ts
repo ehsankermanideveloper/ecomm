@@ -1,5 +1,4 @@
 'use client'
-const size = process.env.NEXT_PUBLIC_ADDRESS_LIST_SIZE
 
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
