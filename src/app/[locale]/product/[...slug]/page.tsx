@@ -40,11 +40,7 @@ async function getProductData({
             next: { revalidate: 60 * 60, tags: ['product'] },
         }
     )
-    
-     setTimeout(() => {
-        console.log()    
-        
-    }, 3000);
+ 
     return res.json()
 }
 
