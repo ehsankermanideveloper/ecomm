@@ -11,7 +11,7 @@ const getStripeSecretKeyApI = async ({
 }: {
     orderCode: string
 }): Promise<Response<PaymentLinkType>> => {
-    const response = await fetchWithAuth(`/orders/${orderCode}/payment`, {
+    const response = await fetchWithAuth(`/v1/orders/${orderCode}/payment`, {
         method: 'POST',
     })
 

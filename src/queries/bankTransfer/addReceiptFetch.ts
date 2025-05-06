@@ -26,7 +26,7 @@ export default async function addReceiptFetch({
     documents,
     price,
 }: Props): Promise<Response<AddReceiptResultType>> {
-    return await fetchWithAuth(`/payment/bank-transfers/${orderCode}`, {
+    return await fetchWithAuth(`/v1/payment/bank-transfers/${orderCode}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

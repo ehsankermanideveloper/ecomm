@@ -58,8 +58,7 @@ export default async function getWidgetsData({
 }: {
     locale?: string
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
-        '/market/widgets',
+    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth('/v1/market/widgets',
         {
             headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },

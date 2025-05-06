@@ -41,7 +41,7 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
     const { data: countries } = useQuery({
         queryKey: ['countries'],
         queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/locations/countries')
+            const response = await fetchWithAuth('/v1/locations/countries')
             return await response.json()
         },
     })

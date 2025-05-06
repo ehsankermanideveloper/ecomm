@@ -27,7 +27,7 @@ export default function useNotificationId({ id }: NotificationIDProps) {
     const { data, error, isError, isFetched, isLoading } = useQuery({
         queryKey: ['notification', id],
         queryFn: async (): Promise<Response<NotificationIDResultType>> =>
-            await fetchWithAuth(`/notifications/in-app/${id}`).then((res) =>
+            await fetchWithAuth(`/v1/notifications/in-app/${id}`).then((res) =>
                 res.json()
             ),
     })

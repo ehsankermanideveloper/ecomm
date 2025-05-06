@@ -3,7 +3,7 @@ import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (transactionCode: string) => {
-    return await fetchWithAuth(`/orders/cancel/${transactionCode}`, {
+    return await fetchWithAuth(`/v1/orders/cancel/${transactionCode}`, {
         method: 'DELETE',
         headers: {
             'Content-Type': 'application/json',

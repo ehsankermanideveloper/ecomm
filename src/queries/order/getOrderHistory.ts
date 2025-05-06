@@ -15,8 +15,6 @@ export type OrderTrackingType = {
 export const getOrderHistory = async (
     orderId: string
 ): Promise<Response<OrderTrackingType[]>> => {
-    const url = `/admin/orders/status/${orderId}`
-
-    const response = await fetchWithAuth(url)
+        const response = await fetchWithAuth(`/v1/admin/orders/status/${orderId}`)
     return await response.json()
 }

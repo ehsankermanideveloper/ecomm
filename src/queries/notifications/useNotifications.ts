@@ -40,8 +40,7 @@ export default function useNotifications({
     const { data, error, isError, isFetched, isLoading } = useQuery({
         queryKey: ['notifications'],
         queryFn: async (): Promise<Response<NotificationsResultType>> =>
-            await fetchWithAuth(
-                `/notifications/in-app?offset=${p}&size=${s}`
+            await fetchWithAuth(`/v1/notifications/in-app?offset=${p}&size=${s}`
             ).then((res) => res.json()),
         refetchInterval: 5000,
         refetchIntervalInBackground: true,

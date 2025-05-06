@@ -48,7 +48,7 @@ export default function useProductData({
     const optionValue = searchParams.get('attributes[0][v]')
 
     const url = useMemo(() => {
-        const baseUrl = `/market/product/${productInstanceId}/${productInstanceSlug}`
+        const baseUrl = `/v1/market/product/${productInstanceId}/${productInstanceSlug}`
         if (optionField && optionValue) {
             return `${baseUrl}?attributes[0][f]=${encodeURIComponent(optionField)}&attributes[0][v]=${encodeURIComponent(optionValue)}`
         }

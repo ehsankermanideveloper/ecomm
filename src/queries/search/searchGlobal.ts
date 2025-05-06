@@ -12,7 +12,7 @@ export default async ({
     size?: number
 }): Promise<Response<SearchGlobalResultType>> => {
     return fetchWithAuth(
-        `/search/global?offset=${offset ?? 0}&size=${size ?? 20}&${q}`,
+        `/v1/search/global?offset=${offset ?? 0}&size=${size ?? 20}&${q}`,
         {}
     ).then((r) => r.json())
 }

@@ -5,7 +5,7 @@ import { AddReviewBodyType, AddReviewResultType } from './type'
 export default async function (
     params: AddReviewBodyType
 ): Promise<Response<AddReviewResultType>> {
-    return await fetchWithAuth('/reviews', {
+    return await fetchWithAuth('/v1/reviews', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

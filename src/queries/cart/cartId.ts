@@ -1,10 +1,12 @@
 'use client'
-import { GetResponseCart } from '@/redux/cart/cartSlice'
+
 import Cookies from 'js-cookie'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { CartData } from '@/redux/cart/cartSlice'
+import { Response } from '../types'
 
-export const CreateNewGestCart = async (): Promise<GetResponseCart> => {
-    const response = await fetchWithAuth('/carts', {
+export const CreateNewGestCart = async (): Promise<Response<CartData>> => {
+    const response = await fetchWithAuth('/v2/carts', {
         method: 'POST',
         headers: {},
     })

@@ -23,7 +23,7 @@ export default function useFeaturedCategories() {
     return useQuery({
         queryKey: ['Menu Categories'],
         queryFn: async (): Promise<Response<MenuCategoriesResultType[]>> => {
-            return await fetchWithAuth('/categories/featured').then((r) =>
+            return await fetchWithAuth('/v1/categories/featured').then((r) =>
                 r.json()
             )
         },

@@ -5,5 +5,5 @@ import { UserReviewsResultType } from './useUserReviews'
 export default async function getUserReviewsFetch(): Promise<
     Response<UserReviewsResultType[]>
 > {
-    return await fetchWithAuth(`/reviews`).then((r) => r.json())
+    return await fetchWithAuth(`/v1/reviews`).then((r) => r.json())
 }

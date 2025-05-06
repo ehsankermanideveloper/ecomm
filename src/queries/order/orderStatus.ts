@@ -32,7 +32,7 @@ export type OrderStatusResult = {
 export const getOrderStatusByIdAPI = async (
     orderCode: string
 ): Promise<Response<OrderStatusResult>> => {
-    const response = await fetchWithAuth(`/orders/payment/status/${orderCode}`)
+    const response = await fetchWithAuth(`/v1/orders/payment/status/${orderCode}`)
 
     return response.json()
 }

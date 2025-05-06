@@ -15,7 +15,7 @@ interface CheckoutFormByNameProps {
 }
 
 const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
-    const { placeOrder, refetch } = useCartActions()
+    const { placeOrder, refetch, getData } = useCartActions()
     const renderCount = useRef(0)
 
     const stripe = useStripe()
@@ -99,6 +99,7 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
             renderCount.current < 5 &&
             placeOrder?.data?.snackbar?.message
         ) {
+            renderCount.current += 1
             setMessage('')
             placeOrder.mutate()
         } else if (

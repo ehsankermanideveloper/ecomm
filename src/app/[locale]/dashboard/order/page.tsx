@@ -1,4 +1,4 @@
-'use client'
+
 
 import { OrderTabEnum } from '@/queries/order/useOrderCount'
 import { redirect } from 'next/navigation'

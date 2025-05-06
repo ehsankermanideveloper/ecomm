@@ -9,7 +9,7 @@ import { Locale, routing } from '@/i18n/routing'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/market/cache`,{headers:{"accept-language":"fa-AF"}}).then((r) => r.json())
+    const res = await fetch(`${apiBase}/v1/market/cache`,{headers:{"accept-language":"fa-AF"}}).then((r) => r.json())
     const locales = routing?.locales
 
     return res?.result?.flatMap(
@@ -31,15 +31,20 @@ async function getProductData({
     const headers = new Headers()
 
     headers.set('Accept-Language', locale)
+    
 
     const res = await fetch(
-        `${apiBase}/market/product/${slug?.[0]}/${slug?.[1]}`,
+        `${apiBase}/v1/market/product/${slug?.[0]}/${slug?.[1]}`,
         {
             headers,
             next: { revalidate: 60 * 60, tags: ['product'] },
         }
     )
-
+    
+     setTimeout(() => {
+        console.log()    
+        
+    }, 3000);
     return res.json()
 }
 

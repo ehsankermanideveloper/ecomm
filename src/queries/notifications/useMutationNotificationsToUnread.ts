@@ -12,7 +12,7 @@ export default function useMutationNotificationsToUnread({
     return useMutation({
         mutationKey: ['notificationToRead'],
         mutationFn: async (): Promise<Response<null>> =>
-            await fetchWithAuth('/notifications/in-app/mark-as-unread', {
+            await fetchWithAuth('/v1/notifications/in-app/mark-as-unread', {
                 method: 'PUT',
                 body: JSON.stringify({ inAppIds }),
                 headers: {

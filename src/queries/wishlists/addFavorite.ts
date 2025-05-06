@@ -22,7 +22,7 @@ export default async ({
 
     return (
         accessToken &&
-        (await fetchWithAuth('/wishlists/items', {
+        (await fetchWithAuth('/v1/wishlists/items', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

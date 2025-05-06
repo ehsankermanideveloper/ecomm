@@ -158,7 +158,7 @@ export type Ticket =
 const createTicketAPI = async (
     data: CreateTicketRequestType
 ): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/ticket`, {
+    const response = await fetchWithAuth(`/v1/ticket`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -172,7 +172,7 @@ export const useTicketingData = (q?: string) => {
         refetchInterval: 10000,
         queryFn: async (): Promise<Response<TicketList[]>> => {
             const response = await fetchWithAuth(
-                `/ticket?size=${100}&offset=${0}${q ? '&q=' + q : ''}`
+                `/v1/ticket?size=${100}&offset=${0}${q ? '&q=' + q : ''}`
             )
             return await response.json()
         },
@@ -203,7 +203,7 @@ export const useMessages = (ticketId: string) => {
         queryKey: ['messages', ticketId],
         refetchInterval: 5000,
         queryFn: async (): Promise<Response<Message[]>> => {
-            const response = await fetchWithAuth(`/ticket/${ticketId}/messages`)
+            const response = await fetchWithAuth(`/v1/ticket/${ticketId}/messages`)
             return await response.json()
         },
     })
@@ -212,7 +212,7 @@ export const useMessages = (ticketId: string) => {
 
     const createMessage = useMutation({
         mutationFn: async (data: CreateMessageRequestType) =>
-            fetchWithAuth(`/ticket/${ticketId}/message/customer`, {
+            fetchWithAuth(`/v1/ticket/${ticketId}/message/customer`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),

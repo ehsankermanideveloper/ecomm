@@ -7,7 +7,7 @@ import { Orders, Pagination, ResultOrder } from './type'
 const getOrdersByStatusApi = async (
     status: string
 ): Promise<Response<ResultOrder[]>> => {
-    const response = await fetchWithAuth(`/orders?offset=0&size=20&${status}`, {
+    const response = await fetchWithAuth(`/v1/orders?offset=0&size=20&${status}`, {
         headers: {
             'Content-Type': 'application/json',
         },

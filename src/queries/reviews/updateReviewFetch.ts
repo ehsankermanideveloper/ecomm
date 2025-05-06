@@ -23,7 +23,7 @@ export default async function updateReviewFetch({
     tags,
     isAnonymous,
 }: Props): Promise<Response<null>> {
-    return await fetchWithAuth(`/reviews/${reviewId}`, {
+    return await fetchWithAuth(`/v1/reviews/${reviewId}`, {
         method: 'PUT',
         body: JSON.stringify({
             title,

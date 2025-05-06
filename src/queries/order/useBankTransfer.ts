@@ -35,7 +35,7 @@ export default function useBankTransfer(orderCode: string) {
     return useQuery({
         queryKey: ['bank-transfer', { orderCode }],
         queryFn: async (): Promise<Response<BankTransferResultType[]>> =>
-            await fetchWithAuth(`/payment/bank-transfers/${orderCode}`).then(
+            await fetchWithAuth(`/v1/payment/bank-transfers/${orderCode}`).then(
                 (r) => r.json()
             ),
     })

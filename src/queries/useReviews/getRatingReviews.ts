@@ -5,7 +5,7 @@ import { RatingReviewResultType } from './type'
 export default async (
     productInstanceSlug: string
 ): Promise<Response<RatingReviewResultType>> => {
-    return await fetchWithAuth(`/reviews/rating/${productInstanceSlug}`).then(
+    return await fetchWithAuth(`/v1/reviews/rating/${productInstanceSlug}`).then(
         (r) => r.json()
     )
 }

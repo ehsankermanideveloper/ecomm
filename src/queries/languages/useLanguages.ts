@@ -18,7 +18,7 @@ export type LanguagesResultType = {
 }
 
 export const languages = async (): Promise<Response<LanguagesResultType[]>> =>
-    await fetchWithAuth(`/languages`).then((r) => r.json())
+    await fetchWithAuth(`/v1/languages`).then((r) => r.json())
 
 export default function useLanguages() {
     return useQuery({

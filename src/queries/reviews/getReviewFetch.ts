@@ -28,5 +28,5 @@ export type GetReviewResultType = {
 export default async function getReviewFetch(
     reviewId: string
 ): Promise<Response<GetReviewResultType>> {
-    return await fetchWithAuth(`/reviews/${reviewId}`).then((r) => r.json())
+    return await fetchWithAuth(`/v1/reviews/${reviewId}`).then((r) => r.json())
 }

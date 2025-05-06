@@ -1,7 +1,7 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 export default async (fileId: string) => {
-    return await fetchWithAuth('/storages/upload-file', {
+    return await fetchWithAuth('/v1/storages/upload-file', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

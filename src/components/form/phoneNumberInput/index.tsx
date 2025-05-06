@@ -59,7 +59,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const { data: countries, isSuccess } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
-                const response = await fetchWithAuth('/locations/countries')
+                const response = await fetchWithAuth('/v1/locations/countries')
                 return await response.json()
             },
         })

@@ -8,7 +8,7 @@ type Props = {
 export const forgotPassword = async ({
     emailOrPhoneNumber,
 }: Props): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/auth/forgot-password`, {
+    const response = await fetchWithAuth(`/v1/auth/forgot-password`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

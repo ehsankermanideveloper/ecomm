@@ -24,12 +24,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 interface SelectTimesProps {
     className?: string
     cart: CartData
-    partialAddInfo: UseMutateAsyncFunction<
-        Response<null>,
-        any,
-        PartialDataType,
-        unknown
-    >
+
 }
 
 const SkeletonLoader: FC = () => (
@@ -44,12 +39,11 @@ const SkeletonLoader: FC = () => (
 const SelectTimes: FC<SelectTimesProps> = ({
     className,
     cart,
-    partialAddInfo,
-}) => {
-    // const [selectedIndex, setSelectedIndex] = useState<number | undefined>(0)
+    }) => {
+   
     const t = useTranslations()
     const translateCheckout = useTranslations()
-
+     const {partialAddInfo}=useCartActions()
     const selected = cart?.scheduleDate as string
     const [loadingDate, setLoadingDate] = useState<string | null>(null)
 

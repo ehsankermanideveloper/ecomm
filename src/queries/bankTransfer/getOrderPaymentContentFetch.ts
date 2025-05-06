@@ -11,7 +11,6 @@ export type PaymentContentResultType = {
 export default async function getOrderPaymentContentFetch(
     orderCode: string
 ): Promise<Response<PaymentContentResultType>> {
-    return await fetchWithAuth(
-        `/orders/payment-method-content/${orderCode}`
+    return await fetchWithAuth(`/v1/orders/payment-method-content/${orderCode}`
     ).then((r) => r.json())
 }

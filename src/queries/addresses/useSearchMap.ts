@@ -22,8 +22,7 @@ export default function useSearchMap(query: string) {
                     },
                 }
 
-            return await fetchWithAuth(
-                `/locations/maps/auto-complete?q=${query}`
+            return await fetchWithAuth(`/v1/locations/maps/auto-complete?q=${query}`
             ).then((r) => r.json())
         },
     })

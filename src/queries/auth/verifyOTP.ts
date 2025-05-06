@@ -36,7 +36,7 @@ export type OTPResponse = {
 export const verifyOTP = async (
     data: Props
 ): Promise<Response<OTPResponse>> => {
-    const response = await fetchWithAuth(`/auth/verify-code`, {
+    const response = await fetchWithAuth(`/v1/auth/verify-code`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

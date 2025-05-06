@@ -12,7 +12,7 @@ export type SendEmailBodyType = {
 export const sendEmailFetch = async (
     body: SendEmailBodyType
 ): Promise<Response<null>> =>
-    await fetchWithAuth(`/market/contact-us`, {
+    await fetchWithAuth(`/v1/market/contact-us`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

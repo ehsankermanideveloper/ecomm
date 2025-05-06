@@ -12,7 +12,7 @@ type Data =
 export default async function addWishlists(route?: string, data?: Data) {
     const { accessToken } = await getSession()
 
-    const url = route ? `/wishlists/${route}` : `/wishlists`
+    const url = route ? `/v1/wishlists/${route}` : `/v1/wishlists`
 
     const res = await fetchWithAuth(url, {
         method: 'POST',

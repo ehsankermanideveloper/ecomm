@@ -12,7 +12,7 @@ export default function useMutationNotificationsToRead({
     return useMutation({
         mutationKey: ['notificationToRead'],
         mutationFn: async (): Promise<Response<null>> =>
-            await fetchWithAuth('/notifications/in-app/mark-as-read', {
+            await fetchWithAuth('/v1/notifications/in-app/mark-as-read', {
                 method: 'PUT',
                 body: JSON.stringify({ inAppIds }),
                 headers: {

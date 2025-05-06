@@ -28,7 +28,7 @@ export const searchProduct = async ({
     const qu = query ? '&' + query : ''
     const sor = sort ? '&sort=' + sort : ''
 
-    let searchUrl = `/search/global?${o}${s}${qu}${search}${sor}${k}`
+    let searchUrl = `/v1/search/global?${o}${s}${qu}${search}${sor}${k}`
     if (url) searchUrl = `${url}?${o}${s}${qu}${search}${sor}${k}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())

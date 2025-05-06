@@ -3,11 +3,11 @@ import useLoading from '@/hooks/useLoading'
 import {
     CartData,
     getCartData,
-    GetResponseCart,
     selectCart,
+    setCart,
 } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -42,10 +42,10 @@ export type PartialDataType =
       }
     | {}
 
-const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
+const addToCartAPI = async (item: CartItem): Promise<Response<CartData>> => {
     const cartId = await getCartId()
 
-    const response = await fetchWithAuth(`/carts/item/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/item/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
@@ -53,8 +53,10 @@ const addToCartAPI = async (item: CartItem): Promise<Response<null>> => {
     return response.json()
 }
 
-const deleteFromCartAPI = async (itemId: string): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/carts/item/${itemId}`, {
+const deleteFromCartAPI = async (
+    itemId: string
+): Promise<Response<CartData>> => {
+    const response = await fetchWithAuth(`/v2/carts/item/${itemId}`, {
         method: 'DELETE',
     })
     return response.json()
@@ -67,7 +69,7 @@ const updateCartItemQuantityAPI = async ({
     itemId: string
     qty: number
 }): Promise<Response<any>> => {
-    const response = await fetchWithAuth(`/carts/item/${itemId}`, {
+    const response = await fetchWithAuth(`/v2/carts/item/${itemId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ qty }),
@@ -75,9 +77,9 @@ const updateCartItemQuantityAPI = async ({
     return response.json()
 }
 
-const clearCartAPI = async (): Promise<void> => {
+const clearCartAPI = async (): Promise<Response<CartData>> => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/carts/empty/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/empty/${cartId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
     })
@@ -90,7 +92,7 @@ export const mergeCartAPI = async ({
     accessToken: string
 }): Promise<Response<CartData>> => {
     const cartId = await getCartIdFromCookies()
-    const response = await fetchWithAuth(`/carts/merge/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/merge/${cartId}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
@@ -100,9 +102,9 @@ export const mergeCartAPI = async ({
     return response.json()
 }
 
-export const getCartAPI = async (): Promise<GetResponseCart> => {
+export const getCartAPI = async (): Promise<Response<CartData>> => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/carts/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/${cartId}`, {
         method: 'GET',
     })
         .then(async (data) => {
@@ -202,7 +204,7 @@ export const getDeliveryDateAPI = async (
     shipmentMethodId: string
 ): Promise<GetDeliveryDate> => {
     const response = await fetchWithAuth(
-        `/carts/delivery-options/${shipmentMethodId}`,
+        `/v2/carts/delivery-options/${shipmentMethodId}`,
         {
             method: 'GET',
         }
@@ -212,9 +214,9 @@ export const getDeliveryDateAPI = async (
 
 const partialAddInfoAPI = async (
     data: PartialDataType
-): Promise<Response<null>> => {
+): Promise<Response<CartData>> => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/carts/info/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/info/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -226,20 +228,18 @@ const addDiscountCartApi = async ({
     code,
 }: {
     code: string
-}): Promise<Response<DiscountCartResult>> => {
+}): Promise<Response<CartData>> => {
     const cartId = await getCartId()
-    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+    return await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code }),
     }).then((r) => r.json())
 }
 
-const deleteDiscountCartApi = async (): Promise<
-    Response<DiscountCartResult>
-> => {
+const deleteDiscountCartApi = async (): Promise<Response<CartData>> => {
     const cartId = await getCartId()
-    return await fetchWithAuth(`/carts/discount-code/${cartId}`, {
+    return await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
     }).then((r) => r.json())
@@ -289,7 +289,7 @@ type PlaceOrderResponseOffline = {
         clientSecret?: string
         orderId?: string
     }
-    type: TypeOfPlaceOrder.ON_DELIVERY | TypeOfPlaceOrder.BANK_TRANSFER
+    type: TypeOfPlaceOrder
     orderCode: string
 }
 
@@ -297,7 +297,7 @@ export const placeOrderAPI = async (): Promise<
     GetResponsePlaceOrderDataType | PlaceOrderResponseOffline
 > => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/carts/place-order/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/place-order/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
     }).then(async (data) => {
@@ -317,7 +317,7 @@ export const getSecretKeyByCartIdAPI = async (): Promise<
     Response<GetSecretKeyByCartIdAPIResult>
 > => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/carts/${cartId}/payment`, {
+    const response = await fetchWithAuth(`/v2/carts/${cartId}/payment`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
     })
@@ -345,9 +345,10 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async (data) => {
-            if (data?.success) {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
             } else toast.error(data?.snackbar?.message)
-            await getData()
+            setLoading(false)
         },
         onError: (error: any) => {
             toast.error('Something went wrong!')
@@ -359,21 +360,25 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
     })
     const updateCartItemQuantity = useMutation({
         mutationFn: updateCartItemQuantityAPI,
-        onMutate: () => {
-            // setLoading(true)
-        },
-        onSuccess: async (res) => {
-            await getData()
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
         },
         onError: async (error: Response<any>) => {
-            await getData()
             toast.error(error?.snackbar?.message)
         },
     })
@@ -383,7 +388,12 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async () => await getData(),
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
+        },
         onError: (error: any) => {
             console.log(error.message)
         },
@@ -391,11 +401,11 @@ export const useCartActions = () => {
 
     const { mutate: mergeCartItems } = useMutation({
         mutationFn: mergeCartAPI,
-        onMutate: () => {
-            // setLoading(true)
-        },
-        onSuccess: async (res) => {
-            await getData()
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
         },
         onError: (error: any) => {
             console.log(error.message)
@@ -405,11 +415,12 @@ export const useCartActions = () => {
         useMutation({
             mutationFn: async (data: PartialDataType) =>
                 await partialAddInfoAPI(data),
-            // onMutate: () => {
-            //     // setLoading(true)
-            // },
-            onSuccess: async (res) => {
-                await getData()
+
+            onSuccess: async (data) => {
+                if (data?.success && data?.result) {
+                    dispatchFunc(setCart(data.result))
+                } else toast.error(data?.snackbar?.message)
+                setLoading(false)
             },
             onError: (error: any) => {
                 console.log(error.message)
@@ -422,7 +433,7 @@ export const useCartActions = () => {
             setLoading(true)
         },
         onSuccess: async (res) => {
-            await getData()
+            // await getData()
         },
         onError: (error: any) => {
             console.log(error.message)
@@ -446,7 +457,8 @@ export const useCartActions = () => {
     const placeOrder = useMutation({
         mutationFn: async () => await placeOrderAPI(),
         onSuccess: async (data) => {
-            if (data.success === true) await newCartId()
+            if (data.success === true && data.type !== TypeOfPlaceOrder.STRIPE)
+                await newCartId()
 
             setLoading(false)
         },
@@ -462,9 +474,21 @@ export const useCartActions = () => {
 
     const { mutateAsync: addDiscountCart } = useMutation({
         mutationFn: addDiscountCartApi,
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
+        },
     })
     const { mutateAsync: deleteDiscountCart } = useMutation({
         mutationFn: deleteDiscountCartApi,
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                dispatchFunc(setCart(data.result))
+            } else toast.error(data?.snackbar?.message)
+            setLoading(false)
+        },
     })
 
     return {

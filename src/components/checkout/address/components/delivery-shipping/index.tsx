@@ -87,7 +87,6 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                 <SelectTimes
                                     className="mt-6"
                                     cart={cart as CartData}
-                                    partialAddInfo={partialAddInfo}
                                 />
                             )}
                         </div>

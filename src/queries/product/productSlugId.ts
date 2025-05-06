@@ -5,7 +5,7 @@ export default async function productSlugId(
     id: string,
     slug: string
 ): Promise<ProductResult> {
-    return await fetchWithAuth(`/market/product/${id}/${slug}`).then((r) =>
+    return await fetchWithAuth(`/v1/market/product/${id}/${slug}`).then((r) =>
         r.json()
     )
 }

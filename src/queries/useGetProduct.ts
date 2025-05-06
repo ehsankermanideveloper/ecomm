@@ -5,7 +5,7 @@ export default function useGetProduct(id: string, slug: string) {
     return useQuery({
         queryKey: ['productId', { id, slug }],
         queryFn: async () => {
-            return await fetchWithAuth(`/market/product/${id}/${slug}`).then(
+            return await fetchWithAuth(`/v1/market/product/${id}/${slug}`).then(
                 (r) => r.json()
             )
         },

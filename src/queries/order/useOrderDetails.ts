@@ -7,7 +7,7 @@ export default function useOrderDetails(code: string) {
     const { data, isPending,refetch } = useQuery({
         queryKey: ['orderDetails', { code }],
         queryFn: async (): Promise<Response<ResultOrder>> =>
-            await fetchWithAuth(`/orders/${code}`).then((r) => r.json()),
+            await fetchWithAuth(`/v1/orders/${code}`).then((r) => r.json()),
     })
 
     return { success: data?.success, loading: isPending, result: data?.result,refetch }

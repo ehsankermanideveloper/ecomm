@@ -8,7 +8,7 @@ import dynamic from 'next/dynamic'
 // const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 // export async function generateStaticParams() {
-//     const res = await fetch(`${apiBase}/categories?offset=0&size=300`).then(
+//     const res = await fetch(`${apiBase}/v1/categories?offset=0&size=300`).then(
 //         (r) => r.json()
 //     )
 //     const locales = routing?.locales

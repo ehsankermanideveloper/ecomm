@@ -17,8 +17,7 @@ export const relatedProductApi = async ({
     productId,
     locale,
 }: RelatedProductProps): Promise<Response<RelatedProductResult>> => {
-    return fetchWithAuth(
-        `/market/related-products/by-category/${categorySlug}?productId=${productId}`,
+    return fetchWithAuth(`/v1/market/related-products/by-category/${categorySlug}?productId=${productId}`,
         {
             headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },

@@ -20,7 +20,7 @@ type Result = {
 }
 
 export async function sendOTP(data: Props): Promise<Response<Result>> {
-    const response = await fetchWithAuth(`/auth/send-code`, {
+    const response = await fetchWithAuth(`/v1/auth/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

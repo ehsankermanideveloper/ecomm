@@ -13,7 +13,7 @@ type Data = {
 }
 
 export default async (productInstanceSlug: string): Promise<Data> => {
-    return await fetchWithAuth(`/reviews/rating/${productInstanceSlug}`).then(
+    return await fetchWithAuth(`/v1/reviews/rating/${productInstanceSlug}`).then(
         (r) => r.json()
     )
 }

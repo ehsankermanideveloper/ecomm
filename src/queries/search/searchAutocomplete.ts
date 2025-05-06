@@ -7,7 +7,7 @@ export default async ({
 }: {
     q?: string
 }): Promise<Response<SearchAutocompleteResultType>> => {
-    const url = q ? `/search/autocomplete?q=${q}` : `/search/autocomplete`
+    const url = q ? `/v1/search/autocomplete?q=${q}` : `/v1/search/autocomplete`
 
     return fetchWithAuth(url).then((r) => r.json())
 }

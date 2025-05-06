@@ -140,7 +140,7 @@ export type CityType = {
 }
 
 const addNewAddressApi = async (item: NewAddress) => {
-    const response = await fetchWithAuth('/locations/addresses', {
+    const response = await fetchWithAuth('/v1/locations/addresses', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
@@ -155,7 +155,7 @@ const updateAddressApi = async ({
     id: string
     data: NewAddress
 }): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/locations/addresses/${id}`, {
+    const response = await fetchWithAuth(`/v1/locations/addresses/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -164,7 +164,7 @@ const updateAddressApi = async ({
 }
 
 const deleteAddressApi = async (id: string): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/locations/addresses/${id}`, {
+    const response = await fetchWithAuth(`/v1/locations/addresses/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
     })
@@ -172,7 +172,7 @@ const deleteAddressApi = async (id: string): Promise<Response<null>> => {
 }
 
 const defaultAddressApi = async (addressId: string): Promise<Response<null>> =>
-    await fetchWithAuth(`/locations/addresses/set-default/${addressId}`, {
+    await fetchWithAuth(`/v1/locations/addresses/set-default/${addressId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
     }).then((r) => r.json())
@@ -181,7 +181,7 @@ const getAddressWithLocationApi = async (
     location: Location
 ): Promise<Response<GetAddressWithLocationType>> => {
     const response = await fetchWithAuth(
-        `/locations/maps/lat-lng?lat=${location?.latitude}&long=${location?.longitude}`
+        `/v1/locations/maps/lat-lng?lat=${location?.latitude}&long=${location?.longitude}`
     )
     return response.json()
 }
@@ -189,9 +189,11 @@ const getAddressWithLocationApi = async (
 export const useAddresses = () => {
     const { data: addresses, refetch } = useQuery({
         queryKey: ['AddressList'],
+        refetchOnMount: false,
+        refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<AddressType[]>> =>
             await fetchWithAuth(
-                `/locations/addresses?size=${100}&offset=${0}`
+                `/v1/locations/addresses?size=${100}&offset=${0}`
             ).then((r) => r.json()),
         placeholderData: keepPreviousData,
     })
@@ -233,8 +235,10 @@ export const useAddresses = () => {
 
     const { data: countries } = useQuery({
         queryKey: ['countries'],
+        refetchOnMount: false,
+        refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/locations/countries')
+            const response = await fetchWithAuth('/v1/locations/countries')
             return await response.json()
         },
     })
@@ -243,7 +247,7 @@ export const useAddresses = () => {
             countryId: string
         ): Promise<Response<StateType[]>> => {
             const response = await fetchWithAuth(
-                `/locations/states?countryId=${countryId}`
+                `/v1/locations/states?countryId=${countryId}`
             )
             return await response.json()
         },
@@ -251,7 +255,7 @@ export const useAddresses = () => {
     const { data: cities, mutate: getCities } = useMutation({
         mutationFn: async (stateId: string): Promise<Response<CityType[]>> => {
             const response = await fetchWithAuth(
-                `/locations/cities?stateId=${stateId}`
+                `/v1/locations/cities?stateId=${stateId}`
             )
             return await response.json()
         },

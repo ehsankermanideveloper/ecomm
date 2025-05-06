@@ -2,7 +2,7 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const getWishlistData = async (route?: string) => {
-    const url = `/wishlists${route ? `/${route}` : ''}`
+    const url = `/v1/wishlists${route ? `/${route}` : ''}`
     return fetchWithAuth(url, {
         method: 'GET',
         headers: {

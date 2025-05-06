@@ -16,7 +16,7 @@ const UserInfo: FC<UserInfoProps> = ({ className }) => {
     const { data } = useQuery({
         queryKey: ['ticket', ticketId],
         queryFn: async (): Promise<Response<Ticket>> => {
-            const response = await fetchWithAuth(`/ticket/${ticketId}`)
+            const response = await fetchWithAuth(`/v1/ticket/${ticketId}`)
             return await response.json()
         },
     })

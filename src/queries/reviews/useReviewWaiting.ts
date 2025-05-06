@@ -35,7 +35,7 @@ export type ProductWaiting = {
     }
 }
 async function getWaitingReviewProducts(): Promise<Response<ProductWaiting[]>> {
-    return (await fetchWithAuth('/orders/items/waiting-review')).json()
+    return (await fetchWithAuth('/v1/orders/items/waiting-review')).json()
 }
 
 const useReviewWaiting = () => {

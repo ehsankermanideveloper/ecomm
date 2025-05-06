@@ -1,4 +1,6 @@
 'use client'
+
+import { Response } from '@/queries/types'
 import { getCartAPI } from '@/queries/cart/useCart'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
@@ -132,11 +134,6 @@ export interface CartData {
     availablePaymentMethods?: AvailablePaymentMethod[]
 }
 
-export interface GetResponseCart {
-    result: CartData
-    success: boolean
-}
-
 interface CartState {
     cart: CartData | null
     isLoading: boolean
@@ -173,9 +170,9 @@ export const getCartData = createAsyncThunk(
     'cart/getCart',
     async (_, { rejectWithValue }) => {
         try {
-            const response: GetResponseCart = await getCartAPI()
-            if (response.success) {
-                return response.result
+            const response: Promise<Response<CartData>> = getCartAPI()
+            if (response) {
+                return response
             } else {
                 return rejectWithValue('Failed to fetch cart data')
             }
@@ -195,6 +192,11 @@ const cartSlice = createSlice({
         setError(state, action: PayloadAction<string | null>) {
             state.error = action.payload
         },
+        setCart(state, action: PayloadAction<CartData>) {
+            state.cart = action.payload
+            state.error = ''
+            state.isLoading = false
+        },
     },
     extraReducers: (builder) => {
         builder
@@ -204,10 +206,12 @@ const cartSlice = createSlice({
             })
             .addCase(
                 getCartData.fulfilled,
-                (state, action: PayloadAction<CartData>) => {
-                    state.isLoading = false
-                    state.error = null
-                    state.cart = action.payload
+                (state, action: PayloadAction<Response<CartData>>) => {
+                    if (action.payload.result) {
+                        state.isLoading = false
+                        state.error = null
+                        state.cart = action.payload.result
+                    }
                 }
             )
             .addCase(getCartData.rejected, (state, action) => {
@@ -217,7 +221,7 @@ const cartSlice = createSlice({
     },
 })
 
-export const { setLoading, setError } = cartSlice.actions
+export const { setLoading, setError, setCart } = cartSlice.actions
 
 export const selectCart = (state: RootState) => state.cart
 

@@ -9,7 +9,7 @@ export const getUserDataInit =
         const token = await getSession()
         const accessToken = token?.accessToken
         if (!accessToken) return null
-        return await fetchWithAuth(`/user/init`, {
+        return await fetchWithAuth(`/v1/user/init`, {
             headers: {
                 'Content-Type': 'application/json',
             },
@@ -34,7 +34,7 @@ export type UpdateUserDataResultProps = {
 export const updateUserDataAPI = async (
     userData: UpdateUserDataProps
 ): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/user/profile`, {
+    const response = await fetchWithAuth(`/v1/user/profile`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(userData),
@@ -53,7 +53,7 @@ type Result = {
 export const verifyEmailOrPhoneAPI = async (
     data: VerifyEmailOrPhoneAPIProps
 ): Promise<Response<Result>> => {
-    const response = await fetchWithAuth(`/user/verify`, {
+    const response = await fetchWithAuth(`/v1/user/verify`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -81,7 +81,7 @@ export type ChangePasswordResponseType = {
 export const changePasswordAPI = async (
     data: ChangePasswordProps
 ): Promise<ChangePasswordResponseType> => {
-    const response = await fetchWithAuth('/user/change-password', {
+    const response = await fetchWithAuth('/v1/user/change-password', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -92,7 +92,7 @@ export const changePasswordAPI = async (
 export const changeLanguageAPI = async (
     language: LocaleCode
 ): Promise<null> => {
-    const response = await fetchWithAuth(`/user/change-language/${language}`, {
+    const response = await fetchWithAuth(`/v1/user/change-language/${language}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
     })
@@ -106,7 +106,7 @@ export type CreatePasswordProps = {
 export const createPasswordAPI = async (
     data: CreatePasswordProps
 ): Promise<ChangePasswordResponseType> => {
-    const response = await fetchWithAuth('/user/set-password', {
+    const response = await fetchWithAuth('/v1/user/set-password', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -129,7 +129,7 @@ export const userCheck = async ({
     emailOrPhoneNumber,
     lang = 'en',
 }: Props): Promise<Response<UserCheckResult>> => {
-    const response = await fetchWithAuth(`/user/check/`, {
+    const response = await fetchWithAuth(`/v1/user/check/`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -16,7 +16,7 @@ export type CreateReviewProps = {
 export default async function (
     params: CreateReviewProps
 ): Promise<Response<null>> {
-    return await fetchWithAuth('/reviews', {
+    return await fetchWithAuth('/v1/reviews', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

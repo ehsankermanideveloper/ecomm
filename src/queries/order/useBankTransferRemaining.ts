@@ -13,8 +13,7 @@ export default function useBankTransferRemaining(orderCode: string) {
     return useQuery({
         queryKey: ['bank-transfer-remaining', { orderCode }],
         queryFn: async (): Promise<Response<BankTransferRemainingResultType>> =>
-            await fetchWithAuth(
-                `/payment/bank-transfers/remaining/${orderCode}`
+            await fetchWithAuth(`/v1/payment/bank-transfers/remaining/${orderCode}`
             ).then((r) => r.json()),
     })
 }

@@ -33,7 +33,7 @@ export default function useMegaCategories(locale?: string) {
     return useQuery({
         queryKey: ['megaCategories', locale],
         queryFn: async (): Promise<Response<MenuTreeCategoriesItemType[]>> => {
-            return await fetchWithAuth('/categories/tree', {
+            return await fetchWithAuth('/v1/categories/tree', {
                 headers: locale ? { 'Accept-Language': locale } : {},
                 next: { revalidate: 2 * 60 },
             }).then((r) => r.json())
