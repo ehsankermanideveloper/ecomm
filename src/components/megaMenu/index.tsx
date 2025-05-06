@@ -52,7 +52,7 @@ export function MegaMenu() {
     const dir = useDir()
 
     return (
-        <div className="z-[21] w-full bg-[#F5F5F5]">
+        <div className="z-[20] w-full bg-[#F5F5F5]">
             <ContainerPrimary className="flex items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList dir={dir}>
