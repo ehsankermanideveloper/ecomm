@@ -13,11 +13,11 @@ export async function generateStaticParams() {
     const locales = routing?.locales
 
     return res?.result?.flatMap(
-        (product: { slug: string; productId: string }) =>
-            locales.map((locale) => ({
+        (product: { slug: string; productId: string }) =>{
+            return locales.map((locale) => ({
                 slug: [product.productId, product.slug],
                 locale,
-            }))
+            }))}
     )
 }
 
@@ -40,8 +40,8 @@ async function getProductData({
             next: { revalidate: 60 * 60, tags: ['product'] },
         }
     )
- 
-    return res.json()
+
+    return res?.json()
 }
 
 export async function generateMetadata({
@@ -51,7 +51,7 @@ export async function generateMetadata({
 }) {
     const t = await getTranslations()
     const product = await getProductData({
-        slug: params.slug,
+        slug: params?.slug,
         locale: params?.locale as Locale,
     })
 
@@ -89,7 +89,7 @@ export default async function ProductPageComponent({
     params: { slug: string[]; locale: string }
 }) {
     const product = await getProductData({
-        slug: params.slug,
+        slug: params?.slug,
         locale: params?.locale as Locale,
     })
 

@@ -22,7 +22,7 @@ interface SelectLanguageProps {
 }
 
 const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
-    console.log('hello')
+    // console.log('hello')
     const { locales, locale } = useLocale()
     const { replace } = useRouter()
     const pathname = usePathname()

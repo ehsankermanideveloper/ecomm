@@ -118,9 +118,9 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                         value: true,
                     },
                 })}
-                onChangeValue={(e) =>
+                onChangeValue={(e) =>{
                     setValue('phone', `${e.country?.phonePrefix}${e.number}`)
-                }
+                }}
                 error={errors?.phone?.message}
             />
 

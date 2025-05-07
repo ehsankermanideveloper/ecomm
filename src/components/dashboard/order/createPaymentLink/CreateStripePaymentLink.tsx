@@ -50,7 +50,9 @@ const CreateStripePaymentLink: FC<
                 open={open}
                 className="w-full max-w-[600px]"
                 modalName={
-                    <div className="flex flex-col justify-start text-lg font-medium">
+                    <div className="flex flex-col justify-start text-lg font-medium"
+                    onClick={(e)=>e.preventDefault()}
+                    >
                         <div className="w-fit rounded-full bg-success-50 p-2">
                             <CardCoin
                                 size={'2.5rem'}

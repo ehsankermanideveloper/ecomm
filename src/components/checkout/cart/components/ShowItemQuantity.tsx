@@ -33,6 +33,11 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     }) => {
         updateCartItemQuantity.mutate({ itemId, qty })
     }
+useEffect(()=>{
+    if(!updateCartItemQuantity?.data?.success)
+        setQty(product?.qty)
+},[updateCartItemQuantity?.data?.success])
+
 
     useEffect(() => {
         setQty(product?.qty)

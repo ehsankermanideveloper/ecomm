@@ -58,14 +58,11 @@ const StepVertical = forwardRef<HTMLDivElement, StepVerticalProps>(
                     {titleStep}
                 </div>
 
-                <div
-                    className={cn(
-                        'relative overflow-hidden',
-                        active ? 'h-auto' : 'h-0'
-                    )}
-                >
-                    {component}
-                </div>
+                {active && (
+                    <div className={cn('relative h-auto overflow-hidden')}>
+                        {component}
+                    </div>
+                )}
                 {!active && <p className="text-grayscale-800">{subtitle}</p>}
             </div>
         )

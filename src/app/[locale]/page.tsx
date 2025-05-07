@@ -21,22 +21,24 @@ export default async function IndexPage({
 
     const Header = dynamic(() => import('@/components/headers/header'))
 
+
+
     return (
         <>
             <Header mobile mobileMenu/>
             <SliderLanding />
             <BannersTop />
-            <CarouselCategories data={productCategoryWidget} />
+            {productCategoryWidget&&<CarouselCategories data={productCategoryWidget} />}
 
-            <CarouselProducts {...mostPopularProductsWidget} />
+           {mostPopularProductsWidget&& <CarouselProducts {...mostPopularProductsWidget} />}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
             <BannersMiddle />
-            <CarouselProducts {...mostViewedProductsWidget} className="mt-6" />
+           {mostViewedProductsWidget&& <CarouselProducts {...mostViewedProductsWidget} className="mt-6" />}
 
-            <CarouselProducts {...mostSoldProductsWidget} />
+           {mostSoldProductsWidget&& <CarouselProducts {...mostSoldProductsWidget} />}
 
             <BannersBottom />
             {/* <CarouselCategoriesBottom /> */}
