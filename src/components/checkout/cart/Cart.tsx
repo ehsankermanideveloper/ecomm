@@ -36,8 +36,6 @@ enum HeaderContent {
     'payment' = 'Select Payment Method',
 }
 
-
-
 const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
     cart: { next: 'address', index: 0 },
     address: { next: 'delivery', index: 1 },
@@ -288,14 +286,17 @@ export default function Cart() {
 
                 {!isDesktop && (
                     <div className="my-5">
-                        {currentStep === 'cart' && (
+                        {currentStep === 'cart' ? (
                             <CartPage className="w-full" />
+                        ) : (
+                            <AuthLayout>
+                                {currentStep === 'address' && <AddressStep />}
+                                {currentStep === 'delivery' && (
+                                    <DeliveryShipping />
+                                )}
+                                {currentStep === 'payment' && <SelectPayment />}
+                            </AuthLayout>
                         )}
-                        <AuthLayout>
-                            {currentStep === 'address' && <AddressStep />}
-                            {currentStep === 'delivery' && <DeliveryShipping />}
-                            {currentStep === 'payment' && <SelectPayment />}
-                        </AuthLayout>
                     </div>
                 )}
 
