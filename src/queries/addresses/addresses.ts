@@ -4,6 +4,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import useUserData from '../user/useUserData'
 
 export type Location = {
     latitude?: number | null
@@ -186,8 +187,10 @@ const getAddressWithLocationApi = async (
 }
 
 export const useAddresses = () => {
+    const { user } = useUserData()
     const { data: addresses, refetch } = useQuery({
-        queryKey: ['AddressList'],
+        queryKey: ['AddressList',user],
+        enabled: !!user,
         refetchOnMount: false,
         refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<AddressType[]>> =>

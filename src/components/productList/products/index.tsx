@@ -12,6 +12,7 @@ import ChangeProductDirectionItem, {
 import ProductItem from './ProductItem'
 import ProductListTitle from './ProductListTitle'
 import { useTranslations } from 'next-intl'
+import useResponsive from '@/lib/useResponsive'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -31,9 +32,14 @@ const Products: FC<ProductsProps> = ({
     productCount,
     fetchNextPage,
 }) => {
+    const { isDesktop } = useResponsive()
     const t = useTranslations()
     const [direction, setDirection] = useState<ProductDirection>('horizontal')
     const { ref, inView } = useInView()
+
+    useEffect(() => {
+        if (!isDesktop) setDirection('vertical')
+    }, [])
 
     useEffect(() => {
         if (inView && fetchNextPage) {

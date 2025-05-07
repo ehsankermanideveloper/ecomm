@@ -5,5 +5,5 @@ type Props = {
 }
 
 export const logoutUser = async ({ refreshToken }: Props) => {
-    return refreshToken && (await api(`/auth/logout?token=${refreshToken}`))
+    return refreshToken && (await api(`/v1/auth/logout?token=${refreshToken}`))
 }

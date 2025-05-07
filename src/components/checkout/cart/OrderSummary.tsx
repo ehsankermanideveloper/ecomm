@@ -103,7 +103,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 name="checkout"
                 disabled={disabledButton || isLoading}
                 className={cn(
-                    'flex w-full flex-row justify-center gap-4 rounded-[0.75rem] text-base font-semibold lg:h-fit lg:text-lg',
+                    'flex w-full flex-row justify-center gap-4 py-6 rounded-[0.75rem] text-base font-semibold lg:h-fit lg:text-lg',
                     className
                 )}
                 onClick={onClickHandle}
@@ -182,7 +182,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
             </div>
             <div
                 className={cn(
-                    'fixed bottom-20 left-0 right-0 flex flex-row items-center justify-center gap-2 bg-white p-2 lg:hidden',
+                    'fixed bottom-20 left-0 right-0 flex flex-row items-center justify-center gap-2 bg-white p-4 shadow lg:hidden',
                     step && step !== 'cart' && 'bottom-0'
                 )}
             >

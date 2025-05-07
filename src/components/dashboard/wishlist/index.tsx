@@ -38,10 +38,11 @@ export default function Wishlist() {
                     <Image
                         src="/images/dashboard/no-mylist.png"
                         alt=""
-                        width={400}
-                        height={360}
+                        width={200}
+                        height={260}
+                        className='w-32 h-32 lg:h-40 lg:w-40'
                     />
-                    <p className="mt-10 text-2xl font-medium">
+                    <p className="mt-10 text-xl lg:text-2xl font-medium">
                         {t('wishlist-empty')}
                     </p>
                 </div>
