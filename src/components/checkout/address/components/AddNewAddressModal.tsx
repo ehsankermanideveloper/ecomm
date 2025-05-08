@@ -262,7 +262,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('country-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent>
+                                    <SelectContent className='z-[52]'>
                                         {countries?.result?.map((country) => (
                                             <SelectItem
                                                 key={country.id}
@@ -302,7 +302,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('province-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent>
+                                    <SelectContent className='z-[52]'>
                                         {states?.result?.map((state) => (
                                             <SelectItem
                                                 key={state.id}
@@ -341,7 +341,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('city-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent>
+                                    <SelectContent className='z-[52]'>
                                         {cities?.result?.map((city) => (
                                             <SelectItem
                                                 key={city.id}
@@ -553,7 +553,7 @@ const AddNewAddressModal = ({
                 trigger=""
                 modalName=""
                 open={isPin}
-                className="h-[92vh] w-full max-w-[40rem] px-0"
+                className="h-[92vh] w-full max-w-[40rem] px-0 z-[52]"
             />
         </>
     )

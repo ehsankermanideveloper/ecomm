@@ -227,8 +227,9 @@ export default function Cart() {
                 <HeaderMobileMinimal />
             ) : (
                 <HeaderMobile
+
                     component={
-                        <span className="w-full text-center text-base font-semibold text-grayscale-950">
+                        <span className="w-full text-center text-base font-semibold text-grayscale-950 ">
                             {HeaderContent[currentStep]}
                         </span>
                     }
