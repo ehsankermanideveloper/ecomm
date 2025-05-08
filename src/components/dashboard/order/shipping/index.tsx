@@ -80,7 +80,7 @@ export default function CardOrderShipping({ status, cart }: Props) {
                     </span>
                 </div>
 
-                <div className="flex flex-row items-start text-[#888888]">
+                <div className="hidden flex-row items-start text-[#888888]">
                     {t('deliver-in')}:
                     {status?.createAt && (
                         <span className="ms-1 text-[#252525]">

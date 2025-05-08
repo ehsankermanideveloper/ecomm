@@ -5,10 +5,12 @@ import { useRouter } from '@/navigation'
 import { ResultOrder } from '@/queries/order/type'
 import { useParams } from 'next/navigation'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
+import { useTranslations } from 'next-intl'
 
 export default function CardOrder(order: ResultOrder) {
     const router = useRouter()
     const { type, code } = useParams()
+    const t = useTranslations()
     const { status, items: products, orderCode, cart } = order
     // const [showProduct, setShowProduct] = useState<boolean>(true)
 
@@ -38,7 +40,7 @@ export default function CardOrder(order: ResultOrder) {
             <div className="py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
                     <span className="font-semibold lg:text-lg">
-                        Item ({products?.length})
+                        {t('item')} ({products?.length})
                     </span>
 
                     {/* <button

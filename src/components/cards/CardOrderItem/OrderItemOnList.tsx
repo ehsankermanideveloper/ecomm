@@ -1,6 +1,7 @@
 'use client'
 import ButtonModal from '@/components/buttons/modal'
 import { cardOrderContext } from '@/components/dashboard/order/details'
+import FieldsList, { FieldsType } from '@/components/FieldsList'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
@@ -59,7 +60,7 @@ export default function OrderItemOnList({
                         setChecked={setChecked}
                     />
                 )}
-                <div className="flex w-full flex-row items-center justify-start gap-2 lg:gap-4">
+                <div className="flex w-full flex-row items-start justify-start gap-2 lg:gap-4">
                     <Image
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
@@ -71,8 +72,8 @@ export default function OrderItemOnList({
                         <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
                             {`${productInstance?.title} `}
                         </p>
-                        <div className="flex w-full flex-col gap-1.5 lg:flex-row">
-                            <div className="flex flex-row justify-start gap-3">
+                        <div className="flex w-full flex-col gap-1.5">
+                            <div className="flex flex-row items-center gap-3">
                                 <div className="flex items-center gap-1 text-[#888888] lg:hidden">
                                     {t('price')}:
                                     <span className="text-black">
@@ -90,26 +91,16 @@ export default function OrderItemOnList({
                                 </div>
                             </div>
 
-                            <div className="flex flex-row items-start gap-2 text-sm font-medium">
-                                <div className="flex items-center gap-1 text-[#888888]">
-                                    {t('color')}:
-                                    <span
-                                        className="ms-1 aspect-square w-4 rounded-full"
-                                        style={{
-                                            backgroundColor: colors?.value,
-                                        }}
-                                    />
-                                    <span className="text-black">
-                                        {colors?.option?.name}
-                                    </span>
-                                </div>
-                                <span>{t('warranty-12')}</span>
-                            </div>
+                            <FieldsList
+                                fields={
+                                    productInstance?.fieldsValue as FieldsType[]
+                                }
+                            />
                         </div>
                     </div>
-                    <span className="hidden text-lg font-bold text-black lg:flex">
+                    <div className="hidden text-lg font-bold text-black lg:flex">
                         <ShowPrice price={productInstance?.formattedPrice} />
-                    </span>
+                    </div>
                 </div>
             </div>
             {slug === 'delivered' && code && (
