@@ -13,7 +13,7 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
         return (
             <Link
                 // @ts-expect-error
-                href={`/${url}`}
+                href={url}
                 className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
             >
                 <ArrowLeft

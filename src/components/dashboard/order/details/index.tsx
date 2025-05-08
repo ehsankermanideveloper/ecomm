@@ -143,7 +143,7 @@ export default function OrderDetails() {
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
                     className="lg:hidden"
-                    url={`/dashboard/order/${slug}`}
+                    // url={`/dashboard/order/${slug}`}
                 />
 
                 <span className="flex flex-row items-center gap-2 text-2xl font-bold">
