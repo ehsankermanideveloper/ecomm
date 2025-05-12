@@ -25,7 +25,7 @@ export default function AboutProduct({
 
     return (
         <div>
-            <p className="mt-5 border-b pb-5 text-lg font-bold text-black lg:text-[2rem] lg:leading-tight">
+            <p className="mt-5 border-b pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('about-item')}
             </p>
 
@@ -36,12 +36,12 @@ export default function AboutProduct({
             >
                 <AccordionItem value="item-1">
                     <AccordionTrigger
-                        className="text-xs font-bold text-black lg:text-lg"
+                        className="text-xs font-bold text-grayscale-950 lg:text-lg"
                         aria-label="Description"
                     >
                         {t('descriptions')}
                     </AccordionTrigger>
-                    <AccordionContent className="text-black">
+                    <AccordionContent className="text-grayscale-950">
                         {product?.description?.html ? (
                             <div
                                 dangerouslySetInnerHTML={{
@@ -55,7 +55,7 @@ export default function AboutProduct({
                 </AccordionItem>
 
                 <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-xs font-bold text-black lg:text-lg">
+                    <AccordionTrigger className="text-xs font-bold text-grayscale-950 lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>
 
@@ -65,7 +65,7 @@ export default function AboutProduct({
                                 {suggestedInstance?.fieldsValue?.map(
                                     ({ id, field, type, options }) => (
                                         <li
-                                            className="flex flex-row items-center justify-start capitalize"
+                                            className="flex flex-row items-start justify-start capitalize"
                                             key={`specification-item-${id}`}
                                         >
                                             <span className="font-semibold">

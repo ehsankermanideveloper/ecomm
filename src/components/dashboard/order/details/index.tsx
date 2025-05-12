@@ -177,9 +177,10 @@ export default function OrderDetails() {
                                     handleClose={props.handleClose}
                                     orderDate={createdAt}
                                     orderCode={code as string}
+                                    className="-mt-6 h-full w-full px-4"
                                 />
                             )}
-                            className="h-full w-full lg:max-h-[90%] lg:w-fit"
+                            className="h-auto w-full px-0 lg:max-h-[90%] lg:max-w-md"
                             componentProps={{
                                 className: 'h-[100vh] max-w-lg border-none',
                                 maxHeightForm: '57vh',
