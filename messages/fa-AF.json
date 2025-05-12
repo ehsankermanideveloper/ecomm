@@ -560,5 +560,7 @@
     "Proceed-to-Checkout": "ادامه به پرداخت",
     "Confirm-Shipping-Address": "تأیید آدرس ارسال",
     "Confirm-Delivery-Method": "تأیید روش تحویل",
-    "Place-Your-Order": "ثبت سفارش شما"
+    "Place-Your-Order": "ثبت سفارش شما",
+
+    "description": "توضیحات"
 }

@@ -559,9 +559,10 @@
     "pay": "Pay",
     "write-review": "Write Review",
     "out-of-stock": "Out of stock",
-    "Proceed-to-Checkout":"Proceed to Checkout",
-    "Confirm-Shipping-Address":"Confirm Shipping Address",
-    "Confirm-Delivery-Method":"Confirm Delivery Method",
-    "Place-Your-Order":"Place Your Order"
+    "Proceed-to-Checkout": "Proceed to Checkout",
+    "Confirm-Shipping-Address": "Confirm Shipping Address",
+    "Confirm-Delivery-Method": "Confirm Delivery Method",
+    "Place-Your-Order": "Place Your Order",
 
+    "description": "description"
 }

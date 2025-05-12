@@ -26,6 +26,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import useDir from '@/hooks/useDir'
 import disableOnWheel from '@/lib/disableOnWheel'
 import { cn } from '@/lib/utils'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
@@ -46,7 +47,7 @@ type Props = {
     orderCode: string | undefined
     className?: string
     maxHeightForm?: string
-    handleClose: () => void
+    handleClose?: () => void
 }
 export default function BankPaymentConfirmation({
     orderDate,
@@ -56,6 +57,7 @@ export default function BankPaymentConfirmation({
     handleClose,
 }: Props) {
     const { locale } = useParams()
+    const dir = useDir()
     const t = useTranslations()
     const queryClient = useQueryClient()
     const [filesID, setFilesID] = useState<FileType[]>([])
@@ -83,7 +85,7 @@ export default function BankPaymentConfirmation({
     const [isModal, setIsModal] = useState<boolean>(false)
 
     const FormSchema = z.object({
-        date: z.date({
+        date: z.string({
             required_error: t('date-payment-required'),
         }),
         bank: z.string({
@@ -126,7 +128,7 @@ export default function BankPaymentConfirmation({
             .default(
                 String(data?.result?.remaining?.pending?.fixed?.value ?? '')
             ),
-        note: z.string().optional(),
+        description: z.string().optional(),
     })
 
     const form = useForm<z.infer<typeof FormSchema>>({
@@ -145,9 +147,8 @@ export default function BankPaymentConfirmation({
     }, [data?.result?.remaining?.pending?.fixed?.value])
 
     useEffect(() => {
-        console.log({ date })
         setOpenCalendar(false)
-        if (date) setValue('date', new Date(date))
+        if (date) setValue('date', date)
     }, [date])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
@@ -169,7 +170,7 @@ export default function BankPaymentConfirmation({
                 documents: [
                     {
                         fileId: filesID?.[0]?.id,
-                        description: data?.note ?? '',
+                        description: data?.description ?? '',
                     },
                 ],
             },
@@ -181,11 +182,11 @@ export default function BankPaymentConfirmation({
                             bank: '',
                             code: '',
                             amount: '',
-                            note: '',
+                            description: '',
                         })
                         setFilesID([])
                         toast.success(res?.snackbar?.message)
-                        handleClose()
+                        handleClose?.()
                         queryClient.refetchQueries({
                             queryKey: [
                                 'bank-transfer-remaining',
@@ -226,7 +227,10 @@ export default function BankPaymentConfirmation({
             </p>
 
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="w-full">
+                <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    className="relative w-full"
+                >
                     <div
                         className={cn(
                             'relative w-full space-y-6 overflow-y-auto',
@@ -290,6 +294,7 @@ export default function BankPaymentConfirmation({
                                         <Select
                                             value={field.value}
                                             onValueChange={field.onChange}
+                                            dir={dir}
                                         >
                                             <SelectTrigger>
                                                 <SelectValue
@@ -323,17 +328,15 @@ export default function BankPaymentConfirmation({
                                     <FormLabel className="text-grayscale-800">
                                         {t('transaction-reference-no')}
                                     </FormLabel>
-                                    <div style={{ direction: 'ltr' }}>
-                                        <Input
-                                            placeholder={t(
-                                                'transaction-reference-no'
-                                            )}
-                                            className="focus-visible:ring-0"
-                                            value={field.value}
-                                            onChange={field.onChange}
-                                        />
-                                        <FormMessage />
-                                    </div>
+                                    <Input
+                                        placeholder={t(
+                                            'transaction-reference-no'
+                                        )}
+                                        className="focus-visible:ring-0"
+                                        value={field.value}
+                                        onChange={field.onChange}
+                                    />
+                                    <FormMessage />
                                 </FormItem>
                             )}
                         />
@@ -365,15 +368,15 @@ export default function BankPaymentConfirmation({
 
                         <FormField
                             control={form.control}
-                            name="note"
+                            name="description"
                             render={({ field }) => (
                                 <FormItem className="flex flex-col gap-2">
                                     <FormLabel className="text-grayscale-800">
-                                        {t('note')}
+                                        {t('description')}
                                     </FormLabel>
                                     <div>
                                         <Input
-                                            placeholder={t('note')}
+                                            placeholder={t('description')}
                                             className="focus-visible:ring-0"
                                             value={field.value}
                                             onChange={field.onChange}
@@ -398,7 +401,7 @@ export default function BankPaymentConfirmation({
                         </div>
                     </div>
 
-                    <div className="p-6">
+                    <div className="sticky bottom-0 z-10 bg-white pt-6">
                         <Button
                             type="submit"
                             className="w-full rounded-xl"
