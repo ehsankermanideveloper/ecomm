@@ -14,6 +14,7 @@ import {
 } from '../../ui/accordion'
 import { Product, SuggestedInstanceProps } from '../type'
 import { Suspense } from 'react'
+import useLocale from '@/hooks/useLocale'
 
 export default function AboutProduct({
     product,
@@ -24,6 +25,7 @@ export default function AboutProduct({
 }) {
     const t = useTranslations()
     const translateProduct = useTranslations()
+    const { locale } = useLocale()
 
     const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 
@@ -47,10 +49,10 @@ export default function AboutProduct({
                     </AccordionTrigger>
                     <AccordionContent className="text-black">
                         {product?.description?.html ? (
-                            <ReactQuill
-                                modules={{ toolbar: false }}
-                                value={product?.description?.html}
-                                readOnly
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: `${product?.description?.html}`,
+                                }}
                             />
                         ) : (
                             <p>{translateProduct('not-descriptions')}</p>
