@@ -3,8 +3,7 @@ import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import dynamic from 'next/dynamic'
-import 'quill/dist/quill.core.css'
+import { Suspense } from 'react'
 import 'react-quill/dist/quill.snow.css'
 import {
     Accordion,
@@ -13,8 +12,6 @@ import {
     AccordionTrigger,
 } from '../../ui/accordion'
 import { Product, SuggestedInstanceProps } from '../type'
-import { Suspense } from 'react'
-import useLocale from '@/hooks/useLocale'
 
 export default function AboutProduct({
     product,
@@ -25,9 +22,6 @@ export default function AboutProduct({
 }) {
     const t = useTranslations()
     const translateProduct = useTranslations()
-    const { locale } = useLocale()
-
-    const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 
     return (
         <div>
