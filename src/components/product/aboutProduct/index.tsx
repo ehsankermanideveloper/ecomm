@@ -50,6 +50,7 @@ export default function AboutProduct({
                             <ReactQuill
                                 modules={{ toolbar: false }}
                                 value={product?.description?.html}
+                                readOnly
                             />
                         ) : (
                             <p>{translateProduct('not-descriptions')}</p>
