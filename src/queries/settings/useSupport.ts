@@ -7,8 +7,6 @@ export type SupportResult = {
     phone?: string
     address?: string
     workTime?: string
-    androidDownloadLink?: string
-    iosDownloadLink?: string
     name?: {
         en: string
         fa: string
@@ -21,6 +19,19 @@ export type SupportResult = {
         aboutUsLink: string
         contactUsLink: string
         privacyPolicyLink: string
+    }
+
+    androidDownloadLink?: string
+    iosDownloadLink?: string
+    copyRight?: string
+    bank?: {
+        name: string
+        account: {
+            name: string
+            numberAFN: string
+            numberUSD?: string
+        }
+        IBAN?: string
     }
 }
 
