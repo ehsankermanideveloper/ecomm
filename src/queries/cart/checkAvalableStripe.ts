@@ -1,23 +1,25 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import Stripe from 'stripe'
+import { useEffect } from 'react'
 
-const sk = process.env.NEXT_PUBLIC_stripe_sk
-
-const stripe = sk ? new Stripe(sk) : null
-
-const checkStripeStatus = async (): Promise<boolean> => {
-    if (!stripe) return false
-    try {
-        const account = await stripe?.accounts?.retrieve()
-        return true
-    } catch (error) {
-        console.error('Stripe connection failed:', error)
-        return false
-    }
+type Result = {
+    countryCode: string
 }
 
-export const useCheckStripe = () => {
-    return useQuery({ queryKey: ['checkStripe'], queryFn: checkStripeStatus })
+export const useCheckStripe = (): boolean => {
+    const { data, error, isLoading } = useQuery({
+        queryKey: [],
+        queryFn: async (): Promise<Result> =>
+            (await fetch('http://ip-api.com/json/?fields=countryCode')).json(),
+    })
+
+    useEffect(() => {
+        console.log(data?.countryCode)
+    }, [data])
+
+    if (isLoading) return false
+    if (data?.countryCode === 'AF' || data?.countryCode === 'IR') return false
+
+    return true
 }

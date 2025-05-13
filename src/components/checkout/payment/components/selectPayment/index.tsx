@@ -22,7 +22,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const selectedPaymentMethodId = cart?.paymentMethodId
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
-    const { data: status } = useCheckStripe()
+    const status = useCheckStripe()
 
     const selectedStripeById = (id: string): boolean => {
         if (
