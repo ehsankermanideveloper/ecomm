@@ -14,9 +14,7 @@ export const useCheckStripe = (): boolean => {
             (await fetch('http://ip-api.com/json/?fields=countryCode')).json(),
     })
 
-    useEffect(() => {
-        console.log(data?.countryCode)
-    }, [data])
+    useEffect(() => {}, [data])
 
     if (isLoading) return false
     if (data?.countryCode === 'AF' || data?.countryCode === 'IR') return false

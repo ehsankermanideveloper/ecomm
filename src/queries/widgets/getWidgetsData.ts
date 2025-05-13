@@ -40,11 +40,28 @@ export interface MostViewedProductsWidget extends WidgetsType {
 export interface ProductCategoryWidget extends WidgetsType {
     typeName?: 'product_categories'
 }
+export interface AlwaysNeededInHome extends WidgetsType {
+    typeName?: 'always_needed_in_home'
+}
+export interface FeaturedThisWeek extends WidgetsType {
+    typeName?: 'featured_this_week'
+}
+export interface FirstFullBanners extends WidgetsType {
+    typeName?: 'first_full_banners'
+}
+export interface LatestInChaharSough extends WidgetsType {
+    typeName?: 'latest_in_chahar_sough'
+}
+
 export type WidgetsDataType = {
-    mostPopularProductsWidget: MostPopularProductsWidget|null
-    mostSoldProductsWidget: MostSoldProductsWidget|null
-    mostViewedProductsWidget: MostViewedProductsWidget|null
-    productCategoryWidget: ProductCategoryWidget|null
+    mostPopularProductsWidget: MostPopularProductsWidget | null
+    mostSoldProductsWidget: MostSoldProductsWidget | null
+    mostViewedProductsWidget: MostViewedProductsWidget | null
+    productCategoryWidget: ProductCategoryWidget | null
+    alwaysNeededInHome: AlwaysNeededInHome | null
+    featuredThisWeek: FeaturedThisWeek | null
+    firstFullBanners: FirstFullBanners | null
+    latestInChaharSough: LatestInChaharSough | null
 }
 
 export type WidgetsResultType =
@@ -52,13 +69,18 @@ export type WidgetsResultType =
     | MostSoldProductsWidget
     | MostViewedProductsWidget
     | ProductCategoryWidget
+    | AlwaysNeededInHome
+    | FeaturedThisWeek
+    | FirstFullBanners
+    | LatestInChaharSough
 
 export default async function getWidgetsData({
     locale,
 }: {
     locale?: string
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth('/v1/market/widgets',
+    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
+        '/v1/market/widgets',
         {
             headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },
@@ -92,13 +114,31 @@ export default async function getWidgetsData({
         (widget): widget is ProductCategoryWidget =>
             widget?.typeName === 'product_categories'
     )
-
- 
+    const alwaysNeededInHome = widgets.find(
+        (widget): widget is AlwaysNeededInHome =>
+            widget?.typeName === 'always_needed_in_home'
+    )
+    const featuredThisWeek = widgets.find(
+        (widget): widget is FeaturedThisWeek =>
+            widget?.typeName === 'featured_this_week'
+    )
+    const firstFullBanners = widgets.find(
+        (widget): widget is FirstFullBanners =>
+            widget?.typeName === 'first_full_banners'
+    )
+    const latestInChaharSough = widgets.find(
+        (widget): widget is LatestInChaharSough =>
+            widget?.typeName === 'latest_in_chahar_sough'
+    )
 
     return {
-        mostPopularProductsWidget:mostPopularProductsWidget??null,
-        mostSoldProductsWidget:mostSoldProductsWidget??null,
-        mostViewedProductsWidget:mostViewedProductsWidget??null,
-        productCategoryWidget:productCategoryWidget??null,
+        mostPopularProductsWidget: mostPopularProductsWidget ?? null,
+        mostSoldProductsWidget: mostSoldProductsWidget ?? null,
+        mostViewedProductsWidget: mostViewedProductsWidget ?? null,
+        productCategoryWidget: productCategoryWidget ?? null,
+        alwaysNeededInHome: alwaysNeededInHome ?? null,
+        featuredThisWeek: featuredThisWeek ?? null,
+        firstFullBanners: firstFullBanners ?? null,
+        latestInChaharSough: latestInChaharSough ?? null,
     }
 }
