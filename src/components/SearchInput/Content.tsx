@@ -4,7 +4,12 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
+import {
+    useParams,
+    usePathname,
+    useRouter,
+    useSearchParams,
+} from 'next/navigation'
 
 const Icon = () => (
     <svg
@@ -42,26 +47,47 @@ const Content: FC<ContentProps> = ({
 }) => {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+    const pathname = usePathname()
     const { locale } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
-    const [searchKey, setSearchKey] = useState<string>('')
     const [searchInputText, setSearchInputText] = useState<string>(q)
+
+    type ParamsType = {
+        q: string
+    }
+
+    const setParamsFn = (params: Partial<ParamsType>) => {
+        const newParams = new URLSearchParams(searchParams.toString())
+        console.log({ params })
+
+        Object.keys(params).forEach((key) => {
+            const value = params[key as keyof ParamsType]
+            console.log({ value })
+            if (value) {
+                newParams.set(key, value)
+            } else {
+                newParams.delete(key)
+            }
+        })
+
+        push(`${pathname}?${newParams.toString()}`)
+    }
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-            setSearchKey(searchInputText)
+        setParamsFn({ q: searchInputText })
         }, 500)
         return () => clearTimeout(searchTimeout)
     }, [searchInputText])
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
-        if (searchKey) {
+        if (q) {
             setOpenSuggestions(false)
-            push(`/${locale}/search?q=${searchKey}`)
+            push(`/${locale}/search?q=${q}`)
         }
     }
 
@@ -88,7 +114,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={searchKey}
+                    searchKey={q}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}

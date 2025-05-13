@@ -7,6 +7,7 @@ import { useOnClickOutside } from 'usehooks-ts'
 import { Add } from 'iconsax-react'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
+import useResponsive from '@/lib/useResponsive'
 
 interface indexProps {
     className?: string
@@ -16,6 +17,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const t = useTranslations()
     const { locale } = useParams()
     const containerRef = useRef(null)
+    const { isDesktop } = useResponsive()
 
     const { push } = useRouter()
     const [openSuggestions, setOpenSuggestions] = useState<boolean>(false)
@@ -39,7 +41,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     useEffect(() => {
         if (selectRecentSearch)
             push(`/${locale}/search?q=${selectRecentSearch}`)
-        if (selectTrendingSearch) push(`/search?q=${selectTrendingSearch}`)
+        if (selectTrendingSearch) push(`/${locale}/search?q=${selectTrendingSearch}`)
     }, [selectRecentSearch, selectTrendingSearch])
 
     const handelRedirectToUrl = (url: string) => {
@@ -54,47 +56,52 @@ const SearchInput: FC<indexProps> = ({ className }) => {
             ref={containerRef}
             className={cn('w-full lg:m-auto lg:max-w-[30rem]', className)}
         >
-            <Content
-                setSelectRecentSearch={handelSetSelectRecentSearch}
-                setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                className="hidden lg:flex"
-                openSuggestions={openSuggestions}
-                setOpenSuggestions={handleSetOpenSuggestions}
-                handelRedirectToUrl={handelRedirectToUrl}
-            />
-            <div
-                className={cn(
-                    'lg:hidden',
-                    openSuggestions &&
-                        'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white lg:hidden'
-                )}
-            >
-                {openSuggestions && (
-                    <section className="relative flex flex-row items-center justify-between p-3">
-                        <Button
-                            variant="ghost"
-                            onClick={() => setOpenSuggestions(false)}
-                        >
-                            <Add
-                                className="relative mt-2 rotate-45"
-                                size={'2rem'}
-                            />
-                        </Button>
-                        <span className="text-xl font-bold text-grayscale-700">
-                            {t('search')}
-                        </span>
-                        <div />
-                    </section>
-                )}
+            {isDesktop ? (
                 <Content
                     setSelectRecentSearch={handelSetSelectRecentSearch}
                     setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                    className="mx-auto lg:max-w-[90%]"
+                    className="hidden lg:flex"
                     openSuggestions={openSuggestions}
+                    setOpenSuggestions={handleSetOpenSuggestions}
                     handelRedirectToUrl={handelRedirectToUrl}
-                    setOpenSuggestions={(e) => e && handleSetOpenSuggestions(e)}
                 />
-            </div>
+            ) : (
+                <div
+                    className={cn(
+                        'lg:hidden',
+                        openSuggestions &&
+                            'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white lg:hidden'
+                    )}
+                >
+                    {openSuggestions && (
+                        <section className="relative flex flex-row items-center justify-between p-3">
+                            <Button
+                                variant="ghost"
+                                onClick={() => setOpenSuggestions(false)}
+                            >
+                                <Add
+                                    className="relative mt-2 rotate-45"
+                                    size={'2rem'}
+                                />
+                            </Button>
+                            <span className="text-xl font-bold text-grayscale-700">
+                                {t('search')}
+                            </span>
+                            <div />
+                        </section>
+                    )}
+                    <Content
+                        setSelectRecentSearch={handelSetSelectRecentSearch}
+                        setSelectTrendingSearch={handelSetSelectTrendingSearch}
+                        className="mx-auto lg:max-w-[90%]"
+                        openSuggestions={openSuggestions}
+                        handelRedirectToUrl={handelRedirectToUrl}
+                        setOpenSuggestions={(e) =>
+                            e && handleSetOpenSuggestions(e)
+                        }
+                    />
+                </div>
+            )}
         </div>
     )
 }

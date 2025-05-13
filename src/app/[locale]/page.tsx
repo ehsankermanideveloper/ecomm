@@ -13,32 +13,36 @@ export default async function IndexPage({
     params: { locale: string }
 }) {
     const {
-        mostPopularProductsWidget,
-        mostSoldProductsWidget,
-        mostViewedProductsWidget,
+        alwaysNeededInHome,
+        featuredThisWeek,
+        latestInChaharSough,
         productCategoryWidget,
     } = await getWidgetsData({ locale })
 
     const Header = dynamic(() => import('@/components/headers/header'))
 
-
-
     return (
         <>
-            <Header mobile mobileMenu/>
+            <Header mobile mobileMenu />
             <SliderLanding />
             <BannersTop />
-            {productCategoryWidget&&<CarouselCategories data={productCategoryWidget} />}
+            {productCategoryWidget && (
+                <CarouselCategories data={productCategoryWidget} />
+            )}
 
-           {mostPopularProductsWidget&& <CarouselProducts {...mostPopularProductsWidget} />}
+            {latestInChaharSough && (
+                <CarouselProducts {...latestInChaharSough} />
+            )}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
             <BannersMiddle />
-           {mostViewedProductsWidget&& <CarouselProducts {...mostViewedProductsWidget} className="mt-6" />}
+            {featuredThisWeek && (
+                <CarouselProducts {...featuredThisWeek} className="mt-6" />
+            )}
 
-           {mostSoldProductsWidget&& <CarouselProducts {...mostSoldProductsWidget} />}
+            {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />}
 
             <BannersBottom />
             {/* <CarouselCategoriesBottom /> */}

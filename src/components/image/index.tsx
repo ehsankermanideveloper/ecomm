@@ -35,7 +35,11 @@ export default function ({
 }: ImagePropsType) {
     return (
         <Image
-            src={`${src}&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`}
+            src={
+                src
+                    ? `${src}&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
+                    : '/images/placeholder.webp'
+            }
             priority={false}
             alt={alt}
             width={width}

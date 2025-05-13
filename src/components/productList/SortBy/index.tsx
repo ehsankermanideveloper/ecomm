@@ -8,6 +8,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import useLocale from '@/hooks/useLocale'
 import { SortOptionItem } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
@@ -19,6 +20,7 @@ interface SortByProps {
 }
 
 const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
+    const { locale } = useLocale()
     const t = useTranslations()
     return (
         <div className="flex min-w-[16.875rem] flex-row items-center justify-start gap-4">
@@ -26,15 +28,16 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
                 {t('sortBy')}:
             </span>
 
-            <Select value={String(value)} onValueChange={onSelect}>
+            <Select
+                dir={locale?.direction}
+                value={String(value)}
+                onValueChange={onSelect}
+            >
                 <SelectTrigger className="w-[11.25rem]">
                     <SelectValue placeholder={t('sortBy')} />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        <SelectLabel className="text-sm">
-                            {t('sortBy')}
-                        </SelectLabel>
                         {sortOptions?.map((item) => (
                             <SelectItem value={String(item?.id)}>
                                 {item?.name}

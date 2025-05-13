@@ -26,17 +26,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { locales, locale } = useLocale()
     const { replace } = useRouter()
     const pathname = usePathname()
-    const params = useParams()
     const { user, changeLanguage } = useUserData()
 
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
             startTransition(() => {
-                replace(
-                    // @ts-expect-error
-                    { pathname: pathname + window.location.search, params },
-                    { locale: thisLocale }
-                )
+                replace({ pathname: pathname || '/' }, { locale: thisLocale })
             })
     }
     const handleChange = (language: LocaleCode) => {
