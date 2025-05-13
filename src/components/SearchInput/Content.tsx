@@ -61,29 +61,24 @@ const Content: FC<ContentProps> = ({
 
     const setParamsFn = (params: Partial<ParamsType>) => {
         const newParams = new URLSearchParams(searchParams.toString())
-        if (params?.q && params.q.length > 2) {
-            Object.keys(params).forEach((key) => {
-                const value = params[key as keyof ParamsType]
-                if (value) {
-                    newParams.set(key, value)
-                } else {
-                    newParams.delete(key)
-                }
-            })
+        console.log({ params })
 
-            push(`${pathname}?${newParams.toString()}`)
-        } else {
-            const newUrl = `${window.location.pathname}`
-            push(newUrl)
-        }
+        Object.keys(params).forEach((key) => {
+            const value = params[key as keyof ParamsType]
+            console.log({ value })
+            if (value) {
+                newParams.set(key, value)
+            } else {
+                newParams.delete(key)
+            }
+        })
+
+        push(`${pathname}?${newParams.toString()}`)
     }
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-            if (searchInputText && searchInputText.length > 2)
-
-                setParamsFn({ q: searchInputText })
-            else setParamsFn({ q: '' })
+        setParamsFn({ q: searchInputText })
         }, 500)
         return () => clearTimeout(searchTimeout)
     }, [searchInputText])
