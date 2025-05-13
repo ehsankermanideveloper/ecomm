@@ -3,7 +3,6 @@ import SortBy from '../../SortBy'
 // import Filters from './Filters'
 import { cn } from '@/lib/utils'
 import { SortOptionItem } from '@/queries/productList/getProductList'
-import Filters from '..'
 
 interface indexProps {
     className?: string

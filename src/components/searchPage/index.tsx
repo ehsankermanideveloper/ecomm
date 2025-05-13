@@ -14,14 +14,13 @@ import RowFilterSection from '../productList/filters/rowFilterSection'
 import SkeletonProductList from '../productList/SkeletonProductList'
 
 export default function Search() {
-    const [sort, setSort] = useState('')
 
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const url = searchParams.get('url') as string
     const keyword = searchParams.get('keyword') as string
 
-    const { query } = useFilterQuery()
+    const { query,setSort, sort} = useFilterQuery()
 
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -32,8 +31,8 @@ export default function Search() {
         q,
         query,
         url,
-        sort,
         keyword,
+        sort
     })
 
     const filters = data?.pages?.[0]?.result?.filters ?? null

@@ -15,6 +15,7 @@ type Filters = {
     attributes: AttributeProps[]
     price: PriceProps | null
     brands: string[]
+    sort?: string
 }
 
 // Reusable query-building functions
@@ -83,10 +84,11 @@ export default function useFilterQuery() {
     )
     const price = usePriceFromUrl()
     const searchKey = searchParams.get('q')
+    const sort = searchParams.get('sort') || ''
 
     const filters: Filters = useMemo(
-        () => ({ attributes, price, brands }),
-        [attributes, price, brands]
+        () => ({ attributes, price, brands,sort }),
+        [attributes, price, brands,sort]
     )
 
     const constructQueryString = useCallback(
@@ -94,15 +96,18 @@ export default function useFilterQuery() {
             newAttributes,
             newPrice,
             newBrands,
+            sort,
         }: {
             newAttributes: AttributeProps[]
             newPrice: PriceProps | null
             newBrands: string[]
+            sort?: string
         }) =>
             buildQuery([
                 priceToQuery(newPrice),
                 attributesToQuery(newAttributes),
                 brandToQuery(newBrands),
+                sort ? `sort=${sort}` : '',
             ]),
         []
     )
@@ -112,11 +117,13 @@ export default function useFilterQuery() {
             attributes = filters.attributes,
             price = filters.price,
             brands = filters.brands,
+            sort = filters.sort,
         }: Filters) => {
             const queryString = constructQueryString({
                 newAttributes: attributes,
                 newPrice: price,
                 newBrands: brands,
+                sort,
             })
             const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${queryString}`
 
@@ -165,6 +172,8 @@ export default function useFilterQuery() {
     )
 
     return {
+        sort,
+        setSort: (sortOption: string) => addFilter('sort', sortOption),
         param: (key: string) => searchParams.get(key),
         setPriceFilter,
         clearPriceFilter: () => clearFilter('price'),

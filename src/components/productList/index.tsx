@@ -32,13 +32,17 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
         clearAllBrandFilter,
         clearAllFilters,
         filters: selectedFilters,
+        sort,
+        setSort,
     } = useFilterQuery()
-
-    const [sort, setSort] = useState('')
 
     const { attributes, brands, price } = selectedFilters
 
-    const { data, refetch, fetchNextPage, isLoading } = useGetProductList({
+    useEffect(() => {
+        console.log({ query})
+    }, [query])
+
+    const { data, fetchNextPage, isLoading } = useGetProductList({
         query,
         slug: slug as string,
         sort,
