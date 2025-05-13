@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
+import useSupport from '@/queries/settings/useSupport'
 
 const Telegram = () => (
     <svg
@@ -26,6 +27,9 @@ interface CopyRightProps {}
 
 const CopyRight: FC<CopyRightProps> = ({}) => {
     const t = useTranslations()
+    const { data } = useSupport()
+
+    const socials = data?.result?.social
 
     return (
         <div className="border-t border-grayscale-300 bg-grayscale-200">
@@ -36,21 +40,21 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
                 </div>
                 <div className="flex items-center">
                     <div className="flex items-center gap-4 border-e border-grayscale-700 px-3 text-grayscale-950">
-                        <a
-                            href="https://www.instagram.com/4soughchhr"
-                            target="_blank"
-                        >
-                            <Instagram size={20} variant="Bold" />
-                        </a>
-                        <a
-                            href="https://www.facebook.com/share/1DYZyapcNs/"
-                            target="_blank"
-                        >
-                            <Facebook size={20} variant="Bold" />
-                        </a>
-                        <a href="https://t.me/charsough4" target="_blank">
-                            <Telegram />
-                        </a>
+                        {socials?.map((item) => (
+                            <a
+                                key={item?.name}
+                                href={item?.link}
+                                target="_blank"
+                            >
+                                {item?.name === 'instagram' && (
+                                    <Instagram size={20} variant="Bold" />
+                                )}
+                                {item?.name === 'facebook' && (
+                                    <Facebook size={20} variant="Bold" />
+                                )}
+                                {item?.name === 'telegram' && <Telegram />}
+                            </a>
+                        ))}
                     </div>
                     <SelectLanguage variant="secondary" />
                 </div>
