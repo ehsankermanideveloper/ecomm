@@ -42,26 +42,52 @@ const Content: FC<ContentProps> = ({
 }) => {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+
     const { locale } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
-    const [searchKey, setSearchKey] = useState<string>('')
+    // const [searchKey, setSearchKey] = useState<string>('')
     const [searchInputText, setSearchInputText] = useState<string>(q)
+
+    type ParamsType = {
+        q: string
+    }
+
+    const setParamsFn = (params: Partial<ParamsType>) => {
+        const newParams = new URLSearchParams(searchParams.toString())
+        if (params?.q && params.q.length > 2) {
+            Object.keys(params).forEach((key) => {
+                const value = params[key as keyof ParamsType]
+                if (value !== undefined && value !== null) {
+                    newParams.set(key, value)
+                } else {
+                    newParams.delete(key) // optional: remove param if value is undefined
+                }
+            })
+
+            push(`?${newParams.toString()}`)
+        } else {
+            const newUrl = `${window.location.pathname}`
+            push(newUrl)
+        }
+    }
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-            setSearchKey(searchInputText)
+            if (searchInputText && searchInputText.length > 2)
+                setParamsFn({ q: searchInputText })
+            else setParamsFn({ q: '' })
         }, 500)
         return () => clearTimeout(searchTimeout)
     }, [searchInputText])
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
-        if (searchKey) {
+        if (q) {
             setOpenSuggestions(false)
-            push(`/${locale}/search?q=${searchKey}`)
+            push(`/${locale}/search?q=${q}`)
         }
     }
 
@@ -88,7 +114,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={searchKey}
+                    searchKey={q}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}

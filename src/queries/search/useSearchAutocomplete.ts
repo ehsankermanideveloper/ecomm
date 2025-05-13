@@ -8,6 +8,5 @@ export default function useSearchAutocomplete({ q }: Props = {}) {
         queryKey: ['search-autocomplete', { q }],
         queryFn: async () => await searchAutocomplete({ q }),
         enabled: !!q,
-        refetchInterval: 1000,
     })
 }
