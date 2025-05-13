@@ -41,7 +41,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     useEffect(() => {
         if (selectRecentSearch)
             push(`/${locale}/search?q=${selectRecentSearch}`)
-        if (selectTrendingSearch) push(`/search?q=${selectTrendingSearch}`)
+        if (selectTrendingSearch) push(`/${locale}/search?q=${selectTrendingSearch}`)
     }, [selectRecentSearch, selectTrendingSearch])
 
     const handelRedirectToUrl = (url: string) => {
