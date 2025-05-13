@@ -4,7 +4,12 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
-import { useParams, useRouter, useSearchParams } from 'next/navigation'
+import {
+    useParams,
+    usePathname,
+    useRouter,
+    useSearchParams,
+} from 'next/navigation'
 
 const Icon = () => (
     <svg
@@ -42,7 +47,7 @@ const Content: FC<ContentProps> = ({
 }) => {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
-
+    const pathname = usePathname()
     const { locale } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
@@ -67,7 +72,7 @@ const Content: FC<ContentProps> = ({
                 }
             })
 
-            push(`?${newParams.toString()}`)
+            push(`${pathname}?${newParams.toString()}`)
         } else {
             const newUrl = `${window.location.pathname}`
             push(newUrl)

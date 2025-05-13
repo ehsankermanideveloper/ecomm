@@ -32,9 +32,7 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
                 </SelectTrigger>
                 <SelectContent>
                     <SelectGroup>
-                        <SelectLabel className="text-sm">
-                            {t('sortBy')}
-                        </SelectLabel>
+                      
                         {sortOptions?.map((item) => (
                             <SelectItem value={String(item?.id)}>
                                 {item?.name}
