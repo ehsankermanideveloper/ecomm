@@ -55,7 +55,7 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
-                    src={`${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`}
+                    src={gallery?.[0]?.url?`${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`:'/images/placeholder.webp'}
                     width={230}
                     height={230}
                     alt=""
