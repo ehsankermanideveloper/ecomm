@@ -2,6 +2,7 @@
 import ButtonModal from '@/components/buttons/modal'
 import { cardOrderContext } from '@/components/dashboard/order/details'
 import FieldsList, { FieldsType } from '@/components/FieldsList'
+import ShowKeyValue from '@/components/FieldsList/ShowKeyValue'
 import { CheckBox } from '@/components/form'
 import Image from '@/components/image'
 import ReviewCount from '@/components/product/reviewCount'
@@ -52,7 +53,7 @@ export default function OrderItemOnList({
 
     return (
         <>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col items-center gap-3">
                 {repurchase && (
                     <CheckBox
                         onChange={(e) => handleCheckbox(e)}
@@ -66,40 +67,39 @@ export default function OrderItemOnList({
                         alt=""
                         width={200}
                         height={200}
-                        className="h-16 w-16 rounded-md"
+                        className="h-52 w-52 rounded-2xl bg-grayscale-300"
                     />
-                    <div className="flex w-full flex-col gap-2.5 text-[#252525]">
+                    <div className="flex w-ful flex-col  justify-center gap-3">
                         <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
                             {`${productInstance?.title} `}
                         </p>
-                        <div className="flex w-full flex-col gap-1.5">
-                            <div className="flex flex-row items-center gap-3">
-                                <div className="flex items-center gap-1 text-[#888888] lg:hidden">
-                                    {t('price')}:
-                                    <span className="text-black">
-                                        <ShowPrice
-                                            price={
-                                                productInstance?.formattedPrice
-                                            }
-                                        />
-                                    </span>
-                                </div>
-                                <div className="flex items-center gap-1 text-[#888888]">
-                                    <span className="text-sm text-warning-600">
-                                        {store?.name}
-                                    </span>
-                                </div>
-                            </div>
 
-                            <FieldsList
-                                fields={
-                                    productInstance?.fieldsValue as FieldsType[]
-                                }
+                        <ShowKeyValue
+                            title={t('store') + ':'}
+                            value={
+                                <span className="text-sm text-warning-600">
+                                    {store?.name}
+                                </span>
+                            }
+                        />
+
+                        <FieldsList
+                            fields={
+                                productInstance?.fieldsValue as FieldsType[]
+                            }
+                        />
+
+                        <div className="hidden text-lg font-bold text-black lg:flex">
+                            <ShowKeyValue
+                                title={t('quantity') + ':'}
+                                value={<>{qty} </>}
                             />
                         </div>
-                    </div>
-                    <div className="hidden text-lg font-bold text-black lg:flex">
-                        <ShowPrice price={productInstance?.formattedPrice} />
+                        <div className="hidden text-lg font-bold text-black lg:flex">
+                            <ShowPrice
+                                price={productInstance?.formattedPrice}
+                            />
+                        </div>
                     </div>
                 </div>
             </div>

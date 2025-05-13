@@ -88,9 +88,9 @@ export type SortOptionItem = {
 export type ResultPLP = {
     category: CategoryType
     filters: {
-        brands: BrandsType[]
-        attributes: AttributesType[]
-        priceRange: PriceRangeType
+        brands?: BrandsType[]
+        attributes?: AttributesType[]
+        priceRange?: PriceRangeType
     }
     products: ProductPLP[]
     sort: {

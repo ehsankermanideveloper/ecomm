@@ -12,15 +12,27 @@ import useProductSearch from '@/queries/search/useProductSearch'
 import { SkeletonCard } from '../loading/skeleton'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import SkeletonProductList from '../productList/SkeletonProductList'
+import { useTranslations } from 'next-intl'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
 
 export default function Search() {
-
+    const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const url = searchParams.get('url') as string
     const keyword = searchParams.get('keyword') as string
 
-    const { query,setSort, sort} = useFilterQuery()
+    const {
+        query,
+        clearPriceFilter,
+        clearAllBrandFilter,
+        clearAllFilters,
+        filters: selectedFilters,
+        sort,
+        setSort,
+    } = useFilterQuery()
 
     const breadcrumbData = [
         { title: 'Sub page', url: '/category/saving-3/kkkk' },
@@ -32,8 +44,10 @@ export default function Search() {
         query,
         url,
         keyword,
-        sort
+        sort,
     })
+
+    const { attributes, brands, price } = selectedFilters
 
     const filters = data?.pages?.[0]?.result?.filters ?? null
     const total = data?.pages[0]?.pagination?.total ?? 0
@@ -43,23 +57,88 @@ export default function Search() {
             {/* <Breadcrumb className="mt-5 hidden lg:flex" data={breadcrumbData} /> */}
 
             <div className="grid w-full grid-cols-12 gap-6">
-                <div className="scroll-0 col-span-12 mt-4 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                    <MobileFilterLayout
-                        text="Filters(2)"
-                        className="flex flex-row justify-start lg:hidden"
-                        title="Sort and Filters"
-                        Arrow={true}
-                        icon={<FilterSearch className="ms-2" />}
-                    >
-                        <FilterSidebar filters={filters} />
-                    </MobileFilterLayout>
+                <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                    {!isDesktop ? (
+                        <>
+                            <MobileFilterLayout
+                                text={`${t('filters')} (${attributes.length})`}
+                                className="flex flex-row justify-start lg:hidden"
+                                title={t('sort-and-filters')}
+                                Arrow={true}
+                                icon={<FilterSearch className="ms-2" />}
+                                selected={attributes.length > 0}
+                                clear={clearAllFilters}
+                            >
+                                <FilterSidebar
+                                    filters={{
+                                        attributes: filters?.attributes,
+                                    }}
+                                />
+                            </MobileFilterLayout>
+                            <MobileFilterLayout
+                                text={
+                                    price
+                                        ? `$${price?.min}-$${price?.max}`
+                                        : t('price')
+                                }
+                                className={cn(
+                                    'flex flex-row justify-start lg:hidden'
+                                )}
+                                title={t('what-price-range')}
+                                Arrow={true}
+                                icon={<FilterSearch className="ms-2" />}
+                                selected={
+                                    price?.max
+                                        ? true
+                                        : false || price?.min
+                                          ? true
+                                          : false
+                                }
+                                clear={clearPriceFilter}
+                            >
+                                <FilterSidebar
+                                    priceRange={filters?.priceRange}
+                                />
+                            </MobileFilterLayout>
+                            <MobileFilterLayout
+                                text={`${t('brands')} (${brands?.length})`}
+                                className="flex flex-row justify-start lg:hidden"
+                                title={t('brands')}
+                                Arrow={true}
+                                icon={<FilterSearch className="ms-2" />}
+                                selected={brands?.length > 0}
+                                clear={clearAllBrandFilter}
+                            >
+                                <FilterSidebar brands={filters?.brands} />
+                            </MobileFilterLayout>
+                        </>
+                    ) : (
+                        <RowFilterSection
+                            className="my-5 hidden lg:flex"
+                            currentSort={
+                                data?.pages?.[0]?.result?.sort?.current
+                            }
+                            onSelectSort={setSort}
+                            sortOptions={data?.pages?.[0].result?.sortOptions}
+                        />
+                    )}
+                </div>
+                {isDesktop && (
                     <RowFilterSection
-                        className="my-5 hidden lg:flex"
+                        className="col-span-12 flex w-full lg:hidden"
                         currentSort={data?.pages?.[0]?.result?.sort?.current}
                         onSelectSort={setSort}
                         sortOptions={data?.pages?.[0].result?.sortOptions}
                     />
-                </div>
+                )}
+                {/* {isLoading ? (
+                    <SkeletonCard className="col-span-3 my-0 h-96" />
+                ) : (
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
+                        filters={filters}
+                    />
+                )} */}
 
                 {isLoading ? (
                     <SkeletonCard className="col-span-3 my-0 h-96" />

@@ -53,7 +53,6 @@ const Content: FC<ContentProps> = ({
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
-    // const [searchKey, setSearchKey] = useState<string>('')
     const [searchInputText, setSearchInputText] = useState<string>(q)
 
     type ParamsType = {
@@ -65,10 +64,10 @@ const Content: FC<ContentProps> = ({
         if (params?.q && params.q.length > 2) {
             Object.keys(params).forEach((key) => {
                 const value = params[key as keyof ParamsType]
-                if (value !== undefined && value !== null) {
+                if (value) {
                     newParams.set(key, value)
                 } else {
-                    newParams.delete(key) // optional: remove param if value is undefined
+                    newParams.delete(key)
                 }
             })
 
@@ -82,6 +81,7 @@ const Content: FC<ContentProps> = ({
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
             if (searchInputText && searchInputText.length > 2)
+
                 setParamsFn({ q: searchInputText })
             else setParamsFn({ q: '' })
         }, 500)
