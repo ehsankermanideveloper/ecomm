@@ -40,6 +40,8 @@ export default function ButtonAddToCart({
 
     if (isPending) return <Loading />
 
+    if (!productInstanceId) return null
+    
     if (amount > 0)
         return (
             <>
@@ -49,7 +51,12 @@ export default function ButtonAddToCart({
                     closeTime={open ? 4000 : undefined}
                     modalName=""
                     trigger={''}
-                    component={<ModalAddToCart {...cart} />}
+                    component={
+                        <ModalAddToCart
+                            {...cart}
+                            productInstanceId={productInstanceId}
+                        />
+                    }
                 />
 
                 <ButtonModal

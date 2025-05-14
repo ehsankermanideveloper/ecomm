@@ -207,7 +207,7 @@ const cartSlice = createSlice({
             .addCase(
                 getCartData.fulfilled,
                 (state, action: PayloadAction<Response<CartData>>) => {
-                    if (action.payload.result) {
+                    if (action?.payload?.result) {
                         state.isLoading = false
                         state.error = null
                         state.cart = action.payload.result
