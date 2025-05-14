@@ -48,7 +48,7 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const pathname = usePathname()
-    const { locale,slug } = useParams()
+    const { locale, slug } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
@@ -60,39 +60,42 @@ const Content: FC<ContentProps> = ({
         q: string
     }
 
-    const setParamsFn = (params: Partial<ParamsType>) => {
-        const newParams = new URLSearchParams(searchParams.toString())
-        
+    // const setParamsFn = (params: Partial<ParamsType>) => {
+    //     const newParams = new URLSearchParams(searchParams.toString())
 
-        Object.keys(params).forEach((key) => {
-            const value = params[key as keyof ParamsType]
-       
-            if (value) {
-                newParams.set(key, value)
-            } else {
-                newParams.delete(key)
-            }
-        })
+    //     Object.keys(params).forEach((key) => {
+    //         const value = params[key as keyof ParamsType]
 
-        push(`${pathname}?${newParams.toString()}`)
-    }
+    //         if (value) {
+    //             newParams.set(key, value)
+    //         } else {
+    //             newParams.delete(key)
+    //         }
+    //     })
 
-    useEffect(()=>{
-        
-    },[searchKey])
+    //     push(`${pathname}?${newParams.toString()}`)
+    // }
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-        setParamsFn({ q: searchInputText })
+            if (searchKey) {
+                setSearchInputText(searchKey)
+                setOpenSuggestions(true)
+            }
         }, 500)
         return () => clearTimeout(searchTimeout)
-    }, [searchInputText])
+    }, [searchKey])
+
+    // useEffect(() => {
+    //     if (!slug && pathname.includes('search'))
+    //         setParamsFn({ q: searchInputText })
+    // }, [searchInputText])
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
-        if (q) {
+        if (searchKey) {
             setOpenSuggestions(false)
-            push(`/${locale}/search?q=${q}`)
+            push(`/${locale}/search?q=${searchKey}`)
         }
     }
 
@@ -110,8 +113,9 @@ const Content: FC<ContentProps> = ({
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
                     onFocus={() => setOpenSuggestions(true)}
-                    onChange={(e) => setSearchInputText(e.target.value)}
-                    value={searchInputText}
+                    onChange={(e) => setSearchKey(e.target.value)}
+                    // value={searchInputText}
+                    defaultValue={q}
                 />
             </form>
             {openSuggestions && (
@@ -119,7 +123,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={q}
+                    searchKey={searchInputText}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}
