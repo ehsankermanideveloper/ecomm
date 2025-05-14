@@ -69,8 +69,8 @@ export default function OrderItemOnList({
                         height={200}
                         className="h-52 w-52 rounded-2xl bg-grayscale-300"
                     />
-                    <div className="flex w-ful flex-col  justify-center gap-3">
-                        <p className="max-w-[80%] truncate text-xs font-semibold lg:text-base">
+                    <div className="w-ful flex flex-col justify-center gap-3">
+                        <p className="truncate text-xs font-semibold lg:text-base">
                             {`${productInstance?.title} `}
                         </p>
 

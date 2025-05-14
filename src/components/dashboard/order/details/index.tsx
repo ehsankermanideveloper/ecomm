@@ -340,6 +340,10 @@ export default function OrderDetails() {
                                 />
                             }
                         />
+                        <ShowFieldValue
+                            fieldTitle={t('payment-method')}
+                            fieldValue={result?.paymentMethod?.description}
+                        />
                     </div>
                 </div>
                 <div>
@@ -361,6 +365,7 @@ export default function OrderDetails() {
                             deliveryAt,
                             id,
                             instanceStatusType,
+                            orderCode: result?.orderCode,
                         }}
                     />
                     {status?.type !== OrderStatusTypeEnum.CANCELLED && (

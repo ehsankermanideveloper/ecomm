@@ -89,7 +89,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
 
                 <div className="ms-6 text-sm font-medium text-[#888888]">
                     <span>{t('order-code')}: </span>
-                    <span className="text-[#252525]">{order?.orderCode}</span>
+                    <span className="text-[#252525]">{order.orderCode}</span>
                 </div>
             </div>
         </div>
