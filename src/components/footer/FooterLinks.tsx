@@ -9,23 +9,18 @@ import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
+import useSupport from '@/queries/settings/useSupport'
 
 interface FooterLinksProps {}
 
 const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const t = useTranslations()
-    const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
-    const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
-    const androidLink = process.env.NEXT_PUBLIC_LINK_ANDROID
-    const iosLink = process.env.NEXT_PUBLIC_LINK_IOS
+    const { data } = useSupport()
+    const supportPhone = data?.result?.phone
+    const supportEmail = data?.result?.email
 
     const locale = useLocale() as Locale
     const { account, company, socialNetworks, useful } = useFooterData()
-    const workTime = {
-        en: 'Sat - Thu, 9am - 4pm',
-        'fa-AF': 'شنبه تا پنجشنبه، ۹ صبح -۴ عصر',
-        ps: 'شنبه تر پنجشنبه، سهار ۹ بجې - مازیګر ۴ بجې',
-    }
 
     return (
         <div className="bg-grayscale-100 py-10">
@@ -106,9 +101,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                     rel="noopener noreferrer"
                                     dir="ltr"
                                 >
-                                    {formatAfghanPhoneNumber(
-                                        supportPhone as string
-                                    )}
+                                    {supportPhone &&
+                                        formatAfghanPhoneNumber(supportPhone)}
                                 </a>
                             </li>
                             <li className="flex items-center gap-2">
@@ -139,7 +133,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             </li>
                             <li className="flex items-center gap-2">
                                 <Clock variant="Bold" size={18} />
-                                <span>{workTime[locale]}</span>
+                                <span>{data?.result?.workTime}</span>
                             </li>
                         </ul>
                     </div>
@@ -147,7 +141,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     <div className="flex flex-col items-start justify-start gap-4">
                         <TitleList title={t('download-applications')} />
                         <div className="grid grid-cols-1 gap-2">
-                            <a href={androidLink}>
+                            <a href={data?.result?.androidDownloadLink}>
                                 <Button
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
@@ -157,7 +151,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 </Button>
                             </a>
                             <a
-                                href={iosLink}
+                                href={data?.result?.iosDownloadLink as string}
                                 className="pointer-events-none select-none"
                             >
                                 <Button
