@@ -75,7 +75,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                             status === false &&
                                 payment.id ===
                                     '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d' &&
-                                'opacity-40'
+                                'opacity-40',
+                            !payment?.active && 'opacity-40'
                         )}
                         key={payment?.id}
                         htmlFor={payment?.id}

@@ -62,7 +62,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         />
 
                         <div className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4">
-                            <div className="flex items-start gap-4 text-grayscale-950">
+                            <div className={cn("flex items-start gap-4 text-grayscale-950",!method.active&&'opacity-40')}>
                                 <Truck />
                                 <div>
                                     <p className="text-sm font-semibold">
