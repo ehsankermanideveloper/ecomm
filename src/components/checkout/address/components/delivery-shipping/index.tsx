@@ -9,6 +9,7 @@ import { CartData } from '@/redux/cart/cartSlice'
 import { Truck } from 'iconsax-react'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
+import ShowRestrictionMessage from '@/components/checkout/cart/components/ShowRestrictionMessage'
 
 interface DeliveryShippingProps {
     className?: string
@@ -71,6 +72,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                     <p className="text-sm">
                                         {method.description}
                                     </p>
+                                    {!method.active&&<ShowRestrictionMessage message={method.activationMessage}/>}
                                 </div>
 
                                 {/* show in mobile */}
