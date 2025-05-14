@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 import ShowItemPreView from './ShowItemPreView'
 
 type ModalAddToCart = CartData & {
-    productInstanceId: string
+    productInstanceId?: string
 }
 
 export default function ModalAddToCart({

@@ -40,8 +40,8 @@ export default function ButtonAddToCart({
 
     if (isPending) return <Loading />
 
-    if (!productInstanceId) return null
-    
+    if (!productInstanceId&&cart) return null
+
     if (amount > 0)
         return (
             <>

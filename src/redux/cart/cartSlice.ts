@@ -138,7 +138,7 @@ export interface CartData {
     address?: null | AddressType
     paymentMethodId?: null | string
     scheduleDate?: null | string
-    setting: CartSetting | null
+    setting?: CartSetting | null
     discountCode?: {
         id: string
         createdAt: string
