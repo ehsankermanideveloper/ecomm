@@ -48,12 +48,13 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const pathname = usePathname()
-    const { locale } = useParams()
+    const { locale,slug } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
     const [searchInputText, setSearchInputText] = useState<string>(q)
+    const [searchKey, setSearchKey] = useState<string>('')
 
     type ParamsType = {
         q: string
@@ -61,11 +62,11 @@ const Content: FC<ContentProps> = ({
 
     const setParamsFn = (params: Partial<ParamsType>) => {
         const newParams = new URLSearchParams(searchParams.toString())
-        console.log({ params })
+        
 
         Object.keys(params).forEach((key) => {
             const value = params[key as keyof ParamsType]
-            console.log({ value })
+       
             if (value) {
                 newParams.set(key, value)
             } else {
@@ -75,6 +76,10 @@ const Content: FC<ContentProps> = ({
 
         push(`${pathname}?${newParams.toString()}`)
     }
+
+    useEffect(()=>{
+        
+    },[searchKey])
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
