@@ -563,5 +563,6 @@
     "Confirm-Delivery-Method": "د سپارلو طریقه تایید کړئ",
     "Place-Your-Order": "خپل فرمایش ثبت کړئ",
 
-    "description": "نفصیل"
+    "description": "نفصیل",
+    "order-cancel-message": "ایا تاسې ډاډه یاست چې غواړئ دا فرمایش لغوه کړئ؟"
 }

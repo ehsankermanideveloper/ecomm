@@ -92,7 +92,7 @@ const OrderReceipt: FC<OrderReceiptProps> = ({}) => {
                         onClick={() => {
                             const url =
                                 window.location.origin +
-                                `/${locale}/print?token=${Cookies.get('accessToken')}&code=${code}`
+                                `/${locale}/print?accessToken=${Cookies.get('accessToken')}&refreshToken=${Cookies.get('refreshToken')}&code=${code}`
                             window.open(url, '_blank')
                         }}
                     >

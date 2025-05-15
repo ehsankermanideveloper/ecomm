@@ -1,10 +1,9 @@
 'use client'
+import useSupport from '@/queries/settings/useSupport'
 import { Facebook, Instagram } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
-import useSupport from '@/queries/settings/useSupport'
 
 const Telegram = () => (
     <svg
@@ -26,7 +25,6 @@ const Telegram = () => (
 interface CopyRightProps {}
 
 const CopyRight: FC<CopyRightProps> = ({}) => {
-    const t = useTranslations()
     const { data } = useSupport()
 
     const socials = data?.result?.social
@@ -36,7 +34,7 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
             <ContainerPrimary className="flex flex-row items-center justify-between py-4 text-sm">
                 <div className="flex items-center gap-3">
                     <img src="/footerLogo.png" alt="" />
-                    <span>{t('copyright')}</span>
+                    <span>{data?.result?.copyRight}</span>
                 </div>
                 <div className="flex items-center">
                     <div className="flex items-center gap-4 border-e border-grayscale-700 px-3 text-grayscale-950">

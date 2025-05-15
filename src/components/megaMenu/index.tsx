@@ -20,6 +20,8 @@ export function MegaMenu() {
     const menuRef = React.useRef<HTMLDivElement>(null)
     const { data: menuData } = useFeaturedCategories()
 
+    const categories = menuData?.result ?? []
+
     const handleOutsideClick = (event: MouseEvent) => {
         if (
             menuRef.current &&
@@ -59,8 +61,8 @@ export function MegaMenu() {
                         <NavigationMenuItem>
                             <CategoryMenu />
                         </NavigationMenuItem>
-                        {(menuData?.result ?? [])?.length > 0 &&
-                            menuData?.result?.map((item) => (
+                        {categories?.length > 0 &&
+                            categories?.map((item) => (
                                 <NavigationMenuItem key={item.slug}>
                                     <Link
                                         className={cn(
