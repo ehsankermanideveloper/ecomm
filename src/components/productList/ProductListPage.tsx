@@ -8,7 +8,7 @@ interface ProductListPageProps {}
 
 const ProductListPage: FC<ProductListPageProps> = ({}) => {
     return (
-        <ContainerPrimary className="relative flex flex-col gap-8">
+        <ContainerPrimary className="relative flex flex-col lg:gap-8">
             <Header mobile />
             <ProductsList description="" title="" />
         </ContainerPrimary>

@@ -82,7 +82,7 @@ export type PriceRangeType = {
 }
 
 export type SortOptionItem = {
-    id: number
+    id: string
     name: string
 }
 export type ResultPLP = {

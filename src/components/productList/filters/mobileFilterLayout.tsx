@@ -40,16 +40,16 @@ export function MobileFilterLayout({
             <DrawerTrigger asChild className={cn(className)}>
                 <Button
                     variant="outline"
-                    className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal"
+                    className="flex w-fit flex-row items-center justify-between gap-1   bg-white px-2 py-1 font-normal"
                     style={
                         selected
-                            ? { backgroundColor: '#3570db', color: '#fff' }
+                            ? { backgroundColor: '#2f3237', color: '#fff' }
                             : {}
                     }
                 >
                     {icon && icon}
                     {text}
-                    {Arrow && <ArrowDown2 className="ms-2" />}
+                   
                 </Button>
             </DrawerTrigger>
             <DrawerContent className="max-h-[90vh] rounded-t-3xl">
@@ -57,12 +57,12 @@ export function MobileFilterLayout({
                     <div className="flex w-full flex-row items-center justify-between">
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
                             {title}
-                            <button
+                            {/* <button
                                 className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
                                 onClick={clear}
                             >
                                 {t('clear-all')}
-                            </button>
+                            </button> */}
                         </span>
                         <DrawerClose asChild>
                             <Add
