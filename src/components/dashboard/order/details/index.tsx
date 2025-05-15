@@ -83,9 +83,12 @@ export default function OrderDetails() {
     const { data: remainingData } = useBankTransferRemaining(
         paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
     )
-    const { data: bankTransferData } = useBankTransfer(
-        paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
-    )
+    const { data: bankTransferData, refetch: bankTransferRefetch } =
+        useBankTransfer(
+            paymentMethod?.handlerName === 'BANK_TRANSFER'
+                ? (code as string)
+                : ''
+        )
 
     const cart = result?.cart
     const createdAt = result?.createdAt
@@ -127,6 +130,10 @@ export default function OrderDetails() {
         if (createTicketRef.current) {
             createTicketRef.current.click()
         }
+    }
+
+    const bankTransferHandleOnClose = () => {
+        bankTransferRefetch()
     }
 
     const CancelModal = () => (
@@ -194,6 +201,7 @@ export default function OrderDetails() {
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
                     status?.type === 1 && (
                         <Modal2
+                            onClose={bankTransferHandleOnClose}
                             trigger={
                                 <button
                                     disabled={
@@ -474,31 +482,29 @@ export default function OrderDetails() {
                 )}
 
             {/* buttons */}
-            {status?.type !== OrderStatusTypeEnum.CANCELLED && (
-                <div className="flex items-center gap-6">
-                    {status?.type &&
-                        status?.type == OrderStatusTypeEnum.PENDING && (
-                            <Modal2
-                                open={isModalOpen}
-                                onClose={() => setIsModalOpen(false)}
-                                trigger={
-                                    <button
-                                        type="button"
-                                        className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
-                                        style={{
-                                            boxShadow: `0px 1px 2px 0px #1018280D`,
-                                        }}
-                                        onClick={() => setIsModalOpen(true)}
-                                    >
-                                        {t('order-cancel')}
-                                    </button>
-                                }
-                                component={<CancelModal />}
-                                className="max-w-md"
-                            />
-                        )}
-                </div>
-            )}
+            {status?.type === OrderStatusTypeEnum.PENDING &&
+                !bankTransferData?.result?.length && (
+                    <div className="flex items-center gap-6">
+                        <Modal2
+                            open={isModalOpen}
+                            onClose={() => setIsModalOpen(false)}
+                            trigger={
+                                <button
+                                    type="button"
+                                    className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
+                                    style={{
+                                        boxShadow: `0px 1px 2px 0px #1018280D`,
+                                    }}
+                                    onClick={() => setIsModalOpen(true)}
+                                >
+                                    {t('order-cancel')}
+                                </button>
+                            }
+                            component={<CancelModal />}
+                            className="max-w-md"
+                        />
+                    </div>
+                )}
 
             <Modal
                 modalName="returnOrderModal"
