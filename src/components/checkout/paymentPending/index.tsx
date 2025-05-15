@@ -10,12 +10,14 @@ import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import BankPaymentConfirmation from './BankPaymentConfirmation'
+import useSupport from '@/queries/settings/useSupport'
 
 type Props = { orderCode: string }
 
 export default function PaymentPending({ orderCode }: Props) {
     const router = useRouter()
     const t = useTranslations()
+    const { data } = useSupport()
     const { result } = useOrderDetails(orderCode as string)
 
     const Buttons = () => (
@@ -95,21 +97,20 @@ export default function PaymentPending({ orderCode }: Props) {
                         {[
                             {
                                 name: t('bank-name'),
-                                value: process.env.NEXT_PUBLIC_Bank_Name,
+                                value: data?.result?.bank?.name,
                             },
                             {
                                 name: t('account-name'),
-                                value: process.env.NEXT_PUBLIC_Account_Name,
+                                value: data?.result?.bank?.account?.name,
                             },
                             {
                                 name: t('account-number'),
-                                value: process.env
-                                    .NEXT_PUBLIC_AFN_Account_Number,
+                                value: data?.result?.bank?.account?.numberAFN,
                             },
-                            {
-                                name: t('IBAN'),
-                                value: process.env.NEXT_PUBLIC_IBAN,
-                            },
+                            // {
+                            //     name: t('IBAN'),
+                            //     value: data?.result?.bank?.IBAN,
+                            // },
                         ].map((item, index) => (
                             <p
                                 key={`transfer-item-${index}`}
