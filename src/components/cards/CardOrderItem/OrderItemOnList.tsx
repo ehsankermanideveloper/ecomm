@@ -36,10 +36,6 @@ export default function OrderItemOnList({
 
     const [checked, setChecked] = useState(false)
 
-    const colors = productInstance?.fieldsValue?.filter(
-        (v) => v.type === 'color'
-    )[0]
-
     const handleCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.currentTarget.checked) {
             setReturnList([
@@ -53,7 +49,7 @@ export default function OrderItemOnList({
 
     return (
         <>
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-col items-center gap-3 border-b border-grayscale-200 last:border-b-0">
                 {repurchase && (
                     <CheckBox
                         onChange={(e) => handleCheckbox(e)}
@@ -61,16 +57,16 @@ export default function OrderItemOnList({
                         setChecked={setChecked}
                     />
                 )}
-                <div className="flex w-full flex-row items-start justify-start gap-2 lg:gap-4">
+                <div className="flex w-full flex-col items-start justify-start gap-2 lg:flex-row lg:gap-4">
                     <Image
                         src={product?.galleries?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}
                         height={200}
-                        className="h-52 w-52 rounded-2xl bg-grayscale-300"
+                        className="h-28 w-28 rounded-2xl bg-grayscale-300 lg:h-52 lg:w-52"
                     />
                     <div className="w-ful flex flex-col justify-center gap-3">
-                        <p className="truncate text-xs font-semibold lg:text-base">
+                        <p className="w-full text-xs font-semibold lg:text-base">
                             {`${productInstance?.title} `}
                         </p>
 
@@ -89,13 +85,13 @@ export default function OrderItemOnList({
                             }
                         />
 
-                        <div className="hidden text-lg font-bold text-black lg:flex">
+                        <div className="flex text-lg font-bold text-black">
                             <ShowKeyValue
                                 title={t('quantity') + ':'}
                                 value={<>{qty} </>}
                             />
                         </div>
-                        <div className="hidden text-lg font-bold text-black lg:flex">
+                        <div className="flex text-lg font-bold text-black">
                             <ShowPrice
                                 price={productInstance?.formattedPrice}
                             />
