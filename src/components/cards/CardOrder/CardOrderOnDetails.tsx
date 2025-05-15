@@ -22,7 +22,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
     }
 
     return (
-        <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white py-4 lg:px-6">
+        <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white p-4 lg:px-6">
             {/* header */}
             <div className="w-full">
                 <HeaderOrderCard {...order} />
@@ -40,7 +40,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
             {/* items */}
             <div className="py-4">
                 <div className="relative z-50 flex items-center justify-between text-[#252525]">
-                    <span className="text-sm font-semibold lg:text-lg">
+                    <span className="mb-4 text-lg font-semibold">
                         {t('item')} ({order?.items?.length})
                     </span>
 
