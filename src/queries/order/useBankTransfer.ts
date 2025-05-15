@@ -38,5 +38,6 @@ export default function useBankTransfer(orderCode: string) {
             await fetchWithAuth(`/v1/payment/bank-transfers/${orderCode}`).then(
                 (r) => r.json()
             ),
+        enabled: !!orderCode,
     })
 }

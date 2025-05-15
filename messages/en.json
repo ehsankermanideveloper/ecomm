@@ -563,6 +563,6 @@
     "Confirm-Shipping-Address": "Confirm Shipping Address",
     "Confirm-Delivery-Method": "Confirm Delivery Method",
     "Place-Your-Order": "Place Your Order",
-
-    "description": "description"
+    "description": "description",
+    "order-cancel-message": "Are you sure you want to cancel this order?"
 }

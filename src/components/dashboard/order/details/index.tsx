@@ -10,7 +10,7 @@ import cancelOrder from '@/queries/order/cancelOrder'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { useMutation } from '@tanstack/react-query'
 import { format } from 'date-fns'
-import { More } from 'iconsax-react'
+import { More, Trash } from 'iconsax-react'
 import { useParams, useRouter } from 'next/navigation'
 import {
     createContext,
@@ -57,6 +57,7 @@ export const cardOrderContext = createContext<CardOrderContext>({
 
 export default function OrderDetails() {
     const t = useTranslations()
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
     const createTicketRef = useRef<HTMLButtonElement | null>(null)
     const router = useRouter()
     const { locale, slug, code } = useParams()
@@ -77,8 +78,14 @@ export default function OrderDetails() {
 
     const { result } = useOrderDetails(code as string)
 
-    const { data: remainingData } = useBankTransferRemaining(code as string)
-    const { data: bankTransferData } = useBankTransfer(code as string)
+    const paymentMethod = result?.paymentMethod
+
+    const { data: remainingData } = useBankTransferRemaining(
+        paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
+    )
+    const { data: bankTransferData } = useBankTransfer(
+        paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
+    )
 
     const cart = result?.cart
     const createdAt = result?.createdAt
@@ -90,7 +97,6 @@ export default function OrderDetails() {
     const id = result?.id
     const instanceStatusType = result?.instanceStatusType
     const address = result?.cart?.address
-    const paymentMethod = result?.paymentMethod
 
     const [repurchase, setRepurchase] = useState(false)
     const [returnList, setReturnList] = useState<OrderItems[]>([])
@@ -122,6 +128,39 @@ export default function OrderDetails() {
             createTicketRef.current.click()
         }
     }
+
+    const CancelModal = () => (
+        <div className="relative w-full p-6">
+            <div className="absolute -top-8 start-6 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                    <Trash className="h-5 w-5 text-error-600" />
+                </div>
+            </div>
+            <div className="flex flex-col gap-4 pt-6">
+                <p className="text-lg font-semibold text-grayscale-950">
+                    {t('order-cancel')}
+                </p>
+                <p className="text-sm text-grayscale-700">
+                    {t('order-cancel-message')}
+                </p>
+                <div className="flex justify-end gap-2">
+                    <Button
+                        variant="outline"
+                        onClick={() => setIsModalOpen(false)}
+                    >
+                        {t('cancel')}
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        onClick={handleCancel}
+                        disabled={cancelMutation.isPending}
+                    >
+                        {cancelMutation.isPending ? t('pending') : t('confirm')}
+                    </Button>
+                </div>
+            </div>
+        </div>
+    )
 
     return (
         <cardOrderContext.Provider value={valueContext}>
@@ -161,7 +200,15 @@ export default function OrderDetails() {
                                         remainingData?.result?.remaining
                                             ?.pending?.fixed?.value === 0
                                     }
-                                    className="absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5"
+                                    className={cn(
+                                        'absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
+                                        {
+                                            'cursor-not-allowed opacity-50':
+                                                remainingData?.result?.remaining
+                                                    ?.pending?.fixed?.value ===
+                                                0,
+                                        }
+                                    )}
                                 >
                                     <span className="hidden lg:inline">
                                         {t('bank-submit')}
@@ -431,16 +478,24 @@ export default function OrderDetails() {
                 <div className="flex items-center gap-6">
                     {status?.type &&
                         status?.type == OrderStatusTypeEnum.PENDING && (
-                            <button
-                                type="button"
-                                className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
-                                style={{
-                                    boxShadow: `0px 1px 2px 0px #1018280D`,
-                                }}
-                                onClick={handleCancel}
-                            >
-                                {t('order-cancel')}
-                            </button>
+                            <Modal2
+                                open={isModalOpen}
+                                onClose={() => setIsModalOpen(false)}
+                                trigger={
+                                    <button
+                                        type="button"
+                                        className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
+                                        style={{
+                                            boxShadow: `0px 1px 2px 0px #1018280D`,
+                                        }}
+                                        onClick={() => setIsModalOpen(true)}
+                                    >
+                                        {t('order-cancel')}
+                                    </button>
+                                }
+                                component={<CancelModal />}
+                                className="max-w-md"
+                            />
                         )}
                 </div>
             )}

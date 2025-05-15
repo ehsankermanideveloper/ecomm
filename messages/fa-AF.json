@@ -562,5 +562,6 @@
     "Confirm-Delivery-Method": "تأیید روش تحویل",
     "Place-Your-Order": "ثبت سفارش شما",
 
-    "description": "توضیحات"
+    "description": "توضیحات",
+    "order-cancel-message": "آیا مطمئن هستید که می‌خواهید این سفارش را لغو کنید؟"
 }
