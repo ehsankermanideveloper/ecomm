@@ -49,7 +49,7 @@ export default function OrderItemOnList({
 
     return (
         <>
-            <div className="flex flex-col items-center gap-3 border-b border-grayscale-200 last:border-b-0">
+            <div className="flex flex-col items-center gap-3 border-b border-grayscale-200 last:border-b-0 lg:border-b-0">
                 {repurchase && (
                     <CheckBox
                         onChange={(e) => handleCheckbox(e)}
