@@ -63,6 +63,41 @@ export interface CartItem {
     }
 }
 
+type CartSetting = {
+    paymentMethodMessages?: string[]
+    paymentRules: [
+        {
+            id: string
+            maximum: number | null
+            minimum: number | null
+            relation: {
+                name: string
+            }
+        },
+    ]
+    shippingRules: [
+        {
+            id: string
+            maximum: number | null
+            minimum: number | null
+            relation: {
+                title: string
+            }
+        },
+        {
+            id: string
+            maximum: number | null
+            minimum: number | null
+            relation: {
+                title: string
+            }
+        },
+    ]
+    minOrderAmount: number
+    errors?: string[]
+    canPlaceOrder?: boolean
+}
+
 type CartSummary = {
     subTotal: FormattedPrice
     discount: FormattedPrice
@@ -82,6 +117,7 @@ export type AvailableShipmentMethod = {
     }
     cost: number
     active: boolean
+    activationMessage?: string
 }
 export type AvailablePaymentMethod = {
     id: string
@@ -90,6 +126,7 @@ export type AvailablePaymentMethod = {
     active: boolean
     iconLink: string
     handlerName: string
+    activationMessage?: string
 }
 
 export interface CartData {
@@ -101,6 +138,7 @@ export interface CartData {
     address?: null | AddressType
     paymentMethodId?: null | string
     scheduleDate?: null | string
+    setting?: CartSetting | null
     discountCode?: {
         id: string
         createdAt: string
@@ -142,6 +180,7 @@ interface CartState {
 
 const initialState: CartState = {
     cart: {
+        setting: null,
         availableShipmentMethods: [],
         availablePaymentMethods: [],
         cartItems: [],
@@ -207,7 +246,7 @@ const cartSlice = createSlice({
             .addCase(
                 getCartData.fulfilled,
                 (state, action: PayloadAction<Response<CartData>>) => {
-                    if (action.payload.result) {
+                    if (action?.payload?.result) {
                         state.isLoading = false
                         state.error = null
                         state.cart = action.payload.result

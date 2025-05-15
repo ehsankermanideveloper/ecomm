@@ -7,7 +7,11 @@ import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 import DiscountCart from '../address/components/DiscountCart'
 import { useParams } from 'next/navigation'
-import { BoxTick, Location, ShoppingCart, Truck } from 'iconsax-react'
+import { BoxTick, Danger, Location, ShoppingCart, Truck } from 'iconsax-react'
+import PaymentNotice from './components/PaymentNotice'
+import useResponsive from '@/lib/useResponsive'
+import { cartData } from './data'
+import { useCartActions } from '@/queries/cart/useCart'
 
 interface OrderSummaryProps {
     className?: string
@@ -31,13 +35,14 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const t = useTranslations()
     const translateCheckout = useTranslations()
     const { step } = useParams()
-
+    const { isDesktop } = useResponsive()
     const discount = summary?.discount
     const shipmentAndHandling = summary?.shipmentAndHandling
     const subTotal = summary?.subTotal
     const total = summary?.total
     const vat = summary?.vat
     const vatPercent = summary?.vatPercent
+    const { cart } = useCartActions()
 
     const Field = ({
         name,
@@ -97,20 +102,38 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     }
     const ActionButton = ({ className }: { className?: string }) => {
         return (
-            <Button
-                loading={isLoading}
-                type={submit ? 'submit' : 'button'}
-                name="checkout"
-                disabled={disabledButton || isLoading}
-                className={cn(
-                    'flex w-full flex-row justify-center gap-4 py-6 rounded-[0.75rem] text-base font-semibold lg:h-fit lg:text-lg',
-                    className
+            <div className="flex w-full flex-col justify-start gap-1">
+                <Button
+                    loading={isLoading}
+                    type={submit ? 'submit' : 'button'}
+                    name="checkout"
+                    disabled={
+                        disabledButton ||
+                        isLoading ||
+                        !cart?.setting?.canPlaceOrder
+                    }
+                    className={cn(
+                        'flex w-full flex-row justify-center gap-4 rounded-[0.75rem] py-6 text-base font-semibold lg:h-fit lg:text-lg',
+                        className
+                    )}
+                    onClick={onClickHandle}
+                >
+                    <span>{ButtonText(step as string)?.icon}</span>
+                    <span>{ButtonText(step as string)?.text}</span>
+                </Button>
+                {!cart?.setting?.canPlaceOrder && (
+                    <span className="flex flex-row items-start justify-start gap-1 text-[10px] text-error-600 lg:text-xs">
+                        <Danger
+                            color="#ef233c"
+                            size={'1rem'}
+                            className="mb-1"
+                        />
+                        {cart?.setting?.errors?.map((message) => (
+                            <span>{message}</span>
+                        ))}
+                    </span>
                 )}
-                onClick={onClickHandle}
-            >
-                <span>{ButtonText(step as string)?.icon}</span>
-                <span>{ButtonText(step as string)?.text}</span>
-            </Button>
+            </div>
         )
     }
 
@@ -178,8 +201,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                <ActionButton className="mb-4 hidden lg:flex py-3" />
+                <ActionButton className="mb-4 hidden py-3 lg:flex" />
             </div>
+            {!isDesktop && <PaymentNotice />}
             <div
                 className={cn(
                     'fixed bottom-20 left-0 right-0 flex flex-row items-center justify-center gap-2 bg-white p-4 shadow lg:hidden',

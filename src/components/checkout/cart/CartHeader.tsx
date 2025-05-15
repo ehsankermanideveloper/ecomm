@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { type FC } from 'react'
 import ShowItemQuantity from './components/ShowItemQuantity'
+import PaymentNotice from './components/PaymentNotice'
 
 interface CartHeaderProps {}
 
@@ -35,7 +36,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     {t('cart-is-empty')}
                 </PopoverContent>
             ) : (
-                <PopoverContent className="relative flex max-h-[30rem] w-80 flex-col gap-4 overflow-hidden bg-white p-4">
+                <PopoverContent className="relative flex max-h-[30rem] w-[25rem] flex-col gap-4 overflow-hidden bg-white p-4">
                     <div className="sticky top-0 w-full text-xl font-bold text-gray-950">
                         {t('shopping-cart')} (
                         {cart?.cartItems?.length
@@ -206,6 +207,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                             price={cart?.summary?.subTotal}
                         />{' '}
                     </div>
+                    <PaymentNotice/>
 
                     <Link
                         href={{

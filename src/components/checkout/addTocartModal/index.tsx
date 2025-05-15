@@ -7,8 +7,20 @@ import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import ShowItemPreView from './ShowItemPreView'
 
-export default function ModalAddToCart({ summary, cartItems }: CartData) {
+type ModalAddToCart = CartData & {
+    productInstanceId?: string
+}
+
+export default function ModalAddToCart({
+    summary,
+    cartItems,
+    productInstanceId,
+}: ModalAddToCart) {
     const t = useTranslations()
+
+    const product = cartItems?.filter(
+        (item) => item.productInstanceId === productInstanceId
+    )?.[0]
 
     return (
         <div className="mt-auto flex flex-col justify-start gap-4">
@@ -24,7 +36,9 @@ export default function ModalAddToCart({ summary, cartItems }: CartData) {
                 {t('addedToCart')}
             </p>
 
-            <ShowItemPreView className="min-h-52 p-0" items={cartItems} />
+            {product && (
+                <ShowItemPreView className="min-h-52 p-0" item={product} />
+            )}
 
             <div className="flex flex-col gap-5 border-b border-[#DDDDDD] py-2">
                 <div className="flex items-center justify-between text-lg">

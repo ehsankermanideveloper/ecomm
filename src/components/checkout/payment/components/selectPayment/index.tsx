@@ -9,6 +9,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { useEffect, useState, type FC } from 'react'
 import Image from 'next/image'
 import { useParams } from 'next/navigation'
+import ShowRestrictionMessage from '@/components/checkout/cart/components/ShowRestrictionMessage'
 
 interface SelectPaymentProps {}
 
@@ -75,7 +76,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                             status === false &&
                                 payment.id ===
                                     '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d' &&
-                                'opacity-40'
+                                'opacity-40',
+                            !payment?.active && 'opacity-40'
                         )}
                         key={payment?.id}
                         htmlFor={payment?.id}
@@ -110,6 +112,11 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                                     <span className="text-xs font-medium text-grayscale-700">
                                         {payment?.description}
                                     </span>
+                                    {!payment?.active && (
+                                        <ShowRestrictionMessage
+                                            message={payment?.activationMessage}
+                                        />
+                                    )}
                                 </div>
                             </div>
 

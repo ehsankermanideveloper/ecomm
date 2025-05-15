@@ -25,6 +25,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const [selectRecentSearch, setSelectRecentSearch] = useState('')
 
     const handleSetOpenSuggestions = (e: boolean) => {
+        console.log({e})
         setSelectTrendingSearch('')
         setSelectRecentSearch('')
         setOpenSuggestions(e)
@@ -41,7 +42,8 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     useEffect(() => {
         if (selectRecentSearch)
             push(`/${locale}/search?q=${selectRecentSearch}`)
-        if (selectTrendingSearch) push(`/${locale}/search?q=${selectTrendingSearch}`)
+        if (selectTrendingSearch)
+            push(`/${locale}/search?q=${selectTrendingSearch}`)
     }, [selectRecentSearch, selectTrendingSearch])
 
     const handelRedirectToUrl = (url: string) => {
@@ -96,9 +98,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                         className="mx-auto lg:max-w-[90%]"
                         openSuggestions={openSuggestions}
                         handelRedirectToUrl={handelRedirectToUrl}
-                        setOpenSuggestions={(e) =>
-                            e && handleSetOpenSuggestions(e)
-                        }
+                        setOpenSuggestions={(e) => handleSetOpenSuggestions(e)}
                     />
                 </div>
             )}

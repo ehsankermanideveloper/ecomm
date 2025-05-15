@@ -39,7 +39,7 @@ interface ContentProps {
 
 const Content: FC<ContentProps> = ({
     openSuggestions,
-    setOpenSuggestions = () => {},
+    setOpenSuggestions,
     setSelectTrendingSearch,
     setSelectRecentSearch,
     handelRedirectToUrl = () => {},
@@ -48,46 +48,54 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const pathname = usePathname()
-    const { locale } = useParams()
+    const { locale, slug } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
     const [searchInputText, setSearchInputText] = useState<string>(q)
+    const [searchKey, setSearchKey] = useState<string>('')
 
     type ParamsType = {
         q: string
     }
 
-    const setParamsFn = (params: Partial<ParamsType>) => {
-        const newParams = new URLSearchParams(searchParams.toString())
-        console.log({ params })
+    // const setParamsFn = (params: Partial<ParamsType>) => {
+    //     const newParams = new URLSearchParams(searchParams.toString())
 
-        Object.keys(params).forEach((key) => {
-            const value = params[key as keyof ParamsType]
-            console.log({ value })
-            if (value) {
-                newParams.set(key, value)
-            } else {
-                newParams.delete(key)
-            }
-        })
+    //     Object.keys(params).forEach((key) => {
+    //         const value = params[key as keyof ParamsType]
 
-        push(`${pathname}?${newParams.toString()}`)
-    }
+    //         if (value) {
+    //             newParams.set(key, value)
+    //         } else {
+    //             newParams.delete(key)
+    //         }
+    //     })
+
+    //     push(`${pathname}?${newParams.toString()}`)
+    // }
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-        setParamsFn({ q: searchInputText })
+            if (searchKey) {
+                setSearchInputText(searchKey)
+                if (setOpenSuggestions) setOpenSuggestions(true)
+            }
         }, 500)
         return () => clearTimeout(searchTimeout)
-    }, [searchInputText])
+    }, [searchKey])
+
+    // useEffect(() => {
+    //     if (!slug && pathname.includes('search'))
+    //         setParamsFn({ q: searchInputText })
+    // }, [searchInputText])
 
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
-        if (q) {
-            setOpenSuggestions(false)
-            push(`/${locale}/search?q=${q}`)
+        if (searchKey) {
+            if (setOpenSuggestions) setOpenSuggestions(false)
+            push(`/${locale}/search?q=${searchKey}`)
         }
     }
 
@@ -104,9 +112,12 @@ const Content: FC<ContentProps> = ({
                     placeholder={t(
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
-                    onFocus={() => setOpenSuggestions(true)}
-                    onChange={(e) => setSearchInputText(e.target.value)}
-                    value={searchInputText}
+                    onFocus={() => {
+                        if (setOpenSuggestions) setOpenSuggestions(true)
+                    }}
+                    onChange={(e) => setSearchKey(e.target.value)}
+                    // value={searchInputText}
+                    defaultValue={q}
                 />
             </form>
             {openSuggestions && (
@@ -114,7 +125,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={q}
+                    searchKey={searchInputText}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}

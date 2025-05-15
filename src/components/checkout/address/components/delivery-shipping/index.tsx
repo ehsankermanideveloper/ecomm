@@ -9,6 +9,7 @@ import { CartData } from '@/redux/cart/cartSlice'
 import { Truck } from 'iconsax-react'
 import { FC, useCallback } from 'react'
 import SelectTimes from '../selectTimes'
+import ShowRestrictionMessage from '@/components/checkout/cart/components/ShowRestrictionMessage'
 
 interface DeliveryShippingProps {
     className?: string
@@ -62,7 +63,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                         />
 
                         <div className="flex w-full cursor-pointer flex-col rounded-2xl border border-grayscale-200 p-4">
-                            <div className="flex items-start gap-4 text-grayscale-950">
+                            <div className={cn("flex items-start gap-4 text-grayscale-950",!method.active&&'opacity-40')}>
                                 <Truck />
                                 <div>
                                     <p className="text-sm font-semibold">
@@ -71,6 +72,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
                                     <p className="text-sm">
                                         {method.description}
                                     </p>
+                                    {!method.active&&<ShowRestrictionMessage message={method.activationMessage}/>}
                                 </div>
 
                                 {/* show in mobile */}

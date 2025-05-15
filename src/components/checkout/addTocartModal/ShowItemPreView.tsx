@@ -13,15 +13,17 @@ import { useTranslations } from 'next-intl'
 interface ShowItemPreViewProps {
     className?: string
     useActions?: typeof useCartActions
-    items: CartItem[] | undefined
+    item: CartItem
+    
 }
 
 const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     className,
     useActions = useCartActions,
+    item
 }) => {
     const t = useTranslations()
-    const { cart, deleteItemFromCart } = useActions()
+    const { deleteItemFromCart } = useActions()
 
     const handleDeleteItem = (itemId: string) => {
         deleteItemFromCart?.mutateAsync(itemId)
@@ -73,8 +75,8 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         </div>
     )
 
-    const product = cart?.cartItems?.[0]
-    if (product) return renderProductItem(product)
+    
+    if (item) return renderProductItem(item)
     return <div className={className} />
 }
 export default ShowItemPreView

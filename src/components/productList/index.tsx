@@ -1,6 +1,6 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import { cn } from '@/lib/utils'
+import useResponsive from '@/lib/useResponsive'
 import {
     ResultPLP,
     useGetProductList,
@@ -14,8 +14,11 @@ import FilterSidebar from './filters'
 import { MobileFilterLayout } from './filters/mobileFilterLayout'
 import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
+import ChangeProductDirectionItem, {
+    ProductDirection,
+} from './products/ChangeProductDirectionItem'
+import ProductListTitle from './products/ProductListTitle'
 import SkeletonProductList from './SkeletonProductList'
-import useResponsive from '@/lib/useResponsive'
 
 export interface ProductsListProps {
     title: string
@@ -30,8 +33,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
 
     const {
         query,
-        clearPriceFilter,
-        clearAllBrandFilter,
         clearAllFilters,
         filters: selectedFilters,
         sort,
@@ -39,6 +40,12 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
     } = useFilterQuery()
 
     const { attributes, brands, price } = selectedFilters
+
+    const [direction, setDirection] = useState<ProductDirection>('horizontal')
+
+    useEffect(() => {
+        if (!isDesktop) setDirection('vertical')
+    }, [])
 
     const { data, fetchNextPage, isLoading } = useGetProductList({
         query,
@@ -60,75 +67,41 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
         <>
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                    {!isDesktop ? (
-                        <>
-                            <MobileFilterLayout
-                                text={`${t('filters')} (${attributes.length})`}
-                                className="flex flex-row justify-start lg:hidden"
-                                title={t('sort-and-filters')}
-                                Arrow={true}
-                                icon={<FilterSearch className="ms-2" />}
-                                selected={attributes.length > 0}
-                                clear={clearAllFilters}
-                            >
-                                <FilterSidebar filters={{attributes:filters?.attributes}} />
-                            </MobileFilterLayout>
-                            <MobileFilterLayout
-                                text={
-                                    price
-                                        ? `$${price?.min}-$${price?.max}`
-                                        : t('price')
-                                }
-                                className={cn(
-                                    'flex flex-row justify-start lg:hidden'
-                                )}
-                                title={t('what-price-range')}
-                                Arrow={true}
-                                icon={<FilterSearch className="ms-2" />}
-                                selected={
-                                    price?.max
-                                        ? true
-                                        : false || price?.min
-                                          ? true
-                                          : false
-                                }
-                                clear={clearPriceFilter}
-                            >
-                                <FilterSidebar
-                                    priceRange={filters?.priceRange}
+                    {!isDesktop && (
+                        <div className="flex w-full flex-row items-center justify-between">
+                            <div className="flex flex-row items-center justify-start gap-4">
+                                <MobileFilterLayout
+                                    text={`${t('filters')} (${attributes.length + brands?.length})`}
+                                    className="flex flex-row justify-start lg:hidden"
+                                    title={t('filters')}
+                                    Arrow={true}
+                                    icon={<FilterSearch className="ms-2" />}
+                                    selected={
+                                        attributes.length + brands?.length > 0
+                                    }
+                                    clear={clearAllFilters}
+                                >
+                                    <FilterSidebar filters={filters} />
+                                </MobileFilterLayout>
+                                <RowFilterSection
+                                    className="my-5 lg:flex"
+                                    currentSort={
+                                        data?.pages?.[0]?.result?.sort?.current
+                                    }
+                                    onSelectSort={setSort}
+                                    sortOptions={
+                                        data?.pages?.[0].result?.sortOptions
+                                    }
                                 />
-                            </MobileFilterLayout>
-                            <MobileFilterLayout
-                                text={`${t('brands')} (${brands?.length})`}
-                                className="flex flex-row justify-start lg:hidden"
-                                title={t('brands')}
-                                Arrow={true}
-                                icon={<FilterSearch className="ms-2" />}
-                                selected={brands?.length > 0}
-                                clear={clearAllBrandFilter}
-                            >
-                                <FilterSidebar brands={filters?.brands} />
-                            </MobileFilterLayout>
-                        </>
-                    ) : (
-                        <RowFilterSection
-                            className="my-5 hidden lg:flex"
-                            currentSort={
-                                data?.pages?.[0]?.result?.sort?.current
-                            }
-                            onSelectSort={setSort}
-                            sortOptions={data?.pages?.[0].result?.sortOptions}
-                        />
+                            </div>
+                            <ChangeProductDirectionItem
+                                onChange={setDirection}
+                                value={direction}
+                            />
+                        </div>
                     )}
                 </div>
-                {isDesktop && (
-                    <RowFilterSection
-                        className="col-span-12 flex w-full lg:hidden"
-                        currentSort={data?.pages?.[0]?.result?.sort?.current}
-                        onSelectSort={setSort}
-                        sortOptions={data?.pages?.[0].result?.sortOptions}
-                    />
-                )}
+
                 {isLoading ? (
                     <SkeletonCard className="col-span-3 my-0 h-96" />
                 ) : (
@@ -141,14 +114,49 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
                 {isLoading ? (
                     <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
                 ) : (
-                    <Products
-                        productCount={total}
-                        className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                        items={data?.pages}
-                        description={description}
-                        title={title}
-                        fetchNextPage={fetchNextPage}
-                    />
+                    <div className="col-span-12 lg:col-span-9">
+                        {isDesktop && (
+                            <div className="flex w-full flex-row items-center justify-between gap-3 pb-4">
+                                <ProductListTitle
+                                    productModel={''}
+                                    productName={''}
+                                    description={''}
+                                    title={
+                                        data?.pages?.[0].result?.category
+                                            .name || ''
+                                    }
+                                    productCount={total}
+                                />
+                                <div className="flex flex-row justify-start gap-4">
+                                    <RowFilterSection
+                                        className="w-min lg:flex"
+                                        currentSort={
+                                            data?.pages?.[0]?.result?.sort
+                                                ?.current
+                                        }
+                                        onSelectSort={setSort}
+                                        sortOptions={
+                                            data?.pages?.[0].result?.sortOptions
+                                        }
+                                    />
+                                    <ChangeProductDirectionItem
+                                        onChange={setDirection}
+                                        value={direction}
+                                    />
+                                </div>
+                            </div>
+                        )}
+
+                        <Products
+                            direction={direction}
+                            productCount={total}
+                            className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                            items={data?.pages}
+                            description={description}
+                            title={title}
+                            fetchNextPage={fetchNextPage}
+                        />
+                    </div>
                 )}
             </div>
         </>

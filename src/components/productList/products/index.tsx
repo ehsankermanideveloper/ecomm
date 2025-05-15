@@ -22,6 +22,7 @@ export interface ProductsProps {
     className?: string
     productCount: number
     fetchNextPage?: () => void
+    direction?: ProductDirection
 }
 
 const Products: FC<ProductsProps> = ({
@@ -31,15 +32,12 @@ const Products: FC<ProductsProps> = ({
     className,
     productCount,
     fetchNextPage,
+    direction,
 }) => {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const [direction, setDirection] = useState<ProductDirection>('horizontal')
-    const { ref, inView } = useInView()
 
-    useEffect(() => {
-        if (!isDesktop) setDirection('vertical')
-    }, [])
+    const { ref, inView } = useInView()
 
     useEffect(() => {
         if (inView && fetchNextPage) {
@@ -49,18 +47,6 @@ const Products: FC<ProductsProps> = ({
 
     return (
         <div className={cn('flex w-full flex-col gap-6', className)}>
-            <div className="flex w-full flex-row items-start justify-between">
-                <ProductListTitle
-                    productModel={''}
-                    productName={''}
-                    description={description}
-                    title={title}
-                    productCount={productCount}
-                />
-
-                <ChangeProductDirectionItem onChange={setDirection} />
-            </div>
-
             <div className={cn('grid w-full grid-cols-12 gap-6')}>
                 {items?.[0]?.result?.products?.length === 0 && (
                     <div className="col-span-12 row-span-12 flex h-full w-full flex-row items-center justify-center lg:col-span-8">

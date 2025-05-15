@@ -9,13 +9,19 @@ export type ProductDirection = 'horizontal' | 'vertical'
 interface ChangeProductDirectionItemProps {
     onChange: (value: ProductDirection) => void
     className?: string
+    value?: ProductDirection
 }
 
 const ChangeProductDirectionItem: FC<ChangeProductDirectionItemProps> = ({
+    value,
     onChange,
     className,
 }) => {
     const [direction, setDirection] = useState<ProductDirection>('horizontal')
+
+    useEffect(() => {
+        if (value && value !== direction) setDirection(value)
+    }, [value])
 
     const handleSetDirection = (value: ProductDirection) => setDirection(value)
 
@@ -24,7 +30,7 @@ const ChangeProductDirectionItem: FC<ChangeProductDirectionItemProps> = ({
     }, [direction])
 
     return (
-        <div className="flex flex-row items-center gap-2">
+        <div className="flex flex-row items-center lg:gap-2">
             <Button
                 onClick={() => handleSetDirection('horizontal')}
                 className={
