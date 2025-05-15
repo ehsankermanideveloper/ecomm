@@ -15,7 +15,7 @@ import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLin
 
 export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
-    const { slug } = useParams()
+    const { slug, type } = useParams()
 
     const statusIcons = {
         awaitingPayment: {
@@ -62,7 +62,8 @@ export default function HeaderOrderCard(order: ResultOrder) {
                             ? t('payment-awaiting')
                             : label}
                     </span>
-                    {order?.paymentMethod?.handlerName === 'STRIPE' &&
+                    {type !== 'CANCELLED' &&
+                        order?.paymentMethod?.handlerName === 'STRIPE' &&
                         order?.paymentStatus !== 'PAID' && (
                             <CreateStripePaymentLink
                                 orderCode={order?.orderCode}
