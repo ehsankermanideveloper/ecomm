@@ -1,9 +1,17 @@
 'use client'
 import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import RecentSearch from './RecentSearch'
-import { SuggestionsProps } from './type'
+
+
+export type SuggestionsProps = {
+    setSelectRecentSearch: (value: string) => void
+    setSelectTrendingSearch: (value: string) => void
+    searchKey: string
+    setOpenSuggestions?: (value: boolean) => void
+    handelRedirectToUrl?: (url: string) => void
+}
 
 const Suggestions: FC<SuggestionsProps> = ({
     searchKey,

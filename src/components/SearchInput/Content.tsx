@@ -39,7 +39,7 @@ interface ContentProps {
 
 const Content: FC<ContentProps> = ({
     openSuggestions,
-    setOpenSuggestions = () => {},
+    setOpenSuggestions,
     setSelectTrendingSearch,
     setSelectRecentSearch,
     handelRedirectToUrl = () => {},
@@ -80,7 +80,7 @@ const Content: FC<ContentProps> = ({
         const searchTimeout = setTimeout(() => {
             if (searchKey) {
                 setSearchInputText(searchKey)
-                setOpenSuggestions(true)
+                if (setOpenSuggestions) setOpenSuggestions(true)
             }
         }, 500)
         return () => clearTimeout(searchTimeout)
@@ -94,7 +94,7 @@ const Content: FC<ContentProps> = ({
     const handleSubmit = (e: FormEvent) => {
         e.preventDefault()
         if (searchKey) {
-            setOpenSuggestions(false)
+            if (setOpenSuggestions) setOpenSuggestions(false)
             push(`/${locale}/search?q=${searchKey}`)
         }
     }
@@ -112,7 +112,9 @@ const Content: FC<ContentProps> = ({
                     placeholder={t(
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
-                    onFocus={() => setOpenSuggestions(true)}
+                    onFocus={() => {
+                        if (setOpenSuggestions) setOpenSuggestions(true)
+                    }}
                     onChange={(e) => setSearchKey(e.target.value)}
                     // value={searchInputText}
                     defaultValue={q}
