@@ -61,7 +61,7 @@ export function MegaMenu() {
                         <NavigationMenuItem>
                             <CategoryMenu />
                         </NavigationMenuItem>
-                        {categories?.length > 0 &&
+                        {/* {categories?.length > 0 &&
                             categories?.map((item) => (
                                 <NavigationMenuItem key={item.slug}>
                                     <Link
@@ -75,7 +75,7 @@ export function MegaMenu() {
                                         {item.name}
                                     </Link>
                                 </NavigationMenuItem>
-                            ))}
+                            ))} */}
                     </NavigationMenuList>
                 </NavigationMenu>
 
