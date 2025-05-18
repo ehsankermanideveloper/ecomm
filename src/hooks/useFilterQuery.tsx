@@ -1,5 +1,5 @@
 import { usePathname, useSearchParams } from 'next/navigation'
-import { useMemo, useCallback } from 'react'
+import { useMemo, useCallback, useEffect } from 'react'
 
 interface AttributeProps {
     f: string
@@ -89,8 +89,8 @@ export default function useFilterQuery() {
     const sort = searchParams.get('sort') || ''
 
     const filters: Filters = useMemo(
-        () => ({ attributes, price, brands,sort }),
-        [attributes, price, brands,sort]
+        () => ({ attributes, price, brands, sort }),
+        [attributes, price, brands, sort]
     )
 
     const constructQueryString = useCallback(
@@ -127,7 +127,7 @@ export default function useFilterQuery() {
                 newBrands: brands,
                 sort,
             })
-            const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${keyword ? `keyword=${keyword}&` : ''} ${queryString}`
+            const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${keyword ? `keyword=${keyword}&` : ''}${queryString}`
 
             if (window.location.href !== url) {
                 window.history.pushState(null, '', url)
@@ -173,6 +173,7 @@ export default function useFilterQuery() {
         [filters.attributes, filters.brands, setFiltersOnUrl]
     )
 
+
     return {
         sort,
         setSort: (sortOption: string) => addFilter('sort', sortOption),
@@ -209,7 +210,7 @@ export default function useFilterQuery() {
                     newBrands: brands,
                     newPrice: price,
                 }),
-            [attributes, brands, price, constructQueryString,sort,keyword,searchKey]
+            [attributes, brands, price, constructQueryString]
         ),
     }
 }
