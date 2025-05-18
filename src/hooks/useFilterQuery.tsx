@@ -84,6 +84,8 @@ export default function useFilterQuery() {
     )
     const price = usePriceFromUrl()
     const searchKey = searchParams.get('q')
+    const keyword = searchParams.get('keyword') as string
+
     const sort = searchParams.get('sort') || ''
 
     const filters: Filters = useMemo(
@@ -125,7 +127,7 @@ export default function useFilterQuery() {
                 newBrands: brands,
                 sort,
             })
-            const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${queryString}`
+            const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${keyword ? `keyword=${keyword}&` : ''} ${queryString}`
 
             if (window.location.href !== url) {
                 window.history.pushState(null, '', url)
@@ -207,7 +209,7 @@ export default function useFilterQuery() {
                     newBrands: brands,
                     newPrice: price,
                 }),
-            [attributes, brands, price, constructQueryString]
+            [attributes, brands, price, constructQueryString,sort,keyword,searchKey]
         ),
     }
 }
