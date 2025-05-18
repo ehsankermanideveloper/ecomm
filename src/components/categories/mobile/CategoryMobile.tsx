@@ -1,6 +1,12 @@
 'use client'
 
 import Image from '@/components/image'
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from '@/components/ui/accordion'
 import useResponsive from '@/lib/useResponsive'
 import { Link, redirect } from '@/navigation'
 import useMegaCategories from '@/queries/categories/useMegaCategories'
@@ -28,11 +34,11 @@ export default function CategoryMobile() {
         })
 
     return (
-        <div className="relative flex flex-1 flex-col gap-4 pb-20 text-center">
-            <div className="sticky top-0 z-10">
+        <div className="relative flex flex-1 flex-col gap-4 px-4 pb-20 pt-16 text-center">
+            <div className="sticky top-14 z-10">
                 {/* Sidebar */}
                 <div
-                    className="scroll-0 absolute start-0 top-full z-10 w-24 overflow-y-auto bg-[#f0f0f1]"
+                    className="scroll-0 absolute start-0 top-full z-10 w-24 overflow-y-auto rounded-t-2xl bg-grayscale-50"
                     style={{ height: 'calc(100vh - 80px)' }}
                 >
                     {categories?.map((cat, index) => (
@@ -42,10 +48,10 @@ export default function CategoryMobile() {
                             onLoad={(e) => {
                                 if (index === 0) e.currentTarget.click()
                             }}
-                            className={`flex w-full flex-col items-center justify-center border-b border-grayscale-300 px-2 py-3 text-sm last:border-b-0 ${
+                            className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
                                 cat?.id === categoryId
-                                    ? 'bg-white text-error-500'
-                                    : 'border-e'
+                                    ? 'rounded-2xl bg-primary-600 text-white'
+                                    : ''
                             }`}
                         >
                             <Image
@@ -62,27 +68,43 @@ export default function CategoryMobile() {
             </div>
 
             {/* Content */}
-            <div className="relative ms-24 grid flex-1 grid-cols-3 items-start gap-6 px-4 py-3">
+            <Accordion type="single" collapsible className="ms-24 flex-1 ps-4">
                 {category?.children?.map((subCategory) => (
-                    <Link
-                        // @ts-expect-error
-                        href={`/search/${subCategory?.slug}`}
-                        key={subCategory?.id}
-                        className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                    <AccordionItem
+                        value={subCategory?.id as string}
+                        className="border-none"
                     >
-                        <div className="rounded-full bg-grayscale-50 p-3">
-                            <Image
-                                src={subCategory?.image?.link as string}
-                                height={40}
-                                width={40}
-                                alt={subCategory?.name as string}
-                                className="aspect-square w-12"
-                            />
-                        </div>
-                        {subCategory?.name}
-                    </Link>
+                        <AccordionTrigger className="text-sm text-grayscale-900 data-[state=open]:text-primary-600 data-[state=open]:no-underline">
+                            {subCategory?.name}
+                        </AccordionTrigger>
+                        <AccordionContent>
+                            <div className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
+                                {subCategory?.children?.map((item) => (
+                                    <Link
+                                        // @ts-expect-error
+                                        href={`/search/${item?.slug}`}
+                                        key={item?.id}
+                                        className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                    >
+                                        <div className="rounded-full bg-grayscale-50 p-3">
+                                            <Image
+                                                src={
+                                                    item?.image?.link as string
+                                                }
+                                                height={40}
+                                                width={40}
+                                                alt={item?.name as string}
+                                                className="aspect-square w-12"
+                                            />
+                                        </div>
+                                        {item?.name}
+                                    </Link>
+                                ))}
+                            </div>
+                        </AccordionContent>
+                    </AccordionItem>
                 ))}
-            </div>
+            </Accordion>
         </div>
     )
 }
