@@ -237,17 +237,16 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                     ''
                                 )}
                             </div>
+                            <style>{`
+                                #dialog-bg {
+                                    top: 8rem !important;
+                                    background-color: rgb(47 50 55 / 0.74);
+                                }
+                            `}</style>
                         </ContainerPrimary>
                     </DialogContent>
                 </Dialog>
             )}
-
-            <style>{`
-                #dialog-bg {
-                    top: 8rem !important;
-                    background-color: rgb(47 50 55 / 0.74);
-                }
-            `}</style>
         </>
     )
 }
