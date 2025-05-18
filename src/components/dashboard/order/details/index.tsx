@@ -257,6 +257,27 @@ export default function OrderDetails() {
                             >
                                 {t('createTicket')}
                             </Button>
+                            {/* buttons */}
+                            {status?.type === OrderStatusTypeEnum.PENDING &&
+                                !bankTransferData?.result?.length && (
+                                    <Modal2
+                                        open={isModalOpen}
+                                        onClose={() => setIsModalOpen(false)}
+                                        trigger={
+                                            <Button
+                                                type="button"
+                                                variant="ghost"
+                                                onClick={() =>
+                                                    setIsModalOpen(true)
+                                                }
+                                            >
+                                                {t('order-cancel')}
+                                            </Button>
+                                        }
+                                        component={<CancelModal />}
+                                        className="max-w-md"
+                                    />
+                                )}
                         </div>
                     </PopoverContent>
                 </Popover>
@@ -478,31 +499,6 @@ export default function OrderDetails() {
                                 <p className="p-5">{t('notfound-record')}</p>
                             )}
                         </div>
-                    </div>
-                )}
-
-            {/* buttons */}
-            {status?.type === OrderStatusTypeEnum.PENDING &&
-                !bankTransferData?.result?.length && (
-                    <div className="flex items-center gap-6">
-                        <Modal2
-                            open={isModalOpen}
-                            onClose={() => setIsModalOpen(false)}
-                            trigger={
-                                <button
-                                    type="button"
-                                    className="w-full rounded-md border border-[#FDF4F3] bg-[#FDF4F3] py-2.5 font-semibold text-[#AA332B] lg:w-[120px]"
-                                    style={{
-                                        boxShadow: `0px 1px 2px 0px #1018280D`,
-                                    }}
-                                    onClick={() => setIsModalOpen(true)}
-                                >
-                                    {t('order-cancel')}
-                                </button>
-                            }
-                            component={<CancelModal />}
-                            className="max-w-md"
-                        />
                     </div>
                 )}
 
