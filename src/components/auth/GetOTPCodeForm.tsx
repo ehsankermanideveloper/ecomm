@@ -18,6 +18,7 @@ import useParams, { ParamsEnum } from './hooks/useParams'
 import useTimeLeft from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import useLoading from '@/hooks/useLoading'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -38,6 +39,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const t = useTranslations()
     const translateAuth = useTranslations()
     const { hideModal } = useShowModal()
+    const { setLoading } = useLoading()
 
     const dispatch = useAppDispatch()
 
@@ -60,7 +62,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         watch,
         setValue,
         setError,
-
         clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -73,12 +74,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     type: 'manual',
                     message: snackbar?.message,
                 })
+                setLoading(false)
                 return
             }
             if (result?.token?.available === true) {
                 dispatch(login(result.token)).finally(() => {
                     clearParams()
                     hideModal()
+                    setLoading(false)
                 })
             } else if (
                 result?.token?.available === false &&
@@ -89,11 +92,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     formType: FormType.signupWithEmailField,
                     token: result?.token.accessToken,
                 })
+                setLoading(false)
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.EMAIL &&
                 result?.type === TypeOfAction.SIGNUP_V2
             ) {
+                setLoading(false)
                 setParamsFn({
                     formType: FormType.signupWithMobileField,
                     token: result?.token.accessToken,
@@ -103,15 +108,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                dispatch(login(result.token)).then(() =>
-                    setParamsFn({
-                        formType: FormType.AddEmailAddress,
-                    })
-                )
+                dispatch(login(result.token))
+                    .then(() =>
+                        setParamsFn({
+                            formType: FormType.AddEmailAddress,
+                        })
+                    )
+                    .finally(() => setLoading(false))
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
+                setLoading(false)
             }
         },
         onError: (err: any) => {
+            setLoading(false)
             setError('code', {
                 type: 'manual',
                 message: err.message,
@@ -120,7 +129,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        if (emailOrPhoneNumber)
+        if (emailOrPhoneNumber) {
+            setLoading(true)
             mutate({
                 code: data.code,
                 emailOrPhoneNumber: emailOrPhoneNumber,
@@ -129,6 +139,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 lastName,
                 firstName,
             })
+        }
     }
 
     const code = watch('code')
@@ -216,7 +227,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={Number(ttl??120)}
+                seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
 
@@ -239,7 +250,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 
             <Button
                 loading={isPending}
-                disabled={isPending}
+                disabled={code?.length < 6}
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >

@@ -39,7 +39,8 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
         setSort,
     } = useFilterQuery()
 
-    const { attributes, brands, price } = selectedFilters
+
+    const { attributes, brands } = selectedFilters
 
     const [direction, setDirection] = useState<ProductDirection>('horizontal')
 

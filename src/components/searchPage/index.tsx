@@ -36,8 +36,6 @@ export default function Search() {
 
     const {
         query,
-        clearPriceFilter,
-        clearAllBrandFilter,
         clearAllFilters,
         filters: selectedFilters,
         sort,
