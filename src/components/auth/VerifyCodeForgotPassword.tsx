@@ -14,6 +14,8 @@ import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import TitlePage from './components/TitlePage'
 import useTimeLeft from './hooks/useTimeLeft'
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+
 
 interface VerifyCodeForgotPasswordProps {}
 
@@ -126,7 +128,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
-                        inputType="number"
+                        inputType="tel"
                         renderInput={(props, index) => (
                             <input
                                 {...props}
@@ -138,6 +140,19 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                                     e.currentTarget.style.borderColor =
                                         '#3570DB'
                                     e.currentTarget.style.color = '#3570DB'
+                                }}
+                                onChange={(e) => {
+                                    const value = convertToEnglishDigits(
+                                        e.target.value
+                                    )
+                                    e.target.value = value 
+                                    props.onChange?.({
+                                        ...e,
+                                        target: {
+                                            ...e.target,
+                                            value,
+                                        },
+                                    })
                                 }}
                             />
                         )}
@@ -157,7 +172,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={Number(ttl??120)}
+                seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
 

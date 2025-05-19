@@ -14,6 +14,7 @@ import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import useTimeLeft from './hooks/useTimeLeft'
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 
 export enum InputType {
     VerifyEmail = 'VerifyEmail',
@@ -127,7 +128,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
-                        inputType="number"
+                        inputType="tel"
                         renderInput={(props, index) => (
                             <input
                                 {...props}
@@ -139,6 +140,19 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                                     e.currentTarget.style.borderColor =
                                         '#3570DB'
                                     e.currentTarget.style.color = '#3570DB'
+                                }}
+                                 onChange={(e) => {
+                                    const value = convertToEnglishDigits(
+                                        e.target.value
+                                    )
+                                    e.target.value = value 
+                                    props.onChange?.({
+                                        ...e,
+                                        target: {
+                                            ...e.target,
+                                            value,
+                                        },
+                                    })
                                 }}
                             />
                         )}
