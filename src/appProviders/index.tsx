@@ -70,7 +70,7 @@ export default function AppProviders({ children }: Props) {
         <Provider store={store}>
             <PersistGate persistor={persistor} loading={null}>
                 <dashboardCTX.Provider value={value}>
-                    {GOOGLE_MAPS_API_KEY&&false ? (
+                    {GOOGLE_MAPS_API_KEY ? (
                         <LoadScript
                             googleMapsApiKey={GOOGLE_MAPS_API_KEY}
                             libraries={['places']}
