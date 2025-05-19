@@ -23,7 +23,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const selectedPaymentMethodId = cart?.paymentMethodId
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
-    const status = useCheckStripe()
+    const { data: stripe, isLoading } = useCheckStripe()
 
     const selectedStripeById = (id: string): boolean => {
         if (
@@ -56,6 +56,27 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
             setClientSecret(secretKeyByCartId.data?.result.client_secret)
     }, [secretKeyByCartId])
 
+    const PaymentMethodSkeleton = () => {
+        return (
+            <div className="animate-pulse rounded-lg bg-white p-4 shadow-sm">
+                {/* Title skeleton */}
+                <div className="mb-4 h-6 w-3/4 rounded bg-gray-200"></div>
+
+                {/* Description skeleton */}
+                <div className="space-y-2">
+                    <div className="h-4 w-full rounded bg-gray-200"></div>
+                    <div className="h-4 w-5/6 rounded bg-gray-200"></div>
+                </div>
+
+                {/* Payment method icons skeleton */}
+                <div className="mt-6 flex space-x-4">
+                    <div className="h-10 w-16 rounded bg-gray-200"></div>
+                    <div className="h-10 w-16 rounded bg-gray-200"></div>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <RadioGroup
             value={selectedPaymentMethodId ?? undefined}
@@ -69,13 +90,13 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
             dir={dir}
         >
             {availablePaymentMethods?.map((payment) => {
+                // if(selectedStripeById(payment.id))
                 return (
                     <label
                         className={cn(
                             'flex gap-4',
-                            status === false &&
-                                payment.id ===
-                                    '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d' &&
+                            stripe?.result?.available !== true &&
+                                payment?.handlerName === 'STRIPE' &&
                                 'opacity-40',
                             !payment?.active && 'opacity-40'
                         )}
@@ -85,9 +106,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                         <RadioGroupItem
                             disabled={
                                 !payment?.active ||
-                                (status === false &&
-                                    payment.id ===
-                                        '1a4e3502-4c7e-4fdc-ab45-51f8a57e544d')
+                                (stripe?.result?.available !== true &&
+                                    payment?.handlerName === 'STRIPE')
                             }
                             value={payment?.id}
                             id={payment?.id}

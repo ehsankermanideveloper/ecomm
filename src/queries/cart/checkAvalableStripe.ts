@@ -1,23 +1,23 @@
 'use client'
 
 import { useQuery } from '@tanstack/react-query'
-import { useEffect } from 'react'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import { Response } from '../types'
 
 type Result = {
-    countryCode: string
+    available: boolean
 }
 
-export const useCheckStripe = (): boolean => {
-    const { data, error, isLoading } = useQuery({
+export const useCheckStripe = () => {
+    const result = useQuery({
         queryKey: [],
-        queryFn: async (): Promise<Result> =>
-            (await fetch('http://ip-api.com/json/?fields=countryCode')).json(),
+        queryFn: async (): Promise<Response<Result>> =>
+            (
+                await fetchWithAuth('/v2/carts/check-stripe', {
+                    method: 'POST',
+                })
+            ).json(),
     })
 
-    useEffect(() => {}, [data])
-
-    if (isLoading) return false
-    if (data?.countryCode === 'AF' || data?.countryCode === 'IR') return false
-
-    return true
+    return result
 }
