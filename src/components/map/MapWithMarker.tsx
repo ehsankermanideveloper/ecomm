@@ -5,6 +5,7 @@ import { CSSProperties, useEffect, useRef, useState } from 'react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
+import GoogleProvider from '@/appProviders/GoogleProvider'
 
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
 
@@ -141,59 +142,75 @@ export default function MapWithMarker({
     }, [defaultAddress])
 
     return (
-        <div className="space-y-5 bg-white text-grayscale-950">
-            <div>
-                <p className="text-lg font-semibold">{t('map-pin-message')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('map-pin-message2')}
+        <GoogleProvider>
+            <div className="space-y-5 bg-white text-grayscale-950">
+                <div>
+                    <p className="text-lg font-semibold">
+                        {t('map-pin-message')}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('map-pin-message2')}
+                    </p>
+                </div>
+                <div className="relative mb-2">
+                    <Input
+                        ref={inputRef}
+                        type="text"
+                        placeholder={t('map-pin-placeholder')}
+                        className="w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
+                        onChange={(e) =>
+                            handleSearchChange(e.currentTarget.value)
+                        }
+                        value={address}
+                    />
+                    {suggestions?.length > 0 && (
+                        <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border bg-white shadow-lg">
+                            {suggestions?.map((suggestion) => (
+                                <li
+                                    key={suggestion?.place_id}
+                                    className="cursor-pointer p-2 hover:bg-gray-100"
+                                    onClick={() =>
+                                        handleSuggestionClick(
+                                            suggestion?.place_id
+                                        )
+                                    }
+                                >
+                                    {suggestion.description}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+                <GoogleMap
+                    mapContainerStyle={containerStyle}
+                    center={markerPosition}
+                    zoom={14}
+                    onLoad={setMap}
+                    onClick={handleMapClick} // Enable dynamic marker placement
+                >
+                    <Marker position={markerPosition} />
+                </GoogleMap>
+                <p className="text-sm font-semibold text-grayscale-700">
+                    {t('address-shipment')}
                 </p>
-            </div>
-            <div className="relative mb-2">
-                <Input
-                    ref={inputRef}
-                    type="text"
-                    placeholder={t('map-pin-placeholder')}
-                    className="w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
-                    onChange={(e) => handleSearchChange(e.currentTarget.value)}
-                    value={address}
-                />
-                {suggestions?.length > 0 && (
-                    <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border bg-white shadow-lg">
-                        {suggestions?.map((suggestion) => (
-                            <li
-                                key={suggestion?.place_id}
-                                className="cursor-pointer p-2 hover:bg-gray-100"
-                                onClick={() =>
-                                    handleSuggestionClick(suggestion?.place_id)
-                                }
-                            >
-                                {suggestion.description}
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-            <GoogleMap
-                mapContainerStyle={containerStyle}
-                center={markerPosition}
-                zoom={14}
-                onLoad={setMap}
-                onClick={handleMapClick} // Enable dynamic marker placement
-            >
-                <Marker position={markerPosition} />
-            </GoogleMap>
-            <p className="text-sm font-semibold text-grayscale-700">
-                {t('address-shipment')}
-            </p>
 
-            <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
-                <Button type="button" variant="outline" onClick={backHandle}>
-                    {t('back')}
-                </Button>
-                <Button type="button" variant="default" onClick={handleSave}>
-                    {t('save-information')}
-                </Button>
+                <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={backHandle}
+                    >
+                        {t('back')}
+                    </Button>
+                    <Button
+                        type="button"
+                        variant="default"
+                        onClick={handleSave}
+                    >
+                        {t('save-information')}
+                    </Button>
+                </div>
             </div>
-        </div>
+        </GoogleProvider>
     )
 }
