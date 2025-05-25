@@ -1,6 +1,5 @@
 'use client'
 import store, { persistor } from '@/redux/store'
-import { LoadScript } from '@react-google-maps/api'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
@@ -25,7 +24,6 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
-import Loading from '@/components/loading/Loading'
 
 type HeaderType = {
     title: string
@@ -38,7 +36,6 @@ type ValueType = {
 }
 
 export const dashboardCTX = createContext<ValueType | undefined>(undefined)
-const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP ?? ''
 
 type Props = { children: ReactNode }
 
@@ -57,7 +54,7 @@ export default function AppProviders({ children }: Props) {
             new QueryClient({
                 defaultOptions: {
                     queries: {
-                        refetchOnReconnect:true,
+                        refetchOnReconnect: true,
                         refetchOnWindowFocus: true,
                         // staleTime: 1000 * 60 * 10,
                         refetchOnMount: true,
@@ -70,28 +67,13 @@ export default function AppProviders({ children }: Props) {
         <Provider store={store}>
             <PersistGate persistor={persistor} loading={null}>
                 <dashboardCTX.Provider value={value}>
-                    {GOOGLE_MAPS_API_KEY ? (
-                        <LoadScript
-                            googleMapsApiKey={GOOGLE_MAPS_API_KEY}
-                            libraries={['places']}
-                            loadingElement={<Loading />}
-                        >
-                            <QueryClientProvider client={queryClient}>
-                                <GetInitialData />
-                                {children}
-                                <ToastContainer position="top-center" />
-                                <ReactQueryDevtools initialIsOpen={false} />
-                            </QueryClientProvider>
-                        </LoadScript>
-                    ) : (
-                        <QueryClientProvider client={queryClient}>
-                            <GetInitialData />
+                    <QueryClientProvider client={queryClient}>
+                        <GetInitialData />
 
-                            {children}
-                            <ToastContainer position="top-center" />
-                            <ReactQueryDevtools initialIsOpen={false} />
-                        </QueryClientProvider>
-                    )}
+                        {children}
+                        <ToastContainer position="top-center" />
+                        <ReactQueryDevtools initialIsOpen={false} />
+                    </QueryClientProvider>
                 </dashboardCTX.Provider>
             </PersistGate>
         </Provider>
