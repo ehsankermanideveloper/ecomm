@@ -22,25 +22,19 @@ type ReturnProps = {
 type Props = {
     value?: string
     field?: string
-    productId?: {
-        productId: string
-        slug: string
-    }
 }
 
 export default function useProductData({
     field,
     value,
-    productId,
 }: Props = {}): ReturnProps {
     const { slug } = useParams()
 
-    const [productInstanceId, productInstanceSlug] = useMemo(() => {
-        if (productId) return [productId.productId, productId.slug]
-        if (Array.isArray(slug) && slug.length >= 2) {
-            return [slug[0], slug[1]]
+    const productInstanceSlug = useMemo(() => {
+        if (slug) {
+            return slug
         }
-        return ['', '']
+        return ''
     }, [slug])
 
     const searchParams = useSearchParams()
@@ -48,29 +42,28 @@ export default function useProductData({
     const optionValue = searchParams.get('attributes[0][v]')
 
     const url = useMemo(() => {
-        const baseUrl = `/v1/market/product/${productInstanceId}/${productInstanceSlug}`
+        const baseUrl = `/v1/market/product/by-slug/${productInstanceSlug}`
         if (optionField && optionValue) {
             return `${baseUrl}?attributes[0][f]=${encodeURIComponent(optionField)}&attributes[0][v]=${encodeURIComponent(optionValue)}`
         }
         return baseUrl
-    }, [productInstanceId, productInstanceSlug, optionField, optionValue])
+    }, [productInstanceSlug, optionField, optionValue])
 
     const queryKey = useMemo(
         () => [
             'product',
-            productInstanceId,
+
             productInstanceSlug,
             optionField || field || '',
             optionValue || value || '',
         ],
-        [productInstanceId, productInstanceSlug, optionField, optionValue]
+        [productInstanceSlug, optionField, optionValue]
     )
 
     const { data, isLoading, isError } = useQuery({
-        queryKey,
+        queryKey: [url],
         queryFn: async () => await fetchWithAuth(url).then((r) => r.json()),
-        // staleTime: 5 * 60 * 1000,
-        placeholderData: keepPreviousData,
+        placeholderData: true,
     })
 
     const {

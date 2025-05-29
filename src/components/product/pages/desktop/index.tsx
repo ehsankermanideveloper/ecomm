@@ -1,4 +1,3 @@
-
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
 import AboutProduct from '@/components/product/aboutProduct'
@@ -20,19 +19,12 @@ export default function ProductPage({ product }: Props) {
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
                     <SliderProduct product={product?.product} />
-                    <AboutProduct
-                        product={product?.product}
-                        suggestedInstance={product?.suggestedInstance}
-                    />
+                    <AboutProduct />
                     <Sellers instances={product?.instances} />
 
                     {/* {false && <FeatureCompareProducts />} */}
                 </ContainerProduct>
-                <InformationProduct
-                    attributes={product?.attributes}
-                    product={product?.product}
-                    suggestedInstance={product?.suggestedInstance}
-                />
+                <InformationProduct />
             </ContainerPrimary>
 
             <RelatedProduct categorySlug={product?.product?.category?.slug} />

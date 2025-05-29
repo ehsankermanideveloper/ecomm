@@ -5,10 +5,9 @@ import Image from '@/components/image'
 import PriceOffer from '@/components/prices/offer'
 import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
-import TruncateText from '@/components/truncateText'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Link } from '@/navigation'
-import getReviewsRating from '@/queries/reviews/getReviewsRating'
+import getRatingReviews from '@/queries/useReviews/getRatingReviews'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function MyListCard({
@@ -22,7 +21,7 @@ export default function MyListCard({
         )[0]?.value,
     ]
 
-    const reviews = async () => await getReviewsRating(productInstance?.slug)
+    const reviews = async () => await getRatingReviews(productInstance?.slug)
 
     const image = product?.galleries?.[0]?.file?.link
     const price = {
@@ -45,7 +44,7 @@ export default function MyListCard({
         <div>
             <Link
                 // @ts-expect-error
-                href={`/product/${product?.id}/${productInstance?.slug}`}
+                href={`/product/${productInstance?.slug}`}
             >
                 <div className="flex w-full flex-1 gap-3 lg:flex-col">
                     <div className="relative w-64 overflow-hidden rounded-2xl lg:w-full">

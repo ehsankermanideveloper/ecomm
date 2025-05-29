@@ -56,7 +56,7 @@ const CartPage: FC<CartPageProps> = ({
                             <div className="line-clamp-2 flex justify-between overflow-hidden text-ellipsis text-base font-semibold text-grayscale-950 lg:line-clamp-1">
                                 <Link
                                     // @ts-expect-error
-                                    href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
+                                    href={`/product/${product.productInstance.slug}`}
                                 >
                                     {product?.productInstance?.product?.name}
                                     {/* <span className="text-base font-light text-[#101622]">

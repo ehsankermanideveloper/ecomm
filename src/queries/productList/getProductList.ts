@@ -23,7 +23,7 @@ export type ProductPLP = {
     productName?: string
     productModel?: string
     productId?: string
-    slug?: string
+    slug: string
     instanceCount?: string
     salesCount?: string
     colorOptions?: string[]

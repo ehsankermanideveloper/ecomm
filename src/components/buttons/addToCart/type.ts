@@ -1,4 +1,4 @@
 export type ButtonAddToCart = {
-    productInstanceId: string | undefined
+    productInstanceId?: string
     className?: string
 }

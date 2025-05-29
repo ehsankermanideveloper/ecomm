@@ -2,7 +2,7 @@
 
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
 
@@ -23,6 +23,7 @@ export default function FeatureColors({
 }: AttributesProps) {
     const searchParams = useSearchParams()
     const url = useUrl()
+    const { push } = useRouter()
 
     const { suggestedInstance } = useProductData()
 
@@ -51,8 +52,7 @@ export default function FeatureColors({
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-        if (typeof window !== undefined)
-            window.history.pushState(null, '', newURL)
+        if (typeof window !== undefined) push(newURL)
     }
 
     if (!value || value?.length === 0 || !field?.name) {

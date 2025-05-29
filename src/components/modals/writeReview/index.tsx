@@ -51,7 +51,6 @@ export default function ModalWriteReview({
     const { suggestedInstance, product } = useProductData({
         field,
         value,
-        productId,
     })
 
     const url = useUrl()

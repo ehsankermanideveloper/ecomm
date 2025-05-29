@@ -3,32 +3,29 @@ import ModalAddToCart from '@/components/checkout/addTocartModal'
 import Modal2 from '@/components/modals/modal2'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
+import useProductData from '@/queries/product/useProductData'
 import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import useGetProduct from '@/queries/useGetProduct'
-import { useParams } from 'next/navigation'
-import Loading from '@/components/loading/Loading'
 
 export default function ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
-    const { slug } = useParams()
-    const productId = slug[0]
-    const productSlug = slug[1]
     const t = useTranslations()
     const [open, setOpen] = useState<boolean>(false)
     const { addToCart, cart } = useCartActions()
-    const { data, isPending } = useGetProduct(productId, productSlug)
+    const { suggestedInstance } = useProductData()
 
-    const amount = data?.result?.suggestedInstance?.amount as number
+    const amount = suggestedInstance?.amount
+    const productId = productInstanceId ?? suggestedInstance?.id
 
     const handleAddToCart = () => {
-        if (!productInstanceId) return
+        if (!productId) return
         addToCart.mutate({
-            productInstanceId,
+            productInstanceId: productId,
             qty: 1,
         })
     }
@@ -38,11 +35,9 @@ export default function ButtonAddToCart({
             setOpen(addToCart.isSuccess)
     }, [addToCart.isSuccess])
 
-    if (isPending) return <Loading />
+    if (!productId && cart) return null
 
-    if (!productInstanceId&&cart) return null
-
-    if (amount > 0)
+    if (amount && amount > 0)
         return (
             <>
                 <Modal2
@@ -54,7 +49,7 @@ export default function ButtonAddToCart({
                     component={
                         <ModalAddToCart
                             {...cart}
-                            productInstanceId={productInstanceId}
+                            productInstanceId={productId}
                         />
                     }
                 />

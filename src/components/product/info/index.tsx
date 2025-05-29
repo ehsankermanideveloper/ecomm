@@ -1,3 +1,4 @@
+'use client'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
@@ -7,24 +8,19 @@ import { HelpCircle } from 'lucide-react'
 import Breadcrumb from '../../breadcrumb'
 import FeatureProtection from '../features/protection'
 
-import { getTranslations } from 'next-intl/server'
-import { AttributesProps, Product, SuggestedInstanceProps } from '../type'
-import FeatureInfoIsNotProduct from './isNotProduct'
+import useProductData from '@/queries/product/useProductData'
+import { useTranslations } from 'next-intl'
+import { Fragment } from 'react'
+import FeatureColors from '../features/colors'
+import FeatureSelect from '../features/select'
 import FeatureInfoIsProduct from './isProduct'
+import FeatureInfoIsNotProduct from './isNotProduct'
 
-export default async function InformationProduct({
-    product,
-    suggestedInstance,
-    attributes,
-}: {
-    product?: Product
-    suggestedInstance?: SuggestedInstanceProps
-    attributes?: AttributesProps[]
-}) {
-    /*  */
-    // const ReviewCount = dynamic(() => import('../reviewCount'))
-    const t = await getTranslations()
-    const translateProduct = await getTranslations()
+export default async function InformationProduct() {
+    const t = useTranslations()
+    const translateProduct = useTranslations()
+
+    const { attributes, suggestedInstance, product } = useProductData()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
@@ -91,14 +87,14 @@ export default async function InformationProduct({
 
                     {true ? (
                         <FeatureInfoIsProduct
-                            suggestedInstance={suggestedInstance}
+                            suggestedInstance={suggestedInstance??undefined}
                         />
                     ) : (
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
 
-                {/* {attributes?.map((item, index) => {
+                {attributes?.map((item, index) => {
                     return (
                         <Fragment key={index}>
                             {item?.field.type === 'select' && (
@@ -110,7 +106,7 @@ export default async function InformationProduct({
                             )}
                         </Fragment>
                     )
-                })} */}
+                })}
 
                 {false && <FeatureProtection />}
 

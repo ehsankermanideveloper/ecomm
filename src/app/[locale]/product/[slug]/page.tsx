@@ -9,37 +9,34 @@ import { Locale, routing } from '@/i18n/routing'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/v1/market/cache`,{headers:{"accept-language":"fa-AF"}}).then((r) => r.json())
+    const res = await fetch(`${apiBase}/v1/market/cache`, {
+        headers: { 'accept-language': 'fa-AF' },
+    }).then((r) => r.json())
     const locales = routing?.locales
 
-    return res?.result?.flatMap(
-        (product: { slug: string; productId: string }) =>{
-            return locales.map((locale) => ({
-                slug: [product.productId, product.slug],
-                locale,
-            }))}
-    )
+    return res?.result?.flatMap((product: { slug: string }) => {
+        return locales.map((locale) => ({
+            slug: product.slug,
+            locale,
+        }))
+    })
 }
 
 async function getProductData({
     slug,
     locale,
 }: {
-    slug: string[]
+    slug: string
     locale: Locale
 }): Promise<Response<ProductResult>> {
     const headers = new Headers()
 
     headers.set('Accept-Language', locale)
-    
 
-    const res = await fetch(
-        `${apiBase}/v1/market/product/${slug?.[0]}/${slug?.[1]}`,
-        {
-            headers,
-            next: { revalidate: 60 * 60, tags: ['product'] },
-        }
-    )
+    const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
+        headers,
+        next: { revalidate: 60 * 60, tags: ['product'] },
+    })
 
     return res?.json()
 }
@@ -47,7 +44,7 @@ async function getProductData({
 export async function generateMetadata({
     params,
 }: {
-    params: { slug: string[]; locale: string }
+    params: { slug: string; locale: string }
 }) {
     const t = await getTranslations()
     const product = await getProductData({
@@ -86,7 +83,7 @@ export async function generateMetadata({
 export default async function ProductPageComponent({
     params,
 }: {
-    params: { slug: string[]; locale: string }
+    params: { slug: string; locale: string }
 }) {
     const product = await getProductData({
         slug: params?.slug,

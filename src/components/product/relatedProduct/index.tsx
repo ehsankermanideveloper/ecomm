@@ -1,5 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import useProductData from '@/queries/product/useProductData'
 import useProductRelated from '@/queries/product/useProductRelated'
 import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
@@ -14,13 +15,14 @@ const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
     const CarouselProducts = dynamic(
         () => import('@/components/carousels/products')
     )
-    const { slug, locale } = useParams()
+    const { locale } = useParams()
     const translateProduct = useTranslations()
+    const { product } = useProductData()
 
     const { data } = useProductRelated({
         locale: locale as string,
         categorySlug,
-        productId: slug[0],
+        productId: product?.id,
     })
 
     return (

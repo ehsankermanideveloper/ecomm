@@ -1,4 +1,4 @@
-import getReviewsRating from '@/queries/reviews/getReviewsRating'
+import getRatingReviews from '@/queries/useReviews/getRatingReviews'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 
@@ -23,7 +23,7 @@ export default function useReviewRating(productInstanceSlug: string): Data {
 
     const { data } = useQuery({
         queryKey: ['get-reviews-rating', productInstanceSlug],
-        queryFn: async () => await getReviewsRating(productInstanceSlug),
+        queryFn: async () => await getRatingReviews(productInstanceSlug),
     })
 
     useEffect(() => {

@@ -71,6 +71,7 @@ export type Product = {
 }
 
 export type SuggestedInstanceProps = {
+    amount:number
     id: string
     title: string
     name: string

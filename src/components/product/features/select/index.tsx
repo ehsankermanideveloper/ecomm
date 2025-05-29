@@ -2,7 +2,7 @@
 
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
 
@@ -12,6 +12,7 @@ export default function FeatureSelect({
     fieldId,
 }: AttributesProps) {
     const url = useUrl()
+    const { push } = useRouter()
 
     const searchParams = useSearchParams()
 
@@ -43,8 +44,7 @@ export default function FeatureSelect({
     const handleClick = (item: string) => {
         const newURL = createURL(item)
 
-        if (typeof window !== undefined)
-            window.history.pushState(null, '', newURL)
+        if (typeof window !== undefined) push(newURL)
     }
 
     if (!value || value.length === 0 || !field?.name) {
@@ -63,7 +63,8 @@ export default function FeatureSelect({
 
                 <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
-                        const isSelected = item?.value === fieldSuggest?.options?.[0]?.value
+                        const isSelected =
+                            item?.value === fieldSuggest?.options?.[0]?.value
                         return (
                             <button
                                 type="button"

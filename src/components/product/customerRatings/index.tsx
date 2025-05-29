@@ -25,7 +25,7 @@ export default function CustomerRatings({
     const { slug } = useParams()
     const [open, setOpen] = useState(false)
 
-    const productInstanceSlug = slug[1]
+    const productInstanceSlug = slug as string
     const { setModal } = useShowModal()
     const authData = useAppSelector(selectAuth)
     const user = authData?.user
