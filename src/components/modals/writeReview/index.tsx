@@ -48,10 +48,7 @@ export default function ModalWriteReview({
             tags: [],
         },
     })
-    const { suggestedInstance, product } = useProductData({
-        field,
-        value,
-    })
+    const { suggestedInstance, product } = useProductData()
 
     const url = useUrl()
     const queryClient = useQueryClient()
