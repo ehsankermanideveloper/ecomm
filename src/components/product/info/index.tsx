@@ -27,6 +27,7 @@ export default async function InformationProduct() {
     const name = suggestedInstance?.store?.name
     const title = suggestedInstance?.title
 
+    
     const breadcrumbData = [
         {
             title: product?.category?.name ?? 'Category Name',
@@ -87,7 +88,7 @@ export default async function InformationProduct() {
 
                     {true ? (
                         <FeatureInfoIsProduct
-                            suggestedInstance={suggestedInstance??undefined}
+                            suggestedInstance={suggestedInstance ?? undefined}
                         />
                     ) : (
                         <FeatureInfoIsNotProduct />

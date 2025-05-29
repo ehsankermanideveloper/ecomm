@@ -43,8 +43,7 @@ export default function FeatureSelect({
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-
-        if (typeof window !== undefined) push(newURL)
+        push(newURL, { scroll: false })
     }
 
     if (!value || value.length === 0 || !field?.name) {

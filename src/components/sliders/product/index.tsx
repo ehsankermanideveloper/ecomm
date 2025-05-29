@@ -1,13 +1,13 @@
 'use client'
 import Modal2 from '@/components/modals/modal2'
-import { Product } from '@/components/product/type'
+import useProductData from '@/queries/product/useProductData'
 import { useState } from 'react'
 import Image from '../../image'
 import ModalProductGallery from '../../modals/product-gallery'
 
-export default function SliderProduct({ product }: { product?: Product }) {
+export default function SliderProduct() {
     const previewCountImage = 4
-
+    const { product } = useProductData()
     const galleries = product?.galleries
 
     const [slide, setSlide] = useState(0)

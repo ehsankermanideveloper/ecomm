@@ -52,7 +52,7 @@ export default function FeatureColors({
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-        if (typeof window !== undefined) push(newURL)
+        push(newURL, { scroll: false })
     }
 
     if (!value || value?.length === 0 || !field?.name) {
@@ -71,10 +71,21 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
+                    const disabled =
+                        suggestedInstance?.fieldsValue.filter(
+                            (field) => field.options?.[0].value === item.value
+                        ).length !== 0
+
                     const isSelected =
                         item?.value === fieldSuggest?.options?.[0]?.value
                     return (
                         <button
+                            disabled={disabled}
+                            style={
+                                disabled
+                                    ? { opacity: '40%' }
+                                    : { opacity: '100%' }
+                            }
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}

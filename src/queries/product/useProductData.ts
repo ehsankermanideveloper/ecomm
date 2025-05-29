@@ -5,29 +5,30 @@ import {
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-
-type ReturnProps = {
-    product: Product
-    instances: InstancesProps[]
-    attributes: AttributesProps[]
-    suggestedInstance: SuggestedInstanceProps | null
-    isLoading: boolean
-    isError: boolean
-}
+import { Response } from '../types'
 
 type Props = {
     value?: string
     field?: string
 }
+type GetProductBySlugResult = {
+    product: Product
+    instances: InstancesProps[]
+    attributes: AttributesProps[]
+    suggestedProductInstances: SuggestedInstanceProps[]
+}
+const getProductBySlug = async (
+    slug: string
+): Promise<Response<GetProductBySlugResult>> => {
+    const response = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`)
+    return response.json()
+}
 
-export default function useProductData({
-    field,
-    value,
-}: Props = {}): ReturnProps {
+export default function useProductData() {
     const { slug } = useParams()
 
     const productInstanceSlug = useMemo(() => {
@@ -38,46 +39,32 @@ export default function useProductData({
     }, [slug])
 
     const searchParams = useSearchParams()
-    const optionField = searchParams.get('attributes[0][f]')
-    const optionValue = searchParams.get('attributes[0][v]')
+    const optionField: (string | null)[] = []
+    const optionValue: (string | null)[] = []
 
-    const url = useMemo(() => {
-        const baseUrl = `/v1/market/product/by-slug/${productInstanceSlug}`
-        if (optionField && optionValue) {
-            return `${baseUrl}?attributes[0][f]=${encodeURIComponent(optionField)}&attributes[0][v]=${encodeURIComponent(optionValue)}`
-        }
-        return baseUrl
-    }, [productInstanceSlug, optionField, optionValue])
-
-    const queryKey = useMemo(
-        () => [
-            'product',
-
-            productInstanceSlug,
-            optionField || field || '',
-            optionValue || value || '',
-        ],
-        [productInstanceSlug, optionField, optionValue]
-    )
+    optionField[0] = searchParams.get('attributes[0][f]')
+    optionValue[0] = searchParams.get('attributes[0][v]')
 
     const { data, isLoading, isError } = useQuery({
-        queryKey: [url],
-        queryFn: async () => await fetchWithAuth(url).then((r) => r.json()),
-        placeholderData: true,
+        queryKey: [slug],
+        queryFn: async () => await getProductBySlug(slug as string),
     })
-
-    const {
-        product = null,
-        instances = [],
-        suggestedInstance = null,
-        attributes = [],
-    } = data?.success ? data?.result : {}
+    const suggestedInstance = data?.result?.suggestedProductInstances?.filter(
+        (instance) =>
+            instance.fieldsValue.filter(
+                (item) =>
+                    item.field.fieldName === optionField[0] &&
+                    item?.options?.[0]?.value === optionValue[0]
+            ).length > 0
+    )
 
     return {
-        product,
-        instances,
-        attributes,
-        suggestedInstance,
+        product: data?.result?.product,
+        instances: data?.result?.instances,
+        attributes: data?.result?.attributes,
+        suggestedInstance:
+            suggestedInstance?.[0] ??
+            data?.result?.suggestedProductInstances?.[0],
         isLoading,
         isError,
     }

@@ -14,6 +14,7 @@ import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
+import useProductData from '@/queries/product/useProductData'
 
 export default function ProductPageMobile({
     product,
@@ -21,8 +22,9 @@ export default function ProductPageMobile({
     product?: ProductResult
 }) {
     const translateProduct = useTranslations()
+    const {suggestedInstance}=useProductData()
 
-    const instance = product?.suggestedInstance
+    const instance = suggestedInstance
 
     const breadcrumbData = [
         {
@@ -137,10 +139,7 @@ export default function ProductPageMobile({
 
             <ContainerPrimary className="p-5">
                 <div className="rounded-2xl p-5 shadow-xl">
-                    <AboutProduct
-                        product={product?.product}
-                        suggestedInstance={product?.suggestedInstance}
-                    />
+                    <AboutProduct />
                 </div>
             </ContainerPrimary>
 
