@@ -14,11 +14,11 @@ export default function CardSeller(props: InstancesProps) {
 
     const { isDesktop } = useResponsive()
 
-    useEffect(() => {
-        if (formattedPrice) {
-            console.log({ props })
-        }
-    }, [formattedPrice])
+    // useEffect(() => {
+    //     if (formattedPrice) {
+    //         console.log({ props })
+    //     }
+    // }, [formattedPrice])
 
     return (
         <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-sm-light">

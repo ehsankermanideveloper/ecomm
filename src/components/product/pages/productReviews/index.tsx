@@ -16,7 +16,6 @@ const productReviews: FC<productReviewsProps> = ({
 }) => {
     const { data } = useReviews(productInstanceSlug)
 
-console.log({data,productInstanceSlug})
 
 
     if (data?.result?.length === 0)

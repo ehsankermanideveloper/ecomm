@@ -20,7 +20,7 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
-    console.log('header')
+ 
     return (
         <>
             {lg && (
