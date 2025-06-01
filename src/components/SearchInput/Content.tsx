@@ -10,6 +10,7 @@ import {
     useRouter,
     useSearchParams,
 } from 'next/navigation'
+import { Add, CloseCircle } from 'iconsax-react'
 
 const Icon = () => (
     <svg
@@ -78,10 +79,8 @@ const Content: FC<ContentProps> = ({
 
     useEffect(() => {
         const searchTimeout = setTimeout(() => {
-            if (searchKey) {
-                setSearchInputText(searchKey)
-                if (setOpenSuggestions) setOpenSuggestions(true)
-            }
+            setSearchInputText(searchKey)
+            // if (setOpenSuggestions) setOpenSuggestions(true)
         }, 500)
         return () => clearTimeout(searchTimeout)
     }, [searchKey])
@@ -99,6 +98,11 @@ const Content: FC<ContentProps> = ({
         }
     }
 
+    const handleRemove = () => {
+        setSearchKey('')
+        setSearchInputText('')
+    }
+
     return (
         <div className={cn('relative', className)}>
             <form
@@ -108,17 +112,26 @@ const Content: FC<ContentProps> = ({
                 <Icon />
                 <input
                     ref={searchRef}
-                    className="h-10 w-full truncate bg-transparent hover:bg-transparent focus:outline-none"
+                    className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base"
                     placeholder={t(
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
                     onFocus={() => {
-                        if (setOpenSuggestions) setOpenSuggestions(true)
+                        setOpenSuggestions?.(true)
                     }}
                     onChange={(e) => setSearchKey(e.target.value)}
-                    // value={searchInputText}
+                    value={searchKey}
                     defaultValue={q}
                 />
+                {searchKey && (
+                    <button
+                        type="button"
+                        onClick={handleRemove}
+                        className="absolute end-3 top-5 z-10 -translate-y-1/2"
+                    >
+                        <Add size={24} className="rotate-45" />
+                    </button>
+                )}
             </form>
             {openSuggestions && (
                 <Suggestions

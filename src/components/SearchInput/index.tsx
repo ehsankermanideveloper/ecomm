@@ -4,7 +4,7 @@ import Content from './Content'
 import { cn } from '@/lib/utils'
 import { useParams, useRouter } from 'next/navigation'
 import { useOnClickOutside } from 'usehooks-ts'
-import { Add } from 'iconsax-react'
+import { Add, ArrowLeft, ArrowLeft2, ArrowRight } from 'iconsax-react'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
 import useResponsive from '@/lib/useResponsive'
@@ -25,7 +25,6 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const [selectRecentSearch, setSelectRecentSearch] = useState('')
 
     const handleSetOpenSuggestions = (e: boolean) => {
-        console.log({e})
         setSelectTrendingSearch('')
         setSelectRecentSearch('')
         setOpenSuggestions(e)
@@ -62,7 +61,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                 <Content
                     setSelectRecentSearch={handelSetSelectRecentSearch}
                     setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                    className="hidden lg:flex"
+                    className="flex"
                     openSuggestions={openSuggestions}
                     setOpenSuggestions={handleSetOpenSuggestions}
                     handelRedirectToUrl={handelRedirectToUrl}
@@ -70,23 +69,24 @@ const SearchInput: FC<indexProps> = ({ className }) => {
             ) : (
                 <div
                     className={cn(
-                        'lg:hidden',
+                        'px-4',
                         openSuggestions &&
-                            'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white lg:hidden'
+                            'fixed bottom-0 left-0 right-0 top-0 z-[60] bg-white',
+                        className
                     )}
                 >
                     {openSuggestions && (
-                        <section className="relative flex flex-row items-center justify-between p-3">
-                            <Button
-                                variant="ghost"
+                        <section className="relative flex flex-row items-center justify-between py-3.5">
+                            <button
+                                type="button"
                                 onClick={() => setOpenSuggestions(false)}
                             >
-                                <Add
-                                    className="relative mt-2 rotate-45"
-                                    size={'2rem'}
+                                <ArrowRight
+                                    className="relative text-grayscale-950"
+                                    size={'1.5rem'}
                                 />
-                            </Button>
-                            <span className="text-xl font-bold text-grayscale-700">
+                            </button>
+                            <span className="rlt:translate-x-1/2 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-xl font-bold text-grayscale-700">
                                 {t('search')}
                             </span>
                             <div />
@@ -95,10 +95,10 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                     <Content
                         setSelectRecentSearch={handelSetSelectRecentSearch}
                         setSelectTrendingSearch={handelSetSelectTrendingSearch}
-                        className="mx-auto lg:max-w-[90%]"
+                        className="mx-auto max-w-full"
                         openSuggestions={openSuggestions}
                         handelRedirectToUrl={handelRedirectToUrl}
-                        setOpenSuggestions={(e) => handleSetOpenSuggestions(e)}
+                        setOpenSuggestions={handleSetOpenSuggestions}
                     />
                 </div>
             )}

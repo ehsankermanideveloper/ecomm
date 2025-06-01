@@ -41,11 +41,11 @@ const Header: FC<indexProps> = ({
                 )}
             >
                 {mobileMenu && <MobileMenu />}
-                <div className="flex w-full items-stretch gap-3 px-4">
+                <div className="flex w-full items-stretch">
                     <SearchInput />
                     <Link
                         href={'/dashboard/myList' as any}
-                        className="flex items-center justify-center rounded-lg border p-1.5"
+                        className="me-4 flex items-center justify-center rounded-lg border p-1.5"
                     >
                         <WishlistIcon />
                     </Link>

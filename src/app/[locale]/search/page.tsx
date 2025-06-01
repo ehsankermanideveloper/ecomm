@@ -16,9 +16,11 @@ export async function generateMetadata({
 
 export default function SearchPage() {
     return (
-        <ContainerPrimary className="relative flex flex-col lg:gap-8">
+        <ContainerPrimary className="relative flex flex-col px-0 lg:gap-8">
             <Header mobile mobileMenu />
-            <Search />
+            <div className="px-4">
+                <Search />
+            </div>
         </ContainerPrimary>
     )
 }
