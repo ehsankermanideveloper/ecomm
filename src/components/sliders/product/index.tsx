@@ -7,8 +7,8 @@ import ModalProductGallery from '../../modals/product-gallery'
 
 export default function SliderProduct() {
     const previewCountImage = 4
-    const { product } = useProductData()
-    const galleries = product?.galleries
+    const { suggestedInstance, product } = useProductData()
+    const galleries = suggestedInstance?.template?.gallery ?? product?.galleries
 
     const [slide, setSlide] = useState(0)
 
@@ -44,7 +44,7 @@ export default function SliderProduct() {
                                     }
                                     component={
                                         <ModalProductGallery
-                                            galleries={galleries}
+                                            gallery={galleries}
                                             defaultIndex={index}
                                         />
                                     }
@@ -64,7 +64,7 @@ export default function SliderProduct() {
                             component={
                                 <ModalProductGallery
                                     defaultIndex={3}
-                                    galleries={galleries}
+                                    gallery={galleries}
                                 />
                             }
                             modalName=""

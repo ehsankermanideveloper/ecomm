@@ -1,18 +1,24 @@
 'use client'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import Image from '@/components/image'
-import { Product } from '@/components/product/type'
+import { Product, SuggestedInstanceProps } from '@/components/product/type'
 import { useTranslations } from 'next-intl'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
 type ModalProductGalleryProps = {
     defaultIndex?: number
-    galleries?: Product['galleries']
+     gallery?: {
+            id: string
+            file: {
+                id: string
+                link: string
+            }
+        }[]|Product['galleries']
 }
 export default function ModalProductGallery({
     defaultIndex = 0,
-    galleries = [],
+    gallery = [],
 }: ModalProductGalleryProps) {
     const t = useTranslations()
     return (
@@ -43,13 +49,13 @@ export default function ModalProductGallery({
                     pagination={{
                         el: '#productGallery',
                         renderBullet: (index, className) => {
-                            let url = galleries?.[index]?.file?.link
+                            let url = gallery?.[index]?.file?.link
                             return `<img src="${url}" class="swiper-pagination-bullet" srcset="${url}" />`
                         },
                         clickable: true,
                     }}
                 >
-                    {galleries?.map(({ priority, file }) => (
+                    {gallery?.map(({  file }) => (
                         <SwiperSlide
                             className=""
                             key={`modal-product-slide-${file.link}`}
@@ -81,7 +87,7 @@ export default function ModalProductGallery({
                     className="mb-6 flex"
                     style={{
                         width:
-                            galleries?.length > 0 ? galleries?.length * 112 : 0,
+                            gallery?.length > 0 ? gallery?.length * 112 : 0,
                     }}
                 />
             </div>

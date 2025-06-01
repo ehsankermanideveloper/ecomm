@@ -1,10 +1,9 @@
-import ProductPage from '@/components/product/pages/desktop'
-import ProductPageMobile from '@/components/product/pages/mobile'
-import type { ProductResult } from '@/components/product/type'
+import { Locale, routing } from '@/i18n/routing'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import NotFoundPage from '../../not-found'
-import { Locale, routing } from '@/i18n/routing'
+import ProductPage from '@/components/product/pages/ProductPage'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -28,7 +27,7 @@ async function getProductData({
 }: {
     slug: string
     locale: Locale
-}): Promise<Response<ProductResult>> {
+}): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
 
     headers.set('Accept-Language', locale)
@@ -94,14 +93,5 @@ export default async function ProductPageComponent({
         return <NotFoundPage />
     }
 
-    return (
-        <>
-            <div className="hidden lg:block">
-                <ProductPage product={product.result} />
-            </div>
-            <div className="lg:hidden">
-                <ProductPageMobile product={product.result} />
-            </div>
-        </>
-    )
+    return <ProductPage product={product.result} />
 }

@@ -15,7 +15,7 @@ type Props = {
     value?: string
     field?: string
 }
-type GetProductBySlugResult = {
+export type GetProductBySlugResult = {
     product: Product
     instances: InstancesProps[]
     attributes: AttributesProps[]

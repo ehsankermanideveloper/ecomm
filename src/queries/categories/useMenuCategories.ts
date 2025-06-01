@@ -22,6 +22,7 @@ export type MenuCategoriesResultType = {
 export default function useFeaturedCategories() {
     return useQuery({
         queryKey: ['Menu Categories'],
+        refetchOnMount:false,
         queryFn: async (): Promise<Response<MenuCategoriesResultType[]>> => {
             return await fetchWithAuth('/v1/categories/featured').then((r) =>
                 r.json()

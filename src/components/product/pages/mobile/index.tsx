@@ -14,15 +14,15 @@ import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 export default function ProductPageMobile({
     product,
 }: {
-    product?: ProductResult
+    product?: GetProductBySlugResult
 }) {
     const translateProduct = useTranslations()
-    const {suggestedInstance}=useProductData()
+    const { suggestedInstance } = useProductData()
 
     const instance = suggestedInstance
 
@@ -155,8 +155,7 @@ export default function ProductPageMobile({
 
             <hr className="border-t-8" />
             <ProductReviews
-                productId={product?.suggestedInstance?.slug ?? ''}
-                instanceId={product?.suggestedInstance?.id ?? ''}
+                productInstanceSlug={product?.suggestedProductInstances?.[0]?.slug ?? ''}
             />
 
             <div className="mt-auto py-16">

@@ -7,20 +7,22 @@ import AllReviews from '../../allReviews'
 import CustomerRatings from '../../customerRatings'
 
 interface productReviewsProps {
-    productId: string
-    instanceId: string
+  
+    productInstanceSlug: string
 }
 
 const productReviews: FC<productReviewsProps> = ({
-    productId = '',
-    instanceId = '',
+   productInstanceSlug
 }) => {
-    const { data } = useReviews(productId)
+    const { data } = useReviews(productInstanceSlug)
+
+console.log({data,productInstanceSlug})
+
 
     if (data?.result?.length === 0)
         return (
             <ContainerPrimary className="">
-                <CustomerRatings productInstanceId={instanceId} />
+                <CustomerRatings productInstanceId={productInstanceSlug} />
             </ContainerPrimary>
         )
 
@@ -28,7 +30,7 @@ const productReviews: FC<productReviewsProps> = ({
         return (
             <ContainerPrimary className="flex flex-row items-start justify-start">
                 <ContainerProduct className="ms-0 mt-10 pt-3 text-start">
-                    <CustomerRatings productInstanceId={instanceId} />
+                    <CustomerRatings productInstanceId={productInstanceSlug} />
 
                     {(data?.result?.length ?? 0) > 0 && (
                         <>

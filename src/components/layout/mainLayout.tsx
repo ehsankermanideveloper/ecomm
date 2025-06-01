@@ -3,6 +3,7 @@ import { Suspense, useEffect, type FC, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import Footer from '../footer'
 import dynamic from 'next/dynamic'
+import Header from '../headers/header'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -10,45 +11,41 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
-    useEffect(() => {
-        if (
-            typeof window !== 'undefined' &&
-            process.env.NODE_ENV === 'production'
-        ) {
-            ;(function (
-                c: any,
-                l: any,
-                a: any,
-                r: any,
-                i: any,
-                t: any,
-                y: any
-            ) {
-                c[a] =
-                    c[a] ||
-                    function () {
-                        ;(c[a].q = c[a].q || []).push(arguments)
-                    }
-                t = l.createElement(r)
-                t.async = true
-                t.src = `https://www.clarity.ms/tag/${i}`
-                y = l.getElementsByTagName(r)[0]
-                y.parentNode?.insertBefore(t, y)
-            })(
-                window,
-                document,
-                'clarity',
-                'script',
-                'qkhubs47no',
-                undefined,
-                undefined
-            )
-        }
-    }, [])
-
-    const Header = dynamic(() => import('@/components/headers/header'), {
-        ssr: false,
-    })
+    // useEffect(() => {
+    //     if (
+    //         typeof window !== 'undefined' &&
+    //         process.env.NODE_ENV === 'production'
+    //     ) {
+    //         ;(function (
+    //             c: any,
+    //             l: any,
+    //             a: any,
+    //             r: any,
+    //             i: any,
+    //             t: any,
+    //             y: any
+    //         ) {
+    //             c[a] =
+    //                 c[a] ||
+    //                 function () {
+    //                     ;(c[a].q = c[a].q || []).push(arguments)
+    //                 }
+    //             t = l.createElement(r)
+    //             t.async = true
+    //             t.src = `https://www.clarity.ms/tag/${i}`
+    //             y = l.getElementsByTagName(r)[0]
+    //             y.parentNode?.insertBefore(t, y)
+    //         })(
+    //             window,
+    //             document,
+    //             'clarity',
+    //             'script',
+    //             'qkhubs47no',
+    //             undefined,
+    //             undefined
+    //         )
+    //     }
+    // }, [])
 
     return (
         <div
@@ -57,9 +54,8 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-            <Suspense>
-                <Header lg />
-            </Suspense>
+            <Header lg />
+
             <div className="pb-24 lg:pb-0">{children}</div>
             <Footer />
         </div>

@@ -95,7 +95,6 @@ export default function CustomerRatings({
                                 component={(props) => (
                                     <ModalWriteReview
                                         onClose={props.handleClose}
-                                        productInstanceId={productInstanceId}
                                     />
                                 )}
                                 modalName=""

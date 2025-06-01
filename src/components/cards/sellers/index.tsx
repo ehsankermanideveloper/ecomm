@@ -10,7 +10,7 @@ import { useEffect } from 'react'
 
 export default function CardSeller(props: InstancesProps) {
     const t = useTranslations()
-    const { name, formattedPrice, store, id } = props
+    const { formattedPrice, store, id } = props
 
     const { isDesktop } = useResponsive()
 
