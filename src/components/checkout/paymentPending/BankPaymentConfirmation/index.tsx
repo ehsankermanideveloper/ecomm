@@ -272,10 +272,7 @@ export default function BankPaymentConfirmation({
                                     <CustomCalendar
                                         date={date}
                                         setDate={setDate}
-                                        // calendarTodayClassName="calendarToday"
                                         calendarSelectedDayClassName="!bg-green-500 text-white"
-                                        minAge={0}
-                                        maxAge={1}
                                     />
                                 </div>
                             )}
@@ -359,6 +356,7 @@ export default function BankPaymentConfirmation({
                                             onChange={field.onChange}
                                             type="number"
                                             onFocus={disableOnWheel}
+                                            disabled
                                         />
                                         <FormMessage />
                                     </div>

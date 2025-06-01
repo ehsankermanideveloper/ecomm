@@ -40,8 +40,8 @@ export const CustomCalendar = React.memo(
         date,
         setDate,
         dateFormat = 'YYYY-MM-DD',
-        minAge = 13,
-        maxAge = 100,
+        minAge,
+        maxAge,
 
         onError,
         onDateChange,
@@ -54,7 +54,7 @@ export const CustomCalendar = React.memo(
             (inputDate?: string): DayValue => {
                 try {
                     const momentDate = inputDate ? moment(inputDate) : moment()
-                    const defaultOffset = inputDate ? 0 : minAge
+                    const defaultOffset = inputDate ? 0 : minAge ?? 0
 
                     return {
                         year: isJalaali
@@ -73,8 +73,8 @@ export const CustomCalendar = React.memo(
                     )
                     return {
                         year: isJalaali
-                            ? Number(moment().format('jYYYY')) - minAge
-                            : moment().year() - minAge,
+                            ? Number(moment().format('jYYYY')) - (minAge ?? 0)
+                            : moment().year() - (minAge ?? 0),
                         month: isJalaali
                             ? Number(moment().format('jMM'))
                             : moment().month() + 1,
@@ -88,26 +88,32 @@ export const CustomCalendar = React.memo(
         )
 
         const minimumDate = useMemo(
-            () => ({
-                year: isJalaali
-                    ? Number(moment().format('jYYYY')) - minAge
-                    : moment().year() - minAge,
-                month: isJalaali
-                    ? Number(moment().format('jMM'))
-                    : moment().month() + 1,
-                day: isJalaali
-                    ? Number(moment().format('jDD'))
-                    : moment().date(),
-            }),
+            () =>
+                minAge
+                    ? {
+                          year: isJalaali
+                              ? Number(moment().format('jYYYY')) - minAge
+                              : moment().year() - minAge,
+                          month: isJalaali
+                              ? Number(moment().format('jMM'))
+                              : moment().month() + 1,
+                          day: isJalaali
+                              ? Number(moment().format('jDD'))
+                              : moment().date(),
+                      }
+                    : undefined,
             [isJalaali, minAge]
         )
 
         const maximumDate = useMemo(
-            () => ({
-                year: minimumDate.year + maxAge,
-                month: minimumDate.month,
-                day: minimumDate.day,
-            }),
+            () =>
+                maxAge && minimumDate
+                    ? {
+                          year: minimumDate.year + maxAge,
+                          month: minimumDate.month,
+                          day: minimumDate.day,
+                      }
+                    : undefined,
             [isJalaali, maxAge]
         )
 
