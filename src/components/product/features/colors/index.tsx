@@ -71,10 +71,7 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const disabled =
-                        suggestedInstance?.fieldsValue.filter(
-                            (field) => field.options?.[0].value === item.value
-                        ).length !== 0
+                    const disabled = false
 
                     const isSelected =
                         item?.value === fieldSuggest?.options?.[0]?.value
@@ -89,15 +86,15 @@ export default function FeatureColors({
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-lg border bg-white p-4 transition-colors duration-200 ${
+                            className={`rounded-2xl border bg-white p-2 transition-colors duration-200 ${
                                 isSelected
                                     ? 'border-primary-600'
-                                    : 'border-white'
+                                    : 'border-grayscale-200'
                             }`}
                             onClick={() => handleClick(item?.value)}
                         >
                             <div
-                                className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"
+                                className="shadow-xl/20 aspect-square w-12 overflow-hidden rounded-full"
                                 style={{
                                     backgroundColor: item.value,
                                 }}
