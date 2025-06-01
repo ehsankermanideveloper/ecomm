@@ -22,15 +22,9 @@ export default function Sellers({
             {instances?.map(
                 (item, index) =>
                     index < previewSellers && (
-                        // @ts-ignore
-                        <CardSeller
-                            key={`product-card-seller-${index}`}
-                            {...item}
-                        />
+                        <CardSeller key={item.id} {...item} />
                     )
             )}
-
-            {/* more seller button */}
 
             {instances?.length && instances?.length > 3 && (
                 <ButtonShowMoreLess

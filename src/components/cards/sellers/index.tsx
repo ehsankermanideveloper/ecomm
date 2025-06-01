@@ -1,18 +1,24 @@
 'use client'
 import { InstancesProps } from '@/components/product/type'
-import useLargeScreen from '@/hooks/useLargeScreen'
-import { ShieldTick, Shop, TruckFast } from 'iconsax-react'
+import ShowPrice from '@/components/showPrice'
+import useResponsive from '@/lib/useResponsive'
+import { ShieldTick, Shop } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import ButtonAddToCart from '../../buttons/addToCart'
 import SendSeller from '../../icons/sendSeller'
-import ShowPrice from '@/components/showPrice'
-import { useTranslations } from 'next-intl'
+import { useEffect } from 'react'
 
 export default function CardSeller(props: InstancesProps) {
-    const translateProduct = useTranslations()
     const t = useTranslations()
     const { name, formattedPrice, store, id } = props
 
-    const largeScreen = useLargeScreen()
+    const { isDesktop } = useResponsive()
+
+    useEffect(() => {
+        if (formattedPrice) {
+            console.log({ props })
+        }
+    }, [formattedPrice])
 
     return (
         <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-sm-light">
@@ -21,7 +27,7 @@ export default function CardSeller(props: InstancesProps) {
                     <Shop size="1.5rem" color="#000" variant="Outline" />
                     <div>
                         <p className="text-sm font-semibold">{store.name}</p>
-                        <div className="flex items-center gap-2 text-xs">
+                        {/* <div className="flex items-center gap-2 text-xs">
                             <div className="flex gap-0.5">
                                 <span className="text-font-dark">
                                     {t('satisfaction')}:
@@ -39,10 +45,10 @@ export default function CardSeller(props: InstancesProps) {
                                     {t('excellent')}
                                 </span>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
-                {largeScreen && (
+                {isDesktop && (
                     <>
                         <div className="ms-auto w-48 text-lg font-bold">
                             <ShowPrice price={formattedPrice} />
@@ -55,8 +61,8 @@ export default function CardSeller(props: InstancesProps) {
                 )}
             </div>
 
-            <div className="flex items-center">
-                <div className="flex max-w-96 gap-1">
+            <div className="flex items-center justify-between">
+                <div className="flex max-w-96 items-end gap-1">
                     <div>
                         <ShieldTick
                             size="1.5rem"
@@ -64,22 +70,24 @@ export default function CardSeller(props: InstancesProps) {
                             variant="Outline"
                         />
                     </div>
-                    <div className="text-xs text-black">
-                        {translateProduct('seller-warranty')}
+                    <div className="text-xs text-grayscale-950">
+                        {/* {t('seller-warranty')} */}
+                        {t('authenticity-and-health-guarantee')}
                     </div>
                 </div>
-                <div className="ms-auto flex w-48 items-center gap-2 text-xs text-font-dark2">
+                {/* <div className="ms-auto flex w-48 items-center gap-2 text-xs text-font-dark2">
                     <TruckFast size="1.5rem" variant="Outline" />
-                    <span>{translateProduct('seller-deliver')}</span>
-                </div>
-                <div className="flex w-48 items-center justify-center gap-1 text-xs text-font-dark2">
+                    <span>{t('seller-deliver')}</span>
+                </div> */}
+                <ShowPrice price={formattedPrice} />
+                <div className="flex w-48 items-end justify-center gap-1 text-xs text-grayscale-950">
                     <SendSeller />
-                    <span>{translateProduct('seller-send')}</span>
+                    <span>{t('seller-send')}</span>
                 </div>
             </div>
 
-            {!largeScreen && (
-                <div className="flex items-center justify-between border-t pt-5">
+            {!isDesktop && (
+                <div className="flex items-end justify-between border-t pt-5">
                     <div className="w-48 text-lg font-bold">
                         <ShowPrice price={formattedPrice} />
                     </div>

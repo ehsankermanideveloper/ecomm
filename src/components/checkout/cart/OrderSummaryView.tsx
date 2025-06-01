@@ -135,7 +135,14 @@ export default function OrderSummaryView({ orderCode }: Props) {
                             />
                             <ShowFieldValue
                                 fieldTitle={t('shipping')}
-                                fieldValue={t('free')}
+                                fieldValue={
+                                    <ShowPrice
+                                        price={
+                                            result.cart?.invoice
+                                                .shipmentAndHandling
+                                        }
+                                    />
+                                }
                             />
                             <div className="flex justify-between text-lg font-semibold text-success-600">
                                 <span>{t('Order-Total')}</span>

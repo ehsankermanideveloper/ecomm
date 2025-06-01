@@ -109,7 +109,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     shouldAutoFocus
                     numInputs={6}
                     renderSeparator={<span className="w-2"></span>}
-                    inputType="number"
+                    inputType="tel"
                     renderInput={(props, index) => (
                         <input
                             {...props}

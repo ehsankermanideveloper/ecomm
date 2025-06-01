@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import useUserData from '@/queries/user/useUserData'
 import { toast } from 'react-toastify'
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -110,7 +111,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     shouldAutoFocus
                     numInputs={6}
                     renderSeparator={<span className="w-2"></span>}
-                    inputType="number"
+                    inputType="tel"
                     renderInput={(props, index) => (
                         <input
                             {...props}
@@ -126,6 +127,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 e.currentTarget.style.borderColor = '#3570DB'
                                 e.currentTarget.style.color = '#3570DB'
                             }}
+                             onChange={(e) => {
+                                    const value = convertToEnglishDigits(
+                                        e.target.value
+                                    )
+                                    e.target.value = value 
+                                    props.onChange?.({
+                                        ...e,
+                                        target: {
+                                            ...e.target,
+                                            value,
+                                        },
+                                    })
+                                }}
                         />
                     )}
                     inputStyle={{

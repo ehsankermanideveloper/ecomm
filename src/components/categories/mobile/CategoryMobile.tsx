@@ -34,77 +34,75 @@ export default function CategoryMobile() {
         })
 
     return (
-        <div className="relative flex flex-1 flex-col gap-4 px-4 pb-20 pt-16 text-center">
-            <div className="sticky top-14 z-10">
-                {/* Sidebar */}
-                <div
-                    className="scroll-0 absolute start-0 top-full z-10 w-24 overflow-y-auto rounded-t-2xl bg-grayscale-50"
-                    style={{ height: 'calc(100vh - 80px)' }}
-                >
-                    {categories?.map((cat, index) => (
-                        <button
-                            key={cat?.id}
-                            onClick={() => setCategoryId(cat?.id)}
-                            onLoad={(e) => {
-                                if (index === 0) e.currentTarget.click()
-                            }}
-                            className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
-                                cat?.id === categoryId
-                                    ? 'rounded-2xl bg-primary-600 text-white'
-                                    : ''
-                            }`}
-                        >
-                            <Image
-                                src={cat?.image?.link as string}
-                                alt={cat?.name as string}
-                                className="aspect-square w-10"
-                                width={200}
-                                height={200}
-                            />
-                            {cat?.name}
-                        </button>
-                    ))}
-                </div>
+        <div className="relative top-14 flex h-[calc(100vh-136px)] w-full items-start overflow-hidden py-3">
+            {/* Sidebar */}
+            <div className="scroll-0 ms-3 h-full w-24 overflow-y-auto rounded-b-2xl rounded-t-2xl bg-grayscale-50">
+                {categories?.map((cat, index) => (
+                    <button
+                        key={cat?.id}
+                        onClick={() => setCategoryId(cat?.id)}
+                        onLoad={(e) => {
+                            if (index === 0) e.currentTarget.click()
+                        }}
+                        className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
+                            cat?.id === categoryId
+                                ? 'rounded-2xl bg-primary-600 text-white'
+                                : ''
+                        }`}
+                    >
+                        <Image
+                            src={cat?.image?.link as string}
+                            alt={cat?.name as string}
+                            className="aspect-square w-10"
+                            width={200}
+                            height={200}
+                        />
+                        {cat?.name}
+                    </button>
+                ))}
             </div>
 
             {/* Content */}
-            <Accordion type="single" collapsible className="ms-24 flex-1 ps-4">
-                {category?.children?.map((subCategory) => (
-                    <AccordionItem
-                        value={subCategory?.id as string}
-                        className="border-none"
-                    >
-                        <AccordionTrigger className="text-sm text-grayscale-900 data-[state=open]:text-primary-600 data-[state=open]:no-underline">
-                            {subCategory?.name}
-                        </AccordionTrigger>
-                        <AccordionContent>
-                            <div className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
-                                {subCategory?.children?.map((item) => (
-                                    <Link
-                                        // @ts-expect-error
-                                        href={`/search/${item?.slug}`}
-                                        key={item?.id}
-                                        className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
-                                    >
-                                        <div className="rounded-full bg-grayscale-50 p-3">
-                                            <Image
-                                                src={
-                                                    item?.image?.link as string
-                                                }
-                                                height={40}
-                                                width={40}
-                                                alt={item?.name as string}
-                                                className="aspect-square w-12"
-                                            />
-                                        </div>
-                                        {item?.name}
-                                    </Link>
-                                ))}
-                            </div>
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
+            <div className="h-full flex-1 overflow-y-auto px-4">
+                <Accordion type="single" collapsible>
+                    {category?.children?.map((subCategory) => (
+                        <AccordionItem
+                            value={subCategory?.id as string}
+                            className="border-none"
+                        >
+                            <AccordionTrigger className="text-sm text-grayscale-900 data-[state=open]:text-primary-600 data-[state=open]:no-underline">
+                                {subCategory?.name}
+                            </AccordionTrigger>
+                            <AccordionContent>
+                                <div className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
+                                    {subCategory?.children?.map((item) => (
+                                        <Link
+                                            // @ts-expect-error
+                                            href={`/search/${item?.slug}`}
+                                            key={item?.id}
+                                            className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                        >
+                                            <div className="rounded-full bg-grayscale-50 p-3">
+                                                <Image
+                                                    src={
+                                                        item?.image
+                                                            ?.link as string
+                                                    }
+                                                    height={40}
+                                                    width={40}
+                                                    alt={item?.name as string}
+                                                    className="aspect-square w-12"
+                                                />
+                                            </div>
+                                            {item?.name}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </div>
         </div>
     )
 }
