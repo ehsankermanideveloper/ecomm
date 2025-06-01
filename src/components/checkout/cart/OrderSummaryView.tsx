@@ -139,7 +139,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     <ShowPrice
                                         price={
                                             result.cart?.invoice
-                                                .shipmentAndHandling
+                                                ?.shipmentAndHandling
                                         }
                                     />
                                 }
