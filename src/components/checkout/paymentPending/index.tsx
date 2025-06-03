@@ -78,9 +78,6 @@ export default function PaymentPending() {
     )
     return (
         <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
-            hello
-            {user?.user?.lastName}
-            {status}
             <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
                 <div className="flex flex-col gap-4 font-medium text-grayscale-700">
                     <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
