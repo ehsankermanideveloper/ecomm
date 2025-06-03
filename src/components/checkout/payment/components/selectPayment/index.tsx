@@ -1,15 +1,14 @@
 'use client'
+import ShowRestrictionMessage from '@/components/checkout/cart/components/ShowRestrictionMessage'
 import Stripe from '@/components/checkout/placeOrder/stripe/stripe'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import useDir from '@/hooks/useDir'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
-import { useCheckStripe } from '@/queries/cart/checkAvalableStripe'
 import { useCartActions } from '@/queries/cart/useCart'
-import { useEffect, useState, type FC } from 'react'
 import Image from 'next/image'
 import { useParams } from 'next/navigation'
-import ShowRestrictionMessage from '@/components/checkout/cart/components/ShowRestrictionMessage'
+import { useEffect, useState, type FC } from 'react'
 
 interface SelectPaymentProps {}
 
@@ -23,7 +22,6 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
     const selectedPaymentMethodId = cart?.paymentMethodId
     const { setLoading } = useLoading()
     const { partialAddInfo } = useCartActions()
-    const { data: stripe, isLoading } = useCheckStripe()
 
     const selectedStripeById = (id: string): boolean => {
         if (
@@ -95,20 +93,14 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                     <label
                         className={cn(
                             'flex gap-4',
-                            stripe?.result?.available !== true &&
-                                payment?.handlerName === 'STRIPE' &&
-                                'opacity-40',
+
                             !payment?.active && 'opacity-40'
                         )}
                         key={payment?.id}
                         htmlFor={payment?.id}
                     >
                         <RadioGroupItem
-                            disabled={
-                                !payment?.active ||
-                                (stripe?.result?.available !== true &&
-                                    payment?.handlerName === 'STRIPE')
-                            }
+                            disabled={!payment?.active}
                             value={payment?.id}
                             id={payment?.id}
                             className="mt-4"
