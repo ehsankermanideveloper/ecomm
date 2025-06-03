@@ -123,7 +123,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                         onMouseEnter={() => {
                             handleCategory(item)
                         }}
-                        onClick={() => {
+                        onMouseDown={() => {
                             if (isTouchDevice()) handleCategory(item)
                             else handleClick(item?.slug)
                         }}
@@ -162,7 +162,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                 onMouseEnter={() => {
                                     handleSubCategory(item)
                                 }}
-                                onClick={() => {
+                                onMouseDown={() => {
                                     if (isTouchDevice()) handleSubCategory(item)
                                     else handleClick(item?.slug)
                                 }}

@@ -1,13 +1,12 @@
 'use client'
-import { useEffect, useRef, useState, type FC } from 'react'
-import Content from './Content'
-import { cn } from '@/lib/utils'
-import { useParams, useRouter } from 'next/navigation'
-import { useOnClickOutside } from 'usehooks-ts'
-import { Add, ArrowLeft, ArrowLeft2, ArrowRight } from 'iconsax-react'
-import { Button } from '../ui/button'
-import { useTranslations } from 'next-intl'
 import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import { ArrowRight } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useParams, useRouter } from 'next/navigation'
+import { useEffect, useRef, useState, type FC } from 'react'
+import { useOnClickOutside } from 'usehooks-ts'
+import Content from './Content'
 
 interface indexProps {
     className?: string

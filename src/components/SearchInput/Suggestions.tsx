@@ -1,7 +1,7 @@
 'use client'
 import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import RecentSearch from './RecentSearch'
 
 export type SuggestionsProps = {
@@ -33,7 +33,14 @@ const Suggestions: FC<SuggestionsProps> = ({
         data?.result?.trends?.length ||
         data?.result?.histories?.length ? (
         <div className="absolute left-0 top-12 z-[99] flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
-            {searchKey && <p className="py-2">جستجوی: «{searchKey}»</p>}
+            {searchKey && (
+                <p
+                    onClick={() => handelRedirectToUrl(`search/${searchKey}`)}
+                    className="cursor-pointer py-2"
+                >
+                    جستجوی: «{searchKey}»
+                </p>
+            )}
             {(data?.result?.categories?.length ?? 0) > 0 && (
                 <section className="flex flex-col gap-3 ps-2">
                     <span className="text-base font-bold text-black">

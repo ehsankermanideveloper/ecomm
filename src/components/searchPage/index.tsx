@@ -5,20 +5,18 @@ import { FilterSearch } from 'iconsax-react'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import ContainerPrimary from '@/components/containers/primary'
 import Products from '@/components/productList/products'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import useResponsive from '@/lib/useResponsive'
 import useProductSearch from '@/queries/search/useProductSearch'
+import { useTranslations } from 'next-intl'
 import { SkeletonCard } from '../loading/skeleton'
 import RowFilterSection from '../productList/filters/rowFilterSection'
-import SkeletonProductList from '../productList/SkeletonProductList'
-import { useTranslations } from 'next-intl'
-import useResponsive from '@/lib/useResponsive'
-import { cn } from '@/lib/utils'
 import ChangeProductDirectionItem, {
     ProductDirection,
 } from '../productList/products/ChangeProductDirectionItem'
 import ProductListTitle from '../productList/products/ProductListTitle'
+import SkeletonProductList from '../productList/SkeletonProductList'
 
 export default function Search() {
     const t = useTranslations()
