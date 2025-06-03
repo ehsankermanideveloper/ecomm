@@ -1,5 +1,4 @@
 'use client'
-import { Link } from '@/navigation'
 import type { FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
@@ -8,6 +7,8 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { useParams } from 'next/navigation'
+import Link from 'next/link'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -34,10 +35,10 @@ const ProductItem: FC<ProductItemProps> = ({
     } = product
 
     const t = useTranslations()
-
+    const { locale } = useParams()
     return (
         <Link
-            href={`/product/${productId}/${slug}` as any}
+            href={`/${locale}/product/${slug}`}
             className={cn(
                 'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
                 className,
@@ -55,7 +56,11 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
-                    src={gallery?.[0]?.url?`${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`:'/images/placeholder.webp'}
+                    src={
+                        gallery?.[0]?.url
+                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
+                            : '/images/placeholder.webp'
+                    }
                     width={230}
                     height={230}
                     alt=""

@@ -1,5 +1,6 @@
 'use client'
 import { CreateTicket } from '@/components/ticketing'
+import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -11,17 +12,11 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
-import { Product, SuggestedInstanceProps } from '../type'
 
-export default function AboutProduct({
-    product,
-    suggestedInstance,
-}: {
-    product?: Product
-    suggestedInstance?: SuggestedInstanceProps
-}) {
+export default function AboutProduct() {
     const t = useTranslations()
     const translateProduct = useTranslations()
+    const { product, suggestedInstance } = useProductData()
 
     return (
         <div>

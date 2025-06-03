@@ -10,15 +10,15 @@ import { useEffect } from 'react'
 
 export default function CardSeller(props: InstancesProps) {
     const t = useTranslations()
-    const { name, formattedPrice, store, id } = props
+    const { formattedPrice, store, id } = props
 
     const { isDesktop } = useResponsive()
 
-    useEffect(() => {
-        if (formattedPrice) {
-            console.log({ props })
-        }
-    }, [formattedPrice])
+    // useEffect(() => {
+    //     if (formattedPrice) {
+    //         console.log({ props })
+    //     }
+    // }, [formattedPrice])
 
     return (
         <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-sm-light">

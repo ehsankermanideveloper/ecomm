@@ -71,7 +71,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             <div className="line-clamp-2 flex justify-between overflow-hidden text-ellipsis text-xs font-semibold text-grayscale-950">
                                                 <Link
                                                     // @ts-expect-error
-                                                    href={`/product/${product.productInstance.product.id}/${product.productInstance.slug}`}
+                                                    href={`/product/${product.productInstance.slug}`}
                                                 >
                                                     {
                                                         product?.productInstance

@@ -15,7 +15,6 @@ import Rating from '../../rating'
 import { toast } from 'react-toastify'
 
 type Props = {
-    productInstanceId: string
     productId?: {
         productId: string
         slug: string
@@ -23,15 +22,9 @@ type Props = {
     onClose?: () => void
 }
 
-export default function ModalWriteReview({
-    productId,
-    productInstanceId,
-    onClose = () => {},
-}: Props) {
+export default function ModalWriteReview({ onClose = () => {} }: Props) {
+    const { suggestedInstance, product } = useProductData()
     const t = useTranslations()
-    const searchParams = useSearchParams()
-    const field = searchParams.get('attributes[0][f]') || ''
-    const value = searchParams.get('attributes[0][v]') || ''
     const {
         register,
         watch,
@@ -44,14 +37,9 @@ export default function ModalWriteReview({
             gallery: [],
             negativePoints: [],
             positivePoints: [],
-            productInstanceId,
+            productInstanceId: suggestedInstance?.id,
             tags: [],
         },
-    })
-    const { suggestedInstance, product } = useProductData({
-        field,
-        value,
-        productId,
     })
 
     const url = useUrl()

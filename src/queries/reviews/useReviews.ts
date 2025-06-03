@@ -26,8 +26,9 @@ export type ReviewsResultType = {
     reply?: any
 }
 
-export default function useReviews(slug: string) {
+export default function useReviews(slug?: string) {
     return useQuery({
+        enabled:!!slug,
         queryKey: ['reviews'],
         queryFn: async (): Promise<Response<ReviewsResultType[]>> =>
             await getReviews(slug),

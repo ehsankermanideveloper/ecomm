@@ -71,6 +71,7 @@ export type Product = {
 }
 
 export type SuggestedInstanceProps = {
+    amount: number
     id: string
     title: string
     name: string
@@ -80,6 +81,16 @@ export type SuggestedInstanceProps = {
     formattedPrice: FormattedPrice
     currency?: string
     priceUpdatedAt: null
+    template?: {
+        id: string
+        gallery: {
+            id: string
+            file: {
+                id: string
+                link: string
+            }
+        }[]
+    }
     store: {
         name: string
         slug: string

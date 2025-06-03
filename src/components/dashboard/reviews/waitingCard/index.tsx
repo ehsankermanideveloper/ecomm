@@ -96,7 +96,6 @@ export default function ReviewWaitingCard({
                                     refetch()
                                     props.handleClose()
                                 }}
-                                productInstanceId={product?.productInstance?.id}
                             />
                         )}
                         className="max-w-2xl p-0 lg:h-[90vh]"

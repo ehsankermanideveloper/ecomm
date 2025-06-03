@@ -1,37 +1,50 @@
 'use client'
+
 import ContainerPrimary from '@/components/containers/primary'
 import useProductRelated from '@/queries/product/useProductRelated'
 import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
 import { useParams } from 'next/navigation'
-import { Suspense, type FC } from 'react'
+import { type FC, memo, useMemo } from 'react'
 
 interface RelatedProductProps {
     categorySlug?: string
+    productId?: string
 }
 
-const RelatedProduct: FC<RelatedProductProps> = ({ categorySlug }) => {
-    const CarouselProducts = dynamic(
-        () => import('@/components/carousels/products')
-    )
-    const { slug, locale } = useParams()
+const CarouselProducts = dynamic(
+    () => import('@/components/carousels/products'),
+    { ssr: false }
+)
+
+const RelatedProduct: FC<RelatedProductProps> = ({
+    categorySlug,
+    productId,
+}) => {
+    const { locale } = useParams()
     const translateProduct = useTranslations()
 
     const { data } = useProductRelated({
         locale: locale as string,
         categorySlug,
-        productId: slug[0],
+        productId,
     })
+
+    const title = useMemo(
+        () => translateProduct('products-related'),
+        [translateProduct]
+    )
 
     return (
         <ContainerPrimary className="pb-10">
-            <Suspense>
-                <CarouselProducts
-                    title={translateProduct('products-related')}
-                    data={data?.result}
-                />
-            </Suspense>
+            <CarouselProducts title={title} data={data?.result} />
         </ContainerPrimary>
     )
 }
-export default RelatedProduct
+
+export default memo(
+    RelatedProduct,
+    (prev, next) =>
+        prev.categorySlug === next.categorySlug &&
+        prev.productId === next.productId
+)

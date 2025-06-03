@@ -11,14 +11,17 @@ import { useTranslations } from 'next-intl'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import BankPaymentConfirmation from './BankPaymentConfirmation'
 import useSupport from '@/queries/settings/useSupport'
+import { useParams } from 'next/navigation'
+import useUserData from '@/queries/user/useUserData'
 
-type Props = { orderCode: string }
-
-export default function PaymentPending({ orderCode }: Props) {
+export default function PaymentPending() {
+    const params = useParams()
+    const orderCode = params?.orderCode as string
     const router = useRouter()
     const t = useTranslations()
     const { data } = useSupport()
     const { result } = useOrderDetails(orderCode as string)
+    const { status, user } = useUserData()
 
     const Buttons = () => (
         <>
@@ -75,6 +78,9 @@ export default function PaymentPending({ orderCode }: Props) {
     )
     return (
         <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
+            hello
+            {user?.user?.lastName}
+            {status}
             <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
                 <div className="flex flex-col gap-4 font-medium text-grayscale-700">
                     <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">

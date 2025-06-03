@@ -28,6 +28,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children, directUrl }) => {
         setLoading(false)
         directUrl ? push(directUrl as any) : back()
     }
+
     return (
         <>
             {status === 'failed' ||

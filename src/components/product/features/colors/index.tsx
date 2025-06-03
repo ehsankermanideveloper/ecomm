@@ -2,7 +2,7 @@
 
 import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
 
@@ -23,6 +23,7 @@ export default function FeatureColors({
 }: AttributesProps) {
     const searchParams = useSearchParams()
     const url = useUrl()
+    const { push } = useRouter()
 
     const { suggestedInstance } = useProductData()
 
@@ -51,8 +52,7 @@ export default function FeatureColors({
 
     const handleClick = (item: string) => {
         const newURL = createURL(item)
-        if (typeof window !== undefined)
-            window.history.pushState(null, '', newURL)
+        push(newURL, { scroll: false })
     }
 
     if (!value || value?.length === 0 || !field?.name) {
@@ -71,22 +71,30 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
+                    const disabled = false
+
                     const isSelected =
                         item?.value === fieldSuggest?.options?.[0]?.value
                     return (
                         <button
+                            disabled={disabled}
+                            style={
+                                disabled
+                                    ? { opacity: '40%' }
+                                    : { opacity: '100%' }
+                            }
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-lg border bg-white p-4 transition-colors duration-200 ${
+                            className={`rounded-2xl border bg-white p-2 transition-colors duration-200 ${
                                 isSelected
                                     ? 'border-primary-600'
-                                    : 'border-white'
+                                    : 'border-grayscale-200'
                             }`}
                             onClick={() => handleClick(item?.value)}
                         >
                             <div
-                                className="aspect-square w-12 overflow-hidden rounded-full shadow-lg-light"
+                                className="shadow-xl/20 aspect-square w-12 overflow-hidden rounded-full"
                                 style={{
                                     backgroundColor: item.value,
                                 }}

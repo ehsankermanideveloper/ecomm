@@ -55,10 +55,12 @@ export type FavoritesResultType = {
     }
 }
 
-export default async (): Promise<Response<FavoritesResultType[]>> => {
+const getFavorite = async (): Promise<Response<FavoritesResultType[]>> => {
     return await fetchWithAuth('/v1/wishlists/items', {
         headers: {
             'Content-Type': 'application/json',
         },
     }).then((r) => r.json())
 }
+
+export default getFavorite

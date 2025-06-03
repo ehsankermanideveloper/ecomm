@@ -8,8 +8,8 @@ import useProductData from '@/queries/product/useProductData'
 import Image from '@/components/image'
 
 export default function SliderProductMobile() {
-    const { product } = useProductData()
-    const galleries = product?.galleries
+    const { product, suggestedInstance } = useProductData()
+    const galleries = suggestedInstance?.template?.gallery ?? product?.galleries
     return (
         <div className="relative">
             <Swiper

@@ -22,7 +22,7 @@ export default function AllReviews() {
     const { slug } = useParams()
     const [more, setMore] = useState(3)
 
-    const { status, data } = useReviews(slug[1])
+    const { status, data } = useReviews(slug as string)
 
     return (
         <div>

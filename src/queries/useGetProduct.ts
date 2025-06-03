@@ -1,16 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from './fetchWithAuth/fetchWithAuth'
 
-export default function useGetProduct(id: string, slug: string) {
+const getProductBySlug = async (slug: string) => {
+    const response = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`)
+    return response.json()
+}
+
+export default function useGetProduct(slug: string) {
     return useQuery({
-        queryKey: ['productId', { id, slug }],
+        queryKey: ['productId', { slug }],
         refetchOnMount: false,
         refetchOnWindowFocus: false,
-        queryFn: async () => {
-            return await fetchWithAuth(`/v1/market/product/${id}/${slug}`).then(
-                (r) => r.json()
-            )
-        },
-        enabled: !!(id && slug),
+        queryFn: async () => getProductBySlug(slug),
+        enabled: !!slug,
     })
 }

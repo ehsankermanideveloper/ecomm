@@ -1,4 +1,3 @@
-
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
 import AboutProduct from '@/components/product/aboutProduct'
@@ -7,40 +6,37 @@ import Sellers from '@/components/product/sellers'
 import SliderProduct from '@/components/sliders/product'
 import { Suspense } from 'react'
 import RelatedProduct from '../../relatedProduct'
-import { ProductResult } from '../../type'
+
 import ProductReviews from '../productReviews'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 type Props = {
-    product?: ProductResult
+    product?: GetProductBySlugResult
 }
 
-export default function ProductPage({ product }: Props) {
+export default function ProductPageDesktop({ product }: Props) {
+   
     return (
         <>
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
-                    <SliderProduct product={product?.product} />
-                    <AboutProduct
-                        product={product?.product}
-                        suggestedInstance={product?.suggestedInstance}
-                    />
+                    <SliderProduct />
+                    <AboutProduct />
                     <Sellers instances={product?.instances} />
 
                     {/* {false && <FeatureCompareProducts />} */}
                 </ContainerProduct>
-                <InformationProduct
-                    attributes={product?.attributes}
-                    product={product?.product}
-                    suggestedInstance={product?.suggestedInstance}
-                />
+                <InformationProduct />
             </ContainerPrimary>
 
-            <RelatedProduct categorySlug={product?.product?.category?.slug} />
+            <RelatedProduct
+                categorySlug={product?.product?.category?.slug}
+                productId={product?.product.id}
+            />
 
             <Suspense>
                 <ProductReviews
-                    productId={product?.suggestedInstance?.slug ?? ''}
-                    instanceId={product?.suggestedInstance?.id ?? ''}
+                    productInstanceSlug={product?.suggestedProductInstances?.[0].slug??''}
                 />
             </Suspense>
 

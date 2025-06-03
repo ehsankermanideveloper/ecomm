@@ -17,7 +17,8 @@ export const relatedProductApi = async ({
     productId,
     locale,
 }: RelatedProductProps): Promise<Response<RelatedProductResult>> => {
-    return fetchWithAuth(`/v1/market/related-products/by-category/${categorySlug}?productId=${productId}`,
+    return fetchWithAuth(
+        `/v1/market/related-products/by-category/${categorySlug}?productId=${productId}`,
         {
             headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },
@@ -33,7 +34,7 @@ export default function useProductRelated({
     return useQuery({
         queryKey: ['related-products', categorySlug, productId, locale],
         queryFn: () => relatedProductApi({ categorySlug, productId, locale }),
-        enabled: !!categorySlug,
+        enabled: !!(categorySlug && productId),
         retry: 1,
     })
 }

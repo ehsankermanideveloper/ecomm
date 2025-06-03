@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { SuggestedInstanceProps } from '../../type'
 
 type Props = {
-    suggestedInstance?: SuggestedInstanceProps
+    suggestedInstance?: SuggestedInstanceProps|undefined
 }
 
 export default function FeatureInfoIsProduct({ suggestedInstance }: Props) {
@@ -33,7 +33,6 @@ export default function FeatureInfoIsProduct({ suggestedInstance }: Props) {
                     {translateProduct('purchased')}
                 </p>
             </div>
-
             <ButtonAddToCart productInstanceId={id} />
         </>
     )
