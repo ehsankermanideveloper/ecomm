@@ -51,7 +51,7 @@ export default function CategoryMobile() {
                         }`}
                     >
                         <Image
-                            src={cat?.image?.link as string}
+                            src={cat?.icon?.link as string}
                             alt={cat?.name as string}
                             className="aspect-square w-10"
                             width={200}
