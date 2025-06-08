@@ -41,6 +41,7 @@ export default function FeatureColors({
         return selectedIndex !== -1
             ? value?.[selectedIndex]?.name
             : fieldSuggest?.options?.[0]?.name
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {

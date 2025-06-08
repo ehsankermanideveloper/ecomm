@@ -24,7 +24,7 @@ type ImagePropsType = ImageProps & {
     w_?: number
 }
 
-export default function ({
+export default function CustomImage({
     src,
     alt,
     width,

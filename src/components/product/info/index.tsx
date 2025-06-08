@@ -16,7 +16,7 @@ import FeatureSelect from '../features/select'
 import FeatureInfoIsProduct from './isProduct'
 import FeatureInfoIsNotProduct from './isNotProduct'
 
-export default async function InformationProduct() {
+export default function InformationProduct() {
     const t = useTranslations()
     const translateProduct = useTranslations()
 
@@ -27,7 +27,6 @@ export default async function InformationProduct() {
     const name = suggestedInstance?.store?.name
     const title = suggestedInstance?.title
 
-    
     const breadcrumbData = [
         {
             title: product?.category?.name ?? 'Category Name',

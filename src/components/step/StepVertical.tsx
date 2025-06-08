@@ -68,4 +68,5 @@ const StepVertical = forwardRef<HTMLDivElement, StepVerticalProps>(
         )
     }
 )
+StepVertical.displayName='StepVertical'
 export default StepVertical

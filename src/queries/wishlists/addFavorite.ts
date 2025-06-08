@@ -7,7 +7,7 @@ type Props = {
     productInstanceId?: string
 }
 
-export default async ({
+const addFavorite = async ({
     productInstanceId,
     productId,
     productInstanceSlug,
@@ -31,3 +31,4 @@ export default async ({
         }).then((r) => r.json()))
     )
 }
+export default addFavorite

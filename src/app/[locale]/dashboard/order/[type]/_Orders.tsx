@@ -20,9 +20,9 @@ export default function Orders() {
 
     return (
         <div className="mt-7 flex flex-col gap-6">
-            {orders?.data?.pages?.map((page) =>
+            {orders?.data?.pages?.map((page,index) =>
                 page?.pagination?.total === 0 ? (
-                    <div className="flex flex-1 items-center justify-center py-20">
+                    <div key={index} className="flex flex-1 items-center justify-center py-20">
                         <Image
                             alt="Placeholder Order"
                             src="/images/dashboard/placeholder-order.png"

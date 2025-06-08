@@ -40,9 +40,9 @@ export const Page: React.FC = () => {
                 </p>
                 <ul>
                     <li>
-                        Use a higher-level connected component. Storybook helps
+                        {`Use a higher-level connected component. Storybook helps
                         you compose such data from the "args" of child component
-                        stories
+                        stories`}
                     </li>
                     <li>
                         Assemble data in the page component from your services.

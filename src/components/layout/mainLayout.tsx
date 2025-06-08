@@ -3,6 +3,7 @@ import { Suspense, useEffect, type FC, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import Footer from '../footer'
 import dynamic from 'next/dynamic'
+import Header from '../headers/header'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -46,9 +47,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     //     }
     // }, [])
 
-    const Header = dynamic(() => import('@/components/headers/header'), {
-        ssr: false,
-    })
+   
 
     console.log('mainLayout')
     return (

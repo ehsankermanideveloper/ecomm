@@ -82,6 +82,7 @@ export default function AboutProduct() {
                                             {type === 'color' &&
                                                 options?.map((item) => (
                                                     <div
+                                                        key={item?.name}
                                                         className="h-5 w-5 rounded-full"
                                                         style={{
                                                             backgroundColor:

@@ -6,13 +6,13 @@ import { AttributesType } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
 import { useState, type FC } from 'react'
 
-interface colorProps {
+interface ColorProps {
     data: AttributesType
     className?: string
     fieldName: string
 }
 
-const color: FC<colorProps> = ({ data, className, fieldName }) => {
+const Color: FC<ColorProps> = ({ data, className, fieldName }) => {
     const t = useTranslations()
     const [filter, setFilter] = useState<string>('')
     const { addAttributeFilter, clearAttributeFilter, isSelectedAttribute } =
@@ -84,4 +84,4 @@ const color: FC<colorProps> = ({ data, className, fieldName }) => {
         </div>
     )
 }
-export default color
+export default Color

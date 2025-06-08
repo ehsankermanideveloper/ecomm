@@ -34,10 +34,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const router = useRouter()
     const token = param(ParamsEnum.token) ?? ''
 
-    if (!token) {
-        setParamsFn({ formType: FormType.getUserNameForgetPassword })
-        return null
-    }
     const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
         mutationFn: changePassword,
         onSuccess: ({ success, snackbar }) => {
@@ -88,7 +84,10 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
             })
         }
     }
-
+    if (!token) {
+        setParamsFn({ formType: FormType.getUserNameForgetPassword })
+        return null
+    }
     const password = watch('password')
 
     const passwordLengthValid = password?.length >= 8 && password?.length <= 100
