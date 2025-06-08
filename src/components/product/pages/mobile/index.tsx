@@ -14,7 +14,10 @@ import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
 import { ProductResult } from '../../type'
 import ProductReviews from '../productReviews'
-import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
+import Sellers from '../../sellers'
 
 export default function ProductPageMobile({
     product,
@@ -104,11 +107,11 @@ export default function ProductPageMobile({
                 </div>
             </ContainerPrimary>
 
-            {/* <hr className="border-t-8" />
+            <hr className="border-t-8" />
             <ContainerPrimary className="pb-10">
                 <Sellers />
             </ContainerPrimary>
-            <hr className="border-t-8" /> */}
+            <hr className="border-t-8" />
 
             {/* banner */}
             {/* <ContainerPrimary className="py-4">
@@ -155,7 +158,9 @@ export default function ProductPageMobile({
 
             <hr className="border-t-8" />
             <ProductReviews
-                productInstanceSlug={product?.suggestedProductInstances?.[0]?.slug ?? ''}
+                productInstanceSlug={
+                    product?.suggestedProductInstances?.[0]?.slug ?? ''
+                }
             />
 
             <div className="mt-auto py-16">

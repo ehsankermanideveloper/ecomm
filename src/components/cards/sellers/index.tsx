@@ -1,14 +1,13 @@
 'use client'
-import { InstancesProps } from '@/components/product/type'
+import { SuggestedInstanceProps } from '@/components/product/type'
 import ShowPrice from '@/components/showPrice'
 import useResponsive from '@/lib/useResponsive'
 import { ShieldTick, Shop } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import ButtonAddToCart from '../../buttons/addToCart'
 import SendSeller from '../../icons/sendSeller'
-import { useEffect } from 'react'
 
-export default function CardSeller(props: InstancesProps) {
+export default function CardSeller(props: SuggestedInstanceProps) {
     const t = useTranslations()
     const { formattedPrice, store, id } = props
 

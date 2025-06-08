@@ -15,14 +15,13 @@ type Props = {
 }
 
 export default function ProductPageDesktop({ product }: Props) {
-   
     return (
         <>
             <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
                 <ContainerProduct>
                     <SliderProduct />
                     <AboutProduct />
-                    <Sellers instances={product?.instances} />
+                    <Sellers />
 
                     {/* {false && <FeatureCompareProducts />} */}
                 </ContainerProduct>
@@ -36,7 +35,9 @@ export default function ProductPageDesktop({ product }: Props) {
 
             <Suspense>
                 <ProductReviews
-                    productInstanceSlug={product?.suggestedProductInstances?.[0].slug??''}
+                    productInstanceSlug={
+                        product?.suggestedProductInstances?.[0].slug ?? ''
+                    }
                 />
             </Suspense>
 

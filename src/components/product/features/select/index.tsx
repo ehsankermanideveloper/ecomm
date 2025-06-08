@@ -10,19 +10,22 @@ export default function FeatureSelect({
     value,
     field,
     fieldId,
+    index = 0,
 }: AttributesProps) {
     const url = useUrl()
     const { push } = useRouter()
 
     const searchParams = useSearchParams()
 
-    const { suggestedInstance } = useProductData()
+    const { selectedProducts } = useProductData()
 
-    const fieldSuggest = suggestedInstance?.fieldsValue?.find(
+    const fieldSuggest = selectedProducts[index][0]?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
 
-    const fieldValue = searchParams.get('attributes[0][v]') || ''
+    const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
+
+    console.log({ fieldSuggest, index })
 
     const selectedIndex = useMemo(() => {
         return value?.findIndex((item) => item.value === fieldValue)
@@ -36,8 +39,8 @@ export default function FeatureSelect({
 
     const createURL = (selectedItem: string) => {
         const params = new URLSearchParams(searchParams.toString())
-        params.set('attributes[0][f]', field?.fieldName)
-        params.set('attributes[0][v]', selectedItem)
+        params.set(`attributes[${index}][f]`, field?.fieldName)
+        params.set(`attributes[${index}][v]`, selectedItem)
         return `${url}?${params.toString()}`
     }
 
@@ -51,7 +54,7 @@ export default function FeatureSelect({
     }
 
     return (
-        value?.length > 1 && (
+        value?.length && (
             <div className="mt-6 px-4">
                 <div className="flex items-center gap-1 text-lg text-black">
                     <span className="font-bold">{field?.name}:</span>
@@ -62,10 +65,16 @@ export default function FeatureSelect({
 
                 <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
+                        const disabled = false
                         const isSelected =
                             item?.value === fieldSuggest?.options?.[0]?.value
                         return (
                             <button
+                                style={
+                                    disabled
+                                        ? { opacity: '40%' }
+                                        : { opacity: '100%' }
+                                }
                                 type="button"
                                 aria-label={item?.value}
                                 key={`product-size-${item?.value}`}

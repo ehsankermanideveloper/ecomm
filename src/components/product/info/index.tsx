@@ -94,19 +94,20 @@ export default function InformationProduct() {
                     )}
                 </div>
 
-                {attributes?.map((item, index) => {
-                    return (
-                        <Fragment key={index}>
-                            {item?.field.type === 'select' && (
-                                <FeatureSelect {...item} />
-                            )}
+                {!product?.isSimpleProduct &&
+                    attributes?.map((item, index) => {
+                        return (
+                            <Fragment key={index}>
+                                {item?.field.type === 'select' && (
+                                    <FeatureSelect {...item} index={index} />
+                                )}
 
-                            {item?.field.type === 'color' && (
-                                <FeatureColors {...item} />
-                            )}
-                        </Fragment>
-                    )
-                })}
+                                {item?.field.type === 'color' && (
+                                    <FeatureColors {...item}  index={index}/>
+                                )}
+                            </Fragment>
+                        )
+                    })}
 
                 {false && <FeatureProtection />}
 

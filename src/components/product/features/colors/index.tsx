@@ -20,34 +20,35 @@ export default function FeatureColors({
     value,
     field,
     fieldId,
+    index=0,
 }: AttributesProps) {
     const searchParams = useSearchParams()
     const url = useUrl()
     const { push } = useRouter()
 
-    const { suggestedInstance } = useProductData()
+    const { selectedProducts } = useProductData()
 
-    const fieldSuggest = suggestedInstance?.fieldsValue?.find(
+    const fieldSuggest = selectedProducts[index][0]?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
 
-    const fieldValue = searchParams.get('attributes[0][v]') || ''
+    const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
 
     const selectedIndex = useMemo(() => {
         return value?.findIndex((item) => item.value === fieldValue)
-    }, [value, fieldValue])
+    }, [value, fieldValue, index])
 
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
             ? value?.[selectedIndex]?.name
             : fieldSuggest?.options?.[0]?.name
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [selectedIndex, value])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedIndex, value, index])
 
     const createURL = (selectedItem: string) => {
         const params = new URLSearchParams(searchParams.toString())
-        params.set('attributes[0][f]', field.fieldName)
-        params.set('attributes[0][v]', selectedItem)
+        params.set(`attributes[${index}][f]`, field.fieldName)
+        params.set(`attributes[${index}][v]`, selectedItem)
         return `${url}?${params.toString()}`
     }
 
@@ -72,7 +73,7 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const disabled = false
+                    const disabled =false
 
                     const isSelected =
                         item?.value === fieldSuggest?.options?.[0]?.value
