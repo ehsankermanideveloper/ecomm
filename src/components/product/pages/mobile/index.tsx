@@ -165,7 +165,7 @@ export default function ProductPageMobile({
 
             <div className="mt-auto py-16">
                 <div
-                    className="fixed bottom-0 end-0 start-0 z-30 flex items-center justify-between bg-white p-3"
+                    className="fixed bottom-0 end-0 start-0 z-30 flex flex-col items-start justify-between bg-white p-4 gap-1"
                     style={{ boxShadow: '0px -4px 4px 0px #D0D0D036' }}
                 >
                     <Price
@@ -174,7 +174,7 @@ export default function ProductPageMobile({
                     />
 
                     <ButtonAddToCart
-                        className="h-10 w-48"
+                        className="h-10 w-48 "
                         productInstanceId={instance?.id}
                     />
                 </div>

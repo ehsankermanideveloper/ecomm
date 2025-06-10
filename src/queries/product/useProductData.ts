@@ -123,7 +123,6 @@ export default function useProductData() {
     const availableAttributes = useMemo(() => {
         if (!data?.result) return {}
 
-        console.log('data', data.result.suggestedProductInstances)
         return getAvailableAttributeValuesByLevel(
             data?.result?.suggestedProductInstances || [],
             optionField,

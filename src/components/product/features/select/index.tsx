@@ -46,7 +46,7 @@ export default function FeatureSelect({
 
     return (
         value?.length && (
-            <div className="mt-6 px-4 text-base">
+            <div className="mt-6  text-base">
                 <div className="flex items-center gap-1 text-lg text-black">
                     <span className="font-medium text-grayscale-700">
                         {field?.name}:

@@ -67,7 +67,7 @@ export default function FeatureColors({
     }
 
     return (
-        <div className="mt-6 px-4">
+        <div className="mt-6 ">
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>
 

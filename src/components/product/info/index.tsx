@@ -30,7 +30,7 @@ export default function InformationProduct() {
     const title = suggestedInstance?.title
 
     return (
-        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3">
+        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">
             <div className="overflow-hidden rounded-xl py-3">
                 <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
                     <ButtonFavorite
@@ -64,6 +64,9 @@ export default function InformationProduct() {
                     {/* <ReviewCount  /> */}
 
                     <div className="flex flex-col gap-2">
+                        <span className="text-base font-medium text-warning-600 underline">
+                            {product?.brand?.name ?? ''}
+                        </span>
                         <p className="hidden text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
@@ -71,8 +74,10 @@ export default function InformationProduct() {
                         <h1 className="w-[26.875rem] text-2xl font-bold">
                             {product?.name ?? ''}
                         </h1>
-                        <span className="text-grayscale-500">{title??''}</span>
-                        <div className="flex w-fit flex-row items-center justify-start gap-3 rounded-xl  bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                        <span className="text-grayscale-500">
+                            {title ?? ''}
+                        </span>
+                        <div className="flex w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
                             <Shop size={20} /> {suggestedInstance?.store?.name}
                         </div>
                     </div>

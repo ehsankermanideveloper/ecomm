@@ -49,7 +49,6 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
 
    
 
-    console.log('mainLayout')
     return (
         <div
             className={cn(
