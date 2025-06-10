@@ -1,8 +1,9 @@
 'use client'
 
 import useProductData from '@/queries/product/useProductData'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { AttributesProps } from '../../type'
+import { cn } from '@/lib/utils'
 
 export default function FeatureColors({
     value,
@@ -10,16 +11,28 @@ export default function FeatureColors({
     fieldId,
     index = 0,
 }: AttributesProps) {
+    const optionRef = useRef<HTMLDivElement>(null)
+
     const {
         selectedInstance,
         availableAttributes,
         optionValue,
+        optionErrors,
         setFiledValue,
     } = useProductData()
 
     const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
+    const error = optionErrors[index]
+
+    useEffect(() => {
+        if (error)
+            optionRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            })
+    }, [optionErrors])
 
     const fieldValue = optionValue?.[index] || ''
 
@@ -48,7 +61,7 @@ export default function FeatureColors({
     }
 
     return (
-        <div className="mt-6">
+        <div className="mt-6" ref={optionRef}>
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>
 
@@ -77,11 +90,14 @@ export default function FeatureColors({
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`relative rounded-2xl border bg-white p-2 transition-colors duration-200 ${
-                                isSelected(item?.value)
-                                    ? 'border-primary-600'
-                                    : 'border-grayscale-200'
-                            }`}
+                            className={cn(
+                                `relative rounded-2xl border bg-white p-2 transition-colors duration-200 ${
+                                    isSelected(item?.value)
+                                        ? 'border-primary-600'
+                                        : 'border-grayscale-200'
+                                }`,
+                                error && 'border-error-600'
+                            )}
                             onClick={() => handleClick(item?.value)}
                         >
                             <div

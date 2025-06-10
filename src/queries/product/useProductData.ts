@@ -12,7 +12,11 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '@/redux/store'
-import { clearOptions, setOption } from '@/redux/product/productOptionsSlice'
+import {
+    clearOptions,
+    setError,
+    setOption,
+} from '@/redux/product/productOptionsSlice'
 
 type Props = {
     value?: string
@@ -85,6 +89,9 @@ export default function useProductData() {
     const optionField = useSelector(
         (state: RootState) => state.productOption?.optionField
     )
+    const optionErrors = useSelector(
+        (state: RootState) => state.productOption?.error
+    )
     const optionValue = useSelector(
         (state: RootState) => state.productOption?.optionValue
     )
@@ -155,8 +162,17 @@ export default function useProductData() {
                 optionValue.filter((item) => !!item).length
         )
             return true
-        else return false
+        else {
+            [1,2,3,4,5,6].map((_, index) => {
+                if (!optionValue?.[index])
+                    dispatch(
+                        setError({ index, message: 'Must Select Option!!!' })
+                    )
+            })
+            return false
+        }
     }
+    console.log({ optionErrors })
 
     return {
         product: data?.result?.product,
@@ -175,5 +191,6 @@ export default function useProductData() {
         optionValue,
         canAddToCart,
         clearSelectedOptions,
+        optionErrors,
     }
 }

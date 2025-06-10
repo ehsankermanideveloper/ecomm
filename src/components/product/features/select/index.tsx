@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import useProductData from '@/queries/product/useProductData'
 import { AttributesProps } from '../../type'
+import { useEffect, useRef } from 'react'
 
 export default function FeatureSelect({
     value,
@@ -11,9 +12,21 @@ export default function FeatureSelect({
     fieldId,
     index = 0,
 }: AttributesProps) {
-    const { availableAttributes, setFiledValue, optionValue } = useProductData()
+    const optionRef = useRef<HTMLDivElement>(null)
+
+    const { availableAttributes, setFiledValue, optionValue, optionErrors } =
+        useProductData()
 
     const fieldValue = optionValue?.[index] || ''
+    const error = optionErrors[index]
+
+    useEffect(() => {
+        if (error)
+            optionRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            })
+    }, [optionErrors])
 
     const selectedValue = (value: string) => {
         if (value === fieldValue) return true
@@ -30,7 +43,7 @@ export default function FeatureSelect({
 
     return (
         value?.length && (
-            <div className="mt-6 text-base">
+            <div className="mt-6 text-base" ref={optionRef}>
                 <div className="flex items-center gap-1 text-lg text-black">
                     <span className="font-medium text-grayscale-700">
                         {field?.name}:
@@ -67,7 +80,8 @@ export default function FeatureSelect({
                                     !selectedValue(item?.value)
                                         ? ''
                                         : 'border-primary-500',
-                                    !available && 'line-through'
+                                    !available && 'line-through',
+                                    error && 'border-error-600'
                                 )}
                                 onClick={() => handleClick(item?.value)}
                             >
