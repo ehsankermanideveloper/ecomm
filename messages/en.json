@@ -564,5 +564,7 @@
     "Confirm-Delivery-Method": "Confirm Delivery Method",
     "Place-Your-Order": "Place Your Order",
     "description": "description",
-    "order-cancel-message": "Are you sure you want to cancel this order?"
+    "order-cancel-message": "Are you sure you want to cancel this order?",
+    "no-options-selected":"No Options Selected!",
+    "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding":"It seems you haven't selected a variant yet. Please choose an option (such as size, color, or model) before proceeding."
 }

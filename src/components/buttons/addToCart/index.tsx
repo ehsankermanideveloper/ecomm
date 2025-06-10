@@ -1,31 +1,70 @@
 'use client'
 import ModalAddToCart from '@/components/checkout/addTocartModal'
 import Modal2 from '@/components/modals/modal2'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import useProductData from '@/queries/product/useProductData'
+import { InfoCircle, ShoppingCart } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { toast } from 'react-toastify'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import { Button } from '@/components/ui/button'
-import { ShoppingCart } from 'iconsax-react'
+import useLocale from '@/hooks/useLocale'
 
-export default function ButtonAddToCart({
+export default function  ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
     const t = useTranslations()
+    const { locale } = useLocale()
     const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
     const { addToCart, cart } = useCartActions()
-    const { suggestedInstance } = useProductData()
+    const { suggestedInstance, canAddToCart } = useProductData()
 
     const amount = suggestedInstance?.amount
     const productId = productInstanceId ?? suggestedInstance?.id
 
+    const showWarningToast = () => {
+        toast.error(
+            <div className="flex flex-row items-start justify-start gap-4 text-error-700">
+                <InfoCircle size="32" />
+                <div className="flex flex-col justify-start gap-2">
+                    <p className="text-lg font-bold">
+                        {t('no-options-selected')}
+                    </p>
+                    <p>
+                        {t(
+                            'It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding'
+                        )}
+                    </p>
+                </div>
+            </div>,
+            {
+                style: { direction: locale?.direction },
+                position:
+                    locale?.direction === 'rtl' ? 'top-right' : 'top-left',
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                icon: false,
+                className:
+                    'bg-red-100 w-full lg:w-[700px] text-error-700 border border-error-700 text-red-700 px-4 py-3 rounded relative',
+            }
+        )
+    }
+
     const handleAddToCart = () => {
+        if (!canAddToCart() && !productInstanceId) {
+            showWarningToast()
+            return
+        }
+
         if (!productId) return
         addToCart.mutate({
             productInstanceId: productId,
@@ -43,16 +82,16 @@ export default function ButtonAddToCart({
     const handleAddQty = () => {
         if (qty <= suggestedInstance?.amount) setQty((oldQty) => oldQty + 1)
     }
-  const handleMinesQty = () => {
-        if (qty >1) setQty((oldQty) => oldQty - 1)
+    const handleMinesQty = () => {
+        if (qty > 1) setQty((oldQty) => oldQty - 1)
     }
 
     if (!productId && cart) return null
 
     if (amount && amount > 0)
         return (
-            <div className="flex flex-row items-center justify-between gap-7 w-full">
-                <div className="lg:mt-4 flex h-12 flex-row items-center justify-center">
+            <div className="flex w-full flex-row items-center justify-between gap-7">
+               {!productInstanceId&& <div className="flex h-12 flex-row items-center justify-center lg:mt-4">
                     <Button
                         disabled={qty <= 1}
                         onClick={handleMinesQty}
@@ -76,7 +115,7 @@ export default function ButtonAddToCart({
                     >
                         +
                     </Button>
-                </div>
+                </div>}
                 <Modal2
                     className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                     open={open}
@@ -95,7 +134,7 @@ export default function ButtonAddToCart({
                     onClick={handleAddToCart}
                     data-testid="addToCart"
                     className={cn(
-                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm lg:text-lg font-semibold text-white lg:w-full',
+                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
                         className
                     )}
                     style={{ boxShadow: '0px 8px 40px 0px #10182833' }}

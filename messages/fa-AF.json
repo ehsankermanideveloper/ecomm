@@ -561,7 +561,8 @@
     "Confirm-Shipping-Address": "تأیید آدرس ارسال",
     "Confirm-Delivery-Method": "تأیید روش تحویل",
     "Place-Your-Order": "ثبت سفارش شما",
-
     "description": "توضیحات",
-    "order-cancel-message": "آیا مطمئن هستید که می‌خواهید این سفارش را لغو کنید؟"
+    "order-cancel-message": "آیا مطمئن هستید که می‌خواهید این سفارش را لغو کنید؟",
+    "no-options-selected": "هیچ گزینه‌ای انتخاب نشده!",
+    "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "به نظر می‌رسد شما هنوز گزینه‌ای (مانند اندازه، رنگ یا مدل) انتخاب نکرده‌اید. لطفاً پیش از ادامه، یکی از گزینه‌ها را انتخاب کنید."
 }

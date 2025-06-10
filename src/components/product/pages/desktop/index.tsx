@@ -7,19 +7,16 @@ import SliderProduct from '@/components/sliders/product'
 import { Suspense } from 'react'
 import RelatedProduct from '../../relatedProduct'
 
-import ProductReviews from '../productReviews'
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import Breadcrumb from '@/components/breadcrumb'
+import useProductData from '@/queries/product/useProductData'
+import ProductReviews from '../productReviews'
 
-type Props = {
-    product?: GetProductBySlugResult
-}
-
-export default function ProductPageDesktop({ product }: Props) {
+export default function ProductPageDesktop() {
+    const { product, suggestedInstance } = useProductData()
     const breadcrumbData = [
         {
-            title: product?.product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.product?.category?.slug}`,
+            title: product?.category?.name ?? 'Category Name',
+            url: `/search/${product?.category?.slug}`,
         },
     ]
     return (
@@ -39,15 +36,13 @@ export default function ProductPageDesktop({ product }: Props) {
             </ContainerPrimary>
 
             <RelatedProduct
-                categorySlug={product?.product?.category?.slug}
-                productId={product?.product.id}
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
             />
 
             <Suspense>
                 <ProductReviews
-                    productInstanceSlug={
-                        product?.suggestedProductInstances?.[0].slug ?? ''
-                    }
+                    productInstanceSlug={suggestedInstance?.slug ?? ''}
                 />
             </Suspense>
 

@@ -1,20 +1,8 @@
 'use client'
 
-import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
-
-type Props = {
-    fieldId: string
-    optionId: string[]
-    value: string[]
-    field: {
-        name: string
-        fieldName: string
-    }
-}
 
 export default function FeatureColors({
     value,
@@ -22,17 +10,18 @@ export default function FeatureColors({
     fieldId,
     index = 0,
 }: AttributesProps) {
-    const searchParams = useSearchParams()
-    const url = useUrl()
-    const { push } = useRouter()
-
-    const { selectedInstance, availableAttributes } = useProductData()
+    const {
+        selectedInstance,
+        availableAttributes,
+        optionValue,
+        setFiledValue,
+    } = useProductData()
 
     const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
 
-    const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
+    const fieldValue = optionValue?.[index] || ''
 
     const isSelected = (value: string) => {
         if (value === fieldValue) return true
@@ -50,16 +39,8 @@ export default function FeatureColors({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedIndex, value, index])
 
-    const createURL = (selectedItem: string) => {
-        const params = new URLSearchParams(searchParams.toString())
-        params.set(`attributes[${index}][f]`, field.fieldName)
-        params.set(`attributes[${index}][v]`, selectedItem)
-        return `${url}?${params.toString()}`
-    }
-
     const handleClick = (item: string) => {
-        const newURL = createURL(item)
-        push(newURL, { scroll: false })
+        setFiledValue({ index, value: item, name: field?.fieldName })
     }
 
     if (!value || value?.length === 0 || !field?.name) {
@@ -67,7 +48,7 @@ export default function FeatureColors({
     }
 
     return (
-        <div className="mt-6 ">
+        <div className="mt-6">
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>
 

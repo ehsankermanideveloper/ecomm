@@ -7,9 +7,12 @@ import {
 } from '@/components/product/type'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootState } from '@/redux/store'
+import { clearOptions, setOption } from '@/redux/product/productOptionsSlice'
 
 type Props = {
     value?: string
@@ -75,26 +78,26 @@ function getAvailableAttributeValuesByLevel(
 }
 
 export default function useProductData() {
+    const dispatch = useDispatch()
+
     const { slug } = useParams()
 
-    const searchParams = useSearchParams()
-    const optionField: (string | null)[] = []
-    const optionValue: (string | null)[] = []
-
-    optionField[0] = searchParams.get('attributes[0][f]')
-    optionValue[0] = searchParams.get('attributes[0][v]')
-
-    optionField[1] = searchParams.get('attributes[1][f]')
-    optionValue[1] = searchParams.get('attributes[1][v]')
-
-    optionField[2] = searchParams.get('attributes[2][f]')
-    optionValue[2] = searchParams.get('attributes[2][v]')
+    const optionField = useSelector(
+        (state: RootState) => state.productOption?.optionField
+    )
+    const optionValue = useSelector(
+        (state: RootState) => state.productOption?.optionValue
+    )
 
     const { data, isLoading, isError } = useQuery({
         queryKey: [slug],
         refetchOnMount: false,
         queryFn: async () => await getProductBySlug(slug as string),
     })
+
+    const clearSelectedOptions = () => {
+        dispatch(clearOptions())
+    }
 
     const selectedInstances = useMemo(() => {
         if (!data?.result?.suggestedProductInstances) return []
@@ -133,6 +136,28 @@ export default function useProductData() {
     const selectedInstance = selectedInstances[0]
     const sellers = selectedInstances.slice(1)
 
+    const setFiledValue = ({
+        index,
+        name,
+        value,
+    }: {
+        index: number
+        value: string
+        name: string
+    }) => {
+        dispatch(setOption({ index, name, value }))
+    }
+
+    const canAddToCart = (): boolean => {
+        if (
+            data?.result?.product.isSimpleProduct ||
+            data?.result?.attributes.length ===
+                optionValue.filter((item) => !!item).length
+        )
+            return true
+        else return false
+    }
+
     return {
         product: data?.result?.product,
         instances: data?.result?.instances,
@@ -145,5 +170,10 @@ export default function useProductData() {
         selectedInstances,
         availableAttributes,
         selectedInstance,
+        setFiledValue,
+        optionField,
+        optionValue,
+        canAddToCart,
+        clearSelectedOptions,
     }
 }

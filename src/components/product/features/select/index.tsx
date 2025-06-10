@@ -1,12 +1,9 @@
 'use client'
 
-import useUrl from '@/hooks/useUrl'
-import useProductData from '@/queries/product/useProductData'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useMemo } from 'react'
-import { AttributesProps } from '../../type'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import useProductData from '@/queries/product/useProductData'
+import { AttributesProps } from '../../type'
 
 export default function FeatureSelect({
     value,
@@ -14,21 +11,9 @@ export default function FeatureSelect({
     fieldId,
     index = 0,
 }: AttributesProps) {
-    const url = useUrl()
-    const { push } = useRouter()
+    const { availableAttributes, setFiledValue, optionValue } = useProductData()
 
-    const searchParams = useSearchParams()
-
-    const { availableAttributes } = useProductData()
-
-    const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
-
-    const createURL = (selectedItem: string) => {
-        const params = new URLSearchParams(searchParams.toString())
-        params.set(`attributes[${index}][f]`, field?.fieldName)
-        params.set(`attributes[${index}][v]`, selectedItem)
-        return `${url}?${params.toString()}`
-    }
+    const fieldValue = optionValue?.[index] || ''
 
     const selectedValue = (value: string) => {
         if (value === fieldValue) return true
@@ -36,8 +21,7 @@ export default function FeatureSelect({
     }
 
     const handleClick = (item: string) => {
-        const newURL = createURL(item)
-        push(newURL, { scroll: false })
+        setFiledValue({ index, value: item, name: field?.fieldName })
     }
 
     if (!value || value.length === 0 || !field?.name) {
@@ -46,7 +30,7 @@ export default function FeatureSelect({
 
     return (
         value?.length && (
-            <div className="mt-6  text-base">
+            <div className="mt-6 text-base">
                 <div className="flex items-center gap-1 text-lg text-black">
                     <span className="font-medium text-grayscale-700">
                         {field?.name}:

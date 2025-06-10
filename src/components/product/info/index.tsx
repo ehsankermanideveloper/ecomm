@@ -64,21 +64,26 @@ export default function InformationProduct() {
                     {/* <ReviewCount  /> */}
 
                     <div className="flex flex-col gap-2">
-                        <span className="text-base font-medium text-warning-600 underline">
+                        <span className="h-8 text-base font-medium text-warning-600 underline">
                             {product?.brand?.name ?? ''}
                         </span>
-                        <p className="hidden text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                        <p className="hidden h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
-                        <h1 className="w-[26.875rem] text-2xl font-bold">
+                        <h1 className="h-8 w-[26.875rem] text-2xl font-bold">
                             {product?.name ?? ''}
                         </h1>
-                        <span className="text-grayscale-500">
+                        <span className="h-8 text-grayscale-500">
                             {title ?? ''}
                         </span>
-                        <div className="flex w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
-                            <Shop size={20} /> {suggestedInstance?.store?.name}
+                        <div className="flex h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                            {suggestedInstance?.store?.name && (
+                                <>
+                                    <Shop size={20} />{' '}
+                                    {suggestedInstance?.store?.name}
+                                </>
+                            )}
                         </div>
                     </div>
 
@@ -90,9 +95,9 @@ export default function InformationProduct() {
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
-                <div className="border-b border-l-grayscale-300 py-4">
-                    {!product?.isSimpleProduct &&
-                        attributes?.map((item, index) => {
+                {!product?.isSimpleProduct && (
+                    <div className="border-b border-l-grayscale-300 py-4">
+                        {attributes?.map((item, index) => {
                             return (
                                 <Fragment key={index}>
                                     {item?.field.type === 'select' && (
@@ -111,11 +116,9 @@ export default function InformationProduct() {
                                 </Fragment>
                             )
                         })}
-                </div>
-                <ButtonAddToCart
-                    className="mt-4"
-                    productInstanceId={productInstanceId}
-                />
+                    </div>
+                )}
+                <ButtonAddToCart className="mt-4" />
                 {false && <FeatureProtection />}
 
                 {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">

@@ -562,7 +562,8 @@
     "Confirm-Shipping-Address": "د لېږدونې پته تایید کړئ",
     "Confirm-Delivery-Method": "د سپارلو طریقه تایید کړئ",
     "Place-Your-Order": "خپل فرمایش ثبت کړئ",
-
     "description": "نفصیل",
-    "order-cancel-message": "ایا تاسې ډاډه یاست چې غواړئ دا فرمایش لغوه کړئ؟"
+    "order-cancel-message": "ایا تاسې ډاډه یاست چې غواړئ دا فرمایش لغوه کړئ؟",
+    "no-options-selected": "هیڅ اختیار نه دی ټاکل شوی!",
+    "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "ښکاري چې تاسو لا هم کوم ډول (لکه اندازه، رنګ، یا ماډل) نه دی ټاکلی. مهرباني وکړئ مخکې له پرمخ تللو یو اختیار وټاکئ."
 }
