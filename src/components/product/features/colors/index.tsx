@@ -52,7 +52,10 @@ export default function FeatureColors({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedIndex, value, index])
 
-    const handleClick = (item: string) => {
+    const handleDeSelect = () => {
+        setFiledValue({ index, value: '', name: field?.fieldName })
+    }
+    const handleSelect = (item: string) => {
         setFiledValue({ index, value: item, name: field?.fieldName })
     }
 
@@ -77,7 +80,7 @@ export default function FeatureColors({
                     )
 
                     if (isSelected(item?.value) && !available) {
-                        handleClick('')
+                        handleDeSelect()
                     }
                     return (
                         <button
@@ -98,7 +101,10 @@ export default function FeatureColors({
                                 }`,
                                 error && 'border-error-600'
                             )}
-                            onClick={() => handleClick(item?.value)}
+                            onClick={() => {
+                                if (isSelected(item?.value)) handleDeSelect()
+                                else handleSelect(item?.value)
+                            }}
                         >
                             <div
                                 className="shadow-xl/20 aspect-square w-12 overflow-hidden rounded-full"

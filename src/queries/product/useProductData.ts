@@ -43,7 +43,7 @@ function getAvailableAttributeValuesByLevel(
     const availableAttributes: Record<number, string[]> = {}
     let filteredInstances = [...instances]
 
-    for (let level = 0; level < 3; level++) {
+    for (let level = 0; level < 20; level++) {
         const fieldName = optionField[level]
 
         const valuesSet = new Set<string>()
@@ -172,7 +172,7 @@ export default function useProductData() {
             return false
         }
     }
-    console.log({ optionErrors })
+  
 
     return {
         product: data?.result?.product,

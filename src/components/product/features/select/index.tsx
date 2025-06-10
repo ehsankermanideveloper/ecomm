@@ -33,7 +33,10 @@ export default function FeatureSelect({
         return false
     }
 
-    const handleClick = (item: string) => {
+    const handleDeSelect = () => {
+        setFiledValue({ index, value: '', name: field?.fieldName })
+    }
+    const handleSelect = (item: string) => {
         setFiledValue({ index, value: item, name: field?.fieldName })
     }
 
@@ -60,7 +63,7 @@ export default function FeatureSelect({
                         )
 
                         if (selectedValue(item?.value) && !available) {
-                            handleClick('')
+                            handleDeSelect()
                         }
 
                         return (
@@ -83,7 +86,11 @@ export default function FeatureSelect({
                                     !available && 'line-through',
                                     error && 'border-error-600'
                                 )}
-                                onClick={() => handleClick(item?.value)}
+                                onClick={() => {
+                                    if (selectedValue(item?.value))
+                                        handleDeSelect()
+                                    else handleSelect(item?.value)
+                                }}
                             >
                                 {item?.name}
                             </Button>

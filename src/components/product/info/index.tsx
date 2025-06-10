@@ -64,20 +64,20 @@ export default function InformationProduct() {
                     {/* <ReviewCount  /> */}
 
                     <div className="flex flex-col gap-2">
-                        <span className="h-8 text-base font-medium text-warning-600 underline">
+                        <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
                             {product?.brand?.name ?? ''}
                         </span>
-                        <p className="hidden h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                        <p className="hidden min-h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
-                        <h1 className="h-8 w-[26.875rem] text-2xl font-bold">
+                        <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
                             {product?.name ?? ''}
                         </h1>
-                        <span className="h-8 text-grayscale-500">
+                        <span className="min-h-8 text-grayscale-500">
                             {title ?? ''}
                         </span>
-                        <div className="flex h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                        <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
                             {suggestedInstance?.store?.name && (
                                 <>
                                     <Shop size={20} />{' '}
