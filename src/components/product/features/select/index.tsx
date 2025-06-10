@@ -5,6 +5,8 @@ import useProductData from '@/queries/product/useProductData'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { AttributesProps } from '../../type'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 export default function FeatureSelect({
     value,
@@ -17,31 +19,20 @@ export default function FeatureSelect({
 
     const searchParams = useSearchParams()
 
-    const { selectedProducts } = useProductData()
-
-    const fieldSuggest = selectedProducts[index][0]?.fieldsValue?.find(
-        (v) => v.fieldId === fieldId
-    )
+    const { availableAttributes } = useProductData()
 
     const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
-
-    console.log({ fieldSuggest, index })
-
-    const selectedIndex = useMemo(() => {
-        return value?.findIndex((item) => item.value === fieldValue)
-    }, [value, fieldValue])
-
-    const selectedValue = useMemo(() => {
-        return selectedIndex !== -1
-            ? value?.[selectedIndex].name
-            : fieldSuggest?.options?.[0]?.name
-    }, [selectedIndex, value])
 
     const createURL = (selectedItem: string) => {
         const params = new URLSearchParams(searchParams.toString())
         params.set(`attributes[${index}][f]`, field?.fieldName)
         params.set(`attributes[${index}][v]`, selectedItem)
         return `${url}?${params.toString()}`
+    }
+
+    const selectedValue = (value: string) => {
+        if (value === fieldValue) return true
+        return false
     }
 
     const handleClick = (item: string) => {
@@ -55,34 +46,49 @@ export default function FeatureSelect({
 
     return (
         value?.length && (
-            <div className="mt-6 px-4">
+            <div className="mt-6 px-4 text-base">
                 <div className="flex items-center gap-1 text-lg text-black">
-                    <span className="font-bold">{field?.name}:</span>
-                    <span className="inline-block min-w-10 font-normal">
-                        {selectedValue}
+                    <span className="font-medium text-grayscale-700">
+                        {field?.name}:
+                    </span>
+                    <span className="inline-block min-w-10 font-bold text-grayscale-950">
+                        {fieldValue}
                     </span>
                 </div>
 
                 <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
-                        const disabled = false
-                        const isSelected =
-                            item?.value === fieldSuggest?.options?.[0]?.value
+                        const available = availableAttributes[index]?.includes(
+                            item.value
+                        )
+
+                        if (selectedValue(item?.value) && !available) {
+                            handleClick('')
+                        }
+
                         return (
-                            <button
+                            <Button
                                 style={
-                                    disabled
-                                        ? { opacity: '40%' }
-                                        : { opacity: '100%' }
+                                    available
+                                        ? { opacity: '100%' }
+                                        : { opacity: '40%' }
                                 }
+                                disabled={!available}
                                 type="button"
                                 aria-label={item?.value}
+                                variant={'outline'}
                                 key={`product-size-${item?.value}`}
-                                className={`rounded-lg border bg-white px-10 py-2 ${!isSelected ? 'border-white' : 'border-primary-500'}`}
+                                className={cn(
+                                    `relative w-min rounded-lg border text-lg font-medium`,
+                                    !selectedValue(item?.value)
+                                        ? ''
+                                        : 'border-primary-500',
+                                    !available && 'line-through'
+                                )}
                                 onClick={() => handleClick(item?.value)}
                             >
                                 {item?.name}
-                            </button>
+                            </Button>
                         )
                     })}
                 </div>

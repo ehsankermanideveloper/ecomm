@@ -9,23 +9,33 @@ import RelatedProduct from '../../relatedProduct'
 
 import ProductReviews from '../productReviews'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import Breadcrumb from '@/components/breadcrumb'
 
 type Props = {
     product?: GetProductBySlugResult
 }
 
 export default function ProductPageDesktop({ product }: Props) {
+    const breadcrumbData = [
+        {
+            title: product?.product?.category?.name ?? 'Category Name',
+            url: `/search/${product?.product?.category?.slug}`,
+        },
+    ]
     return (
         <>
-            <ContainerPrimary className="mt-10 flex flex-col items-start gap-5 lg:flex-row">
-                <ContainerProduct>
-                    <SliderProduct />
-                    <AboutProduct />
-                    <Sellers />
+            <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
+                <Breadcrumb data={breadcrumbData} />
+                <div className="flex flex-col items-start gap-5 lg:flex-row">
+                    <ContainerProduct>
+                        <SliderProduct />
+                        <AboutProduct />
+                        <Sellers />
 
-                    {/* {false && <FeatureCompareProducts />} */}
-                </ContainerProduct>
-                <InformationProduct />
+                        {/* {false && <FeatureCompareProducts />} */}
+                    </ContainerProduct>
+                    <InformationProduct />
+                </div>
             </ContainerPrimary>
 
             <RelatedProduct

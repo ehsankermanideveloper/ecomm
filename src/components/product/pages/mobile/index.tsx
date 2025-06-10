@@ -73,11 +73,11 @@ export default function ProductPageMobile({
                     return (
                         <Fragment key={index}>
                             {item?.field.type === 'select' && (
-                                <FeatureSelect {...item} />
+                                <FeatureSelect {...item} index={index} />
                             )}
 
                             {item?.field.type === 'color' && (
-                                <FeatureColors {...item} />
+                                <FeatureColors {...item} index={index} />
                             )}
                         </Fragment>
                     )

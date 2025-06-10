@@ -17,12 +17,13 @@ export default function ButtonAddToCart({
     const t = useTranslations()
     const [open, setOpen] = useState<boolean>(false)
     const { addToCart, cart } = useCartActions()
-    const { suggestedInstance } = useProductData()
+    const {attributes, suggestedInstance } = useProductData()
 
     const amount = suggestedInstance?.amount
     const productId = productInstanceId ?? suggestedInstance?.id
 
     const handleAddToCart = () => {
+        
         if (!productId) return
         addToCart.mutate({
             productInstanceId: productId,

@@ -20,19 +20,24 @@ export default function FeatureColors({
     value,
     field,
     fieldId,
-    index=0,
+    index = 0,
 }: AttributesProps) {
     const searchParams = useSearchParams()
     const url = useUrl()
     const { push } = useRouter()
 
-    const { selectedProducts } = useProductData()
+    const { selectedInstance, availableAttributes } = useProductData()
 
-    const fieldSuggest = selectedProducts[index][0]?.fieldsValue?.find(
+    const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
 
     const fieldValue = searchParams.get(`attributes[${index}][v]`) || ''
+
+    const isSelected = (value: string) => {
+        if (value === fieldValue) return true
+        return false
+    }
 
     const selectedIndex = useMemo(() => {
         return value?.findIndex((item) => item.value === fieldValue)
@@ -73,23 +78,26 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const disabled =false
+                    const available = availableAttributes[index]?.includes(
+                        item.value
+                    )
 
-                    const isSelected =
-                        item?.value === fieldSuggest?.options?.[0]?.value
+                    if (isSelected(item?.value) && !available) {
+                        handleClick('')
+                    }
                     return (
                         <button
-                            disabled={disabled}
+                            disabled={!available}
                             style={
-                                disabled
-                                    ? { opacity: '40%' }
-                                    : { opacity: '100%' }
+                                available
+                                    ? { opacity: '100%' }
+                                    : { opacity: '40%' }
                             }
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-2xl border bg-white p-2 transition-colors duration-200 ${
-                                isSelected
+                            className={`relative rounded-2xl border bg-white p-2 transition-colors duration-200 ${
+                                isSelected(item?.value)
                                     ? 'border-primary-600'
                                     : 'border-grayscale-200'
                             }`}
@@ -101,6 +109,12 @@ export default function FeatureColors({
                                     backgroundColor: item.value,
                                 }}
                             />
+                            {!available && (
+                                <>
+                                    <div className="absolute left-0 top-[50%] h-[1px] w-full rotate-45 bg-grayscale-800" />
+                                    <div className="absolute left-0 top-[50%] h-[1px] w-full -rotate-45 bg-grayscale-800" />
+                                </>
+                            )}
                         </button>
                     )
                 })}
