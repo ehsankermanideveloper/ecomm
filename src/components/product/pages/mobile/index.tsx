@@ -170,7 +170,7 @@ export default function ProductPageMobile() {
                 >
                     <Price
                         formattedPrice={suggestedInstance?.formattedPrice}
-                        className="max-w-32 flex-wrap"
+                        className="w-full flex-wrap"
                     />
 
                     <ButtonAddToCart className="h-10 w-48" />

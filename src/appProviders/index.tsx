@@ -24,6 +24,7 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
+import ReactToastifyProvider from './ReactToastifyProvider'
 
 type HeaderType = {
     title: string
@@ -71,7 +72,7 @@ export default function AppProviders({ children }: Props) {
                         <GetInitialData />
 
                         {children}
-                        <ToastContainer position="top-center" />
+                        <ReactToastifyProvider />
                         <ReactQueryDevtools initialIsOpen={false} />
                     </QueryClientProvider>
                 </dashboardCTX.Provider>

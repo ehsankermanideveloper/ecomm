@@ -2,6 +2,7 @@
 import ModalAddToCart from '@/components/checkout/addTocartModal'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import useLocale from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import useProductData from '@/queries/product/useProductData'
@@ -11,9 +12,8 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import useLocale from '@/hooks/useLocale'
 
-export default function  ButtonAddToCart({
+export default function ButtonAddToCart({
     className,
     productInstanceId,
 }: ButtonAddToCart) {
@@ -29,7 +29,10 @@ export default function  ButtonAddToCart({
 
     const showWarningToast = () => {
         toast.error(
-            <div className="flex flex-row items-start justify-start gap-4 text-error-700">
+            <div
+                dir={locale?.direction}
+                className="flex w-full flex-col items-start justify-start gap-4 p-4 text-error-700 lg:flex-row"
+            >
                 <InfoCircle size="32" />
                 <div className="flex flex-col justify-start gap-2">
                     <p className="text-lg font-bold">
@@ -43,18 +46,10 @@ export default function  ButtonAddToCart({
                 </div>
             </div>,
             {
-                style: { direction: locale?.direction },
-                position:
-                    locale?.direction === 'rtl' ? 'top-right' : 'top-left',
-                autoClose: 5000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progress: undefined,
                 icon: false,
                 className:
-                    'bg-red-100 w-full lg:w-[700px] text-error-700 border border-error-700 text-red-700 px-4 py-3 rounded relative',
+                    'bg-error-50 w-[90vw] lg:w-[700px] text-error-700 border border-error-700 text-red-700 rounded relative p-0',
+                style: { background: '#fff1f3' },
             }
         )
     }
@@ -91,31 +86,33 @@ export default function  ButtonAddToCart({
     if (amount && amount > 0)
         return (
             <div className="flex w-full flex-row items-center justify-between gap-7">
-               {!productInstanceId&& <div className="flex h-12 flex-row items-center justify-center lg:mt-4">
-                    <Button
-                        disabled={qty <= 1}
-                        onClick={handleMinesQty}
-                        variant={'outline'}
-                        className="text text-xl rounded-te-none rounded-be-none"
-                    >
-                        -
-                    </Button>
-                    <Button
-                        disabled
-                        variant={'outline'}
-                        className="w-10 rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm"
-                    >
-                        {qty}
-                    </Button>
-                    <Button
-                        disabled={qty >= suggestedInstance?.amount}
-                        onClick={handleAddQty}
-                        variant={'outline'}
-                        className="text-xl rounded-ts-none rounded-bs-none"
-                    >
-                        +
-                    </Button>
-                </div>}
+                {!productInstanceId && (
+                    <div className="flex h-12 flex-row items-center justify-center lg:mt-4">
+                        <Button
+                            disabled={qty <= 1}
+                            onClick={handleMinesQty}
+                            variant={'outline'}
+                            className="text text-xl rounded-te-none rounded-be-none"
+                        >
+                            -
+                        </Button>
+                        <Button
+                            disabled
+                            variant={'outline'}
+                            className="w-10 rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm"
+                        >
+                            {qty}
+                        </Button>
+                        <Button
+                            disabled={qty >= suggestedInstance?.amount}
+                            onClick={handleAddQty}
+                            variant={'outline'}
+                            className="text-xl rounded-ts-none rounded-bs-none"
+                        >
+                            +
+                        </Button>
+                    </div>
+                )}
                 <Modal2
                     className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                     open={open}

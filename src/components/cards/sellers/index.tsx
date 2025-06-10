@@ -52,10 +52,12 @@ export default function CardSeller(props: SuggestedInstanceProps) {
                         <div className="ms-auto w-48 text-lg font-bold">
                             <ShowPrice price={formattedPrice} />
                         </div>
-                        <ButtonAddToCart
-                            className="h-10 w-48"
-                            productInstanceId={id}
-                        />
+                        <div className="w-56">
+                            <ButtonAddToCart
+                                className="h-10 w-48"
+                                productInstanceId={id}
+                            />
+                        </div>
                     </>
                 )}
             </div>
@@ -78,7 +80,7 @@ export default function CardSeller(props: SuggestedInstanceProps) {
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>{t('seller-deliver')}</span>
                 </div> */}
-                <ShowPrice price={formattedPrice} />
+                {/* <ShowPrice price={formattedPrice} /> */}
                 <div className="flex w-48 items-end justify-center gap-1 text-xs text-grayscale-950">
                     <SendSeller />
                     <span>{t('seller-send')}</span>
@@ -87,13 +89,15 @@ export default function CardSeller(props: SuggestedInstanceProps) {
 
             {!isDesktop && (
                 <div className="flex items-end justify-between border-t pt-5">
-                    <div className="w-48 text-lg font-bold">
+                    <div className="w-full text-lg font-bold">
                         <ShowPrice price={formattedPrice} />
                     </div>
-                    <ButtonAddToCart
-                        className="h-10 w-48"
-                        productInstanceId={id}
-                    />
+                    <div className="w-48">
+                        <ButtonAddToCart
+                            className="h-10 w-48"
+                            productInstanceId={id}
+                        />
+                    </div>
                 </div>
             )}
         </div>
