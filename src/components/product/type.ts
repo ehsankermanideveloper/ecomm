@@ -40,6 +40,7 @@ export type Product = {
     nameSearch: string
     keywords: string
     modelName: string
+    isSimpleProduct: boolean
     description: {
         html: string
     }
@@ -120,6 +121,7 @@ export type SuggestedInstanceProps = {
 }
 
 export type AttributesProps = {
+    index?:number
     fieldId: string
     optionId: string[]
     value: {

@@ -34,6 +34,7 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                         <Accordion type="single" collapsible>
                             {data?.faqs?.map((item: any, index: number) => (
                                 <AccordionItem
+                                    key={index}
                                     value={`title-${index}`}
                                     className="mb-4 rounded-2xl bg-white px-5"
                                 >
@@ -46,6 +47,7 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                             {item?.faqs?.map(
                                                 (faq: any, i: number) => (
                                                     <AccordionItem
+                                                        key={i}
                                                         value={`faq-${i}`}
                                                         className="mb-4 rounded-2xl bg-white px-5"
                                                     >

@@ -10,6 +10,7 @@ import loadingReducer from './loading/loadingSlice'
 import orderReducer from './order/orderSlice'
 import themeSlice from './themeSlice'
 import modalSlice from './modal/modalSlice'
+import productOption from './product/productOptionsSlice'
 
 const rootReducer = combineReducers({
     theme: themeSlice,
@@ -18,12 +19,13 @@ const rootReducer = combineReducers({
     loading: loadingReducer,
     order: orderReducer,
     modal: modalSlice,
+    productOption,
 })
 
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['modal', 'loading'],
+    blacklist: ['modal', 'loading','productOption'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)

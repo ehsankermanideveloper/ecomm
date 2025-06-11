@@ -3,7 +3,7 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { ShieldTick } from 'iconsax-react'
+import { ShieldTick, Shop } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
 import Breadcrumb from '../../breadcrumb'
 import FeatureProtection from '../features/protection'
@@ -15,8 +15,10 @@ import FeatureColors from '../features/colors'
 import FeatureSelect from '../features/select'
 import FeatureInfoIsProduct from './isProduct'
 import FeatureInfoIsNotProduct from './isNotProduct'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import ReviewCount from '../reviewCount'
 
-export default async function InformationProduct() {
+export default function InformationProduct() {
     const t = useTranslations()
     const translateProduct = useTranslations()
 
@@ -27,22 +29,10 @@ export default async function InformationProduct() {
     const name = suggestedInstance?.store?.name
     const title = suggestedInstance?.title
 
-    
-    const breadcrumbData = [
-        {
-            title: product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.category?.slug}`,
-        },
-    ]
-
     return (
-        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3">
-            <div className="rounded-xl bg-bg-3 px-4 py-2">
-                <Breadcrumb data={breadcrumbData} />
-            </div>
-
-            <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
-                <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
+        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">
+            <div className="overflow-hidden rounded-xl py-3">
+                <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
                     <ButtonFavorite
                         style={1}
                         place="page"
@@ -71,19 +61,30 @@ export default async function InformationProduct() {
 
                     <ModalShareLinkSocial />
 
-                    {/* <Suspense>
-                        <ReviewCount />
-                    </Suspense> */}
+                    {/* <ReviewCount  /> */}
 
                     <div className="flex flex-col gap-2">
-                        <p className="hidden text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                        <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
+                            {product?.brand?.name ?? ''}
+                        </span>
+                        <p className="hidden min-h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
                             {name ?? ''}
                         </p>
 
-                        <h1 className="w-[26.875rem] text-2xl font-bold">
-                            {product?.name}
+                        <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
+                            {product?.name ?? ''}
                         </h1>
-                        <span className="text-grayscale-500">{title}</span>
+                        <span className="min-h-8 text-grayscale-500">
+                            {title ?? ''}
+                        </span>
+                        <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                            {suggestedInstance?.store?.name && (
+                                <>
+                                    <Shop size={20} />{' '}
+                                    {suggestedInstance?.store?.name}
+                                </>
+                            )}
+                        </div>
                     </div>
 
                     {true ? (
@@ -94,21 +95,30 @@ export default async function InformationProduct() {
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
+                {!product?.isSimpleProduct && (
+                    <div className="border-b border-l-grayscale-300 py-4">
+                        {attributes?.map((item, index) => {
+                            return (
+                                <Fragment key={index}>
+                                    {item?.field.type === 'select' && (
+                                        <FeatureSelect
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
 
-                {attributes?.map((item, index) => {
-                    return (
-                        <Fragment key={index}>
-                            {item?.field.type === 'select' && (
-                                <FeatureSelect {...item} />
-                            )}
-
-                            {item?.field.type === 'color' && (
-                                <FeatureColors {...item} />
-                            )}
-                        </Fragment>
-                    )
-                })}
-
+                                    {item?.field.type === 'color' && (
+                                        <FeatureColors
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+                                </Fragment>
+                            )
+                        })}
+                    </div>
+                )}
+                <ButtonAddToCart className="mt-4" />
                 {false && <FeatureProtection />}
 
                 {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">

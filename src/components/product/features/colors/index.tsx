@@ -1,66 +1,79 @@
 'use client'
 
-import useUrl from '@/hooks/useUrl'
 import useProductData from '@/queries/product/useProductData'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { AttributesProps } from '../../type'
-
-type Props = {
-    fieldId: string
-    optionId: string[]
-    value: string[]
-    field: {
-        name: string
-        fieldName: string
-    }
-}
+import { cn } from '@/lib/utils'
 
 export default function FeatureColors({
     value,
     field,
     fieldId,
+    index = 0,
 }: AttributesProps) {
-    const searchParams = useSearchParams()
-    const url = useUrl()
-    const { push } = useRouter()
+    const optionRef = useRef<HTMLDivElement>(null)
 
-    const { suggestedInstance } = useProductData()
+    const {
+        defaultInstance,
+        selectedInstance,
+        availableAttributes,
+        optionValue,
+        optionErrors,
+        setFiledValue,
+    } = useProductData()
 
-    const fieldSuggest = suggestedInstance?.fieldsValue?.find(
+    const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
     )
+    const error = optionErrors[index]
 
-    const fieldValue = searchParams.get('attributes[0][v]') || ''
+    useEffect(() => {
+        if (error)
+            optionRef.current?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            })
+    }, [optionErrors])
+
+    const fieldValue = optionValue?.[index] || ''
+
+    const isSelected = (value: string) => {
+        if (value === fieldValue) return true
+        return false
+    }
 
     const selectedIndex = useMemo(() => {
         return value?.findIndex((item) => item.value === fieldValue)
-    }, [value, fieldValue])
+    }, [value, fieldValue, index])
 
     const selectedValue = useMemo(() => {
         return selectedIndex !== -1
             ? value?.[selectedIndex]?.name
             : fieldSuggest?.options?.[0]?.name
-    }, [selectedIndex, value])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedIndex, value, index])
 
-    const createURL = (selectedItem: string) => {
-        const params = new URLSearchParams(searchParams.toString())
-        params.set('attributes[0][f]', field.fieldName)
-        params.set('attributes[0][v]', selectedItem)
-        return `${url}?${params.toString()}`
+    const handleDeSelect = () => {
+        setFiledValue({ index, value: '', name: fieldId })
+    }
+    const handleSelect = (item: string) => {
+        setFiledValue({ index, value: item, name: fieldId })
     }
 
-    const handleClick = (item: string) => {
-        const newURL = createURL(item)
-        push(newURL, { scroll: false })
-    }
+    useEffect(() => {
+        const defaultValue = defaultInstance?.fieldsValue?.filter(
+            (item) => item?.fieldId === fieldId
+        )?.[0]?.options?.[0]?.value
+
+        if (defaultValue) handleSelect(defaultValue)
+    }, [defaultInstance])
 
     if (!value || value?.length === 0 || !field?.name) {
         return null
     }
 
     return (
-        <div className="mt-6 px-4">
+        <div className="mt-6" ref={optionRef}>
             <div className="flex items-center gap-1 text-lg text-black">
                 <span className="font-bold">{field?.name}:</span>
 
@@ -71,27 +84,36 @@ export default function FeatureColors({
 
             <div className="mt-5 flex flex-wrap gap-3">
                 {value?.map((item) => {
-                    const disabled = false
+                    const available = availableAttributes[index]?.includes(
+                        item.value
+                    )
 
-                    const isSelected =
-                        item?.value === fieldSuggest?.options?.[0]?.value
+                    if (isSelected(item?.value) && !available) {
+                        handleDeSelect()
+                    }
                     return (
                         <button
-                            disabled={disabled}
+                            disabled={!available}
                             style={
-                                disabled
-                                    ? { opacity: '40%' }
-                                    : { opacity: '100%' }
+                                available
+                                    ? { opacity: '100%' }
+                                    : { opacity: '40%' }
                             }
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
-                            className={`rounded-2xl border bg-white p-2 transition-colors duration-200 ${
-                                isSelected
-                                    ? 'border-primary-600'
-                                    : 'border-grayscale-200'
-                            }`}
-                            onClick={() => handleClick(item?.value)}
+                            className={cn(
+                                `relative rounded-2xl border bg-white p-2 transition-colors duration-200 ${
+                                    isSelected(item?.value)
+                                        ? 'border-primary-600'
+                                        : 'border-grayscale-200'
+                                }`,
+                                error && 'border-error-600'
+                            )}
+                            onClick={() => {
+                                if (isSelected(item?.value)) handleDeSelect()
+                                else handleSelect(item?.value)
+                            }}
                         >
                             <div
                                 className="shadow-xl/20 aspect-square w-12 overflow-hidden rounded-full"
@@ -99,6 +121,12 @@ export default function FeatureColors({
                                     backgroundColor: item.value,
                                 }}
                             />
+                            {!available && (
+                                <>
+                                    <div className="absolute left-0 top-[50%] h-[1px] w-full rotate-45 bg-grayscale-800" />
+                                    <div className="absolute left-0 top-[50%] h-[1px] w-full -rotate-45 bg-grayscale-800" />
+                                </>
+                            )}
                         </button>
                     )
                 })}

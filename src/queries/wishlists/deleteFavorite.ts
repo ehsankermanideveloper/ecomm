@@ -1,6 +1,6 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-export default async (productInstanceId: string) => {
+const deleteFavorite = async (productInstanceId: string) => {
     return await fetchWithAuth(
         `/v1/wishlists/items/by-instance/${productInstanceId}`,
         {
@@ -11,3 +11,5 @@ export default async (productInstanceId: string) => {
         }
     ).then((r) => r.json())
 }
+
+export default deleteFavorite

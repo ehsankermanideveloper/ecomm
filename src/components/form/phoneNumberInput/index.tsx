@@ -87,10 +87,9 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             } else setErrorState(errorMessage)
         }
 
-        useEffect(()=>{        
-            if(number&&country)
-            handleChange(number)
-         },[country,number])
+        useEffect(() => {
+            if (number && country) handleChange(number)
+        }, [country, number])
 
         return (
             <div
@@ -109,7 +108,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     <Select
                         value={country?.id}
                         onValueChange={(e) => {
-
                             const selected = countries?.result?.filter(
                                 (cu) => cu.id === e
                             )?.[0]
@@ -124,6 +122,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             <SelectGroup className="">
                                 {countries?.result?.map((item) => (
                                     <SelectItem
+                                        key={item?.id}
                                         className="text-grayscale-700"
                                         value={item?.id}
                                     >{`${item?.countryCode} ${item?.phonePrefix}`}</SelectItem>
