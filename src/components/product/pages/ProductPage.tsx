@@ -1,13 +1,13 @@
 'use client'
 import useResponsive from '@/lib/useResponsive'
-import React, { useEffect } from 'react'
-import ProductPageDesktop from './desktop'
-import ProductPageMobile from './mobile'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import ProductPageSkeleton from './desktop/ProductPageSkeleton'
 import { useParams } from 'next/navigation'
+import { useEffect } from 'react'
+import ProductPageDesktop from './desktop'
+import ProductPageSkeleton from './desktop/ProductPageSkeleton'
+import ProductPageMobile from './mobile'
 
 export default function ProductPage({
     product,

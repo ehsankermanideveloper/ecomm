@@ -14,6 +14,7 @@ export default function FeatureColors({
     const optionRef = useRef<HTMLDivElement>(null)
 
     const {
+        defaultInstance,
         selectedInstance,
         availableAttributes,
         optionValue,
@@ -53,11 +54,19 @@ export default function FeatureColors({
     }, [selectedIndex, value, index])
 
     const handleDeSelect = () => {
-        setFiledValue({ index, value: '', name: field?.fieldName })
+        setFiledValue({ index, value: '', name: fieldId })
     }
     const handleSelect = (item: string) => {
-        setFiledValue({ index, value: item, name: field?.fieldName })
+        setFiledValue({ index, value: item, name: fieldId })
     }
+
+    useEffect(() => {
+        const defaultValue = defaultInstance?.fieldsValue?.filter(
+            (item) => item?.fieldId === fieldId
+        )?.[0]?.options?.[0]?.value
+
+        if (defaultValue) handleSelect(defaultValue)
+    }, [defaultInstance])
 
     if (!value || value?.length === 0 || !field?.name) {
         return null

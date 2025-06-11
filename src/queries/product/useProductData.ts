@@ -44,18 +44,15 @@ function getAvailableAttributeValuesByLevel(
     let filteredInstances = [...instances]
 
     for (let level = 0; level < 20; level++) {
-        const fieldName = optionField[level]
+        const fieldId = optionField[level]
 
         const valuesSet = new Set<string>()
 
         filteredInstances.forEach((instance) => {
             instance.fieldsValue.forEach((fv) => {
-                if (!fieldName) {
+                if (!fieldId) {
                     valuesSet.add(fv.options[0].value)
-                } else if (
-                    fv.field.fieldName === fieldName &&
-                    fv.options?.[0]?.value
-                ) {
+                } else if (fv.fieldId === fieldId && fv.options?.[0]?.value) {
                     valuesSet.add(fv.options[0].value)
                 }
             })
@@ -69,7 +66,7 @@ function getAvailableAttributeValuesByLevel(
             filteredInstances = filteredInstances.filter((instance) =>
                 instance.fieldsValue.some(
                     (fv) =>
-                        fv.field.fieldName === fieldName &&
+                        fv.fieldId === fieldId &&
                         fv.options?.[0]?.value === selectedValue
                 )
             )
@@ -116,7 +113,7 @@ export default function useProductData() {
                 result = result.filter((instance) =>
                     instance.fieldsValue.some(
                         (fv) =>
-                            fv.field.fieldName === optionField[i] &&
+                            fv.fieldId === optionField[i] &&
                             fv.options?.[0]?.value === optionValue[i]
                     )
                 )
@@ -163,7 +160,7 @@ export default function useProductData() {
         )
             return true
         else {
-            [1,2,3,4,5,6].map((_, index) => {
+            ;[1, 2, 3, 4, 5, 6].map((_, index) => {
                 if (!optionValue?.[index])
                     dispatch(
                         setError({ index, message: 'Must Select Option!!!' })
@@ -172,11 +169,10 @@ export default function useProductData() {
             return false
         }
     }
-  
 
     return {
+        defaultInstance:data?.result?.suggestedProductInstances?.[0],
         product: data?.result?.product,
-        instances: data?.result?.instances,
         attributes: data?.result?.attributes,
         suggestedInstance: selectedInstance,
         selectedProducts: sellers,
