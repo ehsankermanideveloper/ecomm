@@ -71,7 +71,7 @@ const nextConfig = {
             },
             {
                 protocol: 'http',
-                hostname: 'http://yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io/',
+                hostname: 'yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io/',
                 port: '',
                 pathname: '/**',
             },
