@@ -66,8 +66,8 @@ const nextConfig = {
 
             {
                 protocol: 'http',
-                hostname: '192.168.2.178',
-                port: '8080',
+                hostname: 'ao08kc08k8k0ss4o08ckgoog.65.108.240.159.sslip.io/',
+                port: '',
                 pathname: '/**',
             },
         ],
