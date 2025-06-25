@@ -65,7 +65,7 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
-                hostname: 'https://api.4sough.com/',
+                hostname: 'api.4sough.com/',
                 port: '',
                 pathname: '/**',
             },
