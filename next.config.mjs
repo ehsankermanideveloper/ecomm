@@ -64,17 +64,12 @@ const nextConfig = {
                 port: '',
             },
             {
-                protocol: 'http',
-                hostname: 'ao08kc08k8k0ss4o08ckgoog.65.108.240.159.sslip.io/',
+                protocol: 'https',
+                hostname: 'https://api.4sough.com/',
                 port: '',
                 pathname: '/**',
             },
-            {
-                protocol: 'http',
-                hostname: 'yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io',
-                port: '',
-                pathname: '/**',
-            },
+        
             
         ],
     },
