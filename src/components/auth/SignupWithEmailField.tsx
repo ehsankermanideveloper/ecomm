@@ -158,7 +158,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                    locale="fa"
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
                         setValue(

@@ -57,48 +57,41 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     type: 'manual',
                     message: snackbar?.message,
                 })
-                return
-            }
-            if (result?.available === true) {
+            } else if (result?.available === true) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
                     message: t('user-exist'),
                 })
-                return
-            }
-
-            if (result?.needCaptcha === true) {
+            } else if (result?.needCaptcha) {
                 setParamsFn({
                     ...result,
                     lastName: getValues('lastName'),
                     firstName: getValues('firstName'),
                     birthDate: format(
-                        parse(getValues('birthDate'), 'y/m/d', new Date()),
+                        parse(getValues('birthDate'), 'yyyy-mm-dd', new Date()),
                         'yyyy-mm-dd'
                     ),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
                 })
-                return
             } else {
                 sendCode({
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 })
-
-                return
             }
         },
     })
 
     useEffect(() => {
-        if (sendCodeResult?.success === true)
+        if (sendCodeResult?.success === true) {
+
             setParamsFn({
                 type: TypeOfAction.SIGNUP,
                 lastName: getValues('lastName'),
                 firstName: getValues('firstName'),
                 birthDate: format(
-                    parse(getValues('birthDate'), 'y/m/d', new Date()),
+                    parse(getValues('birthDate'), 'yyyy-mm-dd', new Date()),
                     'yyyy-mm-dd'
                 ),
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
@@ -106,6 +99,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 codeTime: sendCodeResult?.result?.ts,
                 ttl: sendCodeResult?.result?.ttl,
             })
+        }
     }, [sendCodeResult])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
@@ -171,7 +165,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                    locale="fa"
+                 
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
                         setValue(

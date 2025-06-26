@@ -63,11 +63,22 @@ const nextConfig = {
                 hostname: 'maps.googleapis.com',
                 port: '',
             },
-
+            {
+                protocol: 'https',
+                hostname: 'api.4sough.com',
+                port: '',
+                pathname: '/**',
+            },
             {
                 protocol: 'http',
-                hostname: '192.168.2.178',
-                port: '8080',
+                hostname: 'ao08kc08k8k0ss4o08ckgoog.65.108.240.159.sslip.io/',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'http',
+                hostname: 'yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io',
+                port: '',
                 pathname: '/**',
             },
         ],
