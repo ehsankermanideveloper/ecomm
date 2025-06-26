@@ -20,7 +20,7 @@ const Congratulations: FC<CongratulationsProps> = ({ onClose }) => {
         <div className="flex flex-col items-center justify-center gap-6">
             <TickCircle className="h-20 w-20 text-success-600" />
             <div className="flex flex-col justify-start gap-1">
-                <TitlePage title="Congratulations" />
+                <TitlePage title={t('Congratulations')} />
                 <Description
                     className="w-full"
                     description={t(
