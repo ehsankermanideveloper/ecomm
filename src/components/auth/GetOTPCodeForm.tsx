@@ -84,6 +84,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     hideModal()
                     setLoading(false)
                 })
+                 hideModal()
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.PHONE &&
