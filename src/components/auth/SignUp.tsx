@@ -16,6 +16,7 @@ import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
+import { useParams as useParamsNext } from 'next/navigation'
 
 interface SignUpProps {
     className?: string
@@ -40,8 +41,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
+   
 
     const { setParamsFn } = useParams()
+    const {locale}=useParamsNext()
 
     const {
         data: sendCodeResult,
@@ -201,16 +204,30 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
-                    // defaultDate={{
-                    //     year: Number(moment(new Date()).format('jYYYY')) - 20,
-                    //     month: Number(moment(new Date()).format('jMM')),
-                    //     day: Number(moment(new Date()).format('jDD')),
-                    // }}
-                    // maximumDate={{
-                    //     year: Number(moment(new Date()).format('jYYYY')) - 13,
-                    //     month: Number(moment(new Date()).format('jMM')),
-                    //     day: Number(moment(new Date()).format('jDD')),
-                    // }}
+                    defaultDate={
+                        locale === 'en'
+                            ? {
+                                  year: new Date().getFullYear() - 20,
+                                  month: new Date().getMonth() + 1, 
+                                  day: new Date().getDate(),
+                              }
+                            : {
+                                  year: Number(moment().format('jYYYY')) - 20,
+                                  month: Number(moment().format('jMM')),
+                                  day: Number(moment().format('jDD')),
+                              }
+                    }
+                    maximumDate={locale === 'en'
+                            ? {
+                                  year: new Date().getFullYear() - 13,
+                                  month: new Date().getMonth() + 1, 
+                                  day: new Date().getDate(),
+                              }
+                            : {
+                                  year: Number(moment().format('jYYYY')) - 13,
+                                  month: Number(moment().format('jMM')),
+                                  day: Number(moment().format('jDD')),
+                              }}
                     {...register('birthDate', {
                         required: {
                             message: t('ThisFieldIsRequired'),

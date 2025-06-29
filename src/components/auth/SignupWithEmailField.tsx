@@ -22,6 +22,7 @@ import { AuthModal, FormType } from './AuthModal'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
 import Description from './components/Description'
+import { useParams as useParamsNext } from 'next/navigation'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -40,6 +41,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token)
+    const { locale } = useParamsNext()
 
     const {
         watch,
@@ -193,16 +195,32 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
-                    // defaultDate={{
-                    //     year: Number(moment(new Date()).format('jYYYY')) - 20,
-                    //     month: Number(moment(new Date()).format('jMM')),
-                    //     day: Number(moment(new Date()).format('jDD')),
-                    // }}
-                    // maximumDate={{
-                    //     year: Number(moment(new Date()).format('jYYYY')) - 13,
-                    //     month: Number(moment(new Date()).format('jMM')),
-                    //     day: Number(moment(new Date()).format('jDD')),
-                    // }}
+                    defaultDate={
+                        locale === 'en'
+                            ? {
+                                  year: new Date().getFullYear() - 20,
+                                  month: new Date().getMonth() + 1,
+                                  day: new Date().getDate(),
+                              }
+                            : {
+                                  year: Number(moment().format('jYYYY')) - 20,
+                                  month: Number(moment().format('jMM')),
+                                  day: Number(moment().format('jDD')),
+                              }
+                    }
+                    maximumDate={
+                        locale === 'en'
+                            ? {
+                                  year: new Date().getFullYear() - 13,
+                                  month: new Date().getMonth() + 1,
+                                  day: new Date().getDate(),
+                              }
+                            : {
+                                  year: Number(moment().format('jYYYY')) - 13,
+                                  month: Number(moment().format('jMM')),
+                                  day: Number(moment().format('jDD')),
+                              }
+                    }
                     {...register('birthDate', {
                         required: {
                             message: t('ThisFieldIsRequired'),
