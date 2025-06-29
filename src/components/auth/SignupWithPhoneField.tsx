@@ -168,16 +168,16 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     calendarTodayClassName="calendarToday"
                     calendarSelectedDayClassName="calendarSelectedDay"
                     inputClassName="w-full "
-                    defaultDate={{
-                        year: Number(moment(new Date()).format('jYYYY')) - 20,
-                        month: Number(moment(new Date()).format('jMM')),
-                        day: Number(moment(new Date()).format('jDD')),
-                    }}
-                    maximumDate={{
-                        year: Number(moment(new Date()).format('jYYYY')) - 13,
-                        month: Number(moment(new Date()).format('jMM')),
-                        day: Number(moment(new Date()).format('jDD')),
-                    }}
+                    // defaultDate={{
+                    //     year: Number(moment(new Date()).format('jYYYY')) - 20,
+                    //     month: Number(moment(new Date()).format('jMM')),
+                    //     day: Number(moment(new Date()).format('jDD')),
+                    // }}
+                    // maximumDate={{
+                    //     year: Number(moment(new Date()).format('jYYYY')) - 13,
+                    //     month: Number(moment(new Date()).format('jMM')),
+                    //     day: Number(moment(new Date()).format('jDD')),
+                    // }}
                     {...register('birthDate', {
                         required: {
                             message: t('ThisFieldIsRequired'),
