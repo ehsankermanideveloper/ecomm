@@ -16,7 +16,7 @@ import {
 } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
@@ -26,6 +26,7 @@ import OrderSummary from './OrderSummary'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import { cn } from '@/lib/utils'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
+import { dashboardCTX } from '@/appProviders'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -51,6 +52,12 @@ export default function Cart() {
     const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+
+    const { setHeader } = useContext(dashboardCTX) || {}
+
+    useEffect(() => {
+        if (setHeader) setHeader({ title: '', backUrl: '' })
+    }, [setHeader])
 
     const handleScrollToStep = (index: number) => {
         const ref = stepRefs.current[index]
@@ -227,9 +234,8 @@ export default function Cart() {
                 <HeaderMobileMinimal />
             ) : (
                 <HeaderMobile
-
                     component={
-                        <span className="w-full text-center text-base font-semibold text-grayscale-950 ">
+                        <span className="w-full text-center text-base font-semibold text-grayscale-950">
                             {HeaderContent[currentStep]}
                         </span>
                     }

@@ -356,7 +356,7 @@ export default function BankPaymentConfirmation({
                                             onChange={field.onChange}
                                             type="number"
                                             onFocus={disableOnWheel}
-                                            disabled
+                                         
                                         />
                                         <FormMessage />
                                     </div>
