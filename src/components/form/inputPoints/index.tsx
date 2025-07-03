@@ -33,6 +33,11 @@ export function InputPoints({ label, onChange }: InputPoints) {
                     onChange={(e) => {
                         setValue(e.currentTarget.value)
                     }}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                            handleAdd()
+                        }
+                    }}
                 />
 
                 <button

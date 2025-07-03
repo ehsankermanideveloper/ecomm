@@ -74,7 +74,7 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        if (!!open) router.push(pathname)
+        if (!!open) router.push(pathname, { scroll: false })
     }
 
     if (isDesktop) {

@@ -5,18 +5,16 @@ import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { ShieldTick, Shop } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
-import Breadcrumb from '../../breadcrumb'
 import FeatureProtection from '../features/protection'
 
+import ButtonAddToCart from '@/components/buttons/addToCart'
 import useProductData from '@/queries/product/useProductData'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import FeatureColors from '../features/colors'
 import FeatureSelect from '../features/select'
-import FeatureInfoIsProduct from './isProduct'
 import FeatureInfoIsNotProduct from './isNotProduct'
-import ButtonAddToCart from '@/components/buttons/addToCart'
-import ReviewCount from '../reviewCount'
+import FeatureInfoIsProduct from './isProduct'
 
 export default function InformationProduct() {
     const t = useTranslations()
@@ -35,8 +33,8 @@ export default function InformationProduct() {
                 <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
                     {/* <ReviewCount  /> */}
 
-                    <div className='flex flex-row justify-start'>
-                        <div className="flex flex-col gap-2 w-full">
+                    <div className="flex flex-row justify-start">
+                        <div className="flex w-full flex-col gap-2">
                             <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
                                 {product?.brand?.name ?? ''}
                             </span>
@@ -59,7 +57,7 @@ export default function InformationProduct() {
                                 )}
                             </div>
                         </div>
-                        <div className='flex flex-col justify-start gap-4 px-4'>
+                        <div className="flex flex-col justify-start gap-4 px-4">
                             <ButtonFavorite
                                 style={1}
                                 place="page"

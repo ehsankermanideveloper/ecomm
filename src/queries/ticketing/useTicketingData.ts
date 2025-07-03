@@ -169,6 +169,7 @@ const createTicketAPI = async (
 export const useTicketingData = (q?: string) => {
     const { data: tickets, refetch } = useQuery({
         queryKey: ['tickets', q],
+        refetchOnMount: false,
         refetchInterval: 10000,
         queryFn: async (): Promise<Response<TicketList[]>> => {
             const response = await fetchWithAuth(
@@ -203,7 +204,9 @@ export const useMessages = (ticketId: string) => {
         queryKey: ['messages', ticketId],
         refetchInterval: 5000,
         queryFn: async (): Promise<Response<Message[]>> => {
-            const response = await fetchWithAuth(`/v1/ticket/${ticketId}/messages`)
+            const response = await fetchWithAuth(
+                `/v1/ticket/${ticketId}/messages`
+            )
             return await response.json()
         },
     })
