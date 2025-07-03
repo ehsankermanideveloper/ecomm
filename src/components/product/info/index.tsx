@@ -33,60 +33,63 @@ export default function InformationProduct() {
         <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">
             <div className="overflow-hidden rounded-xl py-3">
                 <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
-                    <ButtonFavorite
-                        style={1}
-                        place="page"
-                        className="end-4"
-                        productId={product?.id}
-                        productInstanceSlug={productInstanceSlug}
-                        productInstanceId={productInstanceId}
-                    />
-
-                    <CreateTicket
-                        refSubject={productInstanceSlug}
-                        trigger={
-                            <button
-                                className="absolute end-4 top-32 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
-                                title="Report This item"
-                                style={{
-                                    boxShadow: '0px 4px 24px 0px #0000001A',
-                                }}
-                            >
-                                <HelpCircle />
-                            </button>
-                        }
-                        refId={productInstanceId}
-                        refType={TicketTypeEnum.PRODUCT}
-                    />
-
-                    <ModalShareLinkSocial />
-
                     {/* <ReviewCount  /> */}
 
-                    <div className="flex flex-col gap-2">
-                        <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
-                            {product?.brand?.name ?? ''}
-                        </span>
-                        <p className="hidden min-h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
-                            {name ?? ''}
-                        </p>
+                    <div className='flex flex-row justify-start'>
+                        <div className="flex flex-col gap-2 w-full">
+                            <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
+                                {product?.brand?.name ?? ''}
+                            </span>
+                            <p className="hidden min-h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                                {name ?? ''}
+                            </p>
 
-                        <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
-                            {product?.name ?? ''}
-                        </h1>
-                        <span className="min-h-8 text-grayscale-500">
-                            {title ?? ''}
-                        </span>
-                        <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
-                            {suggestedInstance?.store?.name && (
-                                <>
-                                    <Shop size={20} />{' '}
-                                    {suggestedInstance?.store?.name}
-                                </>
-                            )}
+                            <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
+                                {product?.name ?? ''}
+                            </h1>
+                            <span className="min-h-8 text-grayscale-500">
+                                {title ?? ''}
+                            </span>
+                            <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                                {suggestedInstance?.store?.name && (
+                                    <>
+                                        <Shop size={20} />{' '}
+                                        {suggestedInstance?.store?.name}
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                        <div className='flex flex-col justify-start gap-4 px-4'>
+                            <ButtonFavorite
+                                style={1}
+                                place="page"
+                                className="end-4"
+                                productId={product?.id}
+                                productInstanceSlug={productInstanceSlug}
+                                productInstanceId={productInstanceId}
+                            />
+
+                            <CreateTicket
+                                refSubject={productInstanceSlug}
+                                trigger={
+                                    <button
+                                        className="flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
+                                        title="Report This item"
+                                        style={{
+                                            boxShadow:
+                                                '0px 4px 24px 0px #0000001A',
+                                        }}
+                                    >
+                                        <HelpCircle />
+                                    </button>
+                                }
+                                refId={productInstanceId}
+                                refType={TicketTypeEnum.PRODUCT}
+                            />
+
+                            <ModalShareLinkSocial />
                         </div>
                     </div>
-
                     {true ? (
                         <FeatureInfoIsProduct
                             suggestedInstance={suggestedInstance ?? undefined}

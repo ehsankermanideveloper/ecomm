@@ -22,6 +22,7 @@ export default function ProductPageDesktop() {
     return (
         <>
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
+               
                 <Breadcrumb data={breadcrumbData} />
                 <div className="flex flex-col items-start gap-5 lg:flex-row">
                     <ContainerProduct>

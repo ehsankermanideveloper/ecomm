@@ -107,7 +107,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
                 trigger={
                     <button
                         className={cn(
-                            'absolute end-4 top-16 z-10 flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12',
+                            ' flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12',
                             className
                         )}
                         title="Share This Product"

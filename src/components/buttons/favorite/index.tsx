@@ -87,7 +87,7 @@ export default function ButtonFavorite({
                         aria-label="favorite"
                         title="Add this product to your wish list"
                         className={cn(
-                            'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
+                            ' flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
                             className
                         )}
                         onClick={handleFavoriteClick}
