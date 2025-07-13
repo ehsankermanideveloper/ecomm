@@ -122,22 +122,20 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     )
 
     const EditAddressModal = () => (
-        <GoogleProvider>
-            <div className="h-full overflow-y-auto">
-                <UpdateModalHeader />
-                <AddNewAddressModal
-                    address={address}
-                    onClose={async () => {
-                        setActionType(undefined)
-                    }}
-                    className="px-4"
-                />
-            </div>
-        </GoogleProvider>
+        <div className="h-full overflow-y-auto">
+            <UpdateModalHeader />
+            <AddNewAddressModal
+                address={address}
+                onClose={async () => {
+                    setActionType(undefined)
+                }}
+                className="px-4"
+            />
+        </div>
     )
 
     return (
-        <>
+        <GoogleProvider>
             <Modal2
                 trigger=""
                 modalName=""
@@ -246,7 +244,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     </div>
                 </section>
             </div>
-        </>
+        </GoogleProvider>
     )
 }
 export default ShowAddress

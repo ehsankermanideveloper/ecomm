@@ -157,16 +157,14 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     const EditAddressModal = () => (
         <div className="h-full overflow-y-auto">
             <UpdateModalHeader />
-            <GoogleProvider>
-                <AddNewAddressModal
-                    address={selectedAddress}
-                    onClose={async () => {
-                        setActionType(undefined)
-                        await refetchCart()
-                    }}
-                    className="px-4"
-                />
-            </GoogleProvider>
+            <AddNewAddressModal
+                address={selectedAddress}
+                onClose={async () => {
+                    setActionType(undefined)
+                    await refetchCart()
+                }}
+                className="px-4"
+            />
         </div>
     )
 
