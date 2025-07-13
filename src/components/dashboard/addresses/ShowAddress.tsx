@@ -20,6 +20,7 @@ import CustomModal from '@/components/modals/CustomModal'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '@/components/checkout/address/components/AddNewAddressModal'
 import OptionButton from '@/components/optionButton'
+import GoogleProvider from '@/appProviders/GoogleProvider'
 
 interface ShowAddressProps {
     address: AddressType
@@ -121,16 +122,18 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     )
 
     const EditAddressModal = () => (
-        <div className="h-full overflow-y-auto">
-            <UpdateModalHeader />
-            <AddNewAddressModal
-                address={address}
-                onClose={async () => {
-                    setActionType(undefined)
-                }}
-                className="px-4"
-            />
-        </div>
+        <GoogleProvider>
+            <div className="h-full overflow-y-auto">
+                <UpdateModalHeader />
+                <AddNewAddressModal
+                    address={address}
+                    onClose={async () => {
+                        setActionType(undefined)
+                    }}
+                    className="px-4"
+                />
+            </div>
+        </GoogleProvider>
     )
 
     return (

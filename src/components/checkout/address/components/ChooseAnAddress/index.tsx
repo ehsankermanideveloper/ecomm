@@ -22,6 +22,7 @@ import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
 import AddNewAddressBtn from '../AddNewAddressBtn'
+import GoogleProvider from '@/appProviders/GoogleProvider'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -156,14 +157,16 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
     const EditAddressModal = () => (
         <div className="h-full overflow-y-auto">
             <UpdateModalHeader />
-            <AddNewAddressModal
-                address={selectedAddress}
-                onClose={async () => {
-                    setActionType(undefined)
-                    await refetchCart()
-                }}
-                className="px-4"
-            />
+            <GoogleProvider>
+                <AddNewAddressModal
+                    address={selectedAddress}
+                    onClose={async () => {
+                        setActionType(undefined)
+                        await refetchCart()
+                    }}
+                    className="px-4"
+                />
+            </GoogleProvider>
         </div>
     )
 
