@@ -114,26 +114,24 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 </button>
             </li>
             <HeaderInfo />
-            <li>
-                <MenuSectionLayout>
-                    <MenuTitleLayout>{company.title}</MenuTitleLayout>
-                    {company.items?.map(
-                        (item: { name: string; link: string }) => (
-                            <li key={item.name}>
-                                <MenuItemLayout>
-                                    <Link
-                                        // @ts-expect-error
-                                        href={item.link}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </MenuItemLayout>
-                            </li>
-                        )
-                    )}
-                </MenuSectionLayout>
-            </li>
-            <li>
+
+            <MenuSectionLayout>
+                <MenuTitleLayout>{company.title}</MenuTitleLayout>
+                {company.items?.map((item: { name: string; link: string }) => (
+                    <li key={item.name}>
+                        <MenuItemLayout>
+                            <Link
+                                // @ts-expect-error
+                                href={item.link}
+                            >
+                                {item.name}
+                            </Link>
+                        </MenuItemLayout>
+                    </li>
+                ))}
+            </MenuSectionLayout>
+
+            {userData?.status && (
                 <MenuSectionLayout>
                     <MenuTitleLayout>{account.title}</MenuTitleLayout>
                     {account.items?.map(
@@ -151,18 +149,18 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         )
                     )}
                 </MenuSectionLayout>
-            </li>
-            <li>
-                <MenuSectionLayout>
-                    <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
-                    <div className="me-5 flex flex-row items-center justify-between">
-                        <span className="text-xl font-medium text-grayscale-800">
-                            {t('language')}
-                        </span>{' '}
-                        <SelectLanguage variant="secondary" />
-                    </div>
-                </MenuSectionLayout>
-            </li>
+            )}
+
+            <MenuSectionLayout>
+                <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
+                <div className="me-5 flex flex-row items-center justify-between">
+                    <span className="text-xl font-medium text-grayscale-800">
+                        {t('language')}
+                    </span>{' '}
+                    <SelectLanguage variant="secondary" />
+                </div>
+            </MenuSectionLayout>
+
             {userData && (
                 <li onClick={handleLogout}>
                     <MenuItemLayout>{t('logout')}</MenuItemLayout>
