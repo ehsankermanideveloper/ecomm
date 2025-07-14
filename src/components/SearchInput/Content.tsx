@@ -78,6 +78,10 @@ const Content: FC<ContentProps> = ({
     // }
 
     useEffect(() => {
+        if (searchKey !== q) setSearchKey(q)
+    }, [q])
+
+    useEffect(() => {
         const searchTimeout = setTimeout(() => {
             setSearchInputText(searchKey)
             // if (setOpenSuggestions) setOpenSuggestions(true)

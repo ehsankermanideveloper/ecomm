@@ -86,12 +86,14 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
         >
             <div className="flex flex-col justify-start">
                 <TitlePage
-                    title="Add an Email Address"
+                    title={t('Add-an-Email-Address')}
                     className="flex w-full flex-row items-start justify-start"
                 />
                 <Description
                     className="w-full"
-                    description="To enhance your account security, add an email address as well."
+                    description={t(
+                        'To-enhance-your-account-security-add-an-email-address-as-well'
+                    )}
                 />
             </div>
             <InputWithActionButton
@@ -101,12 +103,16 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                         message: t('ThisFieldIsRequired'),
                     },
                 })}
-                label="Email Address"
+                label={t('email')}
                 placeholder="test@mail.com"
                 error={errors?.email?.message}
             />
 
-            <Description description="Add an email address will enhance your account security and you can also received security notification via email. You can also use your email address to sign in to your account via OTP." />
+            <Description
+                description={t(
+                    'Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP'
+                )}
+            />
             <Button
                 disabled={sendingCode}
                 loading={sendingCode}
@@ -114,10 +120,10 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                 variant={'default'}
                 className="w-full"
             >
-                Add Email Address
+                {t('add-email-address')}
             </Button>
             <div className="flex w-full flex-row items-center justify-center gap-1">
-                <Description description="Don’t have an email address?" />
+                <Description description={t('Do-not-have-email-address')} />
                 <span
                     onClick={() => {
                         clearParams()
@@ -125,7 +131,7 @@ const AddEmailAddress: FC<AddEmailAddressProps> = ({ className, onClose }) => {
                     }}
                     className="cursor-pointer font-semibold text-primary-600 underline"
                 >
-                    Skip
+                    {t('skip')}
                 </span>
             </div>
         </form>

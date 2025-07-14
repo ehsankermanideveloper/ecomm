@@ -1,4 +1,9 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import {
+    keepPreviousData,
+    useInfiniteQuery,
+    useMutation,
+    useQuery,
+} from '@tanstack/react-query'
 import { FormattedPrice, Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { toast } from 'react-toastify'
@@ -110,6 +115,7 @@ export type Message = {
 export enum TicketTypeEnum {
     PRODUCT = 'PRODUCT',
     ORDER = 'ORDER',
+    BULK_ORDER = 'BULK_ORDER',
     OTHER = 'OTHER',
 }
 export type CreateTicketRequestType = {
@@ -200,18 +206,51 @@ export type CreateMessageRequestType = {
 }
 
 export const useMessages = (ticketId: string) => {
-    const { data, refetch } = useQuery({
+    // const { data, refetch } = useQuery({
+    //     queryKey: ['messages', ticketId],
+    //     refetchInterval: 5000,
+    //     queryFn: async (): Promise<Response<Message[]>> => {
+    //         const response = await fetchWithAuth(
+    //             `/v1/ticket/${ticketId}/messages?offset=0&size=20`
+    //         )
+    //         return await response.json()
+    //     },
+    // })
+
+    const size = 10
+    const messages = useInfiniteQuery({
         queryKey: ['messages', ticketId],
-        refetchInterval: 5000,
-        queryFn: async (): Promise<Response<Message[]>> => {
+
+        queryFn: async ({ pageParam }): Promise<Response<Message[]>> => {
             const response = await fetchWithAuth(
-                `/v1/ticket/${ticketId}/messages`
+                `/v1/ticket/${ticketId}/messages?size=${size}&offset=${pageParam}`
             )
             return await response.json()
         },
-    })
+        refetchOnWindowFocus: false,
+        staleTime: 1000 * 60 * 10,
+        placeholderData: keepPreviousData,
+        refetchOnMount: false,
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => {
+            const { currentPage, total } = lastPage?.pagination || {
+                currentPage: 0,
+                total: 10,
+            }
 
-    const messages = data?.result ?? []
+            if (currentPage + 1 < total / size) {
+                return currentPage + 1
+            } else {
+                return undefined
+            }
+        },
+        getPreviousPageParam: (firstPage) => {
+            const { currentPage } = firstPage.pagination || {}
+            return currentPage && currentPage > 0
+                ? (currentPage - 1) * size
+                : undefined
+        },
+    })
 
     const createMessage = useMutation({
         mutationFn: async (data: CreateMessageRequestType) =>
@@ -219,7 +258,7 @@ export const useMessages = (ticketId: string) => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
-            }).then(() => refetch()),
+            }).then(() => messages?.refetch()),
     })
     return { createMessage, messages }
 }

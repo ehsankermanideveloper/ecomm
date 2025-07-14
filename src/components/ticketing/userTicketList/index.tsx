@@ -74,11 +74,11 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                                 >
                                     <ShowTicket className="h-full px-4" />
                                     <div
-                                        className="sticky flex w-full flex-row border-t border-grayscale-300 px-4 py-2"
+                                        className="sticky bottom-0 w-full flex flex-col border-t border-grayscale-300 px-4 py-2"
                                         style={{ direction: 'ltr' }}
                                     >
                                         <Input className="flex w-full flex-row items-center justify-between gap-2" />
-                                        <Modal2
+                                        {/* <Modal2
                                             className="h-fit w-full max-w-[500px]"
                                             component={UploadFileComponent}
                                             modalName="send Photo"
@@ -90,7 +90,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
                                                     />
                                                 </button>
                                             }
-                                        />
+                                        /> */}
                                     </div>
                                 </ResizablePanel>
                             )}
