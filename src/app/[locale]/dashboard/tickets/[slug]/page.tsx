@@ -13,7 +13,7 @@ export default function Tickets() {
     const t = useTranslations()
 
     return (
-        <LayoutMobile title={t('tickets')}>
+        <LayoutMobile title={t('tickets')} className='h-[100vh]'>
             <div className="relative mt-2 flex flex-row items-center justify-between gap-2 px-4 py-2">
                 <ShowTitlePageMobile className="h-12 w-full rounded-2xl bg-grayscale-100 px-2 text-xl font-semibold leading-7 text-gray-950">
                     <UserInfo />
@@ -21,10 +21,10 @@ export default function Tickets() {
                 <div />
             </div>
 
-            <ShowTicket className="flex-1" />
+            <ShowTicket className='max-h-[500px]' />
 
             <div
-                className="sticky flex w-full flex-col items-start gap-2 bg-white p-6"
+                className="sticky bottom-0 w-full flex flex-row items-start gap-2 bg-white p-6"
                 style={{ direction: 'ltr' }}
             >
                 <Input className="flex w-full flex-row items-start justify-between gap-2" />
@@ -34,7 +34,7 @@ export default function Tickets() {
                     modalName={t('photo-send')}
                     trigger={
                         <button>
-                            <AttachSquare size="48" color="#FF8A65" />
+                            <AttachSquare size="40" color="#FF8A65" />
                         </button>
                     }
                 />

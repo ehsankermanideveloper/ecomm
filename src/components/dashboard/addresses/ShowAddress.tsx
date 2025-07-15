@@ -20,6 +20,7 @@ import CustomModal from '@/components/modals/CustomModal'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '@/components/checkout/address/components/AddNewAddressModal'
 import OptionButton from '@/components/optionButton'
+import GoogleProvider from '@/appProviders/GoogleProvider'
 
 interface ShowAddressProps {
     address: AddressType
@@ -134,7 +135,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     )
 
     return (
-        <>
+        <GoogleProvider>
             <Modal2
                 trigger=""
                 modalName=""
@@ -243,7 +244,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     </div>
                 </section>
             </div>
-        </>
+        </GoogleProvider>
     )
 }
 export default ShowAddress

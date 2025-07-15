@@ -74,7 +74,9 @@ import dynamic from 'next/dynamic'
 //     }
 // }
 
-export default async function Page() {
-    const ProductListPage=dynamic(()=>import('@/components/productList/ProductListPage'))
+export default function Page() {
+    const ProductListPage = dynamic(
+        () => import('@/components/productList/ProductListPage')
+    )
     return <ProductListPage />
 }

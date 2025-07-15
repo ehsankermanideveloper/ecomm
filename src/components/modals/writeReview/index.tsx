@@ -109,15 +109,7 @@ export default function ModalWriteReview({ onClose = () => {} }: Props) {
 
                         <div className="mt-5 flex flex-col gap-4">
                             <InputWithActionButton
-                                {...register('title', {
-                                    required: {
-                                        message: t(
-                                            'Please write a title for your review'
-                                        ),
-                                        value: true,
-                                    },
-                                })}
-                                required
+                                {...register('title')}
                                 label={t('comment-title')}
                                 error={errors?.title?.message}
                                 name="title"
