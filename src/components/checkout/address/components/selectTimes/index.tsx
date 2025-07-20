@@ -5,26 +5,21 @@ import { cn } from '@/lib/utils'
 import {
     GetDeliveryDate,
     getDeliveryDateAPI,
-    PartialDataType,
     useCartActions,
 } from '@/queries/cart/useCart'
-import { Response } from '@/queries/types'
 import { CartData } from '@/redux/cart/cartSlice'
-import {
-    keepPreviousData,
-    UseMutateAsyncFunction,
-    useQuery,
-} from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FC, useEffect, useState } from 'react'
+import { FC, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import { useParams } from 'next/navigation'
+import LocaleDateFormatter from '@/components/showDate&Time/ShowDateByLocale'
 
 interface SelectTimesProps {
     className?: string
     cart: CartData
-
 }
 
 const SkeletonLoader: FC = () => (
@@ -36,14 +31,11 @@ const SkeletonLoader: FC = () => (
     </div>
 )
 
-const SelectTimes: FC<SelectTimesProps> = ({
-    className,
-    cart,
-    }) => {
-   
+const SelectTimes: FC<SelectTimesProps> = ({ className, cart }) => {
+    const { locale } = useParams()
     const t = useTranslations()
     const translateCheckout = useTranslations()
-     const {partialAddInfo}=useCartActions()
+    const { partialAddInfo } = useCartActions()
     const selected = cart?.scheduleDate as string
     const [loadingDate, setLoadingDate] = useState<string | null>(null)
 
@@ -118,7 +110,7 @@ const SelectTimes: FC<SelectTimesProps> = ({
                           ) => {
                               const isCurrentDate = selected
                                   ? selected === date
-                                  :false
+                                  : false
                               const isLoading = loadingDate === date
 
                               return (
@@ -152,7 +144,10 @@ const SelectTimes: FC<SelectTimesProps> = ({
                                                   : 'text-grayscale-950'
                                           )}
                                       >
-                                          {date && format(date, 'MMM dd, yyyy')}
+                                          <LocaleDateFormatter
+                                              isoDate={date}
+                                              locale={locale as string}
+                                          />
                                       </p>
                                       <p
                                           className={cn(
