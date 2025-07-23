@@ -4,5 +4,5 @@ import { useParams } from 'next/navigation'
 
 export default function Page() {
     const { locale } = useParams()
-    redirect({ href: '/checkout/address', locale: locale as string })
+    redirect({ href: '/', locale: locale as string })
 }

@@ -1,34 +1,45 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import Modal2 from '@/components/modals/modal2'
+import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
+import { SkeletonCard } from '@/components/loading/skeleton'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import { useRouter } from '@/navigation'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
+import {
+    ArrowLeft,
+    Danger,
+    ExportCurve,
+    Messages3,
+    Refresh,
+} from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import OrderSummaryView from '../cart/OrderSummaryView'
+import { useRouter } from 'next/navigation'
 import BankPaymentConfirmation from './BankPaymentConfirmation'
+import Modal2 from '@/components/modals/modal2'
 import useSupport from '@/queries/settings/useSupport'
-import { useParams } from 'next/navigation'
-import useUserData from '@/queries/user/useUserData'
+import OrderSummaryView from '../cart/OrderSummaryView'
+// import BankPaymentConfirmation from './BankPaymentConfirmation'
 
-export default function PaymentPending() {
-    const params = useParams()
-    const orderCode = params?.orderCode as string
-    const router = useRouter()
+export default function PaymentPending({
+    orderCode,
+}: {
+    orderCode: string
+    className?: string
+}) {
     const t = useTranslations()
     const { data } = useSupport()
-    const { result } = useOrderDetails(orderCode as string)
-    const { status, user } = useUserData()
+    const router = useRouter()
 
+    const { loading, result, refetch } = useOrderDetails(orderCode as string)
+
+    if (loading) return <SkeletonCard className="mx-auto" />
     const Buttons = () => (
         <>
             <Button
                 type="button"
                 variant={'default'}
-                className="gap-2 bg-primary-100 text-primary-600"
+                className="gap-2"
                 onClick={() => router.push('/')}
             >
                 <ArrowLeft
@@ -38,6 +49,7 @@ export default function PaymentPending() {
                 />{' '}
                 {t('go-home')}
             </Button>
+
             <CreateTicket
                 trigger={
                     <Button
@@ -50,7 +62,6 @@ export default function PaymentPending() {
                     </Button>
                 }
             />
-
             <Modal2
                 component={
                     <BankPaymentConfirmation
@@ -148,15 +159,23 @@ export default function PaymentPending() {
                             {t('important-notes-5')}
                         </p>
                     </div>
-
-                    <div className="hidden items-center gap-6 lg:flex">
+                    <div className="flex flex-row items-center justify-start gap-4">
                         <Buttons />
                     </div>
                 </div>
                 <OrderSummaryView orderCode={orderCode as string} />
-                <div className="grid grid-cols-2 items-center justify-center gap-6 lg:hidden">
-                    <Buttons />
-                </div>
+
+                {result?.paymentStatus !== 'PAID' && (
+                    <div className="hidden flex-row items-center justify-end gap-6">
+                        <CreateStripePaymentLink
+                            refetch={refetch}
+                            variant={'default'}
+                            className="flex w-48 flex-row justify-center gap-3"
+                            orderCode={orderCode}
+                        ></CreateStripePaymentLink>
+                        test
+                    </div>
+                )}
             </div>
         </ContainerPrimary>
     )
