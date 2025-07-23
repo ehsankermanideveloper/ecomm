@@ -84,7 +84,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     hideModal()
                     setLoading(false)
                 })
-                 hideModal()
+                hideModal()
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.PHONE &&
@@ -254,9 +254,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                             'font-medium text-[#6D6D6D]',
                             timeLeft === 0 && 'cursor-pointer text-primary-600'
                         )}
-                        onClick={() =>
-                            setParamsFn({ formType: FormType.captchaCode })
-                        }
+                        onClick={() => {
+                            if (timeLeft === 0)
+                                setParamsFn({ formType: FormType.captchaCode })
+                        }}
                     >
                         {` ${t('resend')} `}
                     </strong>

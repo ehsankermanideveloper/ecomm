@@ -141,11 +141,11 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                                         '#3570DB'
                                     e.currentTarget.style.color = '#3570DB'
                                 }}
-                                 onChange={(e) => {
+                                onChange={(e) => {
                                     const value = convertToEnglishDigits(
                                         e.target.value
                                     )
-                                    e.target.value = value 
+                                    e.target.value = value
                                     props.onChange?.({
                                         ...e,
                                         target: {
@@ -172,7 +172,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
             <CountdownTimer
                 timeLeft={timeLeft}
-                seconds={Number(ttl??120)}
+                seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
 
@@ -184,9 +184,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                             'font-medium text-[#6D6D6D]',
                             timeLeft === 0 && 'cursor-pointer text-primary-600'
                         )}
-                        onClick={() =>
-                            setParamsFn({ formType: FormType.captchaCode })
-                        }
+                        onClick={() => {
+                            if (timeLeft === 0)
+                                setParamsFn({ formType: FormType.captchaCode })
+                        }}
                     >
                         {` ${t('resend')} `}
                     </strong>
@@ -195,10 +196,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
             <Button
                 onClick={handleSubmit(onSubmit)}
-                disabled={code?.length<6}
+                disabled={code?.length < 6}
                 loading={isPending}
                 type="submit"
-                className="float-right h-10 w-full rounded-[0.75rem]  px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
+                className="float-right h-10 w-full rounded-[0.75rem] px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {inputType === InputType.VerifyEmail
                     ? t('Verify-Email-Address')

@@ -16,7 +16,6 @@ import TitlePage from './components/TitlePage'
 import useTimeLeft from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 
-
 interface VerifyCodeForgotPasswordProps {}
 
 interface IFormInput {
@@ -145,7 +144,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                                     const value = convertToEnglishDigits(
                                         e.target.value
                                     )
-                                    e.target.value = value 
+                                    e.target.value = value
                                     props.onChange?.({
                                         ...e,
                                         target: {
@@ -184,9 +183,10 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                             'font-medium text-primary-600',
                             timeLeft === 0 && 'cursor-pointer'
                         )}
-                        onClick={() =>
-                            setParamsFn({ formType: FormType.captchaCode })
-                        }
+                        onClick={() => {
+                            if (timeLeft === 0)
+                                setParamsFn({ formType: FormType.captchaCode })
+                        }}
                     >
                         {timeLeft === 0
                             ? ` ${t('resend')} `
