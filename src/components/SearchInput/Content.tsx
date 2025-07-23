@@ -1,16 +1,17 @@
 'use client'
 import { cn } from '@/lib/utils'
 
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
-import Suggestions from './Suggestions'
 import {
     useParams,
     usePathname,
     useRouter,
     useSearchParams,
 } from 'next/navigation'
-import { Add, CloseCircle } from 'iconsax-react'
+import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
+import Suggestions from './Suggestions'
 
 const Icon = () => (
     <svg
@@ -49,6 +50,8 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const pathname = usePathname()
+    const { sort } = useFilterQuery()
+
     const { locale, slug } = useParams()
     const { push } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
@@ -98,7 +101,9 @@ const Content: FC<ContentProps> = ({
         e.preventDefault()
         if (searchKey) {
             if (setOpenSuggestions) setOpenSuggestions(false)
-            push(`/${locale}/search?q=${searchKey}`)
+            push(
+                `/${locale}/search?q=${searchKey}${!!sort ? '&sort=' + sort : ''}`
+            )
         }
     }
 

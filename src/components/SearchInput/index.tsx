@@ -7,6 +7,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import Content from './Content'
+import useFilterQuery from '@/hooks/useFilterQuery'
 
 interface indexProps {
     className?: string
@@ -17,6 +18,8 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const { locale } = useParams()
     const containerRef = useRef(null)
     const { isDesktop } = useResponsive()
+
+    const { sort } = useFilterQuery()
 
     const { push } = useRouter()
     const [openSuggestions, setOpenSuggestions] = useState<boolean>(false)
@@ -39,9 +42,13 @@ const SearchInput: FC<indexProps> = ({ className }) => {
 
     useEffect(() => {
         if (selectRecentSearch)
-            push(`/${locale}/search?q=${selectRecentSearch}`)
+            push(
+                `/${locale}/search?q=${selectRecentSearch}${!!sort ? '&sort=' + sort : ''}`
+            )
         if (selectTrendingSearch)
-            push(`/${locale}/search?q=${selectTrendingSearch}`)
+            push(
+                `/${locale}/search?q=${selectTrendingSearch}${!!sort ? '&sort=' + sort : ''}`
+            )
     }, [selectRecentSearch, selectTrendingSearch])
 
     const handelRedirectToUrl = (url: string) => {
