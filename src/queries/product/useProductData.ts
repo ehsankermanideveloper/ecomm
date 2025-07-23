@@ -5,18 +5,18 @@ import {
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import { useQuery } from '@tanstack/react-query'
-import { useParams, useSearchParams } from 'next/navigation'
-import { useEffect, useMemo, useState } from 'react'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
-import { useDispatch, useSelector } from 'react-redux'
-import { RootState } from '@/redux/store'
 import {
     clearOptions,
     setError,
     setOption,
 } from '@/redux/product/productOptionsSlice'
+import { RootState } from '@/redux/store'
+import { useQuery } from '@tanstack/react-query'
+import { useParams } from 'next/navigation'
+import { useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
+import { Response } from '../types'
 
 type Props = {
     value?: string
@@ -31,7 +31,9 @@ export type GetProductBySlugResult = {
 const getProductBySlug = async (
     slug: string
 ): Promise<Response<GetProductBySlugResult>> => {
-    const response = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`)
+    const response = await fetchWithAuthWithoutTranslate(
+        `/v1/market/product/by-slug/${slug}`
+    )
     return response.json()
 }
 
@@ -171,7 +173,7 @@ export default function useProductData() {
     }
 
     return {
-        defaultInstance:data?.result?.suggestedProductInstances?.[0],
+        defaultInstance: data?.result?.suggestedProductInstances?.[0],
         product: data?.result?.product,
         attributes: data?.result?.attributes,
         suggestedInstance: selectedInstance,

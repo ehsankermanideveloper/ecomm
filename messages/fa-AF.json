@@ -1,5 +1,5 @@
 {
-    "websiteName": "چهارسوق - تجارت آنلاین",
+    "websiteName": "چهارسوق - چاره بازار",
     "cart": "سبد خرید",
     "favorites": "علاقه‌مندی‌ها",
     "View-All-Favorites": "مشاهده همه علاقه‌مندی‌ها",
@@ -564,7 +564,12 @@
     "description": "توضیحات",
     "order-cancel-message": "آیا مطمئن هستید که می‌خواهید این سفارش را لغو کنید؟",
     "no-options-selected": "هیچ گزینه‌ای انتخاب نشده!",
-    "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "به نظر می‌رسد شما هنوز گزینه‌ای (مانند اندازه، رنگ یا مدل) انتخاب نکرده‌اید. لطفاً پیش از ادامه، یکی از گزینه‌ها را انتخاب کنید."
-     ,"search-for": "جستجوی: "
-
+    "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "به نظر می‌رسد شما هنوز گزینه‌ای (مانند اندازه، رنگ یا مدل) انتخاب نکرده‌اید. لطفاً پیش از ادامه، یکی از گزینه‌ها را انتخاب کنید.",
+    "search-for": "جستجوی: ",
+    "Add-an-Email-Address": "اضافه کردن آدرس ایمیل",
+    "To-enhance-your-account-security-add-an-email-address-as-well": "برای افزایش امنیت حساب‌تان، یک آدرس ایمیل نیز اضافه نمایید.",
+    "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "اضافه کردن آدرس ایمیل امنیت حساب‌تان را افزایش می‌دهد و می‌توانید اعلان‌های امنیتی را از طریق ایمیل دریافت کنید. همچنین می‌توانید با استفاده از آدرس ایمیل تان از طریق رمز یک‌بار مصرف (OTP) وارد حساب‌تان شوید.",
+    "add-email-address": "اضافه کردن ایمیل",
+    "Do-not-have-email-address": "ایمیل ندارید؟",
+    "skip": "رد کردن"
 }

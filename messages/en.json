@@ -1,5 +1,5 @@
 {
-    "websiteName": "4Sough - Online Commerce",
+    "websiteName": "4Sough - Your Market Solution",
     "cart": "Cart",
     "favorites": "Favorites",
     "View-All-Favorites": "View All Favorites",
@@ -567,5 +567,11 @@
     "order-cancel-message": "Are you sure you want to cancel this order?",
     "no-options-selected": "No Options Selected!",
     "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "It seems you haven't selected a variant yet. Please choose an option (such as size, color, or model) before proceeding.",
-    "search-for": "Search for:"
+    "search-for": "Search for:",
+    "Add-an-Email-Address": "Add an Email Address",
+    "To-enhance-your-account-security-add-an-email-address-as-well": "To enhance your account security, add an email address as well.",
+    "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "Add an email address will enhance your account security and you can also received security notification via email. You can also use your email address to sign in to your account via OTP.",
+    "add-email-address": "Add Email Address",
+    "Do-not-have-email-address": "Don’t have an email address",
+    "skip": "Skip"
 }

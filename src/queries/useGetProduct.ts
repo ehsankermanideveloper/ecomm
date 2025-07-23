@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import fetchWithAuth from './fetchWithAuth/fetchWithAuth'
+import fetchWithAuthWithoutTranslate from './fetchWithAuth/fetchWithAuth&WithoutTranslate'
 
 const getProductBySlug = async (slug: string) => {
-    const response = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`)
+    const response = await fetchWithAuthWithoutTranslate(
+        `/v1/market/product/by-slug/${slug}`
+    )
     return response.json()
 }
 

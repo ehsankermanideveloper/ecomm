@@ -24,8 +24,14 @@ export default function InformationProduct() {
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
-    const name = suggestedInstance?.store?.name
-    const title = suggestedInstance?.title
+    const name = new DOMParser().parseFromString(
+        suggestedInstance?.store?.name,
+        'text/html'
+    ).documentElement.textContent
+    const title = new DOMParser().parseFromString(
+        suggestedInstance?.title,
+        'text/html'
+    ).documentElement.textContent
 
     return (
         <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">

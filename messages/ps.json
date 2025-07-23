@@ -1,5 +1,5 @@
 {
-    "websiteName": "چهارسوق - آنلاین سوداګري",
+    "websiteName": "چهارسوق - د بازار چاره",
     "price-shipping": "لیږد او لاس ته راوړل",
     "continue-checkout": "<span>پرمختګ وکړئ</span> د تادیې لپاره",
     "delivery-shipping": "تحویلي او لېږد",
@@ -566,5 +566,11 @@
     "order-cancel-message": "ایا تاسې ډاډه یاست چې غواړئ دا فرمایش لغوه کړئ؟",
     "no-options-selected": "هیڅ اختیار نه دی ټاکل شوی!",
     "It-seems-you-haven-selected-variant-yet-please-choose-an-option-(such-as-size-color-or-model)-before-proceeding": "ښکاري چې تاسو لا هم کوم ډول (لکه اندازه، رنګ، یا ماډل) نه دی ټاکلی. مهرباني وکړئ مخکې له پرمخ تللو یو اختیار وټاکئ.",
-    "search-for": "لټون د:"
+    "search-for": "لټون د:",
+    "Add-an-Email-Address": "د ایمیل پته اضافه کړئ",
+    "To-enhance-your-account-security-add-an-email-address-as-well": "د خپل حساب امنیت لوړولو لپاره، ایمیل پته هم اضافه کړئ.",
+    "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "د ایمیل پته اضافه کول به ستاسو د حساب امنیت لوړ کړي او تاسو ته به د ایمیل له لارې امنیتي خبرتیاوې درولیږي. تاسو کولی شئ د OTP له لارې هم د ایمیل پته وکاروئ څو حساب ته ننوزئ.",
+    "add-email-address": "ایمیل اضافه کړئ",
+    "Do-not-have-email-address": "ایمیل نه لرئ؟",
+    "skip": "تېرېدل"
 }

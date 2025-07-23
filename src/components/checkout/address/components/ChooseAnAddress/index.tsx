@@ -22,6 +22,7 @@ import { FC, useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
 import AddNewAddressBtn from '../AddNewAddressBtn'
+import GoogleProvider from '@/appProviders/GoogleProvider'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
