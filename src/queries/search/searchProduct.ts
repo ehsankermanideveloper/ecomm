@@ -1,4 +1,5 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { ResultPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
@@ -31,5 +32,5 @@ export const searchProduct = async ({
     let searchUrl = `/v1/search/global?${o}${s}${qu}${search}${sor}${k}`
     if (url) searchUrl = `${url}?${o}${s}${qu}${search}${sor}${k}`
 
-    return fetchWithAuth(searchUrl).then((r) => r.json())
+    return fetchWithAuthWithoutTranslate(searchUrl).then((r) => r.json())
 }
