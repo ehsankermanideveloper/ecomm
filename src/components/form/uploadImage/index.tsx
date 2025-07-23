@@ -8,6 +8,7 @@ import { ChangeEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
+import { Button } from '@/components/ui/button'
 
 export function UploadImage({
     filesID,
@@ -50,7 +51,8 @@ export function UploadImage({
     const uploadHandle = () => inputRef?.current?.click()
 
     const deleteHandle = (imageId: string) => {
-        deleteFileMutation.mutateAsync(imageId)
+        setImages(oldData=>oldData.filter(img=>img?.id!==imageId))
+        // deleteFileMutation.mutateAsync(imageId)
     }
 
     const changeHandle = (e: ChangeEvent<HTMLInputElement>) => {
@@ -108,12 +110,13 @@ export function UploadImage({
                             key={image.id}
                             className="relative aspect-square w-14 rounded-lg border border-border-primary"
                         >
-                            <button
-                                className="absolute end-1 top-0.5 flex h-4 w-4 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border-primary bg-white"
-                                onClick={() => deleteHandle(image.id)}
+                            <Button
+                            variant="ghost"
+                                className="absolute p-0 end-1 top-0.5 flex h-4 w-4 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border-primary bg-white"
+                                onClick={() => deleteHandle(image?.id)}
                             >
                                 -
-                            </button>
+                            </Button>
                             <Image
                                 src={image.link}
                                 priority={false}

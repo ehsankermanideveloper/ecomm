@@ -199,7 +199,7 @@ export default function OrderDetails() {
                 </span>
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
-                    status?.type === 1 && (
+                    (status?.type === 1 || status?.type === 2) && (
                         <Modal2
                             onClose={bankTransferHandleOnClose}
                             trigger={
