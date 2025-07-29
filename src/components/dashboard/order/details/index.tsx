@@ -83,6 +83,7 @@ export default function OrderDetails() {
     const { data: remainingData } = useBankTransferRemaining(
         paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
     )
+
     const { data: bankTransferData, refetch: bankTransferRefetch } =
         useBankTransfer(
             paymentMethod?.handlerName === 'BANK_TRANSFER'
@@ -206,15 +207,15 @@ export default function OrderDetails() {
                                 <button
                                     disabled={
                                         remainingData?.result?.remaining
-                                            ?.pending?.fixed?.value === 0
+                                            ?.paymentDue?.fixed?.value === 0
                                     }
                                     className={cn(
                                         'absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
                                         {
                                             'cursor-not-allowed opacity-50':
                                                 remainingData?.result?.remaining
-                                                    ?.pending?.fixed?.value ===
-                                                0,
+                                                    ?.paymentDue?.fixed
+                                                    ?.value === 0,
                                         }
                                     )}
                                 >
@@ -321,14 +322,14 @@ export default function OrderDetails() {
                 />
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
-                    status?.type === 1 && (
+                    (status?.type === 1 || status?.type === 2) && (
                         <div className="ms-auto flex flex-row justify-start gap-1 text-sm text-error-500">
                             {t('order-balance')}:{' '}
                             <span className="font-bold">
                                 <ShowPrice
                                     price={{
                                         fixed: remainingData?.result?.remaining
-                                            ?.pending?.fixed,
+                                            ?.paymentDue?.fixed,
                                     }}
                                 />
                             </span>
