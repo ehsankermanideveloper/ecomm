@@ -2,6 +2,7 @@
 
 import Modal2 from '@/components/modals/modal2'
 import UpdateReview from '@/components/reviews/updateReview'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import deleteReview from '@/queries/reviews/deleteReview'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
@@ -94,27 +95,41 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
                         </button>
                     }
                     modalName=""
-                    component={
-                        <div className="flex flex-col items-start gap-2">
+                    component={(props) => (
+                        <div className="flex flex-col items-start gap-6">
+                            <div className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-error-50 text-error-600">
+                                <Trash
+                                    size={16}
+                                    className="h-9 w-9 rounded-full bg-error-100 p-1"
+                                />
+                            </div>
                             <p className="text-xl font-semibold text-grayscale-950">
                                 {t('review-delete')}
                             </p>
-                            <p className="text-lg font-light text-grayscale-400">
+                            <p className="text-lg font-light text-grayscale-700">
                                 {t('review-delete-message')}
                             </p>
-                            <button
-                                type="button"
-                                className="mt-4 flex h-11 w-44 items-center justify-center rounded-lg bg-error-500 text-white"
-                                onClick={handleDelete}
-                            >
-                                {isPending ? (
-                                    <Loader2 className="animate-spin" />
-                                ) : (
-                                    t('delete')
-                                )}
-                            </button>
+                            <section className="flex flex-row items-center justify-start gap-6">
+                                <Button
+                                    onClick={props.handleClose}
+                                    variant={'outline'}
+                                >
+                                    {t('cancel')}
+                                </Button>
+                                <Button
+                                    type="button"
+                                    className="flex w-40 items-center justify-center rounded-lg bg-error-500 text-white"
+                                    onClick={handleDelete}
+                                >
+                                    {isPending ? (
+                                        <Loader2 className="animate-spin" />
+                                    ) : (
+                                        t('delete')
+                                    )}
+                                </Button>
+                            </section>
                         </div>
-                    }
+                    )}
                     className="h-auto max-w-md"
                 />
             </div>

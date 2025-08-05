@@ -7,8 +7,8 @@ import { Response } from '../types'
 import useUserData from '../user/useUserData'
 
 export type Location = {
-    latitude?: number | null
-    longitude?: number | null
+    latitude: number 
+    longitude: number
 }
 
 export type AddressType = {

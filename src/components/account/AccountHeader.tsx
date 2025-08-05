@@ -17,6 +17,7 @@ import PopoverCustom from '../popover'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
+import Logout from '../logout/Logout'
 
 interface AccountHeaderProps {}
 
@@ -147,29 +148,8 @@ if(status === 'loading') return <Button loading variant={'ghost'} className='hov
                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
 
                 <div className="flex w-full cursor-pointer flex-row items-center justify-between p-1">
-                    <button
-                        type="button"
-                        className="flex w-full flex-row items-center justify-start gap-1 px-3 py-2 hover:bg-primary-50"
-                        onClick={handleLogout}
-                    >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                        >
-                            <path
-                                d="M10.6667 11.3333L14 8M14 8L10.6667 4.66667M14 8H6M6 2H5.2C4.0799 2 3.51984 2 3.09202 2.21799C2.7157 2.40973 2.40973 2.71569 2.21799 3.09202C2 3.51984 2 4.07989 2 5.2V10.8C2 11.9201 2 12.4802 2.21799 12.908C2.40973 13.2843 2.71569 13.5903 3.09202 13.782C3.51984 14 4.0799 14 5.2 14H6"
-                                stroke="#070707"
-                                strokeWidth="1.5"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-
-                        {t('logout')}
-                    </button>
+                   
+                   <Logout/>
                 </div>
             </PopoverContent>
         </PopoverCustom>

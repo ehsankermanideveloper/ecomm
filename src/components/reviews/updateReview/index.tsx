@@ -21,7 +21,6 @@ export default function UpdateReview({
     const router = useRouter()
     const [positivePoints, setPositivePoints] = useState<string[]>([])
     const [negativePoints, setNegativePoints] = useState<string[]>([])
-    const [filesID, setFilesID] = useState<FileType[] | undefined>(undefined)
     const [isAnonymous, setIsAnonymous] = useState<boolean>(false)
     const [title, setTitle] = useState<string>('')
     const [content, setContent] = useState<string>('')
