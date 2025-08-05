@@ -573,5 +573,9 @@
     "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "Add an email address will enhance your account security and you can also received security notification via email. You can also use your email address to sign in to your account via OTP.",
     "add-email-address": "Add Email Address",
     "Do-not-have-email-address": "Don’t have an email address",
-    "skip": "Skip"
+    "skip": "Skip",
+    "noResultsSearch": "No Results Found{query, select, undefined {} other { for “{query}”}}",
+    "noResultsSearchDescription": "Try adjusting your search or filter options to find what you’re looking for.",
+    "go-to-home": "Go to Home",
+    "see-all-departments": "See All Departments"
 }
