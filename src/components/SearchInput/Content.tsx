@@ -42,6 +42,7 @@ interface ContentProps {
     setOpenSuggestions?: (event: boolean) => void
     setSelectRecentSearch: (value: string) => void
     setSelectTrendingSearch: (value: string) => void
+    handelRedirectToUrl?: (url: string) => void
     className?: string
 }
 
@@ -50,6 +51,7 @@ const Content: FC<ContentProps> = ({
     setOpenSuggestions,
     setSelectTrendingSearch,
     setSelectRecentSearch,
+    handelRedirectToUrl,
     className,
 }) => {
     const searchParams = useSearchParams()
@@ -139,6 +141,7 @@ const Content: FC<ContentProps> = ({
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
                     searchKey={debouncedInput}
+                    handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}
         </div>
