@@ -76,7 +76,7 @@ export default function OrderDetails() {
         },
     })
 
-    const { result } = useOrderDetails(code as string)
+    const { result, refetch } = useOrderDetails(code as string)
 
     const paymentMethod = result?.paymentMethod
 
@@ -109,7 +109,13 @@ export default function OrderDetails() {
         if (!repurchase) setRepurchase(true)
     }
     const handleCancel = () => {
-        cancelMutation.mutate(code as string)
+        cancelMutation.mutateAsync(code as string, {
+            onSuccess: (res) => {
+                if (res.success) {
+                    refetch()
+                }
+            },
+        })
     }
 
     const valueContext = {
