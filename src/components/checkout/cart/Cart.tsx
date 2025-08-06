@@ -154,7 +154,7 @@ export default function Cart() {
         {
             title: (
                 <div className="flex items-center">
-                    {t('shipping-address')}{' '}
+                    {t('shipping-address')}
                     {addresses?.result && addresses?.result?.length > 0 && (
                         <>
                             <span className="font-medium">
