@@ -584,5 +584,7 @@
     "no-orders-description": "Looks like your orders list is taking a nap! Wake it up by adding something awesome!",
     "shop-now": "Shop Now",
     "view-products": "View Products",
-    "wishlist-empty-description": "Save your favorite items here for easy access and faster orders."
+    "wishlist-empty-description": "Save your favorite items here for easy access and faster orders.",
+    "remove-from-favorites": "Remove from Favorites",
+    "remove-from-favorites-message": "Are you sure you want to remove this product from your favorites list?"
 }

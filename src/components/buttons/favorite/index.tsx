@@ -14,6 +14,8 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
+import Modal2 from '@/components/modals/modal2'
+import FavoriteDelete from './FavoriteDelete'
 
 export default function ButtonFavorite({
     place,
@@ -87,7 +89,7 @@ export default function ButtonFavorite({
                         aria-label="favorite"
                         title="Add this product to your wish list"
                         className={cn(
-                            ' flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
+                            'flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
                             className
                         )}
                         onClick={handleFavoriteClick}
@@ -110,20 +112,7 @@ export default function ButtonFavorite({
                 )}
 
                 {style == 2 && (
-                    <button
-                        className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
-                        onClick={() => {
-                            deleteFav.mutateAsync(productInstanceId as string)
-                        }}
-                        title="Delete this product to your wish list"
-                        disabled={deleteFav?.isPending}
-                    >
-                        {deleteFav?.isPending ? (
-                            <Loader2 className="text-border-[#DF5D54] animate-spin" />
-                        ) : (
-                            <Trash variant="Outline" size="1.5rem" />
-                        )}
-                    </button>
+                    <FavoriteDelete productId={productInstanceId as string} />
                 )}
             </>
         )
