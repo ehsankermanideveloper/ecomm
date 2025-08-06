@@ -192,6 +192,7 @@ export default function OrderDetails() {
                 refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                 refId={result?.id}
                 refType={TicketTypeEnum.ORDER}
+                className="h-[85vh]"
             />
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
