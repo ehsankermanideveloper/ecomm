@@ -14,13 +14,13 @@ import SearchBox from './SearchBox'
 import { useTranslations } from 'next-intl'
 
 interface SelectLocationProps {
-    location?: Location
+    location?: Partial<Location>
     isNew?: boolean
     onSelectLocation?: ({
         address,
         location,
     }: {
-        location: Location
+        location: Partial<Location>
         address: GetAddressWithLocationType
     }) => void
 }
@@ -31,7 +31,7 @@ const SelectLocation: FC<SelectLocationProps> = ({
     isNew,
 }) => {
     const t = useTranslations()
-    const [location, setLocation] = useState<Location>()
+    const [location, setLocation] = useState<Partial<Location>>()
     const { setLoading } = useLoading()
     const { getAddressWithLocation } = useAddresses()
     const handleContinue = async () => {
