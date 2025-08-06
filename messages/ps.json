@@ -290,7 +290,7 @@
     "your-orders": "ستاسو فرمایشونه",
     "return-&-replacements": "بېرته راستنیدنه او بدلونونه",
     "company": "شرکت",
-    "about-us": "زموږ په اړه",
+    "about-us": " د 4Sough په اړه",
     "help-&-support": "مرسته او ملاتړ",
     "seller-center": "د پلورونکي مرکز",
     "need-help": "مرستې ته اړتیا لرئ",
@@ -573,5 +573,11 @@
     "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "د ایمیل پته اضافه کول به ستاسو د حساب امنیت لوړ کړي او تاسو ته به د ایمیل له لارې امنیتي خبرتیاوې درولیږي. تاسو کولی شئ د OTP له لارې هم د ایمیل پته وکاروئ څو حساب ته ننوزئ.",
     "add-email-address": "ایمیل اضافه کړئ",
     "Do-not-have-email-address": "ایمیل نه لرئ؟",
-    "skip": "تېرېدل"
+    "skip": "تېرېدل",
+    "noResultsSearch": "هیڅ پایله ونه موندل شوه{query, select, undefined {} other { د «{query}» لپاره}}",
+    "noResultsSearchDescription": "کوشش وکړئ خپل لټون یا د فلټر اختیارونه تنظیم کړئ ترڅو هغه څه ومومئ چې لټوئ.",
+    "go-to-home": "کور ته لاړ شئ",
+    "see-all-departments": "ټول څانګې وګورئ",
+    "contact-us-subtitle": "د ملاتړ، پوښتنو، یا فیډبیک لپاره له موږ سره اړیکه ونیسئ",
+    "about-subtitle": "د 4Sough د کیفیت او باور پر وړاندې د ژمنې شاته کیسه، ارزښتونه او ماموریت وپیژنئ."
 }

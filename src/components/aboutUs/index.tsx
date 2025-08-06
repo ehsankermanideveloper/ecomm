@@ -1,228 +1,69 @@
 'use client'
 import { LocaleCode } from '@/hooks/useLocale'
-import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
+import { Gift, TruckFast, UsdCoin } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
-import Markdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
-import { Autoplay, Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import ContainerPrimary from '../containers/primary'
 import LayoutMobile from '../mobileLayout'
-import aboutUsData from './aboutUsData'
+import { aboutUsData, cartData } from './aboutUsData'
+import ContactForm from '../contactUs/ContactForm'
 
-const dataSlide = [
-    {
-        image: '/images/icons/user.svg',
-        name: 'Adam Samson',
-        description:
-            'It is long established fact that reader will distract by the readable content a page when looking atten layout. The point of using and that it has a normal distribution of letters',
-    },
-    {
-        image: '/images/icons/user.svg',
-        name: 'Adam Samson',
-        description:
-            'It is long established fact that reader will distract by the readable content a page when looking atten layout. The point of using and that it has a normal distribution of letters',
-    },
-]
-
-export default function AboutUs({
-    locale,
-    data,
-}: {
-    locale: LocaleCode
-    data: any
-}) {
+export default function AboutUs({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
 
     return (
         <LayoutMobile backUrl="/" title={t('about-us')}>
-            <ContainerPrimary className="hidden flex-col gap-16 py-20">
-                <div className="flex flex-col items-center gap-5">
-                    <h2 className="text-5xl font-bold text-primary-600">
-                        {data?.title}
-                    </h2>
-
-                    <p className="text-xl text-grayscale-950">
-                        {data?.description}
+            <div className="mx-auto max-w-screen-lg">
+                <div className="flex flex-col items-center justify-center gap-2 py-10">
+                    <h1 className="text-2xl font-bold text-grayscale-950 lg:text-[32px]">
+                        {t('about-us')}
+                    </h1>
+                    <p className="max-w-2xl text-center text-base font-medium text-grayscale-800 lg:text-lg">
+                        {t('about-subtitle')}
                     </p>
                 </div>
-
-                <div className="flex flex-col gap-10">
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-2xl font-bold text-grayscale-950">
-                            {data?.welcome?.title}
-                        </h3>
-                        <p className="text-lg font-medium text-grayscale-950">
-                            {data?.welcome?.description}
-                        </p>
-                    </div>
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-2xl font-bold text-grayscale-950">
-                            {data?.ourVision?.title}
-                        </h3>
-                        <p className="text-lg font-medium text-grayscale-950">
-                            {data?.ourVision?.description}
-                        </p>
-                    </div>
+                <div className="space-y-4">
+                    {aboutUsData[locale]?.map(({ title, description }) => (
+                        <div key={title} className="space-y-2">
+                            <h2 className="text-lg font-bold text-grayscale-950 lg:text-xl">
+                                {title}
+                            </h2>
+                            <p className="text-base text-grayscale-700">
+                                {description}
+                            </p>
+                        </div>
+                    ))}
                 </div>
-
-                <div className="flex flex-col gap-10">
-                    <div className="flex flex-col items-center gap-4">
-                        <h2 className="text-5xl font-bold text-black">
-                            {data?.weOffer?.title}
-                        </h2>
-                        <p className="text-xl text-grayscale-950">
-                            {data?.weOffer?.description}
-                        </p>
-                    </div>
-
-                    <div className="grid gap-6 lg:grid-cols-4">
-                        {//@ts-ignore
-                        data?.weOffer?.items?.map((item, index) => (
+                <div className="grid gap-4 py-16 lg:grid-cols-3 lg:gap-6">
+                    {cartData[locale]?.map(
+                        ({ icon, title, description }, index) => (
                             <div
-                                key={`offer-item-${index}`}
-                                className="flex flex-col gap-4 rounded-2xl bg-primary-600 p-5 font-medium text-white"
-                                style={{
-                                    boxShadow: '0px 4px 16px 0px #0000001F',
-                                }}
+                                key={`cart-item-${index}`}
+                                className="flex flex-col gap-2 rounded-2xl bg-primary-500 p-6 font-medium text-white lg:gap-4"
                             >
-                                <h4 className="text-2xl font-bold">
-                                    {item?.title}
-                                </h4>
-                                <p>{item?.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="flex flex-col gap-10">
-                    <div className="flex flex-col items-center gap-4">
-                        <h2 className="text-5xl font-bold text-black">
-                            {data?.ourValues?.title}
-                        </h2>
-                        <p className="text-xl text-grayscale-950">
-                            {data?.ourValues?.description}
-                        </p>
-                    </div>
-
-                    <div className="grid gap-4 lg:grid-cols-4">
-                        {//@ts-ignore
-                        data?.ourValues?.items?.map((item, index) => (
-                            <div
-                                key={`info-item-${index}`}
-                                className="flex flex-col gap-4 p-5 font-medium"
-                            >
-                                <span className="text-primary-600">
-                                    {item?.icon}
-                                </span>
-                                <h4 className="text-xl font-bold">
-                                    {item?.title}
-                                </h4>
-                                <p>{item?.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="flex flex-col gap-10">
-                    <div className="flex flex-col gap-4">
-                        <h3 className="text-2xl font-bold text-grayscale-950">
-                            {data?.joinUs?.title}
-                        </h3>
-                        <p className="text-lg font-medium text-grayscale-950">
-                            {data?.joinUs?.description}
-                        </p>
-                    </div>
-                    <div className="flex flex-col gap-2">
-                        <p className="text-lg font-medium text-grayscale-950">
-                            {data?.descriptionFooter}
-                        </p>
-                    </div>
-                </div>
-            </ContainerPrimary>
-
-            <div className="mb-20 hidden bg-[#EEEAFC] py-16 lg:gap-10 2xl:gap-20">
-                {/* <div className="hidden h-[28rem] w-[33rem] flex-1 bg-gray-50/50 lg:flex"></div> */}
-                <Image
-                    src={'/images/about-us.png'}
-                    alt=""
-                    priority={false}
-                    width={518}
-                    height={439}
-                    className="hidden lg:block"
-                />
-
-                <div className="relative flex flex-1 flex-col">
-                    <Swiper
-                        modules={[Navigation, Autoplay]}
-                        navigation={{
-                            nextEl: `#about-next`,
-                            prevEl: `#about-prev`,
-                        }}
-                        slidesPerView={1}
-                        className="max-w-sm flex-1 md:max-w-xl lg:max-w-lg 2xl:max-w-6xl"
-                        autoplay={{
-                            delay: 2500,
-                            disableOnInteraction: false,
-                        }}
-                    >
-                        {dataSlide?.map((item, index) => (
-                            <SwiperSlide key={`slide-${index}`}>
-                                <div className="relative flex h-full flex-col justify-center gap-10 px-5 lg:px-0">
-                                    <Image
-                                        src={item?.image}
-                                        priority={false}
-                                        className="aspect-square w-40 rounded-full"
-                                        alt=""
-                                        width={500}
-                                        height={500}
+                                {icon === 'truck' && (
+                                    <TruckFast
+                                        size={32}
+                                        style={{
+                                            transform:
+                                                locale === 'en'
+                                                    ? 'rotateY(0)'
+                                                    : 'rotateY(180deg)',
+                                        }}
                                     />
-
-                                    <p className="md:max-w-[44rem]">
-                                        {item?.description}
-                                    </p>
-
-                                    <p className="text-3xl font-semibold">
-                                        {item?.name}
-                                    </p>
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-
-                    <div
-                        className={
-                            'mt-10 flex w-80 gap-5 self-end bg-primary-700 py-2 lg:mt-0'
-                        }
-                    >
-                        <button
-                            type="button"
-                            id={'about-prev'}
-                            className="ms-10 flex aspect-square w-10 items-center justify-center rounded-full border border-white text-white"
-                            aria-label="preview slide"
-                        >
-                            <ArrowLeft2 size="1.5rem" />
-                        </button>
-                        <button
-                            type="button"
-                            aria-label="next slide"
-                            id={'about-next'}
-                            className="me-auto flex aspect-square w-10 items-center justify-center rounded-full border border-white text-white"
-                        >
-                            <ArrowRight2 size="1.5rem" />
-                        </button>
-                    </div>
+                                )}
+                                {icon === 'coin' && <UsdCoin size={32} />}
+                                {icon === 'gift' && <Gift size={32} />}
+                                <h4 className="text-lg font-bold lg:text-2xl">
+                                    {title}
+                                </h4>
+                                <p className="text-sm lg:text-base">
+                                    {description}
+                                </p>
+                            </div>
+                        )
+                    )}
                 </div>
+                <ContactForm />
             </div>
-
-            <ContainerPrimary className="relative space-y-5 lg:py-14">
-                <div className="markdown rounded-lg lg:p-7 lg:shadow-xl">
-                    <Markdown remarkPlugins={[remarkGfm]}>
-                        {aboutUsData[locale]}
-                    </Markdown>
-                </div>
-            </ContainerPrimary>
         </LayoutMobile>
     )
 }

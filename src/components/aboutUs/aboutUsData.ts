@@ -3,139 +3,157 @@ const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
 const supportAddressEN = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_EN
 const supportAddressDARI = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_DARI
 const supportAddressPS = process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_PS
+export const aboutUsData = {
+    en: [
+        {
+            title: 'Revolutionizing Online Shopping in Afghanistan',
+            description: `In a world where online shopping has become an essential part of daily life, Afghanistan still faces many challenges. Finding quality products, transparent pricing, and fast delivery remain major concerns. 4Sough was founded with a clear mission: to create a seamless, trustworthy, and affordable digital shopping experience for everyone.
+        We believe access to essential goods should not be limited by time or location. That’s why we designed 4Sough to allow customers to order the products they need with just a few clicks and have them delivered right to their door—without the need to visit a store.`,
+        },
+        {
+            title: 'How Did We Start?',
+            description:
+                'The idea of 4Sough came from a real need in the Afghan market. Our team, with years of experience in retail and supply chain management, recognized that customers were struggling with limited product variety, unclear pricing, and unreliable delivery. So we decided to remove these barriers and build 4Sough as a bridge between customers and quality products.',
+        },
+        {
+            title: 'Why Choose Us?',
+            description:
+                'The idea of 4Sough came from a real need in the Afghan market. Our team, with years of experience in retail and supply chain management, recognized that customers were struggling with limited product variety, unclear pricing, and unreliable delivery. So we decided to remove these barriers and build 4Sough as a bridge between customers and quality products.',
+        },
+    ],
+    'fa-AF': [
+        {
+            title: 'انقلاب در خرید آنلاین در افغانستان',
+            description: `در دنیایی که خرید آنلاین به بخش ضروری زندگی روزمره تبدیل شده است، افغانستان هنوز با چالش‌های زیادی روبرو است. یافتن محصولات باکیفیت، قیمت‌گذاری شفاف و تحویل سریع همچنان از نگرانی‌های اصلی مردم است. 4Sough با یک مأموریت روشن تأسیس شد: ایجاد یک تجربه خرید دیجیتالی یکپارچه، قابل‌اعتماد و مقرون‌به‌صرفه برای همه.
+ما باور داریم که دسترسی به کالاهای ضروری نباید به زمان یا مکان محدود باشد. به همین دلیل 4Sough را طراحی کردیم تا مشتریان بتوانند فقط با چند کلیک، محصولات مورد نیاز خود را سفارش دهند و درب منزل تحویل بگیرند — بدون نیاز به مراجعه حضوری.`,
+        },
+        {
+            title: 'چگونه شروع کردیم؟',
+            description:
+                'ایده 4Sough از یک نیاز واقعی در بازار افغانستان شکل گرفت. تیم ما با سال‌ها تجربه در بخش خرده‌فروشی و مدیریت زنجیره تأمین دریافت که مشتریان با مشکلاتی چون تنوع پایین محصولات، قیمت‌گذاری نامشخص و تحویل غیرقابل اعتماد مواجه‌اند. به همین دلیل تصمیم گرفتیم این موانع را از بین ببریم و 4Sough را به عنوان پلی میان مشتریان و محصولات باکیفیت ایجاد کنیم.',
+        },
+        {
+            title: 'چرا ما را انتخاب کنید؟',
+            description:
+                'ایده 4Sough از یک نیاز واقعی در بازار افغانستان شکل گرفت. تیم ما با سال‌ها تجربه در بخش خرده‌فروشی و مدیریت زنجیره تأمین دریافت که مشتریان با مشکلاتی چون تنوع پایین محصولات، قیمت‌گذاری نامشخص و تحویل غیرقابل اعتماد مواجه‌اند. به همین دلیل تصمیم گرفتیم این موانع را از بین ببریم و 4Sough را به عنوان پلی میان مشتریان و محصولات باکیفیت ایجاد کنیم.',
+        },
+    ],
+    ps: [
+        {
+            title: 'په افغانستان کې د آنلاین پیرود انقلابي کول',
+            description: `په داسې نړۍ کې چې آنلاین پیرود د ورځني ژوند یوه مهمه برخه ګرځېدلې، افغانستان لا هم له ډېرو ننګونو سره مخ دی. د باکیفیته محصولاتو موندل، شفاف قیمتونه، او چټکه تحویلي لا هم د مشتریانو لپاره مهمې اندیښنې دي. 4Sough د یو روښانه هدف سره جوړ شو: د ټولو لپاره یو بې‌خنډه، باوري او ارزانه ډیجیټلي پیرود تجربه رامنځته کول.
+موږ باور لرو چې اړین توکو ته لاسرسی باید د وخت یا ځای له امله محدود نه وي. له همدې امله مو 4Sough داسې ډیزاین کړ چې مشتریان وکولی شي یوازې د څو کلیکونو په واسطه خپل اړین محصولات فرمایش کړي او په کور کې یې ترلاسه کړي — پرته له دې چې دوکان ته لاړ شي.`,
+        },
+        {
+            title: 'موږ څنګه پیل وکړ؟',
+            description:
+                'د 4Sough مفکوره د افغانستان په بازار کې د یوې واقعي اړتیا له مخې رامنځته شوه. زموږ ټیم چې په پرچون پلور او عرضې زنځیر کې کلونه تجربه لري، ولیدل چې مشتریان له ستونزو سره مخ دي لکه د محصولاتو کم تنوع، ناواضح قیمتونه، او غیر باور وړ تحویلي. له همدې امله مو پرېکړه وکړه چې دا خنډونه له منځه یوسو او 4Sough د مشتریانو او باکیفیته محصولاتو تر منځ د یو پل په توګه جوړ کړو.',
+        },
+        {
+            title: 'ولې موږ غوره کړئ؟',
+            description:
+                'د 4Sough مفکوره د افغانستان په بازار کې د یوې واقعي اړتیا له مخې رامنځته شوه. زموږ ټیم چې په پرچون پلور او عرضې زنځیر کې کلونه تجربه لري، ولیدل چې مشتریان له ستونزو سره مخ دي لکه د محصولاتو کم تنوع، ناواضح قیمتونه، او غیر باور وړ تحویلي. له همدې امله مو پرېکړه وکړه چې دا خنډونه له منځه یوسو او 4Sough د مشتریانو او باکیفیته محصولاتو تر منځ د یو پل په توګه جوړ کړو.',
+        },
+    ],
+}
 
-export default {
-    en: `
-**About Us – 4Sough**
+export const cartData = {
+    'fa-AF': [
+        {
+            icon: 'truck',
+            title: 'دسترسی آسان',
+            description:
+                'مشتریان در سراسر افغانستان می‌توانند تنها با چند کلیک به طیف گسترده‌ای از محصولات دسترسی داشته باشند.',
+        },
+        {
+            icon: 'coin',
+            title: 'قیمت‌گذاری منصفانه و شفاف',
+            description:
+                'با حذف واسطه‌ها و مدیریت مستقیم زنجیره تأمین، قیمت‌ها را بهینه‌سازی کرده‌ایم تا مشتریان بهترین ارزش را دریافت کنند.',
+        },
+        {
+            icon: 'truck',
+            title: 'تحویل سریع و مطمئن',
+            description:
+                'همکاری ما با شرکت‌های لجستیکی باعث شده است که سفارشات در کمترین زمان ممکن به دست مشتریان برسد.',
+        },
+        {
+            icon: 'gift',
+            title: 'برنامه‌های وفاداری و پاداش',
+            description:
+                'مشتریان با هر خرید امتیاز کسب می‌کنند که می‌توانند آن را برای تخفیف‌ها و پیشنهادات ویژه استفاده کنند',
+        },
+        {
+            icon: 'truck',
+            title: 'نوآوری مستمر',
+            description:
+                'ما دائماً از مشتریان خود یاد می‌گیریم و بر اساس بازخورد و نیازهای آن‌ها خدمات خود را بهبود می‌بخشیم.',
+        },
+    ],
 
-**Revolutionizing Online Shopping in Afghanistan**
+    ps: [
+        {
+            icon: 'truck',
+            title: 'اسانه لاسرسی',
+            description:
+                'پېرودونکي په ټوله افغانستان کې کولی شي یوازې د څو کلیکونو له لارې پراخو محصولاتو ته لاسرسی ومومي.',
+        },
+        {
+            icon: 'coin',
+            title: 'عادلانه او روڼ قیمتونه',
+            description:
+                'موږ د منځګړو لرې کولو او د عرضې زنځیر مستقیم مدیریت له لارې قیمتونه اصلاح کړي، ترڅو مشتریانو ته غوره ارزښت برابر کړو.',
+        },
+        {
+            icon: 'truck',
+            title: 'چټک او باوري تحویلي',
+            description:
+                'زموږ همکاري له لوژستیکي شرکتونو سره دا ممکنه کړې چې فرمایشونه په کم وخت کې د مشتریانو لاس ته ورسیږي.',
+        },
+        {
+            icon: 'gift',
+            title: 'وفادارۍ او انعام پروګرامونه',
+            description:
+                'مشتریان له هر پیرود سره امتیاز ترلاسه کوي، کوم چې کولی شي د تخفیفونو او ځانګړو وړاندیزونو لپاره وکاروي.',
+        },
+        {
+            icon: 'truck',
+            title: 'د دوامداره نوښت تعهد',
+            description:
+                'موږ تل له خپلو مشتریانو زده کړه کوو او د هغوی د نظریاتو او اړتیاوو پر بنسټ خپلې خدمات ښه کوو.',
+        },
+    ],
 
-In a world where online shopping has become an essential part of everyday life, Afghanistan still faces numerous challenges in this sector. Finding high-quality products, transparent pricing, and fast delivery remain significant concerns for customers. 4Sough was founded with a clear mission: **to create a seamless, reliable, and affordable digital shopping experience for everyone.**
-
-We believe that access to essential goods should not be limited by location or time. That’s why we designed 4Sough—to allow customers to **order their desired products with just a few clicks and have them delivered to their doorstep, eliminating the need for physical store visits.**
-
----
-
-### **How We Started**
-
-The idea for 4Sough was born from a genuine market need in Afghanistan. Our team had years of experience in retail and supply chain management and noticed that customers struggled with **a lack of product variety, non-transparent pricing, and unreliable delivery services.** That’s when we decided to remove these barriers and establish 4Sough as **a bridge between customers and high-quality products.**
-
----
-
-### **Why Choose Us?**
-
-We believe that online shopping should be **easy, transparent, and trustworthy.** That’s why 4Sough is built on five core principles:
-
-✔ **Seamless Access:** Customers across Afghanistan can browse a diverse range of products with just a few clicks.
-
- ✔ **Fair and Transparent Pricing:** By eliminating middlemen and directly managing the supply chain, we offer optimized prices so customers get the best value.
-
- ✔ **Fast and Reliable Delivery:** Our logistics partnerships ensure that orders reach customers as quickly as possible.
-
- ✔ **Loyalty & Reward Programs:** Customers earn points with every purchase, which can be redeemed for discounts and exclusive offers.
-
- ✔ **Continuous Innovation:** We actively learn from our customers and continuously improve our services based on their feedback and needs.
-
----
-
-### **Get in Touch**
-
-We’re always eager to hear from you\! If you have any suggestions or would like to learn more about 4Sough, feel free to reach out to us:
-
-📧 **Email:** \` ${supportEmail} \`  
-📞 **Phone:** \` ${supportPhone} \`  
-📍 **Address:** \` ${supportAddressEN} \`  
-
-We’re here to enhance your online shopping experience\! 
-
-
-    `,
-    'fa-AF': `
-# درباره ما – 4Sough  
-
-## انقلاب در خرید آنلاین در افغانستان  
-
-در دنیایی که خرید آنلاین به بخش ضروری زندگی روزمره تبدیل شده است، افغانستان هنوز با چالش‌های متعددی در این بخش روبه‌رو است. یافتن محصولات باکیفیت، قیمت‌گذاری شفاف، و تحویل سریع همچنان از نگرانی‌های اصلی مشتریان محسوب می‌شود. **4Sough** با یک مأموریت روشن تأسیس شد: ایجاد یک تجربه خرید دیجیتالی یکپارچه، قابل‌اعتماد و مقرون‌به‌صرفه برای همه.  
-
-ما معتقدیم که دسترسی به کالاهای ضروری نباید به مکان یا زمان محدود باشد. به همین دلیل **4Sough** را طراحی کردیم تا مشتریان بتوانند تنها با چند کلیک محصولات موردنظرشان را سفارش داده و آن‌ها را درب منزل خود دریافت کنند، بدون نیاز به مراجعه حضوری به فروشگاه‌ها.  
-
----
-
-## چگونه شروع کردیم؟  
-
-ایده **4Sough** از یک نیاز واقعی در بازار افغانستان شکل گرفت. تیم ما سال‌ها تجربه در خرده‌فروشی و مدیریت زنجیره تأمین داشت و متوجه شد که مشتریان با مشکلاتی مانند کمبود تنوع محصولات، قیمت‌گذاری غیرشفاف، و خدمات تحویل غیرقابل‌اعتماد مواجه هستند. از همین رو، تصمیم گرفتیم این موانع را از بین ببریم و **4Sough** را به عنوان پلی میان مشتریان و محصولات باکیفیت ایجاد کنیم.  
-
----
-
-## چرا ما را انتخاب کنید؟  
-
-ما معتقدیم که خرید آنلاین باید **ساده، شفاف و قابل‌اعتماد** باشد. به همین دلیل، **4Sough** بر اساس پنج اصل اساسی ساخته شده است:  
-
-✔ **دسترسی آسان:** مشتریان در سراسر افغانستان می‌توانند تنها با چند کلیک به طیف گسترده‌ای از محصولات دسترسی داشته باشند.  
-
-✔ **قیمت‌گذاری منصفانه و شفاف:** با حذف واسطه‌ها و مدیریت مستقیم زنجیره تأمین، قیمت‌ها را بهینه‌سازی کرده‌ایم تا مشتریان بهترین ارزش را دریافت کنند.  
-
-✔ **تحویل سریع و مطمئن:** همکاری ما با شرکت‌های لجستیکی باعث شده است که سفارشات در کمترین زمان ممکن به دست مشتریان برسد.  
-
-✔ **برنامه‌های وفاداری و پاداش:** مشتریان با هر خرید امتیاز کسب می‌کنند که می‌توانند آن را برای تخفیف‌ها و پیشنهادات ویژه استفاده کنند.  
-
-✔ **نوآوری مستمر:** ما دائماً از مشتریان خود یاد می‌گیریم و بر اساس بازخورد و نیازهای آن‌ها خدمات خود را بهبود می‌بخشیم.  
-
----
-
-## با ما در تماس باشید  
-
-ما همیشه مشتاق شنیدن نظرات شما هستیم! اگر پیشنهادی دارید یا می‌خواهید درباره **4Sough** بیشتر بدانید، با ما در تماس باشید:  
-
-📧 **ایمیل:** \` ${supportEmail} \`  
-📞 **تلفن:** \` ${supportPhone} \`  
-📍 **آدرس:** \` ${supportAddressDARI} \`  
-
-ما اینجاییم تا تجربه خرید آنلاین شما را بهبود ببخشیم! 🚀  
-
-    `,
-    ps: `
-# زموږ په اړه – 4Sough  
-
-## په افغانستان کې د آنلاین پیرود انقلابي بدلون  
-
-په داسې نړۍ کې چې آنلاین پیرود د ورځني ژوند مهمه برخه ګرځېدلې، افغانستان لا هم په دې برخه کې له ګڼو ستونزو سره مخ دی. د لوړ کیفیت محصولاتو موندل، روڼ قیمتونه، او ګړندی تحویل لا هم د پیرودونکو اساسي اندیښنې دي. **4Sough** د یوې روښانه موخې سره رامنځته شو: د ټولو لپاره د یو اسانه، باوري، او ارزانه ډیجیټلي پیرود تجربې جوړول.  
-
-موږ باور لرو چې د اساسي توکو لاسرسی باید د ځای یا وخت لخوا محدود نشي. له همدې امله، **4Sough** مو ډیزاین کړ، ترڅو پیرودونکي وکولی شي یوازې د څو کلیکونو په واسطه خپلې خوښې محصولات سفارش کړي او د کور وره ته یې تحویل شي، پرته له دې چې فزیکي پلورنځیو ته لاړ شي.  
-
----
-
-## موږ څنګه پیل وکړ؟  
-
-د **4Sough** مفکوره د افغانستان د بازار له یوې واقعي اړتیا څخه سرچینه اخلي. زموږ ټیم د پرچون پلور او اکمالاتي سلسلې مدیریت کې کلونه تجربه درلوده او ولیدل چې پیرودونکي د محصولاتو د کمښت، غیرشفاف قیمتونو، او غیرمعتبره تحویلي خدماتو سره مخ دي. له همدې امله، موږ پریکړه وکړه چې دا خنډونه لرې کړو او **4Sough** د پیرودونکو او لوړ کیفیت لرونکو محصولاتو ترمنځ یو پُل وګرځوو.  
-
----
-
-## ولې موږ غوره کړئ؟  
-
-موږ باور لرو چې آنلاین پیرود باید **آسان، روڼ، او باوري** وي. له همدې امله، **4Sough** پر پنځو اساسي اصولو ولاړ دی:  
-
-✔ **اسانه لاسرسی:** د افغانستان په ګوټ ګوټ کې پیرودونکي کولی شي یوازې د څو کلیکونو په واسطه بېلابېل محصولات وپلټي.  
-
-✔ **منصفانه او روڼ قیمتونه:** موږ منځګړي حذف کړي او اکمالاتي سلسله مو مستقیم مدیریت کړې، ترڅو پیرودونکي غوره قیمتونه ترلاسه کړي.  
-
-✔ **چټک او باوري تحویل:** زموږ د لوژستیکي شریکانو له لارې، موږ ډاډه یو چې پیرودونکي خپل فرمایشونه په تر ټولو لنډ ممکن وخت کې ترلاسه کړي.  
-
-✔ **وفاداري او انعامونه:** پیرودونکي د هر پیرود له لارې امتیازونه ترلاسه کوي، چې بیا یې د تخفیفونو او ځانګړو وړاندیزونو لپاره کارولی شي.  
-
-✔ **دوامداره نوښت:** موږ د خپلو پیرودونکو نظریات ته غوږ نیسو او د هغوی اړتیاو ته په کتو خپل خدمات ښه کوو.  
-
----
-
-## له موږ سره اړیکه ونیسئ  
-
-موږ تل ستاسو نظریات اورېدو ته لیواله یو! که تاسو کومه مشوره لرئ یا د **4Sough** په اړه نور معلومات ترلاسه کول غواړئ، له موږ سره اړیکه ونیسئ:  
-
-📧 **بریښنالیک:** \` ${supportEmail} \`  
-📞 **تلیفون:** \` ${supportPhone} \`  
-📍 **پته:** \` ${supportAddressPS} \`  
-
-موږ دلته یو ترڅو ستاسو د آنلاین پیرود تجربه لا ښه کړو! 🚀  
-
-    `,
+    en: [
+        {
+            icon: 'truck',
+            title: 'Easy Access',
+            description:
+                'Customers across Afghanistan can access a wide range of products with just a few clicks.',
+        },
+        {
+            icon: 'coin',
+            title: 'Fair and Transparent Pricing',
+            description:
+                'By removing intermediaries and managing the supply chain directly, we’ve optimized prices to offer the best value to our customers.',
+        },
+        {
+            icon: 'truck',
+            title: 'Fast and Reliable Delivery',
+            description:
+                'Our collaboration with logistics companies ensures orders reach customers in the shortest possible time.',
+        },
+        {
+            icon: 'gift',
+            title: 'Loyalty & Rewards Programs',
+            description:
+                'With every purchase, customers earn points they can redeem for discounts and special offers.',
+        },
+        {
+            icon: 'truck',
+            title: 'Continuous Innovation',
+            description:
+                'We constantly learn from our customers and improve our services based on their feedback and needs.',
+        },
+    ],
 }

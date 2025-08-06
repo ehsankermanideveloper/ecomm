@@ -309,7 +309,7 @@
     "your-orders": "سفارش‌های شما",
     "return-&-replacements": "بازگشت و تعویض",
     "company": "شرکت",
-    "about-us": "درباره ما",
+    "about-us": "درباره 4Sough",
     "help-&-support": "راهنما و پشتیبانی",
     "seller-center": "مرکز فروشندگان",
     "need-help": "نیاز به کمک",
@@ -572,5 +572,11 @@
     "Add-an-email-address-will-enhance-your-security-and-you-can-also-received-security-notification-via-email-You-can-also-use-your-email-address-to-sign-in-to-your-account-via-OTP": "اضافه کردن آدرس ایمیل امنیت حساب‌تان را افزایش می‌دهد و می‌توانید اعلان‌های امنیتی را از طریق ایمیل دریافت کنید. همچنین می‌توانید با استفاده از آدرس ایمیل تان از طریق رمز یک‌بار مصرف (OTP) وارد حساب‌تان شوید.",
     "add-email-address": "اضافه کردن ایمیل",
     "Do-not-have-email-address": "ایمیل ندارید؟",
-    "skip": "رد کردن"
+    "skip": "رد کردن",
+    "noResultsSearch": "نتیجه‌ای یافت نشد{query, select, undefined {} other { برای “{query}”}}",
+    "noResultsSearchDescription": "لطفاً جستجو را مجدداً انجام دهید یا گزینه‌های دیگر را انتخاب کنید.",
+    "go-to-home": "رفتن به صفحه اصلی",
+    "see-all-departments": "مشاهده همه بخش‌ها",
+    "contact-us-subtitle": "با ما در ارتباط باشید برای پشتیبانی، درخواست‌ها یا بازخورد",
+    "about-subtitle": "داستان، ارزش‌ها و مأموریت 4Sough را در راستای تعهد به کیفیت و اعتماد کشف کنید."
 }
