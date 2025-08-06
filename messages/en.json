@@ -36,7 +36,7 @@
     "your-orders": "Your Orders",
     "return-&-replacements": "Return & Replacements",
     "company": "Company",
-    "about-us": "About Us",
+    "about-us": "About 4Sough",
     "help-&-support": "Help & Support",
     "seller-center": "Seller Center",
     "need-help": "Need Help",
@@ -577,5 +577,7 @@
     "noResultsSearch": "No Results Found{query, select, undefined {} other { for “{query}”}}",
     "noResultsSearchDescription": "Try adjusting your search or filter options to find what you’re looking for.",
     "go-to-home": "Go to Home",
-    "see-all-departments": "See All Departments"
+    "see-all-departments": "See All Departments",
+    "contact-us-subtitle": "Get in Touch with Us for Support, Inquiries, or Feedback",
+    "about-subtitle": "Discover the Story, Values, and Mission Behind 4Sough’s Commitment to Quality and Trust."
 }

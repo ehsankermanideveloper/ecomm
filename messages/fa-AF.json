@@ -308,7 +308,7 @@
     "your-orders": "سفارش‌های شما",
     "return-&-replacements": "بازگشت و تعویض",
     "company": "شرکت",
-    "about-us": "درباره ما",
+    "about-us": "درباره 4Sough",
     "help-&-support": "راهنما و پشتیبانی",
     "seller-center": "مرکز فروشندگان",
     "need-help": "نیاز به کمک",
@@ -575,5 +575,7 @@
     "noResultsSearch": "نتیجه‌ای یافت نشد{query, select, undefined {} other { برای “{query}”}}",
     "noResultsSearchDescription": "لطفاً جستجو را مجدداً انجام دهید یا گزینه‌های دیگر را انتخاب کنید.",
     "go-to-home": "رفتن به صفحه اصلی",
-    "see-all-departments": "مشاهده همه بخش‌ها"
+    "see-all-departments": "مشاهده همه بخش‌ها",
+    "contact-us-subtitle": "با ما در ارتباط باشید برای پشتیبانی، درخواست‌ها یا بازخورد",
+    "about-subtitle": "داستان، ارزش‌ها و مأموریت 4Sough را در راستای تعهد به کیفیت و اعتماد کشف کنید."
 }

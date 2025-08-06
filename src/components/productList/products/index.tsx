@@ -71,14 +71,14 @@ const Products: FC<ProductsProps> = ({
                         {t('go-to-home')}
                     </Button>
 
-                    <Button
+                    {/* <Button
                         type="button"
                         variant={'link'}
                         className="text-base font-semibold text-primary-600 underline"
                         onClick={() => router.push('/search')}
                     >
                         {t('see-all-departments')}
-                    </Button>
+                    </Button> */}
                 </div>
             ) : (
                 <div className={cn('grid w-full grid-cols-12 gap-6')}>
