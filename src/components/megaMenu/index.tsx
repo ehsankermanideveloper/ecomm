@@ -14,6 +14,7 @@ import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
+import ShowLocation from './ShowLocation'
 
 export function MegaMenu() {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
@@ -95,9 +96,9 @@ export function MegaMenu() {
                                     </Link>
                                 </NavigationMenuItem>
                             ))} */}
-                        {/* <NavigationMenuItem>
-                                <ShowLocation />
-                            </NavigationMenuItem> */}
+                        <NavigationMenuItem>
+                            <ShowLocation />
+                        </NavigationMenuItem>
                         <NavigationMenuItem>
                             <SelectLanguage variant="secondary" />
                         </NavigationMenuItem>

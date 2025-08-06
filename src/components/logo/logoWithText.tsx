@@ -1,8 +1,10 @@
 import type { FC } from 'react'
 import Image from 'next/image'
 import Logo from '../../../public/logo.svg'
+import LogoFA from '../../../public/logofa.svg'
 import { Link } from '@/navigation'
 import { cn } from '@/lib/utils'
+import useLocale from '@/hooks/useLocale'
 
 interface LogoWithTextProps {
     className?: string
@@ -10,11 +12,12 @@ interface LogoWithTextProps {
 }
 
 const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
+    const { locale } = useLocale()
     if (link)
         return (
             <Link href={'/'} className="relative flex min-w-fit flex-row gap-2">
                 <Image
-                    src={Logo}
+                    src={locale?.localeCode === 'en' ? Logo : LogoFA}
                     alt=""
                     className={cn('h-10 w-32 lg:h-12 lg:w-36', className)}
                     width={200}
