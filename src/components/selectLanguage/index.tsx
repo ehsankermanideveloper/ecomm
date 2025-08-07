@@ -16,13 +16,13 @@ import {
     SelectTrigger,
 } from '../ui/select'
 import useUserData from '@/queries/user/useUserData'
+import Image from 'next/image'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
 }
 
 const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
-
     const { locales, locale } = useLocale()
     const { replace } = useRouter()
     const pathname = usePathname()
@@ -74,10 +74,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                     )}
                 >
                     {variant === 'primary' && (
-                        <img
-                            src={`https://flagsapi.com/${locale?.countryCode}/flat/24.png`}
-                            alt=""
-                        />
+                        <Image width={20} height={20} src={locale?.flagUrl ?? ''} alt="" />
                     )}
 
                     {variant === 'secondary' && (
@@ -95,10 +92,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                                 value={language?.localeCode}
                             >
                                 <div className="flex items-center gap-1">
-                                    <img
-                                        src={`https://flagsapi.com/${language?.countryCode}/flat/24.png`}
-                                        alt=""
-                                    />
+                                    <Image height={20} width={20} src={language?.flagUrl ?? ''} alt="" />
                                     <span id="language-text">
                                         {language?.localeName}
                                     </span>

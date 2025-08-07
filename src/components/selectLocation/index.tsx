@@ -2,15 +2,21 @@ import type { FC } from 'react'
 import { Button } from '../ui/button'
 import SearchBox from './SearchBox'
 import SelectLocationMap from '../map/SelectLocationMap'
+import { Location } from '@/queries/addresses/addresses'
 
-interface SelectLocationProps {}
+interface SelectLocationProps {
+    location: Location
+}
 
-const SelectLocation: FC<SelectLocationProps> = ({}) => {
+const SelectLocation: FC<SelectLocationProps> = ({ location }) => {
     return (
         <div className="relative flex h-full w-full flex-col justify-between gap-4 overflow-hidden bg-white">
             <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
                 <SearchBox className="absolute z-10 ms-[5%] mt-[1.875rem] w-[90%]" />
-                <SelectLocationMap />
+                <SelectLocationMap
+                   
+                    initialMarkers={[location]}
+                />
             </div>
 
             <div className="hidden w-full flex-row items-center justify-between lg:flex">

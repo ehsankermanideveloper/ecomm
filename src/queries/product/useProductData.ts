@@ -28,7 +28,7 @@ export type GetProductBySlugResult = {
     attributes: AttributesProps[]
     suggestedProductInstances: SuggestedInstanceProps[]
 }
-const getProductBySlug = async (
+export const getProductBySlug = async (
     slug: string
 ): Promise<Response<GetProductBySlugResult>> => {
     const response = await fetchWithAuthWithoutTranslate(

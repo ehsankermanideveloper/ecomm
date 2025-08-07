@@ -1,6 +1,7 @@
 'use client'
 import { AuthModal } from '@/components/auth/AuthModal'
 import useFooterData from '@/components/footer/useFooterData'
+import Logout from '@/components/logout/Logout'
 import SelectLanguage from '@/components/selectLanguage'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
@@ -26,16 +27,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const userData = data?.user?.user
 
     const { setModal, hideModal } = useShowModal()
-    const dispatch = useAppDispatch()
-    const queryClient = useQueryClient()
     const t = useTranslations()
     const { account, company } = useFooterData()
-
-    const handleLogout = async () => {
-        await dispatch(logout())
-        queryClient.removeQueries({ queryKey: ['userData'] })
-        window.location.reload()
-    }
 
     const HeaderInfo = () => {
         return (
@@ -162,8 +155,10 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             </MenuSectionLayout>
 
             {userData && (
-                <li onClick={handleLogout}>
-                    <MenuItemLayout>{t('logout')}</MenuItemLayout>
+                <li>
+                    <MenuItemLayout>
+                        <Logout />
+                    </MenuItemLayout>
                 </li>
             )}
         </ul>

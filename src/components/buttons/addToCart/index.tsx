@@ -24,12 +24,12 @@ export default function ButtonAddToCart({
     const { addToCart, cart } = useCartActions()
     const { suggestedInstance, canAddToCart } = useProductData()
 
-    useEffect(()=>{
-        if(open)
-            setTimeout(() => {
-                setOpen(false)
-            }, 5000);
-    },[open])
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            if (open) setOpen(false)
+        }, 5000)
+        return clearTimeout(timer)
+    }, [open])
 
     const amount = suggestedInstance?.amount
     const productId = productInstanceId ?? suggestedInstance?.id
@@ -123,15 +123,16 @@ export default function ButtonAddToCart({
                 <Modal2
                     className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                     open={open}
+                    onClose={() => setOpen(false)}
                     // closeTime={open ? 4000 : undefined}
                     modalName=""
                     trigger={''}
-                    component={
+                    component={() => (
                         <ModalAddToCart
                             {...cart}
                             productInstanceId={productId}
                         />
-                    }
+                    )}
                 />
 
                 <ButtonModal

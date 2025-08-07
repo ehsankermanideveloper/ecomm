@@ -29,7 +29,7 @@ const NewAddress: FC<NewAddressProps> = ({
         address,
         location,
     }: {
-        location: Location
+        location: Partial<Location>
         address: GetAddressWithLocationType
     }) => {
         setLocation({ ...location, address })
