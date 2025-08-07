@@ -359,7 +359,8 @@
     "menu": "Menu",
     "welcome": "Welcome to 4sough",
     "sign": "Sign in Or Sign up",
-    "close": "Close menu",
+    "close": "Close",
+    "close-menu": "Close menu",
     "copied": "The site address was copied!",
     "product-gallery": "Product Gallery",
     "for-order-delivery-please-add-your-address": "For order delivery, please add your address.",
@@ -586,5 +587,11 @@
     "view-products": "View Products",
     "wishlist-empty-description": "Save your favorite items here for easy access and faster orders.",
     "remove-from-favorites": "Remove from Favorites",
-    "remove-from-favorites-message": "Are you sure you want to remove this product from your favorites list?"
+    "remove-from-favorites-message": "Are you sure you want to remove this product from your favorites list?",
+    "map-loading": "Loading map...",
+    "address-pin-map": "Address Pin on the Map",
+    "map-pin-reference": "Here is the pin of your address on the map for precise reference.",
+    "map-failed": "Failed to load the map. Please try again.",
+    "default-address": "Default Address",
+    "other-address": "Other Address"
 }

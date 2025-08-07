@@ -3,7 +3,6 @@ import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-import GoogleProvider from '@/appProviders/GoogleProvider'
 import AddNewAddressModal from '@/components/checkout/address/components/AddNewAddressModal'
 import OptionButton from '@/components/optionButton'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
@@ -126,7 +125,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     )
 
     return (
-        <GoogleProvider>
+        <>
             <Modal2
                 trigger=""
                 modalName=""
@@ -235,7 +234,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     </div>
                 </section>
             </div>
-        </GoogleProvider>
+        </>
     )
 }
 export default ShowAddress
