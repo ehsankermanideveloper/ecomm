@@ -1,14 +1,12 @@
 'use client'
 
 import { AddressType } from '@/queries/addresses/addresses'
+import { GoogleMap, Marker } from '@react-google-maps/api'
 import { Map } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { Dispatch, SetStateAction, useState } from 'react'
 import Modal2 from '../modals/modal2'
 import { Button } from '../ui/button'
-import { Dispatch, SetStateAction, useState } from 'react'
-import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api'
-import { useTranslations } from 'next-intl'
-
-const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
 
 type Props = {
     addressName?: string
@@ -52,20 +50,9 @@ const MapPreviewMarkerModal = ({
 }) => {
     const t = useTranslations()
 
-    if (typeof window === 'undefined') return null
-
-    const { isLoaded, loadError } = useJsApiLoader({
-        googleMapsApiKey: GOOGLE_MAPS_API_KEY,
-        libraries: ['places'],
-    })
-
     const position = {
         lat: location?.latitude as number,
         lng: location?.longitude as number,
-    }
-
-    if (loadError) {
-        return <div className="p-6 text-red-500">{t('map-failed')}</div>
     }
 
     return (
@@ -87,17 +74,13 @@ const MapPreviewMarkerModal = ({
                     {location?.address?.address}
                 </p>
 
-                {isLoaded ? (
-                    <GoogleMap
-                        mapContainerStyle={{ width: '100%', height: '500px' }}
-                        center={position}
-                        zoom={14}
-                    >
-                        <Marker position={position} />
-                    </GoogleMap>
-                ) : (
-                    <p>{t('map-loading')}</p>
-                )}
+                <GoogleMap
+                    mapContainerStyle={{ width: '100%', height: '500px' }}
+                    center={position}
+                    zoom={14}
+                >
+                    <Marker position={position} />
+                </GoogleMap>
 
                 <p className="text-sm font-semibold text-grayscale-700">
                     {t('address-shipment')}
