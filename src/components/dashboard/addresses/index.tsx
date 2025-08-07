@@ -73,6 +73,7 @@ export default function Addresses({ className }: Props) {
                                     <AddressCart
                                         address={address}
                                         type="preview"
+                                        key={address?.id}
                                     />
                                 ))}
                             </div>
