@@ -88,10 +88,7 @@ export default function ReviewWaitingCard({
                         }
                         component={(props) => (
                             <ModalWriteReview
-                                productId={{
-                                    productId: product?.product?.id,
-                                    slug: product?.productInstance?.slug,
-                                }}
+                                slug={product?.productInstance?.slug}
                                 onClose={() => {
                                     refetch()
                                     props.handleClose()
