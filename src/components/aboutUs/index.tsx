@@ -38,6 +38,12 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                             <div
                                 key={`cart-item-${index}`}
                                 className="flex flex-col gap-2 rounded-2xl bg-primary-500 p-6 font-medium text-white lg:gap-4"
+                                style={{
+                                    backgroundImage:
+                                        'url(/images/about-cart-bg.png)',
+                                    backgroundSize: 'cover',
+                                    backgroundPosition: 'center',
+                                }}
                             >
                                 {icon === 'truck' && (
                                     <TruckFast
@@ -52,17 +58,13 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                                 )}
                                 {icon === 'coin' && <UsdCoin size={32} />}
                                 {icon === 'gift' && <Gift size={32} />}
-                                <h4 className="text-lg font-bold lg:text-2xl">
-                                    {title}
-                                </h4>
-                                <p className="text-sm lg:text-base">
-                                    {description}
-                                </p>
+                                <h4 className="text-lg font-bold">{title}</h4>
+                                <p className="text-sm">{description}</p>
                             </div>
                         )
                     )}
                 </div>
-                <ContactForm />
+                <ContactForm bg={true} />
             </div>
         </LayoutMobile>
     )

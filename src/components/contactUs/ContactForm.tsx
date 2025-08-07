@@ -12,9 +12,11 @@ import { toast } from 'react-toastify'
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE as string
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL as string
 
-interface ContactFormProps {}
+interface ContactFormProps {
+    bg?: boolean
+}
 
-const ContactForm: FC<ContactFormProps> = ({}) => {
+const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
     const locale = useLocale()
 
     const t = useTranslations()
@@ -67,11 +69,17 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                 return process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_DARI as string
         }
     }, [locale])
+
+    const bgStyle = bg
+        ? {
+              backgroundImage: 'url(/images/contact-us-bg.png)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+          }
+        : {}
+
     return (
-        <div
-            className="space-y-6"
-            style={{ backgroundImage: "url('/contact-bg.png')" }}
-        >
+        <div className="space-y-6" style={bgStyle}>
             <div className="space-y-2">
                 <p className="text-2xl font-bold text-grayscale-950">
                     {t('contact-us')}

@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
-import { CartItem } from '@/redux/cart/cartSlice'
-import { Shop, Trash } from 'iconsax-react'
-import ShowItemQuantity from './components/ShowItemQuantity'
+import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import CartDelete from './components/CartDelete'
+import ShowItemQuantity from './components/ShowItemQuantity'
 
 interface CartPageProps {
     className?: string
@@ -25,10 +25,6 @@ const CartPage: FC<CartPageProps> = ({
     const t = useTranslations()
     const [productId, setProductId] = useState<string | undefined>()
     const { cart, deleteItemFromCart } = useCartActions()
-
-    const handleDeleteItem = ({ itemId }: { itemId: string }) => {
-        deleteItemFromCart?.mutateAsync(itemId)
-    }
 
     const ShowItem = () => {
         return cart?.cartItems?.map((product, index) => (
@@ -170,7 +166,7 @@ const CartPage: FC<CartPageProps> = ({
                     <div className="flex w-full flex-row justify-between">
                         <ShowItemQuantity product={product} />
 
-                        <Button
+                        {/* <Button
                             onClick={() =>
                                 handleDeleteItem({
                                     itemId: product?.id,
@@ -181,7 +177,8 @@ const CartPage: FC<CartPageProps> = ({
                             size="icon"
                         >
                             <Trash className="h-5 w-5 text-[#df5d54]" />
-                        </Button>
+                        </Button> */}
+                        <CartDelete productId={product?.id} />
                     </div>
                 </div>
             </>

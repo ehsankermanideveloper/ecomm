@@ -11,6 +11,7 @@ import { ProductDirection } from './ChangeProductDirectionItem'
 import ProductItem from './ProductItem'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/navigation'
+import useQueryParams from '@/hooks/useQueryParams'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -66,7 +67,7 @@ const Products: FC<ProductsProps> = ({
                     <Button
                         type="button"
                         className="mt-4 rounded-lg bg-primary-600 px-4 py-2 text-base font-semibold"
-                        onClick={() => router.push('/')}
+                        onClick={() => router.replace('/', { scroll: true })}
                     >
                         {t('go-to-home')}
                     </Button>

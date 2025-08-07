@@ -76,7 +76,7 @@ export default function OrderDetails() {
         },
     })
 
-    const { result } = useOrderDetails(code as string)
+    const { result, refetch } = useOrderDetails(code as string)
 
     const paymentMethod = result?.paymentMethod
 
@@ -109,7 +109,13 @@ export default function OrderDetails() {
         if (!repurchase) setRepurchase(true)
     }
     const handleCancel = () => {
-        cancelMutation.mutate(code as string)
+        cancelMutation.mutateAsync(code as string, {
+            onSuccess: (res) => {
+                if (res.success) {
+                    refetch()
+                }
+            },
+        })
     }
 
     const valueContext = {
@@ -186,6 +192,7 @@ export default function OrderDetails() {
                 refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                 refId={result?.id}
                 refType={TicketTypeEnum.ORDER}
+                className="h-[85vh]"
             />
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
