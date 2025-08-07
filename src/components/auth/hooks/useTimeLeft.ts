@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 export default function useTimeLeft({ codeTime }: { codeTime: string | null }) {
-    const [timeLeft, setTimeLeft] = useState<number>(0)
+    const [timeLeft, setTimeLeft] = useState<number>(120)
     const [time, setTime] = useState<number>(0)
 
     useEffect(() => {

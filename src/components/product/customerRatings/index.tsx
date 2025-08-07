@@ -94,6 +94,7 @@ export default function CustomerRatings({
                                 }}
                                 component={(props) => (
                                     <ModalWriteReview
+                                        slug={productInstanceSlug}
                                         onClose={props.handleClose}
                                     />
                                 )}

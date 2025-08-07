@@ -3,27 +3,30 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import Price from '@/components/prices/price'
 import { Button } from '@/components/ui/button'
 import useUrl from '@/hooks/useUrl'
-import useProductData from '@/queries/product/useProductData'
+import { getProductBySlug } from '@/queries/product/useProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
-import { toast } from 'react-toastify'
 
 type Props = {
-    productId?: {
-        productId: string
-        slug: string
-    }
+    slug: string
     onClose?: () => void
 }
 
-export default function ModalWriteReview({ onClose = () => {} }: Props) {
-    const { suggestedInstance, product } = useProductData()
+export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
+    const { data, isLoading, isError } = useQuery({
+        queryKey: [slug],
+        refetchOnMount: false,
+        queryFn: async () => await getProductBySlug(slug as string),
+    })
+    const suggestedInstance = data?.result?.suggestedProductInstances?.[0]
+    const product = data?.result?.product
+
     const t = useTranslations()
     const {
         register,

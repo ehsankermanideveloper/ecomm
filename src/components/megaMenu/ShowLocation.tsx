@@ -24,27 +24,27 @@ const ShowLocation: FC<ShowLocationProps> = ({}) => {
         )
     return null
 
-    return (
-        <Modal2
-            trigger={
-                <Button
-                    variant="ghost"
-                    className="flex flex-row items-center gap-2"
-                    disabled
-                >
-                    <Location className="h-6 w-6" />
-                    <span
-                        dir="ltr"
-                        className="line-clamp-1 flex max-w-40 flex-row justify-start"
-                    >
-                        {user?.address?.postalAddress}
-                    </span>
-                </Button>
-            }
-            component={<SelectLocation location={user?.address?.location} />}
-            className="z-[999] h-[100%] w-[100%] overflow-auto lg:h-[80%] lg:max-w-[60%]"
-            modalName="New Address"
-        />
-    )
+    // return (
+    //     <Modal2
+    //         trigger={
+    //             <Button
+    //                 variant="ghost"
+    //                 className="flex flex-row items-center gap-2"
+    //                 disabled
+    //             >
+    //                 <Location className="h-6 w-6" />
+    //                 <span
+    //                     dir="ltr"
+    //                     className="line-clamp-1 flex max-w-40 flex-row justify-start"
+    //                 >
+    //                     {user?.address?.postalAddress}
+    //                 </span>
+    //             </Button>
+    //         }
+    //         component={<SelectLocation location={user?.address?.location} />}
+    //         className="z-[999] h-[100%] w-[100%] overflow-auto lg:h-[80%] lg:max-w-[60%]"
+    //         modalName="New Address"
+    //     />
+    // )
 }
 export default ShowLocation

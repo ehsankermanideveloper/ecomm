@@ -7,8 +7,8 @@ import { Response } from '../types'
 import useUserData from '../user/useUserData'
 
 export type Location = {
-    latitude: number 
-    longitude: number
+    latitude?: number|null 
+    longitude?: number|null
 }
 
 export type AddressType = {
@@ -89,7 +89,7 @@ export type NewAddress = {
     stateId?: string
     postalAddress?: string
     additionalForAddress?: string
-    location?: Location
+    location?: Partial<Location>
     postalCode?: string
     name?: string
     phone?: string
@@ -178,7 +178,7 @@ const defaultAddressApi = async (addressId: string): Promise<Response<null>> =>
     }).then((r) => r.json())
 
 const getAddressWithLocationApi = async (
-    location: Location
+    location: Partial<Location>
 ): Promise<Response<GetAddressWithLocationType>> => {
     const response = await fetchWithAuth(
         `/v1/locations/maps/lat-lng?lat=${location?.latitude}&long=${location?.longitude}`

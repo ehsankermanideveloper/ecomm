@@ -14,8 +14,7 @@ const SelectLocation: FC<SelectLocationProps> = ({ location }) => {
             <div className="relative h-full w-full overflow-hidden rounded-s-2xl">
                 <SearchBox className="absolute z-10 ms-[5%] mt-[1.875rem] w-[90%]" />
                 <SelectLocationMap
-
-                    initialViewPort={{...location,zoom:10} }
+                   
                     initialMarkers={[location]}
                 />
             </div>
