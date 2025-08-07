@@ -6,8 +6,6 @@ import { useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import ShowAddress from './ShowAddress'
-import { Button } from '@/components/ui/button'
-import { LocationAdd } from 'iconsax-react'
 
 type Props = {
     className?: string
