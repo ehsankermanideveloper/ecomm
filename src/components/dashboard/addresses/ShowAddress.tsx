@@ -1,26 +1,16 @@
-import NewAddress from '@/components/dashboard/addresses/NewAddress/NewAddress'
 import ShowLocationMap from '@/components/map/ShowLocationMap'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover'
-import useLocale from '@/hooks/useLocale'
-import { Edit2, LocationAdd, Map, More, Trash } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
-import Image from 'next/image'
-import { ReactNode, useCallback, useRef, useState, type FC } from 'react'
-import DeleteAddress from './deleteAddress'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
-import CustomModal from '@/components/modals/CustomModal'
-import { toast } from 'react-toastify'
 import AddNewAddressModal from '@/components/checkout/address/components/AddNewAddressModal'
 import OptionButton from '@/components/optionButton'
-import GoogleProvider from '@/appProviders/GoogleProvider'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
+import { Edit2, LocationAdd, Map, Trash } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { ReactNode, useCallback, useState, type FC } from 'react'
+import { toast } from 'react-toastify'
 
 interface ShowAddressProps {
     address: AddressType
@@ -135,7 +125,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
     )
 
     return (
-        <GoogleProvider>
+        <>
             <Modal2
                 trigger=""
                 modalName=""
@@ -244,7 +234,7 @@ const ShowAddress: FC<ShowAddressProps> = ({ address, className, refetch }) => {
                     </div>
                 </section>
             </div>
-        </GoogleProvider>
+        </>
     )
 }
 export default ShowAddress
