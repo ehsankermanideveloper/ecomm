@@ -55,9 +55,7 @@ export default function Addresses({ className }: Props) {
                             {t('address-not-register')}
                         </p>
                         <p className="max-w-[414px] text-center text-sm font-medium text-grayscale-700">
-                            Looks like you haven’t added any addresses yet.
-                            Start by adding your address for faster and more
-                            accurate deliveries!
+                            {t('address-empty-message')}
                         </p>
 
                         <AddNewAddressBtn className="bg-primary-600 px-4 py-2.5 text-white" />
