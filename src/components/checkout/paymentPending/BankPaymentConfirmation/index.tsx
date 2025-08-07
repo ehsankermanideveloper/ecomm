@@ -80,7 +80,7 @@ export default function BankPaymentConfirmation({
 
     const { data } = useBankTransferRemaining(orderCode ?? '')
 
-    const remaining = data?.result?.remaining?.pending?.fixed?.value
+    const paymentDue = data?.result?.remaining?.paymentDue?.fixed?.value
 
     const [isModal, setIsModal] = useState<boolean>(false)
 
@@ -103,7 +103,7 @@ export default function BankPaymentConfirmation({
             .refine(
                 (val) => {
                     const remainingAmount =
-                        data?.result?.remaining?.pending?.fixed?.value ?? 0
+                        paymentDue ?? 0
                     return (
                         Number(val) > 0 &&
                         Number(val) <= Number(remainingAmount)
@@ -111,7 +111,7 @@ export default function BankPaymentConfirmation({
                 },
                 () => {
                     return {
-                        message: t('amount-paid-remaining', { remaining }),
+                        message: t('amount-paid-remaining', { paymentDue }),
                     }
                 }
             )
@@ -126,7 +126,7 @@ export default function BankPaymentConfirmation({
                 }
             )
             .default(
-                String(data?.result?.remaining?.pending?.fixed?.value ?? '')
+                String(paymentDue ?? '')
             ),
         description: z.string().optional(),
     })
@@ -138,13 +138,13 @@ export default function BankPaymentConfirmation({
     const { setValue } = form
 
     useEffect(() => {
-        if (data?.result?.remaining?.pending?.fixed?.value) {
+        if (paymentDue) {
             setValue(
                 'amount',
-                String(data?.result?.remaining?.pending?.fixed?.value)
+                String(paymentDue)
             )
         }
-    }, [data?.result?.remaining?.pending?.fixed?.value])
+    }, [paymentDue])
 
     useEffect(() => {
         setOpenCalendar(false)

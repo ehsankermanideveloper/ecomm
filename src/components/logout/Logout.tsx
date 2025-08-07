@@ -1,12 +1,5 @@
-import React from 'react'
-import Modal2 from '../modals/modal2'
 import { LogoutCurve } from 'iconsax-react'
-import { logout } from '@/redux/auth/authSlice'
-import { useAppDispatch } from '@/redux/store'
-import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { useRouter } from '@/navigation'
-import { Button } from '../ui/button'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import LogoutModal from './LogoutModal'
 
