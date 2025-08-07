@@ -6,6 +6,8 @@ import { useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import ShowAddress from './ShowAddress'
+import { Button } from '@/components/ui/button'
+import { LocationAdd } from 'iconsax-react'
 
 type Props = {
     className?: string
@@ -23,7 +25,7 @@ export default function Addresses({ className }: Props) {
         >
             <div className="flex h-full flex-col rounded-2xl bg-white py-7">
                 <ul className="mb-1 flex w-full justify-between text-lg font-medium">
-                    <li className="-mb-[1px] hidden border-b-4 border-primary-500 pb-2 lg:flex">
+                    <li className="-mb-[1px] hidden pb-2 lg:flex">
                         <button
                             type="button"
                             className="flex items-center gap-2.5 capitalize text-primary-500"
@@ -35,23 +37,30 @@ export default function Addresses({ className }: Props) {
                         </button>
                     </li>
                     <li className="w-fit">
-                        <AddNewAddressBtn isResponsive />
+                        {(addresses ?? [])?.length > 0 && (
+                            <AddNewAddressBtn isResponsive />
+                        )}
                     </li>
                 </ul>
 
                 {!addresses?.length ? (
-                    <div className="flex h-[60vh] flex-col items-center justify-center">
+                    <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
                         <Image
-                            src="/images/dashboard/noAddress.png"
+                            src="/images/dashboard/noAddress.svg"
                             alt=""
-                            width={512}
-                            height={512}
+                            width={250}
+                            height={200}
                         />
-                        <p className="mt-10 text-2xl font-medium">
+                        <p className="text-2xl font-semibold">
                             {t('address-not-register')}
                         </p>
+                        <p className="max-w-[414px] text-center text-sm font-medium text-grayscale-700">
+                            Looks like you haven’t added any addresses yet.
+                            Start by adding your address for faster and more
+                            accurate deliveries!
+                        </p>
 
-                        {/* <AddNewAddressBtn /> */}
+                        <AddNewAddressBtn className="bg-primary-600 px-4 py-2.5 text-white" />
                     </div>
                 ) : (
                     <div className="flex flex-col divide-y-2">
