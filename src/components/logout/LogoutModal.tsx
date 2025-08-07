@@ -17,6 +17,7 @@ export default function LogoutModal() {
 
     const handleLogout = () => {
         dispatch(logout()).then(() => {
+            queryClient.removeQueries({ queryKey: ['favorites'] })
             queryClient.removeQueries({
                 queryKey: ['userData'],
             })
@@ -26,7 +27,7 @@ export default function LogoutModal() {
     }
 
     return (
-        <div className="flex flex-col items-start gap-6 p-10 lg:p-5 max-w-[700px]">
+        <div className="flex max-w-[700px] flex-col items-start gap-6 p-10 lg:p-5">
             <div className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-error-50 text-error-600">
                 <LogoutCurve className="h-9 w-9 rounded-full bg-error-100 p-1" />
             </div>
