@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button } from '../ui/button'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/navigation'
@@ -9,6 +9,7 @@ import { LogoutCurve } from 'iconsax-react'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 export default function LogoutModal() {
+    const [loading, setLoading] = useState<boolean>(false)
     const t = useTranslations()
     const { hideModal } = useShowModal()
     const router = useRouter()
@@ -16,14 +17,20 @@ export default function LogoutModal() {
     const queryClient = useQueryClient()
 
     const handleLogout = () => {
-        dispatch(logout()).then(() => {
-            queryClient.removeQueries({ queryKey: ['favorites'] })
-            queryClient.removeQueries({
-                queryKey: ['userData'],
+        setLoading(true)
+        router.push('/')
+        dispatch(logout())
+            .then(() => {
+                queryClient.removeQueries({ queryKey: ['favorites'] })
+                queryClient.removeQueries({
+                    queryKey: ['userData'],
+                })
+
+                hideModal()
             })
-            router.push('/')
-            hideModal()
-        })
+            .finally(() => {
+                setLoading(false)
+            })
     }
 
     return (
@@ -42,6 +49,8 @@ export default function LogoutModal() {
                     {t('cancel')}
                 </Button>
                 <Button
+                    loading={loading}
+                    disabled={loading}
                     type="button"
                     className="flex w-40 items-center justify-center rounded-lg bg-error-500 text-white"
                     onClick={handleLogout}
