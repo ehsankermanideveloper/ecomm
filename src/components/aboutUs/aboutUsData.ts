@@ -89,6 +89,12 @@ export const cartData = {
             description:
                 'ما دائماً از مشتریان خود یاد می‌گیریم و بر اساس بازخورد و نیازهای آن‌ها خدمات خود را بهبود می‌بخشیم.',
         },
+        {
+            icon: 'truck',
+            title: 'تحویل سریع و مطمئن',
+            description:
+                'با حذف واسطه‌ها و مدیریت مستقیم زنجیره تأمین، قیمت‌ها را بهینه‌سازی کرده‌ایم تا مشتریان بهترین ارزش را دریافت کنند.',
+        },
     ],
 
     ps: [
@@ -122,6 +128,12 @@ export const cartData = {
             description:
                 'موږ تل له خپلو مشتریانو زده کړه کوو او د هغوی د نظریاتو او اړتیاوو پر بنسټ خپلې خدمات ښه کوو.',
         },
+        {
+            icon: 'truck',
+            title: 'چټک او باوري تحویلي',
+            description:
+                'د منځګړو په لرې کولو او د عرضې زنځیر په مستقیم مدیریت سره، موږ قیمتونه داسې برابر کړي چې زموږ پېرودونکي تر ټولو غوره ارزښت ترلاسه کړي.',
+        },
     ],
 
     en: [
@@ -154,6 +166,12 @@ export const cartData = {
             title: 'Continuous Innovation',
             description:
                 'We constantly learn from our customers and improve our services based on their feedback and needs.',
+        },
+        {
+            icon: 'truck',
+            title: 'Fast and Reliable Delivery',
+            description:
+                'By removing intermediaries and managing the supply chain directly, we’ve optimized prices to offer the best value to our customers.',
         },
     ],
 }
