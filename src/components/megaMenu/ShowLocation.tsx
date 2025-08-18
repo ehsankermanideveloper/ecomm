@@ -1,10 +1,7 @@
 'use client'
+import useUserData from '@/queries/user/useUserData'
 import { Location } from 'iconsax-react'
 import type { FC } from 'react'
-import Modal2 from '../modals/modal2'
-import SelectLocation from '../selectLocation'
-import { Button } from '../ui/button'
-import useUserData from '@/queries/user/useUserData'
 
 interface ShowLocationProps {}
 
