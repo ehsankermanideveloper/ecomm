@@ -19,11 +19,18 @@ export default function ContactUsButton({
     if (type === 'address')
         return (
             <div className={cn('group flex items-center gap-3', className)}>
-                <Location
-                    size={48}
-                    variant="Outline"
-                    className="text-primary-600"
-                />
+                <div className="flex -space-x-10">
+                    <Location
+                        size={48}
+                        variant="Bold"
+                        className="text-primary-200"
+                    />
+                    <Location
+                        size={48}
+                        variant="Outline"
+                        className="z-10 text-primary-600"
+                    />
+                </div>
                 <div className="flex flex-col items-start">
                     <span className="text-lg text-primary-600">{title}</span>
                     <span className="font-medium text-grayscale-950 underline-offset-4">
@@ -40,14 +47,32 @@ export default function ContactUsButton({
             className={cn('group flex items-center gap-3', className)}
         >
             {type === 'tel' && (
-                <Call
-                    size={48}
-                    variant="Outline"
-                    className="text-primary-600"
-                />
+                <div className="flex -space-x-10">
+                    <Call
+                        size={48}
+                        variant="Bold"
+                        className="rotate-[8deg] text-primary-200"
+                    />
+                    <Call
+                        size={48}
+                        variant="Outline"
+                        className="z-10 text-primary-600"
+                    />
+                </div>
             )}
             {type === 'mailto' && (
-                <Sms size={48} variant="Outline" className="text-primary-600" />
+                <div className="flex -space-x-10">
+                    <Sms
+                        size={48}
+                        variant="Bold"
+                        className="text-primary-200"
+                    />
+                    <Sms
+                        size={48}
+                        variant="Outline"
+                        className="z-10 text-primary-600"
+                    />
+                </div>
             )}
 
             <div className="flex flex-col items-start">
