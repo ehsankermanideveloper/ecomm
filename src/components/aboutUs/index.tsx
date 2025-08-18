@@ -69,8 +69,14 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                                 {icon === 'lamp' && <LampCharge size={32} />}
                                 {icon === 'shield' && <ShieldTick size={32} />}
                                 {icon === 'key' && <Key size={32} />}
-                                <h4 className="text-lg font-bold">{title}</h4>
-                                <p className="text-sm">{description}</p>
+                                <div className="space-y-1">
+                                    <h4 className="text-lg font-bold">
+                                        {title}
+                                    </h4>
+                                    <p className="text-sm font-normal">
+                                        {description}
+                                    </p>
+                                </div>
                             </div>
                         )
                     )}
