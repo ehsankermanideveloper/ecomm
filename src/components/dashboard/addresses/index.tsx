@@ -14,10 +14,10 @@ type Props = {
 export default function Addresses({ className }: Props) {
     const t = useTranslations()
     const { addresses: addressList } = useAddresses()
-    const addresses = addressList?.result
+    const addresses = addressList?.result ?? []
 
     const defaultAddress = addresses?.find((a) => a.isDefault === true)
-    const otherAddress = addresses?.filter((a) => a.isDefault === false)
+    const otherAddress = addresses?.filter((a) => a.isDefault === false) ?? []
     return (
         <LayoutMobile
             title={t('locations')}
@@ -70,21 +70,25 @@ export default function Addresses({ className }: Props) {
                                 </>
                             )}
 
-                            <p className="text-base font-semibold text-grayscale-950">
-                                {t('other-address')}
-                            </p>
-                            <div className="grid grid-cols-2 gap-4">
-                                {otherAddress?.map((address) => {
-                                    return (
-                                        <AddressCart
-                                            addressId={address?.id}
-                                            address={address}
-                                            type="preview"
-                                            key={address?.id}
-                                        />
-                                    )
-                                })}
-                            </div>
+                            {otherAddress?.length > 0 && (
+                                <>
+                                    <p className="text-base font-semibold text-grayscale-950">
+                                        {t('other-address')}
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        {otherAddress?.map((address) => {
+                                            return (
+                                                <AddressCart
+                                                    addressId={address?.id}
+                                                    address={address}
+                                                    type="preview"
+                                                    key={address?.id}
+                                                />
+                                            )
+                                        })}
+                                    </div>
+                                </>
+                            )}
                         </div>
                     )}
                 </div>
