@@ -134,7 +134,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                         />
                     </div>
 
-                    <div className="col-span-2 flex justify-end">
+                    <div className="col-span-2 flex justify-start">
                         <button
                             type="submit"
                             className={cn(

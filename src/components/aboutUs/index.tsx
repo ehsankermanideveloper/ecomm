@@ -1,10 +1,18 @@
 'use client'
 import { LocaleCode } from '@/hooks/useLocale'
-import { Gift, TruckFast, UsdCoin } from 'iconsax-react'
+import {
+    Gift,
+    Key,
+    LampCharge,
+    ShieldTick,
+    TruckFast,
+    UsdCoin,
+} from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import LayoutMobile from '../mobileLayout'
 import { aboutUsData, cartData } from './aboutUsData'
 import ContactForm from '../contactUs/ContactForm'
+import { ShieldCheck } from 'lucide-react'
 
 export default function AboutUs({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
@@ -58,8 +66,17 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                                 )}
                                 {icon === 'coin' && <UsdCoin size={32} />}
                                 {icon === 'gift' && <Gift size={32} />}
-                                <h4 className="text-lg font-bold">{title}</h4>
-                                <p className="text-sm">{description}</p>
+                                {icon === 'lamp' && <LampCharge size={32} />}
+                                {icon === 'shield' && <ShieldTick size={32} />}
+                                {icon === 'key' && <Key size={32} />}
+                                <div className="space-y-1">
+                                    <h4 className="text-lg font-bold">
+                                        {title}
+                                    </h4>
+                                    <p className="text-sm font-normal">
+                                        {description}
+                                    </p>
+                                </div>
                             </div>
                         )
                     )}
