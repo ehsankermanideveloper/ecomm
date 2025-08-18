@@ -56,26 +56,34 @@ export default function Addresses({ className }: Props) {
                         </div>
                     ) : (
                         <div className="flex flex-col gap-4">
-                            <p className="text-base font-semibold text-grayscale-950">
-                                {t('default-address')}
-                            </p>
+                            {defaultAddress && (
+                                <>
+                                    <p className="text-base font-semibold text-grayscale-950">
+                                        {t('default-address')}
+                                    </p>
 
-                            <AddressCart
-                                address={defaultAddress as AddressType}
-                                type="preview"
-                            />
+                                    <AddressCart
+                                        addressId={defaultAddress?.id}
+                                        address={defaultAddress as AddressType}
+                                        type="preview"
+                                    />
+                                </>
+                            )}
 
                             <p className="text-base font-semibold text-grayscale-950">
                                 {t('other-address')}
                             </p>
                             <div className="grid grid-cols-2 gap-4">
-                                {otherAddress?.map((address) => (
-                                    <AddressCart
-                                        address={address}
-                                        type="preview"
-                                        key={address?.id}
-                                    />
-                                ))}
+                                {otherAddress?.map((address) => {
+                                    return (
+                                        <AddressCart
+                                            addressId={address?.id}
+                                            address={address}
+                                            type="preview"
+                                            key={address?.id}
+                                        />
+                                    )
+                                })}
                             </div>
                         </div>
                     )}

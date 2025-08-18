@@ -1,31 +1,30 @@
+import MapPreviewMarker from '@/components/map/MapPreviewMarker'
 import Modal2 from '@/components/modals/modal2'
-import React, { useCallback, useState } from 'react'
-import AddNewAddressModal from '../AddNewAddressModal'
+import OptionButton from '@/components/optionButton'
+import { Button } from '@/components/ui/button'
+import marker from '@/icons/marker.svg'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import { AddressType, useAddresses } from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
 import {
     CallCalling,
     Edit2,
     Location,
     LocationAdd,
-    Map,
     Trash,
     User,
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/button'
-import { AddressType, useAddresses } from '@/queries/addresses/addresses'
-import { useCartActions } from '@/queries/cart/useCart'
-import { toast } from 'react-toastify'
-import { cn } from '@/lib/utils'
-import marker from '@/icons/marker.svg'
 import Image from 'next/image'
-import OptionButton from '@/components/optionButton'
-import useResponsive from '@/lib/useResponsive'
-import MapPreviewMarker from '@/components/map/MapPreviewMarker'
+import { useCallback, useState } from 'react'
+import { toast } from 'react-toastify'
+import AddNewAddressModal from '../AddNewAddressModal'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 type Props = {
-    addressId?: string
+    addressId: string
     handleClose?: () => void
     address: AddressType
     type?: 'select' | 'preview'
