@@ -66,7 +66,9 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     })
 
     const submitForm = (data: CreateReviewProps) => {
-        addReviewMutation.mutate(data)
+        if(suggestedInstance?.id)
+        addReviewMutation.mutate({...data,productInstanceId: suggestedInstance?.id})
+    else toast.error('Can Not Find Product Id!!!')
     }
 
     return (

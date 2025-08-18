@@ -4,7 +4,6 @@ import type { FC } from 'react'
 import { Button } from '../ui/button'
 import Image from 'next/image'
 import Logo from '../../../public/logo.svg'
-import LogoFA from '../../../public/logofa.svg'
 import ContainerPrimary from '../containers/primary'
 import { useTranslations } from 'next-intl'
 import useLocale from '@/hooks/useLocale'
@@ -18,7 +17,7 @@ const DownloadSection: FC<DownloadSectionProps> = ({}) => {
             <ContainerPrimary className="flex flex-row items-center justify-between py-8 text-sm">
                 <span className="flex flex-row items-center gap-6 text-2xl font-black text-[#1a1a1a]">
                     <Image
-                        src={locale?.localeCode === 'en' ? Logo : LogoFA}
+                        src={Logo}
                         alt=""
                         width={64}
                         height={64}
