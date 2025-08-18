@@ -250,8 +250,7 @@ export default function AddressCart({
 
             <div
                 className={cn(
-                    'flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all',
-                    type === 'select' ? 'hover:border-primary-300' : ''
+                    'flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all hover:border-primary-600'
                 )}
             >
                 <div className="flex items-center justify-between">
