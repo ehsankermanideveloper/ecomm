@@ -19,7 +19,7 @@ export default function ContactUsButton({
     if (type === 'address')
         return (
             <div className={cn('group flex items-center gap-3', className)}>
-                <div className="flex -space-x-10">
+                <div className="flex -space-x-10" dir="ltr">
                     <Location
                         size={48}
                         variant="Bold"
@@ -47,7 +47,7 @@ export default function ContactUsButton({
             className={cn('group flex items-center gap-3', className)}
         >
             {type === 'tel' && (
-                <div className="flex -space-x-10">
+                <div className="flex -space-x-10" dir="ltr">
                     <Call
                         size={48}
                         variant="Bold"
@@ -61,7 +61,7 @@ export default function ContactUsButton({
                 </div>
             )}
             {type === 'mailto' && (
-                <div className="flex -space-x-10">
+                <div className="flex -space-x-10" dir="ltr">
                     <Sms
                         size={48}
                         variant="Bold"
