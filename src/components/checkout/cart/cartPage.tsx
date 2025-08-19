@@ -218,7 +218,7 @@ const CartPage: FC<CartPageProps> = ({
                                 deleteItemFromCart
                                     ?.mutateAsync(productId)
                                     .then((res) => {
-                                        if (res.success) setProductId(undefined)
+                                        if (res?.success) setProductId(undefined)
                                     })
                         }}
                     >

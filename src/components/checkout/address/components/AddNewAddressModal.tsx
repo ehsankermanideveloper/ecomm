@@ -180,7 +180,7 @@ const AddNewAddressModal = ({
                       (res) => {
                           res?.success
                               ? handleSuccess()
-                              : handleError(res.snackbar?.message)
+                              : handleError(res?.snackbar?.message)
                       }
                   )
                 : newAddress.mutateAsync(

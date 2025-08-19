@@ -101,9 +101,9 @@ export default function Cart() {
             const placeOrderData = await placeOrderAPI()
 
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
-                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.orderCode}`,
+                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData?.orderCode}`,
+                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData?.orderCode}`,
             }
             refetch()
             if (placeOrderData?.type) {

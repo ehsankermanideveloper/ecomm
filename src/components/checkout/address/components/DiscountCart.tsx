@@ -25,10 +25,10 @@ export default function DiscountCart() {
         if (data.code === '') return
 
         addDiscountCart({ code: data.code }).then((res) => {
-            if (res.success) {
+            if (res?.success) {
                 refetch()
                 toast.success(res.snackbar?.message)
-            } else toast.error(res.snackbar?.message)
+            } else toast.error(res?.snackbar?.message)
         })
 
         reset()
@@ -36,10 +36,10 @@ export default function DiscountCart() {
 
     const handleDelete = () => {
         deleteDiscountCart().then((res) => {
-            if (res.success) {
+            if (res?.success) {
                 refetch()
                 toast.success(res.snackbar?.message)
-            } else toast.error(res.snackbar?.message)
+            } else toast.error(res?.snackbar?.message)
         })
     }
 

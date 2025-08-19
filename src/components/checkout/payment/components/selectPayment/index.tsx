@@ -82,7 +82,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
             onValueChange={async (e) => {
                 setLoading(true)
                 await partialAddInfo({ paymentMethodId: e }).then((res) => {
-                    if (res.success) setLoading(false)
+                    if (res?.success) setLoading(false)
                 })
             }}
             dir={dir}

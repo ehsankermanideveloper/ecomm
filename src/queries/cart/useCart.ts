@@ -42,7 +42,9 @@ export type PartialDataType =
       }
     | {}
 
-const addToCartAPI = async (item: CartItem): Promise<Response<CartData>> => {
+const addToCartAPI = async (
+    item: CartItem
+): Promise<Response<CartData> | null> => {
     const cartId = await getCartId()
 
     const response = await fetchWithAuth(`/v2/carts/item/${cartId}`, {
@@ -50,16 +52,46 @@ const addToCartAPI = async (item: CartItem): Promise<Response<CartData>> => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(item),
     })
-    return response.json()
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 const deleteFromCartAPI = async (
     itemId: string
-): Promise<Response<CartData>> => {
+): Promise<Response<CartData> | null> => {
     const response = await fetchWithAuth(`/v2/carts/item/${itemId}`, {
         method: 'DELETE',
     })
-    return response.json()
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 const updateCartItemQuantityAPI = async ({
@@ -68,13 +100,28 @@ const updateCartItemQuantityAPI = async ({
 }: {
     itemId: string
     qty: number
-}): Promise<Response<any>> => {
+}): Promise<Response<CartData> | null> => {
     const response = await fetchWithAuth(`/v2/carts/item/${itemId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ qty }),
     })
-    return response.json()
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 const clearCartAPI = async (): Promise<Response<CartData>> => {
@@ -214,35 +261,82 @@ export const getDeliveryDateAPI = async (
 
 const partialAddInfoAPI = async (
     data: PartialDataType
-): Promise<Response<CartData>> => {
+): Promise<Response<CartData> | null> => {
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/v2/carts/info/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     })
-    return await response.json()
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 const addDiscountCartApi = async ({
     code,
 }: {
     code: string
-}): Promise<Response<CartData>> => {
+}): Promise<Response<CartData> | null> => {
     const cartId = await getCartId()
-    return await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code }),
-    }).then((r) => r.json())
+    })
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
-const deleteDiscountCartApi = async (): Promise<Response<CartData>> => {
+const deleteDiscountCartApi = async (): Promise<Response<CartData> | null> => {
     const cartId = await getCartId()
-    return await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/discount-code/${cartId}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
-    }).then((r) => r.json())
+    })
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 export enum TypeOfPlaceOrder {
@@ -294,35 +388,60 @@ type PlaceOrderResponseOffline = {
 }
 
 export const placeOrderAPI = async (): Promise<
-    GetResponsePlaceOrderDataType | PlaceOrderResponseOffline
+    GetResponsePlaceOrderDataType | PlaceOrderResponseOffline | null
 > => {
     const cartId = await getCartId()
     const response = await fetchWithAuth(`/v2/carts/place-order/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-    }).then(async (data) => {
-        if (data.status == 200) {
-            await newCartId()
-        }
-        return data
     })
-    return response.json()
+        .then(async (data) => {
+            if (
+                data.status == 200 ||
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
 }
 
 type GetSecretKeyByCartIdAPIResult = {
     client_secret: string
 }
 
-export const getSecretKeyByCartIdAPI = async (): Promise<
-    Response<GetSecretKeyByCartIdAPIResult>
-> => {
-    const cartId = await getCartId()
-    const response = await fetchWithAuth(`/v2/carts/${cartId}/payment`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-    })
-    return response.json()
-}
+export const getSecretKeyByCartIdAPI =
+    async (): Promise<Response<GetSecretKeyByCartIdAPIResult> | null> => {
+        const cartId = await getCartId()
+        const response = await fetchWithAuth(`/v2/carts/${cartId}/payment`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+        })
+            .then(async (data) => {
+                if (
+                    data.status == 400 ||
+                    data.status == 404 ||
+                    data.status == 500
+                ) {
+                    await newCartId()
+                }
+                return data
+            })
+            .catch((error) => {
+                console.log({ error })
+                return null
+            })
+        if (response) return response.json()
+        return null
+    }
 
 export const useCartActions = () => {
     const { setLoading } = useLoading()
@@ -351,6 +470,7 @@ export const useCartActions = () => {
             setLoading(false)
         },
         onError: (error: any) => {
+            getData()
             toast.error('Something went wrong!')
         },
     })
@@ -363,7 +483,10 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else toast.error(data?.snackbar?.message)
+            } else {
+                getData()
+                // toast.error(data?.snackbar?.message)
+            }
             setLoading(false)
         },
         onError: (error: any) => {
@@ -375,7 +498,7 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else toast.error(data?.snackbar?.message)
+            } else getData()
             setLoading(false)
         },
         onError: async (error: Response<any>) => {
@@ -404,7 +527,7 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else toast.error(data?.snackbar?.message)
+            } else getData()
             setLoading(false)
         },
         onError: (error: any) => {
@@ -419,7 +542,7 @@ export const useCartActions = () => {
             onSuccess: async (data) => {
                 if (data?.success && data?.result) {
                     dispatchFunc(setCart(data.result))
-                } else toast.error(data?.snackbar?.message)
+                } else getData()
                 setLoading(false)
             },
             onError: (error: any) => {
@@ -450,14 +573,17 @@ export const useCartActions = () => {
         },
         onError: (error: any) => {
             setLoading(false)
-            console.log(error.message)
+            getData()
         },
     })
 
     const placeOrder = useMutation({
         mutationFn: async () => await placeOrderAPI(),
         onSuccess: async (data) => {
-            if (data.success === true && data.type !== TypeOfPlaceOrder.STRIPE)
+            if (
+                data?.success === true &&
+                data?.type !== TypeOfPlaceOrder.STRIPE
+            )
                 await newCartId()
 
             setLoading(false)
@@ -468,7 +594,7 @@ export const useCartActions = () => {
 
         onError: (error: any) => {
             setLoading(false)
-            console.log(error.message)
+            getData()
         },
     })
 
@@ -477,7 +603,7 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else toast.error(data?.snackbar?.message)
+            } else getData()
             setLoading(false)
         },
     })
@@ -486,7 +612,7 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else toast.error(data?.snackbar?.message)
+            } else getData()
             setLoading(false)
         },
     })

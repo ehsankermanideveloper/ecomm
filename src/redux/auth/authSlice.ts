@@ -14,6 +14,7 @@ import { clearSession, getSession, setSession } from '@/utils/session'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { getCartData } from '../cart/cartSlice'
 import { RootState } from '../store'
+import { toast } from 'react-toastify'
 
 interface AuthState {
     user: InitUserDataType | null
@@ -41,19 +42,27 @@ export const login = createAsyncThunk(
         { dispatch }
     ) => {
         await setSession({ accessToken, refreshToken })
-        const response = await getUserDataInit()
-        if (response && response?.success && response?.result) {
-            dispatch(setUser(response?.result))
-            const cart = await mergeCartAPI({ accessToken })
 
-            if (cart?.result?.id) {
-                await addCartIdToCookies({ cartId: cart?.result?.id })
+        const response = await getUserDataInit()
+
+        if (response?.success && response?.result) {
+            dispatch(setUser(response.result))
+
+            try {
+                const cart = await mergeCartAPI({ accessToken })
+
+                if (cart?.result?.id) {
+                    await addCartIdToCookies({ cartId: cart.result.id })
+                } else {
+                    await getCartId()
+                }
+
                 await dispatch(getCartData())
-            } else {
-                await getCartId()
-                await dispatch(getCartData())
+            } catch (error) {
+                toast.error('Cart initialization failed:')
             }
         }
+
         return { accessToken, refreshToken }
     }
 )

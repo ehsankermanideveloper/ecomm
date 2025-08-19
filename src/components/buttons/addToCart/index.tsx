@@ -75,7 +75,7 @@ export default function ButtonAddToCart({
     }
 
     useEffect(() => {
-        if (addToCart.isSuccess && addToCart.data.success) {
+        if (addToCart.isSuccess && addToCart?.data && addToCart?.data.success) {
             setOpen(addToCart.isSuccess)
             setQty(1)
         }
