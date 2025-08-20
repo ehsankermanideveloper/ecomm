@@ -3,6 +3,7 @@
 import useMutationNotificationsToUnread from '@/queries/notifications/useMutationNotificationsToUnread'
 import { useQueryClient } from '@tanstack/react-query'
 import { EyeSlash, I3DRotate, More } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
@@ -13,6 +14,7 @@ type Props = {
 }
 
 export default function NotificationOptionButton({ id, status }: Props) {
+    const t = useTranslations()
     const queryClient = useQueryClient()
     const [isOpen, setIsOpen] = useState(false)
     const refContainer = useRef(null)

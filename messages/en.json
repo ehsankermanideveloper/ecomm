@@ -6,7 +6,7 @@
     "Signin": "Sign in",
     "profile": "Profile",
     "logout": "Log Out",
-    "logout-message":"By logging out, you will not have access to your current shopping cart. you can log in again and continue shopping whenever you want.",
+    "logout-message": "By logging out, you will not have access to your current shopping cart. you can log in again and continue shopping whenever you want.",
     "category": "Category",
     "all-Categories": "All Categories",
     "Search-Any-things-at-Chaharsough-online-Store": "Search Any things at Chaharsough online Store",
@@ -594,5 +594,6 @@
     "map-pin-reference": "Here is the pin of your address on the map for precise reference.",
     "map-failed": "Failed to load the map. Please try again.",
     "default-address": "Default Address",
-    "other-address": "Other Address"
+    "other-address": "Other Address",
+    "mark-unread": "Mark as Unread"
 }
