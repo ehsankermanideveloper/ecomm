@@ -56,11 +56,13 @@ export default function NotificationOptionButton({ id, status }: Props) {
                             </div>
                         ) : (
                             <button
-                                className="flex items-center gap-1 text-sm text-base-black"
+                                className="flex gap-1"
                                 onClick={handleMarkAsUnread}
                             >
-                                <EyeSlash size={16} />
-                                Mark as Unread
+                                <EyeSlash size={20} />
+                                <span className="text-start text-xs text-grayscale-950">
+                                    {t('mark-unread')}
+                                </span>
                             </button>
                         )}
                     </div>
