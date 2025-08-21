@@ -61,13 +61,18 @@ export default function CardProductReview(
                         />
                     ))}
                 </div>
-
-                <div className="flex items-center gap-1">
-                    <span className="text-xs font-semibold text-[#34A853]">
-                        {t('verifiedPurchase')}
-                    </span>
-                    <InfoCircle size="1rem" color="#000" variant="Outline" />
-                </div>
+                {isVerifiedPurchase && (
+                    <div className="flex items-center gap-1">
+                        <span className="text-xs font-semibold text-[#34A853]">
+                            {t('verifiedPurchase')}
+                        </span>
+                        <InfoCircle
+                            size="1rem"
+                            color="#000"
+                            variant="Outline"
+                        />
+                    </div>
+                )}
             </div>
 
             {title && <h4 className="font-semibold text-black">{title}</h4>}

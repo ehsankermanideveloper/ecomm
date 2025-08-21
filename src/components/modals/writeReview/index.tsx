@@ -66,9 +66,12 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     })
 
     const submitForm = (data: CreateReviewProps) => {
-        if(suggestedInstance?.id)
-        addReviewMutation.mutate({...data,productInstanceId: suggestedInstance?.id})
-    else toast.error('Can Not Find Product Id!!!')
+        if (suggestedInstance?.id)
+            addReviewMutation.mutate({
+                ...data,
+                productInstanceId: suggestedInstance?.id,
+            })
+        else toast.error('Can Not Find Product Id!!!')
     }
 
     return (
@@ -112,7 +115,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                             {t('review-title')}
                         </p>
 
-                        <div className="mt-5 flex flex-col gap-4">
+                        <div className="z-10 mt-5 flex flex-col gap-4">
                             <InputWithActionButton
                                 {...register('title')}
                                 label={t('comment-title')}
