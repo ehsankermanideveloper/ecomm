@@ -64,7 +64,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     width={230}
                     height={230}
                     alt=""
-                    className="aspect-square w-full"
+                    className="aspect-square w-full overflow-hidden"
                 />
 
                 {/* <ColorBullets colors={colorOptions} /> */}
@@ -72,19 +72,19 @@ const ProductItem: FC<ProductItemProps> = ({
 
             <div
                 className={cn(
-                    'flex flex-col justify-around p-3',
+                    'flex flex-col justify-around gap-2 p-3',
                     direction == 'horizontal' ? 'w-full' : 'col-span-6'
                 )}
             >
-                <section>
-                    <h2 className="line-clamp-2 flex h-8 flex-col flex-wrap text-start text-xs font-medium text-grayscale-950 md:h-12 lg:text-base">
+                <section className="flex flex-col gap-2">
+                    <h2 className="truncate text-start text-xs font-medium text-grayscale-950 md:h-12 lg:text-base">
                         {productName}
                     </h2>
-                    <span className="my-1 line-clamp-1 text-xs font-normal text-grayscale-500 md:text-sm">
+                    <p className="w-full truncate text-xs font-normal text-grayscale-500 md:text-sm">
                         {title}
-                    </span>
+                    </p>
                 </section>
-                <div className="flex flex-col justify-start sm:flex-row sm:justify-between">
+                <div className="flex flex-col justify-start gap-2 sm:flex-row sm:justify-between">
                     <div className="flex flex-col justify-center md:items-end">
                         <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
                             {review?.count && review?.count == 0 ? (
@@ -111,7 +111,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     <ShowPrice
                         price={formattedPrice}
                         className={cn(
-                            'mt-1 font-bold text-grayscale-700',
+                            'truncate font-bold text-grayscale-700',
                             formattedPrice?.max?.value ? 'text-xl' : 'text-sm'
                         )}
                     />

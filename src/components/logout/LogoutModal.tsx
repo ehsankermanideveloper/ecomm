@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { logout } from '@/redux/auth/authSlice'
 import { LogoutCurve } from 'iconsax-react'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import useFavorites from '@/queries/wishlists/useFavorites'
 
 export default function LogoutModal() {
     const [loading, setLoading] = useState<boolean>(false)
@@ -16,12 +17,14 @@ export default function LogoutModal() {
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
 
+    const favorite = useFavorites()
+
     const handleLogout = () => {
         setLoading(true)
         router.push('/')
         dispatch(logout())
             .then(() => {
-                queryClient.removeQueries({ queryKey: ['favorites'] })
+                favorite.refetch()
                 queryClient.removeQueries({
                     queryKey: ['userData'],
                 })
