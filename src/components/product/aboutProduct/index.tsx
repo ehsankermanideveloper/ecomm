@@ -74,7 +74,7 @@ export default function AboutProduct() {
                                                     options
                                                         ?.map(
                                                             (item) =>
-                                                                item?.value
+                                                                item?.name
                                                         )
                                                         .join(', ')}
                                             </span>
