@@ -11,7 +11,7 @@ export function InputPoints({ label, onChange }: InputPoints) {
     const id = label.split(' ').join('-').toLocaleLowerCase()
 
     const handleAdd = () => {
-        if (value) {
+        if (value && !points?.includes(value)) {
             setPoints((v) => [...v, value])
             setValue('')
         }
@@ -33,6 +33,7 @@ export function InputPoints({ label, onChange }: InputPoints) {
                     onChange={(e) => {
                         setValue(e.currentTarget.value)
                     }}
+                    onBlur={handleAdd}
                     onKeyDown={(e) => {
                         if (e.key === 'Enter') {
                             handleAdd()
@@ -40,13 +41,15 @@ export function InputPoints({ label, onChange }: InputPoints) {
                     }}
                 />
 
-                <button
-                    type="button"
-                    className="absolute bottom-5 end-4 translate-y-1/2 text-lg text-[#292D32]"
-                    onClick={handleAdd}
-                >
-                    +
-                </button>
+                {value?.trim() && (
+                    <button
+                        type="button"
+                        className="absolute bottom-5 end-4 translate-y-1/2 text-lg text-[#292D32]"
+                        onClick={handleAdd}
+                    >
+                        +
+                    </button>
+                )}
             </div>
 
             {points?.map((item, index) => (
@@ -63,7 +66,7 @@ export function InputPoints({ label, onChange }: InputPoints) {
                         className="text-[#DF5D54]"
                         onClick={() => handleRemove(index)}
                     >
-                        <Trash variant="Outline" size="1.25rem" />
+                        <Trash variant="Outline" size="16" />
                     </button>
                 </div>
             ))}
