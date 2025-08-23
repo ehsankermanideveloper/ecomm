@@ -27,6 +27,9 @@ import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import { cn } from '@/lib/utils'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 import { dashboardCTX } from '@/appProviders'
+import useUserData from '@/queries/user/useUserData'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { AuthModal } from '@/components/auth/AuthModal'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -45,7 +48,9 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
 }
 
 export default function Cart() {
+    const { setModal } = useShowModal()
     const { locale, step } = useParams()
+    const { userData } = useUserData()
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
@@ -76,6 +81,11 @@ export default function Cart() {
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
     const navigateToStep = (step: StepKey) => {
+        if (step !== 'cart' && !userData) {
+            setModal(<AuthModal />)
+            return
+        }
+
         router.push(`/${locale}/cart/${step}`, { scroll: false })
         setPassedSteps((prev) => new Set(prev).add(currentStep))
     }
@@ -171,31 +181,19 @@ export default function Cart() {
                 </div>
             ),
             subtitle: t('address-select'),
-            component: (
-                <AuthLayout>
-                    <AddressStep />
-                </AuthLayout>
-            ),
+            component: <AddressStep />,
             stepKey: 'address' as StepKey,
         },
         {
             title: t('delivery-method'),
             subtitle: t('delivery-method-select'),
-            component: (
-                <AuthLayout>
-                    <DeliveryShipping />
-                </AuthLayout>
-            ),
+            component: <DeliveryShipping />,
             stepKey: 'delivery' as StepKey,
         },
         {
             title: t('payment'),
             subtitle: t('payment-select'),
-            component: (
-                <AuthLayout>
-                    <SelectPayment />
-                </AuthLayout>
-            ),
+            component: <SelectPayment />,
             stepKey: 'payment' as StepKey,
         },
     ]

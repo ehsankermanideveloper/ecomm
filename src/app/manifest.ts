@@ -1,6 +1,7 @@
-import { MetadataRoute } from 'next'
+
 import { getTranslations } from 'next-intl/server'
 import { defaultLocale } from '@/config'
+import { MetadataRoute } from 'next/types'
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
     const locale = defaultLocale
