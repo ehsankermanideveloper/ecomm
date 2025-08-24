@@ -13,8 +13,8 @@ import { useTranslations } from 'next-intl'
 export default function Orders() {
     const { type } = useParams()
     const router = useRouter()
-    const { setLoading } = useLoading()
     const t = useTranslations()
+    const { setLoading } = useLoading()
 
     const { orders } = useOrderList(type as string)
 

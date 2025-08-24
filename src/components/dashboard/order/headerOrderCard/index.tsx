@@ -58,9 +58,13 @@ export default function HeaderOrderCard(order: ResultOrder) {
                     <StatusIcon variant="Bold" size="1.5rem" color={color} />
                     <span className="font-semibold text-[#252525] lg:text-lg">
                         {order?.status?.type === 1 &&
-                        order?.paymentMethod?.handlerName === 'BANK_TRANSFER'
-                            ? t('payment-awaiting')
-                            : label}
+                        order?.paymentMethod?.handlerName === 'BANK_TRANSFER' &&
+                        order?.paymentStatus === 'PENDING_VERIFICATION'
+                            ? t('pending-verification')
+                            : order?.paymentMethod?.handlerName ===
+                                'BANK_TRANSFER'
+                              ? t('payment-awaiting')
+                              : label}
                     </span>
                     {type !== 'CANCELLED' &&
                         order?.paymentMethod?.handlerName === 'STRIPE' &&
