@@ -7,7 +7,12 @@ const InputWithActionButton = forwardRef<
     InputWithActionButton
 >(({ icon, required, label, button, error, className, ...rest }, ref) => {
     return (
-        <div className={cn('relative flex w-full flex-col gap-1', className)}>
+        <div
+            className={cn(
+                'relative z-20 flex w-full flex-col gap-1',
+                className
+            )}
+        >
             {label && (
                 <label className="text-sm font-medium text-[#3E5D66]">
                     {label}

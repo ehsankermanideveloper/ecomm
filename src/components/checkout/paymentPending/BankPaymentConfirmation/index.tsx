@@ -102,8 +102,7 @@ export default function BankPaymentConfirmation({
             })
             .refine(
                 (val) => {
-                    const remainingAmount =
-                        paymentDue ?? 0
+                    const remainingAmount = paymentDue ?? 0
                     return (
                         Number(val) > 0 &&
                         Number(val) <= Number(remainingAmount)
@@ -125,9 +124,7 @@ export default function BankPaymentConfirmation({
                     }
                 }
             )
-            .default(
-                String(paymentDue ?? '')
-            ),
+            .default(String(paymentDue ?? '')),
         description: z.string().optional(),
     })
 
@@ -139,10 +136,7 @@ export default function BankPaymentConfirmation({
 
     useEffect(() => {
         if (paymentDue) {
-            setValue(
-                'amount',
-                String(paymentDue)
-            )
+            setValue('amount', String(paymentDue))
         }
     }, [paymentDue])
 
@@ -214,7 +208,7 @@ export default function BankPaymentConfirmation({
     return (
         <div
             className={cn(
-                'flex w-full flex-col items-start overflow-y-auto',
+                'z-20 flex w-full flex-col items-start overflow-y-auto',
                 className
             )}
         >
@@ -356,7 +350,6 @@ export default function BankPaymentConfirmation({
                                             onChange={field.onChange}
                                             type="number"
                                             onFocus={disableOnWheel}
-                                         
                                         />
                                         <FormMessage />
                                     </div>

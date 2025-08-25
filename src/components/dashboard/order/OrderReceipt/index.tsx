@@ -44,7 +44,7 @@ const OrderReceipt: FC<OrderReceiptProps> = ({}) => {
                 <div
                     ref={contentRef}
                     dir={dir}
-                    className="relative h-full overflow-y-auto px-4 print:mx-auto print:block print:h-auto print:max-w-xl print:overflow-auto print:p-6"
+                    className="relative z-20 h-full overflow-y-auto px-4 print:mx-auto print:block print:h-auto print:max-w-xl print:overflow-auto print:p-6"
                 >
                     <div className="hidden text-clip py-2 text-center print:block">
                         <h2 className="text-xl">{t('websiteName')}</h2>

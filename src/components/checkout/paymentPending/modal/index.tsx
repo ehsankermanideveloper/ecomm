@@ -17,7 +17,7 @@ export default function BankPaymentModal({
 }: Props) {
     const t = useTranslations()
     return (
-        <div className="">
+        <div className="z-20">
             <div className="flex justify-center">
                 <div className="flex aspect-square w-24 items-center justify-center rounded-full bg-success-100">
                     <TickCircle

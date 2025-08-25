@@ -240,7 +240,7 @@ export default function OrderDetails() {
                                     handleClose={props.handleClose}
                                     orderDate={createdAt}
                                     orderCode={code as string}
-                                    className="-mt-6 h-full w-full px-4"
+                                    className="z-20 -mt-6 h-full w-full px-4"
                                 />
                             )}
                             className="h-auto w-full px-0 lg:max-h-[90%] lg:max-w-md"

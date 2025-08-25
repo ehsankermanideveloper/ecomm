@@ -51,7 +51,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex w-full max-w-md flex-col gap-6"
+            className="z-20 flex w-full max-w-md flex-col gap-6"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
