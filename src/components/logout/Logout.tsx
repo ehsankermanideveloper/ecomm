@@ -5,14 +5,17 @@ import LogoutModal from './LogoutModal'
 import { Button } from '../ui/button'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { useAppDispatch } from '@/redux/store'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useQueryClient } from '@tanstack/react-query'
 import { logout } from '@/redux/auth/authSlice'
+import useLoading from '@/hooks/useLoading'
 
 export default function Logout() {
+    const { setLoading } = useLoading()
     const t = useTranslations()
 
     const { setModal } = useShowModal()
+    const pathname = usePathname()
 
     const { hideModal } = useShowModal()
     const router = useRouter()
@@ -23,13 +26,16 @@ export default function Logout() {
 
     const handleLogout = () => {
         hideModal()
-        router.push('/')
-        dispatch(logout()).then(() => {
-            favorite.refetch()
-            queryClient.removeQueries({
-                queryKey: ['userData'],
+        setLoading(true)
+        if (pathname.includes('dashboard')) router.push('/')
+        dispatch(logout())
+            .then(() => {
+                favorite.refetch()
+                queryClient.removeQueries({
+                    queryKey: ['userData'],
+                })
             })
-        })
+            .finally(() => setLoading(false))
     }
 
     return (

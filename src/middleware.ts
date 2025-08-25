@@ -7,8 +7,7 @@ const protectedRoutes = ['/profile', '/dashboard', '/orders','/cart/address' , '
 
 export function middleware(request: NextRequest) {
     const pathname = request.nextUrl.pathname
-    const parts = pathname.split('/').filter(Boolean) 
-    const pathnameLocale = parts[0] as (typeof locales)[number] | undefined
+    const parts = pathname.split('/').filter(Boolean)
     const restPath = '/' + parts.slice(1).join('/') 
 
     const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
