@@ -9,4 +9,5 @@ export default function Details() {
         }
     )
     return <OrderDetails />
+    
 }

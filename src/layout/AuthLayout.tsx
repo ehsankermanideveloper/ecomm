@@ -1,4 +1,3 @@
-
 'use client'
 import { AuthModal, FormType } from '@/components/auth/AuthModal'
 import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
@@ -31,7 +30,7 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children, directUrl }) => {
 
     return (
         <>
-            {status === 'failed' ||
+            {/* {status === 'failed' ||
             status === 'idle' ||
             formType === FormType.welcome ||
             formType === FormType.setPassword ||
@@ -54,8 +53,8 @@ const AuthLayout: FC<AuthLayoutProps> = ({ children, directUrl }) => {
                 />
             ) : (
                 children
-            )}
-            {/* {children} */}
+            )} */}
+            {children}
         </>
     )
 }

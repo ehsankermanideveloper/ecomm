@@ -41,6 +41,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
+import useOrderList from '@/queries/order/useOrderCount'
 
 type Props = {
     orderDate: string | undefined
@@ -56,7 +57,7 @@ export default function BankPaymentConfirmation({
     maxHeightForm,
     handleClose,
 }: Props) {
-    const { locale } = useParams()
+    const { locale, type } = useParams()
     const dir = useDir()
     const t = useTranslations()
     const queryClient = useQueryClient()
@@ -68,6 +69,7 @@ export default function BankPaymentConfirmation({
     const [date, setDate] = useState<string | undefined>()
     const [openCalendar, setOpenCalendar] = useState<boolean>(false)
 
+    const { orderCounts } = useOrderList(type as string)
     const refCalendar = useRef<HTMLDivElement>(null)
 
     useOnClickOutside(refCalendar, () => {
@@ -102,8 +104,7 @@ export default function BankPaymentConfirmation({
             })
             .refine(
                 (val) => {
-                    const remainingAmount =
-                        paymentDue ?? 0
+                    const remainingAmount = paymentDue ?? 0
                     return (
                         Number(val) > 0 &&
                         Number(val) <= Number(remainingAmount)
@@ -125,11 +126,10 @@ export default function BankPaymentConfirmation({
                     }
                 }
             )
-            .default(
-                String(paymentDue ?? '')
-            ),
+            .default(String(paymentDue ?? '')),
         description: z.string().optional(),
     })
+    console.log('hello')
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
@@ -139,10 +139,7 @@ export default function BankPaymentConfirmation({
 
     useEffect(() => {
         if (paymentDue) {
-            setValue(
-                'amount',
-                String(paymentDue)
-            )
+            setValue('amount', String(paymentDue))
         }
     }, [paymentDue])
 
@@ -177,6 +174,7 @@ export default function BankPaymentConfirmation({
             {
                 onSuccess: (res) => {
                     if (res?.success) {
+                        orderCounts.refetch()
                         form.reset({
                             date: undefined,
                             bank: '',
@@ -356,7 +354,6 @@ export default function BankPaymentConfirmation({
                                             onChange={field.onChange}
                                             type="number"
                                             onFocus={disableOnWheel}
-                                         
                                         />
                                         <FormMessage />
                                     </div>

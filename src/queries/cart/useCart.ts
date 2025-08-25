@@ -485,7 +485,7 @@ export const useCartActions = () => {
                 dispatchFunc(setCart(data.result))
             } else {
                 getData()
-                // toast.error(data?.snackbar?.message)
+                toast.error(data?.snackbar?.message)
             }
             setLoading(false)
         },
@@ -498,7 +498,10 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else getData()
+            } else {
+                    toast.error(data?.snackbar?.message)
+                    getData()
+                }
             setLoading(false)
         },
         onError: async (error: Response<any>) => {
@@ -527,7 +530,10 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else getData()
+            } else {
+                    toast.error(data?.snackbar?.message)
+                    getData()
+                }
             setLoading(false)
         },
         onError: (error: any) => {
@@ -542,12 +548,15 @@ export const useCartActions = () => {
             onSuccess: async (data) => {
                 if (data?.success && data?.result) {
                     dispatchFunc(setCart(data.result))
-                } else getData()
+                } else {
+                    toast.error(data?.snackbar?.message)
+                    getData()
+                }
                 setLoading(false)
             },
             onError: (error: any) => {
                 getData()
-                console.log(error.message)
+                toast.error(error.message)
             },
         })
 
@@ -604,7 +613,10 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else getData()
+            } else {
+                    toast.error(data?.snackbar?.message)
+                    getData()
+                }
             setLoading(false)
         },
     })
@@ -613,7 +625,10 @@ export const useCartActions = () => {
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
-            } else getData()
+            } else {
+                    toast.error(data?.snackbar?.message)
+                    getData()
+                }
             setLoading(false)
         },
     })

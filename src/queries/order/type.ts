@@ -217,6 +217,7 @@ export type ResultOrder = {
     deliveredAt: string | null
     orderCode: string
     paymentStatus: string
+
     paymentDetails: {
         online?: OnlinePaymentDetails
     }
