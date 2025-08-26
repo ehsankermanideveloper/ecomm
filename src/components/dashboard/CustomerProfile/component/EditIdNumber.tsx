@@ -40,7 +40,7 @@ const EditIdNumber: FC<EditIdNumberProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-6 md:min-w-[31.25rem]"
+            className="z-20 flex flex-col gap-6 md:min-w-[31.25rem]"
         >
             <InputWithActionButton
                 {...register('idNumber', {

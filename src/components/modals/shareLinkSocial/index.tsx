@@ -62,7 +62,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
             <Modal2
                 className="h-auto max-w-sm"
                 component={
-                    <div>
+                    <div className="z-20">
                         <div className="flex flex-col gap-3 border-b border-[#DDDDDD] px-4 py-4">
                             <span className="text-black">
                                 {t('share-title')}
@@ -107,7 +107,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
                 trigger={
                     <button
                         className={cn(
-                            ' flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12',
+                            'flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12',
                             className
                         )}
                         title="Share This Product"

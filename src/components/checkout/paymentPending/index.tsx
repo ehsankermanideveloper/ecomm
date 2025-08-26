@@ -65,7 +65,7 @@ export default function PaymentPending({
             <Modal2
                 component={
                     <BankPaymentConfirmation
-                        className="-mt-6 h-full w-full px-4"
+                        className="z-20 -mt-6 h-full w-full px-4"
                         orderDate={result?.createdAt}
                         handleClose={() => {}}
                         orderCode={orderCode as string}

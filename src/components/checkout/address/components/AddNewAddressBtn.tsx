@@ -80,7 +80,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             modalName=""
             onClose={() => setIsOpen(false)}
             component={
-                <div className="h-full overflow-y-auto">
+                <div className="z-20 h-full overflow-y-auto">
                     <HeaderComponent />
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal

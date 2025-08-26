@@ -212,7 +212,7 @@ export default function BankPaymentConfirmation({
     return (
         <div
             className={cn(
-                'flex w-full flex-col items-start overflow-y-auto',
+                'z-20 flex w-full flex-col items-start overflow-y-auto',
                 className
             )}
         >

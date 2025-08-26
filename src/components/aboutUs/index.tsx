@@ -9,10 +9,9 @@ import {
     UsdCoin,
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import ContactForm from '../contactUs/ContactForm'
 import LayoutMobile from '../mobileLayout'
 import { aboutUsData, cartData } from './aboutUsData'
-import ContactForm from '../contactUs/ContactForm'
-import { ShieldCheck } from 'lucide-react'
 
 export default function AboutUs({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
@@ -34,7 +33,7 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                             <h2 className="text-lg font-bold text-grayscale-950 lg:text-xl">
                                 {title}
                             </h2>
-                            <p className="text-base text-grayscale-700">
+                            <p className="text-justify text-base text-grayscale-700">
                                 {description}
                             </p>
                         </div>

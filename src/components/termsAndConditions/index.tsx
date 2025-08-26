@@ -121,7 +121,7 @@ function NavigationContent({ items }: NavigationContentType) {
     const locale = useLocale() as Locale
     const data = termsData[locale] as TermsDataType
     return (
-        <div className="top-14 rounded-xl p-4 lg:w-[25rem] lg:bg-grayscale-50 lg:shadow-xl">
+        <div className="top-14 z-20 rounded-xl p-4 lg:w-[25rem] lg:bg-grayscale-50 lg:shadow-xl">
             <p className="text-xl font-semibold text-primary-700">
                 {data?.main?.tableOfContent}
             </p>

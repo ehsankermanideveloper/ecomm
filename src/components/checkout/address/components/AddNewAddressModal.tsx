@@ -542,7 +542,7 @@ const AddNewAddressModal = ({
             <Modal2
                 onClose={() => setIsPin(false)}
                 component={
-                    <div className="h-full overflow-y-auto px-4">
+                    <div className="z-20 h-full overflow-y-auto px-4">
                         <MapWithMarker
                             defaultAddress={`${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`}
                             onChangeValue={handlePinAddressChange}

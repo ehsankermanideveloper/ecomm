@@ -122,7 +122,7 @@ export default function Modal2({
             </DialogContent>
         </Dialog>
     ) : (
-        <Drawer open={open} onOpenChange={handleDialog}>
+        <Drawer open={open} onOpenChange={handleDialog} modal={false}>
             <DrawerTrigger asChild dir={dir}>
                 {trigger}
             </DrawerTrigger>

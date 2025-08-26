@@ -76,7 +76,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
 
     return (
         <>
-            <form className="relative h-dvh lg:h-full">
+            <form className="relative z-20 h-dvh lg:h-full">
                 <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                     <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                         {t('writeAReview')}

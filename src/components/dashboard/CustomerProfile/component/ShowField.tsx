@@ -35,7 +35,7 @@ const ShowField: FC<ShowFieldProps> = ({
     return (
         <div
             className={cn(
-                'flex w-full flex-row items-center justify-between rounded-2xl bg-white p-4 lg:p-6',
+                'z-20 flex w-full flex-row items-center justify-between rounded-2xl bg-white p-4 lg:p-6',
                 className
             )}
         >
