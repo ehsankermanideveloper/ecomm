@@ -1,37 +1,48 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
-export default function useTimeLeft({ codeTime }: { codeTime: string | null }) {
-    const [timeLeft, setTimeLeft] = useState<number>(120)
-    const [time, setTime] = useState<number>(0)
+type Options = {
+    seconds?: number | null
+    endsAt?: number | null
+    storageKey?: string
+    intervalMs?: number
+}
+
+export function useCountdown({
+    seconds = 120,
+    endsAt = null,
+    storageKey,
+    intervalMs = 1000,
+}: Options) {
+    const resolvedEndsAt = useMemo(() => {
+        if (storageKey) {
+            const saved = Number(localStorage.getItem(storageKey))
+            if (!Number.isNaN(saved) && saved > Date.now()) return saved
+        }
+
+        if (endsAt && endsAt > Date.now()) return endsAt
+
+        if (seconds && seconds > 0) return Date.now() + seconds * 1000
+        return Date.now()
+    }, [storageKey, endsAt, seconds])
+
+    const persistedOnce = useRef(false)
+    useEffect(() => {
+        if (storageKey && !persistedOnce.current) {
+            localStorage.setItem(storageKey, String(resolvedEndsAt))
+            persistedOnce.current = true
+        }
+    }, [storageKey, resolvedEndsAt])
+
+    const [now, setNow] = useState(() => Date.now())
 
     useEffect(() => {
-        setTime(() => {
-            const currentTime = Math.floor(Date.now())
-            const codeTimestamp = parseInt(codeTime ?? '0', 10)
+        const id = setInterval(() => setNow(Date.now()), intervalMs)
+        return () => clearInterval(id)
+    }, [intervalMs])
 
-            const differenceInMilliseconds =
-                (codeTimestamp - currentTime) / 1000
-            const differenceInSeconds = Math.floor(differenceInMilliseconds)
+    const msLeft = Math.max(0, resolvedEndsAt - now)
+    const secondsLeft = Math.ceil(msLeft / 1000)
 
-            return differenceInSeconds > 0 ? differenceInSeconds : 0
-        })
-    }, [codeTime])
-
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setTimeLeft(() => {
-                const currentTime = Math.floor(Date.now())
-                const codeTimestamp = parseInt(codeTime ?? '0', 10)
-
-                const differenceInMilliseconds =
-                    (codeTimestamp - currentTime) / 1000
-                const differenceInSeconds = Math.floor(differenceInMilliseconds)
-
-                return differenceInSeconds > 0 ? differenceInSeconds : 0
-            })
-        }, 1000)
-        return () => clearInterval(timerId)
-    }, [])
-
-    return { time, timeLeft }
+    const isFinished = msLeft <= 0
+    return { secondsLeft, isFinished, endsAt: resolvedEndsAt }
 }
