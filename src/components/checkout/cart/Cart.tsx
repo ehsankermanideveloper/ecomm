@@ -30,6 +30,7 @@ import { dashboardCTX } from '@/appProviders'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { AuthModal } from '@/components/auth/AuthModal'
+import { toast } from 'react-toastify'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
