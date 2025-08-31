@@ -125,7 +125,10 @@ export default function InformationProduct() {
                         })}
                     </div>
                 )}
-                <ButtonAddToCart className="mt-4" />
+                <ButtonAddToCart
+                    className="mt-4"
+                    productInstanceId={productInstanceId}
+                />
                 {false && <FeatureProtection />}
 
                 {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">

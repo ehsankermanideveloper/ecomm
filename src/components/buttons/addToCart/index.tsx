@@ -1,5 +1,6 @@
 'use client'
 import ModalAddToCart from '@/components/checkout/addTocartModal'
+import ShowItemQuantity from '@/components/checkout/cart/components/ShowItemQuantity'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useLocale from '@/hooks/useLocale'
@@ -8,10 +9,11 @@ import { useCartActions } from '@/queries/cart/useCart'
 import useProductData from '@/queries/product/useProductData'
 import { InfoCircle, ShoppingCart } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'react-toastify'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
+import { Link } from '@/navigation'
 
 export default function ButtonAddToCart({
     className,
@@ -33,6 +35,18 @@ export default function ButtonAddToCart({
 
     const amount = suggestedInstance?.amount
     const productId = productInstanceId ?? suggestedInstance?.id
+
+    const cartProductInstance = useMemo(() => {
+        return cart?.cartItems?.find(
+            (item) => item.productInstanceId === productId
+        )
+    }, [cart, productId])
+
+    useEffect(() => {
+        console.log({ productInstanceId })
+        console.log({ cartProductInstance })
+        console.log({ cart })
+    }, [cart])
 
     const showWarningToast = () => {
         toast.error(
@@ -92,34 +106,63 @@ export default function ButtonAddToCart({
 
     if (amount && amount > 0)
         return (
-            <div className="flex w-full flex-row items-center justify-between gap-7">
-                {!productInstanceId && (
-                    <div className="flex h-12 flex-row items-center justify-center lg:mt-4">
-                        <Button
-                            disabled={qty <= 1}
-                            onClick={handleMinesQty}
-                            variant={'outline'}
-                            className="text text-xl rounded-te-none rounded-be-none"
-                        >
-                            -
-                        </Button>
-                        <Button
-                            disabled
-                            variant={'outline'}
-                            className="w-10 rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm"
-                        >
-                            {qty}
-                        </Button>
-                        <Button
-                            disabled={qty >= suggestedInstance?.amount}
-                            onClick={handleAddQty}
-                            variant={'outline'}
-                            className="text-xl rounded-ts-none rounded-bs-none"
-                        >
-                            +
-                        </Button>
-                    </div>
-                )}
+            <>
+                <div className="flex w-full flex-row items-center justify-between gap-7">
+                    {cartProductInstance?.productInstanceId ? (
+                        <div className="mt-4 flex w-full gap-4">
+                            <ShowItemQuantity product={cartProductInstance} />
+                            <Link
+                                href="/cart"
+                                className="flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg"
+                            >
+                                {t('checkout')}
+                            </Link>
+                        </div>
+                    ) : (
+                        <>
+                            <div className="flex h-12 flex-row items-center justify-center lg:mt-4">
+                                <Button
+                                    disabled={qty <= 1}
+                                    onClick={handleMinesQty}
+                                    variant={'outline'}
+                                    className="text text-xl rounded-te-none rounded-be-none"
+                                >
+                                    -
+                                </Button>
+                                <Button
+                                    disabled
+                                    variant={'outline'}
+                                    className="w-10 rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm"
+                                >
+                                    {qty}
+                                </Button>
+                                <Button
+                                    disabled={qty >= suggestedInstance?.amount}
+                                    onClick={handleAddQty}
+                                    variant={'outline'}
+                                    className="text-xl rounded-ts-none rounded-bs-none"
+                                >
+                                    +
+                                </Button>
+                            </div>
+                            <ButtonModal
+                                onClick={handleAddToCart}
+                                data-testid="addToCart"
+                                className={cn(
+                                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                                    className
+                                )}
+                                style={{
+                                    boxShadow: '0px 8px 40px 0px #10182833',
+                                }}
+                                aria-label={t('addToCart')}
+                            >
+                                <ShoppingCart /> {t('addToCart')}
+                            </ButtonModal>
+                        </>
+                    )}
+                </div>
+
                 <Modal2
                     className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                     open={open}
@@ -134,24 +177,11 @@ export default function ButtonAddToCart({
                         />
                     )}
                 />
-
-                <ButtonModal
-                    onClick={handleAddToCart}
-                    data-testid="addToCart"
-                    className={cn(
-                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
-                        className
-                    )}
-                    style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
-                    aria-label={t('addToCart')}
-                >
-                    <ShoppingCart /> {t('addToCart')}
-                </ButtonModal>
-            </div>
+            </>
         )
 
     return (
-        <p className="font-semibold capitalize text-error-600">
+        <p className="mt-4 flex h-12 items-center font-semibold capitalize text-error-600">
             {t('out-of-stock')}
         </p>
     )
