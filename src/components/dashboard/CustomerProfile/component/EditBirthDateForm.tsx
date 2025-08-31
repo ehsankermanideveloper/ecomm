@@ -33,11 +33,13 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
         if (userData?.birthDate) setDate(userData.birthDate)
     }, [userData?.birthDate])
 
+    useEffect(() => {
+        console.log({ date })
+    }, [date])
+
     const today = new Date()
-    const minYears = new Date()
-    const maxYears = new Date()
-    minYears.setFullYear(today.getFullYear() - 100)
-    maxYears.setFullYear(today.getFullYear() - 6)
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 7
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
         updateUserData({
@@ -65,9 +67,8 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <CustomCalendar
                     date={date}
                     setDate={setDate}
-                    minAge={80}
-                    maxAge={73}
-                    // calendarTodayClassName="calendarToday"
+                    minAge={minAge}
+                    maxAge={maxAge}
                     calendarSelectedDayClassName="!bg-green-500 text-white"
                 />
             </div>
