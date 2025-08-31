@@ -115,7 +115,7 @@ export default function ButtonAddToCart({
                                 href="/cart"
                                 className="flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg"
                             >
-                                {t('checkout')}
+                                {t('payment')}
                             </Link>
                         </div>
                     ) : (
