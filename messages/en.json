@@ -595,5 +595,7 @@
     "map-failed": "Failed to load the map. Please try again.",
     "default-address": "Default Address",
     "other-address": "Other Address",
-    "mark-unread": "Mark as Unread"
+    "mark-unread": "Mark as Unread",
+    "highlights": "Highlights",
+    "not-highlights": "No highlights available"
 }

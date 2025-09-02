@@ -26,9 +26,29 @@ export default function AboutProduct() {
 
             <Accordion
                 type="multiple"
-                defaultValue={['item-1', 'item-2']}
+                defaultValue={['highlights', 'item-1', 'item-2']}
                 className="w-full"
             >
+                <AccordionItem value="highlights">
+                    <AccordionTrigger
+                        className="text-xs font-bold text-grayscale-950 lg:text-lg"
+                        aria-label="highlights"
+                    >
+                        {t('highlights')}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-grayscale-800">
+                        {product?.highlights &&
+                        product.highlights.length > 0 ? (
+                            <ul className="list-disc space-y-3 ps-5">
+                                {product.highlights.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p>{translateProduct('not-highlights')}</p>
+                        )}
+                    </AccordionContent>
+                </AccordionItem>
                 <AccordionItem value="item-1">
                     <AccordionTrigger
                         className="text-xs font-bold text-grayscale-950 lg:text-lg"
@@ -73,8 +93,7 @@ export default function AboutProduct() {
                                                     type === 'multi_select') &&
                                                     options
                                                         ?.map(
-                                                            (item) =>
-                                                                item?.name
+                                                            (item) => item?.name
                                                         )
                                                         .join(', ')}
                                             </span>

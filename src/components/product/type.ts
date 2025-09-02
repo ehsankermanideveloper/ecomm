@@ -59,6 +59,7 @@ export type Product = {
             type: 'IMAGE' | 'VIDEO'
         }
     }[]
+    highlights: string[]
     category: {
         slug: string
         description: string
@@ -121,7 +122,7 @@ export type SuggestedInstanceProps = {
 }
 
 export type AttributesProps = {
-    index?:number
+    index?: number
     fieldId: string
     optionId: string[]
     value: {
