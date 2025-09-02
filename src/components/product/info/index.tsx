@@ -127,7 +127,7 @@ export default function InformationProduct() {
                 )}
                 <ButtonAddToCart
                     className="mt-4"
-                    productInstanceId={productInstanceId}
+                    // productInstanceId={productInstanceId}
                 />
                 {false && <FeatureProtection />}
 
