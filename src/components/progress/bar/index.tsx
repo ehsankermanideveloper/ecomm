@@ -25,7 +25,9 @@ export default function ProgressBar({
         <div
             className={cn('flex items-center justify-between gap-2', className)}
         >
-            {title && <span className="text-[#595D62]">{title}</span>}
+            {title && (
+                <span className="w-24 text-end text-[#595D62]">{title}</span>
+            )}
 
             <div
                 className="relative h-3 rounded-full"

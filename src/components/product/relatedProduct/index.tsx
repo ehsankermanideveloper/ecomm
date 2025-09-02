@@ -35,6 +35,10 @@ const RelatedProduct: FC<RelatedProductProps> = ({
         [translateProduct]
     )
 
+    if (!data?.result?.length) {
+        return null
+    }
+
     return (
         <ContainerPrimary className="pb-10">
             <CarouselProducts title={title} data={data?.result} />
