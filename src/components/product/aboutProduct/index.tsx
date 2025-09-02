@@ -20,7 +20,7 @@ export default function AboutProduct() {
 
     return (
         <div>
-            <p className="mt-5 border-b pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
+            <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('about-item')}
             </p>
 
