@@ -33,10 +33,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
         if (userData?.birthDate) setDate(userData.birthDate)
     }, [userData?.birthDate])
 
-    useEffect(() => {
-        console.log({ date })
-    }, [date])
-
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 7

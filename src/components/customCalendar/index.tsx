@@ -6,7 +6,7 @@ import {
 } from '@amir04lm26/react-modern-calendar-date-picker'
 import moment from 'moment-jalaali'
 import { useParams } from 'next/navigation'
-import { Dispatch, SetStateAction, useCallback } from 'react'
+import { Dispatch, SetStateAction, useCallback, useEffect } from 'react'
 import { calendarDari, calendarEN, calendarPS } from './calendarLocal'
 
 interface CalendarLocale {
@@ -50,34 +50,56 @@ const CustomCalendar = ({
     const localeCalendar =
         calendarLocale[locale as keyof CalendarLocale] || calendarEN
 
-    const minimumDate = minAge ? { year: minAge, month: 1, day: 1 } : undefined
+    const minimumDate = minAge
+        ? {
+              year: isJalaali
+                  ? moment(`${minAge}-01-01`, 'YYYY-MM-DD').jYear()
+                  : minAge,
+              month: 1,
+              day: 1,
+          }
+        : undefined
 
     const maximumDate = maxAge
-        ? { year: maxAge, month: 12, day: 31 }
+        ? {
+              year: isJalaali
+                  ? moment(`${maxAge}-12-31`, 'YYYY-MM-DD').jYear()
+                  : maxAge,
+              month: 12,
+              day: 31,
+          }
         : undefined
 
     const getDateObject = useCallback(
         (inputDate?: string): DayValue => {
             try {
                 const momentDate = inputDate ? moment(inputDate) : moment()
+
                 return {
-                    year: momentDate.year(),
-                    month: momentDate.month() + 1,
-                    day: momentDate.date(),
+                    year: isJalaali ? momentDate.jYear() : momentDate.year(),
+                    month: isJalaali
+                        ? momentDate.jMonth() + 1
+                        : momentDate.month() + 1,
+                    day: isJalaali ? momentDate.jDate() : momentDate.date(),
                 }
             } catch (error) {
                 onError?.(
                     error instanceof Error ? error : new Error('Invalid date')
                 )
-                const now = moment()
                 return {
-                    year: isJalaali ? now.jYear() : now.year(),
-                    month: isJalaali ? now.jMonth() + 1 : now.month() + 1,
-                    day: isJalaali ? now.jDate() : now.date(),
+                    year: isJalaali
+                        ? Number(moment().format('jYYYY'))
+                        : moment().year(),
+                    month: isJalaali
+                        ? Number(moment().format('jMM'))
+                        : moment().month() + 1,
+                    day: isJalaali
+                        ? Number(moment().format('jDD'))
+                        : moment().date(),
                 }
             }
         },
-        [isJalaali, onError, dateFormat]
+        [isJalaali, minAge, onError]
     )
 
     const handleDateChange = useCallback(
