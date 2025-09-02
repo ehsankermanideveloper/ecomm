@@ -64,6 +64,8 @@ export default function OrderDetails() {
 
     const { orderCounts, orders } = useOrderList()
 
+    const { result, refetch } = useOrderDetails(code as string)
+
     const cancelMutation = useMutation({
         mutationKey: ['cancel order'],
         mutationFn: cancelOrder,
@@ -71,12 +73,11 @@ export default function OrderDetails() {
             if (res?.success) {
                 await orders.refetch()
                 await orderCounts.refetch()
+                await refetch()
                 router.push(`/${locale}/dashboard/order`)
             }
         },
     })
-
-    const { result, refetch } = useOrderDetails(code as string)
 
     const paymentMethod = result?.paymentMethod
 
@@ -112,6 +113,8 @@ export default function OrderDetails() {
         cancelMutation.mutateAsync(code as string, {
             onSuccess: (res) => {
                 if (res.success) {
+                    orders.refetch()
+                    orderCounts.refetch()
                     refetch()
                 }
             },
