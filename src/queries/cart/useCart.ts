@@ -406,7 +406,7 @@ export const placeOrderAPI = async (): Promise<
                 data.status == 500
             ) {
                 await newCartId()
-            } else toast.warn(data?.snackbar?.message)
+            }
             return data
         })
 }
