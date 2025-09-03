@@ -41,7 +41,14 @@ const RelatedProduct: FC<RelatedProductProps> = ({
 
     return (
         <ContainerPrimary className="pb-10">
-            <CarouselProducts title={title} data={data?.result} />
+            <CarouselProducts
+                title={title}
+                data={data?.result}
+                viewAll={{
+                    exist: true,
+                    url: `/search/${categorySlug}`,
+                }}
+            />
         </ContainerPrimary>
     )
 }
