@@ -1,11 +1,8 @@
 import useLocale from '@/hooks/useLocale'
-import useResponsive from '@/lib/useResponsive'
-import React from 'react'
 import { ToastContainer } from 'react-toastify'
 
 export default function ReactToastifyProvider() {
     const { locale } = useLocale()
-    const { isDesktop } = useResponsive()
     return (
         <ToastContainer
             position={locale?.direction === 'rtl' ? 'top-right' : 'top-left'}
@@ -14,6 +11,7 @@ export default function ReactToastifyProvider() {
             closeOnClick={true}
             pauseOnHover={true}
             draggable={true}
+            rtl={locale?.direction === 'rtl'}
         />
     )
 }
