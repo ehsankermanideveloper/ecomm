@@ -26,14 +26,16 @@ export default function ProgressBar({
             className={cn('flex items-center justify-between gap-2', className)}
         >
             {title && (
-                <span className="w-24 text-end text-[#595D62]">{title}</span>
+                <span className="w-24 text-end text-sm text-grayscale-700">
+                    {title}
+                </span>
             )}
 
             <div
                 className="relative h-3 rounded-full"
                 style={{
                     backgroundColor: backgroundColor ?? '#d1d5db',
-                    width: width ?? 224,
+                    width: width ?? 434,
                     height: height ?? 12,
                 }}
             >
@@ -51,6 +53,7 @@ export default function ProgressBar({
                     />
                 </div>
             </div>
+            <span className="text-sm text-grayscale-700">{percent}%</span>
         </div>
     )
 }
