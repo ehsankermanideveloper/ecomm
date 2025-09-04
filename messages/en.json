@@ -598,5 +598,6 @@
     "mark-unread": "Mark as Unread",
     "highlights": "Highlights",
     "not-highlights": "No highlights available.",
-    "add-delivery-instructions": "Add Delivery Instructions"
+    "add-delivery-instructions": "Add Delivery Instructions",
+    "confirmed-amount": "Confirmed amount"
 }
