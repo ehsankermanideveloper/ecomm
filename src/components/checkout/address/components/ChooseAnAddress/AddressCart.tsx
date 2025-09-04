@@ -183,7 +183,7 @@ export default function AddressCart({
                         setSelectedAddress(address)
                     }}
                 >
-                    Add Delivery Instructions
+                    {t('add-delivery-instructions')}
                 </Button>
             )}
         </div>
