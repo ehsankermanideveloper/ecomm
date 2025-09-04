@@ -58,6 +58,13 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
             cell: ({ row: { original } }) => {
                 const priceCurrency = original?.formattedPrice?.fixed?.currency
                 const confirmPrice = original?.recordPayment?.amount
+
+                if (!confirmPrice || 0 === Number(confirmPrice))
+                    return (
+                        <span className="text-sm font-medium text-gray-700">
+                            0
+                        </span>
+                    )
                 return (
                     <span className="text-sm font-medium text-success-600">
                         {confirmPrice} {priceCurrency?.symbol}
