@@ -44,7 +44,7 @@ export default function CustomerRatings({
             <h3 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('customer-review')}
             </h3>
-            <div className="flex items-center justify-between">
+            <div className="flex items-start">
                 <div className="flex w-full flex-col gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
                         <p className="text-base font-normal text-base-black">

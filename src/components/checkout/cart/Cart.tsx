@@ -30,6 +30,7 @@ import { dashboardCTX } from '@/appProviders'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { AuthModal } from '@/components/auth/AuthModal'
+import { toast } from 'react-toastify'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -108,7 +109,23 @@ export default function Cart() {
     const handleSubmit = useCallback(async () => {
         setIsLoading(true)
         try {
-            const placeOrderData = await placeOrderAPI()
+            const placeOrderData = await placeOrderAPI().then((res) => {
+                if (res?.success) return res
+                else
+                    toast.warn(
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: `${res?.snackbar?.message.replace(/(\d+)-/g, '<br />$1-')}`,
+                            }}
+                        />,
+                        { position: 'top-center' }
+                    )
+            })
+
+            if (!placeOrderData?.success) {
+                setIsLoading(false)
+                return
+            }
 
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
                 [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.orderCode}`,

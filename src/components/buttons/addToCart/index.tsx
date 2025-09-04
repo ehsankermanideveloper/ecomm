@@ -75,7 +75,7 @@ export default function ButtonAddToCart({
     }
 
     useEffect(() => {
-        if (addToCart.isSuccess && addToCart?.data && addToCart?.data.success) {
+        if (addToCart.isSuccess && addToCart.data?.success) {
             setOpen(addToCart.isSuccess)
             setQty(1)
         }
@@ -151,7 +151,7 @@ export default function ButtonAddToCart({
         )
 
     return (
-        <p className="font-semibold capitalize text-error-600">
+        <p className="mt-4 flex h-12 items-center font-semibold capitalize text-error-600">
             {t('out-of-stock')}
         </p>
     )

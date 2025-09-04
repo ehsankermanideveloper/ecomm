@@ -173,7 +173,10 @@ export default function ProductPageMobile() {
                         className="w-full flex-wrap"
                     />
 
-                    <ButtonAddToCart className="h-10 w-48" />
+                    <ButtonAddToCart
+                        className="h-10 w-48"
+                        // productInstanceId={suggestedInstance?.id}
+                    />
                 </div>
             </div>
         </>

@@ -593,5 +593,9 @@
     "map-failed": "بارگیری نقشه ناموفق بود. لطفاً دوباره کوشش کنید.",
     "default-address": "آدرس پیش‌فرض",
     "other-address": "آدرس‌های دیگر",
-    "mark-unread": "نشانی کردن به عنوان ناخوانده"
+    "mark-unread": "نشانی کردن به عنوان ناخوانده",
+    "highlights": "نکات برجسته",
+    "not-highlights": "هیچ نکاتی برجسته‌ای وجود ندارد.",
+    "add-delivery-instructions": "اضافه کردن هدایات تحویل",
+    "confirmed-amount": "مقدار تایید شده"
 }

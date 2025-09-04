@@ -63,11 +63,11 @@ export default function InformationProduct() {
                                 )}
                             </div>
                         </div>
-                        <div className="flex flex-col justify-start gap-4 px-4">
+                        <div className="relative flex flex-col justify-start gap-4 px-4">
                             <ButtonFavorite
                                 style={1}
                                 place="page"
-                                className="end-4"
+                                className="static end-4"
                                 productId={product?.id}
                                 productInstanceSlug={productInstanceSlug}
                                 productInstanceId={productInstanceId}
@@ -77,7 +77,7 @@ export default function InformationProduct() {
                                 refSubject={productInstanceSlug}
                                 trigger={
                                     <button
-                                        className="flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
+                                        className="static flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
                                         title="Report This item"
                                         style={{
                                             boxShadow:
@@ -125,7 +125,10 @@ export default function InformationProduct() {
                         })}
                     </div>
                 )}
-                <ButtonAddToCart className="mt-4" />
+                <ButtonAddToCart
+                    className="mt-4"
+                    // productInstanceId={productInstanceId}
+                />
                 {false && <FeatureProtection />}
 
                 {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">

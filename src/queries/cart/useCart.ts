@@ -391,10 +391,13 @@ export const placeOrderAPI = async (): Promise<
     GetResponsePlaceOrderDataType | PlaceOrderResponseOffline | null
 > => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/v2/carts/place-order/${cartId}`, {
+    if (!cartId) return null
+
+    return await fetchWithAuth(`/v2/carts/place-order/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
     })
+        .then((r) => r.json())
         .then(async (data) => {
             if (
                 data.status == 200 ||
@@ -406,12 +409,6 @@ export const placeOrderAPI = async (): Promise<
             }
             return data
         })
-        .catch((error) => {
-            console.log({ error })
-            return null
-        })
-    if (response) return response.json()
-    return null
 }
 
 type GetSecretKeyByCartIdAPIResult = {
@@ -499,9 +496,9 @@ export const useCartActions = () => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
             } else {
-                    toast.error(data?.snackbar?.message)
-                    getData()
-                }
+                toast.error(data?.snackbar?.message)
+                getData()
+            }
             setLoading(false)
         },
         onError: async (error: Response<any>) => {
@@ -531,9 +528,9 @@ export const useCartActions = () => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
             } else {
-                    toast.error(data?.snackbar?.message)
-                    getData()
-                }
+                toast.error(data?.snackbar?.message)
+                getData()
+            }
             setLoading(false)
         },
         onError: (error: any) => {
@@ -614,9 +611,9 @@ export const useCartActions = () => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
             } else {
-                    toast.error(data?.snackbar?.message)
-                    getData()
-                }
+                toast.error(data?.snackbar?.message)
+                getData()
+            }
             setLoading(false)
         },
     })
@@ -626,9 +623,9 @@ export const useCartActions = () => {
             if (data?.success && data?.result) {
                 dispatchFunc(setCart(data.result))
             } else {
-                    toast.error(data?.snackbar?.message)
-                    getData()
-                }
+                toast.error(data?.snackbar?.message)
+                getData()
+            }
             setLoading(false)
         },
     })
