@@ -1,7 +1,7 @@
 /node_modules
 /.next/
 yarn.lock
-# pnpm-lock.yaml
+pnpm-lock.yaml
 /yarn.lock
 .DS_Store
 tsconfig.tsbuildinfo
@@ -20,6 +20,6 @@ out
 **/public/sw.js.map
 **/public/workbox-*.js.map
 **/public/worker-*.js.map
-**/public/robots.txt
+# **/public/robots.txt
 **/public/sitemap-*.xml
 **/public/sitemap.xml
