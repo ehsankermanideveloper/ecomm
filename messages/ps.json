@@ -160,7 +160,7 @@
     "notfound-record": "ریکارډ نه موندل شو.",
     "cost-item": "د توکو قیمت",
     "delivery-receiver": "د تحویلي ترلاسه کوونکی",
-    "date-add": "نیټه اضافه کړئ",
+    "order-Date": "د غوښتنې نېټه",
     "order-code": "د فرمایش کوډ",
     "order-ticket": "د فرمایش لپاره ټیکټ جوړ کړئ",
     "item": "توکي",
@@ -597,6 +597,6 @@
     "mark-unread": "د نه لوستل شوي په توګه په نښه کړئ",
     "highlights": "ځانګړي ټکي",
     "not-highlights": "هیڅ مهم ټکي شتون نلري.",
-    "add-delivery-instructions": "د تحویلۍ لارښوونې اضافه کړئ",
+    "add-delivery-instructions": "د سپارلو لارښوونې زیاتول",
     "confirmed-amount": "تایید شوی مقدار"
 }

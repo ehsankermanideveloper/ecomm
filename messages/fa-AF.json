@@ -175,7 +175,8 @@
     "notfound-record": "ریکارد یافت نشد.",
     "cost-item": "هزینه اقلام",
     "delivery-receiver": "تحویل گیرنده",
-    "date-add": "افزودن تاریخ",
+
+    "date-add": "  تاریخ سفارش",
     "order-code": "کد سفارش",
     "order-ticket": "برای سفارش تیکت ایجاد کنید",
     "item": "اقلام",
@@ -596,6 +597,6 @@
     "mark-unread": "نشانی کردن به عنوان ناخوانده",
     "highlights": "نکات برجسته",
     "not-highlights": "هیچ نکاتی برجسته‌ای وجود ندارد.",
-    "add-delivery-instructions": "اضافه کردن هدایات تحویل",
+    "add-delivery-instructions": "افزودن توضیحات تحویل",
     "confirmed-amount": "مقدار تایید شده"
 }

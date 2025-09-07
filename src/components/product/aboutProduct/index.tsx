@@ -93,7 +93,9 @@ export default function AboutProduct() {
                                                     type === 'multi_select') &&
                                                     options
                                                         ?.map(
-                                                            (item) => item?.name
+                                                            (item) =>
+                                                                item?.name ??
+                                                                item?.value
                                                         )
                                                         .join(', ')}
                                             </span>

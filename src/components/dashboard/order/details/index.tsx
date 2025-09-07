@@ -308,7 +308,7 @@ export default function OrderDetails() {
             <div className="flex flex-col items-start gap-2 py-2 text-lg font-medium text-[#888888] lg:flex-row lg:items-center lg:gap-6 lg:py-6">
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle={`${t('date-add')}:`}
+                    fieldTitle={`${t('order-date')}:`}
                     fieldValue={
                         result?.createdAt &&
                         format(new Date(result?.createdAt), 'dd / MMM / yyyy')
