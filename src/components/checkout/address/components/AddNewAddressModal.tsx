@@ -544,7 +544,10 @@ const AddNewAddressModal = ({
                 component={
                     <div className="z-20 h-full overflow-y-auto px-4">
                         <MapWithMarker
-                            defaultAddress={`${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`}
+                            defaultAddress={
+                                pinAddress?.address ??
+                                `${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`
+                            }
                             onChangeValue={handlePinAddressChange}
                             backHandle={() => setIsPin(false)}
                         />
