@@ -21,6 +21,7 @@ import { AuthModal, FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useParams as useParamsNext } from 'next/navigation'
+import { InputType } from './VerifyEmailOrMobile'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -67,6 +68,8 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 setParamsFn({
                     emailOrPhoneNumber: getValues('phone'),
                     formType: FormType.verifyMobile,
+                    ttl:data?.result?.ttl??120,
+                    typeOfUserName:InputType.VerifyPhone,
                 })
                 setModal(<AuthModal />)
             }

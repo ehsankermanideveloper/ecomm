@@ -33,9 +33,9 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     },
                                     {
                                         name: t('date-time'),
-                                        value: result?.cart?.scheduleDate
+                                        value: result?.createdAt
                                             ? format(
-                                                  result?.cart?.scheduleDate!,
+                                                  result?.createdAt!,
                                                   'MMM dd, yyyy - hh:mm aa'
                                               )
                                             : '',

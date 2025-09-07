@@ -23,6 +23,7 @@ import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
 import Description from './components/Description'
 import { useParams as useParamsNext } from 'next/navigation'
+import { InputType } from './VerifyEmailOrMobile'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -76,6 +77,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 if ((getValues('email') ?? '').length > 3)
                     setParamsFn({
                         emailOrPhoneNumber: getValues('email'),
+                        typeOfUserName:InputType.VerifyEmail,
+                        ttl:data?.result?.ttl??120,
                         formType: FormType.verifyEmail,
                     })
                 else
