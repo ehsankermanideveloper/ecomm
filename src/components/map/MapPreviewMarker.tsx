@@ -65,14 +65,14 @@ const MapPreviewMarkerModal = ({
                     <p className="text-lg font-semibold text-grayscale-950">
                         {t('address-pin-map')}
                     </p>
-                    <p className="text-sm font-medium text-grayscale-700">
+                    {/* <p className="text-sm font-medium text-grayscale-700">
                         {t('map-pin-reference')}
-                    </p>
+                    </p> */}
                 </div>
 
-                <p className="text-base font-normal text-grayscale-950">
+                {/* <p className="text-base font-normal text-grayscale-950">
                     {location?.address?.address}
-                </p>
+                </p> */}
 
                 <GoogleMap
                     mapContainerStyle={{ width: '100%', height: '500px' }}

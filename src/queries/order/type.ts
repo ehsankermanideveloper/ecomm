@@ -69,6 +69,7 @@ export type OrderItems = {
 }
 
 export type AddressOrder = {
+    additionalForAddress?: string
     id: string
     city: {
         id: string

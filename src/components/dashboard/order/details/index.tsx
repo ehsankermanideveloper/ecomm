@@ -370,7 +370,7 @@ export default function OrderDetails() {
                         <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
-                            fieldValue={address?.postalAddress}
+                            fieldValue={address?.additionalForAddress}
                         />
                     </div>
 
