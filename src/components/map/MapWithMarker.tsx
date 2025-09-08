@@ -122,8 +122,6 @@ export default function MapWithMarker({
             )
             const data = await response.json()
             if (data.results.length > 0) {
-                console.log(formatAddress(data.results[0].address_components))
-                console.log(data.results[0].address_components)
                 setAddress(formatAddress(data.results[0].address_components))
             } else {
                 setAddress(t('address-not-found'))
