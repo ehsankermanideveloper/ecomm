@@ -548,6 +548,7 @@ const AddNewAddressModal = ({
                                 pinAddress?.address ??
                                 `${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`
                             }
+                            defaultLocation={pinAddress?.location}
                             onChangeValue={handlePinAddressChange}
                             backHandle={() => setIsPin(false)}
                         />
