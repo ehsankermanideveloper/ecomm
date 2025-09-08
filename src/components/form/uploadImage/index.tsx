@@ -9,11 +9,13 @@ import { FileType, type UploadImage } from './type'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
+import { Loader2 } from 'lucide-react'
 
 export function UploadImage({
     filesID,
     className,
     label,
+    maxImages = 5, // Add max images limit prop with default value
     ...rest
 }: UploadImage) {
     const t = useTranslations()
@@ -48,10 +50,16 @@ export function UploadImage({
         },
     })
 
-    const uploadHandle = () => inputRef?.current?.click()
+    const uploadHandle = () => {
+        if (images.length >= maxImages) {
+            alert(`Maximum ${maxImages} images allowed`)
+            return
+        }
+        inputRef?.current?.click()
+    }
 
     const deleteHandle = (imageId: string) => {
-        setImages(oldData=>oldData.filter(img=>img?.id!==imageId))
+        setImages((oldData) => oldData.filter((img) => img?.id !== imageId))
         // deleteFileMutation.mutateAsync(imageId)
     }
 
@@ -59,6 +67,11 @@ export function UploadImage({
         const file = e.target.files
 
         if (file && file.length > 0) {
+            if (images.length >= maxImages) {
+                alert(`Maximum ${maxImages} images allowed`)
+                return
+            }
+
             const formData = new FormData()
 
             formData.append('file', file[0])
@@ -77,16 +90,29 @@ export function UploadImage({
     return (
         <div className={cn('relative flex flex-col gap-1.5', className)}>
             <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
-                {label}
+                {label} ({images.length}/{maxImages})
             </label>
 
             <button
                 type="button"
-                className="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-[#ACC6CD] font-normal text-[#5F8D98]"
+                disabled={
+                    addFileMutation.isPending || images.length >= maxImages
+                }
+                className="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-[#ACC6CD] font-normal text-[#5F8D98] disabled:opacity-50"
                 onClick={uploadHandle}
             >
-                <ExportCurve variant="Outline" size="2rem" />
-                <p>{t('upload-title-2')}</p>
+                {addFileMutation.isPending ? (
+                    <Loader2 className="h-8 w-8 animate-spin" />
+                ) : (
+                    <>
+                        <ExportCurve variant="Outline" size="2rem" />
+                        <p>
+                            {images.length >= maxImages
+                                ? `Maximum ${maxImages} images reached`
+                                : t('upload-title-2')}
+                        </p>
+                    </>
+                )}
             </button>
 
             {/* hidden element */}
@@ -111,11 +137,16 @@ export function UploadImage({
                             className="relative aspect-square w-14 rounded-lg border border-border-primary"
                         >
                             <Button
-                            variant="ghost"
-                                className="absolute p-0 end-1 top-0.5 flex h-4 w-4 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full border border-border-primary bg-white"
+                                variant="ghost"
+                                disabled={deleteFileMutation.isPending}
+                                className="absolute end-1 top-0.5 flex h-4 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-primary bg-white p-0 disabled:opacity-50"
                                 onClick={() => deleteHandle(image?.id)}
                             >
-                                -
+                                {deleteFileMutation.isPending ? (
+                                    <Loader2 className="h-2 w-2 animate-spin" />
+                                ) : (
+                                    '-'
+                                )}
                             </Button>
                             <Image
                                 src={image.link}
