@@ -22,7 +22,6 @@ export default function Page({
         return (
             <div className="bg-grayscale-50 pt-20 lg:pt-0">
                 <AuthLayout>
-                    {/* <Header mobile mobileMenu /> */}
                     <HeaderMobileMinimal />
                     <PaymentStatus
                         orderCode={orderCode as string}

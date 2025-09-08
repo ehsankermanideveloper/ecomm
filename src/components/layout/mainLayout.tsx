@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
+import useResponsive from '@/lib/useResponsive'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -45,6 +46,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     //         )
     //     }
     // }, [])
+    const { isDesktop } = useResponsive()
 
     return (
         <div
@@ -53,7 +55,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-            <Header lg />
+            {isDesktop ? <Header lg /> : <Header mobile mobileMenu />}
 
             <div className="pb-24 lg:pb-0">{children}</div>
             <Footer />
