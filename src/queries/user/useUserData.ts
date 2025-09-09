@@ -12,7 +12,6 @@ import { toast } from 'react-toastify'
 import { changeLanguageAPI, updateUserDataAPI } from './getUserData'
 
 export default function useUserData() {
-    const { setLoading } = useLoading()
     const data = useSelector(selectAuth)
     const dispatch = useAppDispatch()
 

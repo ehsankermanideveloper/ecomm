@@ -51,7 +51,7 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
 export default function Cart() {
     const { setModal } = useShowModal()
     const { locale, step } = useParams()
-    const { userData } = useUserData()
+    const { status: userStatus } = useUserData()
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
@@ -60,6 +60,15 @@ export default function Cart() {
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
+
+    
+    useEffect(() => {
+        if (
+            ['address', 'delivery', 'payment'].includes(step as string) &&
+            userStatus !== 'succeeded'
+        )
+            setModal(<AuthModal />)
+    }, [setModal, step, userStatus])
 
     useEffect(() => {
         if (setHeader) setHeader({ title: '', backUrl: '' })
@@ -82,11 +91,6 @@ export default function Cart() {
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
 
     const navigateToStep = (step: StepKey) => {
-        if (step !== 'cart' && !userData) {
-            setModal(<AuthModal />)
-            return
-        }
-
         router.push(`/${locale}/cart/${step}`, { scroll: false })
         setPassedSteps((prev) => new Set(prev).add(currentStep))
     }

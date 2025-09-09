@@ -3,12 +3,12 @@ import type { NextRequest } from 'next/server'
 import { defaultLocale, locales } from './config'
 import { Locale } from './i18n/routing'
 
-const protectedRoutes = ['/profile', '/dashboard', '/orders','/cart/address' , '/delivery' , '/payment','/checkout']
+const protectedRoutes = ['/profile', '/dashboard', '/orders', '/checkout']
 
 export function middleware(request: NextRequest) {
     const pathname = request.nextUrl.pathname
     const parts = pathname.split('/').filter(Boolean)
-    const restPath = '/' + parts.slice(1).join('/') 
+    const restPath = '/' + parts.slice(1).join('/')
 
     const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
         defaultLocale) as Locale
@@ -21,8 +21,6 @@ export function middleware(request: NextRequest) {
             return NextResponse.redirect(new URL(`/${lang}/`, request.url))
         }
     }
-
-  
 
     return NextResponse.next()
 }
