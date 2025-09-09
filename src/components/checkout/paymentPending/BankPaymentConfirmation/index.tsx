@@ -129,7 +129,6 @@ export default function BankPaymentConfirmation({
             .default(String(paymentDue ?? '')),
         description: z.string().optional(),
     })
-    console.log('hello')
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),

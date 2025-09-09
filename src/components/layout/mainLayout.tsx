@@ -4,6 +4,7 @@ import { type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
 import useResponsive from '@/lib/useResponsive'
+import { usePathname } from 'next/navigation'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -46,7 +47,13 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     //         )
     //     }
     // }, [])
+
+    const pathName = usePathname()
     const { isDesktop } = useResponsive()
+    const mobileMenuNotShowPages = ['product', 'dashboard', 'cart', 'checkout']
+    const canShowMobileMenu =
+        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
+            .length === 0
 
     return (
         <div
@@ -55,7 +62,11 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-            {isDesktop ? <Header lg /> : <Header mobile mobileMenu />}
+            {isDesktop ? (
+                <Header lg />
+            ) : canShowMobileMenu ? (
+                <Header mobile mobileMenu />
+            ) : null}
 
             <div className="pb-24 lg:pb-0">{children}</div>
             <Footer />

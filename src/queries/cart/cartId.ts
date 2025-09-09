@@ -32,7 +32,6 @@ export const newCartId = async (): Promise<string> => {
 }
 
 export const addCartIdToCookies = async ({ cartId }: { cartId: string }) => {
-    console.log({cartId})
     await Cookies.set('cartId', cartId, { expires: 10, path: '/' })
 }
 
