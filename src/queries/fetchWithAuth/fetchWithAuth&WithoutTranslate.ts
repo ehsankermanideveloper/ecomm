@@ -21,6 +21,11 @@ export default async function fetchWithAuthWithoutTranslate(
         headers.set('Authorization', `Bearer ${accessToken}`)
     }
 
+     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    if (timezone) {
+        headers.set('X-Timezone', timezone)
+    }
+
     const optionsWithAuth = {
         ...options,
         headers,

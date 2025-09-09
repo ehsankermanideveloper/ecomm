@@ -1,4 +1,3 @@
-
 import { Locale } from '@/i18n/routing'
 import { logout, refreshToken } from '@/redux/auth/authSlice'
 import { getSession } from '@/utils/session'
@@ -24,6 +23,10 @@ export default async function fetchWithAuth(
 
     if (language) {
         headers.set('Accept-Language', language)
+    }
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    if (timezone) {
+        headers.set('X-Timezone', timezone)
     }
     const optionsWithAuth = {
         ...options,
