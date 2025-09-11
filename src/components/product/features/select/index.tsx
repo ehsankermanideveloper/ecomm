@@ -46,7 +46,6 @@ export default function FeatureSelect({
     }
 
     useEffect(() => {
-        
         const defaultValue = defaultInstance?.fieldsValue?.filter(
             (item) => item?.fieldId === fieldId
         )?.[0]?.options?.[0]?.value
@@ -58,6 +57,12 @@ export default function FeatureSelect({
         return null
     }
 
+    console.log({ optionValue, value})
+
+    const textValue=()=>{
+       return value?.filter(item=>item?.value===fieldValue)?.[0]?.name
+    }
+
     return (
         value?.length && (
             <div className="mt-6 text-base" ref={optionRef}>
@@ -66,7 +71,7 @@ export default function FeatureSelect({
                         {field?.name}:
                     </span>
                     <span className="inline-block min-w-10 font-bold text-grayscale-950">
-                        {fieldValue}
+                        {textValue()}
                     </span>
                 </div>
 
