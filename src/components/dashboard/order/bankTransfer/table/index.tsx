@@ -10,8 +10,8 @@ import {
     getCoreRowModel,
     useReactTable,
 } from '@tanstack/react-table'
-import { format } from 'date-fns'
-import { useTranslations } from 'next-intl'
+import moment from 'moment-jalaali'
+import { useLocale, useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface BankTransferTableProps {
@@ -20,22 +20,27 @@ interface BankTransferTableProps {
 }
 
 const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
+    const locale = useLocale()
     const t = useTranslations()
     const columnHelper = createColumnHelper<BankTransferResultType>()
 
     const columns = [
-        columnHelper.accessor('createdAt', {
+        columnHelper.accessor('transactionDate', {
             header: t('date-time'),
-            cell: (info) => (
-                <span className="text-xs text-grayscale-600">
-                    {info?.getValue()
-                        ? format(
-                              new Date(String(info?.getValue())),
-                              'dd/MMM/yyyy - hh:mmaa'
-                          )
-                        : 'N/A'}
-                </span>
-            ),
+            cell: (info) => {
+                const date = info?.getValue()
+                return (
+                    <span className="text-xs text-grayscale-600" dir="ltr">
+                        {date
+                            ? moment(date).format(
+                                  locale === 'en'
+                                      ? 'YYYY/MMM/DD - HH:mm A'
+                                      : 'jYYYY/jMM/jDD - HH:mm A'
+                              )
+                            : 'N/A'}
+                    </span>
+                )
+            },
         }),
         columnHelper.accessor('transactionCode', {
             header: t('transaction-id'),
