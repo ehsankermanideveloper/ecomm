@@ -33,9 +33,9 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
                     <span className="text-xs text-grayscale-600" dir="ltr">
                         {date
                             ? moment(date).format(
-                                  locale === 'en'
-                                      ? 'YYYY/MMM/DD - HH:mm A'
-                                      : 'jYYYY/jMM/jDD - HH:mm A'
+                                  locale === 'ps' || locale === 'fa-AF'
+                                      ? 'jYYYY/jMM/jDD - HH:mm A'
+                                      : 'YYYY/MMM/DD - HH:mm A'
                               )
                             : 'N/A'}
                     </span>
