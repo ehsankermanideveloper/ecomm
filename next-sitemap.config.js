@@ -1,9 +1,10 @@
 /** @type {import('next-sitemap').IConfig} */
 const siteUrl = process.env.NEXT_PUBLIC_CLIENT_URL
+const mode = process.env.NODE_ENV
 
 module.exports = {
     siteUrl,
-    generateRobotsTxt: true,
+    generateRobotsTxt: mode === 'production',
     exclude: [
         '/en/checkout/*',
         '/fa-AF/checkout/*',
@@ -14,7 +15,7 @@ module.exports = {
         '/fa-AF/cart/*/',
         '/en/cart/*/',
         '/ps/cart/*/',
-       '/fa-AF/cart/',
+        '/fa-AF/cart/',
         '/en/cart/',
         '/ps/cart/',
     ],
