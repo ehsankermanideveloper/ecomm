@@ -10,6 +10,7 @@ type Props = {
     transactionDate: string
     bankName: string
     price: number
+    description?: string
     documents: [
         {
             fileId: string
@@ -23,6 +24,7 @@ export default async function addReceiptFetch({
     transactionCode,
     transactionDate,
     bankName,
+    description,
     documents,
     price,
 }: Props): Promise<Response<AddReceiptResultType>> {
@@ -37,6 +39,7 @@ export default async function addReceiptFetch({
             bankName,
             price,
             documents,
+            description,
         }),
     }).then((r) => r.json())
 }

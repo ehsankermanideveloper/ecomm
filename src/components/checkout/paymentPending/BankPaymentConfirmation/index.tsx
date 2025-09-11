@@ -158,6 +158,7 @@ export default function BankPaymentConfirmation({
 
         mutateAsync(
             {
+                description: data?.description ,
                 orderCode: String(orderCode),
                 bankName: data?.bank,
                 price: Number(data?.amount),
