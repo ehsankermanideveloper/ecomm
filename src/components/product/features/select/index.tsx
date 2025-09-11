@@ -57,8 +57,6 @@ export default function FeatureSelect({
         return null
     }
 
-    console.log({ optionValue, value})
-
     const textValue=()=>{
        return value?.filter(item=>item?.value===fieldValue)?.[0]?.name
     }
