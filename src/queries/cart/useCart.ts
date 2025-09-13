@@ -143,7 +143,7 @@ export const mergeCartAPI = async ({
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
+            authorization: `Bearer ${accessToken}`,
         },
     })
     return response.json()

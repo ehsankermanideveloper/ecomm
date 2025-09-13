@@ -18,7 +18,7 @@ export default async function fetchWithAuth(
     const headers = new Headers(options.headers || {})
 
     if (accessToken) {
-        headers.set('Authorization', `Bearer ${accessToken}`)
+        headers.set('authorization', `Bearer ${accessToken}`)
     }
 
     if (language) {
@@ -41,7 +41,7 @@ export default async function fetchWithAuth(
         if (refreshToken.fulfilled.match(resultAction)) {
             const newAccessToken = resultAction.payload
 
-            headers.set('Authorization', `Bearer ${newAccessToken}`)
+            headers.set('authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
             response = await fetch(apiUrl + url, optionsWithAuth)
         } else {

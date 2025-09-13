@@ -52,7 +52,7 @@ export default function Page() {
                 fetch(`${baseUrl}/v1/orders/${code}`, {
                     method: 'GET',
                     headers: {
-                        Authorization: `Bearer ${token}`,
+                        authorization: `Bearer ${token}`,
                     },
                 })
                     .then((res) => res.json())

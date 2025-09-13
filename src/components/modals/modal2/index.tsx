@@ -94,6 +94,7 @@ export default function Modal2({
                 {trigger}
             </DialogTrigger>
             <DialogContent
+                aria-describedby="show modal"
                 dir={dir}
                 className={cn(
                     'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
