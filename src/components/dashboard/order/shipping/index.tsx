@@ -1,5 +1,6 @@
 'use client'
 import ProgressBar from '@/components/progress/bar'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
@@ -83,12 +84,11 @@ export default function CardOrderShipping({ status, cart }: Props) {
                 <div className="hidden flex-row items-start text-[#888888]">
                     {t('deliver-in')}:
                     {status?.createAt && (
-                        <span className="ms-1 text-[#252525]">
-                            {format(
-                                new Date(status?.createAt),
-                                'eeee - dd / MM / yyyy'
-                            )}
-                        </span>
+                        <ShowDateAndTime
+                            className="ms-1 text-[#252525]"
+                            ShowDate
+                            date={status?.createAt}
+                        />
                     )}
                 </div>
             </div>

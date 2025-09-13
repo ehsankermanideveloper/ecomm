@@ -12,6 +12,7 @@ import {
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
@@ -86,10 +87,12 @@ export default function HeaderOrderCard(order: ResultOrder) {
             <div className="flex items-center">
                 <div className="text-xs font-medium text-[#888888] lg:text-sm">
                     <span>{t('date')}: </span>
-                    <span className="text-[#252525]">
-                        {order?.createdAt &&
-                            format(order.createdAt, 'dd / MM / yyyy')}
-                    </span>
+
+                    <ShowDateAndTime
+                        className="text-[#252525]"
+                        date={order?.createdAt}
+                        ShowDate
+                    />
                 </div>
 
                 <div className="ms-6 text-sm font-medium text-[#888888]">

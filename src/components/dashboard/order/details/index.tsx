@@ -41,6 +41,7 @@ import CardOrderShipping from '../shipping'
 import ShowFieldValue from './ShowFieldValue'
 import useOrderList from '@/queries/order/useOrderCount'
 import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -310,8 +311,7 @@ export default function OrderDetails() {
                     className="w-full justify-between lg:w-auto"
                     fieldTitle={`${t('order-date')}:`}
                     fieldValue={
-                        result?.createdAt &&
-                        format(new Date(result?.createdAt), 'dd / MMM / yyyy')
+                        <ShowDateAndTime date={result?.createdAt} ShowDate />
                     }
                 />
                 <ShowFieldValue

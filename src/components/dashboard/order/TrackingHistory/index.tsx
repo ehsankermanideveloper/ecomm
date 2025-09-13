@@ -1,10 +1,10 @@
 'use client'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import BasicTable from '@/components/table/basic'
 import { cn } from '@/lib/utils'
 import { OrderTrackingType } from '@/queries/order/getOrderHistory'
 
 import { ColumnDef, createColumnHelper } from '@tanstack/react-table'
-import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
@@ -21,8 +21,9 @@ const TrackingHistory: FC<TrackingHistoryProps> = ({ data, className }) => {
         columnHelper.accessor('createdAt', {
             header: t('date'),
             cell: (info) =>
-                info?.getValue() &&
-                format(new Date(info?.getValue()), 'dd / MMM / yyyy'),
+                info?.getValue() && (
+                    <ShowDateAndTime date={info?.getValue()} ShowDate />
+                ),
         }),
         columnHelper.accessor('title', {
             header: t('title'),

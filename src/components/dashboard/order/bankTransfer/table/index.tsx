@@ -1,3 +1,4 @@
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import {
     BankTransferENUM,
@@ -10,7 +11,7 @@ import {
     getCoreRowModel,
     useReactTable,
 } from '@tanstack/react-table'
-import moment from 'moment-jalaali'
+
 import { useLocale, useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
@@ -26,19 +27,15 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
 
     const columns = [
         columnHelper.accessor('transactionDate', {
-            header: t('date-time'),
+            header: t('date'),
             cell: (info) => {
                 const date = info?.getValue()
                 return (
-                    <span className="text-xs text-grayscale-600" dir="ltr">
-                        {date
-                            ? moment(date).format(
-                                  locale === 'en'
-                                      ? 'YYYY/MMM/DD - HH:mm A'
-                                      : 'jYYYY/jMM/jDD - HH:mm A'
-                              )
-                            : 'N/A'}
-                    </span>
+                    <ShowDateAndTime
+                        className="text-xs text-grayscale-600"
+                        date={date}
+                        ShowDate
+                    />
                 )
             },
         }),

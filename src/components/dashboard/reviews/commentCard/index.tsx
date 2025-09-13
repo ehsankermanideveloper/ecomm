@@ -7,6 +7,7 @@ import { Clock, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import ReviewOptionButton from '../optionButton'
 import { useEffect } from 'react'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 export default function ReviewCommentCard({
     id,
@@ -91,11 +92,11 @@ export default function ReviewCommentCard({
                     ))}
                 </ul>
             </div>
-            <p className="text-sm text-grayscale-300">
-                {createdAt
-                    ? format(new Date(createdAt), 'dd MMM - yyyy')
-                    : t('date-unknown')}
-            </p>
+            <ShowDateAndTime
+                date={createdAt}
+                ShowDate
+                className="text-sm text-grayscale-300"
+            />
         </div>
     )
 }

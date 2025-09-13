@@ -1,5 +1,6 @@
 'use client'
 
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import useUrl from '@/hooks/useUrl'
 import useNotificationId from '@/queries/notifications/useNotificationId'
 import { format } from 'date-fns'
@@ -27,9 +28,12 @@ export default function NotificationModal() {
             {content && <div dangerouslySetInnerHTML={{ __html: content }} />}
 
             {date && (
-                <p className="text-sm">
-                    {format(date, 'dd/MMM/yyyy | hh:mm aaa')}
-                </p>
+                <ShowDateAndTime
+                    className="text-sm"
+                    ShowDate
+                    ShowTime
+                    date={date}
+                />
             )}
 
             <div className="mt-3 flex gap-4">
