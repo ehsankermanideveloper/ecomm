@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { format } from 'date-fns'
 import moment from 'moment-jalaali'
 import { useLocale } from 'next-intl'
 import React from 'react'
@@ -21,8 +22,8 @@ export default function ShowDateAndTime({
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format(
                     locale === 'ps' || locale === 'fa-AF'
-                        ? 'jYYYY/jMM/jDD - HH:mm A'
-                        : 'YYYY/MMM/DD - HH:mm A'
+                        ? 'jYYYY/jMM/jDD - hh:mm A'
+                        : 'YYYY/MMM/DD - hh:mm A'
                 )}
             </span>
         )
@@ -39,7 +40,7 @@ export default function ShowDateAndTime({
     if (showTime)
         return (
             <span className={cn('', className)} dir="ltr">
-                {moment(date).format('HH:mm A')}
+                {moment(date).format('hh:mm A')}
             </span>
         )
 }
