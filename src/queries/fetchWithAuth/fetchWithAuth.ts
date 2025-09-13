@@ -26,7 +26,7 @@ export default async function fetchWithAuth(
     }
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (timezone) {
-        headers.set('X-Timezone', timezone)
+        headers.set('x-timezone', timezone)
     }
     const optionsWithAuth = {
         ...options,

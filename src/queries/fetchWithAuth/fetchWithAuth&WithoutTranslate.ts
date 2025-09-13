@@ -23,7 +23,7 @@ export default async function fetchWithAuthWithoutTranslate(
 
      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (timezone) {
-        headers.set('X-Timezone', timezone)
+        headers.set('x-timezone', timezone)
     }
 
     const optionsWithAuth = {
