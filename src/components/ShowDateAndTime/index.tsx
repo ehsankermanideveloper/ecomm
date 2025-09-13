@@ -21,8 +21,8 @@ export default function ShowDateAndTime({
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format(
                     locale === 'ps' || locale === 'fa-AF'
-                        ? 'jYYYY/jMMM/jDD - HH:mm A'
-                        : 'YYYY/MM/DD - HH:mm A'
+                        ? 'jYYYY/jMM/jDD - HH:mm A'
+                        : 'YYYY/MMM/DD - HH:mm A'
                 )}
             </span>
         )
@@ -31,8 +31,8 @@ export default function ShowDateAndTime({
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format(
                     locale === 'ps' || locale === 'fa-AF'
-                        ? 'jYYYY/jMMM/jDD'
-                        : 'YYYY/MM/DD'
+                        ? 'jYYYY/jMM/jDD'
+                        : 'YYYY/MMM/DD'
                 )}
             </span>
         )
