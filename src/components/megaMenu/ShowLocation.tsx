@@ -1,13 +1,35 @@
 'use client'
+import useMapReverseGeocode from '@/queries/addresses/useMapReverseGeocode'
 import useUserData from '@/queries/user/useUserData'
 import { Location } from 'iconsax-react'
-import type { FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 
 interface ShowLocationProps {}
 
 const ShowLocation: FC<ShowLocationProps> = ({}) => {
     const { user } = useUserData()
-    if (user?.address?.postalAddress)
+    const { mutateAsync } = useMapReverseGeocode()
+    const [location, setLocation] = useState()
+    useEffect(() => {
+        if ('geolocation' in navigator) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    mutateAsync({
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude,
+                    }).then((res) => {
+                        setLocation(res)
+                    })
+                },
+                (error) => {
+                    console.error('Error getting location:', error.message)
+                }
+            )
+        } else {
+            console.log('Geolocation is not supported by this browser.')
+        }
+    }, ['geolocation'])
+    if (user?.address)
         return (
             <span className="flex flex-row items-center justify-start gap-1">
                 <Location className="mb-1 h-6 w-6" />
@@ -15,11 +37,11 @@ const ShowLocation: FC<ShowLocationProps> = ({}) => {
                     dir="ltr"
                     className="line-clamp-1 flex max-w-40 flex-row justify-start"
                 >
-                    {user?.address?.postalAddress}
+                    {user?.address?.city?.name || user?.address?.country?.name}
                 </span>
             </span>
         )
-    return null
+    return location
 
     // return (
     //     <Modal2

@@ -91,7 +91,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
                     <ShowDateAndTime
                         className="text-[#252525]"
                         date={order?.createdAt}
-                        ShowDate
+                        showDate
                     />
                 </div>
 

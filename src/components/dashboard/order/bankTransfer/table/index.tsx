@@ -34,7 +34,7 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
                     <ShowDateAndTime
                         className="text-xs text-grayscale-600"
                         date={date}
-                        ShowDate
+                        showDate
                     />
                 )
             },

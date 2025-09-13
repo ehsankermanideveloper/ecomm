@@ -46,7 +46,7 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
                         )}
                     >
                         <Clock className="h-4 w-4" />
-                        <ShowDateAndTime date={date} ShowDate ShowTime />
+                        <ShowDateAndTime date={date} showDate showTime />
                     </span>
                     <span
                         className={cn(

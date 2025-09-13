@@ -77,8 +77,8 @@ export default function NotificationCard(props: NotificationsType) {
                 <ShowDateAndTime
                     className="text-sm text-grayscale-600"
                     date={props?.createdAt}
-                    ShowDate
-                    ShowTime
+                    showDate
+                    showTime
                 />
             </ButtonModal>
         </div>

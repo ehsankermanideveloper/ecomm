@@ -51,7 +51,7 @@ export default function BankPaymentModal({
                         {t('date-uploaded')}:
                     </span>
 
-                    <ShowDateAndTime date={new Date()} ShowDate ShowTime />
+                    <ShowDateAndTime date={new Date()} showDate showTime />
                 </li>
 
                 <li className="flex justify-between border-b border-gray-100 py-5 text-sm text-base-black">

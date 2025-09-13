@@ -86,7 +86,7 @@ export default function CardOrderShipping({ status, cart }: Props) {
                     {status?.createAt && (
                         <ShowDateAndTime
                             className="ms-1 text-[#252525]"
-                            ShowDate
+                            showDate
                             date={status?.createAt}
                         />
                     )}

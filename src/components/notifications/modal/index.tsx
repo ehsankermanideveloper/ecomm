@@ -30,8 +30,8 @@ export default function NotificationModal() {
             {date && (
                 <ShowDateAndTime
                     className="text-sm"
-                    ShowDate
-                    ShowTime
+                    showDate
+                    showTime
                     date={date}
                 />
             )}

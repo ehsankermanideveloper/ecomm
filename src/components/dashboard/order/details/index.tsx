@@ -311,7 +311,7 @@ export default function OrderDetails() {
                     className="w-full justify-between lg:w-auto"
                     fieldTitle={`${t('order-date')}:`}
                     fieldValue={
-                        <ShowDateAndTime date={result?.createdAt} ShowDate />
+                        <ShowDateAndTime date={result?.createdAt} showDate />
                     }
                 />
                 <ShowFieldValue

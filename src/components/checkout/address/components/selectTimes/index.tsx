@@ -144,7 +144,7 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, cart }) => {
                                                   : 'text-grayscale-950'
                                           )}
                                           date={date}
-                                          ShowDate
+                                          showDate
                                       />
                                       <p
                                           className={cn(

@@ -22,7 +22,7 @@ const TrackingHistory: FC<TrackingHistoryProps> = ({ data, className }) => {
             header: t('date'),
             cell: (info) =>
                 info?.getValue() && (
-                    <ShowDateAndTime date={info?.getValue()} ShowDate />
+                    <ShowDateAndTime date={info?.getValue()} showDate />
                 ),
         }),
         columnHelper.accessor('title', {

@@ -4,37 +4,39 @@ import { useLocale } from 'next-intl'
 import React from 'react'
 export type ShowDateAndTimeProps = {
     className?: string
-    ShowTime?: boolean
-    ShowDate?: boolean
+    showTime?: boolean
+    showDate?: boolean
     date?: Date | string
 }
 export default function ShowDateAndTime({
     className,
     date,
-    ShowDate,
-    ShowTime,
+    showDate,
+    showTime,
 }: ShowDateAndTimeProps) {
     const locale = useLocale()
     if (!date) return null
-    if (ShowDate && ShowTime)
+    if (showDate && showTime)
         return (
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format(
-                    locale === 'en'
-                        ? 'YYYY/MMM/DD - HH:mm A'
-                        : 'jYYYY/jMM/jDD - HH:mm A'
+                    locale === 'ps' || locale === 'fa-AF'
+                        ? 'jYYYY/jMMM/jDD - HH:mm A'
+                        : 'YYYY/MM/DD - HH:mm A'
                 )}
             </span>
         )
-    if (ShowDate)
+    if (showDate)
         return (
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format(
-                    locale === 'en' ? 'YYYY/MMM/DD' : 'jYYYY/jMM/jDD'
+                    locale === 'ps' || locale === 'fa-AF'
+                        ? 'jYYYY/jMMM/jDD'
+                        : 'YYYY/MM/DD'
                 )}
             </span>
         )
-    if (ShowTime)
+    if (showTime)
         return (
             <span className={cn('', className)} dir="ltr">
                 {moment(date).format('HH:mm A')}

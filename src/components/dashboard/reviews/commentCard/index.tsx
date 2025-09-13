@@ -94,7 +94,7 @@ export default function ReviewCommentCard({
             </div>
             <ShowDateAndTime
                 date={createdAt}
-                ShowDate
+                showDate
                 className="text-sm text-grayscale-300"
             />
         </div>

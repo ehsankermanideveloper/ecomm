@@ -60,7 +60,7 @@ export default function ReviewWaitingCard({
                             <ShowDateAndTime
                                 className="capitalize text-grayscale-950"
                                 date={product?.createdAt}
-                                ShowDate
+                                showDate
                             />
                         </p>
                     </div>

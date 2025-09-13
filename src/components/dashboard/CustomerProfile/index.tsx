@@ -103,7 +103,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                         value={
                             <ShowDateAndTime
                                 date={userData?.birthDate}
-                                ShowDate
+                                showDate
                             />
                         }
                         editForm={EditBirthDateForm}
