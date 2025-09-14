@@ -7,23 +7,18 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog'
-import {
-    Drawer,
-    DrawerContent,
-    DrawerHeader,
-    DrawerTitle,
-    DrawerTrigger,
-} from '@/components/ui/drawer'
 import * as React from 'react'
 
 import { AuthModal } from '@/components/auth/AuthModal'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { usePathname, useRouter } from '@/navigation'
+import { usePathname } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
-import { Add, ArrowLeft } from 'iconsax-react'
+import { Add } from 'iconsax-react'
+import { useLocale } from 'next-intl'
+import { useRouter } from 'next/navigation'
 
 type Props = {
     open?: boolean
@@ -31,7 +26,7 @@ type Props = {
     trigger: React.ReactNode
     modalName: React.ReactNode
     className?: string
-    closeBack?: boolean
+    onCloseUrl?: string | null
     component:
         | React.ReactNode
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
@@ -48,8 +43,10 @@ export default function CustomModal({
     trigger,
     componentProps,
     isAuth,
+    onCloseUrl,
 }: Props) {
     const pathname = usePathname()
+    const locale = useLocale()
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
@@ -74,7 +71,9 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        if (!!open) router.push(pathname, { scroll: false })
+        if (!!open && onCloseUrl)
+            router.push(`/${locale}/${onCloseUrl}`, { scroll: false })
+        // if (!!open && !onCloseUrl) router.push(pathname, { scroll: false })
     }
 
     if (isDesktop) {
@@ -84,7 +83,7 @@ export default function CustomModal({
                     {trigger}
                 </DialogTrigger>
                 <DialogContent
-                 aria-describedby="show modal"
+                    aria-describedby="show modal"
                     dir={dir}
                     className={cn(
                         'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
