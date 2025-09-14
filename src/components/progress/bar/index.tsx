@@ -7,9 +7,8 @@ type Props = {
     color?: string
     backgroundColor?: string
     percent?: number
-    width?: number | string
-    height?: number
     className?: string
+    classNameBar?: string
 }
 
 export default function ProgressBar({
@@ -17,27 +16,25 @@ export default function ProgressBar({
     color,
     percent,
     backgroundColor,
-    width,
-    height,
     className,
+    classNameBar,
 }: Props) {
     return (
         <div
             className={cn('flex items-center justify-between gap-2', className)}
         >
             {title && (
-                <span className="w-24 text-end text-sm text-grayscale-700">
+                <span className="w-16 text-end text-sm text-grayscale-700 lg:w-24">
                     {title}
                 </span>
             )}
 
             <div
-                className="relative h-3 rounded-full"
-                style={{
-                    backgroundColor: backgroundColor ?? '#d1d5db',
-                    width: width ?? 434,
-                    height: height ?? 12,
-                }}
+                className={cn(
+                    'relative h-3 w-80 rounded-full md:w-96',
+                    classNameBar
+                )}
+                style={{ backgroundColor: backgroundColor ?? '#d1d5db' }}
             >
                 <div
                     className="absolute start-0 top-0 h-full"

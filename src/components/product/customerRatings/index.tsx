@@ -45,7 +45,7 @@ export default function CustomerRatings({
                 {translateProduct('customer-review')}
             </h3>
             <div className="flex items-start">
-                <div className="flex w-full flex-col gap-5 lg:w-auto">
+                <div className="flex w-full flex-col items-start gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
                         <p className="text-base font-normal text-base-black">
                             {t('Your-experience-is-valuable')}
