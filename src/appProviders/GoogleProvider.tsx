@@ -2,16 +2,13 @@
 
 import { Children } from '@/_types'
 import { useJsApiLoader } from '@react-google-maps/api'
-import { useLocale } from 'next-intl'
 
 const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
 
 export default function GoogleProvider({ children }: Children) {
-    const locale = useLocale()
     const { isLoaded, loadError } = useJsApiLoader({
         googleMapsApiKey: GOOGLE_MAPS_API_KEY,
         libraries: ['places'],
-        language: locale,
     })
 
     if (loadError) {

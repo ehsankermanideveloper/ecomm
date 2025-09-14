@@ -15,7 +15,7 @@ import {
     Trash,
     User,
 } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
@@ -36,6 +36,7 @@ export default function AddressCart({
     address,
     type = 'select',
 }: Props) {
+    const locale = useLocale()
     const t = useTranslations()
     const { isDesktop } = useResponsive()
 
@@ -69,8 +70,8 @@ export default function AddressCart({
 
     const getMapUrl = useCallback(
         (latitude?: number, longitude?: number) =>
-            `https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${latitude},${longitude}`,
-        [googleApiKey]
+            `https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${latitude},${longitude}&language=${locale}`,
+        [googleApiKey, locale]
     )
 
     const handleDelete = useCallback(() => {
