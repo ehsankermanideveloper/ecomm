@@ -1,16 +1,17 @@
 'use client'
 
 import { GoogleMap, Marker } from '@react-google-maps/api'
-import { useLocale, useTranslations } from 'next-intl'
 import { CSSProperties, useEffect, useRef, useState } from 'react'
-import { useDebounceValue } from 'usehooks-ts'
+import { Input } from '../ui/input'
 import { Button } from '../ui/button'
+import { useLocale, useTranslations } from 'next-intl'
+import { getLocale } from 'next-intl/server'
+import { languages } from '@/queries/languages/useLanguages'
 
 type LocationType = {
     lat: number
     lng: number
 }
-
 interface MapWithMarkerProps {
     defaultAddress?: string
     defaultLocation?: LocationType
@@ -20,154 +21,29 @@ interface MapWithMarkerProps {
     }) => void
     containerStyle?: CSSProperties
     backHandle?: () => void
-    countryCode?: string // کد کشور برای محدود کردن پیشنهادات (مثلاً 'ir' یا 'af')
 }
 
 export default function MapWithMarker({
     defaultAddress,
-    defaultLocation = {
-        lat: 34.5553, // مرکز پیش‌فرض (کابل، افغانستان)
-        lng: 69.2075,
-    },
+    defaultLocation,
     onChangeValue,
     containerStyle = {
         width: '100%',
         height: '500px',
     },
     backHandle,
-    countryCode = 'af',
 }: MapWithMarkerProps) {
     const language = useLocale()
     const t = useTranslations()
-    const [markerPosition, setMarkerPosition] = useState(defaultLocation)
-    const [address, setAddress] = useState(defaultAddress || '')
+    const [markerPosition, setMarkerPosition] = useState<LocationType>()
+    const [address, setAddress] = useState('')
     const [suggestions, setSuggestions] = useState<
         google.maps.places.AutocompletePrediction[]
     >([])
-    const [isLoading, setIsLoading] = useState(false)
     const [map, setMap] = useState<google.maps.Map | null>(null)
     const inputRef = useRef<HTMLInputElement>(null)
     const autocompleteService =
         useRef<google.maps.places.AutocompleteService | null>(null)
-    const [debouncedAddress] = useDebounceValue(address, 500)
-
-    const getCoordinatesFromAddress = async (address: string) => {
-        setIsLoading(true)
-        const geocoder = new google.maps.Geocoder()
-        geocoder.geocode(
-            {
-                address,
-                language,
-                componentRestrictions: { country: countryCode },
-            },
-            (results, status) => {
-                setIsLoading(false)
-                if (status === 'OK' && results && results[0].geometry) {
-                    const { lat, lng } = results[0].geometry.location
-                    const newLocation = { lat: lat(), lng: lng() }
-                    setMarkerPosition(newLocation)
-                    setAddress(results[0].formatted_address)
-                    map?.panTo(newLocation)
-                }
-            }
-        )
-    }
-
-    const handleSearchChange = async (value: string) => {
-        if (value.length < 2 || !autocompleteService.current) {
-            setSuggestions([])
-            return
-        }
-
-        autocompleteService.current.getPlacePredictions(
-            {
-                input: value,
-                language,
-                componentRestrictions: { country: countryCode },
-            },
-            (predictions) => {
-                setSuggestions(predictions || [])
-            }
-        )
-    }
-
-    const handleSuggestionClick = async (placeId: string) => {
-        setIsLoading(true)
-        const placeService = new google.maps.places.PlacesService(
-            map as google.maps.Map
-        )
-
-        placeService.getDetails(
-            { placeId, fields: ['name', 'geometry', 'address_components'] },
-            (place, status) => {
-                setIsLoading(false)
-                if (
-                    status === google.maps.places.PlacesServiceStatus.OK &&
-                    place?.geometry
-                ) {
-                    const { lat, lng } = place.geometry.location!
-                    const newLocation = { lat: lat(), lng: lng() }
-                    setMarkerPosition(newLocation)
-                    setAddress(
-                        formatAddress(
-                            place.address_components || [],
-                            place.name
-                        )
-                    )
-                    map?.panTo(newLocation)
-                    setSuggestions([])
-                }
-            }
-        )
-    }
-
-    const getAddressFromLatLng = async (lat: number, lng: number) => {
-        const geocoder = new google.maps.Geocoder()
-        const placeService = new google.maps.places.PlacesService(
-            map as google.maps.Map
-        )
-        const location = new window.google.maps.LatLng(lat, lng)
-
-        setIsLoading(true)
-        geocoder.geocode({ location, language }, (results, status) => {
-            setIsLoading(false)
-            const route = results?.find((item) => item.types.includes('route'))
-
-            if (status === 'OK' && results && results.length > 0) {
-                if (route) {
-                    placeService.getDetails(
-                        {
-                            placeId: route.place_id,
-                            fields: ['name', 'address_components'],
-                        },
-                        (place, placeStatus) => {
-                            const checker =
-                                placeStatus ===
-                                google.maps.places.PlacesServiceStatus.OK
-
-                            if (checker) {
-                                setAddress(
-                                    formatAddress(route.address_components)
-                                )
-                            } else {
-                                setAddress(
-                                    formatAddress(
-                                        route.address_components,
-                                        place?.name
-                                    )
-                                )
-                            }
-                        }
-                    )
-                }
-            } else if (status === 'ZERO_RESULTS') {
-                setAddress(t('address-not-found'))
-            } else {
-                console.error('Geocoder failed due to:', status)
-                setAddress(t('address-error'))
-            }
-        })
-    }
 
     // Format address for readability
     const formatAddress = (
@@ -228,18 +104,91 @@ export default function MapWithMarker({
             formattedParts.city,
             formattedParts.state,
             formattedParts.country,
-            formattedParts.postalCode,
+            // formattedParts.postalCode,
         ]
 
-        const formattedAddress = addressParts.filter(Boolean).join(', ').trim()
+        const formattedAddress =
+            language === 'fa-AF' || language === 'ps'
+                ? addressParts.filter(Boolean).reverse().join(', ').trim()
+                : addressParts.filter(Boolean).join(', ').trim()
 
-        return formattedAddress || t('address-not-found')
+        return formattedAddress
     }
 
+    // Convert Address to Lat/Lng
+    const getCoordinatesFromAddress = async (address: string) => {
+        const geocoder = new google.maps.Geocoder()
+        geocoder.geocode({ address, language }, (results, status) => {
+            if (status === 'OK' && results && results[0].geometry) {
+                const { lat, lng } = results[0].geometry.location
+                const newLocation = { lat: lat(), lng: lng() }
+                setMarkerPosition(newLocation)
+                setAddress(formatAddress(results[0].address_components))
+                map?.panTo(newLocation)
+            }
+        })
+    }
+
+    // Fetch suggestions for search input
+    const handleSearchChange = async (value: string) => {
+        setAddress(value)
+        if (value.length < 2 || !autocompleteService.current) {
+            setSuggestions([])
+            return
+        }
+
+        autocompleteService.current.getPlacePredictions(
+            { input: value },
+            (predictions) => {
+                if (predictions) {
+                    setSuggestions(predictions)
+                } else {
+                    setSuggestions([])
+                }
+            }
+        )
+    }
+
+    // Select suggestion from list
+    const handleSuggestionClick = async (placeId: string) => {
+        const geocoder = new google.maps.Geocoder()
+        geocoder.geocode({ placeId, language }, (results, status) => {
+            if (status === 'OK' && results && results[0].geometry) {
+                const { lat, lng } = results[0].geometry.location
+                const newLocation = { lat: lat(), lng: lng() }
+                setMarkerPosition(newLocation)
+                setAddress(formatAddress(results[0].address_components))
+                map?.panTo(newLocation)
+                setSuggestions([])
+            }
+        })
+    }
+
+    // Reverse Geocode to get address from Lat/Lng
+    const getAddressFromLatLng = async (lat: number, lng: number) => {
+        try {
+            const geocoder = new google.maps.Geocoder()
+            const location = { lat, lng }
+
+            geocoder.geocode({ location, language }, (results, status) => {
+                if (status === 'OK' && results && results[0]) {
+                    setAddress(formatAddress(results[0].address_components))
+                } else {
+                    setAddress(t('address-not-found'))
+                }
+            })
+        } catch (error) {
+            console.error('Error fetching address:', error)
+            setAddress(t('address-error'))
+        }
+    }
+
+    // Handle map click to set marker dynamically
     const handleMapClick = (event: google.maps.MapMouseEvent) => {
         if (event.latLng) {
             const lat = event.latLng.lat()
             const lng = event.latLng.lng()
+
             setMarkerPosition({ lat, lng })
             getAddressFromLatLng(lat, lng)
             setSuggestions([])
@@ -247,14 +196,13 @@ export default function MapWithMarker({
     }
 
     const handleSave = () => {
-        if (onChangeValue) onChangeValue({ location: markerPosition, address })
+        onChangeValue?.({ location: markerPosition, address })
     }
 
     useEffect(() => {
         if (defaultLocation && defaultAddress) {
-            setAddress(defaultAddress)
             setMarkerPosition(defaultLocation)
-            map?.panTo(defaultLocation)
+            setAddress(defaultAddress)
             return
         }
         if (defaultAddress && window?.google) {
@@ -262,11 +210,7 @@ export default function MapWithMarker({
                 new google.maps.places.AutocompleteService()
             getCoordinatesFromAddress(defaultAddress)
         }
-    }, [defaultAddress, defaultLocation, map])
-
-    useEffect(() => {
-        handleSearchChange(debouncedAddress)
-    }, [debouncedAddress])
+    }, [defaultAddress, defaultLocation])
 
     return (
         <div className="space-y-5 bg-white text-grayscale-950">
@@ -277,23 +221,14 @@ export default function MapWithMarker({
                 </p>
             </div>
             <div className="relative mb-2">
-                {/* <Input
+                <Input
                     ref={inputRef}
                     type="text"
                     placeholder={t('map-pin-placeholder')}
-                    className="w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
-                    onChange={(e) => setAddress(e.currentTarget.value)}
+                    className="pointer-events-none w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
+                    onChange={(e) => handleSearchChange(e.currentTarget.value)}
                     value={address}
-                    disabled
-                /> */}
-                {isLoading && (
-                    <p className="mt-1 text-sm text-grayscale-700">
-                        {t('loading')}
-                    </p>
-                )}
-                {address && !isLoading && (
-                    <p className="mt-1 text-grayscale-950">{address}</p>
-                )}
+                />
                 {suggestions?.length > 0 && (
                     <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border bg-white shadow-lg">
                         {suggestions?.map((suggestion) => (
@@ -315,13 +250,14 @@ export default function MapWithMarker({
                 center={markerPosition}
                 zoom={14}
                 onLoad={setMap}
-                onClick={handleMapClick}
+                onClick={handleMapClick} // Enable dynamic marker placement
             >
-                <Marker position={markerPosition} />
+                <Marker position={markerPosition as LocationType} />
             </GoogleMap>
             <p className="text-sm font-semibold text-grayscale-700">
                 {t('address-shipment')}
             </p>
+
             <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
                 <Button type="button" variant="outline" onClick={backHandle}>
                     {t('back')}
