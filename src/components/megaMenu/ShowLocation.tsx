@@ -10,25 +10,25 @@ const ShowLocation: FC<ShowLocationProps> = ({}) => {
     const { user } = useUserData()
     const { mutateAsync } = useMapReverseGeocode()
     const [location, setLocation] = useState()
-    useEffect(() => {
-        if ('geolocation' in navigator) {
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    mutateAsync({
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude,
-                    }).then((res) => {
-                        setLocation(res)
-                    })
-                },
-                (error) => {
-                    console.error('Error getting location:', error.message)
-                }
-            )
-        } else {
-            console.log('Geolocation is not supported by this browser.')
-        }
-    }, ['geolocation'])
+    // useEffect(() => {
+    //     if ('geolocation' in navigator) {
+    //         navigator.geolocation.getCurrentPosition(
+    //             (position) => {
+    //                 mutateAsync({
+    //                     lat: position.coords.latitude,
+    //                     lng: position.coords.longitude,
+    //                 }).then((res) => {
+    //                     setLocation(res)
+    //                 })
+    //             },
+    //             (error) => {
+    //                 console.error('Error getting location:', error.message)
+    //             }
+    //         )
+    //     } else {
+    //         console.log('Geolocation is not supported by this browser.')
+    //     }
+    // }, ['geolocation'])
     if (user?.address)
         return (
             <span className="flex flex-row items-center justify-start gap-1">
@@ -41,7 +41,7 @@ const ShowLocation: FC<ShowLocationProps> = ({}) => {
                 </span>
             </span>
         )
-    return location
+    // return location
 
     // return (
     //     <Modal2
