@@ -1,12 +1,10 @@
 'use client'
 
 import { GoogleMap, Marker } from '@react-google-maps/api'
-import { CSSProperties, useEffect, useRef, useState } from 'react'
-import { Input } from '../ui/input'
-import { Button } from '../ui/button'
 import { useLocale, useTranslations } from 'next-intl'
-import { getLocale } from 'next-intl/server'
-import { languages } from '@/queries/languages/useLanguages'
+import { CSSProperties, useEffect, useRef, useState } from 'react'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
 
 type LocationType = {
     lat: number
