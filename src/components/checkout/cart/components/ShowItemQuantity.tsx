@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
-import { Add, Minus, Trash } from 'iconsax-react'
+import { Add, Minus } from 'iconsax-react'
 import { useEffect, useState, type FC } from 'react'
 
 type ChangeQuantityActionType = {
@@ -33,11 +33,9 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     }) => {
         updateCartItemQuantity.mutate({ itemId, qty })
     }
-useEffect(()=>{
-    if(!updateCartItemQuantity?.data?.success)
-        setQty(product?.qty)
-},[updateCartItemQuantity?.data?.success])
-
+    useEffect(() => {
+        if (!updateCartItemQuantity?.data?.success) setQty(product?.qty)
+    }, [updateCartItemQuantity?.data?.success])
 
     useEffect(() => {
         setQty(product?.qty)

@@ -3,33 +3,32 @@ import CardSeller from '@/components/cards/sellers'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import ButtonShowMoreLess from '../../buttons/show-more-less'
-import { InstancesProps } from '../type'
+import useProductData from '@/queries/product/useProductData'
 
-export default function Sellers({
-    instances,
-}: {
-    instances?: InstancesProps[]
-}) {
+export default function Sellers() {
     const translateProduct = useTranslations()
     const [previewSellers, setPreviewSellers] = useState(3)
-    if (instances?.length === 0) return null
+
+    const { sellers } = useProductData()
+
+    if (!sellers?.length || sellers?.length < 1) return null
 
     return (
         <>
             <p className="mt-10 text-lg font-bold text-black">
                 {translateProduct('seller-list-title')}
             </p>
-            {instances?.map(
+            {sellers?.map(
                 (item, index) =>
                     index < previewSellers && (
                         <CardSeller key={item.id} {...item} />
                     )
             )}
 
-            {instances?.length && instances?.length > 3 && (
+            {sellers?.length > 3 && (
                 <ButtonShowMoreLess
                     setter={setPreviewSellers}
-                    moreCount={instances?.length}
+                    moreCount={sellers?.length}
                     lessCount={3}
                 />
             )}

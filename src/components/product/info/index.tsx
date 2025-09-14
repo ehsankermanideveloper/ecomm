@@ -3,20 +3,20 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { ShieldTick } from 'iconsax-react'
+import { ShieldTick, Shop } from 'iconsax-react'
 import { HelpCircle } from 'lucide-react'
-import Breadcrumb from '../../breadcrumb'
 import FeatureProtection from '../features/protection'
 
+import ButtonAddToCart from '@/components/buttons/addToCart'
 import useProductData from '@/queries/product/useProductData'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import FeatureColors from '../features/colors'
 import FeatureSelect from '../features/select'
-import FeatureInfoIsProduct from './isProduct'
 import FeatureInfoIsNotProduct from './isNotProduct'
+import FeatureInfoIsProduct from './isProduct'
 
-export default async function InformationProduct() {
+export default function InformationProduct() {
     const t = useTranslations()
     const translateProduct = useTranslations()
 
@@ -24,68 +24,76 @@ export default async function InformationProduct() {
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
-    const name = suggestedInstance?.store?.name
-    const title = suggestedInstance?.title
-
-    
-    const breadcrumbData = [
-        {
-            title: product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.category?.slug}`,
-        },
-    ]
+    const name = new DOMParser().parseFromString(
+        suggestedInstance?.store?.name,
+        'text/html'
+    ).documentElement.textContent
+    const title = new DOMParser().parseFromString(
+        suggestedInstance?.title,
+        'text/html'
+    ).documentElement.textContent
 
     return (
-        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3">
-            <div className="rounded-xl bg-bg-3 px-4 py-2">
-                <Breadcrumb data={breadcrumbData} />
-            </div>
+        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">
+            <div className="overflow-hidden rounded-xl py-3">
+                <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
+                    {/* <ReviewCount  /> */}
 
-            <div className="overflow-hidden rounded-xl bg-bg-3 py-3">
-                <div className="relative flex flex-col gap-5 border-b-4 border-white p-4">
-                    <ButtonFavorite
-                        style={1}
-                        place="page"
-                        className="end-4"
-                        productId={product?.id}
-                        productInstanceSlug={productInstanceSlug}
-                        productInstanceId={productInstanceId}
-                    />
+                    <div className="flex flex-row justify-start">
+                        <div className="flex w-full flex-col gap-2">
+                            <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
+                                {product?.brand?.name ?? ''}
+                            </span>
+                            <p className="hidden min-h-8 text-lg font-normal text-grayscale-950 underline underline-offset-4">
+                                {name ?? ''}
+                            </p>
 
-                    <CreateTicket
-                        refSubject={productInstanceSlug}
-                        trigger={
-                            <button
-                                className="absolute end-4 top-32 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
-                                title="Report This item"
-                                style={{
-                                    boxShadow: '0px 4px 24px 0px #0000001A',
-                                }}
-                            >
-                                <HelpCircle />
-                            </button>
-                        }
-                        refId={productInstanceId}
-                        refType={TicketTypeEnum.PRODUCT}
-                    />
+                            <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
+                                {product?.name ?? ''}
+                            </h1>
+                            <span className="min-h-8 text-grayscale-500">
+                                {title ?? ''}
+                            </span>
+                            <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
+                                {suggestedInstance?.store?.name && (
+                                    <>
+                                        <Shop size={20} />{' '}
+                                        {suggestedInstance?.store?.name}
+                                    </>
+                                )}
+                            </div>
+                        </div>
+                        <div className="relative flex flex-col justify-start gap-4 px-4">
+                            <ButtonFavorite
+                                style={1}
+                                place="page"
+                                className="static end-4"
+                                productId={product?.id}
+                                productInstanceSlug={productInstanceSlug}
+                                productInstanceId={productInstanceId}
+                            />
 
-                    <ModalShareLinkSocial />
+                            <CreateTicket
+                                refSubject={productInstanceSlug}
+                                trigger={
+                                    <button
+                                        className="static flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
+                                        title="Report This item"
+                                        style={{
+                                            boxShadow:
+                                                '0px 4px 24px 0px #0000001A',
+                                        }}
+                                    >
+                                        <HelpCircle />
+                                    </button>
+                                }
+                                refId={productInstanceId}
+                                refType={TicketTypeEnum.PRODUCT}
+                            />
 
-                    {/* <Suspense>
-                        <ReviewCount />
-                    </Suspense> */}
-
-                    <div className="flex flex-col gap-2">
-                        <p className="hidden text-lg font-normal text-grayscale-950 underline underline-offset-4">
-                            {name ?? ''}
-                        </p>
-
-                        <h1 className="w-[26.875rem] text-2xl font-bold">
-                            {product?.name}
-                        </h1>
-                        <span className="text-grayscale-500">{title}</span>
+                            <ModalShareLinkSocial />
+                        </div>
                     </div>
-
                     {true ? (
                         <FeatureInfoIsProduct
                             suggestedInstance={suggestedInstance ?? undefined}
@@ -94,21 +102,33 @@ export default async function InformationProduct() {
                         <FeatureInfoIsNotProduct />
                     )}
                 </div>
+                {!product?.isSimpleProduct && (
+                    <div className="border-b border-l-grayscale-300 py-4">
+                        {attributes?.map((item, index) => {
+                            return (
+                                <Fragment key={index}>
+                                    {item?.field.type === 'select' && (
+                                        <FeatureSelect
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
 
-                {attributes?.map((item, index) => {
-                    return (
-                        <Fragment key={index}>
-                            {item?.field.type === 'select' && (
-                                <FeatureSelect {...item} />
-                            )}
-
-                            {item?.field.type === 'color' && (
-                                <FeatureColors {...item} />
-                            )}
-                        </Fragment>
-                    )
-                })}
-
+                                    {item?.field.type === 'color' && (
+                                        <FeatureColors
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+                                </Fragment>
+                            )
+                        })}
+                    </div>
+                )}
+                <ButtonAddToCart
+                    className="mt-4"
+                    // productInstanceId={productInstanceId}
+                />
                 {false && <FeatureProtection />}
 
                 {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">

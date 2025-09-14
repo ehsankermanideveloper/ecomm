@@ -41,6 +41,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
+import useOrderList from '@/queries/order/useOrderCount'
 
 type Props = {
     orderDate: string | undefined
@@ -56,7 +57,7 @@ export default function BankPaymentConfirmation({
     maxHeightForm,
     handleClose,
 }: Props) {
-    const { locale } = useParams()
+    const { locale, type } = useParams()
     const dir = useDir()
     const t = useTranslations()
     const queryClient = useQueryClient()
@@ -68,6 +69,7 @@ export default function BankPaymentConfirmation({
     const [date, setDate] = useState<string | undefined>()
     const [openCalendar, setOpenCalendar] = useState<boolean>(false)
 
+    const { orderCounts } = useOrderList(type as string)
     const refCalendar = useRef<HTMLDivElement>(null)
 
     useOnClickOutside(refCalendar, () => {
@@ -80,7 +82,7 @@ export default function BankPaymentConfirmation({
 
     const { data } = useBankTransferRemaining(orderCode ?? '')
 
-    const remaining = data?.result?.remaining?.pending?.fixed?.value
+    const paymentDue = data?.result?.remaining?.paymentDue?.fixed?.value
 
     const [isModal, setIsModal] = useState<boolean>(false)
 
@@ -102,8 +104,7 @@ export default function BankPaymentConfirmation({
             })
             .refine(
                 (val) => {
-                    const remainingAmount =
-                        data?.result?.remaining?.pending?.fixed?.value ?? 0
+                    const remainingAmount = paymentDue ?? 0
                     return (
                         Number(val) > 0 &&
                         Number(val) <= Number(remainingAmount)
@@ -111,7 +112,7 @@ export default function BankPaymentConfirmation({
                 },
                 () => {
                     return {
-                        message: t('amount-paid-remaining', { remaining }),
+                        message: t('amount-paid-remaining', { paymentDue }),
                     }
                 }
             )
@@ -125,9 +126,7 @@ export default function BankPaymentConfirmation({
                     }
                 }
             )
-            .default(
-                String(data?.result?.remaining?.pending?.fixed?.value ?? '')
-            ),
+            .default(String(paymentDue ?? '')),
         description: z.string().optional(),
     })
 
@@ -138,13 +137,10 @@ export default function BankPaymentConfirmation({
     const { setValue } = form
 
     useEffect(() => {
-        if (data?.result?.remaining?.pending?.fixed?.value) {
-            setValue(
-                'amount',
-                String(data?.result?.remaining?.pending?.fixed?.value)
-            )
+        if (paymentDue) {
+            setValue('amount', String(paymentDue))
         }
-    }, [data?.result?.remaining?.pending?.fixed?.value])
+    }, [paymentDue])
 
     useEffect(() => {
         setOpenCalendar(false)
@@ -162,6 +158,7 @@ export default function BankPaymentConfirmation({
 
         mutateAsync(
             {
+                description: data?.description ,
                 orderCode: String(orderCode),
                 bankName: data?.bank,
                 price: Number(data?.amount),
@@ -177,6 +174,7 @@ export default function BankPaymentConfirmation({
             {
                 onSuccess: (res) => {
                     if (res?.success) {
+                        orderCounts.refetch()
                         form.reset({
                             date: undefined,
                             bank: '',
@@ -214,7 +212,7 @@ export default function BankPaymentConfirmation({
     return (
         <div
             className={cn(
-                'flex w-full flex-col items-start overflow-y-auto',
+                'z-20 flex w-full flex-col items-start overflow-y-auto',
                 className
             )}
         >
@@ -356,7 +354,6 @@ export default function BankPaymentConfirmation({
                                             onChange={field.onChange}
                                             type="number"
                                             onFocus={disableOnWheel}
-                                            disabled
                                         />
                                         <FormMessage />
                                     </div>

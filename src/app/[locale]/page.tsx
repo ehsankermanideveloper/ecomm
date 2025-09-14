@@ -23,7 +23,6 @@ export default async function IndexPage({
 
     return (
         <>
-            <Header mobile mobileMenu />
             <SliderLanding />
             <BannersTop />
             {productCategoryWidget && (

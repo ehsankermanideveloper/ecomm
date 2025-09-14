@@ -29,6 +29,18 @@ export type BankTransferResultType = {
             link: string
         }
     }[]
+    recordPayment?: {
+        id: string
+        createdAt: string
+        updatedAt: string
+        deletedAt: string
+        orderId: string
+        bankTransferId: string
+        referenceIdentification: string
+        amount: string
+        userId: string
+        receiptDate: string
+    }
 }
 
 export default function useBankTransfer(orderCode: string) {

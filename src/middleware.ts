@@ -1,46 +1,28 @@
-import createMiddleware from 'next-intl/middleware'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 import { defaultLocale, locales } from './config'
-import { Locale, routing } from './i18n/routing'
+import { Locale } from './i18n/routing'
 
-const intlMiddleware = createMiddleware(routing)
+const protectedRoutes = ['/profile', '/dashboard', '/orders', '/checkout']
 
-export default async function middleware(request: NextRequest) {
-    try {
-        const pathname = request.nextUrl.pathname
-        const pathnameLocale = pathname.split(
-            '/'
-        )[1] as (typeof locales)[number]
+export function middleware(request: NextRequest) {
+    const pathname = request.nextUrl.pathname
+    const parts = pathname.split('/').filter(Boolean)
+    const restPath = '/' + parts.slice(1).join('/')
 
-        const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
-            defaultLocale) as Locale
-        request.headers.set('accept-language', lang)
+    const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
+        defaultLocale) as Locale
+    request.headers.set('accept-language', lang)
 
-        const accessToken = request.cookies.get('accessToken')?.value
-        if (!accessToken && pathname.includes(`/dashboard`)) {
-            return NextResponse.redirect(new URL(`/${lang}/auth`, request.url))
+    const accessToken = request.cookies.get('accessToken')?.value
+
+    if (protectedRoutes.some((route) => restPath.startsWith(route))) {
+        if (!accessToken) {
+            return NextResponse.redirect(new URL(`/${lang}/`, request.url))
         }
-
-        if (!pathnameLocale || !locales.includes(pathnameLocale)) {
-            return NextResponse.redirect(
-                new URL(`/${lang}${pathname}`, request.url)
-            )
-        }
-
-        return intlMiddleware(request)
-    } catch (error) {
-        console.error('Middleware error:', error)
-        return NextResponse.redirect(
-            new URL(`/${defaultLocale}/error`, request.url)
-        )
     }
+
+    return NextResponse.next()
 }
 
-export const config = {
-    matcher: [
-        '/',
-        '/[a-z]{2,}/:path*',
-        '/dashboard/:path*',
-        '/((?!_next|_vercel|api|.*..*).*)',
-    ],
-}
+export const matcher = ['/((?!_next|_vercel|api|.*\\..*).*)']

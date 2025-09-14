@@ -13,10 +13,7 @@ const Header = dynamic(() => import('@/components/headers/header'), {
 const Layout: FC<layoutProps> = ({ children }) => {
     return (
         <div className="bg-grayscale-50">
-            <AuthLayout>
-                <Header mobile mobileMenu />
-                {children}
-            </AuthLayout>
+            <AuthLayout>{children}</AuthLayout>
         </div>
     )
 }

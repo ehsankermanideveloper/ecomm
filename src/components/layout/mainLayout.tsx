@@ -1,8 +1,10 @@
 'use client'
-import { Suspense, useEffect, type FC, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { type FC, type ReactNode } from 'react'
 import Footer from '../footer'
-import dynamic from 'next/dynamic'
+import Header from '../headers/header'
+import useResponsive from '@/lib/useResponsive'
+import { usePathname } from 'next/navigation'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -46,11 +48,13 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     //     }
     // }, [])
 
-    const Header = dynamic(() => import('@/components/headers/header'), {
-        ssr: false,
-    })
+    const pathName = usePathname()
+    const { isDesktop } = useResponsive()
+    const mobileMenuNotShowPages = ['product', 'dashboard', 'cart', 'checkout']
+    const canShowMobileMenu =
+        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
+            .length === 0
 
-    console.log('mainLayout')
     return (
         <div
             className={cn(
@@ -58,9 +62,12 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 className
             )}
         >
-           
+            {isDesktop ? (
                 <Header lg />
-          
+            ) : canShowMobileMenu ? (
+                <Header mobile mobileMenu />
+            ) : null}
+
             <div className="pb-24 lg:pb-0">{children}</div>
             <Footer />
         </div>

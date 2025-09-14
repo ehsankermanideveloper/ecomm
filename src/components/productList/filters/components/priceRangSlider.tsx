@@ -1,3 +1,4 @@
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import RangeSlider, { Range } from '@/components/rangeSlider.tsx'
 import { FilterPrice } from '@/queries/productList/getProductList'
 import { useEffect, useState } from 'react'
@@ -25,6 +26,8 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
         from: min?.value,
         to: max?.value,
     })
+
+
 
     useEffect(() => {
         if (from !== price?.from || to !== price?.to) {
@@ -60,16 +63,49 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
         return () => clearTimeout(delayDebounceFn)
     }, [price])
 
+    const handleSetMaxPrice = (maxPrice: number) => {
+        setPrice((lastPrice) => {
+            if (maxPrice > max?.value) return { ...lastPrice, to: max?.value }
+            else if (maxPrice < lastPrice?.from)
+                return { ...lastPrice, to: lastPrice?.from + 1 }
+            else return { ...lastPrice, to: maxPrice }
+        })
+    }
+    const handleSetMinPrice = (minPrice: number) => {
+        setPrice((lastPrice) => {
+            if (minPrice < min?.value) return { ...lastPrice, from: min?.value }
+            else if (minPrice > lastPrice?.to)
+                return { ...lastPrice, from: lastPrice?.to - 1 }
+            else return { ...lastPrice, from: minPrice }
+        })
+    }
+
     return (
-        <RangeSlider
-            from={from}
-            to={to}
-            onchange={setPrice}
-            className={className}
-            prefix={min?.currency?.symbol}
-            min={Number(min?.value)}
-            max={Number(max?.value)}
-        />
+        <div className="flex flex-col gap-4">
+            <section className="flex flex-row justify-center gap-2">
+                <InputWithActionButton
+                    type="number"
+                    value={String(price?.to)}
+                    icon={min?.currency?.symbol}
+                    onChange={(e) => handleSetMaxPrice(Number(e.target.value))}
+                />
+                <InputWithActionButton
+                    type="number"
+                    value={String(price.from)}
+                    icon={min?.currency?.symbol}
+                    onChange={(e) => handleSetMinPrice(Number(e.target.value))}
+                />
+            </section>
+            <RangeSlider
+                from={from}
+                to={to}
+                onchange={setPrice}
+                className={className}
+                prefix={min?.currency?.symbol}
+                min={Number(min?.value)}
+                max={Number(max?.value)}
+            />
+        </div>
     )
 }
 

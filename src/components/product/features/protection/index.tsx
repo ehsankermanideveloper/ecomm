@@ -23,7 +23,7 @@ export default function FeatureProtection() {
                         href={''}
                         className="ms-3 font-normal underline underline-offset-2"
                     >
-                        What's Covered
+                        {` What's Covered`}
                     </Link>
                 </div>
 

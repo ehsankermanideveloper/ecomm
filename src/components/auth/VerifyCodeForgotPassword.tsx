@@ -13,9 +13,8 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import TitlePage from './components/TitlePage'
-import useTimeLeft from './hooks/useTimeLeft'
+import { useCountdown } from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-
 
 interface VerifyCodeForgotPasswordProps {}
 
@@ -33,7 +32,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     const ttl = param(ParamsEnum.ttl)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
-    const { time, timeLeft } = useTimeLeft({ codeTime })
+    const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
 
     const {
         handleSubmit,
@@ -145,7 +144,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                                     const value = convertToEnglishDigits(
                                         e.target.value
                                     )
-                                    e.target.value = value 
+                                    e.target.value = value
                                     props.onChange?.({
                                         ...e,
                                         target: {
@@ -171,7 +170,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
             </div>
 
             <CountdownTimer
-                timeLeft={timeLeft}
+                timeLeft={secondsLeft}
                 seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
@@ -182,15 +181,16 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                     <strong
                         className={cn(
                             'font-medium text-primary-600',
-                            timeLeft === 0 && 'cursor-pointer'
+                            secondsLeft === 0 && 'cursor-pointer'
                         )}
-                        onClick={() =>
-                            setParamsFn({ formType: FormType.captchaCode })
-                        }
+                        onClick={() => {
+                            if (secondsLeft === 0)
+                                setParamsFn({ formType: FormType.captchaCode })
+                        }}
                     >
-                        {timeLeft === 0
+                        {secondsLeft === 0
                             ? ` ${t('resend')} `
-                            : ` ${t('resend-in')} ${formatTime(timeLeft)} `}
+                            : ` ${t('resend-in')} ${formatTime(secondsLeft)} `}
                     </strong>
                 </span>
             }

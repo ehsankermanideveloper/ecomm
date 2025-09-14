@@ -1,16 +1,28 @@
 'use client'
 import useResponsive from '@/lib/useResponsive'
-import React from 'react'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
+import { useParams } from 'next/navigation'
+import { useEffect } from 'react'
 import ProductPageDesktop from './desktop'
+import ProductPageSkeleton from './desktop/ProductPageSkeleton'
 import ProductPageMobile from './mobile'
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 export default function ProductPage({
     product,
 }: {
     product?: GetProductBySlugResult
 }) {
+    const { slug } = useParams()
+    const { isLoading, clearSelectedOptions } = useProductData()
     const { isDesktop } = useResponsive()
-    if (isDesktop) return <ProductPageDesktop product={product} />
-    return <ProductPageMobile product={product} />
+
+    useEffect(() => {
+        clearSelectedOptions()
+    }, [slug])
+
+    if (isLoading) return <ProductPageSkeleton />
+    if (isDesktop) return <ProductPageDesktop />
+    return <ProductPageMobile />
 }

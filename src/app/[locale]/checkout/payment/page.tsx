@@ -19,7 +19,7 @@ export async function generateMetadata({
 export default function Payment() {
     const t = useTranslations()
 
-    const PaymentPage = dynamic(() => import('@/components/checkout/payment'))
+    // const PaymentPage = dynamic(() => import('@/components/checkout/payment'))
     const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
 
     return (
@@ -31,7 +31,7 @@ export default function Payment() {
                         title={t('payment-method')}
                     />
 
-                    <PaymentPage className="w-full" />
+                    {/* <PaymentPage className="w-full" /> */}
                 </ContainerPrimary>
             </AuthLayout>
         </React.Suspense>

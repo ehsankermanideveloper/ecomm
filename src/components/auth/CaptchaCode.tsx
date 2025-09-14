@@ -67,7 +67,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             onSuccess()
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
-                ttl: sendOtp?.data?.result?.ttl,
+                ttl: sendOtp?.data?.result?.ttl??120,
                 emailOrPhoneNumber,
                 needCaptcha: false,
             })
@@ -75,7 +75,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
         if (sendOtp.data?.success == true && !onSuccess) {
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
-                ttl: sendOtp?.data?.result?.ttl,
+                ttl: sendOtp?.data?.result?.ttl??120,
                 formType: FormType.getVerificationCode,
                 emailOrPhoneNumber,
                 needCaptcha: false,

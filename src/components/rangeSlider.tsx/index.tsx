@@ -2,9 +2,10 @@
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
 import { useEffect, useRef, useState } from 'react'
-//@ts-ignore
+
 import Slider from 'react-range-slider-input'
 import 'react-range-slider-input/dist/style.css'
+import { InputWithActionButton } from '../form/inputWithActionButton'
 
 export type Range = {
     from: number
@@ -32,7 +33,10 @@ const RangeSlider: FC<RangeSliderProps> = ({
     suffix = '',
     className,
 }) => {
-    const [value, setValue] = useState([from ?? min, to ?? max])
+    const [value, setValue] = useState<[number, number]>([
+        from ?? min,
+        to ?? max,
+    ])
     const price1 = useRef<HTMLSpanElement>(null)
     const price2 = useRef<HTMLSpanElement>(null)
     const sliderRef = useRef<HTMLDivElement>(null)
@@ -65,10 +69,22 @@ const RangeSlider: FC<RangeSliderProps> = ({
         }
     }, [value, min, max])
 
+    const showButtonMinValue = (): boolean => {
+        
+        const range = max - min
+        
+
+        if (value[1] - value[0] < range * 0.3) return true
+        
+        return false
+
+    }
+
+  
     return (
         <div
             className={cn(
-                'relative h-full w-full pb-5 text-sm font-normal text-[#000]',
+                'relative my-8 h-full w-full text-sm font-normal text-[#000]',
                 className
             )}
         >
@@ -77,20 +93,23 @@ const RangeSlider: FC<RangeSliderProps> = ({
                     id="price-range-slider"
                     min={min}
                     max={max}
-                    //@ts-ignore
                     value={value}
                     onInput={setValue}
                 />
             </div>
+
             <span
                 ref={price1}
-                className="absolute top-3 z-10 -translate-x-1/2 transform text-black"
+                className={cn(
+                    'absolute -top-9 z-10 -translate-x-1/2 transform rounded-md bg-primary-600 p-1 text-white',
+                    showButtonMinValue() && 'top-3'
+                )}
             >
                 {`${prefix}${value[0]}${suffix}`}
             </span>
             <span
                 ref={price2}
-                className="absolute top-3 z-10 -translate-x-1/2 transform text-black"
+                className="absolute -top-9 z-10 -translate-x-1/2 transform rounded-md bg-primary-600 p-1 text-white"
             >
                 {`${prefix}${value[1]}${suffix}`}
             </span>

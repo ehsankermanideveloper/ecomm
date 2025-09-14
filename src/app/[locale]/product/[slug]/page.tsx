@@ -30,7 +30,7 @@ async function getProductData({
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
 
-    headers.set('Accept-Language', locale)
+    // headers.set('Accept-Language', locale)
 
     const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
         headers,

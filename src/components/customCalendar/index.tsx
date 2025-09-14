@@ -1,12 +1,12 @@
-import React, { Dispatch, SetStateAction, useMemo, useCallback } from 'react'
 import {
     Calendar,
     CalendarProps,
     DayValue,
     Locale,
 } from '@amir04lm26/react-modern-calendar-date-picker'
-import { useParams } from 'next/navigation'
 import moment from 'moment-jalaali'
+import { useParams } from 'next/navigation'
+import { Dispatch, SetStateAction, useCallback, useEffect } from 'react'
 import { calendarDari, calendarEN, calendarPS } from './calendarLocal'
 
 interface CalendarLocale {
@@ -28,136 +28,117 @@ interface CustomCalendarProps
     date?: string | undefined
     setDate?: Dispatch<SetStateAction<string | undefined>>
     dateFormat?: string
-    minAge?: number
-    maxAge?: number
+    minAge?: number // Year value like 2010
+    maxAge?: number // Year value like 2020
 
     onError?: (error: Error) => void
     onDateChange?: (formattedDate: string) => void
 }
+const CustomCalendar = ({
+    date,
+    setDate,
+    dateFormat = 'YYYY-MM-DD',
+    minAge,
+    maxAge,
+    onError,
+    onDateChange,
+    ...props
+}: CustomCalendarProps) => {
+    const { locale } = useParams()
+    const isJalaali = locale === 'fa-AF' || locale === 'ps'
 
-export const CustomCalendar = React.memo(
-    ({
-        date,
-        setDate,
-        dateFormat = 'YYYY-MM-DD',
-        minAge,
-        maxAge,
+    const localeCalendar =
+        calendarLocale[locale as keyof CalendarLocale] || calendarEN
 
-        onError,
-        onDateChange,
-        ...props
-    }: CustomCalendarProps) => {
-        const { locale } = useParams()
-        const isJalaali = locale === 'fa-AF' || locale === 'ps'
+    const minimumDate = minAge
+        ? {
+              year: isJalaali
+                  ? moment(`${minAge}-01-01`, 'YYYY-MM-DD').jYear()
+                  : minAge,
+              month: 1,
+              day: 1,
+          }
+        : undefined
 
-        const getDateObject = useCallback(
-            (inputDate?: string): DayValue => {
-                try {
-                    const momentDate = inputDate ? moment(inputDate) : moment()
-                    const defaultOffset = inputDate ? 0 : minAge ?? 0
+    const maximumDate = maxAge
+        ? {
+              year: isJalaali
+                  ? moment(`${maxAge}-12-31`, 'YYYY-MM-DD').jYear()
+                  : maxAge,
+              month: 12,
+              day: 31,
+          }
+        : undefined
 
-                    return {
-                        year: isJalaali
-                            ? momentDate.jYear() - defaultOffset
-                            : momentDate.year() - defaultOffset,
-                        month: isJalaali
-                            ? momentDate.jMonth() + 1
-                            : momentDate.month() + 1,
-                        day: isJalaali ? momentDate.jDate() : momentDate.date(),
-                    }
-                } catch (error) {
-                    onError?.(
-                        error instanceof Error
-                            ? error
-                            : new Error('Invalid date')
-                    )
-                    return {
-                        year: isJalaali
-                            ? Number(moment().format('jYYYY')) - (minAge ?? 0)
-                            : moment().year() - (minAge ?? 0),
-                        month: isJalaali
-                            ? Number(moment().format('jMM'))
-                            : moment().month() + 1,
-                        day: isJalaali
-                            ? Number(moment().format('jDD'))
-                            : moment().date(),
-                    }
+    const getDateObject = useCallback(
+        (inputDate?: string): DayValue => {
+            try {
+                const momentDate = inputDate ? moment(inputDate) : moment()
+
+                return {
+                    year: isJalaali ? momentDate.jYear() : momentDate.year(),
+                    month: isJalaali
+                        ? momentDate.jMonth() + 1
+                        : momentDate.month() + 1,
+                    day: isJalaali ? momentDate.jDate() : momentDate.date(),
                 }
-            },
-            [isJalaali, minAge, onError]
-        )
-
-        const minimumDate = useMemo(
-            () =>
-                minAge
-                    ? {
-                          year: isJalaali
-                              ? Number(moment().format('jYYYY')) - minAge
-                              : moment().year() - minAge,
-                          month: isJalaali
-                              ? Number(moment().format('jMM'))
-                              : moment().month() + 1,
-                          day: isJalaali
-                              ? Number(moment().format('jDD'))
-                              : moment().date(),
-                      }
-                    : undefined,
-            [isJalaali, minAge]
-        )
-
-        const maximumDate = useMemo(
-            () =>
-                maxAge && minimumDate
-                    ? {
-                          year: minimumDate.year + maxAge,
-                          month: minimumDate.month,
-                          day: minimumDate.day,
-                      }
-                    : undefined,
-            [isJalaali, maxAge]
-        )
-
-        const handleDateChange = useCallback(
-            (selectedDate: DayValue) => {
-                try {
-                    if (!selectedDate) return
-
-                    const formattedDate = isJalaali
-                        ? moment(
-                              `${selectedDate.year}-${selectedDate.month}-${selectedDate.day}`,
-                              'jYYYY-jM-jD'
-                          ).format(dateFormat)
-                        : moment(
-                              `${selectedDate.year}-${selectedDate.month}-${selectedDate.day}`,
-                              'YYYY-M-D'
-                          ).format(dateFormat)
-
-                    setDate?.(formattedDate)
-                    onDateChange?.(formattedDate)
-                } catch (error) {
-                    onError?.(
-                        error instanceof Error
-                            ? error
-                            : new Error('Date formatting error')
-                    )
+            } catch (error) {
+                onError?.(
+                    error instanceof Error ? error : new Error('Invalid date')
+                )
+                return {
+                    year: isJalaali
+                        ? Number(moment().format('jYYYY'))
+                        : moment().year(),
+                    month: isJalaali
+                        ? Number(moment().format('jMM'))
+                        : moment().month() + 1,
+                    day: isJalaali
+                        ? Number(moment().format('jDD'))
+                        : moment().date(),
                 }
-            },
-            [dateFormat, isJalaali]
-        )
+            }
+        },
+        [isJalaali, minAge, onError]
+    )
 
-        return (
-            <Calendar
-                locale={
-                    calendarLocale[locale as keyof CalendarLocale] || calendarEN
-                }
-                value={getDateObject(date as string)}
-                onChange={handleDateChange}
-                maximumDate={maximumDate}
-                minimumDate={minimumDate}
-                {...props}
-            />
-        )
-    }
-)
+    const handleDateChange = useCallback(
+        (selectedDate: DayValue) => {
+            if (!selectedDate) return
+            try {
+                const formattedDate = isJalaali
+                    ? moment(
+                          `${selectedDate.year}-${selectedDate.month}-${selectedDate.day}`,
+                          'jYYYY-jM-jD'
+                      ).format('YYYY-MM-DD') // همیشه میلادی
+                    : moment(
+                          `${selectedDate.year}-${selectedDate.month}-${selectedDate.day}`,
+                          'YYYY-M-D'
+                      ).format('YYYY-MM-DD')
+
+                setDate?.(formattedDate)
+                onDateChange?.(formattedDate)
+            } catch (error) {
+                onError?.(
+                    error instanceof Error
+                        ? error
+                        : new Error('Date formatting error')
+                )
+            }
+        },
+        [isJalaali]
+    )
+
+    return (
+        <Calendar
+            locale={localeCalendar}
+            value={getDateObject(date)}
+            onChange={handleDateChange}
+            minimumDate={minimumDate}
+            maximumDate={maximumDate}
+            {...props}
+        />
+    )
+}
 
 export default CustomCalendar

@@ -1,12 +1,18 @@
 'use client'
-import { showModal, hideModal as hide } from '@/redux/modal/modalSlice'
-import { ReactNode } from 'react'
+import {
+    hideModal as hide,
+    ModalState,
+    showModal,
+} from '@/redux/modal/modalSlice'
 import { useDispatch } from 'react-redux'
 
 const useShowModal = () => {
     const dispatch = useDispatch()
 
-    const setModal = (modal: ReactNode) => dispatch(showModal(modal))
+    const setModal = (
+        component: ModalState['component'],
+        onCloseRedirectUrl?: ModalState['onCloseRedirectUrl']
+    ) => dispatch(showModal({ component, onCloseRedirectUrl }))
     const hideModal = () => dispatch(hide())
 
     return { setModal, hideModal }

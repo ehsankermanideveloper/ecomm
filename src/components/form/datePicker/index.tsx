@@ -1,11 +1,25 @@
 import { cn } from '@/lib/utils'
-import DatePicker from '@amir04lm26/react-modern-calendar-date-picker'
+import DatePicker, {
+    Locale,
+} from '@amir04lm26/react-modern-calendar-date-picker'
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 import { forwardRef, useEffect, useState } from 'react'
 
 import { InputHTMLAttributes, ReactNode } from 'react'
 import { DateType } from '@/_types/date'
 import { Calendar } from 'iconsax-react'
+import {
+    calendarDari,
+    calendarEN,
+    calendarPS,
+} from '@/components/customCalendar/calendarLocal'
+import { useParams } from 'next/navigation'
+
+interface CalendarLocale {
+    'fa-AF': Locale
+    ps: Locale
+    en: Locale
+}
 
 export type DatePickerProps = {
     label?: string
@@ -22,7 +36,7 @@ export type DatePickerProps = {
     calendarSelectedDayClassName?: string
     onSelectDate?: (date: DateType) => void
     className?: string
-    locale?: 'en' | 'fa'
+
     required?: boolean
 }
 
@@ -43,9 +57,15 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
         error,
         value,
         className,
-        locale = 'en',
     }) => {
         const [date, setDate] = useState<DateType>()
+        const { locale } = useParams()
+
+        const calendarLocale: CalendarLocale = {
+            'fa-AF': calendarDari,
+            ps: calendarPS,
+            en: calendarEN,
+        }
 
         useEffect(() => {
             if (date && onSelectDate) onSelectDate(date)
@@ -80,7 +100,10 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
                             if (e) setDate(e)
                         }}
                         maximumDate={maximumDate}
-                        locale={locale}
+                        locale={
+                            calendarLocale[locale as keyof CalendarLocale] ||
+                            calendarEN
+                        }
                     />
                     <Calendar size={'1rem'} />
                 </div>

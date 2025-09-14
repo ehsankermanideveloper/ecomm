@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 
 type Props = { title?: string; url?: string; subTitle?: string }
 
-export default async function Title({ title, url, subTitle }: Props) {
+export default function Title({ title, url, subTitle }: Props) {
     const t = useTranslations()
     const router = useRouter()
 

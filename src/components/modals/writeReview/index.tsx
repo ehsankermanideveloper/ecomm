@@ -3,27 +3,30 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import Price from '@/components/prices/price'
 import { Button } from '@/components/ui/button'
 import useUrl from '@/hooks/useUrl'
-import useProductData from '@/queries/product/useProductData'
+import { getProductBySlug } from '@/queries/product/useProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
 import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
-import { toast } from 'react-toastify'
 
 type Props = {
-    productId?: {
-        productId: string
-        slug: string
-    }
+    slug: string
     onClose?: () => void
 }
 
-export default function ModalWriteReview({ onClose = () => {} }: Props) {
-    const { suggestedInstance, product } = useProductData()
+export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
+    const { data, isLoading, isError } = useQuery({
+        queryKey: [slug],
+        refetchOnMount: false,
+        queryFn: async () => await getProductBySlug(slug as string),
+    })
+    const suggestedInstance = data?.result?.suggestedProductInstances?.[0]
+    const product = data?.result?.product
+
     const t = useTranslations()
     const {
         register,
@@ -63,12 +66,17 @@ export default function ModalWriteReview({ onClose = () => {} }: Props) {
     })
 
     const submitForm = (data: CreateReviewProps) => {
-        addReviewMutation.mutate(data)
+        if (suggestedInstance?.id)
+            addReviewMutation.mutate({
+                ...data,
+                productInstanceId: suggestedInstance?.id,
+            })
+        else toast.error('Can Not Find Product Id!!!')
     }
 
     return (
         <>
-            <form className="relative h-dvh lg:h-full">
+            <form className="relative z-20 h-dvh lg:h-full">
                 <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
                     <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
                         {t('writeAReview')}
@@ -107,17 +115,9 @@ export default function ModalWriteReview({ onClose = () => {} }: Props) {
                             {t('review-title')}
                         </p>
 
-                        <div className="mt-5 flex flex-col gap-4">
+                        <div className="z-10 mt-5 flex flex-col gap-4">
                             <InputWithActionButton
-                                {...register('title', {
-                                    required: {
-                                        message: t(
-                                            'Please write a title for your review'
-                                        ),
-                                        value: true,
-                                    },
-                                })}
-                                required
+                                {...register('title')}
                                 label={t('comment-title')}
                                 error={errors?.title?.message}
                                 name="title"

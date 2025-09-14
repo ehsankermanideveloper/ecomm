@@ -9,7 +9,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { type FC } from 'react'
+import { Fragment, type FC } from 'react'
 import ShowItemQuantity from './components/ShowItemQuantity'
 import PaymentNotice from './components/PaymentNotice'
 
@@ -46,7 +46,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                     </div>
                     <div className="flex h-full flex-col gap-4 overflow-y-auto">
                         {cart?.cartItems?.map((product, index) => (
-                            <>
+                            <Fragment key={product?.id}>
                                 {index > 0 && (
                                     <hr className="w-full border-t border-grayscale-300" />
                                 )}
@@ -196,7 +196,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                         </Button>
                                     </div>
                                 </div>
-                            </>
+                            </Fragment>
                         ))}
                     </div>
 
@@ -207,7 +207,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                             price={cart?.summary?.subTotal}
                         />{' '}
                     </div>
-                    <PaymentNotice/>
+                    <PaymentNotice />
 
                     <Link
                         href={{

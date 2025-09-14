@@ -1,6 +1,7 @@
 'use client'
 import { AuthModal } from '@/components/auth/AuthModal'
 import useFooterData from '@/components/footer/useFooterData'
+import Logout from '@/components/logout/Logout'
 import SelectLanguage from '@/components/selectLanguage'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
@@ -26,16 +27,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const userData = data?.user?.user
 
     const { setModal, hideModal } = useShowModal()
-    const dispatch = useAppDispatch()
-    const queryClient = useQueryClient()
     const t = useTranslations()
     const { account, company } = useFooterData()
-
-    const handleLogout = async () => {
-        await dispatch(logout())
-        queryClient.removeQueries({ queryKey: ['userData'] })
-        window.location.reload()
-    }
 
     const HeaderInfo = () => {
         return (
@@ -114,26 +107,24 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 </button>
             </li>
             <HeaderInfo />
-            <li>
-                <MenuSectionLayout>
-                    <MenuTitleLayout>{company.title}</MenuTitleLayout>
-                    {company.items?.map(
-                        (item: { name: string; link: string }) => (
-                            <li key={item.name}>
-                                <MenuItemLayout>
-                                    <Link
-                                        // @ts-expect-error
-                                        href={item.link}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </MenuItemLayout>
-                            </li>
-                        )
-                    )}
-                </MenuSectionLayout>
-            </li>
-            <li>
+
+            <MenuSectionLayout>
+                <MenuTitleLayout>{company.title}</MenuTitleLayout>
+                {company.items?.map((item: { name: string; link: string }) => (
+                    <li key={item.name}>
+                        <MenuItemLayout>
+                            <Link
+                                // @ts-expect-error
+                                href={item.link}
+                            >
+                                {item.name}
+                            </Link>
+                        </MenuItemLayout>
+                    </li>
+                ))}
+            </MenuSectionLayout>
+
+            {userData?.status && (
                 <MenuSectionLayout>
                     <MenuTitleLayout>{account.title}</MenuTitleLayout>
                     {account.items?.map(
@@ -151,21 +142,23 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         )
                     )}
                 </MenuSectionLayout>
-            </li>
-            <li>
-                <MenuSectionLayout>
-                    <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
-                    <div className="me-5 flex flex-row items-center justify-between">
-                        <span className="text-xl font-medium text-grayscale-800">
-                            {t('language')}
-                        </span>{' '}
-                        <SelectLanguage variant="secondary" />
-                    </div>
-                </MenuSectionLayout>
-            </li>
+            )}
+
+            <MenuSectionLayout>
+                <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
+                <div className="me-5 flex flex-row items-center justify-between">
+                    <span className="text-xl font-medium text-grayscale-800">
+                        {t('language')}
+                    </span>{' '}
+                    <SelectLanguage variant="secondary" />
+                </div>
+            </MenuSectionLayout>
+
             {userData && (
-                <li onClick={handleLogout}>
-                    <MenuItemLayout>{t('logout')}</MenuItemLayout>
+                <li>
+                    <MenuItemLayout>
+                        <Logout />
+                    </MenuItemLayout>
                 </li>
             )}
         </ul>

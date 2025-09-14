@@ -1,5 +1,4 @@
 'use client'
-import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
 import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
@@ -33,7 +32,7 @@ export default function FeatureInfoIsProduct({ suggestedInstance }: Props) {
                     {translateProduct('purchased')}
                 </p>
             </div>
-            <ButtonAddToCart productInstanceId={id} />
+            
         </>
     )
 }

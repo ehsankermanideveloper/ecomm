@@ -16,7 +16,7 @@ import {
 } from '@/queries/cart/useCart'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
@@ -26,6 +26,11 @@ import OrderSummary from './OrderSummary'
 import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import { cn } from '@/lib/utils'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
+import { dashboardCTX } from '@/appProviders'
+import useUserData from '@/queries/user/useUserData'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { AuthModal } from '@/components/auth/AuthModal'
+import { toast } from 'react-toastify'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -44,13 +49,30 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
 }
 
 export default function Cart() {
+    const { setModal } = useShowModal()
     const { locale, step } = useParams()
+    const { status: userStatus } = useUserData()
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+
+    const { setHeader } = useContext(dashboardCTX) || {}
+
+    
+    useEffect(() => {
+        if (
+            ['address', 'delivery', 'payment'].includes(step as string) &&
+            userStatus !== 'succeeded'
+        )
+            setModal(<AuthModal />,'/cart')
+    }, [setModal, step, userStatus])
+
+    useEffect(() => {
+        if (setHeader) setHeader({ title: '', backUrl: '' })
+    }, [setHeader])
 
     const handleScrollToStep = (index: number) => {
         const ref = stepRefs.current[index]
@@ -91,12 +113,28 @@ export default function Cart() {
     const handleSubmit = useCallback(async () => {
         setIsLoading(true)
         try {
-            const placeOrderData = await placeOrderAPI()
+            const placeOrderData = await placeOrderAPI().then((res) => {
+                if (res?.success) return res
+                else
+                    toast.warn(
+                        <div
+                            dangerouslySetInnerHTML={{
+                                __html: `${res?.snackbar?.message.replace(/(\d+)-/g, '<br />$1-')}`,
+                            }}
+                        />,
+                        { position: 'top-center' }
+                    )
+            })
+
+            if (!placeOrderData?.success) {
+                setIsLoading(false)
+                return
+            }
 
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
-                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData.orderCode}`,
-                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData.orderCode}`,
+                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.orderCode}`,
+                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData?.orderCode}`,
+                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData?.orderCode}`,
             }
             refetch()
             if (placeOrderData?.type) {
@@ -147,7 +185,7 @@ export default function Cart() {
         {
             title: (
                 <div className="flex items-center">
-                    {t('shipping-address')}{' '}
+                    {t('shipping-address')}
                     {addresses?.result && addresses?.result?.length > 0 && (
                         <>
                             <span className="font-medium">
@@ -164,31 +202,19 @@ export default function Cart() {
                 </div>
             ),
             subtitle: t('address-select'),
-            component: (
-                <AuthLayout>
-                    <AddressStep />
-                </AuthLayout>
-            ),
+            component: <AddressStep />,
             stepKey: 'address' as StepKey,
         },
         {
             title: t('delivery-method'),
             subtitle: t('delivery-method-select'),
-            component: (
-                <AuthLayout>
-                    <DeliveryShipping />
-                </AuthLayout>
-            ),
+            component: <DeliveryShipping />,
             stepKey: 'delivery' as StepKey,
         },
         {
             title: t('payment'),
             subtitle: t('payment-select'),
-            component: (
-                <AuthLayout>
-                    <SelectPayment />
-                </AuthLayout>
-            ),
+            component: <SelectPayment />,
             stepKey: 'payment' as StepKey,
         },
     ]
@@ -227,9 +253,8 @@ export default function Cart() {
                 <HeaderMobileMinimal />
             ) : (
                 <HeaderMobile
-
                     component={
-                        <span className="w-full text-center text-base font-semibold text-grayscale-950 ">
+                        <span className="w-full text-center text-base font-semibold text-grayscale-950">
                             {HeaderContent[currentStep]}
                         </span>
                     }

@@ -13,6 +13,7 @@ import TitlePage from './components/TitlePage'
 import Description from './components/Description'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { forgotPassword } from '@/queries/auth/forgotPassword'
+import { InputType } from './VerifyEmailOrMobile'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -42,6 +43,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     } = useSendOTP()
 
     const { param, setParamsFn } = useParams()
+     const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
@@ -143,7 +145,11 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
-                {t('verify-mobile-number')}
+                 {typeOfUserName === InputType.VerifyEmail ? (
+                    <TitlePage title={translateAuth('Verify-Email-Address')} />
+                ) : (
+                    <TitlePage title={translateAuth('verify-mobile-number')} />
+                )}
             </Button>
             <Description
                 className="mx-auto mt-10"

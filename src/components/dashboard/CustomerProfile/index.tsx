@@ -14,6 +14,7 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 interface CustomerProfileProps {}
 
@@ -100,15 +101,10 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                         className="col-span-12 lg:col-span-6"
                         label={t('birthday-your')}
                         value={
-                            userData?.birthDate
-                                ? isJalaali
-                                    ? moment(userData?.birthDate).format(
-                                          'jYYYY/jMM/jDD'
-                                      )
-                                    : moment(userData?.birthDate).format(
-                                          'YYYY/MM/DD'
-                                      )
-                                : ''
+                            <ShowDateAndTime
+                                date={userData?.birthDate}
+                                showDate
+                            />
                         }
                         editForm={EditBirthDateForm}
                         modalName={

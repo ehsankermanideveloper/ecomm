@@ -1,24 +1,18 @@
 'use client'
-import React, { useEffect, useState } from 'react'
-import { menuData, menuData_fa, menuData_ps } from '../data'
-import { Link, usePathname, useRouter } from '@/navigation'
-import { ArrowLeft2, ArrowRight2, LogoutCurve } from 'iconsax-react'
-import { useAppDispatch } from '@/redux/store'
-import { logout } from '@/redux/auth/authSlice'
-import { useQueryClient } from '@tanstack/react-query'
-import useLocale from '@/hooks/useLocale'
-import { useTranslations } from 'next-intl'
-import { Menu } from '../type'
 import { InitUserDataType } from '@/_types/user'
+import Logout from '@/components/logout/Logout'
+import useLocale from '@/hooks/useLocale'
+import { Link, usePathname } from '@/navigation'
+import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
+import { useEffect, useState } from 'react'
+import { menuData, menuData_fa, menuData_ps } from '../data'
+import { Menu } from '../type'
 
 type Props = { userData: InitUserDataType | null }
 
 export default function SidebarMenu({ userData }: Props) {
-    const t = useTranslations()
-    const router = useRouter()
     const pathname = usePathname()
-    const dispatch = useAppDispatch()
-    const queryClient = useQueryClient()
+
     const { locale } = useLocale()
 
     const [menu, setMenu] = useState<Menu[]>([])
@@ -73,25 +67,7 @@ export default function SidebarMenu({ userData }: Props) {
 
             {/* logout button */}
             <li>
-                <button
-                    type="button"
-                    className={`flex w-full items-center gap-1 bg-white px-4 py-4 text-[#3d3d3d] hover:bg-gradient-to-r hover:from-[#417FE6] hover:to-[#99B5F3] hover:text-white lg:rounded-xl lg:py-3`}
-                    onClick={() => {
-                        dispatch(logout()).then(() => {
-                            queryClient.removeQueries({
-                                queryKey: ['userData'],
-                            })
-                            router.push('/')
-                        })
-                    }}
-                >
-                    <LogoutCurve
-                        size="1.5rem"
-                        variant="Outline"
-                        className="rotate-180 rtl:rotate-0"
-                    />
-                    {t('logout')}
-                </button>
+                <Logout />
             </li>
         </ul>
     )

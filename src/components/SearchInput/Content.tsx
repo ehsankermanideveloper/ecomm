@@ -1,16 +1,24 @@
 'use client'
-import { cn } from '@/lib/utils'
 
+import { cn } from '@/lib/utils'
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
-import Suggestions from './Suggestions'
 import {
     useParams,
     usePathname,
     useRouter,
     useSearchParams,
 } from 'next/navigation'
-import { Add, CloseCircle } from 'iconsax-react'
+import {
+    FormEvent,
+    useEffect,
+    useRef,
+    useState,
+    useCallback,
+    type FC,
+} from 'react'
+import Suggestions from './Suggestions'
 
 const Icon = () => (
     <svg
@@ -43,65 +51,61 @@ const Content: FC<ContentProps> = ({
     setOpenSuggestions,
     setSelectTrendingSearch,
     setSelectRecentSearch,
-    handelRedirectToUrl = () => {},
+    handelRedirectToUrl,
     className,
 }) => {
     const searchParams = useSearchParams()
-    const q = searchParams.get('q') as string
+    const { sort } = useFilterQuery()
+    const { locale } = useParams()
     const pathname = usePathname()
-    const { locale, slug } = useParams()
-    const { push } = useRouter()
+    const { push, replace } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()
 
-    const [searchInputText, setSearchInputText] = useState<string>(q)
-    const [searchKey, setSearchKey] = useState<string>('')
+    const qParam = searchParams.get('q') || ''
+    const [searchInput, setSearchInput] = useState<string>(qParam)
+    const [debouncedInput, setDebouncedInput] = useState<string>(qParam)
 
-    type ParamsType = {
-        q: string
-    }
-
-    // const setParamsFn = (params: Partial<ParamsType>) => {
-    //     const newParams = new URLSearchParams(searchParams.toString())
-
-    //     Object.keys(params).forEach((key) => {
-    //         const value = params[key as keyof ParamsType]
-
-    //         if (value) {
-    //             newParams.set(key, value)
-    //         } else {
-    //             newParams.delete(key)
-    //         }
-    //     })
-
-    //     push(`${pathname}?${newParams.toString()}`)
-    // }
+    // debounce search input
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            setDebouncedInput(searchInput)
+        }, 500)
+        return () => clearTimeout(timeout)
+    }, [searchInput])
 
     useEffect(() => {
-        const searchTimeout = setTimeout(() => {
-            setSearchInputText(searchKey)
-            // if (setOpenSuggestions) setOpenSuggestions(true)
-        }, 500)
-        return () => clearTimeout(searchTimeout)
-    }, [searchKey])
-
-    // useEffect(() => {
-    //     if (!slug && pathname.includes('search'))
-    //         setParamsFn({ q: searchInputText })
-    // }, [searchInputText])
-
-    const handleSubmit = (e: FormEvent) => {
-        e.preventDefault()
-        if (searchKey) {
-            if (setOpenSuggestions) setOpenSuggestions(false)
-            push(`/${locale}/search?q=${searchKey}`)
+        if (qParam !== searchInput) {
+            setSearchInput(qParam)
+            setDebouncedInput(qParam)
         }
-    }
+    }, [qParam])
 
-    const handleRemove = () => {
-        setSearchKey('')
-        setSearchInputText('')
-    }
+    const handleSubmit = useCallback(
+        (e: FormEvent) => {
+            e.preventDefault()
+            if (searchInput) {
+                setOpenSuggestions?.(false)
+                push(
+                    `/${locale}/search?q=${searchInput}${
+                        sort ? `&sort=${sort}` : ''
+                    }`
+                )
+            }
+        },
+        [locale, push, searchInput, setOpenSuggestions, sort]
+    )
+
+    const handleRemove = useCallback(() => {
+        const params = new URLSearchParams(searchParams.toString())
+        params.delete('q')
+        setSearchInput('')
+        setDebouncedInput('')
+        const newPath = params.toString()
+            ? `${pathname}?${params.toString()}`
+            : pathname
+        replace(newPath, { scroll: false })
+    }, [searchParams, pathname, replace])
 
     return (
         <div className={cn('relative', className)}>
@@ -116,14 +120,11 @@ const Content: FC<ContentProps> = ({
                     placeholder={t(
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
-                    onFocus={() => {
-                        setOpenSuggestions?.(true)
-                    }}
-                    onChange={(e) => setSearchKey(e.target.value)}
-                    value={searchKey}
-                    defaultValue={q}
+                    onFocus={() => setOpenSuggestions?.(true)}
+                    onChange={(e) => setSearchInput(e.target.value)}
+                    value={searchInput}
                 />
-                {searchKey && (
+                {searchInput && (
                     <button
                         type="button"
                         onClick={handleRemove}
@@ -133,16 +134,18 @@ const Content: FC<ContentProps> = ({
                     </button>
                 )}
             </form>
+
             {openSuggestions && (
                 <Suggestions
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={searchInputText}
+                    searchKey={debouncedInput}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}
         </div>
     )
 }
+
 export default Content

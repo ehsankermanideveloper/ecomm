@@ -1,6 +1,6 @@
 'use client'
-import { useTranslations } from 'next-intl'
-import { FormEvent, useState, type FC } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { FormEvent, useMemo, useState, type FC } from 'react'
 import { Input } from '../form/input'
 import { TextArea } from '../form/textArea'
 import { cn } from '@/lib/utils'
@@ -9,15 +9,16 @@ import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import useSendEmail from '@/queries/contact-us/useSendEmail'
 import { toast } from 'react-toastify'
 
-const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
-const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL
+const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE as string
+const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL as string
 
-const latitude = '34.35351996000245'
-const longitude = '62.16987053981819'
+interface ContactFormProps {
+    bg?: boolean
+}
 
-interface ContactFormProps {}
+const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
+    const locale = useLocale()
 
-const ContactForm: FC<ContactFormProps> = ({}) => {
     const t = useTranslations()
     const { mutateAsync, isPending } = useSendEmail()
 
@@ -58,9 +59,37 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
         })
     }
 
+    const supportAddress = useMemo(() => {
+        switch (locale) {
+            case 'en':
+                return process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_EN as string
+            case 'ps':
+                return process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_PS as string
+            default:
+                return process.env.NEXT_PUBLIC_SUPPORT_ADDRESS_DARI as string
+        }
+    }, [locale])
+
+    const bgStyle = bg
+        ? {
+              backgroundImage: 'url(/images/contact-us-bg.png)',
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+          }
+        : {}
+
     return (
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
-            <div>
+        <div className="space-y-6" style={bgStyle}>
+            <div className="space-y-2">
+                <p className="text-2xl font-bold text-grayscale-950">
+                    {t('contact-us')}
+                </p>
+                <p className="text-base font-medium text-grayscale-700">
+                    {t('contact-us-subtitle')}
+                </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
                 <form
                     className="flex grid-cols-1 flex-col gap-6 pt-4 md:grid md:grid-cols-2 md:pt-0"
                     onSubmit={handleSubmit}
@@ -91,6 +120,7 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                         required
                         name="email"
                         placeholder="username@mail.com"
+                        dir="ltr"
                     />
 
                     <div className="col-span-2">
@@ -104,7 +134,7 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                         />
                     </div>
 
-                    <div className="col-span-2 flex justify-end">
+                    <div className="col-span-2 flex justify-start">
                         <button
                             type="submit"
                             className={cn(
@@ -123,25 +153,25 @@ const ContactForm: FC<ContactFormProps> = ({}) => {
                     </div>
                 </form>
 
-                <div className="mt-10 flex flex-col gap-10 md:flex-row">
+                <div className="grid grid-cols-1 items-start gap-4">
+                    <ContactUsButton
+                        type="address"
+                        title={t('address')}
+                        value={supportAddress}
+                    />
                     <ContactUsButton
                         type="tel"
                         title={t('call')}
-                        value={formatAfghanPhoneNumber(supportPhone as string)}
+                        value={formatAfghanPhoneNumber(supportPhone)}
                     />
 
                     <ContactUsButton
                         type="mailto"
                         title={t('email')}
-                        value={supportEmail as string}
+                        value={supportEmail}
                     />
                 </div>
             </div>
-            <iframe
-                src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d52702.08758454754!2d${longitude}!3d${latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f3ce6a894be6cf7%3A0x9db9f81752d677c4!2sHerat%2C%20Afghanistan!5e0!3m2!1sen!2sde!4v1729413549718!5m2!1sen!2sde`}
-                loading="lazy"
-                className="aspect-[3/2] w-full border-0"
-            />
         </div>
     )
 }

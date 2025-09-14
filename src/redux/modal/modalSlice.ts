@@ -1,26 +1,31 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
-interface ModalState {
+export interface ModalState {
     isVisible: boolean
     component: React.ReactNode | null
+    onCloseRedirectUrl: string | null
 }
 
 const initialState: ModalState = {
     isVisible: false,
     component: null,
+    onCloseRedirectUrl: null,
 }
 
 const modalSlice = createSlice({
     name: 'modal',
     initialState,
     reducers: {
-        showModal: (state, action: PayloadAction<React.ReactNode>) => {
+        showModal: (state, action: PayloadAction<Partial<ModalState>>) => {
             state.isVisible = true
-            state.component = action.payload
+            state.component = action.payload?.component
+            if (action?.payload?.onCloseRedirectUrl)
+                state.onCloseRedirectUrl = action.payload?.onCloseRedirectUrl
         },
         hideModal: (state) => {
             state.isVisible = false
             state.component = null
+            state.onCloseRedirectUrl = null
         },
     },
 })
