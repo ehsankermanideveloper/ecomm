@@ -14,6 +14,7 @@ const domains = sites ? sites.split(',') : []
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    output: 'standalone',
     images: {
         remotePatterns: [
             {
@@ -35,9 +36,9 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
-                hostname:"https://stage-4sough-core.liara.run",
-                protocol:"https",
-                pathname:"/**"
+                hostname: 'https://stage-4sough-core.liara.run',
+                protocol: 'https',
+                pathname: '/**',
             },
             {
                 protocol: 'https',
@@ -87,7 +88,7 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
-                hostname: '192.168.2.103',
+                hostname: '192.168.2.47',
                 port: '8080',
                 protocol: 'http',
                 pathname: '/**',

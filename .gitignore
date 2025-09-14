@@ -1,7 +1,6 @@
 /node_modules
 /.next/
 yarn.lock
-pnpm-lock.yaml
 /yarn.lock
 .DS_Store
 tsconfig.tsbuildinfo
