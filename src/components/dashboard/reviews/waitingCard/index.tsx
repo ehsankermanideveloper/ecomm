@@ -10,6 +10,7 @@ import { ProductWaiting } from '@/queries/reviews/useReviewWaiting'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { format } from 'date-fns'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 type Props = {
     product: ProductWaiting
@@ -56,13 +57,11 @@ export default function ReviewWaitingCard({
                         </p>
                         <p className="flex items-center gap-2">
                             {t('date')}:
-                            <span
+                            <ShowDateAndTime
                                 className="capitalize text-grayscale-950"
-                                dir="ltr"
-                            >
-                                {product?.createdAt &&
-                                    format(product.createdAt, 'dd MMM yyyy')}
-                            </span>
+                                date={product?.createdAt}
+                                showDate
+                            />
                         </p>
                     </div>
                 </div>
@@ -88,10 +87,7 @@ export default function ReviewWaitingCard({
                         }
                         component={(props) => (
                             <ModalWriteReview
-                                productId={{
-                                    productId: product?.product?.id,
-                                    slug: product?.productInstance?.slug,
-                                }}
+                                slug={product?.productInstance?.slug}
                                 onClose={() => {
                                     refetch()
                                     props.handleClose()

@@ -16,16 +16,20 @@ export default function ProgressbarProductRating({
     const t = useTranslations()
     const data = useReviewRating(productInstanceSlug)
 
+    if (data?.result?.ratings) console.log(data?.result?.ratings)
+
     return (
         <div className={cn('flex flex-col items-start gap-2', className)}>
             {data?.success &&
-                data?.result?.ratings?.map(({ rate, percent }, index) => (
-                    <ProgressBar
-                        key={`percent-${index}`}
-                        title={`${rate} ${t('star')}`}
-                        percent={percent}
-                    />
-                ))}
+                data?.result?.ratings
+                    ?.toReversed()
+                    ?.map(({ rate, percent }, index) => (
+                        <ProgressBar
+                            key={`percent-${index}`}
+                            title={`${rate} ${t('star')}`}
+                            percent={percent}
+                        />
+                    ))}
         </div>
     )
 }

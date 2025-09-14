@@ -112,7 +112,7 @@ const AddNewAddressModal = ({
         getValues,
     } = useForm<CardAddress>({ defaultValues })
     const [isRecipient, setIsRecipient] = useState<boolean>(
-        defaultValues?.isRecipientMyself as boolean
+        defaultValues?.isRecipientMyself ?? false
     )
 
     const onSubmit: SubmitHandler<CardAddress> = (data) => {
@@ -180,7 +180,7 @@ const AddNewAddressModal = ({
                       (res) => {
                           res?.success
                               ? handleSuccess()
-                              : handleError(res.snackbar?.message)
+                              : handleError(res?.snackbar?.message)
                       }
                   )
                 : newAddress.mutateAsync(
@@ -262,7 +262,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('country-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent className='z-[52]'>
+                                    <SelectContent className="z-[52]">
                                         {countries?.result?.map((country) => (
                                             <SelectItem
                                                 key={country.id}
@@ -302,7 +302,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('province-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent className='z-[52]'>
+                                    <SelectContent className="z-[52]">
                                         {states?.result?.map((state) => (
                                             <SelectItem
                                                 key={state.id}
@@ -341,7 +341,7 @@ const AddNewAddressModal = ({
                                             placeholder={t('city-select')}
                                         />
                                     </SelectTrigger>
-                                    <SelectContent className='z-[52]'>
+                                    <SelectContent className="z-[52]">
                                         {cities?.result?.map((city) => (
                                             <SelectItem
                                                 key={city.id}
@@ -542,9 +542,13 @@ const AddNewAddressModal = ({
             <Modal2
                 onClose={() => setIsPin(false)}
                 component={
-                    <div className="h-full overflow-y-auto px-4">
+                    <div className="z-20 h-full overflow-y-auto px-4">
                         <MapWithMarker
-                            defaultAddress={`${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`}
+                            defaultAddress={
+                                pinAddress?.address ??
+                                `${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`
+                            }
+                            defaultLocation={pinAddress?.location}
                             onChangeValue={handlePinAddressChange}
                             backHandle={() => setIsPin(false)}
                         />
@@ -553,7 +557,7 @@ const AddNewAddressModal = ({
                 trigger=""
                 modalName=""
                 open={isPin}
-                className="h-[92vh] w-full max-w-[40rem] px-0 z-[52]"
+                className="z-[52] h-[92vh] w-full max-w-[40rem] px-0"
             />
         </>
     )

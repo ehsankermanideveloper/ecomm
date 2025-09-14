@@ -38,7 +38,7 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
         return (
             <div className="flex flex-row items-center justify-start gap-2 lg:min-w-[20rem]">
                 {isDesktop && (
-                    <span className="inline text-sm font-medium text-[#000]">
+                    <span className="inline text-sm font-medium text-black">
                         {t('sortBy')}:
                     </span>
                 )}
@@ -55,6 +55,7 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
                         <SelectGroup>
                             {sortOptions?.map((item) => (
                                 <SelectItem
+                                    key={item?.id}
                                     value={String(item?.id)}
                                     onClick={(e) => e.preventDefault()}
                                 >
@@ -89,6 +90,7 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
                 <div className="flex flex-col justify-start gap-2 p-3">
                     {sortOptions?.map((item) => (
                         <span
+                            key={item?.id}
                             className="py-1"
                             onClick={() => {
                                 if (onSelect) onSelect(String(item?.id))

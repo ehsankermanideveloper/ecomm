@@ -41,6 +41,7 @@ export default function useOrderList(type?: string | null) {
  
 
     const orderCounts = useQuery({
+        refetchOnMount:false,
         queryKey: ['orders-Status'],
         queryFn: getOrdersCountApi,
     })
@@ -50,6 +51,7 @@ export default function useOrderList(type?: string | null) {
     const orders = useInfiniteQuery({
         queryKey: ['Orders', type],
         enabled: !!type,
+        refetchOnMount:false,
         queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
             const params = new URLSearchParams({
                 size: '50',

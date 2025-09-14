@@ -1,3 +1,4 @@
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import {
     BankTransferENUM,
@@ -10,8 +11,8 @@ import {
     getCoreRowModel,
     useReactTable,
 } from '@tanstack/react-table'
-import { format } from 'date-fns'
-import { useTranslations } from 'next-intl'
+
+import { useLocale, useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface BankTransferTableProps {
@@ -20,22 +21,23 @@ interface BankTransferTableProps {
 }
 
 const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
+    const locale = useLocale()
     const t = useTranslations()
     const columnHelper = createColumnHelper<BankTransferResultType>()
 
     const columns = [
-        columnHelper.accessor('createdAt', {
-            header: t('date-time'),
-            cell: (info) => (
-                <span className="text-xs text-grayscale-600">
-                    {info?.getValue()
-                        ? format(
-                              new Date(String(info?.getValue())),
-                              'dd/MMM/yyyy - hh:mmaa'
-                          )
-                        : 'N/A'}
-                </span>
-            ),
+        columnHelper.accessor('transactionDate', {
+            header: t('date'),
+            cell: (info) => {
+                const date = info?.getValue()
+                return (
+                    <ShowDateAndTime
+                        className="text-xs text-grayscale-600"
+                        date={date}
+                        showDate
+                    />
+                )
+            },
         }),
         columnHelper.accessor('transactionCode', {
             header: t('transaction-id'),
@@ -52,6 +54,25 @@ const BankTransferTable: FC<BankTransferTableProps> = ({ data, className }) => {
                     <ShowPrice price={info?.getValue()} />
                 </span>
             ),
+        }),
+        columnHelper.accessor('recordPayment', {
+            header: t('confirmed-amount'),
+            cell: ({ row: { original } }) => {
+                const priceCurrency = original?.formattedPrice?.fixed?.currency
+                const confirmPrice = original?.recordPayment?.amount
+
+                if (!confirmPrice || 0 === Number(confirmPrice))
+                    return (
+                        <span className="text-sm font-medium text-gray-700">
+                            0
+                        </span>
+                    )
+                return (
+                    <span className="text-sm font-medium text-success-600">
+                        {confirmPrice} {priceCurrency?.symbol}
+                    </span>
+                )
+            },
         }),
         columnHelper.accessor('bankName', {
             header: t('bank-name'),

@@ -4,12 +4,13 @@ import { FormattedPrice, Response } from '../types'
 
 export type BankTransferRemainingResultType = {
     remaining: {
+        paymentDue: FormattedPrice
         confirmed: FormattedPrice
         pending: FormattedPrice
     }
 }
 
-export default function useBankTransferRemaining(orderCode: string) {
+const useBankTransferRemaining = (orderCode: string) => {
     return useQuery({
         queryKey: ['bank-transfer-remaining', { orderCode }],
         queryFn: async (): Promise<Response<BankTransferRemainingResultType>> =>
@@ -19,3 +20,4 @@ export default function useBankTransferRemaining(orderCode: string) {
         enabled: !!orderCode,
     })
 }
+export default useBankTransferRemaining

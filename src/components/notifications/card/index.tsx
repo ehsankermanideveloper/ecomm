@@ -9,6 +9,7 @@ import ButtonModal from '@/components/buttons/modal'
 import { useQueryClient } from '@tanstack/react-query'
 import useMutationNotificationsToRead from '@/queries/notifications/useMutationNotificationsToRead'
 import { toast } from 'react-toastify'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 export default function NotificationCard(props: NotificationsType) {
     const queryClient = useQueryClient()
@@ -73,9 +74,12 @@ export default function NotificationCard(props: NotificationsType) {
                 <p className="max-w-xs text-sm text-grayscale-950 lg:max-w-lg lg:truncate">
                     {props?.content}
                 </p>
-                <p className="text-sm text-grayscale-600">
-                    {format(props?.createdAt, 'dd/MMM/yyyy | hh:mm aaa')}
-                </p>
+                <ShowDateAndTime
+                    className="text-sm text-grayscale-600"
+                    date={props?.createdAt}
+                    showDate
+                    showTime
+                />
             </ButtonModal>
         </div>
     )

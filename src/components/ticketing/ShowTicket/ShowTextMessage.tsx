@@ -6,6 +6,7 @@ import { MessageFile } from '@/queries/ticketing/useTicketingData'
 import { format } from 'date-fns'
 import { Clock, ProfileCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 interface ShowTextMessageProps {
     name?: string
@@ -45,7 +46,7 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
                         )}
                     >
                         <Clock className="h-4 w-4" />
-                        {format(new Date(date), 'hh:mm - dd  MMM  yyyy')}
+                        <ShowDateAndTime date={date} showDate showTime />
                     </span>
                     <span
                         className={cn(

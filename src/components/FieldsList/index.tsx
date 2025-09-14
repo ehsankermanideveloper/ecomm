@@ -27,6 +27,7 @@ export default function FieldsList({ fields }: Props) {
             {fields?.map((field) =>
                 field?.options?.map((option) => (
                     <ShowKeyValue
+                        key={option.name}
                         title={field.field.name + ':'}
                         value={
                             <>

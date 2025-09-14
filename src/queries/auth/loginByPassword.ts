@@ -1,3 +1,4 @@
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
@@ -20,7 +21,7 @@ type ResponseData = {
 export const loginByPassword = async (
     data: Props
 ): Promise<Response<ResponseData>> => {
-    const response = await fetch(`${apiUrl}/v1/auth/signIn`, {
+    const response = await fetchWithAuth(`/v1/auth/signIn`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),

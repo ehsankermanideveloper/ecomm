@@ -40,6 +40,7 @@ export type Product = {
     nameSearch: string
     keywords: string
     modelName: string
+    isSimpleProduct: boolean
     description: {
         html: string
     }
@@ -58,6 +59,7 @@ export type Product = {
             type: 'IMAGE' | 'VIDEO'
         }
     }[]
+    highlights: string[]
     category: {
         slug: string
         description: string
@@ -120,6 +122,7 @@ export type SuggestedInstanceProps = {
 }
 
 export type AttributesProps = {
+    index?: number
     fieldId: string
     optionId: string[]
     value: {

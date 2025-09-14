@@ -6,12 +6,12 @@ import type { FC } from 'react'
 import AllReviews from '../../allReviews'
 import CustomerRatings from '../../customerRatings'
 
-interface productReviewsProps {
+interface ProductReviewsProps {
   
     productInstanceSlug: string
 }
 
-const productReviews: FC<productReviewsProps> = ({
+const ProductReviews: FC<ProductReviewsProps> = ({
    productInstanceSlug
 }) => {
     const { data } = useReviews(productInstanceSlug)
@@ -49,4 +49,4 @@ const productReviews: FC<productReviewsProps> = ({
         )
 }
 
-export default productReviews
+export default ProductReviews

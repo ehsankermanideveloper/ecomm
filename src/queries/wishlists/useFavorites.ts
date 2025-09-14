@@ -4,11 +4,11 @@ import useUserData from '../user/useUserData'
 import getFavorite from './getFavorite'
 
 export default function useFavorites() {
-    const { user } = useUserData()
+    const { user, status } = useUserData()
     return useQuery({
         refetchOnMount: false,
         queryKey: ['favorites'],
         queryFn: getFavorite,
-        enabled: !!user?.user,
+        enabled: status === 'succeeded',
     })
 }

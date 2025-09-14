@@ -1,14 +1,13 @@
 'use client'
-import { InstancesProps } from '@/components/product/type'
+import { SuggestedInstanceProps } from '@/components/product/type'
 import ShowPrice from '@/components/showPrice'
 import useResponsive from '@/lib/useResponsive'
 import { ShieldTick, Shop } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import ButtonAddToCart from '../../buttons/addToCart'
 import SendSeller from '../../icons/sendSeller'
-import { useEffect } from 'react'
 
-export default function CardSeller(props: InstancesProps) {
+export default function CardSeller(props: SuggestedInstanceProps) {
     const t = useTranslations()
     const { formattedPrice, store, id } = props
 
@@ -53,10 +52,12 @@ export default function CardSeller(props: InstancesProps) {
                         <div className="ms-auto w-48 text-lg font-bold">
                             <ShowPrice price={formattedPrice} />
                         </div>
-                        <ButtonAddToCart
-                            className="h-10 w-48"
-                            productInstanceId={id}
-                        />
+                        <div className="w-56">
+                            <ButtonAddToCart
+                                className="h-10 w-48"
+                                productInstanceId={id}
+                            />
+                        </div>
                     </>
                 )}
             </div>
@@ -79,7 +80,7 @@ export default function CardSeller(props: InstancesProps) {
                     <TruckFast size="1.5rem" variant="Outline" />
                     <span>{t('seller-deliver')}</span>
                 </div> */}
-                <ShowPrice price={formattedPrice} />
+                {/* <ShowPrice price={formattedPrice} /> */}
                 <div className="flex w-48 items-end justify-center gap-1 text-xs text-grayscale-950">
                     <SendSeller />
                     <span>{t('seller-send')}</span>
@@ -88,13 +89,15 @@ export default function CardSeller(props: InstancesProps) {
 
             {!isDesktop && (
                 <div className="flex items-end justify-between border-t pt-5">
-                    <div className="w-48 text-lg font-bold">
+                    <div className="w-full text-lg font-bold">
                         <ShowPrice price={formattedPrice} />
                     </div>
-                    <ButtonAddToCart
-                        className="h-10 w-48"
-                        productInstanceId={id}
-                    />
+                    <div className="w-48">
+                        <ButtonAddToCart
+                            className="h-10 w-48"
+                            productInstanceId={id}
+                        />
+                    </div>
                 </div>
             )}
         </div>

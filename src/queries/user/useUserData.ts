@@ -1,19 +1,17 @@
+import useLoading from '@/hooks/useLoading'
 import {
     getUser,
-    selectAuth,
-    refreshToken,
     logout,
+    refreshToken,
+    selectAuth,
 } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
 import { changeLanguageAPI, updateUserDataAPI } from './getUserData'
-import { useEffect } from 'react'
-import useLoading from '@/hooks/useLoading'
 
 export default function useUserData() {
-    const { setLoading } = useLoading()
     const data = useSelector(selectAuth)
     const dispatch = useAppDispatch()
 

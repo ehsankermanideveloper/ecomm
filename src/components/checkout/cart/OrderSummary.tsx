@@ -129,7 +129,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                             className="mb-1"
                         />
                         {cart?.setting?.errors?.map((message) => (
-                            <span>{message}</span>
+                            <span key={message}>{message}</span>
                         ))}
                     </span>
                 )}

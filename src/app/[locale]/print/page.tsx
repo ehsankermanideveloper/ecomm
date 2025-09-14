@@ -2,8 +2,10 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import useDir from '@/hooks/useDir'
+import useQueryParams from '@/hooks/useQueryParams'
 import { useRouter } from '@/navigation'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
 import { ResultOrder } from '@/queries/order/type'
@@ -23,6 +25,7 @@ export default function Page() {
     const t = useTranslations()
     const dir = useDir()
     const searchQuery = useSearchParams()
+    const { setParam } = useQueryParams()
     const token = searchQuery.get('accessToken') as string
     const refreshToken = searchQuery.get('refreshToken') as string
     const code = searchQuery.get('code') as string
@@ -36,21 +39,26 @@ export default function Page() {
         if (contentRef.current) reactToPrintFn()
     }
 
+    const handleCancel = () => {
+        setParam([{ name: 'close', value: 'true' }])
+        window.close()
+    }
+
     useEffect(() => {
-        if (!refreshToken) return
+        if (!refreshToken || !code || !token) return
 
         refreshTokenApi({ token: refreshToken }).then((res) => {
             if (res.success) {
                 fetch(`${baseUrl}/v1/orders/${code}`, {
                     method: 'GET',
                     headers: {
-                        Authorization: `Bearer ${token}`,
+                        authorization: `Bearer ${token}`,
                     },
                 })
                     .then((res) => res.json())
                     .then((data: Response<ResultOrder>) => {
                         if (data.success) {
-                            handlePrint()
+                            // handlePrint()
                             setResult(data.result)
                         } else {
                             toast.error(data.snackbar?.message)
@@ -95,13 +103,13 @@ export default function Page() {
                                         },
                                         {
                                             name: t('date-time'),
-                                            value: result?.cart?.scheduleDate
-                                                ? format(
-                                                      result?.cart
-                                                          ?.scheduleDate!,
-                                                      'MMM dd, yyyy - hh:mm aa'
-                                                  )
-                                                : '',
+                                            value: (
+                                                <ShowDateAndTime
+                                                    date={result?.createdAt}
+                                                    showDate
+                                                    showTime
+                                                />
+                                            ),
                                         },
                                         {
                                             name: t('payment-method'),
@@ -230,7 +238,7 @@ export default function Page() {
                             <button
                                 type="button"
                                 className="rounded-lg bg-primary-100 px-4 py-2 text-sm font-semibold text-primary-600"
-                                onClick={() => window.close()}
+                                onClick={handleCancel}
                             >
                                 {t('cancel')}
                             </button>

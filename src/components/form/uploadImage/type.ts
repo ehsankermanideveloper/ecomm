@@ -8,5 +8,6 @@ export type FileType = {
 export type UploadImage = {
     filesID: (ids: FileType[]) => void
     label: string
+    maxImages?: number
     className?: string
 } & InputHTMLAttributes<HTMLInputElement>

@@ -67,6 +67,7 @@ export default function CategoryMobile() {
                 <Accordion type="single" collapsible>
                     {category?.children?.map((subCategory) => (
                         <AccordionItem
+                            key={subCategory?.id}
                             value={subCategory?.id as string}
                             className="border-none"
                         >

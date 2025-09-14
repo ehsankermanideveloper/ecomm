@@ -1,6 +1,9 @@
 'use client'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import Price from '@/components/prices/price'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 import { ShieldTick } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
@@ -12,24 +15,17 @@ import AboutProduct from '../../aboutProduct'
 import FeatureColors from '../../features/colors'
 import FeatureSelect from '../../features/select'
 import RelatedProduct from '../../relatedProduct'
-import { ProductResult } from '../../type'
+import Sellers from '../../sellers'
 import ProductReviews from '../productReviews'
-import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
 
-export default function ProductPageMobile({
-    product,
-}: {
-    product?: GetProductBySlugResult
-}) {
+export default function ProductPageMobile() {
     const translateProduct = useTranslations()
-    const { suggestedInstance } = useProductData()
-
-    const instance = suggestedInstance
+    const { suggestedInstance, product, attributes } = useProductData()
 
     const breadcrumbData = [
         {
-            title: product?.product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.product?.category?.slug}`,
+            title: product?.category?.name ?? 'Category Name',
+            url: `/search/${product?.category?.slug}`,
         },
     ]
 
@@ -57,28 +53,37 @@ export default function ProductPageMobile({
                 </div> */}
 
                 <h1 className="mt-3 text-xl font-bold text-black">
-                    {product?.product?.name}
+                    {product?.name ?? ''}
                 </h1>
-                <span className="mt-10 text-sm">{instance?.title}</span>
+                <span className="mt-10 text-sm">
+                    {suggestedInstance?.title ?? ''}
+                </span>
 
                 <p className="font-normal">{translateProduct('purchased')}</p>
 
-                <hr className="mt-5 border-t-2" />
+                {!product?.isSimpleProduct && (
+                    <div>
+                        {attributes?.map((item, index) => {
+                            return (
+                                <Fragment key={index}>
+                                    {item?.field.type === 'select' && (
+                                        <FeatureSelect
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
 
-                {/* features */}
-                {product?.attributes?.map((item, index) => {
-                    return (
-                        <Fragment key={index}>
-                            {item?.field.type === 'select' && (
-                                <FeatureSelect {...item} />
-                            )}
-
-                            {item?.field.type === 'color' && (
-                                <FeatureColors {...item} />
-                            )}
-                        </Fragment>
-                    )
-                })}
+                                    {item?.field.type === 'color' && (
+                                        <FeatureColors
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+                                </Fragment>
+                            )
+                        })}
+                    </div>
+                )}
             </ContainerPrimary>
 
             {/* <hr className="border-t-8" />
@@ -104,11 +109,11 @@ export default function ProductPageMobile({
                 </div>
             </ContainerPrimary>
 
-            {/* <hr className="border-t-8" />
+            <hr className="border-t-8" />
             <ContainerPrimary className="pb-10">
                 <Sellers />
             </ContainerPrimary>
-            <hr className="border-t-8" /> */}
+            <hr className="border-t-8" />
 
             {/* banner */}
             {/* <ContainerPrimary className="py-4">
@@ -151,26 +156,26 @@ export default function ProductPageMobile({
                 />
             </ContainerPrimary> */}
 
-            <RelatedProduct categorySlug={product?.product?.category?.slug} />
+            <RelatedProduct categorySlug={product?.category?.slug} />
 
             <hr className="border-t-8" />
             <ProductReviews
-                productInstanceSlug={product?.suggestedProductInstances?.[0]?.slug ?? ''}
+                productInstanceSlug={suggestedInstance?.slug ?? ''}
             />
 
             <div className="mt-auto py-16">
                 <div
-                    className="fixed bottom-0 end-0 start-0 z-30 flex items-center justify-between bg-white p-3"
+                    className="fixed bottom-0 end-0 start-0 z-30 flex flex-col items-start justify-between gap-1 bg-white p-4"
                     style={{ boxShadow: '0px -4px 4px 0px #D0D0D036' }}
                 >
                     <Price
-                        formattedPrice={instance?.formattedPrice}
-                        className="max-w-32 flex-wrap"
+                        formattedPrice={suggestedInstance?.formattedPrice}
+                        className="w-full flex-wrap"
                     />
 
                     <ButtonAddToCart
                         className="h-10 w-48"
-                        productInstanceId={instance?.id}
+                        // productInstanceId={suggestedInstance?.id}
                     />
                 </div>
             </div>

@@ -25,7 +25,7 @@ const DeliveryShipping: FC<DeliveryShippingProps> = ({ className }) => {
             if (cart?.address) {
                 setLoading(true)
                 partialAddInfo?.({ shipmentMethodId }).then((res) => {
-                    if (res.success) setLoading(false)
+                    if (res?.success) setLoading(false)
                 })
             }
         },

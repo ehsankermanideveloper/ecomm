@@ -1,4 +1,5 @@
 'use client'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -17,7 +18,7 @@ export default function BankPaymentModal({
 }: Props) {
     const t = useTranslations()
     return (
-        <div className="">
+        <div className="z-20">
             <div className="flex justify-center">
                 <div className="flex aspect-square w-24 items-center justify-center rounded-full bg-success-100">
                     <TickCircle
@@ -49,7 +50,8 @@ export default function BankPaymentModal({
                     <span className="text-grayscale-700">
                         {t('date-uploaded')}:
                     </span>
-                    <span>{format(new Date(), 'dd/MMM/yyyy - hh:mm aa')}</span>
+
+                    <ShowDateAndTime date={new Date()} showDate showTime />
                 </li>
 
                 <li className="flex justify-between border-b border-gray-100 py-5 text-sm text-base-black">

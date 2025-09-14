@@ -11,7 +11,6 @@ import {
     useState,
 } from 'react'
 import { Provider } from 'react-redux'
-import { ToastContainer } from 'react-toastify'
 import { PersistGate } from 'redux-persist/integration/react'
 
 import { Locale } from '@/i18n/routing'
@@ -24,6 +23,7 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
+import ReactToastifyProvider from './ReactToastifyProvider'
 
 type HeaderType = {
     title: string
@@ -71,7 +71,7 @@ export default function AppProviders({ children }: Props) {
                         <GetInitialData />
 
                         {children}
-                        <ToastContainer position="top-center" />
+                        <ReactToastifyProvider />
                         <ReactQueryDevtools initialIsOpen={false} />
                     </QueryClientProvider>
                 </dashboardCTX.Provider>

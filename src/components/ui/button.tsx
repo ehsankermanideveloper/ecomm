@@ -59,6 +59,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         const t = useTranslations()
         return (
             <Comp
+                type={props?.type ?? 'button'}
                 disabled={loading || props.disabled}
                 ref={ref}
                 className={cn(buttonVariants({ variant, size, className }))}

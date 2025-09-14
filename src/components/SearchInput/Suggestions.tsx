@@ -3,6 +3,7 @@ import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import RecentSearch from './RecentSearch'
+import useFilterQuery from '@/hooks/useFilterQuery'
 
 export type SuggestionsProps = {
     setSelectRecentSearch: (value: string) => void
@@ -27,6 +28,7 @@ const Suggestions: FC<SuggestionsProps> = ({
     // useEffect(() => {
     //     if (data?.result) setOpenSuggestions(true)
     // }, [data])
+    const { sort } = useFilterQuery()
 
     return searchKey ||
         data?.result?.categories?.length ||
@@ -35,10 +37,14 @@ const Suggestions: FC<SuggestionsProps> = ({
         <div className="absolute left-0 top-12 z-[99] flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
             {searchKey && (
                 <p
-                    onClick={() => handelRedirectToUrl(`search/${searchKey}`)}
+                    onClick={() =>
+                        handelRedirectToUrl(
+                            `search?q=${searchKey}${!!sort ? '&sort=' + sort : ''}`
+                        )
+                    }
                     className="cursor-pointer py-2"
                 >
-                    جستجوی: «{searchKey}»
+                    {`${t('search-for')} «${searchKey}»`}
                 </p>
             )}
             {(data?.result?.categories?.length ?? 0) > 0 && (

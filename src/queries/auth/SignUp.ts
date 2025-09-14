@@ -13,6 +13,7 @@ export type SignUpResponse = {
     refreshToken: string
     accessToken: string
     available: boolean
+    ttl?:number
 }
 
 export const signupAPI = async (

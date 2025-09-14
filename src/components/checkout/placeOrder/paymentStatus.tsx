@@ -143,7 +143,10 @@ export default function PaymentStatus({
                         <br />
                         {t(
                             'your-payment-has-been-successfully-processed-using-credit-card',
-                            { cart: '4242' }
+                            {
+                                cart: result?.paymentDetails?.online?.card
+                                    ?.last4,
+                            }
                         )}
                     </p>
 

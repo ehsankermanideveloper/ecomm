@@ -64,3 +64,4 @@ const getFavorite = async (): Promise<Response<FavoritesResultType[]>> => {
 }
 
 export default getFavorite
+

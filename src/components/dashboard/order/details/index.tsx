@@ -41,6 +41,7 @@ import CardOrderShipping from '../shipping'
 import ShowFieldValue from './ShowFieldValue'
 import useOrderList from '@/queries/order/useOrderCount'
 import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -64,6 +65,8 @@ export default function OrderDetails() {
 
     const { orderCounts, orders } = useOrderList()
 
+    const { result, refetch } = useOrderDetails(code as string)
+
     const cancelMutation = useMutation({
         mutationKey: ['cancel order'],
         mutationFn: cancelOrder,
@@ -71,18 +74,18 @@ export default function OrderDetails() {
             if (res?.success) {
                 await orders.refetch()
                 await orderCounts.refetch()
+                await refetch()
                 router.push(`/${locale}/dashboard/order`)
             }
         },
     })
-
-    const { result } = useOrderDetails(code as string)
 
     const paymentMethod = result?.paymentMethod
 
     const { data: remainingData } = useBankTransferRemaining(
         paymentMethod?.handlerName === 'BANK_TRANSFER' ? (code as string) : ''
     )
+
     const { data: bankTransferData, refetch: bankTransferRefetch } =
         useBankTransfer(
             paymentMethod?.handlerName === 'BANK_TRANSFER'
@@ -108,7 +111,15 @@ export default function OrderDetails() {
         if (!repurchase) setRepurchase(true)
     }
     const handleCancel = () => {
-        cancelMutation.mutate(code as string)
+        cancelMutation.mutateAsync(code as string, {
+            onSuccess: (res) => {
+                if (res.success) {
+                    orders.refetch()
+                    orderCounts.refetch()
+                    refetch()
+                }
+            },
+        })
     }
 
     const valueContext = {
@@ -185,6 +196,7 @@ export default function OrderDetails() {
                 refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                 refId={result?.id}
                 refType={TicketTypeEnum.ORDER}
+                className="h-[85vh]"
             />
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
@@ -199,22 +211,22 @@ export default function OrderDetails() {
                 </span>
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
-                    status?.type === 1 && (
+                    (status?.type === 1 || status?.type === 2) && (
                         <Modal2
                             onClose={bankTransferHandleOnClose}
                             trigger={
                                 <button
                                     disabled={
                                         remainingData?.result?.remaining
-                                            ?.pending?.fixed?.value === 0
+                                            ?.paymentDue?.fixed?.value === 0
                                     }
                                     className={cn(
                                         'absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
                                         {
                                             'cursor-not-allowed opacity-50':
                                                 remainingData?.result?.remaining
-                                                    ?.pending?.fixed?.value ===
-                                                0,
+                                                    ?.paymentDue?.fixed
+                                                    ?.value === 0,
                                         }
                                     )}
                                 >
@@ -232,7 +244,7 @@ export default function OrderDetails() {
                                     handleClose={props.handleClose}
                                     orderDate={createdAt}
                                     orderCode={code as string}
-                                    className="-mt-6 h-full w-full px-4"
+                                    className="z-20 -mt-6 h-full w-full px-4"
                                 />
                             )}
                             className="h-auto w-full px-0 lg:max-h-[90%] lg:max-w-md"
@@ -297,10 +309,9 @@ export default function OrderDetails() {
             <div className="flex flex-col items-start gap-2 py-2 text-lg font-medium text-[#888888] lg:flex-row lg:items-center lg:gap-6 lg:py-6">
                 <ShowFieldValue
                     className="w-full justify-between lg:w-auto"
-                    fieldTitle={`${t('date-add')}:`}
+                    fieldTitle={`${t('order-date')}:`}
                     fieldValue={
-                        result?.createdAt &&
-                        format(new Date(result?.createdAt), 'dd / MMM / yyyy')
+                        <ShowDateAndTime date={result?.createdAt} showDate />
                     }
                 />
                 <ShowFieldValue
@@ -321,14 +332,14 @@ export default function OrderDetails() {
                 />
 
                 {paymentMethod?.handlerName === 'BANK_TRANSFER' &&
-                    status?.type === 1 && (
+                    (status?.type === 1 || status?.type === 2) && (
                         <div className="ms-auto flex flex-row justify-start gap-1 text-sm text-error-500">
                             {t('order-balance')}:{' '}
                             <span className="font-bold">
                                 <ShowPrice
                                     price={{
                                         fixed: remainingData?.result?.remaining
-                                            ?.pending?.fixed,
+                                            ?.paymentDue?.fixed,
                                     }}
                                 />
                             </span>
@@ -359,7 +370,7 @@ export default function OrderDetails() {
                         <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
-                            fieldValue={address?.postalAddress}
+                            fieldValue={address?.additionalForAddress}
                         />
                     </div>
 

@@ -14,7 +14,7 @@ export default function PaymentNotice({ className }: PaymentNotice) {
             )}
         >
             {cart?.setting?.paymentMethodMessages?.map((message) => (
-                <p>{message}</p>
+                <p key={message}>{message}</p>
             ))}
         </div>
     )

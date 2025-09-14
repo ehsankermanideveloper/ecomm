@@ -6,9 +6,11 @@ import Image from 'next/image'
 import Logo from '../../../public/logo.svg'
 import ContainerPrimary from '../containers/primary'
 import { useTranslations } from 'next-intl'
+import useLocale from '@/hooks/useLocale'
 interface DownloadSectionProps {}
 
 const DownloadSection: FC<DownloadSectionProps> = ({}) => {
+    const { locale } = useLocale()
     const t = useTranslations()
     return (
         <div className="bg-[#EEEEEE]">

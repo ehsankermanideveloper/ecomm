@@ -7,8 +7,13 @@ import CustomModal from '../modals/CustomModal'
 interface ShowModalWithReduxProps {}
 
 const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
-    const { component, isVisible } = useSelector(selectModalState)
+    const { component, isVisible, onCloseRedirectUrl } =
+        useSelector(selectModalState)
     const dispatch = useDispatch()
+
+    const handleClose = () => {
+        dispatch(hideModal())
+    }
 
     if (component && isVisible)
         return (
@@ -16,9 +21,10 @@ const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
                 className="z-[61] h-full w-full p-0 lg:h-fit lg:w-fit"
                 modalName=""
                 trigger={''}
+                onCloseUrl={onCloseRedirectUrl}
                 open={isVisible}
                 component={component}
-                onClose={() => dispatch(hideModal())}
+                onClose={handleClose}
             />
         )
     return null

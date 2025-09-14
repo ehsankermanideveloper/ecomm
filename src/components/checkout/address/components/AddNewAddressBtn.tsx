@@ -47,7 +47,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     const ButtonDesktop = () => (
         <Button
             className={cn(
-                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 p-3 text-[#2B59C3]',
+                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-[#2B59C3]',
                 className
             )}
             onClick={() => setIsOpen(true)}
@@ -80,19 +80,17 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             modalName=""
             onClose={() => setIsOpen(false)}
             component={
-                <div className="h-full overflow-y-auto">
-                    <HeaderComponent 
-                    
-                    />
+                <div className="z-20 h-full overflow-y-auto">
+                    <HeaderComponent />
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal
                         onClose={() => setIsOpen(false)}
-                        className="px-4 "
+                        className="px-4"
                         addToCart={addToCart}
                     />
                 </div>
             }
-            className="h-full max-h-[92vh] max-w-[40rem] px-0 z-[51]"
+            className="z-[51] h-full max-h-[92vh] max-w-[40rem] px-0"
         />
     )
 }

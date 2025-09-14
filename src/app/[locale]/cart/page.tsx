@@ -1,7 +1,5 @@
-import dynamic from 'next/dynamic'
+import Cart from '@/components/checkout/cart/Cart'
 
 export default function CartPage() {
-    const Cart = dynamic(() => import('@/components/checkout/cart/Cart'))
-
     return <Cart />
 }

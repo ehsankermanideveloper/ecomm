@@ -30,9 +30,14 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
-                hostname: 'stage-4sough-api.liara.run',
+                hostname: 'stage-4sough-core.liara.run',
                 port: '',
                 pathname: '/**',
+            },
+            {
+                hostname:"https://stage-4sough-core.liara.run",
+                protocol:"https",
+                pathname:"/**"
             },
             {
                 protocol: 'https',
@@ -79,6 +84,12 @@ const nextConfig = {
                 protocol: 'http',
                 hostname: 'yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io',
                 port: '',
+                pathname: '/**',
+            },
+            {
+                hostname: '192.168.2.103',
+                port: '8080',
+                protocol: 'http',
                 pathname: '/**',
             },
         ],

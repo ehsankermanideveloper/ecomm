@@ -27,7 +27,7 @@ export default function CategoryWeb() {
     return (
         isDesktop && (
             <ContainerPrimary className="flex flex-col gap-4 px-6 pb-24 text-center">
-                <Header mobile />
+                {/* <Header mobile /> */}
 
                 <CarouselCategories />
                 <NewTrending />

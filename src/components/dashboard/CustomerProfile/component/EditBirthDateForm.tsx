@@ -34,10 +34,8 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     }, [userData?.birthDate])
 
     const today = new Date()
-    const minYears = new Date()
-    const maxYears = new Date()
-    minYears.setFullYear(today.getFullYear() - 100)
-    maxYears.setFullYear(today.getFullYear() - 6)
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 7
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
         updateUserData({
@@ -50,7 +48,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex h-fit flex-col gap-6 md:max-w-md"
+            className="z-20 flex h-fit flex-col gap-6 md:max-w-md"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
@@ -65,9 +63,8 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 <CustomCalendar
                     date={date}
                     setDate={setDate}
-                    minAge={80}
-                    maxAge={73}
-                    // calendarTodayClassName="calendarToday"
+                    minAge={minAge}
+                    maxAge={maxAge}
                     calendarSelectedDayClassName="!bg-green-500 text-white"
                 />
             </div>

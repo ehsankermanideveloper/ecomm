@@ -14,7 +14,6 @@ interface indexProps {
 
 const RowFilterSection: FC<indexProps> = ({
     className,
-    children,
     sortOptions,
     currentSort,
     onSelectSort,

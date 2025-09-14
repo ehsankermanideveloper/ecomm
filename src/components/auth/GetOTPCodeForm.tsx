@@ -15,7 +15,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import useTimeLeft from './hooks/useTimeLeft'
+import { useCountdown } from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import useLoading from '@/hooks/useLoading'
@@ -56,7 +56,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
 
-    const { time, timeLeft } = useTimeLeft({ codeTime })
+    const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
 
     const {
         handleSubmit,
@@ -84,6 +84,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     hideModal()
                     setLoading(false)
                 })
+                hideModal()
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.PHONE &&
@@ -240,7 +241,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             </div>
 
             <CountdownTimer
-                timeLeft={timeLeft}
+                timeLeft={secondsLeft}
                 seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
@@ -251,11 +252,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <strong
                         className={cn(
                             'font-medium text-[#6D6D6D]',
-                            timeLeft === 0 && 'cursor-pointer text-primary-600'
+                            secondsLeft === 0 &&
+                                'cursor-pointer text-primary-600'
                         )}
-                        onClick={() =>
-                            setParamsFn({ formType: FormType.captchaCode })
-                        }
+                        onClick={() => {
+                            if (secondsLeft === 0)
+                                setParamsFn({ formType: FormType.captchaCode })
+                        }}
                     >
                         {` ${t('resend')} `}
                     </strong>
