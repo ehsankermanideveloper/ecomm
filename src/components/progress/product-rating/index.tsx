@@ -16,8 +16,6 @@ export default function ProgressbarProductRating({
     const t = useTranslations()
     const data = useReviewRating(productInstanceSlug)
 
-    if (data?.result?.ratings) console.log(data?.result?.ratings)
-
     return (
         <div className={cn('flex flex-col items-start gap-2', className)}>
             {data?.success &&
@@ -28,6 +26,7 @@ export default function ProgressbarProductRating({
                             key={`percent-${index}`}
                             title={`${rate} ${t('star')}`}
                             percent={percent}
+                            classNameBar="w-40"
                         />
                     ))}
         </div>
