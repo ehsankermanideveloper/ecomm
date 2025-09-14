@@ -111,10 +111,9 @@ export default function CardOrderShipping({ status, cart }: Props) {
                 {/* <Progress value={33} /> */}
 
                 <ProgressBar
-                    width="100%"
-                    height={8}
                     color={color}
                     percent={percent}
+                    classNameBar="h-2"
                 />
             </div>
         </div>
