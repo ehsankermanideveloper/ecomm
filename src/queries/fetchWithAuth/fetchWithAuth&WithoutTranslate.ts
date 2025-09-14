@@ -18,12 +18,12 @@ export default async function fetchWithAuthWithoutTranslate(
     const headers = new Headers(options.headers || {})
 
     if (accessToken) {
-        headers.set('Authorization', `Bearer ${accessToken}`)
+        headers.set('authorization', `Bearer ${accessToken}`)
     }
 
      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (timezone) {
-        headers.set('X-Timezone', timezone)
+        headers.set('x-timezone', timezone)
     }
 
     const optionsWithAuth = {
@@ -39,7 +39,7 @@ export default async function fetchWithAuthWithoutTranslate(
         if (refreshToken.fulfilled.match(resultAction)) {
             const newAccessToken = resultAction.payload
 
-            headers.set('Authorization', `Bearer ${newAccessToken}`)
+            headers.set('authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
             response = await fetch(apiUrl + url, optionsWithAuth)
         } else {

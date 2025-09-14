@@ -12,7 +12,7 @@ interface ShowFieldProps {
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     label: string | ReactNode
     status?: VerifyStatus
-    value?: string
+    value?: string|ReactNode
     className?: string
     modalName?: ReactNode
 }

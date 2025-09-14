@@ -84,6 +84,7 @@ export default function CustomModal({
                     {trigger}
                 </DialogTrigger>
                 <DialogContent
+                 aria-describedby="show modal"
                     dir={dir}
                     className={cn(
                         'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',

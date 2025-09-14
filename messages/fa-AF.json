@@ -598,5 +598,6 @@
     "highlights": "نکات برجسته",
     "not-highlights": "هیچ نکاتی برجسته‌ای وجود ندارد.",
     "add-delivery-instructions": "برای تحویل کالا نکته‌ای دارید؟ اضافه کنید",
-    "confirmed-amount": "مقدار تایید شده"
+    "confirmed-amount": "مقدار تایید شده",
+    "order-date":"تاریخ سفارش"
 }

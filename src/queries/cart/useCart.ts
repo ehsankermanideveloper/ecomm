@@ -143,7 +143,7 @@ export const mergeCartAPI = async ({
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
+            authorization: `Bearer ${accessToken}`,
         },
     })
     return response.json()
@@ -396,9 +396,7 @@ export const placeOrderAPI = async (): Promise<
     return await fetchWithAuth(`/v2/carts/place-order/${cartId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-    })
-        .then((r) => r.json())
-        .then(async (data) => {
+    }).then(async (data) => {
             if (
                 data.status == 200 ||
                 data.status == 400 ||
@@ -407,7 +405,7 @@ export const placeOrderAPI = async (): Promise<
             ) {
                 await newCartId()
             }
-            return data
+            return data.json()
         })
 }
 

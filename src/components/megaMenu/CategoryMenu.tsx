@@ -114,6 +114,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                         {t('category')}
                     </DialogTrigger>
                     <DialogContent
+                        aria-describedby={t('category')}
                         dir={dir}
                         className="top-[7rem] w-screen max-w-full translate-y-0 rounded-none border-none bg-transparent shadow-none"
                     >

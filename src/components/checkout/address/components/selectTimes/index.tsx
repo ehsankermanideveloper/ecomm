@@ -1,5 +1,6 @@
 'use client'
 
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import {
@@ -9,13 +10,11 @@ import {
 } from '@/queries/cart/useCart'
 import { CartData } from '@/redux/cart/cartSlice'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { format } from 'date-fns'
 import { TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { FC, useState } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { useParams } from 'next/navigation'
-import LocaleDateFormatter from '@/components/showDate&Time/ShowDateByLocale'
 
 interface SelectTimesProps {
     className?: string
@@ -136,19 +135,17 @@ const SelectTimes: FC<SelectTimesProps> = ({ className, cart }) => {
                                       >
                                           {dayOfWeek}
                                       </p>
-                                      <p
+
+                                      <ShowDateAndTime
                                           className={cn(
                                               'font-bold',
                                               isCurrentDate
                                                   ? 'text-primary-600'
                                                   : 'text-grayscale-950'
                                           )}
-                                      >
-                                          <LocaleDateFormatter
-                                              isoDate={date}
-                                              locale={locale as string}
-                                          />
-                                      </p>
+                                          date={date}
+                                          showDate
+                                      />
                                       <p
                                           className={cn(
                                               'text-xs',

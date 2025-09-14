@@ -2,6 +2,7 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import useDir from '@/hooks/useDir'
 import useQueryParams from '@/hooks/useQueryParams'
@@ -51,7 +52,7 @@ export default function Page() {
                 fetch(`${baseUrl}/v1/orders/${code}`, {
                     method: 'GET',
                     headers: {
-                        Authorization: `Bearer ${token}`,
+                        authorization: `Bearer ${token}`,
                     },
                 })
                     .then((res) => res.json())
@@ -102,12 +103,13 @@ export default function Page() {
                                         },
                                         {
                                             name: t('date-time'),
-                                            value: result?.createdAt
-                                                ? format(
-                                                      result?.createdAt,
-                                                      'MMM dd, yyyy - hh:mm aa'
-                                                  )
-                                                : '',
+                                            value: (
+                                                <ShowDateAndTime
+                                                    date={result?.createdAt}
+                                                    showDate
+                                                    showTime
+                                                />
+                                            ),
                                         },
                                         {
                                             name: t('payment-method'),

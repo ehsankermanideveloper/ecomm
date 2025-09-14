@@ -598,5 +598,6 @@
     "highlights": "ځانګړي ټکي",
     "not-highlights": "هیڅ مهم ټکي شتون نلري.",
     "add-delivery-instructions": "د توکو د سپارلو لپاره کومه نکته لرئ؟ اضافه یې کړئ",
-    "confirmed-amount": "تایید شوی مقدار"
+    "confirmed-amount": "تایید شوی مقدار",
+    "order-date":"د فرمایش نېټه"
 }

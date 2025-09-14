@@ -1,5 +1,6 @@
 import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
 import Image from '@/components/image'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { format } from 'date-fns'
@@ -33,12 +34,13 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     },
                                     {
                                         name: t('date-time'),
-                                        value: result?.createdAt
-                                            ? format(
-                                                  result?.createdAt!,
-                                                  'MMM dd, yyyy - hh:mm aa'
-                                              )
-                                            : '',
+                                        value: (
+                                            <ShowDateAndTime
+                                                date={result?.createdAt}
+                                                showDate
+                                                showTime
+                                            />
+                                        ),
                                     },
                                     {
                                         name: t('payment-method'),
