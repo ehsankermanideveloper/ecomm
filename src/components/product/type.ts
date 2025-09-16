@@ -30,6 +30,16 @@ export type InstancesProps = {
     }[]
     isInFavoriteWishlist: boolean
 }
+export type Galleries = {
+    id: string
+    priority: number
+    file: {
+        id?: string
+        mimeType: 'image/jpeg'
+        link: string
+        type: 'IMAGE' | 'VIDEO'
+    }
+}
 
 export type Product = {
     id: string
@@ -39,7 +49,7 @@ export type Product = {
     name: string
     nameSearch: string
     keywords: string
-    sku:string|number|null
+    sku: string | number | null
     modelName: string
     isSimpleProduct: boolean
     description: {
@@ -50,16 +60,7 @@ export type Product = {
     categoryId: string
     brandId: string
     authorId: string
-    galleries: {
-        id: string
-        priority: number
-        file: {
-            id?: string
-            mimeType: 'image/jpeg'
-            link: string
-            type: 'IMAGE' | 'VIDEO'
-        }
-    }[]
+    galleries: Galleries[]
     highlights: string[]
     category: {
         slug: string

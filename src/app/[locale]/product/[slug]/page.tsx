@@ -89,7 +89,7 @@ export async function generateMetadata({
     // Construct title using your available fields
     const brandName = p.brand?.name || p.brand?.title || ''
     const model = p.modelName ? ` مدل ${p.modelName}` : ''
-    const baseTitle = `کوله پشتی ${p.name}${model}${brandName ? ` برند ${brandName}` : ''}`
+    const baseTitle = ` ${p.name}${model}${brandName ? ` برند ${brandName}` : ''}`
     const title = `${baseTitle} | خرید آنلاین 4Sough`
 
     // Description: prefer product description, otherwise highlights or safe fallback
@@ -210,6 +210,7 @@ export default async function ProductPageComponent({
     return (
         <>
             <ProductPage product={res.result} />
+            
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

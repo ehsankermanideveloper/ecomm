@@ -21,8 +21,8 @@ export default function ProductPage({
     useEffect(() => {
         clearSelectedOptions()
     }, [slug])
-
-    if (isLoading) return <ProductPageSkeleton />
-    if (isDesktop) return <ProductPageDesktop />
+    console.log(product)
+    if (isLoading && !isDesktop) return <ProductPageSkeleton />
+    if (isDesktop) return <ProductPageDesktop productSSR={product} />
     return <ProductPageMobile />
 }

@@ -176,19 +176,21 @@ const authSlice = createSlice({
                 state.error = action.error.message || 'Failed to logout'
             })
             .addCase(refreshToken.pending, (state) => {
-                state.status = 'loading'
+                state.status = 'succeeded'
                 state.error = null
             })
             .addCase(
                 refreshToken.fulfilled,
                 (state, action: PayloadAction<string>) => {
-                    state.status = 'succeeded'
                     state.accessToken = action.payload
                     state.error = null
                 }
             )
             .addCase(refreshToken.rejected, (state, action) => {
                 state.status = 'failed'
+                state.user = null
+                state.accessToken = null
+                state.refreshToken = null
                 state.error = action.error.message || 'Failed to refresh token'
             })
             .addCase(
