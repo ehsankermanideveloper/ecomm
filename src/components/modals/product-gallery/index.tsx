@@ -1,20 +1,21 @@
 'use client'
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
-import Image from '@/components/image'
-import { Product, SuggestedInstanceProps } from '@/components/product/type'
+import { Product } from '@/components/product/type'
 import { useTranslations } from 'next-intl'
+import ImageNext from 'next/image'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-
 type ModalProductGalleryProps = {
     defaultIndex?: number
-     gallery?: {
-            id: string
-            file: {
-                id: string
-                link: string
-            }
-        }[]|Product['galleries']
+    gallery?:
+        | {
+              id: string
+              file: {
+                  id: string
+                  link: string
+              }
+          }[]
+        | Product['galleries']
 }
 export default function ModalProductGallery({
     defaultIndex = 0,
@@ -55,20 +56,19 @@ export default function ModalProductGallery({
                         clickable: true,
                     }}
                 >
-                    {gallery?.map(({  file }) => (
+                    {gallery?.map(({ file }) => (
                         <SwiperSlide
                             className=""
                             key={`modal-product-slide-${file.link}`}
                         >
-                            <Image
+                            <ImageNext
                                 src={file?.link}
                                 priority={false}
                                 alt=""
-                                h_={500}
-                                w_={500}
-                                width={605}
-                                height={605}
-                                className="h-full w-full"
+                                width={1000}
+                                height={1000}
+                                quality={100}
+                                className="mx-auto my-auto h-full max-h-[500px] w-full max-w-[500px]"
                             />
                         </SwiperSlide>
                     ))}
@@ -86,8 +86,7 @@ export default function ModalProductGallery({
                     id="productGallery"
                     className="mb-6 flex"
                     style={{
-                        width:
-                            gallery?.length > 0 ? gallery?.length * 112 : 0,
+                        width: gallery?.length > 0 ? gallery?.length * 112 : 0,
                     }}
                 />
             </div>
