@@ -58,6 +58,23 @@ export async function generateMetadata({
         }
     }
 
+    // Extract highlights from product data
+    const highlights = product.result.product.highlights || []
+    const highlightsString = highlights.join(' • ')
+
+    // Extract keywords from product data
+    const keywords = [
+        product.result.product.name,
+        ...highlights,
+        ...(product.result.product.keywords || []),
+        product.result.product.category?.name,
+        product.result.product.brand?.name,
+        '4sough',
+        'online store',
+        'shop',
+        'ecommerce'
+    ].filter(Boolean)
+
     return {
         title: `${product.result.product.name} | 4sough`,
         description:
@@ -76,6 +93,12 @@ export async function generateMetadata({
                   ]
                 : [],
         },
+        // Add product highlights as keywords
+        keywords: keywords,
+        // Add additional metadata for product highlights
+        other: {
+            'product:highlights': highlightsString,
+        }
     }
 }
 
