@@ -4,21 +4,43 @@ import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import NotFoundPage from '../../not-found'
 import ProductPage from '@/components/product/pages/ProductPage'
+import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
+const SITE_ORIGIN =
+    process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://www.4sough.com'
 
+// ---------- helpers
+function stripHtml(input?: string | { html?: string } | null): string {
+    if (!input) return ''
+    const html = typeof input === 'string' ? input : input?.html ?? ''
+    return html
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+}
+
+function truncate(input: string, max = 160): string {
+    if (input.length <= max) return input
+    return input.slice(0, max - 1).trimEnd() + '…'
+}
+
+function toAFN(value?: number | string | null): string | undefined {
+    if (value === 0 || value) return String(value)
+}
+
+// ---------- data
 export async function generateStaticParams() {
     const res = await fetch(`${apiBase}/v1/market/cache`, {
         headers: { 'accept-language': 'fa-AF' },
+        // keep this ISR-friendly
+        next: { revalidate: 60 * 60, tags: ['product'] },
     }).then((r) => r.json())
-    const locales = routing?.locales
 
-    return res?.result?.flatMap((product: { slug: string }) => {
-        return locales.map((locale) => ({
-            slug: product.slug,
-            locale,
-        }))
-    })
+    const locales = routing?.locales ?? []
+    return (res?.result ?? []).flatMap((product: { slug: string }) =>
+        locales.map((locale: string) => ({ slug: product.slug, locale }))
+    )
 }
 
 async function getProductData({
@@ -30,91 +52,170 @@ async function getProductData({
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
 
-    // headers.set('Accept-Language', locale)
+    headers.set('Accept-Language', locale)
 
     const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
         headers,
         next: { revalidate: 60 * 60, tags: ['product'] },
     })
 
-    return res?.json()
+    return res.json()
 }
 
+// ---------- metadata
 export async function generateMetadata({
     params,
 }: {
-    params: { slug: string; locale: string }
-}) {
+    params: { slug: string; locale: Locale }
+}): Promise<Metadata> {
     const t = await getTranslations()
-    const product = await getProductData({
-        slug: params?.slug,
-        locale: params?.locale as Locale,
-    })
+    const { slug, locale } = params
 
-    if (!product?.result) {
+    const productRes = await getProductData({ slug, locale })
+    const p = productRes?.result?.product
+
+    if (!p) {
+        const title = t('not-found-page-title')
+        const description = stripHtml(t('not-found-page-content'))
         return {
-            title: t('not-found-page-title'),
-            description: t('not-found-page-content'),
+            title,
+            description,
+            alternates: {
+                canonical: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+            },
         }
     }
 
-    // Extract highlights from product data
-    const highlights = product.result.product.highlights || []
-    const highlightsString = highlights.join(' • ')
+    // Construct title using your available fields
+    const brandName = p.brand?.name || p.brand?.title || ''
+    const model = p.modelName ? ` مدل ${p.modelName}` : ''
+    const baseTitle = `کوله پشتی ${p.name}${model}${brandName ? ` برند ${brandName}` : ''}`
+    const title = `${baseTitle} | خرید آنلاین 4Sough`
 
-    // Extract keywords from product data
+    // Description: prefer product description, otherwise highlights or safe fallback
+    const descriptionSource =
+        stripHtml(p.description as any) ||
+        (Array.isArray(p.highlights) ? p.highlights.join(' • ') : '') ||
+        'خرید آنلاین با ارسال قاصد و ضمانت اصالت.'
+    const description = truncate(descriptionSource, 165)
+
+    // Images (OG/Twitter): flatten, don’t nest arrays
+    const images = p.galleries?.length
+        ? p.galleries.slice(0, 4).map((g) => ({
+              url: g.file?.link,
+              alt: `${p.name}${model ? ` ${model}` : ''}${brandName ? ` ${brandName}` : ''}`,
+          }))
+        : []
+
+    // Canonical
+    const canonical = `${SITE_ORIGIN}/${locale}/product/${slug}`
+
+    // Hreflang for all known locales
+    const languages = Object.fromEntries(
+        (routing.locales || []).map((loc) => [
+            loc,
+            `${SITE_ORIGIN}/${loc}/product/${slug}`,
+        ])
+    )
+
+    // Keywords (optional; harmless but low impact)
     const keywords = [
-        product.result.product.name,
-        ...highlights,
-        ...(product.result.product.keywords || []),
-        product.result.product.category?.name,
-        product.result.product.brand?.name,
+        p.name,
+        ...(Array.isArray(p.highlights) ? p.highlights : []),
+        ...(p.keywords || []),
+        p.category?.name,
+        brandName,
         '4sough',
         'online store',
         'shop',
-        'ecommerce'
-    ].filter(Boolean)
+        'ecommerce',
+    ].filter(Boolean) as string[]
 
     return {
-        title: `${product.result.product.name} | 4sough`,
-        description:
-            product.result.product.description ||
-            'Check out this product on My Store.',
-        openGraph: {
-            title: `${product.result.product.name} | 4sough`,
-            description:
-                product.result.product.description ||
-                'Check out this product on My Store.',
-            images: product.result.product.galleries?.[0]?.file?.link
-                ? [
-                      product.result.product.galleries.map(
-                          (image) => image.file?.link
-                      ),
-                  ]
-                : [],
+        metadataBase: new URL(SITE_ORIGIN),
+        title,
+        description,
+        alternates: {
+            canonical,
+            languages,
         },
-        // Add product highlights as keywords
-        keywords: keywords,
-        // Add additional metadata for product highlights
+        openGraph: {
+            type: 'website',
+            siteName: '4Sough',
+            locale: locale.replace('-', '_'), // e.g., fa-AF -> fa_AF
+            url: canonical,
+            title,
+            description,
+            images,
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: images?.[0]?.url ? [images[0].url] : [],
+        },
+        // keep, but ensure it's a string array
+        keywords,
         other: {
-            'product:highlights': highlightsString,
-        }
+            'product:highlights': Array.isArray(p.highlights)
+                ? p.highlights.join(' • ')
+                : '',
+        },
     }
 }
 
+// ---------- page
 export default async function ProductPageComponent({
     params,
 }: {
-    params: { slug: string; locale: string }
+    params: { slug: string; locale: Locale }
 }) {
-    const product = await getProductData({
-        slug: params?.slug,
-        locale: params?.locale as Locale,
-    })
+    const { slug, locale } = params
+    const res = await getProductData({ slug, locale })
 
-    if (!product?.result) {
+    if (!res?.result) {
         return <NotFoundPage />
     }
 
-    return <ProductPage product={product.result} />
+    const p = res?.result?.product
+    const brandName = p?.brand?.name || p?.brand?.title || undefined
+    const model = p?.modelName || undefined
+
+    // Build Product JSON-LD (search-friendly, optional but recommended)
+    const productJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: `${p.name}${model ? ` مدل ${model}` : ''}${
+            brandName ? ` برند ${brandName}` : ''
+        }`,
+        sku: p?.sku || undefined,
+        brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
+        model: model,
+        category: p?.category?.name,
+        description: stripHtml(p?.description as any),
+        image:
+            p?.galleries?.map((g) => g?.file?.link).filter(Boolean) ??
+            undefined,
+        offers: {
+            '@type': 'Offer',
+            priceCurrency: 'AFN',
+            price:
+                toAFN(res.result.suggestedProductInstances?.[0]?.price) ||
+                undefined,
+            availability: 'https://schema.org/InStock',
+            url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+        },
+    }
+
+    return (
+        <>
+            <ProductPage product={res.result} />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(productJsonLd),
+                }}
+            />
+        </>
+    )
 }
