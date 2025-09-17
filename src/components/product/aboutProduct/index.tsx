@@ -1,6 +1,8 @@
 'use client'
 import { CreateTicket } from '@/components/ticketing'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { InfoCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -13,11 +15,20 @@ import {
     AccordionTrigger,
 } from '../../ui/accordion'
 
-export default function AboutProduct() {
+interface AboutProductProps {
+    productSSR?: GetProductBySlugResult
+}
+
+export default function AboutProduct({ productSSR }: AboutProductProps) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const { product, suggestedInstance } = useProductData()
 
+    const fieldsValue =
+        suggestedInstance?.fieldsValue ??
+        productSSR?.suggestedProductInstances?.[0]?.fieldsValue
+    const description = product?.description ?? productSSR?.product?.description
+    const highlights = product?.highlights ?? productSSR?.product?.highlights
     return (
         <div>
             <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
@@ -37,10 +48,9 @@ export default function AboutProduct() {
                         {t('highlights')}
                     </AccordionTrigger>
                     <AccordionContent className="text-grayscale-800">
-                        {product?.highlights &&
-                        product.highlights.length > 0 ? (
+                        {highlights && highlights.length > 0 ? (
                             <ul className="list-disc space-y-3 ps-5">
-                                {product.highlights.map((item) => (
+                                {highlights.map((item) => (
                                     <li key={item}>{item}</li>
                                 ))}
                             </ul>
@@ -57,10 +67,10 @@ export default function AboutProduct() {
                         {t('descriptions')}
                     </AccordionTrigger>
                     <AccordionContent className="text-grayscale-950">
-                        {product?.description?.html ? (
+                        {description?.html ? (
                             <div
                                 dangerouslySetInnerHTML={{
-                                    __html: `${product?.description?.html}`,
+                                    __html: `${description?.html}`,
                                 }}
                             />
                         ) : (
@@ -75,9 +85,9 @@ export default function AboutProduct() {
                     </AccordionTrigger>
 
                     <AccordionContent aria-label="Specification">
-                        {(suggestedInstance?.fieldsValue ?? [])?.length > 0 ? (
+                        {(fieldsValue ?? [])?.length > 0 ? (
                             <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5 md:grid-cols-2">
-                                {suggestedInstance?.fieldsValue?.map(
+                                {fieldsValue?.map(
                                     ({ id, field, type, options }) => (
                                         <li
                                             className="flex flex-row items-start justify-start capitalize"

@@ -8,10 +8,16 @@ import { Suspense } from 'react'
 import RelatedProduct from '../../relatedProduct'
 
 import Breadcrumb from '@/components/breadcrumb'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 import ProductReviews from '../productReviews'
-
-export default function ProductPageDesktop() {
+interface ProductPageDesktopProps {
+    productSSR?: GetProductBySlugResult
+}
+export default function ProductPageDesktop({
+    productSSR,
+}: ProductPageDesktopProps) {
     const { product, suggestedInstance } = useProductData()
     const breadcrumbData = [
         {
@@ -22,17 +28,18 @@ export default function ProductPageDesktop() {
     return (
         <>
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
-               
                 <Breadcrumb data={breadcrumbData} />
                 <div className="flex flex-col items-start gap-5 lg:flex-row">
                     <ContainerProduct>
-                        <SliderProduct />
-                        <AboutProduct />
+                        <SliderProduct
+                            galleries={productSSR?.product?.galleries}
+                        />
+                        <AboutProduct productSSR={productSSR} />
                         <Sellers />
 
                         {/* {false && <FeatureCompareProducts />} */}
                     </ContainerProduct>
-                    <InformationProduct />
+                    <InformationProduct productSSR={productSSR} />
                 </div>
             </ContainerPrimary>
 

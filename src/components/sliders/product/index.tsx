@@ -3,12 +3,18 @@ import Modal2 from '@/components/modals/modal2'
 import useProductData from '@/queries/product/useProductData'
 import { useState } from 'react'
 import Image from '../../image'
+import NextImage from 'next/image'
 import ModalProductGallery from '../../modals/product-gallery'
+import { Galleries } from '@/components/product/type'
 
-export default function SliderProduct() {
+interface SliderProductProps {
+    galleries?: Galleries[]
+}
+export default function SliderProduct({ galleries=[] }: SliderProductProps) {
     const previewCountImage = 4
     const { suggestedInstance, product } = useProductData()
-    const galleries = suggestedInstance?.template?.gallery ?? product?.galleries
+    const galleriesPic =
+        suggestedInstance?.template?.gallery ?? product?.galleries ?? galleries
 
     const [slide, setSlide] = useState(0)
 
@@ -16,7 +22,7 @@ export default function SliderProduct() {
         <>
             <div className="flex items-start gap-5">
                 <div className="relative hidden w-32 flex-col gap-5 lg:flex">
-                    {galleries?.map(
+                    {galleriesPic?.map(
                         ({ file }, index) =>
                             index < previewCountImage && (
                                 <Modal2
@@ -38,13 +44,14 @@ export default function SliderProduct() {
                                                 w_={500}
                                                 width={200}
                                                 height={200}
+                                                quality={100}
                                                 className="h-full w-full"
                                             />
                                         </button>
                                     }
                                     component={
                                         <ModalProductGallery
-                                            gallery={galleries}
+                                            gallery={galleriesPic}
                                             defaultIndex={index}
                                         />
                                     }
@@ -54,17 +61,17 @@ export default function SliderProduct() {
                             )
                     )}
 
-                    {(galleries?.length ?? 0) > previewCountImage && (
+                    {(galleriesPic?.length ?? 0) > previewCountImage && (
                         <Modal2
                             trigger={
                                 <button className="absolute bottom-0 z-10 flex aspect-square w-32 items-center justify-center overflow-hidden rounded-2xl border bg-black/40 text-3xl font-bold text-white">
-                                    +{(galleries?.length ?? 0) - 4}
+                                    +{(galleriesPic?.length ?? 0) - 4}
                                 </button>
                             }
                             component={
                                 <ModalProductGallery
                                     defaultIndex={3}
-                                    gallery={galleries}
+                                    gallery={galleriesPic}
                                 />
                             }
                             modalName=""
@@ -74,19 +81,18 @@ export default function SliderProduct() {
                 </div>
 
                 <div className="relative aspect-square w-[37.8125rem] overflow-hidden rounded-2xl">
-                    <Image
-                        src={galleries ? galleries[slide]?.file.link : ''}
+                    <NextImage
+                        src={galleriesPic ? galleriesPic[slide]?.file.link : ''}
                         priority={false}
                         alt=""
-                        h_={500}
-                        w_={500}
-                        width={605}
-                        height={605}
-                        className="h-full w-full"
+                        width={1000}
+                        height={1000}
+                        quality={100}
+                        className="mx-auto my-auto h-full max-h-[500px] w-full max-w-[500px]"
                     />
 
                     <div className="absolute bottom-5 start-5 z-10 flex gap-1 lg:hidden">
-                        {galleries?.map((item, index) => (
+                        {galleriesPic?.map((item, index) => (
                             <button
                                 key={`product-bullet-${index}`}
                                 type="button"
