@@ -599,5 +599,8 @@
     "highlights": "Highlights",
     "not-highlights": "No highlights available.",
     "add-delivery-instructions": "Add Delivery Instructions",
-    "confirmed-amount": "Confirmed amount"
+    "confirmed-amount": "Confirmed amount",
+    "close-my-account": "Close My Account",
+    "account-status": "Account Status",
+    "account-created": "Account Created"
 }

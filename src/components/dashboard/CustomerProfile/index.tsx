@@ -1,9 +1,9 @@
 'use client'
 
 import LayoutMobile from '@/components/mobileLayout'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
-import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { type FC } from 'react'
@@ -14,7 +14,9 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { VerifyStatus } from '@/_types/user'
+import { Button } from '@/components/ui/button'
+import moment from 'moment-jalaali'
 
 interface CustomerProfileProps {}
 
@@ -123,6 +125,36 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     label="Your Job"
                     value={''}
                 /> */}
+                </div>
+
+                <div className="space-y-10">
+                    <div className="relative flex items-center border-t">
+                        <div className="absolute z-10 bg-white py-0.5 pe-2 font-semibold text-grayscale-900">
+                            {t('account')}
+                        </div>
+                    </div>
+
+                    <div className="flex items-end justify-between">
+                        <div className="space-y-3">
+                            <p className="text-sm font-medium text-grayscale-950">
+                                {t('account-status')}
+                            </p>
+                            <p className="text-sm text-grayscale-700">
+                                {t('account-created')}{' '}
+                                {moment().format(
+                                    locale === 'fa-AF' || locale === 'ps'
+                                        ? 'jMMM jDD, jYYYY'
+                                        : 'MM DD, yyyy'
+                                )}
+                            </p>
+                        </div>
+                        <Button
+                            type="button"
+                            className="bg-error-50 text-xs font-semibold text-error-500"
+                        >
+                            {t('close-my-account')}
+                        </Button>
+                    </div>
                 </div>
             </LayoutMobile>
         )

@@ -599,5 +599,8 @@
     "not-highlights": "هیچ نکاتی برجسته‌ای وجود ندارد.",
     "add-delivery-instructions": "برای تحویل کالا نکته‌ای دارید؟ اضافه کنید",
     "confirmed-amount": "مقدار تایید شده",
-    "order-date":"تاریخ سفارش"
+    "order-date": "تاریخ سفارش",
+    "close-my-account": "بستن حساب کاربری من",
+    "account-status": "وضعیت حساب",
+    "account-created": "حساب ایجاد شد"
 }
