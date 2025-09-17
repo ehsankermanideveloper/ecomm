@@ -11,6 +11,8 @@ import {
 } from 'next-intl/server'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
+import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import { Viewport } from 'next'
 
 type Props = {
     params: { locale: Locale }
@@ -20,6 +22,14 @@ export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
 
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+    colorScheme: 'light',
+}
+
 export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
@@ -27,6 +37,19 @@ export async function generateMetadata({
 
     return {
         title: t('websiteName'),
+        description: '4Sough - Online Commerce',
+        generator: 'Next.js',
+        manifest: '/manifest.json',
+        keywords: ['4Sough'],
+        icons: [
+            { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
+            {
+                rel: 'icon',
+                url: '/favicon.png',
+                sizes: '32x32',
+                type: 'image/x-icon',
+            },
+        ],
     }
 }
 
@@ -47,16 +70,24 @@ export default async function LocaleLayout({
     const messages = await getMessages()
     const AppProviders = dynamic(() => import('@/appProviders'))
     const MainLayout = dynamic(() => import('@/components/layout/mainLayout'))
-
+    const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
-        <NextIntlClientProvider messages={messages}>
-            <AppProviders>
-                <MainLayout>
-                    <SpinnerMainPage />
-                    <ShowModalWithRedux />
-                    {children}
-                </MainLayout>
-            </AppProviders>
-        </NextIntlClientProvider>
+        <html
+            lang={locale}
+            dir={isRTL ? 'rtl' : 'ltr'}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+        >
+            <body className={'flex h-full flex-col'}>
+                <NextIntlClientProvider messages={messages}>
+                    <AppProviders>
+                        <MainLayout>
+                            <SpinnerMainPage />
+                            <ShowModalWithRedux />
+                            {children}
+                        </MainLayout>
+                    </AppProviders>
+                </NextIntlClientProvider>
+            </body>
+        </html>
     )
 }

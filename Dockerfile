@@ -17,7 +17,7 @@ COPY . .
 COPY --from=deps /app/node_modules ./node_modules
 
 # Ensure standalone build
-RUN pnpm build
+RUN pnpm run build && pnpm run postbuild
 
 # STAGE 3: Runner
 FROM node:20-alpine AS runner
