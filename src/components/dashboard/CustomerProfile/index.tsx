@@ -2,11 +2,12 @@
 
 import LayoutMobile from '@/components/mobileLayout'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import { type FC } from 'react'
+import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
 import EditBirthDateForm from './component/EditBirthDateForm'
@@ -14,19 +15,18 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import { VerifyStatus } from '@/_types/user'
-import { Button } from '@/components/ui/button'
-import moment from 'moment-jalaali'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
-    const { locale } = useParams()
     const t = useTranslations()
     const { user } = useUserData()
     const userData = user?.user
 
-    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+    const { date, time } = useLocaleDateFNS(new Date(), {
+        dateFormat: 'd MMMM yyyy',
+        timeFormat: 'HH:mm',
+    })
 
     return (
         userData && (
@@ -140,12 +140,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 {t('account-status')}
                             </p>
                             <p className="text-sm text-grayscale-700">
-                                {t('account-created')}{' '}
-                                {moment().format(
-                                    locale === 'fa-AF' || locale === 'ps'
-                                        ? 'jMMM jDD, jYYYY'
-                                        : 'MM DD, yyyy'
-                                )}
+                                {t('account-created')} {date} {time}
                             </p>
                         </div>
                         <Button
