@@ -6,6 +6,9 @@ export const routing = defineRouting({
     locales,
     defaultLocale,
     localeDetection: false,
+    localePrefix: {
+        mode: 'as-needed',
+    },
     pathnames: {
         '/': '/',
         '/auth': '/auth',
