@@ -216,20 +216,33 @@ const t: Record<Locale, any> = {
     },
 }
 
-export default function ModifyProfile({ locale }: { locale: Locale }) {
+export default function ModifyProfile({
+    locale,
+    id,
+}: {
+    locale: Locale
+    id: string
+}) {
     const tr = t[locale]
     const isRTL = locale === 'fa-AF' || locale === 'ps'
 
     return (
-        <article className={`space-y-8 ${isRTL ? 'text-right' : 'text-left'}`}>
+        <article
+            id={id}
+            className={`space-y-8 text-grayscale-700 text-sm lg:text-base ${isRTL ? 'text-right' : 'text-left'}`}
+        >
             <header className="space-y-2">
-                <h2 className="text-2xl font-bold">{tr.title}</h2>
-                <p className="leading-relaxed text-gray-600">{tr.intro}</p>
+                <h2 className="text-lg lg:text-2xl font-bold text-grayscale-950">
+                    {tr.title}
+                </h2>
+                <p className="leading-relaxed">{tr.intro}</p>
             </header>
 
             {/* Access */}
-            <section className="rounded-xl border p-5">
-                <h3 className="mb-3 text-lg font-semibold">{tr.accessTitle}</h3>
+            <section className="rounded-xl p-5">
+                <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.accessTitle}
+                </h3>
                 <ol className="ms-5 list-decimal space-y-1">
                     {tr.access.map((li: string, i: number) => (
                         <li key={i} className="leading-relaxed">
@@ -237,17 +250,19 @@ export default function ModifyProfile({ locale }: { locale: Locale }) {
                         </li>
                     ))}
                 </ol>
-                <p className="mt-3 text-sm text-gray-600">{tr.accessSub}</p>
+                <p className="mt-3 text-sm">{tr.accessSub}</p>
             </section>
 
             {/* Fields */}
             <section className="space-y-5">
-                <h3 className="text-lg font-semibold">{tr.fieldsTitle}</h3>
+                <h3 className="text-base lg:text-lg font-semibold text-grayscale-700">
+                    {tr.fieldsTitle}
+                </h3>
                 {tr.fields.map((sec: any, idx: number) => (
-                    <div key={idx} className="rounded-xl border p-5">
+                    <div key={idx} className="rounded-xl">
                         <h4 className="mb-2 font-medium">{sec.h}</h4>
                         <ul
-                            className={`ms-5 space-y-1 ${isRTL ? 'list-disc rtl:ms-5' : 'list-disc'}`}
+                            className={`ms-5 ${isRTL ? 'list-disc rtl:ms-5' : 'list-disc'}`}
                         >
                             {sec.items.map((item: string, i: number) => (
                                 <li key={i} className="leading-relaxed">
@@ -260,9 +275,11 @@ export default function ModifyProfile({ locale }: { locale: Locale }) {
             </section>
 
             {/* Saving */}
-            <section className="rounded-xl border p-5">
-                <h3 className="mb-3 text-lg font-semibold">{tr.savingTitle}</h3>
-                <ul className="ms-5 list-disc space-y-1">
+            <section className="rounded-xl">
+                <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.savingTitle}
+                </h3>
+                <ul className="ms-5 list-disc">
                     {tr.saving.map((li: string, i: number) => (
                         <li key={i} className="leading-relaxed">
                             {li}
@@ -272,13 +289,15 @@ export default function ModifyProfile({ locale }: { locale: Locale }) {
             </section>
 
             {/* Tips */}
-            <section className="rounded-xl border p-5">
-                <h3 className="mb-3 text-lg font-semibold">{tr.tipsTitle}</h3>
-                <ul className="space-y-2">
+            <section className="rounded-xl">
+                <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.tipsTitle}
+                </h3>
+                <ul className="">
                     {tr.tips.map((x: any, i: number) => (
                         <li key={i} className="leading-relaxed">
                             <span className="font-medium">{x.k} </span>
-                            <span className="text-gray-700">{x.v}</span>
+                            <span className="">{x.v}</span>
                         </li>
                     ))}
                 </ul>

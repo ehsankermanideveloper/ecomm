@@ -54,7 +54,7 @@ const t: Record<Locale, any> = {
         ],
     },
 
-    "fa-AF": {
+    'fa-AF': {
         title: 'مشاهده پروفایل',
         intro: 'در 4Sough بخش «نمایش پروفایل» خلاصه‌ای از اطلاعات حساب، تنظیمات امنیتی و ترجیحات شما را به‌صورت فقط‌خواندنی نشان می‌دهد. برای اعمال تغییرات روی «ویرایش پروفایل» بزنید.',
         accessTitle: 'دسترسی به صفحه نمایش پروفایل',
@@ -161,19 +161,32 @@ const t: Record<Locale, any> = {
     },
 }
 
-export default function ProfileView({ locale }: { locale: Locale }) {
+export default function ProfileView({
+    locale,
+    id,
+}: {
+    locale: Locale
+    id: string
+}) {
     const tr = t[locale]
     const isRTL = locale === 'fa-AF' || locale === 'ps'
 
     return (
-        <article className={`space-y-2 text-grayscale-700 text-base ${isRTL ? 'text-right' : 'text-left'}`}>
+        <article
+            id={id}
+            className={`space-y-2 text-sm text-grayscale-700 lg:text-base ${isRTL ? 'text-right' : 'text-left'}`}
+        >
             <header className="space-y-0">
-                <h2 className="text-grayscale-950 text-2xl font-bold">{tr.title}</h2>
+                <h2 className="text-lg font-bold text-grayscale-950 lg:text-2xl">
+                    {tr.title}
+                </h2>
                 <p className="">{tr.intro}</p>
             </header>
 
-            <section className=" p-5">
-                <h3 className="mb-3 text-lg font-semibold text-grayscale-950">{tr.accessTitle}</h3>
+            <section className="p-5">
+                <h3 className="mb-3 text-base font-semibold text-grayscale-950 lg:text-lg">
+                    {tr.accessTitle}
+                </h3>
                 <ol className="ms-5 list-decimal gap-0">
                     {tr.access.map((li: string, i: number) => (
                         <li key={i} className="leading-relaxed">
@@ -184,13 +197,15 @@ export default function ProfileView({ locale }: { locale: Locale }) {
             </section>
 
             <section className="space-y-4">
-                <h3 className="text-lg font-semibold text-grayscale-950">{tr.infoTitle}</h3>
+                <h3 className="text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.infoTitle}
+                </h3>
 
                 {tr.sections.map((sec: any, idx: number) => (
                     <div key={idx} className="">
                         <h4 className="font-medium">{sec.h}</h4>
                         <ul
-                            className={`ms-5  ${isRTL ? 'list-disc rtl:ms-5' : 'list-disc'}`}
+                            className={`ms-5 ${isRTL ? 'list-disc rtl:ms-5' : 'list-disc'}`}
                         >
                             {sec.items.map((item: string, i: number) => (
                                 <li key={i} className="">
@@ -199,15 +214,9 @@ export default function ProfileView({ locale }: { locale: Locale }) {
                             ))}
                         </ul>
                         {sec.note && (
-                            <p className="mt-3  px-3 py-2  ">
-                                {sec.note}
-                            </p>
+                            <p className="mt-3 px-3 py-2">{sec.note}</p>
                         )}
-                        {sec.footer && (
-                            <p className="mt-3 ">
-                                {sec.footer}
-                            </p>
-                        )}
+                        {sec.footer && <p className="mt-3">{sec.footer}</p>}
                     </div>
                 ))}
             </section>

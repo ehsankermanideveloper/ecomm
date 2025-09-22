@@ -123,78 +123,87 @@ const t: Record<Locale, any> = {
     },
 }
 
-export default function DeleteAccount({ locale }: { locale: Locale }) {
+export default function DeleteAccount({
+    locale,
+    id,
+}: {
+    locale: Locale
+    id: string
+}) {
     const tr = t[locale]
     const isRTL = locale === 'fa-AF' || locale === 'ps'
 
     return (
-        <article className={`space-y-8 ${isRTL ? 'text-right' : 'text-left'}`}>
+        <article
+            id={id}
+            className={`space-y-8 text-grayscale-700 text-sm lg:text-base ${isRTL ? 'text-right' : 'text-left'}`}
+        >
             {/* Title & Intro */}
             <header className="space-y-2">
-                <h2 className="text-2xl font-bold">{tr.title}</h2>
-                <p className="leading-relaxed text-gray-600">{tr.intro}</p>
+                <h2 className="text-lg lg:text-2xl font-bold text-grayscale-950">
+                    {tr.title}
+                </h2>
+                <p className="leading-relaxed">{tr.intro}</p>
             </header>
 
             {/* How to request */}
-            <section className="rounded-xl border p-5">
-                <h3 className="mb-3 text-lg font-semibold">{tr.howTitle}</h3>
-                <ol className="ms-5 list-decimal space-y-1">
+            <section className="rounded-xl p-5">
+                <h3 className="mb-3 text-base lg:text-lg font-semibold">{tr.howTitle}</h3>
+                <ol className="ms-5 list-decimal">
                     {tr.howSteps.map((s: string, i: number) => (
                         <li key={i} className="leading-relaxed">
                             {s}
                         </li>
                     ))}
                 </ol>
-                <p className="mt-3 text-sm text-gray-700">{tr.howNote}</p>
+                <p className="mt-3 text-sm">{tr.howNote}</p>
             </section>
 
             {/* Data handling */}
             <section className="space-y-4">
-                <h3 className="text-lg font-semibold">{tr.dataTitle}</h3>
-                <p className="text-gray-700">{tr.dataIntro}</p>
+                <h3 className="text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.dataTitle}
+                </h3>
+                <p className="">{tr.dataIntro}</p>
 
-                <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-xl border p-5">
-                        <h4 className="mb-2 font-medium">{tr.permTitle}</h4>
-                        <ul
-                            className={`ms-5 list-disc space-y-1 ${isRTL ? 'rtl:ms-5' : ''}`}
-                        >
-                            {tr.permItems.map((x: string, i: number) => (
-                                <li key={i} className="leading-relaxed">
-                                    {x}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                <div className="rounded-xl p-5">
+                    <h4 className="mb-2 font-medium">{tr.permTitle}</h4>
+                    <ul className={`ms-5 list-disc ${isRTL ? 'rtl:ms-5' : ''}`}>
+                        {tr.permItems.map((x: string, i: number) => (
+                            <li key={i} className="leading-relaxed">
+                                {x}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
 
-                    <div className="rounded-xl border p-5">
-                        <h4 className="mb-2 font-medium">{tr.tempTitle}</h4>
-                        <p className="mb-2 text-gray-700">{tr.tempIntro}</p>
-                        <ul
-                            className={`ms-5 list-disc space-y-1 ${isRTL ? 'rtl:ms-5' : ''}`}
-                        >
-                            {tr.tempItems.map((x: string, i: number) => (
-                                <li key={i} className="leading-relaxed">
-                                    {x}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                <div className="rounded-xl p-5">
+                    <h4 className="mb-2 font-medium">{tr.tempTitle}</h4>
+                    <p className="mb-2">{tr.tempIntro}</p>
+                    <ul className={`ms-5 list-disc ${isRTL ? 'rtl:ms-5' : ''}`}>
+                        {tr.tempItems.map((x: string, i: number) => (
+                            <li key={i} className="leading-relaxed">
+                                {x}
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 
             {/* Help */}
-            <section className="rounded-xl border p-5">
-                <h3 className="mb-3 text-lg font-semibold">{tr.helpTitle}</h3>
-                <p className="text-gray-700">{tr.helpIntro}</p>
-                <ul className="ms-5 mt-2 list-disc space-y-1">
+            <section className="rounded-xl p-5">
+                <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
+                    {tr.helpTitle}
+                </h3>
+                <p className="">{tr.helpIntro}</p>
+                <ul className="ms-5 mt-2 list-disc">
                     {tr.helpItems.map((x: string, i: number) => (
                         <li key={i} className="leading-relaxed">
                             {x}
                         </li>
                     ))}
                 </ul>
-                <p className="mt-3 text-gray-700">{tr.helpOutro}</p>
+                <p className="mt-3">{tr.helpOutro}</p>
             </section>
         </article>
     )
