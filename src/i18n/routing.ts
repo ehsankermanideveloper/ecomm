@@ -87,6 +87,16 @@ export const routing = defineRouting({
             'fa-AF': '/dashboard/tickets',
             ps: '/dashboard/tickets',
         },
+        '/dashboard/profile/delete': {
+            en: '/dashboard/profile/delete',
+            'fa-AF': '/dashboard/profile/delete',
+            ps: '/dashboard/profile/delete',
+        },
+        '/contact-us': {
+            en: '/contact-us',
+            'fa-AF': '/contact-us',
+            ps: '/contact-us',
+        },
     },
 })
 

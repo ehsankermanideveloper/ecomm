@@ -15,16 +15,18 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
+import { useRouter } from '@/navigation'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
+    const router = useRouter()
     const t = useTranslations()
     const { user } = useUserData()
     const userData = user?.user
 
     const { date, time } = useLocaleDateFNS(new Date(), {
-        dateFormat: 'd MMMM yyyy',
+        dateFormat: 'd MMMM, yyyy',
         timeFormat: 'HH:mm',
     })
 
@@ -140,12 +142,15 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 {t('account-status')}
                             </p>
                             <p className="text-sm text-grayscale-700">
-                                {t('account-created')} {date} {time}
+                                {t('account-created')} {date} {t('at')} {time}
                             </p>
                         </div>
                         <Button
                             type="button"
                             className="bg-error-50 text-xs font-semibold text-error-500"
+                            onClick={() =>
+                                router.push('/dashboard/profile/delete')
+                            }
                         >
                             {t('close-my-account')}
                         </Button>

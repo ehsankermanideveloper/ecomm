@@ -602,5 +602,8 @@
     "confirmed-amount": "Confirmed amount",
     "close-my-account": "Close My Account",
     "account-status": "Account Status",
-    "account-created": "Account Created"
+    "account-created": "Account Created",
+    "at": "at",
+    "delete-account": "Delete Account",
+    "delete-account-message": "Your account associated with <email></email> will be permanently deleted, along with all your personal information, order history, and preferences.Closing your account permanently deletes your profile, preferences, order history, and all personal information associated with your account. This action cannot be undone."
 }
