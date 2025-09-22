@@ -1,37 +1,39 @@
-// import { NextResponse } from 'next/server'
-// import type { NextRequest } from 'next/server'
-// import { defaultLocale, locales } from './config'
-// import { Locale } from './i18n/routing'
 
-// const protectedRoutes = ['/profile', '/dashboard', '/orders', '/checkout']
-
-// export function middleware(request: NextRequest) {
-//     const pathname = request.nextUrl.pathname
-//     const parts = pathname.split('/').filter(Boolean)
-//     const restPath = '/' + parts.slice(1).join('/')
-
-//     const lang = (request.cookies.get('NEXT_LOCALE')?.value ||
-//         defaultLocale) as Locale
-//     request.headers.set('accept-language', lang)
-
-//     const accessToken = request.cookies.get('accessToken')?.value
-
-//     if (protectedRoutes.some((route) => restPath.startsWith(route))) {
-//         if (!accessToken) {
-//             return NextResponse.redirect(new URL(`/${lang}/`, request.url))
-//         }
-//     }
-
-//     return NextResponse.next()
-// }
-
-// export const matcher = ['/((?!_next|_vercel|api|.*\\..*).*)']
-
+import {NextRequest, NextResponse} from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { routing } from './i18n/routing'
+import {routing,} from './i18n/routing'
+import type {Locale} from './i18n/routing'
+import { defaultLocale, locales } from './config'
 
-export default createMiddleware(routing)
+const intlMiddleware = createMiddleware(routing)
+
+const protectedRoutes = ['/profile', '/dashboard', '/orders', '/checkout']
+
+function stripLocalePrefix(pathname: string) {
+  const parts = pathname.split('/').filter(Boolean)
+  if (parts.length && (locales as readonly string[]).includes(parts[0] as any)) {
+    const stripped = '/' + parts.slice(1).join('/')
+    return stripped === '' ? '/' : stripped
+  }
+  return pathname
+}
+
+export default function middleware(req: NextRequest) {
+  const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
+  const needsAuth = protectedRoutes.some(
+    (r) => nakedPath === r || nakedPath.startsWith(r + '/')
+  )
+  const hasToken = Boolean(req.cookies.get('accessToken')?.value)
+
+  if (needsAuth && !hasToken) {
+    const lang = (req.cookies.get('NEXT_LOCALE')?.value || defaultLocale) as Locale
+    const dest = lang === defaultLocale ? '/' : `/${lang}/`
+    return NextResponse.redirect(new URL(dest, req.url))
+  }
+
+  return intlMiddleware(req)
+}
 
 export const config = {
-    matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
+  matcher: '/((?!api|trpc|_next|_vercel|.*\\..*).*)',
 }
