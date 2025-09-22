@@ -9,14 +9,15 @@ export default function BannersTop() {
     const locale = useLocale() as Locale
     const banner = bannerData[locale]
     return (
-        <ContainerPrimary className="mt-5 flex w-full gap-3 lg:gap-5">
+        <ContainerPrimary className="mt-5  grid w-full grid-cols-12 gap-5 lg:gap-5">
             <Banner
                 image={banner?.[2]?.image}
                 title-content=""
                 query={banner?.[2]?.query}
-                classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
+                classTitle="-my-2  lg:my-0  w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
-                classContent="hidden"
+                classContent="hidden col-span-8"
+                className="col-span-4"
             />
             <Banner
                 image={banner?.[3]?.image}
@@ -25,6 +26,7 @@ export default function BannersTop() {
                 classTitle="-my-2 lg:my-0 w-[12ch] lg:w-auto text-base-white"
                 classBtn="text-base-white"
                 classContent="hidden"
+                className="col-span-8"
             />
         </ContainerPrimary>
     )
