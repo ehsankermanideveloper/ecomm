@@ -60,22 +60,24 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                                     </AccordionItem>
                                                 )
                                             )}
-                                            <AccordionItem
-                                                value={'hjkhj'}
-                                                className="mb-4 rounded-2xl bg-white px-5"
-                                            >
-                                                <AccordionTrigger className="text-start font-semibold text-grayscale-900">
-                                                    <Link
-                                                        href={
-                                                            '/accountSetting&Verification'
-                                                        }
-                                                    >
-                                                        {t(
-                                                            'AccountSetting&Verification'
-                                                        )}
-                                                    </Link>
-                                                </AccordionTrigger>
-                                            </AccordionItem>
+                                            {index === 0 && (
+                                                <AccordionItem
+                                                    value={'hjkhj'}
+                                                    className="mb-4 rounded-2xl bg-white px-5"
+                                                >
+                                                    <AccordionTrigger className="text-start font-semibold text-grayscale-900">
+                                                        <Link
+                                                            href={
+                                                                '/accountSetting&Verification'
+                                                            }
+                                                        >
+                                                            {t(
+                                                                'AccountSetting&Verification'
+                                                            )}
+                                                        </Link>
+                                                    </AccordionTrigger>
+                                                </AccordionItem>
+                                            )}
                                         </Accordion>
                                     </AccordionContent>
                                 </AccordionItem>

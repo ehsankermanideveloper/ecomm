@@ -44,12 +44,12 @@ export default async function Page({
                     )}
                 </p>
             </section>
-            <SearchInput className="col-span-4" />
-            <aside className="sticky top-20 col-span-12 h-min rounded-md bg-grayscale-50 p-0 text-xs font-semibold text-grayscale-950 lg:top-3 lg:col-span-3 lg:p-4 lg:text-lg">
+            <SearchInput className="col-span-4 hidden lg:flex" />
+            <aside className="sticky top-24 col-span-12 h-min rounded-md bg-grayscale-50 p-0 text-xs font-semibold text-grayscale-950 lg:top-3 lg:col-span-3 lg:p-4 lg:text-lg">
                 <h2 className="hidden text-xl font-bold lg:flex">
                     {t('Table-of-Contents')}
                 </h2>
-                <ScrollSpyTOC sections={sections} />
+                <ScrollSpyTOC sections={sections} className="w-full" />
             </aside>
 
             <main
