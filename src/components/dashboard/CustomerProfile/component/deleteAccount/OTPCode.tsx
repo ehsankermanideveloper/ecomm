@@ -1,34 +1,64 @@
-import useParams from '@/components/auth/hooks/useParams'
 import { useCountdown } from '@/components/auth/hooks/useTimeLeft'
 import CountdownTimer from '@/components/downTimer'
 import { Button } from '@/components/ui/button'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { cn } from '@/lib/utils'
+import useProfile, { ResultRequestCode } from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
+import { R } from '@tanstack/react-query-devtools/build/legacy/devtools-PtxSnd7z'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import OTPInput from 'react-otp-input'
+import { toast } from 'react-toastify'
 
-export default function OTPCode() {
-    const [code, setCode] = useState('')
-    const isError = false
+type Props = {
+    onClose?: () => void
+    responseOTP?: ResultRequestCode
+}
+
+export default function OTPCode({ onClose, responseOTP }: Props) {
+    const [isError, setIsError] = useState(false)
 
     const t = useTranslations()
-    const { user } = useUserData()
+    const { user, refetch } = useUserData()
     const userData = user?.user
-
-    const ttl = 2
-
-    const onSubmit = () => {}
-
+    const ttl = responseOTP?.ttl
     const { handleSubmit, control } = useForm()
 
-    const { param, setParamsFn, clearParams } = useParams()
+    const { verifyCode, requestCode } = useProfile()
+
+    const onSubmit = (data: any) => {
+        const { otp } = data
+
+        if (otp) {
+            verifyCode.mutateAsync(
+                { code: otp },
+                {
+                    onSuccess: (res) => {
+                        if (res.success) {
+                            refetch()
+                            onClose?.()
+                        } else {
+                            setIsError(true)
+                        }
+
+                        toast[res.success ? 'success' : 'warn'](
+                            res?.snackbar?.message
+                        )
+                    },
+                }
+            )
+        }
+    }
 
     const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
+
+    const handleResend = () => {
+        if (secondsLeft === 0) requestCode.mutateAsync()
+    }
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -40,17 +70,20 @@ export default function OTPCode() {
 
             <div>
                 <p className="text-lg font-bold text-grayscale-950">
-                    Enter Verification Code
+                    {t('verification-code-title')}
                 </p>
                 <p className="text-grayscale-700">
-                    We have sent you a One Time Password (OTP) to{' '}
-                    <span className="text-primary-500">{userData?.phone}</span>.
-                    Enter the 6-digital code from your mobile number to verify
-                    and continue.
+                    {t.rich('verification-code-message', {
+                        phone: () => (
+                            <span className="text-primary-500" dir="ltr">
+                                {userData?.phone}
+                            </span>
+                        ),
+                    })}
                 </p>
             </div>
             <Controller
-                name="otp-code"
+                name="otp"
                 control={control}
                 render={({ field, fieldState }) => (
                     <OTPInput
@@ -64,10 +97,10 @@ export default function OTPCode() {
                                 {...props}
                                 className={cn(
                                     'border text-xl placeholder:font-bold focus-within:outline-none',
+                                    isError
+                                        ? '!border-error-500 !text-error-500'
+                                        : 'border-[#ACC6CD] text-grayscale-950 placeholder:text-[#3E5D66]',
                                     {
-                                        'border-[#ACC6CD] text-[#000] placeholder:text-[#3E5D66]':
-                                            !isError,
-                                        'border-error text-error': isError,
                                         'border-[#3570DB] text-[#3570DB]':
                                             field?.value?.length > 0,
                                     }
@@ -114,16 +147,11 @@ export default function OTPCode() {
                 <span className="mx-auto text-[#6D6D6D]">
                     {t('Didn’t-get-the-code')}
                     <strong
-                        className={cn(
-                            'font-medium text-[#6D6D6D]',
-                            secondsLeft === 0 &&
-                                'cursor-pointer text-primary-600'
-                        )}
-                        onClick={() => {
-                            if (secondsLeft === 0) {
-                                // setParamsFn({ formType: FormType.captchaCode })
-                            }
-                        }}
+                        className={cn('font-medium text-[#6D6D6D]', {
+                            'cursor-pointer text-primary-600':
+                                secondsLeft === 0,
+                        })}
+                        onClick={handleResend}
                     >
                         {` ${t('resend')} `}
                     </strong>
@@ -135,10 +163,11 @@ export default function OTPCode() {
                     type="button"
                     variant={'outline'}
                     className="text-grayscale-900"
+                    onClick={onClose}
                 >
-                    Cancel
+                    {t('cancel')}
                 </Button>
-                <Button type="submit">Enter</Button>
+                <Button type="submit">{t('enter')}</Button>
             </div>
         </form>
     )
