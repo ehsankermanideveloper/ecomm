@@ -18,7 +18,7 @@ Disallow: /
 # END Cloudflare Managed content
 
 User-agent: *
-Allow: /
+disallow: /
 
 Sitemap: https://4sough.com/sitemap.xml
 
