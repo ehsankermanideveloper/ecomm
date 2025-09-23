@@ -68,7 +68,7 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                                     <AccordionTrigger className="text-start font-semibold text-grayscale-900">
                                                         <Link
                                                             href={
-                                                                '/accountSetting&Verification'
+                                                                '/faq/account-settings-verification'
                                                             }
                                                         >
                                                             {t(
