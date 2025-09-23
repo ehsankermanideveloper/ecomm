@@ -47,6 +47,11 @@ export const routing = defineRouting({
             'fa-AF': '/cart',
             ps: '/cart',
         },
+        '/accountSetting&Verification': {
+            en: '/accountSetting&Verification',
+            'fa-AF': '/accountSetting&Verification',
+            ps: '/accountSetting&Verification',
+        },
         '/checkout/address': '/checkout/address',
         '/dashboard/order/*/details/:orderCode':
             'dashboard/order/*/details/:orderCode',
@@ -89,6 +94,16 @@ export const routing = defineRouting({
             en: '/dashboard/tickets',
             'fa-AF': '/dashboard/tickets',
             ps: '/dashboard/tickets',
+        },
+        '/dashboard/profile/delete': {
+            en: '/dashboard/profile/delete',
+            'fa-AF': '/dashboard/profile/delete',
+            ps: '/dashboard/profile/delete',
+        },
+        '/contact-us': {
+            en: '/contact-us',
+            'fa-AF': '/contact-us',
+            ps: '/contact-us',
         },
     },
 })
