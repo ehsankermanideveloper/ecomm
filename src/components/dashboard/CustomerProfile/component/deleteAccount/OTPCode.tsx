@@ -7,7 +7,7 @@ import useProfile, { ResultRequestCode } from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import OTPInput from 'react-otp-input'
 import { toast } from 'react-toastify'
@@ -18,15 +18,15 @@ type Props = {
 }
 
 export default function OTPCode({ onClose, responseOTP }: Props) {
-    const [isError, setIsError] = useState(false)
-
     const t = useTranslations()
+
+    const [isError, setIsError] = useState(false)
+    const [isConfirmed, setIsConfirmed] = useState<boolean>(false)
+    const [ttl, setTtl] = useState<number>()
+    const { verifyCode, requestCode } = useProfile()
     const { user, refetch } = useUserData()
     const userData = user?.user
-    const ttl = responseOTP?.ttl
     const { handleSubmit, control } = useForm()
-
-    const { verifyCode, requestCode } = useProfile()
 
     const onSubmit = (data: any) => {
         const { otp } = data
@@ -57,6 +57,12 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
     const handleResend = () => {
         if (secondsLeft === 0) requestCode.mutateAsync()
     }
+
+    useEffect(() => {
+        if (responseOTP?.ttl) setTtl(responseOTP?.ttl)
+        if (requestCode?.data?.result?.ttl)
+            setTtl(requestCode?.data?.result?.ttl)
+    }, [requestCode?.data?.success, responseOTP?.ttl])
 
     return (
         <form
@@ -113,6 +119,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                                         e.target.value
                                     )
                                     e.target.value = value
+                                    if (value?.length) setIsConfirmed(true)
                                     props.onChange?.({
                                         ...e,
                                         target: {
@@ -141,24 +148,27 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
 
             <CountdownTimer
                 timeLeft={secondsLeft}
-                seconds={Number(ttl ?? 120)}
+                seconds={Number(ttl)}
                 className="mx-auto"
             />
 
-            {
-                <span className="mx-auto text-[#6D6D6D]">
-                    {t('Didn’t-get-the-code')}
+            <div className="mx-auto text-[#6D6D6D]">
+                {t('Didn’t-get-the-code')}
+                <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={requestCode?.isPending}
+                >
                     <strong
                         className={cn('font-medium text-[#6D6D6D]', {
                             'cursor-pointer text-primary-600':
                                 secondsLeft === 0,
                         })}
-                        onClick={handleResend}
                     >
-                        {` ${t('resend')} `}
+                        {t('resend')} {requestCode?.isPending ? '...' : ''}
                     </strong>
-                </span>
-            }
+                </button>
+            </div>
 
             <div className="mt-3 flex items-center gap-4">
                 <Button
@@ -169,7 +179,12 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                 >
                     {t('cancel')}
                 </Button>
-                <Button type="submit">{t('confirm')}</Button>
+                <Button
+                    type={isConfirmed ? 'submit' : 'button'}
+                    disabled={!isConfirmed || verifyCode?.isPending}
+                >
+                    {t('confirm')} {verifyCode?.isPending ? '...' : ''}
+                </Button>
             </div>
         </form>
     )

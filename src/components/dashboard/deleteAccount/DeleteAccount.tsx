@@ -89,10 +89,10 @@ export default function DeleteAccountPage() {
                             type="button"
                             variant={'default'}
                             onClick={handleCancelRequest}
-                            loading={cancelDeletion.isPending}
-                            textLoading={false}
+                            disabled={cancelDeletion.isPending}
                         >
-                            {t('cancel-delete-request')}
+                            {t('cancel-delete-request')}{' '}
+                            {cancelDeletion.isPending ? '...' : ''}
                         </Button>
                     </>
                 ) : (
@@ -161,10 +161,10 @@ export default function DeleteAccountPage() {
                             variant={'destructive'}
                             className="bg-error-800"
                             onClick={handleDeleteRequest}
-                            loading={requestCode.isPending}
-                            textLoading={false}
+                            disabled={requestCode.isPending}
                         >
-                            {t('account-delete-request')}
+                            {t('account-delete-request')}{' '}
+                            {requestCode?.isPending ? '...' : ''}
                         </Button>
 
                         <p className="text-lg font-semibold text-error-500">
