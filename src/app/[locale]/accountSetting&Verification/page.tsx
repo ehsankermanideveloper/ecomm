@@ -6,16 +6,20 @@ import ProfileView from './_component/ProfileView'
 import ScrollSpyTOC from './_component/ScrollSpyTOC'
 import Breadcrumb from '@/components/breadcrumb'
 import SearchInput from '@/components/form/SearchInput/SearchInput'
+import { getTranslations } from 'next-intl/server'
+import Divider from './_component/Divider'
 
-export default function Page({
+export default async function Page({
     params: { locale },
 }: {
     params: { locale: Locale }
 }) {
+    const t = await getTranslations()
+
     const sections = [
-        { id: 'ProfileView', label: 'View Your Profile' },
-        { id: 'ModifyProfile', label: 'Modify/Update your Profile' },
-        { id: 'DeleteAccount', label: 'Delete Your Account' },
+        { id: 'ProfileView', label: t('View-Your-Profile') },
+        { id: 'ModifyProfile', label: t('Modify/Update-your-Profile') },
+        { id: 'DeleteAccount', label: t('Delete-Your-Account') },
     ]
 
     return (
@@ -23,23 +27,27 @@ export default function Page({
             <Breadcrumb
                 className="col-span-12 hidden lg:flex"
                 data={[
-                    { title: 'Help & Support', url: '' },
-                    { title: 'Account Settings & Verification', url: '' },
+                    { title: t('help-&-support'), url: '/faq' },
+                    {
+                        title: t('AccountSetting&Verification'),
+                        url: '/accountSetting&Verification',
+                    },
                 ]}
             />
             <section className="col-span-12 flex flex-col justify-start gap-2 lg:col-span-8">
                 <h1 className="text-xl font-bold text-grayscale-950 lg:text-3xl">
-                    Account Settings & Verification
+                    {t('AccountSetting&Verification')}
                 </h1>
                 <p className="text-sm font-medium text-grayscale-700 lg:text-base">
-                    Manage your profile, update documents, and secure your
-                    account
+                    {t(
+                        'Manage-your-profile-update-documents-and-secure-your-account'
+                    )}
                 </p>
             </section>
             <SearchInput className="col-span-4" />
             <aside className="sticky top-20 col-span-12 h-min rounded-md bg-grayscale-50 p-0 text-xs font-semibold text-grayscale-950 lg:top-3 lg:col-span-3 lg:p-4 lg:text-lg">
                 <h2 className="hidden text-xl font-bold lg:flex">
-                    Table of Contents
+                    {t('Table-of-Contents')}
                 </h2>
                 <ScrollSpyTOC sections={sections} />
             </aside>
@@ -49,7 +57,9 @@ export default function Page({
                 className="col-span-12 flex flex-col justify-start gap-8 lg:col-span-9"
             >
                 <ProfileView id="ProfileView" locale={locale} />
+                <Divider />
                 <ModifyProfile id="ModifyProfile" locale={locale} />
+                <Divider />
                 <DeleteAccount id="DeleteAccount" locale={locale} />
             </main>
         </ContainerPrimary>

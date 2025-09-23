@@ -1,4 +1,5 @@
 import { Locale } from '@/i18n/routing'
+import Divider from './Divider'
 
 const t: Record<Locale, any> = {
     en: {
@@ -195,9 +196,9 @@ export default function ProfileView({
                     ))}
                 </ol>
             </section>
-
+            <Divider />
             <section className="space-y-4">
-                <h3 className="text-base lg:text-lg font-semibold text-grayscale-950">
+                <h3 className="text-base font-semibold text-grayscale-950 lg:text-lg">
                     {tr.infoTitle}
                 </h3>
 

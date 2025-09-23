@@ -1,4 +1,5 @@
 import { Locale } from '@/i18n/routing'
+import Divider from './Divider'
 
 const t: Record<Locale, any> = {
     en: {
@@ -136,11 +137,11 @@ export default function DeleteAccount({
     return (
         <article
             id={id}
-            className={`space-y-8 text-grayscale-700 text-sm lg:text-base ${isRTL ? 'text-right' : 'text-left'}`}
+            className={`space-y-8 text-sm text-grayscale-700 lg:text-base ${isRTL ? 'text-right' : 'text-left'}`}
         >
             {/* Title & Intro */}
             <header className="space-y-2">
-                <h2 className="text-lg lg:text-2xl font-bold text-grayscale-950">
+                <h2 className="text-lg font-bold text-grayscale-950 lg:text-2xl">
                     {tr.title}
                 </h2>
                 <p className="leading-relaxed">{tr.intro}</p>
@@ -148,7 +149,9 @@ export default function DeleteAccount({
 
             {/* How to request */}
             <section className="rounded-xl p-5">
-                <h3 className="mb-3 text-base lg:text-lg font-semibold">{tr.howTitle}</h3>
+                <h3 className="mb-3 text-base font-semibold lg:text-lg">
+                    {tr.howTitle}
+                </h3>
                 <ol className="ms-5 list-decimal">
                     {tr.howSteps.map((s: string, i: number) => (
                         <li key={i} className="leading-relaxed">
@@ -158,10 +161,11 @@ export default function DeleteAccount({
                 </ol>
                 <p className="mt-3 text-sm">{tr.howNote}</p>
             </section>
+            <Divider />
 
             {/* Data handling */}
             <section className="space-y-4">
-                <h3 className="text-base lg:text-lg font-semibold text-grayscale-950">
+                <h3 className="text-base font-semibold text-grayscale-950 lg:text-lg">
                     {tr.dataTitle}
                 </h3>
                 <p className="">{tr.dataIntro}</p>
@@ -189,10 +193,10 @@ export default function DeleteAccount({
                     </ul>
                 </div>
             </section>
-
+            <Divider />
             {/* Help */}
             <section className="rounded-xl p-5">
-                <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
+                <h3 className="mb-3 text-base font-semibold text-grayscale-950 lg:text-lg">
                     {tr.helpTitle}
                 </h3>
                 <p className="">{tr.helpIntro}</p>

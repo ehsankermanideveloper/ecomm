@@ -1,4 +1,5 @@
 import { Locale } from '@/i18n/routing'
+import Divider from './Divider'
 
 const t: Record<Locale, any> = {
     en: {
@@ -252,7 +253,7 @@ export default function ModifyProfile({
                 </ol>
                 <p className="mt-3 text-sm">{tr.accessSub}</p>
             </section>
-
+ <Divider />
             {/* Fields */}
             <section className="space-y-5">
                 <h3 className="text-base lg:text-lg font-semibold text-grayscale-700">
@@ -274,8 +275,9 @@ export default function ModifyProfile({
                 ))}
             </section>
 
+             <Divider />
             {/* Saving */}
-            <section className="rounded-xl">
+                        <section className="rounded-xl">
                 <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">
                     {tr.savingTitle}
                 </h3>
@@ -287,7 +289,7 @@ export default function ModifyProfile({
                     ))}
                 </ul>
             </section>
-
+ <Divider />
             {/* Tips */}
             <section className="rounded-xl">
                 <h3 className="mb-3 text-base lg:text-lg font-semibold text-grayscale-950">

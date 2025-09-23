@@ -40,9 +40,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
                 <Icon />
                 <input
                     className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base"
-                    placeholder={t(
-                        'Search-Any-things-at-Chaharsough-online-Store'
-                    )}
+                    placeholder={t('search')}
                 />
                 {/* {searchInput && (
                     <button
