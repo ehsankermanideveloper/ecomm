@@ -31,7 +31,7 @@ export default function Banner(props: Props) {
                 alt=""
                 className={cn('h-full w-full', props?.classImage)}
                 width={1080}
-                height={275}
+                height={358}
             />
         </Link>
     )
