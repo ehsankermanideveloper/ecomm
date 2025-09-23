@@ -18,9 +18,9 @@ export default function Card({ image, title }: Props) {
                     className="aspect-square w-16 duration-200 lg:w-36 lg:p-7"
                 />
             </div>
-            <p className="w-20 line-clamp-2 text-ellipsis overflow-hidden text-center text-sm font-medium text-black lg:text-lg">
+            <h2 className="w-20 line-clamp-2 text-ellipsis overflow-hidden text-center text-sm font-medium text-black lg:text-lg">
                 {title}
-            </p>
+            </h2>
         </>
     )
 }

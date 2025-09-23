@@ -3,11 +3,11 @@ import {NextRequest, NextResponse} from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import {routing,} from './i18n/routing'
 import type {Locale} from './i18n/routing'
-import { defaultLocale, locales } from './config'
+import { defaultLocale, locales, protectedRoutes } from './config'
 
 const intlMiddleware = createMiddleware(routing)
 
-const protectedRoutes = ['/profile', '/dashboard', '/orders', '/checkout']
+
 
 function stripLocalePrefix(pathname: string) {
   const parts = pathname.split('/').filter(Boolean)

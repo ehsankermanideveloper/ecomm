@@ -68,7 +68,7 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                                     <AccordionTrigger className="text-start font-semibold text-grayscale-900">
                                                         <Link
                                                             href={
-                                                                '/accountSetting&Verification'
+                                                                '/faq/account-settings-verification'
                                                             }
                                                         >
                                                             {t(
@@ -134,7 +134,6 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                     {data?.sendMessage}
                                 </p>
                                 <Link
-                                    // @ts-expect-error
                                     href="/contact-us"
                                     className="rounded-xl bg-white px-5 py-1.5 font-semibold text-primary-700"
                                 >

@@ -9,6 +9,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { useQueryClient } from '@tanstack/react-query'
 import { logout } from '@/redux/auth/authSlice'
 import useLoading from '@/hooks/useLoading'
+import { protectedRoutes } from '@/config'
 
 export default function Logout() {
     const { setLoading } = useLoading()
@@ -24,10 +25,13 @@ export default function Logout() {
 
     const favorite = useFavorites()
 
+    const needsAuth = protectedRoutes.some((item)=>pathname.includes(item))
+      
+
     const handleLogout = () => {
         hideModal()
         setLoading(true)
-        if (pathname.includes('dashboard')) router.push('/')
+        if (needsAuth) router.push('/')
         dispatch(logout())
             .then(() => {
                 favorite.refetch()
