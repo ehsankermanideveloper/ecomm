@@ -43,7 +43,7 @@ export default {
             query: 'search/ce-سوپرمارکت',
         },
         '2': {
-            image: '/images/banners-fa/2.webp',
+            image: '/images/banners-fa/2.jpg',
             query: 'search/ce-%D8%AE%D8%A7%D9%86%D9%87-%D9%88-%D8%A2%D8%B4%D9%BE%D8%B2%D8%AE%D8%A7%D9%86%D9%87',
         },
         '3': {
