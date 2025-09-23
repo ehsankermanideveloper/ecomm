@@ -11,7 +11,7 @@ export default function SliderLanding() {
     const locale = useLocale() as Locale
     const banner = bannerData[locale]
     return (
-        <ContainerPrimary className="relative mt-5">
+        <ContainerPrimary className="relative max-h-[358px] mt-5">
             <Banner
                 image={banner?.[1]?.image}
                 title-content=""

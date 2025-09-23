@@ -1,12 +1,13 @@
 'use client'
 
 import LayoutMobile from '@/components/mobileLayout'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
-import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import { type FC } from 'react'
+import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
 import EditBirthDateForm from './component/EditBirthDateForm'
@@ -14,17 +15,20 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { useRouter } from '@/navigation'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
-    const { locale } = useParams()
+    const router = useRouter()
     const t = useTranslations()
     const { user } = useUserData()
     const userData = user?.user
 
-    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+    const { date, time } = useLocaleDateFNS(new Date(), {
+        dateFormat: 'd MMMM, yyyy',
+        timeFormat: 'HH:mm',
+    })
 
     return (
         userData && (
@@ -123,6 +127,34 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     label="Your Job"
                     value={''}
                 /> */}
+                </div>
+
+                <div className="space-y-10">
+                    <div className="relative flex items-center border-t">
+                        <div className="absolute z-10 bg-white py-0.5 pe-2 font-semibold text-grayscale-900">
+                            {t('account')}
+                        </div>
+                    </div>
+
+                    <div className="flex items-end justify-between">
+                        <div className="space-y-3">
+                            <p className="text-sm font-medium text-grayscale-950">
+                                {t('account-status')}
+                            </p>
+                            <p className="text-sm text-grayscale-700">
+                                {t('account-created')} {date} {t('at')} {time}
+                            </p>
+                        </div>
+                        <Button
+                            type="button"
+                            className="bg-error-50 text-xs font-semibold text-error-500"
+                            onClick={() =>
+                                router.push('/dashboard/profile/delete')
+                            }
+                        >
+                            {t('close-my-account')}
+                        </Button>
+                    </div>
                 </div>
             </LayoutMobile>
         )
