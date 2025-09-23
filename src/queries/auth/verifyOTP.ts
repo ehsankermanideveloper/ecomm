@@ -1,5 +1,6 @@
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
+import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
@@ -27,6 +28,7 @@ export type OTPResponse = {
         available?: boolean
         accessToken: string
         refreshToken: string
+        userInit: InitUserDataType
     }
     verified: boolean
     type: TypeOfAction

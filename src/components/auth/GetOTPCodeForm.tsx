@@ -79,7 +79,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 return
             }
             if (result?.token?.available === true) {
-                dispatch(login(result.token)).finally(() => {
+                dispatch(login(result?.token)).finally(() => {
                     clearParams()
                     hideModal()
                     setLoading(false)
@@ -110,7 +110,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                dispatch(login(result.token))
+                dispatch(login(result?.token))
                     .then(() =>
                         setParamsFn({
                             formType: FormType.AddEmailAddress,
