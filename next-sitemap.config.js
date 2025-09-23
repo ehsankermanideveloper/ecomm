@@ -4,7 +4,7 @@ const mode = process.env.NODE_ENV
 
 module.exports = {
     siteUrl,
-    generateRobotsTxt: mode === 'production',
+    generateRobotsTxt: true,
     exclude: [
         '/en/checkout/*',
         '/fa-AF/checkout/*',

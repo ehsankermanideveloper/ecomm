@@ -6,6 +6,9 @@ export const routing = defineRouting({
     locales,
     defaultLocale,
     localeDetection: false,
+    localePrefix: {
+        mode: 'as-needed',
+    },
     pathnames: {
         '/': '/',
         '/auth': '/auth',
@@ -43,6 +46,11 @@ export const routing = defineRouting({
             en: '/cart',
             'fa-AF': '/cart',
             ps: '/cart',
+        },
+        '/accountSetting&Verification': {
+            en: '/accountSetting&Verification',
+            'fa-AF': '/accountSetting&Verification',
+            ps: '/accountSetting&Verification',
         },
         '/checkout/address': '/checkout/address',
         '/dashboard/order/*/details/:orderCode':

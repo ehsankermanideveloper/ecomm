@@ -1,3 +1,4 @@
+import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
@@ -15,6 +16,7 @@ type ResponseData = {
         accessToken: string
         refreshToken: string
     }
+    userInit: InitUserDataType
     permissions: string[]
 }
 
