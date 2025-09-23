@@ -12,7 +12,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
     return (
         <div
             className={cn(
-                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-[#4b737e]',
+                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-grayscale-600',
                 className
             )}
         >
@@ -51,7 +51,10 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                     <Link
                         // @ts-expect-error
                         href={item?.url}
-                        className="underline-offset-4 hover:underline"
+                        className={cn(
+                            'underline-offset-4 hover:underline',
+                            data?.length === index + 1 && 'text-grayscale-950'
+                        )}
                     >
                         {item?.title}
                     </Link>

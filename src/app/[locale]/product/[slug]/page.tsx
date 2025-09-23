@@ -31,16 +31,28 @@ function toAFN(value?: number | string | null): string | undefined {
 
 // ---------- data
 export async function generateStaticParams() {
-    const res = await fetch(`${apiBase}/v1/market/cache`, {
-        headers: { 'accept-language': 'fa-AF' },
-        // keep this ISR-friendly
-        next: { revalidate: 60 * 60, tags: ['product'] },
-    }).then((r) => r.json())
+    try {
+        const res = await fetch(`${apiBase}/v1/market/cache`, {
+            headers: { 'accept-language': 'fa-AF' },
+            next: { revalidate: 60 * 60, tags: ['product'] },
+        })
 
-    const locales = routing?.locales ?? []
-    return (res?.result ?? []).flatMap((product: { slug: string }) =>
-        locales.map((locale: string) => ({ slug: product.slug, locale }))
-    )
+        // بررسی وضعیت پاسخ
+        if (!res.ok) {
+            console.error(`API returned status ${res.status} for market/cache`)
+            return []
+        }
+
+        const data = await res.json()
+        const locales = routing?.locales ?? []
+
+        return (data?.result ?? []).flatMap((product: { slug: string }) =>
+            locales.map((locale: string) => ({ slug: product.slug, locale }))
+        )
+    } catch (error) {
+        console.error('Error generating static params:', error)
+        return []
+    }
 }
 
 async function getProductData({
@@ -51,15 +63,31 @@ async function getProductData({
     locale: Locale
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
-
     headers.set('Accept-Language', locale)
 
-    const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
-        headers,
-        next: { revalidate: 60 * 60, tags: ['product'] },
-    })
+    try {
+        const res = await fetch(
+            `${apiBase}/v1/market/product/by-slug/${slug}`,
+            {
+                headers,
+                next: { revalidate: 60 * 60, tags: ['product'] },
+            }
+        )
 
-    return res.json()
+        // بررسی نوع محتوا
+        const contentType = res.headers.get('content-type')
+        if (!contentType || !contentType.includes('application/json')) {
+            console.error(
+                `API returned non-JSON response for slug: ${slug}, content-type: ${contentType}`
+            )
+            return { success: false, result: undefined }
+        }
+
+        return res.json()
+    } catch (error) {
+        console.error(`Error fetching product data for slug: ${slug}`, error)
+        return { success: false, result: undefined }
+    }
 }
 
 // ---------- metadata
@@ -210,7 +238,7 @@ export default async function ProductPageComponent({
     return (
         <>
             <ProductPage product={res.result} />
-            
+
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

@@ -38,15 +38,17 @@ export const login = createAsyncThunk(
         {
             accessToken,
             refreshToken,
-        }: { accessToken: string; refreshToken: string },
+            userInit,
+        }: {
+            accessToken: string
+            refreshToken: string
+            userInit: InitUserDataType
+        },
         { dispatch }
     ) => {
         await setSession({ accessToken, refreshToken })
-
-        const response = await getUserDataInit()
-
-        if (response?.success && response?.result) {
-            dispatch(setUser(response.result))
+        if (userInit) {
+            dispatch(setUser(userInit))
 
             try {
                 const cart = await mergeCartAPI({ accessToken })

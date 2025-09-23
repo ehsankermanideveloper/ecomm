@@ -599,5 +599,11 @@
     "not-highlights": "هیچ نکاتی برجسته‌ای وجود ندارد.",
     "add-delivery-instructions": "برای تحویل کالا نکته‌ای دارید؟ اضافه کنید",
     "confirmed-amount": "مقدار تایید شده",
-    "order-date":"تاریخ سفارش"
+    "order-date": "تاریخ سفارش",
+    "AccountSetting&Verification": "تنظیمات حساب و تأیید",
+    "Manage-your-profile-update-documents-and-secure-your-account": "پروفایل خود را مدیریت کنید، اسناد را به‌روزرسانی کنید و حساب‌تان را ایمن سازید",
+    "Table-of-Contents": "فهرست مطالب",
+    "View-Your-Profile": "مشاهده پروفایل",
+    "Modify/Update-your-Profile": "ویرایش/به‌روزرسانی پروفایل",
+    "Delete-Your-Account": "حذف حساب"
 }
