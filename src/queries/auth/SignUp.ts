@@ -1,3 +1,4 @@
+import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
@@ -13,7 +14,8 @@ export type SignUpResponse = {
     refreshToken: string
     accessToken: string
     available: boolean
-    ttl?:number
+    ttl?: number
+    userInit: InitUserDataType
 }
 
 export const signupAPI = async (
