@@ -599,5 +599,11 @@
     "highlights": "Highlights",
     "not-highlights": "No highlights available.",
     "add-delivery-instructions": "Add Delivery Instructions",
-    "confirmed-amount": "Confirmed amount"
+    "confirmed-amount": "Confirmed amount",
+    "AccountSetting&Verification": "Account Setting & Verification",
+    "Manage-your-profile-update-documents-and-secure-your-account": "Manage your profile, update documents, and secure your account",
+    "Table-of-Contents": "Table of Contents",
+    "View-Your-Profile": "View Your Profile",
+    "Modify/Update-your-Profile": "Modify/Update your Profile",
+    "Delete-Your-Account": "Delete Your Account"
 }

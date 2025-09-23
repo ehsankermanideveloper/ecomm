@@ -87,7 +87,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                dispatch(login(result.token)).finally(() => {
+                dispatch(login({...result?.token,userInit:result?.userInit})).finally(() => {
                     clearParams()
                     setLoading(false)
                     hideModal()
