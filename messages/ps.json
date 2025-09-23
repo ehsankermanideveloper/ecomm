@@ -634,5 +634,8 @@
     "Table-of-Contents": "د محتوا لړلیک",
     "View-Your-Profile": "خپل پروفایل وګورئ",
     "Modify/Update-your-Profile": "خپل پروفایل سم کړئ/نوی کړئ",
-    "Delete-Your-Account": "خپل حساب ړنګ کړئ"
+    "Delete-Your-Account": "خپل حساب ړنګ کړئ",
+    "requested-on": "غوښتل شوی په",
+    "under-review": "تر کتنې لاندې",
+    "delete-account-request": "ستاسو د حساب د ړنګولو غوښتنه ترلاسه شوې ده. زموږ ټیم یې اوس مهال څیړي."
 }

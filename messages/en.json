@@ -635,5 +635,8 @@
     "Table-of-Contents": "Table of Contents",
     "View-Your-Profile": "View Your Profile",
     "Modify/Update-your-Profile": "Modify/Update your Profile",
-    "Delete-Your-Account": "Delete Your Account"
+    "Delete-Your-Account": "Delete Your Account",
+    "requested-on": "Requested on",
+    "under-review": "Under Review",
+    "delete-account-request": "Your request delete your account has been received. Our team is currently reviewing it."
 }

@@ -7,7 +7,7 @@ import useProfile, { ResultRequestCode } from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import OTPInput from 'react-otp-input'
 import { toast } from 'react-toastify'
@@ -93,7 +93,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                 rules={{
                     required: true,
                 }}
-                render={({ field, fieldState }) => (
+                render={({ field }) => (
                     <OTPInput
                         {...field}
                         shouldAutoFocus
@@ -128,6 +128,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                                         },
                                     })
                                 }}
+                                disabled={verifyCode?.isPending}
                             />
                         )}
                         containerStyle={{
