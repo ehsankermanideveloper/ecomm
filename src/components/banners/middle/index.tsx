@@ -52,7 +52,7 @@ export default function BannersMiddle() {
                 query={banner?.[8]?.query}
                 className="col-span-12 row-span-2 overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
                 classContent="text-end lg:text-start text-base-white hidden"
-                classImage="w-full aspect-square lg:aspect-auto lg:mt-0"
+                classImage="w-full  lg:aspect-auto lg:mt-0"
             />
         </ContainerPrimary>
     )

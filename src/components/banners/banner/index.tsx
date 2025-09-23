@@ -32,6 +32,7 @@ export default function Banner(props: Props) {
                 className={cn('h-full w-full', props?.classImage)}
                 width={1080}
                 height={358}
+                quality={100}
             />
         </Link>
     )
