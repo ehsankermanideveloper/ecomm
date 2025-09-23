@@ -5,7 +5,6 @@ import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import { cn } from '@/lib/utils'
 import useProfile, { ResultRequestCode } from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
-import { R } from '@tanstack/react-query-devtools/build/legacy/devtools-PtxSnd7z'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -85,6 +84,9 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
             <Controller
                 name="otp"
                 control={control}
+                rules={{
+                    required: true,
+                }}
                 render={({ field, fieldState }) => (
                     <OTPInput
                         {...field}
@@ -92,7 +94,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                         numInputs={6}
                         renderSeparator={<span className="w-2" />}
                         inputType="tel"
-                        renderInput={(props, index) => (
+                        renderInput={(props) => (
                             <input
                                 {...props}
                                 className={cn(
@@ -167,7 +169,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                 >
                     {t('cancel')}
                 </Button>
-                <Button type="submit">{t('enter')}</Button>
+                <Button type="submit">{t('confirm')}</Button>
             </div>
         </form>
     )
