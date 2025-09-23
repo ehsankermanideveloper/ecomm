@@ -139,7 +139,7 @@ export const mergeCartAPI = async ({
     accessToken: string
 }): Promise<Response<CartData>> => {
     const cartId = await getCartIdFromCookies()
-    const response = await fetchWithAuth(`/v2/carts/merge1/${cartId}`, {
+    const response = await fetchWithAuth(`/v2/carts/merge/${cartId}`, {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',

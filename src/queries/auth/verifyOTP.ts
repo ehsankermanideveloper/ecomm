@@ -28,8 +28,8 @@ export type OTPResponse = {
         available?: boolean
         accessToken: string
         refreshToken: string
+        userInit: InitUserDataType
     }
-    userInit: InitUserDataType
     verified: boolean
     type: TypeOfAction
     inputType: AuthUserNameInputType
