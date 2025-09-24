@@ -53,6 +53,8 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         return () => clearTimeout(delayDebounceFn)
     }, [qty])
 
+console.log({product})
+
     return (
         <div
             className={cn(
@@ -83,6 +85,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
             )} */}
 
             <Button
+                disabled={qty <= 1}
                 data-testid="minus"
                 onClick={() => qty > 1 && setQty((lastQty) => lastQty - 1)}
                 className={cn(
@@ -106,6 +109,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
             </Button>
 
             <Button
+                disabled={product?.productInstance?.amount <= qty}
                 className="rounded-s-none border-grayscale-400 text-grayscale-950"
                 variant="outline"
                 size="icon"
