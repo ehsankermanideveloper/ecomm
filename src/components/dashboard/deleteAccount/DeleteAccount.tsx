@@ -6,6 +6,7 @@ import LayoutMobile from '@/components/mobileLayout'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useLargeScreen from '@/hooks/useLargeScreen'
+import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'
 import { Link, useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
@@ -24,6 +25,10 @@ export default function DeleteAccountPage() {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
     const { requestCode, cancelDeletion } = useProfile()
+    const { date } = useLocaleDateFNS(new Date(), {
+        dateFormat: 'MMMM d, yyyy',
+        timeFormat: 'HH:mm',
+    })
 
     const handleDeleteRequest = () => {
         requestCode
@@ -66,6 +71,24 @@ export default function DeleteAccountPage() {
                 {userData?.deletionRequestStatus ===
                 UserDeletionRequestStatusEnum.PENDING_CONFIRMATION ? (
                     <>
+                        <p className="text-grayscale-700">
+                            {t('delete-account-request')}
+                        </p>
+
+                        <div>
+                            <p className="text-grayscale-950">
+                                <strong className="text-lg capitalize">
+                                    {t('status')}:
+                                </strong>{' '}
+                                {t('under-review')}
+                            </p>
+                            <p className="text-grayscale-950">
+                                <strong className="text-lg capitalize">
+                                    {t('requested-on')}:
+                                </strong>{' '}
+                                {date}
+                            </p>
+                        </div>
                         {/* Warning Note */}
                         <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm font-normal text-yellow-700">
                             <div>
@@ -89,10 +112,10 @@ export default function DeleteAccountPage() {
                             type="button"
                             variant={'default'}
                             onClick={handleCancelRequest}
-                            loading={cancelDeletion.isPending}
-                            textLoading={false}
+                            disabled={cancelDeletion.isPending}
                         >
-                            {t('cancel-delete-request')}
+                            {t('cancel-delete-request')}{' '}
+                            {cancelDeletion.isPending ? '...' : ''}
                         </Button>
                     </>
                 ) : (
@@ -161,10 +184,10 @@ export default function DeleteAccountPage() {
                             variant={'destructive'}
                             className="bg-error-800"
                             onClick={handleDeleteRequest}
-                            loading={requestCode.isPending}
-                            textLoading={false}
+                            disabled={requestCode.isPending}
                         >
-                            {t('account-delete-request')}
+                            {t('account-delete-request')}{' '}
+                            {requestCode?.isPending ? '...' : ''}
                         </Button>
 
                         <p className="text-lg font-semibold text-error-500">
