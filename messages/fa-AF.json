@@ -635,5 +635,8 @@
     "Table-of-Contents": "فهرست مطالب",
     "View-Your-Profile": "مشاهده پروفایل",
     "Modify/Update-your-Profile": "ویرایش/به‌روزرسانی پروفایل",
-    "Delete-Your-Account": "حذف حساب"
+    "Delete-Your-Account": "حذف حساب",
+    "requested-on": "درخواست شده در",
+    "under-review": "در حال بررسی",
+    "delete-account-request": "درخواست حذف حساب کاربری شما دریافت شد. تیم ما در حال بررسی آن است."
 }
