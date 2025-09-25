@@ -25,10 +25,15 @@ export default function DeleteAccountPage() {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
     const { requestCode, cancelDeletion } = useProfile()
-    const { date } = useLocaleDateFNS(new Date(), {
-        dateFormat: 'MMMM d, yyyy',
-        timeFormat: 'HH:mm',
-    })
+    const { date } = useLocaleDateFNS(
+        userData?.deletionRequestCreatedAt
+            ? new Date(userData.deletionRequestCreatedAt)
+            : new Date(),
+        {
+            dateFormat: 'MMMM d, yyyy',
+            timeFormat: 'HH:mm',
+        }
+    )
 
     const handleDeleteRequest = () => {
         requestCode
@@ -78,13 +83,13 @@ export default function DeleteAccountPage() {
                         <div>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
-                                    {t('status')}:
+                                    ⌛ {t('status')}:
                                 </strong>{' '}
                                 {t('under-review')}
                             </p>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
-                                    {t('requested-on')}:
+                                    📅 {t('requested-on')}:
                                 </strong>{' '}
                                 {date}
                             </p>

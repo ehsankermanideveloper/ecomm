@@ -48,8 +48,6 @@ export const login = createAsyncThunk(
     ) => {
         await setSession({ accessToken, refreshToken })
         if (userInit) {
-            dispatch(setUser(userInit))
-
             try {
                 const cart = await mergeCartAPI({ accessToken })
 
@@ -65,7 +63,7 @@ export const login = createAsyncThunk(
             }
         }
 
-        return { accessToken, refreshToken }
+        return { accessToken, refreshToken, userInit }
     }
 )
 
@@ -150,11 +148,13 @@ const authSlice = createSlice({
                     action: PayloadAction<{
                         accessToken: string
                         refreshToken: string
+                        userInit: InitUserDataType
                     }>
                 ) => {
                     state.status = 'succeeded'
-                    state.accessToken = action.payload.accessToken
-                    state.refreshToken = action.payload.refreshToken
+                    state.user = action?.payload?.userInit
+                    state.accessToken = action?.payload?.accessToken
+                    state.refreshToken = action?.payload?.refreshToken
                     state.error = null
                 }
             )
