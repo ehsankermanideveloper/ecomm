@@ -83,13 +83,13 @@ export default function DeleteAccountPage() {
                         <div>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
-                                    {t('status')}:
+                                    ⌛ {t('status')}:
                                 </strong>{' '}
                                 {t('under-review')}
                             </p>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
-                                    {t('requested-on')}:
+                                    📅 {t('requested-on')}:
                                 </strong>{' '}
                                 {date}
                             </p>
