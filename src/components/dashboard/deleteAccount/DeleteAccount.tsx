@@ -25,10 +25,15 @@ export default function DeleteAccountPage() {
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
     const { requestCode, cancelDeletion } = useProfile()
-    const { date } = useLocaleDateFNS(new Date(), {
-        dateFormat: 'MMMM d, yyyy',
-        timeFormat: 'HH:mm',
-    })
+    const { date } = useLocaleDateFNS(
+        userData?.deletionRequestCreatedAt
+            ? new Date(userData.deletionRequestCreatedAt)
+            : new Date(),
+        {
+            dateFormat: 'MMMM d, yyyy',
+            timeFormat: 'HH:mm',
+        }
+    )
 
     const handleDeleteRequest = () => {
         requestCode
