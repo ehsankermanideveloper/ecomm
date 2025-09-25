@@ -5,7 +5,15 @@ import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
 import SliderLanding from '@/components/sliders/landing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import dynamic from 'next/dynamic'
+import { Metadata } from 'next'
+
+export const generateMetadata = async (): Promise<Metadata> => {
+    return {
+        title: 'خرید آنلاین در افغانستان | فروشگاه چهار سوق با پرداخت درب منزل',
+        description:
+            'فروشگاه اینترنتی چهار سوق، مرجع خرید آنلاین در افغانستان. انواع لوازم خانگی، پوشاک، مواد غذایی و الکترونیک با تحویل سریع و پرداخت در محل. ✅برای خرید کلیک کنید.',
+    }
+}
 
 export default async function IndexPage({
     params: { locale },
@@ -19,10 +27,11 @@ export default async function IndexPage({
         productCategoryWidget,
     } = await getWidgetsData({ locale })
 
-    const Header = dynamic(() => import('@/components/headers/header'))
-
     return (
         <>
+            <h1 className="sr-only">
+                خرید آنلاین در افغانستان | فروشگاه چهار سوق
+            </h1>
             <SliderLanding />
             <BannersTop />
             {productCategoryWidget && (

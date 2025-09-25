@@ -7,6 +7,12 @@ export enum VerifyStatus {
     VERIFIED = 3,
 }
 
+export enum UserDeletionRequestStatusEnum {
+    PENDING_CONFIRMATION = 'PENDING_CONFIRMATION',
+    CONFIRMED = 'CONFIRMED',
+    CANCELED = 'CANCELED',
+}
+
 export type InitUserDataType = {
     user: {
         defaultLanguage: LocaleCode
@@ -26,6 +32,8 @@ export type InitUserDataType = {
         verifiedPhone: VerifyStatus
         suspendReason: string
         suspendReasonTitle: string
+        deletionRequestStatus?: UserDeletionRequestStatusEnum
+        deletionRequestCreatedAt?: string
     }
     address?: {
         isActive: boolean

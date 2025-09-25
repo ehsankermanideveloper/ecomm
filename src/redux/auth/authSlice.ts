@@ -38,16 +38,16 @@ export const login = createAsyncThunk(
         {
             accessToken,
             refreshToken,
-        }: { accessToken: string; refreshToken: string },
+            userInit,
+        }: {
+            accessToken: string
+            refreshToken: string
+            userInit: InitUserDataType
+        },
         { dispatch }
     ) => {
         await setSession({ accessToken, refreshToken })
-
-        const response = await getUserDataInit()
-
-        if (response?.success && response?.result) {
-            dispatch(setUser(response.result))
-
+        if (userInit) {
             try {
                 const cart = await mergeCartAPI({ accessToken })
 
@@ -63,7 +63,7 @@ export const login = createAsyncThunk(
             }
         }
 
-        return { accessToken, refreshToken }
+        return { accessToken, refreshToken, userInit }
     }
 )
 
@@ -148,11 +148,13 @@ const authSlice = createSlice({
                     action: PayloadAction<{
                         accessToken: string
                         refreshToken: string
+                        userInit: InitUserDataType
                     }>
                 ) => {
                     state.status = 'succeeded'
-                    state.accessToken = action.payload.accessToken
-                    state.refreshToken = action.payload.refreshToken
+                    state.user = action?.payload?.userInit
+                    state.accessToken = action?.payload?.accessToken
+                    state.refreshToken = action?.payload?.refreshToken
                     state.error = null
                 }
             )

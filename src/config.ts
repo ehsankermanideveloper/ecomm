@@ -7,6 +7,14 @@ export const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE as
 
 export const locales = ['en', 'fa-AF', 'ps'] as const
 
+export const protectedRoutes = [
+    '/profile',
+    '/dashboard',
+    '/dashboard/*',
+    '/orders',
+    '/checkout',
+]
+
 export const localePrefix: LocalePrefix<typeof locales> = 'always'
 
 export const port = process.env.PORT || 3000
