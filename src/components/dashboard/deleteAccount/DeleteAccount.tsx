@@ -51,6 +51,7 @@ export default function DeleteAccountPage() {
         cancelDeletion.mutateAsync(undefined, {
             onSuccess: (res) => {
                 if (res.success) {
+                    router.push('/')
                     refetch()
                 }
 
