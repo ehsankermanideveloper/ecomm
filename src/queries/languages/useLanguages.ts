@@ -25,8 +25,6 @@ export default function useLanguages() {
         refetchOnMount: false,
         refetchOnReconnect: false,
         refetchOnWindowFocus: false,
-        staleTime: 1000 * 60 * 60,
-
         queryKey: ['languages'],
         queryFn: languages,
     })

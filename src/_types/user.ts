@@ -33,6 +33,7 @@ export type InitUserDataType = {
         suspendReason: string
         suspendReasonTitle: string
         deletionRequestStatus?: UserDeletionRequestStatusEnum
+        deletionRequestCreatedAt?: string
     }
     address?: {
         isActive: boolean

@@ -60,7 +60,7 @@ export default function ScrollSpyTOC({
     return (
         <ul
             className={cn(
-                'flex list-decimal justify-between lg:justify-start  flex-row gap-2  p-6 lg:flex-col',
+                'flex list-decimal justify-between lg:justify-start  flex-col gap-2  p-6 lg:flex-col',
                 className
             )}
         >
