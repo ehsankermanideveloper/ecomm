@@ -67,7 +67,7 @@ export default function Cart() {
             ['address', 'delivery', 'payment'].includes(step as string) &&
             userStatus !== 'succeeded'
         )
-            setModal(<AuthModal />,'/cart')
+            setModal('auth','/cart')
     }, [setModal, step, userStatus])
 
     useEffect(() => {
