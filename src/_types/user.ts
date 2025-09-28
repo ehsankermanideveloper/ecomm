@@ -32,6 +32,7 @@ export type InitUserDataType = {
         verifiedPhone: VerifyStatus
         suspendReason: string
         suspendReasonTitle: string
+        deletionRequestRemaining?: number
         deletionRequestStatus?: UserDeletionRequestStatusEnum
         deletionRequestCreatedAt?: string
     }

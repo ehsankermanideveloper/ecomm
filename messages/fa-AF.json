@@ -642,5 +642,14 @@
     "delete-account-confirm": "از حذف حساب کاربری‌تان اطمینان دارید؟",
     "delete-account-warning": "پس از حذف حساب کاربری، امکان بازگرداندن آن وجود ندارد. بنابراین لازم است بدانید که:",
     "delete-account-services": "امکان استفاده از خدمات چهارسوق با این حساب کاربری را نخواهید داشت.",
-    "delete-account-history": "تاریخچه سفارش‌ها و فاکتورهای شما بدون امکان بازیابی دوباره، حذف خواهد شد."
+    "delete-account-history": "تاریخچه سفارش‌ها و فاکتورهای شما بدون امکان بازیابی دوباره، حذف خواهد شد.",
+    "Account-Deletion-in-Progress": "حذف حساب در حال انجام است",
+    "Per-your-request-we-started-the-process-of-deleting-your-account-and-all-associated-data": "بنا به درخواست شما، ما روند حذف حساب کاربری و تمام داده‌های مرتبط را آغاز کرده‌ایم. این اقدام دائمی است و پس از پایان شمارش معکوس قابل بازگشت نخواهد بود.",
+    "If-you-did-not-make-this-request-please": "اگر شما این درخواست را انجام نداده‌اید، لطفاً",
+    "contact-support-team": "با تیم پشتیبانی تماس بگیرید",
+    "immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised": "بلافاصله برای اطمینان از امنیت حساب خود اقدام کنید. اقدامات غیرمجاز ممکن است نشان‌دهنده‌ی به خطر افتادن حساب شما باشد و تیم ما در ایمن‌سازی اطلاعات و جلوگیری از هرگونه فعالیت غیرمجاز دیگر به شما کمک خواهد کرد.",
+    "Time-remaining": "زمان باقی‌مانده:",
+    "Account-Status": "وضعیت حساب",
+    "Account-Created": "حساب ایجاد شده",
+    "You-can-cancel-the-deletion-any-time-before-the-countdown-ends-Once-the-timer-reaches-zero": "شما می‌توانید هر زمان قبل از پایان شمارش معکوس، حذف حساب را لغو کنید. پس از رسیدن تایمر به صفر، درخواست حذف غیرقابل بازگشت خواهد بود."
 }
