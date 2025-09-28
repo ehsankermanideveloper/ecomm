@@ -1,8 +1,10 @@
 import { Button } from '@/components/ui/button'
+import { useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+
 import React from 'react'
 import { toast } from 'react-toastify'
 
@@ -10,6 +12,7 @@ type Props = { onClose?: () => void }
 
 export default function ModalConfirmDeleteAccount({ onClose }: Props) {
     const t = useTranslations()
+    const router = useRouter()
 
     const { requestDeletion } = useProfile()
     const { refetch } = useUserData()
@@ -20,6 +23,7 @@ export default function ModalConfirmDeleteAccount({ onClose }: Props) {
                 if (res?.success) {
                     refetch()
                     onClose?.()
+                    router.push('/dashboard/profile')
                 }
 
                 toast[res?.success ? 'success' : 'warn'](res?.snackbar?.message)
