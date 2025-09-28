@@ -27,16 +27,16 @@ export default function DeleteAccountPage() {
 
     const isJalali = locale === 'fa-AF' || locale === 'ps'
 
-    const { cancelDeletion } = useProfile()
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
-            ? new Date(userData.deletionRequestCreatedAt)
-            : new Date(),
+        ? new Date(userData.deletionRequestCreatedAt)
+        : new Date(),
         {
             dateFormat: isJalali ? 'MMMM d, yyyy' : 'MMM d, yyyy',
             timeFormat: 'HH:mm',
         }
     )
+    const { cancelDeletion } = useProfile()
 
     const handleCancelRequest = () => {
         cancelDeletion.mutateAsync(undefined, {

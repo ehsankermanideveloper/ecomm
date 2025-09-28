@@ -642,5 +642,15 @@
     "delete-account-confirm": "Are you sure you want to delete your account?",
     "delete-account-warning": "After deleting the account, it cannot be restored. Therefore, you should know that:",
     "delete-account-services": "You will no longer be able to use Chaharsough services with this account.",
-    "delete-account-history": "Your order history and invoices will be permanently deleted without the possibility of recovery."
+    "delete-account-history": "Your order history and invoices will be permanently deleted without the possibility of recovery.",
+    "Account-Deletion-in-Progress": " Account Deletion in Progress",
+    "Per-your-request-we-started-the-process-of-deleting-your-account-and-all-associated-data": "Per your request, we’ve started the process of deleting your account and all associated data. This action is permanent and cannot be undone after the countdown ends.",
+    "If-you-did-not-make-this-request-please": "If you did not make this request, please",
+    "contact-support-team": "contact support team",
+    "immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised": "immediately to ensure the security of your account. Unauthorized actions may indicate that your account has been compromised, and our team will assist you in securing your information and preventing any further unauthorized activity.",
+    "Time-remaining": "Time remaining:",
+    "Account-Status": "Account Status",
+    "Account-Created": " Account Created",
+    "Cancel-Delete-Request": "Cancel Delete Request",
+    "You-can-cancel-the-deletion-any-time-before-the-countdown-ends-Once-the-timer-reaches-zero": "You can cancel the deletion any time before the countdown ends. Once the timer reaches zero, the deletion request becomes irreversible."
 }
