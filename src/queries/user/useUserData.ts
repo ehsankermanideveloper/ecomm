@@ -52,5 +52,6 @@ export default function useUserData() {
         updateUserData,
         refetchToken,
         logoutUser,
+        accessToken:data?.accessToken
     }
 }

@@ -35,7 +35,7 @@ const CreateTicket: FC<indexProps> = ({
     const authData = useAppSelector(selectAuth)
     const user = authData?.user
     if (!user)
-        return <div onClick={() => setModal(<AuthModal />)}>{trigger}</div>
+        return <div onClick={() => setModal('auth')}>{trigger}</div>
 
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (

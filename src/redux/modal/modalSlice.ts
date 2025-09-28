@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 export interface ModalState {
     isVisible: boolean
-    component: React.ReactNode | null
+    component?: 'auth' | 'logout' | null
     onCloseRedirectUrl: string | null
 }
 

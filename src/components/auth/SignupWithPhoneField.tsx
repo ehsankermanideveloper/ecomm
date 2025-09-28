@@ -71,7 +71,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     ttl:data?.result?.ttl??120,
                     typeOfUserName:InputType.VerifyPhone,
                 })
-                setModal(<AuthModal />)
+                setModal('auth')
             }
         },
     })
