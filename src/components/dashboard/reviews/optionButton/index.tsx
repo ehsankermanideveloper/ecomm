@@ -15,6 +15,7 @@ import { useCallback, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 import DeleteReViewModal from '../DeleteReViewModal'
+import CustomModal from '@/components/modals/CustomModal'
 
 type Props = {
     className?: string
@@ -75,8 +76,16 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
 
                     {t('comment-edit')}
                 </button>
+
+                <CustomModal
+                    className="z-[61] h-full w-full p-0 lg:h-fit lg:w-fit"
+                    modalName=""
+                    trigger={''}
+                    component={<DeleteReViewModal {...review} />}
+                />
+
                 <button
-                    onClick={() => setModal(<DeleteReViewModal {...review} />)}
+                    type="button"
                     className="flex items-center gap-1 text-sm text-error-600"
                 >
                     <Trash size={16} />

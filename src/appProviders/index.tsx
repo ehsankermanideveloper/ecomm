@@ -69,7 +69,6 @@ export default function AppProviders({ children }: Props) {
                 <dashboardCTX.Provider value={value}>
                     <QueryClientProvider client={queryClient}>
                         <GetInitialData />
-
                         {children}
                         <ReactToastifyProvider />
                         <ReactQueryDevtools initialIsOpen={false} />

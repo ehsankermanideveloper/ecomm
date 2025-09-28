@@ -21,7 +21,7 @@ type Props = {
 export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     const { data, isLoading, isError } = useQuery({
         queryKey: [slug],
-        refetchOnMount: false,
+        // refetchOnMount: false,
         queryFn: async () => await getProductBySlug(slug as string),
     })
     const suggestedInstance = data?.result?.suggestedProductInstances?.[0]
