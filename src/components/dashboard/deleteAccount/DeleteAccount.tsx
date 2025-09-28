@@ -10,13 +10,14 @@ import { Link, useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { ArrowLeft, Danger } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
 import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
+    const locale = useLocale()
     const t = useTranslations()
     const largeScreen = useLargeScreen()
     const { user, refetch } = useUserData()
@@ -24,13 +25,15 @@ export default function DeleteAccountPage() {
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
+    const isJalali = locale === 'fa-AF' || locale === 'ps'
+
     const { cancelDeletion } = useProfile()
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
             ? new Date(userData.deletionRequestCreatedAt)
             : new Date(),
         {
-            dateFormat: 'MMMM d, yyyy',
+            dateFormat: isJalali ? 'MMMM d, yyyy' : 'MMM d, yyyy',
             timeFormat: 'HH:mm',
         }
     )
