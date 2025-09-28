@@ -1,25 +1,23 @@
-import ContainerPrimary from '@/components/containers/primary'
-import Header from '@/components/headers/header'
-import Search from '@/components/searchPage'
+'use client'
 
-export async function generateMetadata({
-    params,
-}: {
-    params: { locale: string }
-}) {
-    const t = await import(`../../../../messages/${params.locale}.json`)
+import dynamic from 'next/dynamic'
 
-    return {
-        title: t['search'],
-    }
-}
+// export async function generateMetadata({
+//     params,
+// }: {
+//     params: { locale: string }
+// }) {
+//     const t = await import(`../../../../messages/${params.locale}.json`)
 
-export default function SearchPage() {
-    return (
-        <ContainerPrimary className="relative flex flex-col px-0 lg:gap-8">
-            <div className="px-4">
-                <Search />
-            </div>
-        </ContainerPrimary>
+
+//     return {
+//         title: t['search'],
+//     }
+// }
+
+export default function Page() {
+    const SearchPage = dynamic(
+        () => import('@/components/searchPage/SearchPage')
     )
+    return <SearchPage />
 }
