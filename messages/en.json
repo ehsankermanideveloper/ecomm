@@ -638,5 +638,9 @@
     "Delete-Your-Account": "Delete Your Account",
     "requested-on": "Requested on",
     "under-review": "Under Review",
-    "delete-account-request": "Your request delete your account has been received. Our team is currently reviewing it."
+    "delete-account-request": "Your request delete your account has been received. Our team is currently reviewing it.",
+    "delete-account-confirm": "Are you sure you want to delete your account?",
+    "delete-account-warning": "After deleting the account, it cannot be restored. Therefore, you should know that:",
+    "delete-account-services": "You will no longer be able to use Chaharsough services with this account.",
+    "delete-account-history": "Your order history and invoices will be permanently deleted without the possibility of recovery."
 }
