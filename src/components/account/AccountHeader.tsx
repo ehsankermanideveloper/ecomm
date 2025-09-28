@@ -156,7 +156,7 @@ if(status === 'loading') return <Button loading variant={'ghost'} className='hov
     ) : (
         <Button
             className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
-            onClick={() => setModal(<AuthModal onClose={hideModal} />)}
+            onClick={() => setModal('auth')}
         >
             <ProfileCircle size="1.5rem" />
             <span className="underline underline-offset-4">{t('sign-in')}</span>

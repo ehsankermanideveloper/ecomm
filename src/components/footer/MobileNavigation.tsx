@@ -26,7 +26,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
     const [selected, setSelected] = useState('Home')
 
     const showAuthForm = () => {
-        if (!user) setModal(<AuthModal onClose={hideModal} />)
+        if (!user) setModal('auth')
     }
 
     const items = [

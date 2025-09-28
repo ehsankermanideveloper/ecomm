@@ -31,8 +31,8 @@ export const newCartId = async (): Promise<string> => {
     return cartId
 }
 
-export const addCartIdToCookies = async ({ cartId }: { cartId: string }) => {
-    await Cookies.set('cartId', cartId, { expires: 10, path: '/' })
+export const addCartIdToCookies =  ({ cartId }: { cartId: string }) => {
+     Cookies.set('cartId', cartId, { expires: 10, path: '/' })
 }
 
 export const getCartIdFromCookies = async (): Promise<string | undefined> => {
