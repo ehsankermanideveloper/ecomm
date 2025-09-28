@@ -1,7 +1,6 @@
 'use client'
 
 import { UserDeletionRequestStatusEnum } from '@/_types/user'
-import OTPCode from '@/components/dashboard/CustomerProfile/component/deleteAccount/OTPCode'
 import LayoutMobile from '@/components/mobileLayout'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
@@ -12,7 +11,7 @@ import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { ArrowLeft, Danger } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { toast } from 'react-toastify'
 import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
 
@@ -25,7 +24,7 @@ export default function DeleteAccountPage() {
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
-    const { requestCode, cancelDeletion } = useProfile()
+    const { cancelDeletion } = useProfile()
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
             ? new Date(userData.deletionRequestCreatedAt)
@@ -35,18 +34,6 @@ export default function DeleteAccountPage() {
             timeFormat: 'HH:mm',
         }
     )
-
-    const handleDeleteRequest = () => {
-        requestCode
-            .mutateAsync(undefined, {
-                onSuccess: async (res) => {
-                    if (res.success) {
-                        await refetch()
-                    }
-                },
-            })
-            .finally(() => setIsModalOpen(true))
-    }
 
     const handleCancelRequest = () => {
         cancelDeletion.mutateAsync(undefined, {

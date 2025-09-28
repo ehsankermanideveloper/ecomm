@@ -1,12 +1,32 @@
 import { Button } from '@/components/ui/button'
+import useProfile from '@/queries/profile/useProfile'
+import useUserData from '@/queries/user/useUserData'
 import { Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import React from 'react'
+import { toast } from 'react-toastify'
 
 type Props = { onClose?: () => void }
 
 export default function ModalConfirmDeleteAccount({ onClose }: Props) {
     const t = useTranslations()
+
+    const { requestDeletion } = useProfile()
+    const { refetch } = useUserData()
+
+    const handleDeletion = () => {
+        requestDeletion?.mutateAsync(undefined, {
+            onSuccess: (res) => {
+                if (res?.success) {
+                    refetch()
+                    onClose?.()
+                }
+
+                toast[res?.success ? 'success' : 'warn'](res?.snackbar?.message)
+            },
+        })
+    }
+
     return (
         <div className="relative flex flex-col gap-4">
             <div className="-mt-4 flex h-12 w-12 items-center justify-center rounded-full border-8 border-error-50 bg-error-100">
@@ -35,8 +55,11 @@ export default function ModalConfirmDeleteAccount({ onClose }: Props) {
                     type="button"
                     variant="destructive"
                     className="bg-error-800"
+                    onClick={handleDeletion}
+                    disabled={requestDeletion?.isPending}
                 >
-                    {t('delete-account')}
+                    {t('delete-account')}{' '}
+                    {requestDeletion?.isPending ? '...' : ''}
                 </Button>
             </div>
         </div>
