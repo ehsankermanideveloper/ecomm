@@ -48,19 +48,15 @@ export const login = createAsyncThunk(
     ) => {
         await setSession({ accessToken, refreshToken })
         if (userInit) {
-            try {
-                const cart = await mergeCartAPI({ accessToken })
+            const cart = await mergeCartAPI({ accessToken })
 
-                if (cart?.result?.id) {
-                    await addCartIdToCookies({ cartId: cart.result.id })
-                } else {
-                    await getCartId()
-                }
-
-                await dispatch(getCartData())
-            } catch (error) {
-                toast.error('Cart initialization failed:')
+            if (cart?.result?.id) {
+                addCartIdToCookies({ cartId: cart.result.id })
+            } else {
+                await getCartId()
             }
+
+            await dispatch(getCartData())
         }
 
         return { accessToken, refreshToken, userInit }

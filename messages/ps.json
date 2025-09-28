@@ -637,5 +637,19 @@
     "Delete-Your-Account": "خپل حساب ړنګ کړئ",
     "requested-on": "غوښتل شوی په",
     "under-review": "تر کتنې لاندې",
-    "delete-account-request": "ستاسو د حساب د ړنګولو غوښتنه ترلاسه شوې ده. زموږ ټیم یې اوس مهال څیړي."
+    "delete-account-request": "ستاسو د حساب د ړنګولو غوښتنه ترلاسه شوې ده. زموږ ټیم یې اوس مهال څیړي.",
+    "delete-account-confirm": "آیا تاسو ډاډه یاست چې غواړئ خپل حساب حذف کړئ؟",
+    "delete-account-warning": "د حساب له حذفولو وروسته دا بېرته نه شي ترلاسه کېدای. نو تاسو باید پوه شئ چې:",
+    "delete-account-services": "تاسو به دا حساب سره د څلورسوغ خدماتو څخه کار وانه‌خلوئ.",
+    "delete-account-history": "ستاسو د فرمایش تاریخچه او رسیدونه به تلپاتې ډول له منځه لاړ شي او بېرته ترلاسه کېدونکي نه دي.",
+    "Account-Deletion-in-Progress": "د حساب ړنګول په پروسه کې دی",
+    "Per-your-request-we-started-the-process-of-deleting-your-account-and-all-associated-data": "ستاسو د غوښتنې له مخې، موږ د ستاسو د حساب او ټولو اړوندو معلوماتو د ړنګولو پروسه پیل کړې ده. دا عمل دايمي دی او د وخت د پای ته رسېدو وروسته بېرته نه شي راستنېدلی.",
+    "If-you-did-not-make-this-request-please": "که تاسو دا غوښتنه نه وي کړې، مهرباني وکړئ",
+    "contact-support-team": "د ملاتړ له ټیم سره اړیکه ونیسئ",
+    "immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised": "سمدستي د خپل حساب د امنیت ډاډ ترلاسه کړئ. غیر مجاز کړنې ښايي دا څرګند کړي چې ستاسو حساب زیانمن شوی دی، او زموږ ټیم به ستاسو په معلوماتو د خوندي کولو او د نورو غیر مجاز فعالیتونو د مخنیوي کې مرسته وکړي.",
+    "Time-remaining": "پاتې وخت:",
+    "Account-Status": "د حساب حالت",
+    "Account-Created": "حساب جوړ شو",
+    "Cancel-Delete-Request": "د ړنګولو غوښتنه لغوه کړئ",
+    "You-can-cancel-the-deletion-any-time-before-the-countdown-ends-Once-the-timer-reaches-zero": "تاسو کولای شئ د حساب ړنګول د وخت د پای ته رسېدو مخکې هر وخت لغوه کړئ. کله چې ټایمر صفر ته ورسېږي، د ړنګولو غوښتنه بېرته نه شي راستنېدلی."
 }

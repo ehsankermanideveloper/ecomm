@@ -1,7 +1,6 @@
 'use client'
 
 import { UserDeletionRequestStatusEnum } from '@/_types/user'
-import OTPCode from '@/components/dashboard/CustomerProfile/component/deleteAccount/OTPCode'
 import LayoutMobile from '@/components/mobileLayout'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
@@ -11,12 +10,14 @@ import { Link, useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { ArrowLeft, Danger } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
-import React, { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
 import { toast } from 'react-toastify'
+import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
+    const locale = useLocale()
     const t = useTranslations()
     const largeScreen = useLargeScreen()
     const { user, refetch } = useUserData()
@@ -24,28 +25,18 @@ export default function DeleteAccountPage() {
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
 
-    const { requestCode, cancelDeletion } = useProfile()
+    const isJalali = locale === 'fa-AF' || locale === 'ps'
+
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
-            ? new Date(userData.deletionRequestCreatedAt)
-            : new Date(),
+        ? new Date(userData.deletionRequestCreatedAt)
+        : new Date(),
         {
-            dateFormat: 'MMMM d, yyyy',
+            dateFormat: isJalali ? 'MMMM d, yyyy' : 'MMM d, yyyy',
             timeFormat: 'HH:mm',
         }
     )
-
-    const handleDeleteRequest = () => {
-        requestCode
-            .mutateAsync(undefined, {
-                onSuccess: async (res) => {
-                    if (res.success) {
-                        await refetch()
-                    }
-                },
-            })
-            .finally(() => setIsModalOpen(true))
-    }
+    const { cancelDeletion } = useProfile()
 
     const handleCancelRequest = () => {
         cancelDeletion.mutateAsync(undefined, {
@@ -185,16 +176,26 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-step3')}</li>
                         </ul>
 
-                        <Button
-                            type="button"
-                            variant={'destructive'}
-                            className="bg-error-800"
-                            onClick={handleDeleteRequest}
-                            disabled={requestCode.isPending}
-                        >
-                            {t('account-delete-request')}{' '}
-                            {requestCode?.isPending ? '...' : ''}
-                        </Button>
+                        <Modal2
+                            open={isModalOpen}
+                            onClose={() => setIsModalOpen(false)}
+                            trigger={
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    className="bg-error-800"
+                                    onClick={() => setIsModalOpen(true)}
+                                >
+                                    {t('account-delete-request')}
+                                </Button>
+                            }
+                            className="max-w-[600px]"
+                            component={
+                                <ModalConfirmDeleteAccount
+                                    onClose={() => setIsModalOpen(false)}
+                                />
+                            }
+                        />
 
                         <p className="text-lg font-semibold text-error-500">
                             {t.rich('account-delete-help', {
@@ -211,19 +212,6 @@ export default function DeleteAccountPage() {
                     </>
                 )}
             </div>
-
-            <Modal2
-                open={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                trigger
-                className="max-w-[522px]"
-                component={
-                    <OTPCode
-                        onClose={() => setIsModalOpen(false)}
-                        responseOTP={requestCode?.data?.result}
-                    />
-                }
-            />
         </LayoutMobile>
     )
 }

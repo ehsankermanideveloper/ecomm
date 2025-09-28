@@ -37,5 +37,13 @@ export default function useProfile() {
             }).then((r) => r.json()),
     })
 
-    return { requestCode, verifyCode, cancelDeletion }
+    const requestDeletion = useMutation({
+        mutationKey: ['deletion-cancel'],
+        mutationFn: async (): Promise<Response<null>> =>
+            await fetchWithAuth(`/v1/user/deletion/request`, {
+                method: 'POST',
+            }).then((r) => r.json()),
+    })
+
+    return { requestCode, verifyCode, cancelDeletion, requestDeletion }
 }

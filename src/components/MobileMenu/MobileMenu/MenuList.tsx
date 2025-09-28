@@ -59,7 +59,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
                             <Button
                                 onClick={() => {
-                                    setModal(<AuthModal onClose={hideModal} />)
+                                    setModal('auth')
                                 }}
                                 className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
                             >

@@ -1,18 +1,17 @@
 'use client'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import Modal2 from '@/components/modals/modal2'
 import ModalWriteReview from '@/components/modals/writeReview'
 import ProgressbarProductRating from '@/components/progress/product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import { useRouter } from '@/navigation'
-import { useParams } from 'next/navigation'
-import ReviewCount from '../reviewCount'
-import { useState } from 'react'
-import { useTranslations } from 'next-intl'
-import { useAppSelector } from '@/redux/store'
 import { selectAuth } from '@/redux/auth/authSlice'
-import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
-import { AuthModal } from '@/components/auth/AuthModal'
+import { useAppSelector } from '@/redux/store'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
+import { useState } from 'react'
+import ReviewCount from '../reviewCount'
 
 export default function CustomerRatings({
     productInstanceId,
@@ -79,7 +78,7 @@ export default function CustomerRatings({
                             onClick={() => {
                                 if (user) setOpen(true)
                                 else {
-                                    setModal(<AuthModal />)
+                                    setModal('auth')
                                 }
                             }}
                         >

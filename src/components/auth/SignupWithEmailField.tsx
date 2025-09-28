@@ -85,7 +85,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     setParamsFn({
                         formType: FormType.welcome,
                     })
-                setModal(<AuthModal />)
+                setModal('auth')
             }
         },
     })
