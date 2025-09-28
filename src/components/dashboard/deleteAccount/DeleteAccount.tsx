@@ -14,6 +14,7 @@ import { ArrowLeft, Danger } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import React, { useState } from 'react'
 import { toast } from 'react-toastify'
+import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
@@ -184,16 +185,26 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-step3')}</li>
                         </ul>
 
-                        <Button
-                            type="button"
-                            variant={'destructive'}
-                            className="bg-error-800"
-                            onClick={handleDeleteRequest}
-                            disabled={requestCode.isPending}
-                        >
-                            {t('account-delete-request')}{' '}
-                            {requestCode?.isPending ? '...' : ''}
-                        </Button>
+                        <Modal2
+                            open={isModalOpen}
+                            onClose={() => setIsModalOpen(false)}
+                            trigger={
+                                <Button
+                                    type="button"
+                                    variant="destructive"
+                                    className="bg-error-800"
+                                    onClick={() => setIsModalOpen(true)}
+                                >
+                                    {t('account-delete-request')}
+                                </Button>
+                            }
+                            className="max-w-[600px]"
+                            component={
+                                <ModalConfirmDeleteAccount
+                                    onClose={() => setIsModalOpen(false)}
+                                />
+                            }
+                        />
 
                         <p className="text-lg font-semibold text-error-500">
                             {t.rich('account-delete-help', {
@@ -210,19 +221,6 @@ export default function DeleteAccountPage() {
                     </>
                 )}
             </div>
-
-            <Modal2
-                open={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                trigger
-                className="max-w-[522px]"
-                component={
-                    <OTPCode
-                        onClose={() => setIsModalOpen(false)}
-                        responseOTP={requestCode?.data?.result}
-                    />
-                }
-            />
         </LayoutMobile>
     )
 }
