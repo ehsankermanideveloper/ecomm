@@ -162,7 +162,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 className="pointer-events-none select-none"
                             >
                                 <Button
-                                    disabled
+                                    //disabled
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >
