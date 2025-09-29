@@ -10,6 +10,7 @@ import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
 import useSupport from '@/queries/settings/useSupport'
+import { cn } from '@/lib/utils'
 
 interface FooterLinksProps {}
 
@@ -141,7 +142,13 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                     <div className="flex flex-col items-start justify-start gap-4">
                         <TitleList title={t('download-applications')} />
                         <div className="grid grid-cols-1 gap-2">
-                            <a href={data?.result?.androidDownloadLink}>
+                            <a
+                                href={data?.result?.androidDownloadLink}
+                                className={cn({
+                                    'pointer-events-none select-none':
+                                        process.env.NODE_ENV === 'production',
+                                })}
+                            >
                                 <Button
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
