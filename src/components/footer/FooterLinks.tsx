@@ -159,7 +159,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             </a>
                             <a
                                 href={data?.result?.iosDownloadLink as string}
-                                className="pointer-events-none select-none"
+                                className="" //"pointer-events-none select-none"
                             >
                                 <Button
                                     //disabled
