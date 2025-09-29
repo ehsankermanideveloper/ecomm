@@ -1,9 +1,10 @@
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import * as React from 'react'
 
+import useUserData from '@/queries/user/useUserData'
 import { AlertTriangle, Clock } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import useUserData from '@/queries/user/useUserData'
+import { useInterval } from 'usehooks-ts'
 
 /**
  * AccountDeletionPanel
@@ -25,16 +26,30 @@ export default function AccountDeletionPanel({
     endsAt,
     onCancel,
     className,
+    timer,
 }: {
     createdAt: Date | string
     endsAt: Date | string
     onCancel: () => void
     className?: string
+    timer?: number
 }) {
     const endTime = React.useMemo(() => new Date(endsAt).getTime(), [endsAt])
     const { refetch, status } = useUserData()
 
     const [remaining, setRemaining] = React.useState(() => endTime - Date.now())
+
+    const [time, setTime] = React.useState<number>(timer ?? 0)
+
+    useInterval(() => {
+        if (time <= 0) return
+        setTime((prev) => prev - 1)
+    }, 1000)
+
+    const minutes = Math.floor(time / 60)
+        .toString()
+        .padStart(2, '0')
+    const seconds = (time % 60).toString().padStart(2, '0')
 
     React.useEffect(() => {
         const id = setInterval(() => setRemaining(endTime - Date.now()), 1000)
@@ -88,9 +103,10 @@ export default function AccountDeletionPanel({
                             <span
                                 aria-live="polite"
                                 aria-atomic="true"
-                                className="tabular-nums"
+                                className="w-10 tabular-nums"
+                                dir="ltr"
                             >
-                                {mm}:{ss}
+                                {minutes}:{seconds}
                             </span>
                         </div>
                     </div>
