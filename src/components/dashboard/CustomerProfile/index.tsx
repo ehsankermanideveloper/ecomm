@@ -165,6 +165,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                             15 * 60 * 1000)
                                 ).toISOString()}
                                 onCancel={() => /* call your API */ {}}
+                                timer={userData?.deletionRequestRemaining}
                             />
                         )}
 
