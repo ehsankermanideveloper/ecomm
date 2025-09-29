@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
@@ -48,6 +48,10 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
             },
         })
     }
+
+    useEffect(() => {
+        refetch()
+    }, [])
 
     return (
         userData && (
