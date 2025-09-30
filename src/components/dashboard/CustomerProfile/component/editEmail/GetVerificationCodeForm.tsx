@@ -63,7 +63,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         },
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+    const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
+        e?.preventDefault()
         mutate({
             code: data.code,
             emailOrPhoneNumber: param(ParamsEnum.emailOrPhoneNumber) || '',

@@ -53,7 +53,9 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         },
     })
 
-    const onSubmit = async (data: IFormInput) => {
+    const onSubmit:SubmitHandler<IFormInput> = (data,e) => {
+        e?.preventDefault()
+        
         mutate({ emailOrPhoneNumber: data.email })
     }
 
@@ -79,7 +81,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }
 
     return (
-        <form className={cn('flex flex-col gap-6 md:max-w-md', className)}>
+        <form onSubmit={handleSubmit(onSubmit)} className={cn('flex flex-col gap-6 md:max-w-md', className)}>
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
                     {t('edit-email')}
@@ -108,10 +110,10 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             <div>
                 <Button
                     disabled={isPending}
-                    type="button"
+                    type="submit"
                     variant="default"
                     className="rounded-xl"
-                    onClick={handleSubmit(onSubmit)}
+                    
                 >
                     {t('get-code')}
                 </Button>

@@ -17,8 +17,8 @@ import { useCountdown } from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 
 export enum InputType {
-    VerifyEmail = 'VerifyEmail',
-    VerifyPhone = 'VerifyPhone',
+    VerifyEmail = 'EMAIL',
+    VerifyPhone = 'PHONE',
 }
 
 interface VerifyEmailOrMobileProps {
