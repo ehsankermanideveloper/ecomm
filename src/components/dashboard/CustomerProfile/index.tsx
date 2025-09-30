@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { type FC } from 'react'
 import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
@@ -48,10 +48,6 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
             },
         })
     }
-
-    useEffect(() => {
-        refetch()
-    }, [])
 
     return (
         userData && (
@@ -165,11 +161,15 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 createdAt="2022-09-05T16:01:00Z"
                                 endsAt={new Date(
                                     Date.now() +
-                                        (userData?.deletionRequestRemaining ??
-                                            15 * 60 * 1000)
+                                        (Number(
+                                            userData?.deletionRequestRemaining
+                                        )
+                                            ? Number(
+                                                  userData?.deletionRequestRemaining
+                                              ) * 1000
+                                            : 15 * 60 * 1000)
                                 ).toISOString()}
                                 onCancel={() => /* call your API */ {}}
-                                timer={userData?.deletionRequestRemaining}
                             />
                         )}
 
