@@ -35,13 +35,6 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
             sendOTP(data)
                 .then((data) => {
                     setParamsFn({ formType: FormType.getVerificationCode })
-                    // setParam([
-                    //     { name: 'form', value: FormType.getVerificationCode },
-                    //     {
-                    //         name: 'email',
-                    //         value: param('email') || '',
-                    //     },
-                    // ])
                 })
                 .catch((err) => {
                     setError('captchaCode', {
@@ -60,7 +53,8 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
         captcha()
     }, [])
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+    const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
+        e?.preventDefault()
         sendOTPCode.mutate({
             captchaCode: data.captchaCode,
             captchaKey: uid || '',
