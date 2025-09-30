@@ -1,4 +1,5 @@
 import { VerifyStatus } from '@/_types/user'
+import useParams from '@/components/auth/hooks/useParams'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -12,7 +13,7 @@ interface ShowFieldProps {
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     label: string | ReactNode
     status?: VerifyStatus
-    value?: string|ReactNode
+    value?: string | ReactNode
     className?: string
     modalName?: ReactNode
 }
@@ -31,6 +32,7 @@ const ShowField: FC<ShowFieldProps> = ({
         2: t('pending'),
         1: t('rejected'),
     }
+    const { clearParams } = useParams()
 
     return (
         <div
@@ -60,6 +62,7 @@ const ShowField: FC<ShowFieldProps> = ({
                         </span>
                     )}
                     <Modal2
+                        onClose={clearParams}
                         className="h-auto w-full md:max-w-md"
                         modalName={modalName}
                         component={editForm}
