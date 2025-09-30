@@ -1,6 +1,5 @@
 'use client'
 import { type FC } from 'react'
-import CopyRight from './copyRight'
 
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
@@ -19,7 +18,6 @@ const Footer: FC<indexProps> = ({}) => {
                 {/* <FeedbackSection /> */}
                 <FooterLinks />
                 {/* <DownloadSection /> */}
-                <CopyRight />
             </div>
             {(!largeScreen && pathname.includes('/product')) ||
             pathname.includes('/reviews') ? null : (
