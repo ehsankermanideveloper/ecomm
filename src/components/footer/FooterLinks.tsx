@@ -150,6 +150,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 })}
                             >
                                 <Button
+                                    disabled={
+                                        !data?.result?.androidDownloadLink
+                                    }
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >
@@ -162,7 +165,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 className=""
                             >
                                 <Button
-                                    //disabled
+                                    disabled={!data?.result?.iosDownloadLink}
                                     type="button"
                                     className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
                                 >
