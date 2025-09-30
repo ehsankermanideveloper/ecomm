@@ -1,6 +1,7 @@
 'use client'
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+
+import { usePathname, useRouter,useSearchParams } from 'next/navigation'
 import { useCallback, useMemo } from 'react'
 
 interface SetParamProps {
@@ -22,7 +23,8 @@ export default function useQueryParams() {
         (name: string) => {
             const params = new URLSearchParams(searchParams.toString())
             params.delete(name)
-            router.push(`${pathname}?${params.toString()}`)
+         
+            router.replace(`${pathname}?${params.toString()}`)
         },
         [router, pathname, searchParams]
     )
@@ -33,7 +35,8 @@ export default function useQueryParams() {
             props.forEach(({ name, value }) => {
                 params.set(name, value as string)
             })
-            router.push(`${pathname}?${params.toString()}`)
+          
+            router.replace(`${pathname}?${params.toString()}`)
         },
         [router, pathname, searchParams]
     )

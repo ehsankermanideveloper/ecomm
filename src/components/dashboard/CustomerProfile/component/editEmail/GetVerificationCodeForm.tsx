@@ -6,14 +6,15 @@ import { verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
-import { FormType } from '.'
 import { useMutation } from '@tanstack/react-query'
 
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
+import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import useUserData from '@/queries/user/useUserData'
 import { toast } from 'react-toastify'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import { FormType } from '@/components/auth/AuthModal'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -33,7 +34,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { refetch: refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
-    const { param, setParam } = useQueryParams()
+    const { param, setParamsFn } = useParamsData()
     const [timeLeft, setTimeLeft] = useState<number>(120)
 
     const {
@@ -65,7 +66,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         mutate({
             code: data.code,
-            emailOrPhoneNumber: param('email') || '',
+            emailOrPhoneNumber: param(ParamsEnum.emailOrPhoneNumber) || '',
         })
     }
     useEffect(() => {
@@ -127,19 +128,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 e.currentTarget.style.borderColor = '#3570DB'
                                 e.currentTarget.style.color = '#3570DB'
                             }}
-                             onChange={(e) => {
-                                    const value = convertToEnglishDigits(
-                                        e.target.value
-                                    )
-                                    e.target.value = value 
-                                    props.onChange?.({
-                                        ...e,
-                                        target: {
-                                            ...e.target,
-                                            value,
-                                        },
-                                    })
-                                }}
+                            onChange={(e) => {
+                                const value = convertToEnglishDigits(
+                                    e.target.value
+                                )
+                                e.target.value = value
+                                props.onChange?.({
+                                    ...e,
+                                    target: {
+                                        ...e.target,
+                                        value,
+                                    },
+                                })
+                            }}
                         />
                     )}
                     inputStyle={{
@@ -170,12 +171,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 type="button"
                                 className="cursor-pointer text-[#3570DB]"
                                 onClick={() =>
-                                    setParam([
-                                        {
-                                            name: 'form',
-                                            value: FormType.captchaCode,
-                                        },
-                                    ])
+                                    setParamsFn({
+                                        formType: FormType.captchaCode,
+                                    })
                                 }
                             >
                                 {chunks}

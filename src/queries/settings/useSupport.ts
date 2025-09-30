@@ -38,6 +38,8 @@ export type SupportResult = {
 export default function useSupport() {
     return useQuery({
         queryKey: ['support'],
+        refetchOnMount: false,
+        refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<SupportResult>> =>
             await fetchWithAuth('/v1/settings/support').then((r) => r.json()),
     })
