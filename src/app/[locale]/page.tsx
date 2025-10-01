@@ -3,6 +3,7 @@ import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
+import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
 
 import SliderLanding from '@/components/sliders/landing'
@@ -36,6 +37,15 @@ export default async function IndexPage({
                     { img: 'widgets-carousel/1.webp' },
                     { img: 'widgets-carousel/2.webp' },
                     { img: 'widgets-carousel/3.webp' },
+                ]}
+            />
+            <FaqSection
+                slides={[
+                    { img: 'widgets-FAQ/1.svg' },
+                    { img: 'widgets-FAQ/2.svg' },
+                    { img: 'widgets-FAQ/3.svg' },
+                    { img: 'widgets-FAQ/4.svg' },
+                    { img: 'widgets-FAQ/5.svg' },
                 ]}
             />
             <SliderLanding />
