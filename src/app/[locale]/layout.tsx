@@ -14,7 +14,7 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import CopyRight from '@/components/footer/copyRight'
-import FooterContent from '@/components/footer/FooterContent'
+import FooterContent from '@/components/footer/content/FooterContent'
 
 type Props = {
     params: { locale: Locale }

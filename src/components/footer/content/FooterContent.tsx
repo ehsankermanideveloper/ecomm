@@ -1,6 +1,7 @@
 import { Locale } from '@/i18n/routing'
-import ContainerPrimary from '../containers/primary'
+import ContainerPrimary from '../../containers/primary'
 import sanitizeHtml from 'sanitize-html'
+import ExpandableContent from './ExpandableContent'
 
 type ResultType = {
     success: boolean
@@ -111,23 +112,13 @@ export default async function FooterContent({ params }: Props) {
     return (
         <div className="bg-grayscale-200 py-4">
             <ContainerPrimary>
-                <div
-                    id="footer-content"
-                    dangerouslySetInnerHTML={{
-                        __html: sanitizeHtml(data?.result?.value?.html ?? '', {
-                            allowedTags: [
-                                'section',
-                                'h1',
-                                'h2',
-                                'h3',
-                                'p',
-                                'div',
-                            ],
-                            allowedAttributes: {
-                                '*': ['id', 'class', 'dir', 'lang'],
-                            },
-                        }),
-                    }}
+                <ExpandableContent
+                    html={sanitizeHtml(data?.result?.value?.html ?? '', {
+                        allowedTags: ['section', 'h1', 'h2', 'h3', 'p', 'div'],
+                        allowedAttributes: {
+                            '*': ['id', 'class', 'dir', 'lang'],
+                        },
+                    })}
                 />
 
                 <script
