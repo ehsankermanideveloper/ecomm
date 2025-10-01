@@ -9,7 +9,7 @@ import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { toast } from 'react-toastify'
 import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
 import AccountDeletionPanel from '../deleteAccount/AccountDeletonPanel'
@@ -27,6 +27,10 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const router = useRouter()
     const t = useTranslations()
     const { user, refetch } = useUserData()
+
+    useEffect(() => {
+        refetch()
+    }, [])
 
     const userData = user?.user
 
@@ -162,9 +166,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 createdAt="2022-09-05T16:01:00Z"
                                 endsAt={new Date(
                                     Date.now() +
-                                        (Number(
-                                            userData?.deletionRequestRemaining
-                                        )
+                                        (userData?.deletionRequestRemaining ||
+                                        userData?.deletionRequestRemaining == 0
                                             ? Number(
                                                   userData?.deletionRequestRemaining
                                               ) * 1000

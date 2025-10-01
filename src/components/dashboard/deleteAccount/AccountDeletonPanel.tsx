@@ -5,21 +5,6 @@ import { AlertTriangle, Clock } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import useUserData from '@/queries/user/useUserData'
 
-/**
- * AccountDeletionPanel
- * ------------------------------------------------------------
- * A composable panel that mirrors the attached design:
- *  - Yellow warning alert with title, body, link to support, and a live countdown
- *  - "Account Status" section with creation date
- *  - Right-aligned destructive button to cancel deletion
- *
- * Props:
- *  - createdAt: Date | string (ISO)
- *  - endsAt: Date | string (ISO)  -> when the deletion countdown ends
- *  - onCancel: () => void         -> handler for cancel button
- *  - className?: string           -> optional wrapper classes
- */
-
 export default function AccountDeletionPanel({
     createdAt,
     endsAt,
@@ -48,6 +33,8 @@ export default function AccountDeletionPanel({
             refetch()
         }
     }, [remaining])
+
+   
 
     const created = new Date(createdAt)
     const t = useTranslations()
@@ -147,21 +134,4 @@ function formatMs(ms: number) {
         .toString()
         .padStart(2, '0')
     return { mm, ss }
-}
-
-// Example usage (remove in production):
-export function Demo() {
-    // 15 minutes from now
-    const fifteenMinutesFromNow = new Date(
-        Date.now() + 15 * 60 * 1000
-    ).toISOString()
-    return (
-        <div className="p-6">
-            <AccountDeletionPanel
-                createdAt={new Date('2022-09-05T16:01:00')}
-                endsAt={fifteenMinutesFromNow}
-                onCancel={() => alert('Cancel deletion clicked')}
-            />
-        </div>
-    )
 }
