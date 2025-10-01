@@ -33,6 +33,13 @@ export default async function IndexPage({
     return (
         <>
             <HeroCarousel
+                slidesMobile={[
+                    { img: 'widgets-carousel/m1.webp' },
+                    { img: 'widgets-carousel/m2.webp' },
+                    { img: 'widgets-carousel/m3.webp' },
+                    { img: 'widgets-carousel/m4.webp' },
+                    { img: 'widgets-carousel/m5.webp' }
+                ]}
                 slides={[
                     { img: 'widgets-carousel/1.webp' },
                     { img: 'widgets-carousel/2.webp' },
@@ -40,6 +47,7 @@ export default async function IndexPage({
                 ]}
             />
             <FaqSection
+                className="my-10"
                 slides={[
                     { img: 'widgets-FAQ/1.svg' },
                     { img: 'widgets-FAQ/2.svg' },
@@ -48,11 +56,11 @@ export default async function IndexPage({
                     { img: 'widgets-FAQ/5.svg' },
                 ]}
             />
-            <SliderLanding />
-            <BannersTop />
             {productCategoryWidget && (
                 <CarouselCategories data={productCategoryWidget} />
             )}
+            <SliderLanding />
+            <BannersTop />
 
             {latestInChaharSough && (
                 <CarouselProducts {...latestInChaharSough} />

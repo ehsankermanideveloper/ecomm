@@ -9,6 +9,7 @@ import {
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from './NavigationButton'
+import useResponsive from '@/lib/useResponsive'
 
 type SlideItem = {
     id?: string | number
@@ -25,6 +26,7 @@ type SlideItem = {
 
 type HeroCarouselProps = {
     slides: SlideItem[]
+    slidesMobile: SlideItem[]
     aspectRatio?: string
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     loop?: boolean
@@ -37,15 +39,16 @@ type HeroCarouselProps = {
 
 export default function HeroCarousel({
     slides = [],
-    aspectRatio = '24/5',
+    slidesMobile = [],
     autoplay = { delay: 5000, pauseOnMouseEnter: true },
     loop = true,
     effect = 'slide',
-    showNav = true,
     showPagination = true,
     className = '',
     breakpoints,
 }: HeroCarouselProps) {
+    const { isDesktop } = useResponsive()
+
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop,
@@ -80,7 +83,7 @@ export default function HeroCarousel({
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-                style={{ aspectRatio }}
+                style={{ aspectRatio: isDesktop ? '24/5' : '10/5' }}
             >
                 <style>{`
         .hero-carousel { position: relative; width: 100%; display: block; }
@@ -100,7 +103,7 @@ export default function HeroCarousel({
       `}</style>
 
                 <Swiper {...swiperProps}>
-                    {slides.map((s, idx) => {
+                    {(isDesktop ? slides : slidesMobile)?.map((s, idx) => {
                         const image = (
                             <img
                                 className="slide-img swiper-lazy"
@@ -144,9 +147,9 @@ export default function HeroCarousel({
 
                         return (
                             <SwiperSlide key={s.id ?? idx}>
-                                <CarouselNavigationButton
+                                {/* <CarouselNavigationButton
                                     {...{ nextID, prevID }}
-                                />
+                                /> */}
                                 {s.href ? (
                                     <a
                                         href={s.href}
