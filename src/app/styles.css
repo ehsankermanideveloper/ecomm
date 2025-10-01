@@ -269,7 +269,11 @@ a[href^='tel:*'] {
 }
 
 #footer-content h1 {
-    @apply text-lg font-semibold leading-loose text-grayscale-950;
+    @apply text-lg font-bold leading-loose text-grayscale-950;
+}
+
+#footer-content p {
+    @apply mb-4;
 }
 
 #footer-content h2 {

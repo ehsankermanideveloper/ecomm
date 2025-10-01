@@ -6,15 +6,15 @@ import ExpandableContent from './ExpandableContent'
 type ResultType = {
     success: boolean
     result: {
-        id: string
-        createdAt: string
-        updatedAt: string
+        id?: string
+        createdAt?: string
+        updatedAt?: string
         deletedAt?: string
-        key:
+        key?:
             | 'CONTENT_fa-AF_homepage'
             | 'CONTENT_ps_homepage'
             | 'CONTENT_en_homepage'
-        value: {
+        value?: {
             id: string
             html: string
             slug: string
@@ -48,37 +48,13 @@ export default async function FooterContent({ params }: Props) {
 
     let data: ResultType = {
         success: false,
-        result: {
-            id: '',
-            createdAt: '',
-            updatedAt: '',
-            key: 'CONTENT_fa-AF_homepage',
-            value: {
-                id: '',
-                html: '',
-                slug: '',
-                title: '',
-                locale,
-                createdAt: '',
-                updatedAt: '',
-                published: false,
-            },
-        },
+        result: {},
     }
 
-    try {
-        const response = await fetch(route, { next: { revalidate: 3600 } })
-        if (!response.ok) {
-            throw new Error(`API request failed with status ${response.status}`)
-        }
-        data = await response.json()
-    } catch (error) {
-        return
-    }
+    const response = await fetch(route, { method: 'GET' })
+    data = await response.json()
 
-    if (!data?.result?.id) {
-        return null
-    }
+    if (!data?.result?.value?.html) return null
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -111,16 +87,11 @@ export default async function FooterContent({ params }: Props) {
 
     return (
         <div className="bg-grayscale-200 py-4">
+            {/* <pre dir="ltr" className="text-wrap">
+                {JSON.stringify(data?.result?.value, null, 2)}
+            </pre> */}
             <ContainerPrimary>
-                <pre dir="ltr"> {JSON.stringify(data, null, 2)}</pre>
-                <ExpandableContent
-                    html={sanitizeHtml(data?.result?.value?.html ?? '', {
-                        allowedTags: ['section', 'h1', 'h2', 'h3', 'p', 'div'],
-                        allowedAttributes: {
-                            '*': ['id', 'class', 'dir', 'lang'],
-                        },
-                    })}
-                />
+                <ExpandableContent html={data?.result?.value?.html} />
 
                 <script
                     type="application/ld+json"
