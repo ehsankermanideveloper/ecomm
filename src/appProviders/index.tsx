@@ -24,6 +24,7 @@ import 'swiper/css/pagination'
 import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
+import AppDownloadBanner from './ShowSuggestInstallApp'
 
 type HeaderType = {
     title: string
@@ -69,9 +70,10 @@ export default function AppProviders({ children }: Props) {
                 <dashboardCTX.Provider value={value}>
                     <QueryClientProvider client={queryClient}>
                         <GetInitialData />
+                        <AppDownloadBanner />
                         {children}
                         <ReactToastifyProvider />
-                        <ReactQueryDevtools initialIsOpen={false} />
+                        {/* <ReactQueryDevtools initialIsOpen={false} /> */}
                     </QueryClientProvider>
                 </dashboardCTX.Provider>
             </PersistGate>

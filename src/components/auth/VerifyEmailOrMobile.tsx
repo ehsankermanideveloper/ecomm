@@ -17,8 +17,8 @@ import { useCountdown } from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 
 export enum InputType {
-    VerifyEmail = 'VerifyEmail',
-    VerifyPhone = 'VerifyPhone',
+    VerifyEmail = 'EMAIL',
+    VerifyPhone = 'PHONE',
 }
 
 interface VerifyEmailOrMobileProps {
@@ -35,7 +35,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
     const { param, setParamsFn } = useParams()
 
-    const ttl = param(ParamsEnum.ttl)
+    const ttl = 120//param(ParamsEnum.ttl)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
@@ -76,11 +76,11 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
             })
     }
 
-    const formatTime = (time: number) => {
-        const minutes = Math.floor(time / 60)
-        const seconds = time % 60
-        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
-    }
+    // const formatTime = (time: number) => {
+    //     const minutes = Math.floor(time / 60)
+    //     const seconds = time % 60
+    //     return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
+    // }
 
     const code = watch('code')
 
@@ -99,6 +99,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                         : t('Verify-Mobile-Number')
                 }
             />
+            
             <Description
                 description={
                     <>
@@ -118,6 +119,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     </>
                 }
             />
+
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>

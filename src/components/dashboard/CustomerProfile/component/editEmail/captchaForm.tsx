@@ -1,14 +1,14 @@
+import { FormType } from '@/components/auth/AuthModal'
+import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import Captcha from '@/components/captcha'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import useQueryParams from '@/hooks/useQueryParams'
 import { sendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import { FormType } from '.'
-import { useTranslations } from 'next-intl'
 
 interface CaptchaFormProps {}
 
@@ -21,7 +21,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     const t = useTranslations()
     const [uid, setUid] = useState<string>()
     const [captcha, setCaptcha] = useState<ReactNode>()
-    const { param, setParam } = useQueryParams()
+    const { param, setParamsFn } = useParams()
 
     const {
         register,
@@ -34,13 +34,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
         mutationFn: (data: IFormInput) =>
             sendOTP(data)
                 .then((data) => {
-                    setParam([
-                        { name: 'form', value: FormType.getVerificationCode },
-                        {
-                            name: 'email',
-                            value: param('email') || '',
-                        },
-                    ])
+                    setParamsFn({ formType: FormType.getVerificationCode })
                 })
                 .catch((err) => {
                     setError('captchaCode', {
@@ -59,11 +53,12 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
         captcha()
     }, [])
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+    const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
+        e?.preventDefault()
         sendOTPCode.mutate({
             captchaCode: data.captchaCode,
             captchaKey: uid || '',
-            emailOrPhoneNumber: param('email') || '',
+            emailOrPhoneNumber: param(ParamsEnum.emailOrPhoneNumber) || '',
         })
     }
 
