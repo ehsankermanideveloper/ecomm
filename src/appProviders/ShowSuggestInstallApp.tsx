@@ -1,6 +1,8 @@
 'use client'
 import { Button } from '@/components/ui/button'
+import { Icon, Mobile } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 const IOS_STORE_URL =
     'https://apps.apple.com/app/4sough-online-commerce/id6752571635'
@@ -39,6 +41,16 @@ export default function AppDownloadBanner() {
         localStorage.setItem(LOCAL_STORAGE_KEY, 'true')
     }
     if (!visible) return null
+type CellphoneArrowDownProps = {
+    size: string;
+};
+      
+
+
+      
+    
+
+
     return (
         <div
             style={{
@@ -46,7 +58,7 @@ export default function AppDownloadBanner() {
                 bottom: 0,
                 width: '100%',
                 color: '#fff',
-                padding: '12px 16px',
+                padding: '5px 16px',
                 textAlign: 'center',
                 zIndex: 9999,
                 display: 'flex',
@@ -54,12 +66,12 @@ export default function AppDownloadBanner() {
                 alignItems: 'center',
                 animation: 'slideUp 0.4s ease-out',
             }}
-            className="bg-error-400"
+            className="border-t border-t-grayscale-100 bg-gray-50"
         >
             <Button
                 variant={'ghost'}
                 onClick={handleDismiss}
-                className="absolute start-1 top-1 p-2 text-2xl text-grayscale-100"
+                className="absolute -top-1 start-1 p-2 text-2xl text-grayscale-950"
                 aria-label="Dismiss app banner"
             >
                 ×
@@ -98,16 +110,27 @@ export default function AppDownloadBanner() {
                 }
             `}</style>
             <div className="banner-content">
-                <span className='ps-3'>
-                    📱 {t('Get-the-4Sough-app-for-a-better-experience')}
+                <span className="mx-auto flex flex-row items-center justify-center ps-3 text-primary-600">
+                    {t('Get-the-4Sough-app-for-a-better-experience')}
                 </span>
                 <a
-                    className="download-link"
+                    className="download-link mx-auto w-full max-w-[250px]"
                     href={downloadUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <Button className="w-[180px]">{t('download')}</Button>
+                    <Button className="w-full gap-2">
+                        
+                        <Image
+                            src={'images/icons/app/5.svg'}
+                            alt="ios app "
+                            width={25}
+                            height={40}
+                            className="text-white"
+                            style={{ color: '#fff' }}
+                        />
+                        {t('download-application')}
+                    </Button>
                 </a>
             </div>
         </div>
