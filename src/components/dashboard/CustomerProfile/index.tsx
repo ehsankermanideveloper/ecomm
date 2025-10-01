@@ -1,13 +1,18 @@
 'use client'
 
+import { UserDeletionRequestStatusEnum } from '@/_types/user'
 import LayoutMobile from '@/components/mobileLayout'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { Button } from '@/components/ui/button'
+import { useRouter } from '@/navigation'
+import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
+import { toast } from 'react-toastify'
 import useLocaleDateFNS from '../../../hooks/useLocaleDateFNS'
+import AccountDeletionPanel from '../deleteAccount/AccountDeletonPanel'
 import ChangePasswordForm from './component/ChangePasswordForm'
 import CreatePasswordForm from './component/CreatePasswordForm'
 import EditBirthDateForm from './component/EditBirthDateForm'
@@ -15,11 +20,6 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
-import { useRouter } from '@/navigation'
-import AccountDeletionPanel from '../deleteAccount/AccountDeletonPanel'
-import { UserDeletionRequestStatusEnum } from '@/_types/user'
-import useProfile from '@/queries/profile/useProfile'
-import { toast } from 'react-toastify'
 
 interface CustomerProfileProps {}
 
@@ -27,6 +27,11 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const router = useRouter()
     const t = useTranslations()
     const { user, refetch } = useUserData()
+
+    useEffect(() => {
+        refetch()
+    }, [])
+
     const userData = user?.user
 
     const { date, time } = useLocaleDateFNS(new Date(), {
@@ -161,9 +166,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 createdAt="2022-09-05T16:01:00Z"
                                 endsAt={new Date(
                                     Date.now() +
-                                        (Number(
-                                            userData?.deletionRequestRemaining
-                                        )
+                                        (userData?.deletionRequestRemaining ||
+                                        userData?.deletionRequestRemaining == 0
                                             ? Number(
                                                   userData?.deletionRequestRemaining
                                               ) * 1000

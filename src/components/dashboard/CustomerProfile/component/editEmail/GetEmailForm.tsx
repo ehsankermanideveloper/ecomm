@@ -12,7 +12,9 @@ import useUserData from '@/queries/user/useUserData'
 import { useMutation } from '@tanstack/react-query'
 import { Sms } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FormType } from '.'
+
+import useParams from '@/components/auth/hooks/useParams'
+import { FormType } from '@/components/auth/AuthModal'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -25,6 +27,7 @@ interface IFormInput {
 const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const t = useTranslations()
     const { user: userData } = useUserData()
+    const { setParamsFn } = useParams()
     const {
         register,
         getValues,
@@ -33,7 +36,6 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         setError,
         setValue,
     } = useForm<IFormInput>()
-    const { setParam } = useQueryParams()
 
     useEffect(() => {
         if (userData && userData?.user?.email) {
@@ -51,20 +53,19 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         },
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+    const onSubmit:SubmitHandler<IFormInput> = (data,e) => {
+        e?.preventDefault()
+        
         mutate({ emailOrPhoneNumber: data.email })
     }
 
     useEffect(() => {
         if (isSuccess && data?.success) {
             data?.result?.available === false
-                ? setParam([
-                      { name: 'form', value: FormType.captchaCode },
-                      {
-                          name: 'email',
-                          value: getValues('email'),
-                      },
-                  ])
+                ? setParamsFn({
+                      emailOrPhoneNumber: getValues('email'),
+                      formType: FormType.captchaCode,
+                  })
                 : setError('email', {
                       message: t('email-used'),
                   })
@@ -80,10 +81,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }
 
     return (
-        <form
-            onSubmit={handleSubmit(onSubmit)}
-            className={cn('flex flex-col gap-6 md:max-w-md', className)}
-        >
+        <form onSubmit={handleSubmit(onSubmit)} className={cn('flex flex-col gap-6 md:max-w-md', className)}>
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
                     {t('edit-email')}
@@ -115,6 +113,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     type="submit"
                     variant="default"
                     className="rounded-xl"
+                    
                 >
                     {t('get-code')}
                 </Button>

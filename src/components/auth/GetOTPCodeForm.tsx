@@ -49,14 +49,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
-    const codeTime = param(ParamsEnum.codeTime)
+
     const ttl = param(ParamsEnum.ttl)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
 
-    const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
+    const { secondsLeft } = useCountdown({ seconds: Number(ttl??120) })
 
     const {
         handleSubmit,
@@ -186,6 +186,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     }
                 />
             </div>
+
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>

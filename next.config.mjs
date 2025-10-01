@@ -4,7 +4,7 @@ import withPWA from 'next-pwa'
 const withNextIntl = createNextIntlPlugin()
 const withPWAConfig = withPWA({
     dest: 'public',
-    disable: true,
+    disable: false,
     register: true,
     skipWaiting: true,
 })
