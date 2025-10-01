@@ -53,16 +53,16 @@ export default function AppDownloadBanner() {
         <div
             style={{
                 position: 'fixed',
-                bottom: 0,
+                top: 0,
                 width: '100%',
                 color: '#fff',
-                padding: '5px 16px',
+                padding: '10px 16px',
                 textAlign: 'center',
                 zIndex: 9999,
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
-                animation: 'slideUp 0.4s ease-out',
+                animation: 'slideDown 0.8s ease-out',
             }}
             className="border-t border-t-grayscale-100 bg-gray-50"
         >
@@ -75,10 +75,10 @@ export default function AppDownloadBanner() {
                 ×
             </Button>
 
-            <style jsx>{`
-                @keyframes slideUp {
+            <style>{`
+                @keyframes slideDown {
                     from {
-                        transform: translateY(100%);
+                        transform: translateY(-100%);
                         opacity: 0;
                     }
                     to {
