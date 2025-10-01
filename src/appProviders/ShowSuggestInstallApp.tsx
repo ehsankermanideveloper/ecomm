@@ -41,15 +41,13 @@ export default function AppDownloadBanner() {
         localStorage.setItem(LOCAL_STORAGE_KEY, 'true')
     }
     if (!visible) return null
-type CellphoneArrowDownProps = {
-    size: string;
-};
-      
 
-
-      
-    
-
+    if ('getInstalledRelatedApps' in navigator) {
+        // @ts-ignore
+        navigator.getInstalledRelatedApps().then((apps) => {
+            console.log(apps) // Array of installed PWA or related apps
+        })
+    }
 
     return (
         <div
@@ -120,7 +118,6 @@ type CellphoneArrowDownProps = {
                     rel="noopener noreferrer"
                 >
                     <Button className="w-full gap-2">
-                        
                         <Image
                             src={'images/icons/app/5.svg'}
                             alt="ios app "
