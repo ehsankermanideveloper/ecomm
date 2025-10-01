@@ -5,6 +5,7 @@ import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 
 import SliderLanding from '@/components/sliders/landing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
@@ -33,6 +34,7 @@ export default async function IndexPage({
     return (
         <>
             <HeroCarousel
+            className='mt-5'
                 slidesMobile={[
                     { img: 'widgets-carousel/m1.webp' },
                     { img: 'widgets-carousel/m2.webp' },
@@ -59,6 +61,8 @@ export default async function IndexPage({
             {productCategoryWidget && (
                 <CarouselCategories data={productCategoryWidget} />
             )}
+
+            <SpacialDiscounts data={latestInChaharSough?.data??[]}/>
             <SliderLanding />
             <BannersTop />
 
