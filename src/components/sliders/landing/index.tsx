@@ -5,7 +5,7 @@ import Banner from '@/components/banners/banner'
 import bannerData from '@/components/banners/banner/bannerData'
 import { Locale } from '@/i18n/routing'
 import { useLocale } from 'next-intl'
-import 'swiper/css/effect-fade'
+// import 'swiper/css/effect-fade'
 
 export default function SliderLanding() {
     const locale = useLocale() as Locale

@@ -3,6 +3,8 @@ import BannersMiddle from '@/components/banners/middle'
 import BannersTop from '@/components/banners/top'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
+import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+
 import SliderLanding from '@/components/sliders/landing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Metadata } from 'next'
@@ -29,9 +31,13 @@ export default async function IndexPage({
 
     return (
         <>
-            <h1 className="sr-only">
-                خرید آنلاین در افغانستان | فروشگاه چهار سوق
-            </h1>
+            <HeroCarousel
+                slides={[
+                    { img: 'widgets-carousel/1.webp' },
+                    { img: 'widgets-carousel/2.webp' },
+                    { img: 'widgets-carousel/3.webp' },
+                ]}
+            />
             <SliderLanding />
             <BannersTop />
             {productCategoryWidget && (
