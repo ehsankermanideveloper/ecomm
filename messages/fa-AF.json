@@ -140,6 +140,7 @@
     "save": "ذخیره",
     "captcha-code": "کد کپچا را وارد کنید",
     "email-used": "این ایمیل قبلاً استفاده شده است!",
+    "verify":"تأیید",
     "verify-code-number": "کد امنیتی 6 رقمی خود را تایپ کنید",
     "password-placeholder": "رمز عبور جدید خود را وارد کنید",
     "characters": "حرف",

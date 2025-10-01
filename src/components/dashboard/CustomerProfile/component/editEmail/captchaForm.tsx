@@ -34,7 +34,14 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
         mutationFn: (data: IFormInput) =>
             sendOTP(data)
                 .then((data) => {
-                    setParamsFn({ formType: FormType.getVerificationCode })
+                    if (data?.success)
+                        setParamsFn({ formType: FormType.getVerificationCode })
+                    else {
+                        setError('captchaCode', {
+                            type: 'manual',
+                            message: data?.snackbar?.message,
+                        })
+                    }
                 })
                 .catch((err) => {
                     setError('captchaCode', {
