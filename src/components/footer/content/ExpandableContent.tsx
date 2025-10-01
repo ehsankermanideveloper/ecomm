@@ -1,9 +1,11 @@
 'use client'
 
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 export default function ExpandableContent({ html }: { html: string }) {
+    const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
     return (
@@ -34,11 +36,11 @@ export default function ExpandableContent({ html }: { html: string }) {
             >
                 {expanded ? (
                     <>
-                        Show Less <ArrowUp2 size={16} />
+                        {t('showLess')} <ArrowUp2 size={16} />
                     </>
                 ) : (
                     <>
-                        Show More <ArrowDown2 size={16} />
+                        {t('showMore')} <ArrowDown2 size={16} />
                     </>
                 )}
             </button>

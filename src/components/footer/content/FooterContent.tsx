@@ -112,6 +112,7 @@ export default async function FooterContent({ params }: Props) {
     return (
         <div className="bg-grayscale-200 py-4">
             <ContainerPrimary>
+                <pre dir="ltr"> {JSON.stringify(data, null, 2)}</pre>
                 <ExpandableContent
                     html={sanitizeHtml(data?.result?.value?.html ?? '', {
                         allowedTags: ['section', 'h1', 'h2', 'h3', 'p', 'div'],
