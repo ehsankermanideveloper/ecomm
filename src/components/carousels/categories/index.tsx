@@ -5,16 +5,19 @@ import { Link } from '@/navigation'
 import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
+import { cn } from '@/lib/utils'
 
 export default function CarouselCategories({
     data,
+    className,
 }: {
     data: WidgetsDataType['productCategoryWidget']
+    className?: string
 }) {
     if (data?.data?.length === 0) return null
 
     return (
-        <ContainerPrimary className="relative mt-10 lg:mt-20">
+        <ContainerPrimary className={cn('relative mt-10 lg:mt-20', className)}>
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"

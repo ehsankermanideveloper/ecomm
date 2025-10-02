@@ -1,3 +1,4 @@
+
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
@@ -17,6 +18,32 @@ export type MainCategory = {
             }
         },
     ]
+}
+
+export enum WidgetItemTypeEnum {
+    CATEGORY = 'CATEGORY',
+    PRODUCT = 'PRODUCT',
+    BANNER = 'BANNER',
+}
+
+export enum WidgetItemGroupEnum {
+    MAIN_CATEGORY = 'MAIN_CATEGORIES',
+    FIRST_FULL_BANNER = 'FIRST_FULL_BANNERS',
+    PRODUCT_CATEGORY = 'PRODUCT_CATEGORIES',
+    MOST_POPULAR_PRODUCT = 'MOST_POPULAR_PRODUCTS',
+    MOST_SOLD_PRODUCT = 'MOST_SOLD_PRODUCTS',
+    MOST_VIEWED_PRODUCT = 'MOST_VIEWED_PRODUCTS',
+    ALWAYS_NEEDED_IN_HOME = 'ALWAYS_NEEDED_IN_HOME',
+    FEATURED_THIS_WEEK = 'FEATURED_THIS_WEEK',
+    LATEST_IN_CHAHAR_SOUGH = 'LATEST_IN_CHAHAR_SOUGH',
+    CAROUSEL_HERO_SECTION = 'CAROUSEL_HERO_SECTION',
+    CAROUSEL_FAQ_SECTION = 'CAROUSEL_FAQ_SECTION',
+}
+
+export enum WidgetItemDataImageDeviceEnum {
+    DESKTOP = 'desktop',
+    MOBILE = 'mobile',
+    TABLET = 'tablet',
 }
 
 export interface WidgetsType {

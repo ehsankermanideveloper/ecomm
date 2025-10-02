@@ -10,6 +10,8 @@ import {
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from './NavigationButton'
 import useResponsive from '@/lib/useResponsive'
+import { useQuery } from '@tanstack/react-query'
+import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
 type SlideItem = {
     id?: string | number
@@ -49,6 +51,11 @@ export default function HeroCarousel({
 }: HeroCarouselProps) {
     const { isDesktop } = useResponsive()
 
+    const widgets = useQuery({
+        queryKey: ['widgets'],
+        queryFn: () => getWidgetsData({ locale: 'en' }),
+    })
+console.log({widgets})
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop,
@@ -103,6 +110,7 @@ export default function HeroCarousel({
       `}</style>
 
                 <Swiper {...swiperProps}>
+                    <CarouselNavigationButton {...{ nextID, prevID }} />
                     {(isDesktop ? slides : slidesMobile)?.map((s, idx) => {
                         const image = (
                             <img
@@ -147,9 +155,6 @@ export default function HeroCarousel({
 
                         return (
                             <SwiperSlide key={s.id ?? idx}>
-                                {/* <CarouselNavigationButton
-                                    {...{ nextID, prevID }}
-                                /> */}
                                 {s.href ? (
                                     <a
                                         href={s.href}

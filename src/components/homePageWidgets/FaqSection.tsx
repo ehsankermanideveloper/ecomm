@@ -10,13 +10,6 @@ import {
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
-const faqWidgetData: SlideItem[] = [
-    {
-        img: '',
-        buttonTitle: 'تضمین اصالت',
-    },
-]
-
 type SlideItem = {
     id?: string | number
     img: string
@@ -43,7 +36,7 @@ export default function FaqSection({
     className = '',
     breakpoints,
 }: FaqSectionProps) {
-    const { isDesktop } = useResponsive()
+    const { isDesktop, isTablet, isMobile } = useResponsive()
 
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
@@ -71,7 +64,7 @@ export default function FaqSection({
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-                style={{ aspectRatio: isDesktop ? '30/5' : '14/5 ' }}
+                style={{ aspectRatio: isDesktop ? '30/5' :isTablet?'20/5': '14/5 ' }}
             >
                 <Swiper
                     {...swiperProps}
