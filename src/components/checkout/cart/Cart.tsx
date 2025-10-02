@@ -10,6 +10,8 @@ import useResponsive from '@/lib/useResponsive'
 
 import { useAddresses } from '@/queries/addresses/addresses'
 import {
+    GetDeliveryDate,
+    getDeliveryDateAPI,
     placeOrderAPI,
     TypeOfPlaceOrder,
     useCartActions,
@@ -31,6 +33,7 @@ import useUserData from '@/queries/user/useUserData'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { AuthModal } from '@/components/auth/AuthModal'
 import { toast } from 'react-toastify'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -61,13 +64,12 @@ export default function Cart() {
 
     const { setHeader } = useContext(dashboardCTX) || {}
 
-    
     useEffect(() => {
         if (
             ['address', 'delivery', 'payment'].includes(step as string) &&
             userStatus !== 'succeeded'
         )
-            setModal('auth','/cart')
+            setModal('auth', '/cart')
     }, [setModal, step, userStatus])
 
     useEffect(() => {
@@ -89,6 +91,14 @@ export default function Cart() {
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
+
+    const { data: deliveryDates } = useQuery({
+        queryKey: ['DeliveryDate'],
+        queryFn: async (): Promise<GetDeliveryDate> =>
+            await getDeliveryDateAPI(cart?.shipmentMethodId as string),
+        placeholderData: keepPreviousData,
+        enabled: !!cart?.shipmentMethodId,
+    })
 
     const navigateToStep = (step: StepKey) => {
         router.push(`/${locale}/cart/${step}`, { scroll: false })
@@ -332,6 +342,10 @@ export default function Cart() {
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !cart?.address?.id) ||
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
+                        (cart?.scheduleDate &&
+                            !deliveryDates?.result
+                                ?.map((date) => date.date)
+                                .includes(cart?.scheduleDate)) ||
                         (currentStep === 'payment' && !cart?.paymentMethodId)
                     }
                     submit={currentStep === 'payment' && selectedStripe()}

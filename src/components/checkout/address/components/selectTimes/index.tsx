@@ -31,7 +31,7 @@ const SkeletonLoader: FC = () => (
 )
 
 const SelectTimes: FC<SelectTimesProps> = ({ className, cart }) => {
-    const { locale } = useParams()
+   
     const t = useTranslations()
     const translateCheckout = useTranslations()
     const { partialAddInfo } = useCartActions()
