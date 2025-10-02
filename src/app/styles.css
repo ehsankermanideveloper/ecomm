@@ -279,3 +279,19 @@ a[href^='tel:*'] {
 .swiper-wrapper {
     align-items: stretch !important;
 }
+
+#footer-content h1 {
+    @apply text-lg font-bold leading-loose text-grayscale-950;
+}
+
+#footer-content p {
+    @apply mb-4;
+}
+
+#footer-content h2 {
+    @apply font-semibold leading-normal text-grayscale-950;
+}
+
+#footer-content h3 {
+    @apply leading-normal text-grayscale-950;
+}
