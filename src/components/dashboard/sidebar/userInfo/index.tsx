@@ -19,7 +19,7 @@ export default function UserInfo({ user }: Props) {
                 <p className="m-0 text-lg font-semibold leading-none text-[#070707]">
                     {user?.firstName} {user?.lastName}
                 </p>
-                <span className="text-xs font-normal text-[#888]">
+                <span className="text-xs font-normal text-[#888]" dir="ltr">
                     {user?.email || user?.phone}
                 </span>
             </div>
