@@ -87,11 +87,10 @@ export default async function FooterContent({ params }: Props) {
 
     return (
         <div className="bg-grayscale-200 py-4">
-            {/* <pre dir="ltr" className="text-wrap">
-                {JSON.stringify(data?.result?.value, null, 2)}
-            </pre> */}
             <ContainerPrimary>
-                <ExpandableContent html={data?.result?.value?.html} />
+                <ExpandableContent
+                    html={sanitizeHtml(data?.result?.value?.html)}
+                />
 
                 <script
                     type="application/ld+json"
