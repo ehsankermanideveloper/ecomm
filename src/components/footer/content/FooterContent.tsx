@@ -85,12 +85,42 @@ export default async function FooterContent({ params }: Props) {
         },
     }
 
+    const html = sanitizeHtml(data?.result?.value?.html, {
+        allowedTags: [
+            'p',
+            'br',
+            'strong',
+            'em',
+            'u',
+            'a',
+            'ul',
+            'ol',
+            'li',
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
+        ],
+        allowedAttributes: {
+            a: ['href', 'target', 'rel'],
+            img: [
+                'src',
+                'srcset',
+                'alt',
+                'title',
+                'width',
+                'height',
+                'loading',
+            ],
+        },
+    })
+
     return (
         <div className="bg-grayscale-200 py-4">
             <ContainerPrimary>
-                <ExpandableContent
-                    html={sanitizeHtml(data?.result?.value?.html)}
-                />
+                <ExpandableContent html={html} />
 
                 <script
                     type="application/ld+json"
