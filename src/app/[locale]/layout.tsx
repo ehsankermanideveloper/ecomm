@@ -3,6 +3,7 @@ import { Children } from '@/_types'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 import { Locale, routing } from '@/i18n/routing'
+import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import {
     getMessages,
@@ -12,7 +13,8 @@ import {
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
-import { Viewport } from 'next'
+import CopyRight from '@/components/footer/copyRight'
+import FooterContent from '@/components/footer/content/FooterContent'
 
 type Props = {
     params: { locale: Locale }
@@ -85,6 +87,12 @@ export default async function LocaleLayout({
                             <ShowModalWithRedux />
                             {children}
                         </MainLayout>
+                        <div className="hidden lg:block">
+                            <FooterContent
+                                params={Promise.resolve({ locale })}
+                            />
+                            <CopyRight />
+                        </div>
                     </AppProviders>
                 </NextIntlClientProvider>
             </body>
