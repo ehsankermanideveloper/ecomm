@@ -12,33 +12,37 @@ import {
 } from 'swiper/modules'
 import useResponsive from '@/lib/useResponsive'
 import Image from 'next/image'
+import Title from './Title'
 
 export type Brand = {
-    id: string
-    name: string
-    href: string
-    title: string
-    description: string
+    id?: string
+    name?: string
+    href?: string
+    title?: string
+    description?: string
+    code?: number | string
     logo: {
         link: string
     }
 }
 
-export type ShopByBannerProps = {
+export type ShopByBrandProps = {
     data: Brand[]
     className?: string
     effect?: 'slide' | 'fade'
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     breakpoints?: Record<number, { slidesPerView: number }>
+    title?: string
 }
 
-export default function ShopByBanner({
+export default function ShopByBrand({
     data,
     className,
     effect = 'slide',
     autoplay = false,
     breakpoints,
-}: ShopByBannerProps) {
+    title,
+}: ShopByBrandProps) {
     const { isDesktop, isTablet } = useResponsive()
 
     const swiperProps = {
@@ -65,6 +69,7 @@ export default function ShopByBanner({
 
     return (
         <ContainerPrimary className={cn('', className)}>
+            {title && <Title title={title} />}
             <div
                 className={`hero-carousel ${className}`}
                 style={{
@@ -72,21 +77,21 @@ export default function ShopByBanner({
                         ? '30/5'
                         : isTablet
                           ? '20/5'
-                          : '14/5 ',
+                          : '10/5 ',
                 }}
             >
                 <Swiper
                     {...swiperProps}
-                    pagination={{
-                        type: 'progressbar',
-                    }}
+                    // pagination={{
+                    //     type: 'progressbar',
+                    // }}
                 >
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
-                            width={200}
-                            height={200}
-                                className="mx-auto  my-auto rounded-full overflow-hidden flex h-40 w-40 border border-primary-600 "
+                                width={200}
+                                height={200}
+                                className="mx-auto my-auto flex h-40 w-40 overflow-hidden rounded-full border border-primary-600"
                                 src={s?.logo?.link}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
@@ -96,7 +101,7 @@ export default function ShopByBanner({
                         return (
                             <SwiperSlide
                                 key={s.id ?? idx}
-                                className="flex h-full w-full  flex-col items-center justify-center"
+                                className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
                             >
                                 {s.href ? (

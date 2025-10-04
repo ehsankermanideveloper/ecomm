@@ -73,7 +73,7 @@ export default function AppProviders({ children }: Props) {
                         <AppDownloadBanner />
                         {children}
                         <ReactToastifyProvider />
-                        {/* <ReactQueryDevtools initialIsOpen={false} /> */}
+                        <ReactQueryDevtools initialIsOpen={false} />
                     </QueryClientProvider>
                 </dashboardCTX.Provider>
             </PersistGate>

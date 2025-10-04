@@ -1,4 +1,3 @@
-
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
@@ -38,6 +37,8 @@ export enum WidgetItemGroupEnum {
     LATEST_IN_CHAHAR_SOUGH = 'LATEST_IN_CHAHAR_SOUGH',
     CAROUSEL_HERO_SECTION = 'CAROUSEL_HERO_SECTION',
     CAROUSEL_FAQ_SECTION = 'CAROUSEL_FAQ_SECTION',
+    hot_products_of_the_week = 'hot_products_of_the_week',
+    hot_product_for_today = 'hot_product_for_today',
 }
 
 export enum WidgetItemDataImageDeviceEnum {
@@ -79,6 +80,12 @@ export interface FirstFullBanners extends WidgetsType {
 export interface LatestInChaharSough extends WidgetsType {
     typeName?: 'latest_in_chahar_sough'
 }
+export interface HotProductTorToday extends WidgetsType {
+    typeName?: 'hot_product_for_today'
+}
+export interface HotProductsOfTheWeek extends WidgetsType {
+    typeName?: 'hot_products_of_the_week'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -89,6 +96,8 @@ export type WidgetsDataType = {
     featuredThisWeek: FeaturedThisWeek | null
     firstFullBanners: FirstFullBanners | null
     latestInChaharSough: LatestInChaharSough | null
+    hotProductsOfTheWeek: HotProductsOfTheWeek | null
+    hotProductTorToday: HotProductTorToday | null
 }
 
 export type WidgetsResultType =
@@ -100,6 +109,8 @@ export type WidgetsResultType =
     | FeaturedThisWeek
     | FirstFullBanners
     | LatestInChaharSough
+    | HotProductTorToday
+    | HotProductsOfTheWeek
 
 export default async function getWidgetsData({
     locale,
@@ -157,6 +168,14 @@ export default async function getWidgetsData({
         (widget): widget is LatestInChaharSough =>
             widget?.typeName === 'latest_in_chahar_sough'
     )
+     const hotProductsOfTheWeek = widgets.find(
+        (widget): widget is HotProductsOfTheWeek =>
+            widget?.typeName === 'hot_products_of_the_week'
+    )
+     const hotProductTorToday = widgets.find(
+        (widget): widget is HotProductTorToday =>
+            widget?.typeName === 'hot_product_for_today'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -167,5 +186,9 @@ export default async function getWidgetsData({
         featuredThisWeek: featuredThisWeek ?? null,
         firstFullBanners: firstFullBanners ?? null,
         latestInChaharSough: latestInChaharSough ?? null,
+        hotProductsOfTheWeek:hotProductsOfTheWeek??null,
+        hotProductTorToday:hotProductTorToday??null
+
+
     }
 }

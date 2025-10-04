@@ -64,7 +64,8 @@ export default function FaqSection({
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-                style={{ aspectRatio: isDesktop ? '30/5' :isTablet?'20/5': '14/5 ' }}
+
+                style={{height:'100px'}}
             >
                 <Swiper
                     {...swiperProps}
@@ -75,7 +76,7 @@ export default function FaqSection({
                     {slides.map((s, idx) => {
                         const image = (
                             <img
-                                className="mx-auto my-auto flex h-40 rounded-2xl"
+                                className="mx-auto my-auto flex h-full"
                                 src={s.img}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
