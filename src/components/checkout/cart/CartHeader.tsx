@@ -28,7 +28,7 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
         <PopoverCustom>
             <PopoverTrigger className="data-[state=open] flex items-center gap-2 ps-0 text-base-black hover:!bg-transparent">
                 <ShoppingCartIcon />
-                {t('cart')}
+                {/* {t('cart')} */}
             </PopoverTrigger>
 
             {(cart?.cartItems?.length ?? 0) == 0 ? (

@@ -58,18 +58,24 @@ export function MegaMenu() {
         <div className="z-[20] w-full bg-[#F5F5F5]">
             <ContainerPrimary className="flex items-center justify-between text-base">
                 <NavigationMenu className="bg-transparent">
-                    <NavigationMenuList dir={dir}>
+                    <NavigationMenuList
+                        dir={dir}
+                        className="flex flex-row justify-start gap-6"
+                    >
                         <NavigationMenuItem>
                             <CategoryMenu />
                         </NavigationMenuItem>
                         {categories?.length > 0 &&
                             categories?.map((item) => (
-                                <NavigationMenuItem key={item.slug}>
+                                <NavigationMenuItem
+                                    key={item.slug}
+                                    className={cn(
+                                        // navigationMenuTriggerStyle(),
+                                        '  py-0 text-center text-grayscale-900 rounded-none'
+                                    )}
+                                >
                                     <Link
-                                        className={cn(
-                                            navigationMenuTriggerStyle(),
-                                            'bg-transparent'
-                                        )}
+                                        className={cn('bg-transparent')}
                                         // @ts-expect-error
                                         href={`/search/${item.slug}`}
                                     >
