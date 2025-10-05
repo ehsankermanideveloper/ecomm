@@ -1,10 +1,9 @@
 import BannersBottom from '@/components/banners/bottom'
 import CarouselCategories from '@/components/carousels/categories'
-import CarouselProducts from '@/components/carousels/products'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
-import ShopByBrand, { Brand } from '@/components/homePageWidgets/ShopByBrand'
+import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
@@ -28,8 +27,8 @@ export default async function IndexPage({
     const widgets = await getWidgetsData({ locale })
 
     const {
-        alwaysNeededInHome,
-        featuredThisWeek,
+        // alwaysNeededInHome,
+        // featuredThisWeek,
         latestInChaharSough,
         productCategoryWidget,
         hotProductTorToday,
