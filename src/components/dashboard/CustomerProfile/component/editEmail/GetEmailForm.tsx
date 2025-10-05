@@ -15,6 +15,7 @@ import { useTranslations } from 'next-intl'
 
 import useParams from '@/components/auth/hooks/useParams'
 import { FormType } from '@/components/auth/AuthModal'
+import { sendOTP } from '@/queries/auth'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -53,22 +54,49 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         },
     })
 
-    const onSubmit:SubmitHandler<IFormInput> = (data,e) => {
+    const sendOTPCode = useMutation({
+        mutationFn: sendOTP,
+    })
+
+    const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
         e?.preventDefault()
-        
+
         mutate({ emailOrPhoneNumber: data.email })
     }
 
     useEffect(() => {
-        if (isSuccess && data?.success) {
-            data?.result?.available === false
-                ? setParamsFn({
-                      emailOrPhoneNumber: getValues('email'),
-                      formType: FormType.captchaCode,
-                  })
-                : setError('email', {
-                      message: t('email-used'),
-                  })
+        if (
+            isSuccess &&
+            data?.success &&
+            data?.result?.available === false &&
+            data?.result?.needCaptcha === true
+        ) {
+            setParamsFn({
+                emailOrPhoneNumber: getValues('email'),
+                formType: FormType.captchaCode,
+            })
+        } else if (
+            isSuccess &&
+            data?.success &&
+            data?.result?.available === false &&
+            data?.result?.needCaptcha === false
+        ) {
+            sendOTPCode.mutate({
+                emailOrPhoneNumber: getValues('email'),
+                otpRequired: true,
+            })
+            setParamsFn({
+                emailOrPhoneNumber: getValues('email'),
+                formType: FormType.getVerificationCode,
+            })
+        } else if (
+            isSuccess &&
+            data?.success &&
+            data?.result?.available === true
+        ) {
+            setError('email', {
+                message: t('email-used'),
+            })
         }
         if (data?.snackbar?.message)
             setError('email', { message: data?.snackbar?.message })
@@ -81,7 +109,10 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className={cn('flex flex-col gap-6 md:max-w-md', className)}>
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className={cn('flex flex-col gap-6 md:max-w-md', className)}
+        >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
                     {t('edit-email')}
@@ -113,7 +144,6 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     type="submit"
                     variant="default"
                     className="rounded-xl"
-                    
                 >
                     {t('get-code')}
                 </Button>
