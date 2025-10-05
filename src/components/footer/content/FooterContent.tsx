@@ -1,6 +1,5 @@
 import { Locale } from '@/i18n/routing'
 import sanitizeHtml from 'sanitize-html'
-import ContainerPrimary from '../../containers/primary'
 import ExpandableContent from './ExpandableContent'
 
 type ResultType = {

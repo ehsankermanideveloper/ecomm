@@ -1,5 +1,7 @@
 import { Children } from '@/_types'
 
+import FooterContent from '@/components/footer/content/FooterContent'
+import CopyRight from '@/components/footer/copyRight'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 import { Locale, routing } from '@/i18n/routing'
@@ -13,8 +15,6 @@ import {
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
-import CopyRight from '@/components/footer/copyRight'
-import FooterContent from '@/components/footer/content/FooterContent'
 
 type Props = {
     params: { locale: Locale }
