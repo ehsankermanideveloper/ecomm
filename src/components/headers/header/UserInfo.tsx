@@ -7,16 +7,16 @@ export default function UserInfo({}) {
     return (
         <ul className="z-30 my-auto flex h-11 min-w-fit items-center justify-center gap-6">
             <li>
-                <StartSellingButtonOnHeader />
-            </li>
-            <li>
-                <AccountHeader />
+                <CartHeader />
             </li>
             <li>
                 <WishlistHeader />
             </li>
             <li>
-                <CartHeader />
+                <StartSellingButtonOnHeader />
+            </li>
+            <li>
+                <AccountHeader />
             </li>
         </ul>
     )

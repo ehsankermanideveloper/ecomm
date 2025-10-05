@@ -9,8 +9,12 @@ interface HeadUpProps {}
 const HeadUp: FC<HeadUpProps> = ({}) => {
     return (
         <ContainerPrimary className="flex justify-between gap-2 pb-4 pt-6">
+            <div className='flex flex-row justify-start gap-6 w-full max-w-[40rem]'>
+
             <LogoWithText />
             <SearchInput />
+            </div>
+
             <UserInfo />
         </ContainerPrimary>
     )
