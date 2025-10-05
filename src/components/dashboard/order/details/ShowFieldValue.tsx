@@ -23,7 +23,9 @@ const ShowFieldValue: FC<ShowFieldValueProps> = ({
                 <span className="text-grayscale-700">{fieldTitle}</span>
             )}
             {fieldValue && (
-                <span className="text-grayscale-950">{fieldValue}</span>
+                <span className="text-grayscale-950" dir="ltr">
+                    {fieldValue}
+                </span>
             )}
         </div>
     )

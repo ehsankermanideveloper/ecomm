@@ -5,9 +5,10 @@ import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
 import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
-import { useParams } from 'next/navigation'
 import { startTransition, useEffect, type FC } from 'react'
 
+import useUserData from '@/queries/user/useUserData'
+import Image from 'next/image'
 import {
     Select,
     SelectContent,
@@ -15,8 +16,6 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
-import useUserData from '@/queries/user/useUserData'
-import Image from 'next/image'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -74,7 +73,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                     )}
                 >
                     {variant === 'primary' && (
-                        <Image width={20} height={20} src={locale?.flagUrl ?? ''} alt="" />
+                        <Image
+                            width={20}
+                            height={20}
+                            src={locale?.flagUrl ?? ''}
+                            alt=""
+                        />
                     )}
 
                     {variant === 'secondary' && (
@@ -92,7 +96,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                                 value={language?.localeCode}
                             >
                                 <div className="flex items-center gap-1">
-                                    <Image height={20} width={20} src={language?.flagUrl ?? ''} alt="" />
+                                    <Image
+                                        height={20}
+                                        width={20}
+                                        src={language?.flagUrl ?? ''}
+                                        alt=""
+                                    />
                                     <span id="language-text">
                                         {language?.localeName}
                                     </span>
