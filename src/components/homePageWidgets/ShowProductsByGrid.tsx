@@ -1,15 +1,11 @@
 'use client'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import Image from 'next/image'
-import React from 'react'
-import ContainerPrimary from '../containers/primary'
 import { GiSmallFire } from 'react-icons/gi'
-import { useParams } from 'next/navigation'
-import useResponsive from '@/lib/useResponsive'
-import { Swiper, SwiperSlide } from 'swiper/react'
 import {
     A11y,
     Autoplay,
@@ -17,6 +13,8 @@ import {
     Keyboard,
     Pagination,
 } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import ContainerPrimary from '../containers/primary'
 import Title from './Title'
 
 type ShowProductsByGridProps = WidgetsType & {
