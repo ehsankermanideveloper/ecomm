@@ -4,9 +4,9 @@ import ContainerPrimary from '../containers/primary'
 import ProductItem from '../productList/products/ProductItem'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
-import HorizontalScroll from '../horizontalScroll/HorizontalScroll'
+
 import { Button } from '../ui/button'
+import HorizontalScroll from '../horizontalScroll/HorizontalScroll'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -22,7 +22,7 @@ export default function SpacialDiscounts({
             <HorizontalScroll>
                 <div
                     className={cn(
-                        'flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl bg-primary-900 p-5',
+                        'flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl bg-primary-900 p-5 no-scroll',
                         className
                     )}
                 >

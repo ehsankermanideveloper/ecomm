@@ -59,7 +59,7 @@ export default function ShowProductsByGrid({
                                 />
                             ))}
                     </section>
-                    <div className="min-h-max w-[4px] bg-grayscale-300"></div>
+                    <div className="min-h-max w-[4px] bg-grayscale-100"></div>
                     <section className="grid grid-cols-12 gap-4">
                         {data
                             ?.slice(6, 12)
@@ -155,20 +155,25 @@ const ProductCard = ({
     index: number
     className?: string
 }) => {
-    const { locale } = useParams()
+    const { isDesktop } = useResponsive()
     return (
         <Link
             className={cn(
-                'flex flex-row items-center justify-start gap-3 rounded-lg border border-l-grayscale-300 p-2 lg:border-none',
+                'flex flex-row items-center justify-start gap-3 pt-4',
+                isDesktop && [1, 2, 7, 8].includes(index)
+                    ? 'border-none'
+                    : isDesktop
+                      ? 'border-t border-t-grayscale-300'
+                      : 'rounded-lg border border-grayscale-300',
                 className
             )}
             //@ts-ignore
             href={`/product/${product?.slug}`}
         >
             <Image
-                className="w-[60px]"
-                width={60}
-                height={60}
+                className="h-[80px]"
+                width={80}
+                height={80}
                 alt={product?.title ?? ''}
                 src={product?.gallery?.[0]?.url ?? ''}
             />

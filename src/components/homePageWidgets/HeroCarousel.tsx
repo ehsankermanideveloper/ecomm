@@ -5,6 +5,7 @@ import {
     Autoplay,
     EffectFade,
     Keyboard,
+    Navigation,
     Pagination,
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -12,6 +13,7 @@ import CarouselNavigationButton from './NavigationButton'
 import useResponsive from '@/lib/useResponsive'
 import { useQuery } from '@tanstack/react-query'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 
 type SlideItem = {
     id?: string | number
@@ -55,15 +57,14 @@ export default function HeroCarousel({
         queryKey: ['widgets'],
         queryFn: () => getWidgetsData({ locale: 'en' }),
     })
-console.log({widgets})
+    console.log({ widgets })
     const swiperProps = {
-        modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
+        modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,
         speed: 700,
         effect,
         keyboard: { enabled: true },
         a11y: { enabled: true },
-
         pagination: showPagination ? { clickable: true } : false,
         autoplay: autoplay
             ? {
@@ -82,7 +83,7 @@ console.log({widgets})
     const generateId = (base: string) =>
         base.toLocaleLowerCase().split(' ').join('-')
 
-    const name = generateId('carousel')
+    const name = generateId('carousel-hero')
     const nextID = `${name}-nextId`
     const prevID = `${name}-prevId`
 
@@ -109,11 +110,19 @@ console.log({widgets})
         .hero-carousel .swiper-pagination { bottom: 18px !important; }
       `}</style>
 
-                <Swiper {...swiperProps}>
+                <Swiper
+                    navigation={{
+                        nextEl: `#${nextID}`,
+                        prevEl: `#${prevID}`,
+                    }}
+                    {...swiperProps}
+                >
                     <CarouselNavigationButton {...{ nextID, prevID }} />
                     {(isDesktop ? slides : slidesMobile)?.map((s, idx) => {
                         const image = (
-                            <img
+                            <Image
+                                width={1440}
+                                height={400}
                                 className="slide-img swiper-lazy"
                                 src={s.img}
                                 alt={s.alt || `slide-${idx + 1}`}

@@ -41,26 +41,18 @@ export default async function IndexPage({
             <HeroCarousel
                 className="mt-5"
                 slidesMobile={[
-                    { img: 'widgets-carousel/m1.webp' },
-                    { img: 'widgets-carousel/m2.webp' },
-                    { img: 'widgets-carousel/m3.webp' },
-                    { img: 'widgets-carousel/m4.webp' },
-                    { img: 'widgets-carousel/m5.webp' },
+                    { img: '/widgets-carousel/m1.webp' },
+                    { img: '/widgets-carousel/m2.webp' },
+                    { img: '/widgets-carousel/m3.webp' },
+                    { img: '/widgets-carousel/m4.webp' },
+                    { img: '/widgets-carousel/m5.webp' },
                 ]}
                 slides={[
-                    { img: 'widgets-carousel/1.webp' },
-                    { img: 'widgets-carousel/2.webp' },
-                    { img: 'widgets-carousel/3.webp' },
-                    { img: 'widgets-carousel/4.webp' },
-                    { img: 'widgets-carousel/5.webp' },
-                    { img: 'widgets-carousel/6.webp' },
-                    { img: 'widgets-carousel/7.webp' },
-                    { img: 'widgets-carousel/8.webp' },
-                    { img: 'widgets-carousel/9.webp' },
-                    { img: 'widgets-carousel/10.webp' },
-                    { img: 'widgets-carousel/11.webp' },
-                    { img: 'widgets-carousel/12.webp' },
-                    { img: 'widgets-carousel/13.webp' },
+                    { img: '/widgets-carousel/1.webp' },
+                    { img: '/widgets-carousel/2.webp' },
+                    { img: '/widgets-carousel/3.webp' },
+                    { img: '/widgets-carousel/4.webp' },
+                    { img: '/widgets-carousel/5.webp' },
                 ]}
             />
             <FaqSection

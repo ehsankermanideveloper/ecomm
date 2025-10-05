@@ -13,7 +13,7 @@ const Title = ({
     return (
         <h2
             className={cn(
-                'col-span-12 my-4 flex flex-row items-center justify-center gap-2 text-2xl font-semibold text-grayscale-700',
+                'col-span-12 my-4 flex flex-row items-center justify-center gap-2 text-xl lg:text-2xl font-semibold text-grayscale-700',
                 className
             )}
         >

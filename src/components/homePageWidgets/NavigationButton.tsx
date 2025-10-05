@@ -16,12 +16,12 @@ export default function CarouselNavigationButton({
 }: Props) {
     const dir = useDir()
     const classBtn =
-        ' flex aspect-square  p-1 items-center justify-center rounded-full shadow-lg'
+        ' flex aspect-square  p-[2px] items-center justify-center rounded-full shadow-lg'
 
     return (
         <div
             className={cn(
-                'hidden lg:flex absolute bottom-3   ms-10  z-50  w-full  justify-start gap-5',
+                'hidden lg:flex absolute bottom-3   ms-10  z-50  w-full  justify-start gap-2',
                 className
             )}
             dir={dir}
@@ -32,7 +32,7 @@ export default function CarouselNavigationButton({
                 className={`${classBtn}  bg-grayscale-900 text-grayscale-200`}
                 aria-label="preview slide"
             >
-                <ArrowLeft2 size="1.3rem" className="rtl:rotate-180" />
+                <ArrowLeft2 size="1rem" className="rtl:rotate-180" />
             </button>
             <button
                 type="button"
@@ -40,7 +40,7 @@ export default function CarouselNavigationButton({
                 id={nextID}
                 className={`${classBtn}  bg-grayscale-900 text-grayscale-200`}
             >
-                <ArrowRight2 size="1.3rem" className="rtl:rotate-180" />
+                <ArrowRight2 size="1rem" className="rtl:rotate-180" />
             </button>
         </div>
     )

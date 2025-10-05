@@ -19,6 +19,7 @@ export default function CarouselCategories({
 }) {
     if (data?.data?.length === 0) return null
 
+    
     return (
         <ContainerPrimary className={cn('relative mt-10 lg:mt-20', className)}>
             {title && <Title title={title} />}

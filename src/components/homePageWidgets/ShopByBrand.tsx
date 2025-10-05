@@ -60,10 +60,10 @@ export default function ShopByBrand({
               }
             : false,
         breakpoints: breakpoints || {
-            0: { slidesPerView: 2 },
-            500: { slidesPerView: 2.5 },
-            768: { slidesPerView: 4 },
-            1024: { slidesPerView: 5 },
+            0: { slidesPerView: 2.5 },
+            500: { slidesPerView: 3.5 },
+            768: { slidesPerView: 5.5 },
+            1024: { slidesPerView: 8 },
         },
     }
 
@@ -73,11 +73,7 @@ export default function ShopByBrand({
             <div
                 className={`hero-carousel ${className}`}
                 style={{
-                    aspectRatio: isDesktop
-                        ? '30/5'
-                        : isTablet
-                          ? '20/5'
-                          : '10/5 ',
+                //    height:'100px'
                 }}
             >
                 <Swiper
@@ -91,7 +87,7 @@ export default function ShopByBrand({
                             <Image
                                 width={200}
                                 height={200}
-                                className="mx-auto my-auto flex h-40 w-40 overflow-hidden rounded-full border border-primary-600"
+                                className="mx-auto my-auto flex h-28 w-28 overflow-hidden rounded-full border border-primary-600"
                                 src={s?.logo?.link}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
