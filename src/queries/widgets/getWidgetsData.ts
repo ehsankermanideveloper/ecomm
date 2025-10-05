@@ -19,6 +19,34 @@ export type MainCategory = {
     ]
 }
 
+export enum WidgetItemTypeEnum {
+    CATEGORY = 'CATEGORY',
+    PRODUCT = 'PRODUCT',
+    BANNER = 'BANNER',
+}
+
+export enum WidgetItemGroupEnum {
+    MAIN_CATEGORY = 'MAIN_CATEGORIES',
+    FIRST_FULL_BANNER = 'FIRST_FULL_BANNERS',
+    PRODUCT_CATEGORY = 'PRODUCT_CATEGORIES',
+    MOST_POPULAR_PRODUCT = 'MOST_POPULAR_PRODUCTS',
+    MOST_SOLD_PRODUCT = 'MOST_SOLD_PRODUCTS',
+    MOST_VIEWED_PRODUCT = 'MOST_VIEWED_PRODUCTS',
+    ALWAYS_NEEDED_IN_HOME = 'ALWAYS_NEEDED_IN_HOME',
+    FEATURED_THIS_WEEK = 'FEATURED_THIS_WEEK',
+    LATEST_IN_CHAHAR_SOUGH = 'LATEST_IN_CHAHAR_SOUGH',
+    CAROUSEL_HERO_SECTION = 'CAROUSEL_HERO_SECTION',
+    CAROUSEL_FAQ_SECTION = 'CAROUSEL_FAQ_SECTION',
+    hot_products_of_the_week = 'hot_products_of_the_week',
+    hot_product_for_today = 'hot_product_for_today',
+}
+
+export enum WidgetItemDataImageDeviceEnum {
+    DESKTOP = 'desktop',
+    MOBILE = 'mobile',
+    TABLET = 'tablet',
+}
+
 export interface WidgetsType {
     title?: string
     typeName?: string
@@ -52,6 +80,12 @@ export interface FirstFullBanners extends WidgetsType {
 export interface LatestInChaharSough extends WidgetsType {
     typeName?: 'latest_in_chahar_sough'
 }
+export interface HotProductTorToday extends WidgetsType {
+    typeName?: 'hot_product_for_today'
+}
+export interface HotProductsOfTheWeek extends WidgetsType {
+    typeName?: 'hot_products_of_the_week'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -62,6 +96,8 @@ export type WidgetsDataType = {
     featuredThisWeek: FeaturedThisWeek | null
     firstFullBanners: FirstFullBanners | null
     latestInChaharSough: LatestInChaharSough | null
+    hotProductsOfTheWeek: HotProductsOfTheWeek | null
+    hotProductTorToday: HotProductTorToday | null
 }
 
 export type WidgetsResultType =
@@ -73,6 +109,8 @@ export type WidgetsResultType =
     | FeaturedThisWeek
     | FirstFullBanners
     | LatestInChaharSough
+    | HotProductTorToday
+    | HotProductsOfTheWeek
 
 export default async function getWidgetsData({
     locale,
@@ -130,6 +168,14 @@ export default async function getWidgetsData({
         (widget): widget is LatestInChaharSough =>
             widget?.typeName === 'latest_in_chahar_sough'
     )
+     const hotProductsOfTheWeek = widgets.find(
+        (widget): widget is HotProductsOfTheWeek =>
+            widget?.typeName === 'hot_products_of_the_week'
+    )
+     const hotProductTorToday = widgets.find(
+        (widget): widget is HotProductTorToday =>
+            widget?.typeName === 'hot_product_for_today'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -140,5 +186,9 @@ export default async function getWidgetsData({
         featuredThisWeek: featuredThisWeek ?? null,
         firstFullBanners: firstFullBanners ?? null,
         latestInChaharSough: latestInChaharSough ?? null,
+        hotProductsOfTheWeek:hotProductsOfTheWeek??null,
+        hotProductTorToday:hotProductTorToday??null
+
+
     }
 }
