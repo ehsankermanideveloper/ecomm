@@ -7,7 +7,7 @@ export default function StartSellingButtonOnHeader() {
     return (
         <Button
             variant={'outline'}
-            className="border-primary-600 text-primary-600"
+            className="border-grayscale-200 text-grayscale-950"
         >
             {t('start-selling')}
         </Button>

@@ -153,7 +153,12 @@ export default async function IndexPage({
 
             {/* {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />} */}
 
-            <BannersBottom />
+            {/* <BannersBottom /> */}
+            <ShowStaticBanner
+                img={'/startSellingWidget/1.webp'}
+                imgMobile={'/startSellingWidget/1m.webp'}
+                className="lg:px-0"
+            />
             {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}

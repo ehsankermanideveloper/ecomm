@@ -37,7 +37,7 @@ export default function ShowStaticBanner({
                     src={imgMobile}
                     width={400}
                     height={270}
-                    className="w-full rounded-2xl"
+                    className="w-full rounded-xl"
                 />
             )}
         </ContainerPrimary>
