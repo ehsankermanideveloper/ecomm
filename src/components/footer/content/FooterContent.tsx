@@ -1,5 +1,4 @@
 import { Locale } from '@/i18n/routing'
-import ContainerPrimary from '../../containers/primary'
 import sanitizeHtml from 'sanitize-html'
 import ExpandableContent from './ExpandableContent'
 
@@ -118,15 +117,13 @@ export default async function FooterContent({ params }: Props) {
     })
 
     return (
-        <div className="bg-grayscale-200 py-4">
-            <ContainerPrimary>
-                <ExpandableContent html={html} />
+        <>
+            <ExpandableContent html={html} />
 
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
-            </ContainerPrimary>
-        </div>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
+        </>
     )
 }
