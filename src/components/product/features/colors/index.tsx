@@ -4,6 +4,7 @@ import useProductData from '@/queries/product/useProductData'
 import { useEffect, useMemo, useRef } from 'react'
 import { AttributesProps } from '../../type'
 import { cn } from '@/lib/utils'
+import { BsCheck2 } from 'react-icons/bs'
 
 export default function FeatureColors({
     value,
@@ -21,6 +22,8 @@ export default function FeatureColors({
         optionErrors,
         setFiledValue,
     } = useProductData()
+
+    console.log({ value, field, fieldId })
 
     const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
@@ -73,16 +76,16 @@ export default function FeatureColors({
     }
 
     return (
-        <div className="mt-6" ref={optionRef}>
+        <div className="" ref={optionRef}>
             <div className="flex items-center gap-1 text-lg text-black">
-                <span className="font-bold">{field?.name}:</span>
+                <span className="font-normal text-grayscale-700 ">{field?.name}:</span>
 
                 <span className="inline-block min-w-10 font-normal capitalize">
                     {selectedValue}
                 </span>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-3">
                 {value?.map((item) => {
                     const available = availableAttributes[index]?.includes(
                         item.value
@@ -94,16 +97,15 @@ export default function FeatureColors({
                     return (
                         <button
                             disabled={!available}
-                            style={
-                                available
-                                    ? { opacity: '100%' }
-                                    : { opacity: '40%' }
-                            }
+                            style={{
+                                opacity: available ? '100%' : '40%',
+                                background: item?.value,
+                            }}
                             type="button"
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
                             className={cn(
-                                `relative rounded-2xl border bg-white p-2 transition-colors duration-200 ${
+                                `relative rounded-full border bg-white p-0 w-10 h-10 flex flex-row  justify-center items-center transition-colors duration-200 ${
                                     isSelected(item?.value)
                                         ? 'border-primary-600'
                                         : 'border-grayscale-200'
@@ -115,12 +117,9 @@ export default function FeatureColors({
                                 else handleSelect(item?.value)
                             }}
                         >
-                            <div
-                                className="shadow-xl/20 aspect-square w-12 overflow-hidden rounded-full"
-                                style={{
-                                    backgroundColor: item.value,
-                                }}
-                            />
+                            
+                            {isSelected(item?.value) && <BsCheck2 size={28} className='text-white' />}
+
                             {!available && (
                                 <>
                                     <div className="absolute left-0 top-[50%] h-[1px] w-full rotate-45 bg-grayscale-800" />

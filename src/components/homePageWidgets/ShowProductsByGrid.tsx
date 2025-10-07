@@ -17,7 +17,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import ContainerPrimary from '../containers/primary'
 import Title from './Title'
 
-type ShowProductsByGridProps = WidgetsType & {
+type ShowProductsByGridProps = WidgetsType<ProductPLP> & {
     className?: string
     subTitle?: string
 }

@@ -16,6 +16,7 @@ import { shallowEqual, useSelector } from 'react-redux'
 import { ButtonFavoriteProps } from './type'
 import Modal2 from '@/components/modals/modal2'
 import FavoriteDelete from './FavoriteDelete'
+import { Button } from '@/components/ui/button'
 
 export default function ButtonFavorite({
     place,
@@ -84,18 +85,14 @@ export default function ButtonFavorite({
         return (
             <>
                 {style == 1 && (
-                    <button
+                    <Button
+                        variant={'ghost'}
                         type="button"
                         aria-label="favorite"
                         title="Add this product to your wish list"
-                        className={cn(
-                            'flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
-                            className
-                        )}
+                        className='p-2'
                         onClick={handleFavoriteClick}
-                        style={{
-                            boxShadow: '0px 4px 24px 0px #0000001A',
-                        }}
+                        
                         {...rest}
                         disabled={addFav.isPending || deleteFav?.isPending}
                     >
@@ -108,7 +105,7 @@ export default function ButtonFavorite({
                                 className="aspect-square w-[1em] lg:w-[1.2em]"
                             />
                         )}
-                    </button>
+                    </Button>
                 )}
 
                 {style == 2 && (
@@ -118,17 +115,12 @@ export default function ButtonFavorite({
         )
 
     return (
-        <button
+        <Button
+            variant={'ghost'}
             type="button"
             aria-label="favorite"
             title="Add this product to your wish list"
-            className={cn(
-                'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
-                className
-            )}
-            style={{
-                boxShadow: '0px 4px 24px 0px #0000001A',
-            }}
+            
             {...rest}
             onClick={() => {
                 setModal('auth')
@@ -139,6 +131,6 @@ export default function ButtonFavorite({
                 variant={status ? 'Bold' : 'Outline'}
                 className="aspect-square w-[1em] lg:w-[1.2em]"
             />
-        </button>
+        </Button>
     )
 }

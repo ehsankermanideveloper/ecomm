@@ -14,12 +14,14 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from '../../ui/accordion'
+import { cn } from '@/lib/utils'
 
 interface AboutProductProps {
     productSSR?: GetProductBySlugResult
+    className?:string
 }
 
-export default function AboutProduct({ productSSR }: AboutProductProps) {
+export default function AboutProduct({ productSSR,className }: AboutProductProps) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const { product, suggestedInstance } = useProductData()
@@ -30,10 +32,10 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
     const description = product?.description ?? productSSR?.product?.description
     const highlights = product?.highlights ?? productSSR?.product?.highlights
     return (
-        <div>
-            <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
+        <div className={cn('',className)}>
+            {/* <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('about-item')}
-            </p>
+            </p> */}
 
             <Accordion
                 type="multiple"
@@ -88,18 +90,18 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
 
                     <AccordionContent aria-label="Specification">
                         {(fieldsValue ?? [])?.length > 0 ? (
-                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5 md:grid-cols-2">
+                            <ul className="grid w-full list-disc grid-cols-1 gap-y-6 text-wrap ps-5 md:grid-cols-2">
                                 {fieldsValue?.map(
                                     ({ id, field, type, options }) => (
                                         <li
-                                            className="flex flex-row items-start justify-start capitalize"
+                                            className="flex flex-col items-start justify-start capitalize gap-2"
                                             key={`specification-item-${id}`}
                                         >
-                                            <span className="font-semibold">
-                                                {field?.name}:
+                                            <span className="font-normal text-grayscale-600">
+                                                {field?.name}
                                             </span>
 
-                                            <span className="ms-1 text-wrap">
+                                            <span className="ms-1 text-wrap font-semibold">
                                                 {(type === 'select' ||
                                                     type === 'text' ||
                                                     type === 'multi_select') &&
