@@ -143,11 +143,14 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         <TitleList title={t('download-applications')} />
                         <div className="grid grid-cols-1 gap-2">
                             <a
-                                href={data?.result?.androidDownloadLink}
-                                className={cn({
-                                    'pointer-events-none select-none':
-                                        process.env.NODE_ENV === 'production',
-                                })}
+                                href={data?.result?.androidDownloadLink || '#'}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                // className={cn({
+                                //     'pointer-events-none select-none':
+                                //         process.env.NODE_ENV === 'production' ||
+                                //         !data?.result?.androidDownloadLink,
+                                // })}
                             >
                                 <Button
                                     disabled={
@@ -161,8 +164,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 </Button>
                             </a>
                             <a
-                                href={data?.result?.iosDownloadLink as string}
-                                className=""
+                                href={data?.result?.iosDownloadLink || '#'}
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
                                 <Button
                                     disabled={!data?.result?.iosDownloadLink}
