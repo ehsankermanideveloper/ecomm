@@ -5,10 +5,10 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import useSupport from '@/queries/settings/useSupport'
 
-/** Storage key + timings */
-const STORAGE_DISMISSED_AT = 'appDownloadBannerDismissedAt' // ms timestamp of last dismiss
-const CHECK_EVERY_MS = 10 * 60 * 1000 // هر ۱۰ دقیقه
-const RESHOW_AFTER_MS = 60 * 60 * 1000 // بعد از ۱ ساعت دوباره نمایش بده
+
+const STORAGE_DISMISSED_AT = 'appDownloadBannerDismissedAt' 
+const CHECK_EVERY_MS = 10 * 60 * 1000 
+const RESHOW_AFTER_MS = 60 * 60 * 1000 
 
 function isClient() {
   return typeof window !== 'undefined'
@@ -65,14 +65,13 @@ export default function AppDownloadBanner() {
     if (!isMobile() || isWebView() || isStandalonePWA()) return
 
     const url = storeUrl()
-    // اگر هنوز لینک آماده نیست، منتظر بمان (اثر دوباره با تغییر data اجرا می‌شود)
+  
     if (!url) return
 
     const maybeShow = () => {
       const now = Date.now()
       const dismissedRaw = localStorage.getItem(STORAGE_DISMISSED_AT)
 
-      // بار اول: هنوز چیزی ثبت نشده → نمایش
       if (!dismissedRaw) {
         setVisible(true)
         return
@@ -85,22 +84,18 @@ export default function AppDownloadBanner() {
         return
       }
 
-      // اگر بیش از ۱ ساعت از آخرین بستن گذشته، دوباره نمایش بده
       if (now - dismissedAt >= RESHOW_AFTER_MS) {
         setVisible(true)
       }
     }
 
-    // چک اولیه (نمایش در اولین بازدید)
     maybeShow()
 
-    // هر ۱۰ دقیقه چک کن
     intervalRef.current = window.setInterval(maybeShow, CHECK_EVERY_MS) as unknown as number
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-    // با تغییر لینک‌ها (پس از لود useSupport) دوباره منطق اجرا شود
   }, [data?.result?.iosDownloadLink, data?.result?.androidDownloadLink])
 
   const handleDismiss = () => {
@@ -113,7 +108,6 @@ export default function AppDownloadBanner() {
   const url = storeUrl()
   if (!url) return null
 
-  // Optional: اگر اپ نصب بود، می‌تونی مخفی کنی
   if ('getInstalledRelatedApps' in navigator) {
     // @ts-ignore
     navigator.getInstalledRelatedApps().then((apps: any[]) => {
@@ -175,7 +169,6 @@ export default function AppDownloadBanner() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
-            // اگر خواستی با کلیک هم مثل بستن، دفعه بعد ۱ ساعت بعد نشان داده شود:
             try { localStorage.setItem(STORAGE_DISMISSED_AT, String(Date.now())) } catch {}
           }}
         >
