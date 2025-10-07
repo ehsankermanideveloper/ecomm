@@ -47,46 +47,68 @@ export enum WidgetItemDataImageDeviceEnum {
     TABLET = 'tablet',
 }
 
-export interface WidgetsType {
+export interface WidgetsType<T> {
     title?: string
     typeName?: string
-    data?: ProductPLP[]
+    data?: T[]
     viewAll?: {
         exist: boolean
         url: string
     }
 }
-export interface MostPopularProductsWidget extends WidgetsType {
-    typeName?: 'most_popular_products'
-}
-export interface MostSoldProductsWidget extends WidgetsType {
-    typeName?: 'most_sold_products'
-}
-export interface MostViewedProductsWidget extends WidgetsType {
-    typeName?: 'most_viewed_products'
-}
-export interface ProductCategoryWidget extends WidgetsType {
-    typeName?: 'product_categories'
-}
-export interface AlwaysNeededInHome extends WidgetsType {
-    typeName?: 'always_needed_in_home'
-}
-export interface FeaturedThisWeek extends WidgetsType {
-    typeName?: 'featured_this_week'
-}
-export interface FirstFullBanners extends WidgetsType {
-    typeName?: 'first_full_banners'
-}
-export interface LatestInChaharSough extends WidgetsType {
-    typeName?: 'latest_in_chahar_sough'
-}
-export interface HotProductTorToday extends WidgetsType {
-    typeName?: 'hot_product_for_today'
-}
-export interface HotProductsOfTheWeek extends WidgetsType {
-    typeName?: 'hot_products_of_the_week'
+export type ShopByBrandItem = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    name: string
+    slug: string
+    title: string
+    description: string
+    code: string
+    status: number
+    metaTitle: string
+    metaDescription: string
+    seoKeywords: string
+    totalProductsCount: number
+    logo: {
+        id: string
+        link: string
+    }
 }
 
+export interface MostPopularProductsWidget extends WidgetsType<ProductPLP> {
+    typeName?: 'most_popular_products'
+}
+export interface MostSoldProductsWidget extends WidgetsType<ProductPLP> {
+    typeName?: 'most_sold_products'
+}
+export interface MostViewedProductsWidget extends WidgetsType<ProductPLP> {
+    typeName?: 'most_viewed_products'
+}
+export interface ProductCategoryWidget extends WidgetsType<ProductPLP> {
+    typeName?: 'product_categories'
+}
+export interface AlwaysNeededInHome extends WidgetsType<ProductPLP> {
+    typeName?: 'always_needed_in_home'
+}
+export interface FeaturedThisWeek extends WidgetsType<ProductPLP> {
+    typeName?: 'featured_this_week'
+}
+export interface FirstFullBanners extends WidgetsType<ProductPLP> {
+    typeName?: 'first_full_banners'
+}
+export interface LatestInChaharSough extends WidgetsType<ProductPLP> {
+    typeName?: 'latest_in_chahar_sough'
+}
+export interface HotProductTorToday extends WidgetsType<ProductPLP> {
+    typeName?: 'hot_product_for_today'
+}
+export interface HotProductsOfTheWeek extends WidgetsType<ProductPLP> {
+    typeName?: 'hot_products_of_the_week'
+}
+export interface ShopByBrandWidget extends WidgetsType<ShopByBrandItem> {
+    typeName?: 'shop_by_brand'
+}
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
     mostSoldProductsWidget: MostSoldProductsWidget | null
@@ -98,6 +120,7 @@ export type WidgetsDataType = {
     latestInChaharSough: LatestInChaharSough | null
     hotProductsOfTheWeek: HotProductsOfTheWeek | null
     hotProductTorToday: HotProductTorToday | null
+    shopByBrand: ShopByBrandWidget | null
 }
 
 export type WidgetsResultType =
@@ -111,6 +134,7 @@ export type WidgetsResultType =
     | LatestInChaharSough
     | HotProductTorToday
     | HotProductsOfTheWeek
+    | ShopByBrandWidget
 
 export default async function getWidgetsData({
     locale,
@@ -168,13 +192,17 @@ export default async function getWidgetsData({
         (widget): widget is LatestInChaharSough =>
             widget?.typeName === 'latest_in_chahar_sough'
     )
-     const hotProductsOfTheWeek = widgets.find(
+    const hotProductsOfTheWeek = widgets.find(
         (widget): widget is HotProductsOfTheWeek =>
             widget?.typeName === 'hot_products_of_the_week'
     )
-     const hotProductTorToday = widgets.find(
+    const hotProductTorToday = widgets.find(
         (widget): widget is HotProductTorToday =>
             widget?.typeName === 'hot_product_for_today'
+    )
+    const shopByBrand = widgets.find(
+        (widget): widget is ShopByBrandItem =>
+            widget?.typeName === 'shop_by_brand'
     )
 
     return {
@@ -186,9 +214,8 @@ export default async function getWidgetsData({
         featuredThisWeek: featuredThisWeek ?? null,
         firstFullBanners: firstFullBanners ?? null,
         latestInChaharSough: latestInChaharSough ?? null,
-        hotProductsOfTheWeek:hotProductsOfTheWeek??null,
-        hotProductTorToday:hotProductTorToday??null
-
-
+        hotProductsOfTheWeek: hotProductsOfTheWeek ?? null,
+        hotProductTorToday: hotProductTorToday ?? null,
+        shopByBrand: shopByBrand ?? null,
     }
 }

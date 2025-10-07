@@ -33,6 +33,7 @@ export default async function IndexPage({
         productCategoryWidget,
         hotProductTorToday,
         hotProductsOfTheWeek,
+        shopByBrand,
     } = widgets
 
     return (
@@ -92,46 +93,12 @@ export default async function IndexPage({
                     { img: '/widgets-categoryPromotionalBanner/4.webp' },
                 ]}
             />
-            <ShopByBrand
-                title={'محبوب‌ترین برندها'}
-                data={[
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/1.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/2.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/3.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/4.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/5.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/6.svg',
-                        },
-                    },
-                    {
-                        logo: {
-                            link: '/widgets-shopByBrand/7.svg',
-                        },
-                    },
-                ]}
-            />
+            {shopByBrand && (
+                <ShopByBrand
+                    title={'محبوب‌ترین برندها'}
+                    data={shopByBrand?.data ?? []}
+                />
+            )}
 
             {hotProductsOfTheWeek && (
                 <ShowProductsByGrid
