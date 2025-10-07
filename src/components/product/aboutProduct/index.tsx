@@ -40,25 +40,27 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                 defaultValue={['highlights', 'item-1', 'item-2']}
                 className="w-full"
             >
-                <AccordionItem value="highlights">
-                    <AccordionTrigger
-                        className="text-xs font-bold text-grayscale-950 lg:text-lg"
-                        aria-label="highlights"
-                    >
-                        {t('highlights')}
-                    </AccordionTrigger>
-                    <AccordionContent className="text-grayscale-800">
-                        {highlights && highlights.length > 0 ? (
-                            <ul className="list-disc space-y-3 ps-5">
-                                {highlights.map((item) => (
-                                    <li key={item}>{item}</li>
-                                ))}
-                            </ul>
-                        ) : (
-                            <p>{translateProduct('not-highlights')}</p>
-                        )}
-                    </AccordionContent>
-                </AccordionItem>
+                {highlights && highlights?.length > 0 && (
+                    <AccordionItem value="highlights">
+                        <AccordionTrigger
+                            className="text-xs font-bold text-grayscale-950 lg:text-lg"
+                            aria-label="highlights"
+                        >
+                            {t('highlights')}
+                        </AccordionTrigger>
+                        <AccordionContent className="text-grayscale-800">
+                            {highlights && highlights.length > 0 ? (
+                                <ul className="list-disc space-y-3 ps-5">
+                                    {highlights.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p>{translateProduct('not-highlights')}</p>
+                            )}
+                        </AccordionContent>
+                    </AccordionItem>
+                )}
                 <AccordionItem value="item-1">
                     <AccordionTrigger
                         className="text-xs font-bold text-grayscale-950 lg:text-lg"
