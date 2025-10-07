@@ -146,15 +146,14 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 href={data?.result?.androidDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={cn({
-                                    'pointer-events-none select-none':
-                                        process.env.NODE_ENV === 'production' ||
-                                        !data?.result?.androidDownloadLink,
-                                })}
+                                // className={cn({
+                                //     'pointer-events-none select-none':
+                                //         process.env.NODE_ENV === 'production' ||
+                                //         !data?.result?.androidDownloadLink,
+                                // })}
                             >
                                 <Button
                                     disabled={
-                                        process.env.NODE_ENV === 'production' ||
                                         !data?.result?.androidDownloadLink
                                     }
                                     type="button"
