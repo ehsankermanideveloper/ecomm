@@ -34,26 +34,14 @@ export default async function IndexPage({
         hotProductTorToday,
         hotProductsOfTheWeek,
         shopByBrand,
+        carouselHeroSection,
     } = widgets
 
     return (
         <>
             <HeroCarousel
                 className="mt-5"
-                slidesMobile={[
-                    { img: '/widgets-carousel/m1.webp' },
-                    { img: '/widgets-carousel/m2.webp' },
-                    { img: '/widgets-carousel/m3.webp' },
-                    { img: '/widgets-carousel/m4.webp' },
-                    { img: '/widgets-carousel/m5.webp' },
-                ]}
-                slides={[
-                    { img: '/widgets-carousel/1.webp' },
-                    { img: '/widgets-carousel/2.webp' },
-                    { img: '/widgets-carousel/3.webp' },
-                    { img: '/widgets-carousel/4.webp' },
-                    { img: '/widgets-carousel/5.webp' },
-                ]}
+                slides={carouselHeroSection?.data ?? []}
             />
             <FaqSection
                 className="my-10"

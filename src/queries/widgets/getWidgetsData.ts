@@ -2,6 +2,8 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
+
+export enum Device{'desktop','mobile'}
 export type MainCategory = {
     id: string
     name: string
@@ -17,6 +19,40 @@ export type MainCategory = {
             }
         },
     ]
+}
+
+export type BannerData = {
+    id:string
+    createdAt:string
+    updatedAt:string
+    deletedAt:string
+    group:string
+    type:string
+    productId: null
+    categoryId: null
+    brandId: null
+    priority: 0
+    data: {
+        img: {
+            desktop: {
+                id: string
+                file: {
+                    link: string
+                    mimeType: string
+                }
+                device: Device
+            }
+            mobile: {
+                id: string
+                file: {
+                    link: string
+                    mimeType: string
+                }
+                device: Device
+            }
+        }
+        href: string
+    }
 }
 
 export enum WidgetItemTypeEnum {
@@ -109,6 +145,10 @@ export interface HotProductsOfTheWeek extends WidgetsType<ProductPLP> {
 export interface ShopByBrandWidget extends WidgetsType<ShopByBrandItem> {
     typeName?: 'shop_by_brand'
 }
+export interface CarouselHeroSection extends WidgetsType<BannerData> {
+    typeName?: 'carousel_hero_section'
+}
+
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
     mostSoldProductsWidget: MostSoldProductsWidget | null
@@ -121,6 +161,7 @@ export type WidgetsDataType = {
     hotProductsOfTheWeek: HotProductsOfTheWeek | null
     hotProductTorToday: HotProductTorToday | null
     shopByBrand: ShopByBrandWidget | null
+    carouselHeroSection: CarouselHeroSection | null
 }
 
 export type WidgetsResultType =
@@ -135,6 +176,7 @@ export type WidgetsResultType =
     | HotProductTorToday
     | HotProductsOfTheWeek
     | ShopByBrandWidget
+    | CarouselHeroSection
 
 export default async function getWidgetsData({
     locale,
@@ -204,6 +246,10 @@ export default async function getWidgetsData({
         (widget): widget is ShopByBrandItem =>
             widget?.typeName === 'shop_by_brand'
     )
+    const carouselHeroSection = widgets.find(
+        (widget): widget is CarouselHeroSection =>
+            widget?.typeName === 'carousel_hero_section'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -217,5 +263,6 @@ export default async function getWidgetsData({
         hotProductsOfTheWeek: hotProductsOfTheWeek ?? null,
         hotProductTorToday: hotProductTorToday ?? null,
         shopByBrand: shopByBrand ?? null,
+        carouselHeroSection: carouselHeroSection ?? null,
     }
 }

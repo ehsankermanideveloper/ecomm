@@ -12,25 +12,14 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from './NavigationButton'
 import useResponsive from '@/lib/useResponsive'
 import { useQuery } from '@tanstack/react-query'
-import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import getWidgetsData, { BannerData } from '@/queries/widgets/getWidgetsData'
 import Image from 'next/image'
+import { Link } from '@/navigation'
 
-type SlideItem = {
-    id?: string | number
-    img: string
-    alt?: string
-    href?: string
-    caption?: {
-        title?: string
-        subtitle?: string
-        ctaLabel?: string
-        ctaHref?: string
-    }
-}
+type SlideItem = BannerData
 
 type HeroCarouselProps = {
     slides: SlideItem[]
-    slidesMobile: SlideItem[]
     aspectRatio?: string
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     loop?: boolean
@@ -43,7 +32,6 @@ type HeroCarouselProps = {
 
 export default function HeroCarousel({
     slides = [],
-    slidesMobile = [],
     autoplay = { delay: 5000, pauseOnMouseEnter: true },
     loop = true,
     effect = 'slide',
@@ -118,14 +106,23 @@ export default function HeroCarousel({
                     {...swiperProps}
                 >
                     <CarouselNavigationButton {...{ nextID, prevID }} />
-                    {(isDesktop ? slides : slidesMobile)?.map((s, idx) => {
-                        const image = (
+                    {slides?.map((s, idx) => {
+                        const image = isDesktop ? (
                             <Image
                                 width={1440}
                                 height={400}
                                 className="slide-img swiper-lazy"
-                                src={s.img}
-                                alt={s.alt || `slide-${idx + 1}`}
+                                src={s?.data?.img?.desktop?.file?.link}
+                                alt={`slide-${idx + 1}`}
+                                loading="lazy"
+                            />
+                        ) : (
+                            <Image
+                                width={800}
+                                height={400}
+                                className="slide-img swiper-lazy"
+                                src={s?.data?.img?.mobile?.file?.link??s?.data?.img?.desktop?.file?.link}
+                                alt={`slide-${idx + 1}`}
                                 loading="lazy"
                             />
                         )
@@ -134,47 +131,19 @@ export default function HeroCarousel({
                             <div className="swiper-slide-content">
                                 {image}
                                 <div className="overlay-gradient" />
-                                {s.caption &&
-                                    (s.caption.title ||
-                                        s.caption.subtitle ||
-                                        s.caption.ctaLabel) && (
-                                        <div className="caption">
-                                            {s.caption.title && (
-                                                <h2>{s.caption.title}</h2>
-                                            )}
-                                            {s.caption.subtitle && (
-                                                <p>{s.caption.subtitle}</p>
-                                            )}
-                                            {s.caption.ctaLabel && (
-                                                <a
-                                                    className="cta"
-                                                    href={
-                                                        s.caption.ctaHref ||
-                                                        s.href ||
-                                                        '#'
-                                                    }
-                                                >
-                                                    {s.caption.ctaLabel}
-                                                </a>
-                                            )}
-                                        </div>
-                                    )}
                             </div>
                         )
 
                         return (
                             <SwiperSlide key={s.id ?? idx}>
-                                {s.href ? (
-                                    <a
-                                        href={s.href}
-                                        aria-label={
-                                            s.alt ||
-                                            s.caption?.title ||
-                                            `Slide ${idx + 1}`
-                                        }
+                                {s?.data?.href ? (
+                                    <Link
+                                        //@ts-ignore
+                                        href={s?.data?.href}
+                                        aria-label={`Slide ${idx + 1}`}
                                     >
                                         {content}
-                                    </a>
+                                    </Link>
                                 ) : (
                                     content
                                 )}
