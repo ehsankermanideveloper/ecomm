@@ -35,7 +35,8 @@ export default async function IndexPage({
         hotProductsOfTheWeek,
         shopByBrand,
         carouselHeroSection,
-        mostPopularCategories
+        mostPopularCategories,
+        boldCategory,
     } = widgets
 
     return (
@@ -62,20 +63,30 @@ export default async function IndexPage({
                 />
             )}
 
-            <SpacialDiscounts
-                className=""
-                data={latestInChaharSough?.data ?? []}
-            />
-            <ShowStaticBanner
-                img={'/widgets-showStaticBanner/1.webp'}
-                imgMobile={'/widgets-showStaticBanner/1m.webp'}
-                className="my-5"
-            />
+            {latestInChaharSough?.data &&
+                latestInChaharSough?.data?.length > 0 && (
+                    <SpacialDiscounts
+                        className=""
+                        data={latestInChaharSough?.data ?? []}
+                    />
+                )}
+            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                    className="my-5"
+                />
+            )}
 
             <CategoriesPromotionalStaticBanner
                 title={mostPopularCategories?.title}
                 className="my-10"
-                data={mostPopularCategories?.data??[]}
+                data={mostPopularCategories?.data ?? []}
             />
             {shopByBrand && (
                 <ShopByBrand

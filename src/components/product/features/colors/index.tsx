@@ -75,10 +75,22 @@ export default function FeatureColors({
         return null
     }
 
+    const isLightColor = (colorCode: string) => {
+        const color = colorCode.slice(1)
+        const r = parseInt(color.slice(0, 2), 16)
+        const g = parseInt(color.slice(2, 4), 16)
+        const b = parseInt(color.slice(4, 6), 16)
+        const brightness = 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        return brightness > 127.5
+    }
+
     return (
         <div className="" ref={optionRef}>
             <div className="flex items-center gap-1 text-lg text-black">
-                <span className="font-normal text-grayscale-700 ">{field?.name}:</span>
+                <span className="font-normal text-grayscale-700">
+                    {field?.name}:
+                </span>
 
                 <span className="inline-block min-w-10 font-normal capitalize">
                     {selectedValue}
@@ -95,6 +107,7 @@ export default function FeatureColors({
                         handleDeSelect()
                     }
                     return (
+                        <div key={item.value} className='p-[3px] bg-transparent border-[2px] border-grayscale-300 rounded-2xl'>
                         <button
                             disabled={!available}
                             style={{
@@ -105,7 +118,7 @@ export default function FeatureColors({
                             aria-label={item?.value}
                             key={`product-color-${item?.value}`}
                             className={cn(
-                                `relative rounded-full border bg-white p-0 w-10 h-10 flex flex-row  justify-center items-center transition-colors duration-200 ${
+                                `relative flex h-10 w-10 flex-row items-center justify-center rounded-full border bg-white p-0 transition-colors duration-200 ${
                                     isSelected(item?.value)
                                         ? 'border-primary-600'
                                         : 'border-grayscale-200'
@@ -117,8 +130,17 @@ export default function FeatureColors({
                                 else handleSelect(item?.value)
                             }}
                         >
-                            
-                            {isSelected(item?.value) && <BsCheck2 size={28} className='text-white' />}
+                            {isSelected(item?.value) && (
+                                <BsCheck2
+                                    size={28}
+                                    style={{
+                                        color: isLightColor(item?.value)
+                                            ? '#000'
+                                            : '#fff',
+                                    }}
+                                    className="text-white"
+                                />
+                            )}
 
                             {!available && (
                                 <>
@@ -127,6 +149,7 @@ export default function FeatureColors({
                                 </>
                             )}
                         </button>
+                        </div>
                     )
                 })}
             </div>

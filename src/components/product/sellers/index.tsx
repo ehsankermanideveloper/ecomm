@@ -15,15 +15,18 @@ export default function Sellers() {
 
     return (
         <>
-            <p className="mt-10 text-lg font-bold text-black">
+            <p className="my-5 text-lg font-bold text-black">
                 {translateProduct('seller-list-title')}
             </p>
+            <div className='flex flex-col justify-start gap-4'>
+
             {sellers?.map(
                 (item, index) =>
                     index < previewSellers && (
                         <CardSeller key={item.id} {...item} />
                     )
-            )}
+                )}
+                </div>
 
             {sellers?.length > 3 && (
                 <ButtonShowMoreLess

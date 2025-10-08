@@ -17,6 +17,7 @@ import { Link } from '@/navigation'
 export default function ButtonAddToCart({
     className,
     productInstanceId,
+    showOutOfStuckText=true,
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
@@ -199,8 +200,21 @@ export default function ButtonAddToCart({
             </ButtonModal>
         )
     return (
-        <p className="mt-4 flex h-12 items-center font-semibold capitalize text-error-600">
-            {t('out-of-stock')}
+        <p className=" flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
+            {showOutOfStuckText && t('out-of-stock')}
+            <Button
+                disabled
+                onClick={handleAddToCart}
+                data-testid="addToCart"
+                className={cn(
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl lg:w-full lg:text-lg',
+                    className
+                )}
+                style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
+                aria-label={t('addToCart')}
+            >
+                <ShoppingCart /> {t('addToCart')}
+            </Button>
         </p>
     )
 }

@@ -41,7 +41,10 @@ export default function ProductPageDesktop({
                         productSSR={productSSR}
                     />
 
-                    <AddToBasketCard className="col-span-3 h-fit" productSSR={productSSR} />
+                    <AddToBasketCard
+                        className="col-span-3 h-fit"
+                        productSSR={productSSR}
+                    />
                 </div>
             </ContainerPrimary>
 
@@ -62,7 +65,10 @@ export default function ProductPageDesktop({
                         className="col-span-9"
                         productSSR={productSSR}
                     />
-                    <AddToBasketCard productSSR={productSSR} className="col-span-3 h-fit" />
+                    <AddToBasketCard
+                        productSSR={productSSR}
+                        className="col-span-3 h-fit"
+                    />
                 </div>
 
                 <Divider
@@ -72,14 +78,6 @@ export default function ProductPageDesktop({
                 />
                 <Sellers />
             </ContainerPrimary>
-            {/* <div className="flex flex-col items-start gap-5 lg:flex-row">
-                    <ContainerProduct>
-                        <AboutProduct productSSR={productSSR} />
-                        <Sellers />
-
-                    </ContainerProduct>
-                    <InformationProduct productSSR={productSSR} />
-                </div> */}
 
             <RelatedProduct
                 categorySlug={product?.category?.slug}

@@ -26,7 +26,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         history.replaceState(null, '', `#${id}`)
     }
 
-    if (fieldsValue?.length > 1)
+    if (fieldsValue?.length > 0)
         return (
             <div className="flex flex-col justify-start gap-2">
                 <section className="flex w-full flex-row items-center justify-between text-base">

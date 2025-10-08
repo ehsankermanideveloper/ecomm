@@ -13,6 +13,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 import useResponsive from '@/lib/useResponsive'
 import Image from 'next/image'
 import { Galleries } from '@/components/product/type'
+import CarouselPagination from '@/components/carousels/carousel/Pagination'
 
 type SlideItem = {
     id?: string | number
@@ -56,11 +57,10 @@ export default function ProductMainImage({
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,
         speed: 700,
-        navigator:true,
+        navigator: true,
         effect,
         keyboard: { enabled: true },
         a11y: { enabled: true },
-        pagination: showPagination ? { clickable: true } : false,
         autoplay: autoplay
             ? {
                   delay: 5000,
@@ -98,7 +98,12 @@ export default function ProductMainImage({
         .hero-carousel .swiper-pagination { bottom: 18px !important; }
       `}</style>
 
-                <Swiper {...swiperProps}>
+                <Swiper
+                    pagination={{
+                        el: '#slider-product-mobile',
+                    }}
+                    {...swiperProps}
+                >
                     {slides?.map((s, idx) => {
                         const image = (
                             <Image
@@ -121,6 +126,11 @@ export default function ProductMainImage({
                             </SwiperSlide>
                         )
                     })}
+                    <CarouselPagination
+                        paginateID="slider-product-mobile"
+                        style={1}
+                        className="bottom-1 start-[45%]"
+                    />
                 </Swiper>
             </div>
         </ContainerPrimary>

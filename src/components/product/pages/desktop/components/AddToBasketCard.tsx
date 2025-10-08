@@ -24,7 +24,7 @@ export default function AddToBasketCard({ className,productSSR }: AddToBasketCar
     return (
         <div
             className={cn(
-                'flex w-full max-w-[350px] flex-col justify-start gap-4 rounded-xl border border-grayscale-200 p-4',
+                'flex w-full  flex-col justify-start gap-4 rounded-xl border border-grayscale-200 p-4',
                 className
             )}
         >

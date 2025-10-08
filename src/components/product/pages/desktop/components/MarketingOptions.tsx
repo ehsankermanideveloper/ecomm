@@ -33,16 +33,17 @@ const options: MarketingOptionsItem[] = [
 ]
 
 export default function MarketingOptions({ className }: MarketingOptionsProps) {
+    
     return (
         <div
             className={cn(
-                'flex w-full flex-row items-center justify-around',
+                ' grid grid-cols-12 w-full gap-y-9',
                 className
             )}
         >
             {options?.map(({ icon, text }) => (
                 <span
-                    className="flex flex-col justify-start items-center gap-6 text-base font-normal text-grayscale-950"
+                    className="col-span-6 lg:col-span-3 flex flex-col justify-start items-center gap-6 text-base font-normal text-grayscale-950"
                     key={text}
                 >
                     {icon}

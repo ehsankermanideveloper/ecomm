@@ -2,8 +2,10 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
-
-export enum Device{'desktop','mobile'}
+export enum Device {
+    'desktop',
+    'mobile',
+}
 export type MainCategory = {
     id: string
     name: string
@@ -22,12 +24,12 @@ export type MainCategory = {
 }
 
 export type BannerData = {
-    id:string
-    createdAt:string
-    updatedAt:string
-    deletedAt:string
-    group:string
-    type:string
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    group: string
+    type: string
     productId: null
     categoryId: null
     brandId: null
@@ -75,6 +77,7 @@ export enum WidgetItemGroupEnum {
     CAROUSEL_FAQ_SECTION = 'CAROUSEL_FAQ_SECTION',
     hot_products_of_the_week = 'hot_products_of_the_week',
     hot_product_for_today = 'hot_product_for_today',
+    BOLD_CATEGORY = 'BOLD_CATEGORY',
 }
 
 export enum WidgetItemDataImageDeviceEnum {
@@ -151,7 +154,9 @@ export interface CarouselHeroSection extends WidgetsType<BannerData> {
 export interface MostPopularCategories extends WidgetsType<BannerData> {
     typeName?: 'most_popular_categories'
 }
-
+export interface BoldCategory extends WidgetsType<BannerData> {
+    typeName?: 'bold_category'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -166,7 +171,8 @@ export type WidgetsDataType = {
     hotProductTorToday: HotProductTorToday | null
     shopByBrand: ShopByBrandWidget | null
     carouselHeroSection: CarouselHeroSection | null
-    mostPopularCategories:MostPopularCategories|null
+    mostPopularCategories: MostPopularCategories | null
+    boldCategory: BoldCategory | null
 }
 
 export type WidgetsResultType =
@@ -183,6 +189,7 @@ export type WidgetsResultType =
     | ShopByBrandWidget
     | CarouselHeroSection
     | MostPopularCategories
+    | BoldCategory
 
 export default async function getWidgetsData({
     locale,
@@ -256,9 +263,13 @@ export default async function getWidgetsData({
         (widget): widget is CarouselHeroSection =>
             widget?.typeName === 'carousel_hero_section'
     )
-      const mostPopularCategories = widgets.find(
+    const mostPopularCategories = widgets.find(
         (widget): widget is MostPopularCategories =>
             widget?.typeName === 'most_popular_categories'
+    )
+    const boldCategory = widgets.find(
+        (widget): widget is BoldCategory =>
+            widget?.typeName === 'bold_category'
     )
 
     return {
@@ -274,6 +285,7 @@ export default async function getWidgetsData({
         hotProductTorToday: hotProductTorToday ?? null,
         shopByBrand: shopByBrand ?? null,
         carouselHeroSection: carouselHeroSection ?? null,
-        mostPopularCategories:mostPopularCategories??null
+        mostPopularCategories: mostPopularCategories ?? null,
+        boldCategory:boldCategory??null
     }
 }
