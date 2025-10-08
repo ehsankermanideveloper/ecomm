@@ -41,7 +41,7 @@
     "performance": "عملکرد",
     "showMore": "نمایش بیشتر",
     "showLess": "نمایش کمتر",
-    "descriptions": "توضیحات",
+    "descriptions": "توضیحات محصول",
     "specification": "مشخصات",
     "star": "ستاره",
     "writeAReview": "نوشتن یک نظر",
@@ -654,5 +654,6 @@
     "Account-Created": "حساب ایجاد شده",
     "You-can-cancel-the-deletion-any-time-before-the-countdown-ends-Once-the-timer-reaches-zero": "شما می‌توانید هر زمان قبل از پایان شمارش معکوس، حذف حساب را لغو کنید. پس از رسیدن تایمر به صفر، درخواست حذف غیرقابل بازگشت خواهد بود.",
     "Get-the-4Sough-app-for-a-better-experience": "برای تجربه بهتر، اپلیکیشن ۴سوق را دریافت کنید!",
-    "download-application": " دانلود اپلیکیشن"
+    "download-application": " دانلود اپلیکیشن",
+    "start-selling":"فروشنده شوید"
 }

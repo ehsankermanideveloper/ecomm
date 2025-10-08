@@ -45,6 +45,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 codeTime: data?.result?.ts,
                 ttl: data.result?.ttl,
                 formType: FormType.getVerificationCode,
+                message:data?.result?.message
             })
         }
         if (!data?.success && data?.error?.code === 9014)

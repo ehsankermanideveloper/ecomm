@@ -1,21 +1,19 @@
 'use client'
 
-import { cn } from '@/lib/utils'
 import addFavorite from '@/queries/wishlists/addFavorite'
 import deleteFavorite from '@/queries/wishlists/deleteFavorite'
 import { useMutation } from '@tanstack/react-query'
-import { Heart, Trash } from 'iconsax-react'
-import { useCallback, useEffect, useState } from 'react'
+import { Heart } from 'iconsax-react'
+import { useEffect, useState } from 'react'
 
-import { AuthModal } from '@/components/auth/AuthModal'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { Button } from '@/components/ui/button'
 import useFavorites from '@/queries/wishlists/useFavorites'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
-import { ButtonFavoriteProps } from './type'
-import Modal2 from '@/components/modals/modal2'
 import FavoriteDelete from './FavoriteDelete'
+import { ButtonFavoriteProps } from './type'
 
 export default function ButtonFavorite({
     place,
@@ -69,76 +67,49 @@ export default function ButtonFavorite({
         },
     })
 
-    const handleFavoriteClick = useCallback(() => {
-        const mutationData =
-            place === 'page'
-                ? { productInstanceId }
-                : { productId, productInstanceSlug }
+    const handleFavoriteClick = () => {
+        if (authStatus === 'succeeded' && user !== null) {
+            const mutationData =
+                place === 'page'
+                    ? { productInstanceId }
+                    : { productId, productInstanceSlug }
 
-        status
-            ? deleteFav.mutateAsync(productInstanceId as string)
-            : addFav.mutateAsync(mutationData)
-    }, [status, place, productInstanceId, productId, productInstanceSlug, user])
-
-    if (authStatus === 'succeeded' && user !== null)
-        return (
-            <>
-                {style == 1 && (
-                    <button
-                        type="button"
-                        aria-label="favorite"
-                        title="Add this product to your wish list"
-                        className={cn(
-                            'flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
-                            className
-                        )}
-                        onClick={handleFavoriteClick}
-                        style={{
-                            boxShadow: '0px 4px 24px 0px #0000001A',
-                        }}
-                        {...rest}
-                        disabled={addFav.isPending || deleteFav?.isPending}
-                    >
-                        {addFav.isPending || deleteFav?.isPending ? (
-                            <Loader2 className="animate-spin text-primary-600" />
-                        ) : (
-                            <Heart
-                                color={status ? '#F02D3A' : '#292D32'}
-                                variant={status ? 'Bold' : 'Outline'}
-                                className="aspect-square w-[1em] lg:w-[1.2em]"
-                            />
-                        )}
-                    </button>
-                )}
-
-                {style == 2 && (
-                    <FavoriteDelete productId={productInstanceId as string} />
-                )}
-            </>
-        )
+            status
+                ? deleteFav.mutateAsync(productInstanceId as string)
+                : addFav.mutateAsync(mutationData)
+        } else {
+            setModal('auth')
+        }
+    }
 
     return (
-        <button
-            type="button"
-            aria-label="favorite"
-            title="Add this product to your wish list"
-            className={cn(
-                'absolute end-2 top-2 z-10 flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white lg:w-[3em]',
-                className
+        <>
+            {style == 1 && (
+                <Button
+                    variant={'ghost'}
+                    type="button"
+                    aria-label="favorite"
+                    title="Add this product to your wish list"
+                    className="p-2"
+                    onClick={handleFavoriteClick}
+                    {...rest}
+                    disabled={addFav.isPending || deleteFav?.isPending}
+                >
+                    {addFav.isPending || deleteFav?.isPending ? (
+                        <Loader2 className="animate-spin text-primary-600" />
+                    ) : (
+                        <Heart
+                            color={status ? '#F02D3A' : '#292D32'}
+                            variant={status ? 'Bold' : 'Outline'}
+                            className="aspect-square w-[1.5rem] lg:w-[1.5rem]"
+                        />
+                    )}
+                </Button>
             )}
-            style={{
-                boxShadow: '0px 4px 24px 0px #0000001A',
-            }}
-            {...rest}
-            onClick={() => {
-                setModal('auth')
-            }}
-        >
-            <Heart
-                color={status ? '#F02D3A' : '#292D32'}
-                variant={status ? 'Bold' : 'Outline'}
-                className="aspect-square w-[1em] lg:w-[1.2em]"
-            />
-        </button>
+
+            {style == 2 && (
+                <FavoriteDelete productId={productInstanceId as string} />
+            )}
+        </>
     )
 }

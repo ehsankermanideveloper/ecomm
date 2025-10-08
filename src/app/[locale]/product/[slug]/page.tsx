@@ -236,7 +236,7 @@ export default async function ProductPageComponent({
     }
 
     return (
-        <>
+        <div className='relative overflow-auto'>
             <ProductPage product={res.result} />
 
             <script
@@ -245,6 +245,6 @@ export default async function ProductPageComponent({
                     __html: JSON.stringify(productJsonLd),
                 }}
             />
-        </>
+        </div>
     )
 }

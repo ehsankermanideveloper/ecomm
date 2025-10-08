@@ -27,7 +27,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const router = useRouter()
     const { hideModal, setModal } = useShowModal()
 
-    const { userData, user,status } = useUserData()
+    const { userData, user, status } = useUserData()
 
     const dispatch = useAppDispatch()
     const queryClient = useQueryClient()
@@ -46,9 +46,14 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
             router.push('/')
         })
     }
-if(status === 'loading') return <Button loading variant={'ghost'} className='hover:bg-transparent min-w-36 '>
-
-</Button>
+    if (status === 'loading')
+        return (
+            <Button
+                loading
+                variant={'ghost'}
+                className="min-w-36 hover:bg-transparent"
+            ></Button>
+        )
     return userData ? (
         <PopoverCustom>
             <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
@@ -148,18 +153,18 @@ if(status === 'loading') return <Button loading variant={'ghost'} className='hov
                 <div className="h-[0.0625rem] w-full bg-[#e7e7e7]" />
 
                 <div className="flex w-full cursor-pointer flex-row items-center justify-between p-1">
-                   
-                   <Logout/>
+                    <Logout />
                 </div>
             </PopoverContent>
         </PopoverCustom>
     ) : (
         <Button
-            className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
+            variant={'ghost'}
+            className="flex flex-row items-center gap-2 bg-primary-50 font-medium text-primary-600"
             onClick={() => setModal('auth')}
         >
-            <ProfileCircle size="1.5rem" />
-            <span className="underline underline-offset-4">{t('sign-in')}</span>
+            {/* <ProfileCircle size="1.5rem" /> */}
+            {t('sign-in')}
         </Button>
     )
 }
