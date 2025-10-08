@@ -49,14 +49,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
-
+    const message = param(ParamsEnum.message)
     const ttl = param(ParamsEnum.ttl)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
 
-    const { secondsLeft } = useCountdown({ seconds: Number(ttl??120) })
+    const { secondsLeft } = useCountdown({ seconds: Number(ttl ?? 120) })
 
     const {
         handleSubmit,
@@ -187,7 +187,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 />
             </div>
 
-
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
@@ -276,14 +275,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     ? t('Verify-Email-Address')
                     : t('Verify-Mobile-Number')}
             </Button>
-            {/* <span
-                className="mx-auto cursor-pointer text-[#3570DB]"
-                onClick={() =>
-                    setParamsFn({ formType: FormType.enterPassword })
-                }
-            >
-                {t('sign-password')}
-            </span> */}
+            {message && (
+                <span className="mx-auto cursor-pointer text-error-600">
+                    {message}
+                    
+                </span>
+            )}
         </form>
     )
 }

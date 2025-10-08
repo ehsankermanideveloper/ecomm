@@ -41,10 +41,9 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-   
 
     const { setParamsFn } = useParams()
-    const {locale}=useParamsNext()
+    const { locale } = useParamsNext()
 
     const {
         data: sendCodeResult,
@@ -88,7 +87,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
     useEffect(() => {
         if (sendCodeResult?.success === true) {
-
             setParamsFn({
                 type: TypeOfAction.SIGNUP,
                 lastName: getValues('lastName'),
@@ -101,6 +99,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 formType: FormType.getVerificationCode,
                 codeTime: sendCodeResult?.result?.ts,
                 ttl: sendCodeResult?.result?.ttl,
+                message: sendCodeResult?.result?.message,
             })
         }
     }, [sendCodeResult])
@@ -168,7 +167,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
             <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
-                 
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
                         setValue(
@@ -208,7 +206,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         locale === 'en'
                             ? {
                                   year: new Date().getFullYear() - 20,
-                                  month: new Date().getMonth() + 1, 
+                                  month: new Date().getMonth() + 1,
                                   day: new Date().getDate(),
                               }
                             : {
@@ -217,17 +215,19 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                                   day: Number(moment().format('jDD')),
                               }
                     }
-                    maximumDate={locale === 'en'
+                    maximumDate={
+                        locale === 'en'
                             ? {
                                   year: new Date().getFullYear() - 13,
-                                  month: new Date().getMonth() + 1, 
+                                  month: new Date().getMonth() + 1,
                                   day: new Date().getDate(),
                               }
                             : {
                                   year: Number(moment().format('jYYYY')) - 13,
                                   month: Number(moment().format('jMM')),
                                   day: Number(moment().format('jDD')),
-                              }}
+                              }
+                    }
                     {...register('birthDate', {
                         required: {
                             message: t('ThisFieldIsRequired'),
