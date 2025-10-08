@@ -1,9 +1,13 @@
 import BannersBottom from '@/components/banners/bottom'
-import BannersMiddle from '@/components/banners/middle'
-import BannersTop from '@/components/banners/top'
 import CarouselCategories from '@/components/carousels/categories'
-import CarouselProducts from '@/components/carousels/products'
-import SliderLanding from '@/components/sliders/landing'
+import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
+import FaqSection from '@/components/homePageWidgets/FaqSection'
+import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
+import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
+import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
+import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
+
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Metadata } from 'next'
 
@@ -20,39 +24,103 @@ export default async function IndexPage({
 }: {
     params: { locale: string }
 }) {
+    const widgets = await getWidgetsData({ locale })
+
     const {
-        alwaysNeededInHome,
-        featuredThisWeek,
+        // alwaysNeededInHome,
+        // featuredThisWeek,
         latestInChaharSough,
         productCategoryWidget,
-    } = await getWidgetsData({ locale })
+        hotProductTorToday,
+        hotProductsOfTheWeek,
+        shopByBrand,
+        carouselHeroSection,
+        mostPopularCategories,
+        boldCategory,
+    } = widgets
 
     return (
         <>
-            <h1 className="sr-only">
-                خرید آنلاین در افغانستان | فروشگاه چهار سوق
-            </h1>
-            <SliderLanding />
-            <BannersTop />
+            <HeroCarousel
+                className="mt-5"
+                slides={carouselHeroSection?.data ?? []}
+            />
+            <FaqSection
+                className="my-10"
+                slides={[
+                    { img: 'widgets-FAQ/1.svg' },
+                    { img: 'widgets-FAQ/2.svg' },
+                    { img: 'widgets-FAQ/3.svg' },
+                    { img: 'widgets-FAQ/4.svg' },
+                    { img: 'widgets-FAQ/5.svg' },
+                ]}
+            />
             {productCategoryWidget && (
-                <CarouselCategories data={productCategoryWidget} />
+                <CarouselCategories
+                    title=" خرید بر اساس دسته بندی اجناس"
+                    data={productCategoryWidget}
+                    className="my-5"
+                />
             )}
 
-            {latestInChaharSough && (
-                <CarouselProducts {...latestInChaharSough} />
+            {latestInChaharSough?.data &&
+                latestInChaharSough?.data?.length > 0 && (
+                    <SpacialDiscounts
+                        className=""
+                        data={latestInChaharSough?.data ?? []}
+                    />
+                )}
+            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                    className="my-5"
+                />
+            )}
+
+            <CategoriesPromotionalStaticBanner
+                title={mostPopularCategories?.title}
+                className="my-10"
+                data={mostPopularCategories?.data ?? []}
+            />
+            {shopByBrand && (
+                <ShopByBrand
+                    title={'محبوب‌ترین برندها'}
+                    data={shopByBrand?.data ?? []}
+                />
+            )}
+
+            {hotProductsOfTheWeek && (
+                <ShowProductsByGrid
+                    className="my-5"
+                    {...hotProductsOfTheWeek}
+                />
+            )}
+            {hotProductTorToday && (
+                <ShowProductsByGrid className="my-5" {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
-            <BannersMiddle />
-            {featuredThisWeek && (
+            {/* <BannersMiddle /> */}
+            {/* {featuredThisWeek && (
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
-            )}
+            )} */}
 
-            {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />}
+            {/* {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />} */}
 
-            <BannersBottom />
+            {/* <BannersBottom /> */}
+            <ShowStaticBanner
+                img={'/startSellingWidget/1.webp'}
+                imgMobile={'/startSellingWidget/1m.webp'}
+                className="lg:px-0"
+            />
             {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}

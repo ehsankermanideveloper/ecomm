@@ -25,6 +25,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'api.4sough.shop',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'api-dev.bsla.shop',
                 port: '',
                 pathname: '/**',

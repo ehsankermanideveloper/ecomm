@@ -63,7 +63,7 @@ export default function FeatureSelect({
 
     return (
         value?.length && (
-            <div className="mt-6 text-base" ref={optionRef}>
+            <div className="mt-0 text-base" ref={optionRef}>
                 <div className="flex items-center gap-1 text-lg text-black">
                     <span className="font-medium text-grayscale-700">
                         {field?.name}:
@@ -73,7 +73,7 @@ export default function FeatureSelect({
                     </span>
                 </div>
 
-                <div className="flex gap-3 px-1 py-5 lg:mt-5 lg:flex-wrap lg:p-0">
+                <div className="flex gap-3 px-1 py-5 lg:mt-3 lg:flex-wrap lg:p-0">
                     {value?.map((item) => {
                         const available = availableAttributes[index]?.includes(
                             item.value

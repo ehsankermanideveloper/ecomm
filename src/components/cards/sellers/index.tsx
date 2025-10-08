@@ -2,22 +2,71 @@
 import { SuggestedInstanceProps } from '@/components/product/type'
 import ShowPrice from '@/components/showPrice'
 import useResponsive from '@/lib/useResponsive'
-import { ShieldTick, Shop } from 'iconsax-react'
+import { Profile2User, ShieldTick, Shop, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import ButtonAddToCart from '../../buttons/addToCart'
 import SendSeller from '../../icons/sendSeller'
+import { cn } from '@/lib/utils'
+import { LiaUserCheckSolid } from 'react-icons/lia'
+import { FaRegCircleCheck } from 'react-icons/fa6'
+import Divider from '@/components/divider'
 
-export default function CardSeller(props: SuggestedInstanceProps) {
+type CardSellerProps = SuggestedInstanceProps & {
+    className?: string
+}
+
+export default function CardSeller({
+    formattedPrice,
+    store,
+    id,
+    className,
+}: CardSellerProps) {
     const t = useTranslations()
-    const { formattedPrice, store, id } = props
 
     const { isDesktop } = useResponsive()
 
-    // useEffect(() => {
-    //     if (formattedPrice) {
-    //         console.log({ props })
-    //     }
-    // }, [formattedPrice])
+    return (
+        <div
+            className={cn(
+                'grid grid-cols-12 rounded-3xl border border-grayscale-200 p-4 text-sm text-grayscale-950',
+                className
+            )}
+        >
+            <section className="col-span-2 flex flex-row items-center justify-start gap-4">
+                <LiaUserCheckSolid size={32} />
+                <p className="flex flex-col items-start justify-start gap-1">
+                    <span className="flex flex-row items-center justify-start font-bold">
+                        {store.name}
+                    </span>
+                    <span className="flex flex-row items-center justify-start gap-1 text-xs text-success-600">
+                        <FaRegCircleCheck size={14} />
+                        احراز هویت شده
+                    </span>
+                </p>
+            </section>
+            
+            <section className="col-span-6 flex flex-row items-center justify-between">
+            <Divider direction='vertical' className=''/>
+                <div className='flex flex-row items-center justify-center gap-8'>
+
+                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                    <ShieldTick className="" />
+                    تضمین کیفیت و اصالت کالا
+                </section>
+                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                    <TruckFast />
+                    ارسال قاصد اکسپرس{' '}
+                </section>
+                </div>
+                <Divider direction='vertical' className=''/>
+            </section>
+            <section className="col-span-4 flex flex-row justify-around gap-4 items-center">
+                <ShowPrice price={formattedPrice} />
+
+                <ButtonAddToCart className="h-10 w-48" productInstanceId={id} showOutOfStuckText={false} />
+            </section>
+        </div>
+    )
 
     return (
         <div className="mt-4 flex flex-col gap-5 rounded-2xl bg-white p-6 shadow-sm-light">
