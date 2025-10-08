@@ -25,12 +25,7 @@ export default function HeaderProductMobile({
                 className="static ms-auto w-12 text-grayscale-900"
             />
             <Link href={'/cart'}>
-                <button
-                    className="relative flex aspect-square w-12 items-center justify-center overflow-hidden rounded-full bg-white"
-                    style={{
-                        boxShadow: '0px 4px 24px 0px #0000001A',
-                    }}
-                >
+                <button className="relative flex aspect-square w-12 items-center justify-center overflow-hidden rounded-full">
                     <ShoppingCartIcon className="text-grayscale-900" />
                 </button>
             </Link>
