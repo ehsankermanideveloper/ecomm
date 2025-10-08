@@ -36,12 +36,7 @@ export default function InformationProduct({
     ).documentElement.textContent
 
     return (
-        <div
-            className={cn(
-                'top-10 z-10 flex flex-1 flex-col  p-4',
-                className
-            )}
-        >
+        <div className={cn('top-10 z-10 flex flex-1 flex-col p-4', className)}>
             <div className="flex flex-col gap-6 py-3">
                 <div className="flex flex-row justify-start">
                     <div className="flex w-full flex-col gap-2">
@@ -67,7 +62,6 @@ export default function InformationProduct({
                         <ButtonFavorite
                             style={1}
                             place="page"
-                            
                             productId={product?.id}
                             productInstanceSlug={productInstanceSlug}
                             productInstanceId={productInstanceId}
@@ -75,15 +69,14 @@ export default function InformationProduct({
                     </div>
                 </div>
                 <Divider className="bg-grayscale-300" direction="horizontal" />
-                {!product?.isSimpleProduct && (
+                {product&&!product?.isSimpleProduct && (
                     <div>
-                    
                         {attributes?.map((item, index) => {
                             return (
                                 <Fragment key={index}>
                                     {index > 0 && (
                                         <Divider
-                                            className="my-6  bg-grayscale-300"
+                                            className="my-6 bg-grayscale-300"
                                             direction="horizontal"
                                         />
                                     )}
@@ -110,7 +103,7 @@ export default function InformationProduct({
                     </div>
                 )}
             </div>
-            <ShowProperties />
+            <ShowProperties productSSR={productSSR} />
         </div>
     )
 }

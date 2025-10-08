@@ -63,7 +63,7 @@ export default function AboutProduct({ productSSR,className }: AboutProductProps
                         </AccordionContent>
                     </AccordionItem>
                 )}
-                <AccordionItem value="item-1">
+                <AccordionItem value="item-1" id='Properties'>
                     <AccordionTrigger
                         className="text-xs font-bold text-grayscale-950 lg:text-lg"
                         aria-label="Description"
@@ -83,8 +83,8 @@ export default function AboutProduct({ productSSR,className }: AboutProductProps
                     </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-xs font-bold text-grayscale-950 lg:text-lg">
+                <AccordionItem value="item-2" >
+                    <AccordionTrigger className="text-xs font-bold text-grayscale-950 lg:text-lg" >
                         {t('specification')}
                     </AccordionTrigger>
 

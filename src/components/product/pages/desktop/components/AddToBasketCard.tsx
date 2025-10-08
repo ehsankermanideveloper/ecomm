@@ -5,18 +5,21 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { ArrowLeft2, Profile2User, ShieldTick, Shop, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 type AddToBasketCardProps = {
     className?: string
+     productSSR?: GetProductBySlugResult
 }
 
-export default function AddToBasketCard({ className }: AddToBasketCardProps) {
+export default function AddToBasketCard({ className,productSSR }: AddToBasketCardProps) {
     const t = useTranslations()
-    const { selectedInstance } = useProductData()
+    const { selectedInstance:selectedInstanceCSR } = useProductData()
+    const selectedInstance=selectedInstanceCSR??productSSR?.suggestedProductInstances?.[0]
     const dataReview = useReviewRating(selectedInstance?.slug)
+
 
     return (
         <div

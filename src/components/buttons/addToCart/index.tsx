@@ -92,8 +92,11 @@ export default function ButtonAddToCart({
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            if (qty !== productOnCart?.qty&&productOnCart?.productInstanceId)
-                updateCartItemQuantity?.mutate({ itemId: productOnCart?.id, qty })
+            if (qty !== productOnCart?.qty && productOnCart?.productInstanceId)
+                updateCartItemQuantity?.mutate({
+                    itemId: productOnCart?.id,
+                    qty,
+                })
         }, 1000)
 
         return () => clearTimeout(timer)
@@ -106,9 +109,24 @@ export default function ButtonAddToCart({
         if (qty > 1) setQty((oldQty) => oldQty - 1)
     }
 
-    if (!productId && cart) return null
+    if (!productId && cart)
+        return (
+            <ButtonModal
+                disabled
+                onClick={handleAddToCart}
+                data-testid="addToCart"
+                className={cn(
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                    className
+                )}
+                style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
+                aria-label={t('addToCart')}
+            >
+                <ShoppingCart /> {t('addToCart')}
+            </ButtonModal>
+        )
 
-    if (amount && amount > 0 && !productInstanceId&&productOnCart)
+    if (amount && amount > 0 && !productInstanceId && productOnCart)
         return (
             <div className="flex w-full flex-row items-center justify-between gap-7">
                 <div className="flex h-12 flex-row items-center justify-center">
@@ -121,9 +139,8 @@ export default function ButtonAddToCart({
                         -
                     </Button>
                     <Button
-                        // disabled
                         variant={'outline'}
-                        className="w-10 rounded-none cursor-default text-grayscale-950 border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm"
+                        className="w-10 cursor-default rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm text-grayscale-950"
                     >
                         {qty}
                     </Button>
@@ -151,7 +168,7 @@ export default function ButtonAddToCart({
                         />
                     )}
                 />
-                <Link href={'/cart'} className='w-full'>
+                <Link href={'/cart'} className="w-full">
                     <Button
                         variant={'outline'}
                         data-testid="addToCart"

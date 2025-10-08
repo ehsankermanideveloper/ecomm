@@ -41,7 +41,7 @@ export default function ProductPageDesktop({
                         productSSR={productSSR}
                     />
 
-                    <AddToBasketCard className="col-span-3 h-fit" />
+                    <AddToBasketCard className="col-span-3 h-fit" productSSR={productSSR} />
                 </div>
             </ContainerPrimary>
 
@@ -62,7 +62,7 @@ export default function ProductPageDesktop({
                         className="col-span-9"
                         productSSR={productSSR}
                     />
-                    <AddToBasketCard className="col-span-3 h-fit" />
+                    <AddToBasketCard productSSR={productSSR} className="col-span-3 h-fit" />
                 </div>
 
                 <Divider

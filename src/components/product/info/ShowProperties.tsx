@@ -15,6 +15,17 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
     const fieldsValue =
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
+
+    const handleClick = (id: string) => (e: React.MouseEvent) => {
+        console.log(document
+            .getElementById(id))
+        e.preventDefault()
+        document
+            .getElementById(id)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        history.replaceState(null, '', `#${id}`)
+    }
+
     if (fieldsValue?.length > 1)
         return (
             <div className="flex flex-col justify-start gap-2">
@@ -22,6 +33,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                     <span>ویژگی ها</span>
                     {fieldsValue?.length > 4 && (
                         <Button
+                            onClick={handleClick('Properties')}
                             className="rounded-lg border-grayscale-300 text-base text-grayscale-950"
                             variant={'outline'}
                         >
@@ -29,7 +41,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                         </Button>
                     )}
                 </section>
-                <ul className="grid w-full grid-cols-2 text-wrap rounded-lg border border-grayscale-300 p-4">
+                <ul className="grid w-full grid-cols-2 text-wrap rounded-lg border border-grayscale-300 p-4" >
                     {fieldsValue
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }, index) => (
