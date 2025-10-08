@@ -13,19 +13,10 @@ import {
     Pagination,
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
+import { Link } from '@/navigation'
 
-type SlideItem = {
-    id?: string | number
-    img: string
-    alt?: string
-    href?: string
-    caption?: {
-        title?: string
-        subtitle?: string
-        ctaLabel?: string
-        ctaHref?: string
-    }
-}
+type SlideItem = BannerData
 
 type CategoriesPromotionalStaticBannerProps = {
     data: SlideItem[]
@@ -38,7 +29,7 @@ export default function CategoriesPromotionalStaticBanner({
     title,
     className,
 }: CategoriesPromotionalStaticBannerProps) {
-    const { isDesktop,isMobile,isTablet } = useResponsive()
+    const { isDesktop, isMobile, isTablet } = useResponsive()
     if (isDesktop)
         return (
             <ContainerPrimary
@@ -46,17 +37,20 @@ export default function CategoriesPromotionalStaticBanner({
             >
                 {title && <Title title={title} />}
                 {data?.map((image, index) => (
-                    <Image
-                        className="col-span-12 rounded-2xl lg:col-span-6"
-                        width={1000}
-                        height={500}
+                    <Link
                         key={image?.id}
-                        alt={
-                            image?.alt ||
-                            `Categories Promotional Banner ${index}`
-                        }
-                        src={image?.img}
-                    />
+                        //@ts-ignore
+                        href={image?.data?.href}
+                        className="col-span-12 rounded-2xl overflow-hidden lg:col-span-6"
+                    >
+                        <Image
+                            className=""
+                            width={1000}
+                            height={500}
+                            alt={`Categories Promotional Banner ${index}`}
+                            src={image?.data?.img?.desktop?.file?.link}
+                        />
+                    </Link>
                 ))}
             </ContainerPrimary>
         )
@@ -78,10 +72,12 @@ export default function CategoriesPromotionalStaticBanner({
 
     return (
         <ContainerPrimary>
-            {title && <Title title={title} className='-mb-6 mt-8' />}
+            {title && <Title title={title} className="-mb-6 mt-8" />}
             <div
                 className={`hero-carousel ${className}`}
-               style={{ aspectRatio: isDesktop ? '24/5':isTablet?'7/5' : '6/5' }}
+                style={{
+                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '6/5',
+                }}
             >
                 <Swiper
                     {...swiperProps}
@@ -93,8 +89,8 @@ export default function CategoriesPromotionalStaticBanner({
                         const image = (
                             <img
                                 className="mx-auto my-auto flex h-full"
-                                src={s.img}
-                                alt={s?.alt || `slide-${idx + 1}`}
+                                src={s?.data?.img?.desktop?.file?.link}
+                                alt={`slide-${idx + 1}`}
                                 loading="lazy"
                             />
                         )
@@ -105,16 +101,14 @@ export default function CategoriesPromotionalStaticBanner({
                                 className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
                             >
-                                {s.href ? (
-                                    <a
+                                {s?.data?.img?.desktop?.file?.link ? (
+                                    <Link
                                         className=""
-                                        href={s.href}
-                                        aria-label={
-                                            s.alt || `Slide ${idx + 1}`
-                                        }
+                                        //@ts-ignore
+                                        href={s?.data?.img?.desktop?.file?.link}
                                     >
                                         {image}
-                                    </a>
+                                    </Link>
                                 ) : (
                                     image
                                 )}

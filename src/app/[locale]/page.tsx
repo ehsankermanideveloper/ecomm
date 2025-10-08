@@ -35,6 +35,7 @@ export default async function IndexPage({
         hotProductsOfTheWeek,
         shopByBrand,
         carouselHeroSection,
+        mostPopularCategories
     } = widgets
 
     return (
@@ -72,14 +73,9 @@ export default async function IndexPage({
             />
 
             <CategoriesPromotionalStaticBanner
-                title=" دسته‌بندی‌های محبوب لوازم آرایشی و مراقبت پوست"
+                title={mostPopularCategories?.title}
                 className="my-10"
-                data={[
-                    { img: '/widgets-categoryPromotionalBanner/1.webp' },
-                    { img: '/widgets-categoryPromotionalBanner/2.webp' },
-                    { img: '/widgets-categoryPromotionalBanner/3.webp' },
-                    { img: '/widgets-categoryPromotionalBanner/4.webp' },
-                ]}
+                data={mostPopularCategories?.data??[]}
             />
             {shopByBrand && (
                 <ShopByBrand

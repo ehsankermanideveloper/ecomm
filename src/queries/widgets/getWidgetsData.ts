@@ -148,6 +148,10 @@ export interface ShopByBrandWidget extends WidgetsType<ShopByBrandItem> {
 export interface CarouselHeroSection extends WidgetsType<BannerData> {
     typeName?: 'carousel_hero_section'
 }
+export interface MostPopularCategories extends WidgetsType<BannerData> {
+    typeName?: 'most_popular_categories'
+}
+
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -162,6 +166,7 @@ export type WidgetsDataType = {
     hotProductTorToday: HotProductTorToday | null
     shopByBrand: ShopByBrandWidget | null
     carouselHeroSection: CarouselHeroSection | null
+    mostPopularCategories:MostPopularCategories|null
 }
 
 export type WidgetsResultType =
@@ -177,6 +182,7 @@ export type WidgetsResultType =
     | HotProductsOfTheWeek
     | ShopByBrandWidget
     | CarouselHeroSection
+    | MostPopularCategories
 
 export default async function getWidgetsData({
     locale,
@@ -250,6 +256,10 @@ export default async function getWidgetsData({
         (widget): widget is CarouselHeroSection =>
             widget?.typeName === 'carousel_hero_section'
     )
+      const mostPopularCategories = widgets.find(
+        (widget): widget is MostPopularCategories =>
+            widget?.typeName === 'most_popular_categories'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -264,5 +274,6 @@ export default async function getWidgetsData({
         hotProductTorToday: hotProductTorToday ?? null,
         shopByBrand: shopByBrand ?? null,
         carouselHeroSection: carouselHeroSection ?? null,
+        mostPopularCategories:mostPopularCategories??null
     }
 }
