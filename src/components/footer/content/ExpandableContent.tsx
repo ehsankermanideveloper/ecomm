@@ -11,7 +11,7 @@ export default function ExpandableContent({ html }: { html: string }) {
     const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
-    if (pathname !== '/') {
+    if (!pathname.includes('/') || !pathname.includes('/landing/seller')) {
         return null
     }
 

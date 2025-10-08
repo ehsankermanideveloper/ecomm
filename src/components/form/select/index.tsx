@@ -1,0 +1,61 @@
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import { SelectProps } from "@radix-ui/react-select";
+import { ReactNode } from "react";
+
+type Props = {
+  className?: string;
+  placeholder?: string;
+  children: ReactNode;
+  label?: string | ReactNode;
+  error?: string | ReactNode;
+  noBorder?: boolean;
+  disable?: boolean;
+};
+
+export default function SelectForm({
+  className,
+  children,
+  label,
+  error,
+  placeholder,
+  noBorder,
+  disable,
+  ...rest
+}: Props & SelectProps) {
+  return (
+    <div className={cn("relative flex flex-col gap-2 rounded-lg", className)}>
+      {label && (
+        <label className="text-sm font-medium text-grayscale-700">
+          {label}
+        </label>
+      )}
+
+      <Select disabled={disable ? true : false} {...rest}>
+        <SelectTrigger
+          className={`w-full text-grayscale-700 h-11 ${
+            noBorder
+              ? "border-none shadow-none focus:ring-0"
+              : `border ${
+                  error ? "!border-error-500" : "!border-grayscale-200"
+                }`
+          }`}
+        >
+          <SelectValue placeholder={placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup className="bg-transparent">{children}</SelectGroup>
+        </SelectContent>
+      </Select>
+      {error && <span className="text-red-500 text-xs">{error}</span>}
+    </div>
+  );
+}
+
+export { SelectItem } from "@/components/ui/select";

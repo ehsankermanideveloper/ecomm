@@ -1,6 +1,6 @@
 import { type Input } from './type'
 
-export function Input({ label, required, ...rest }: Input) {
+export function Input({ label, error, required, ...rest }: Input) {
     return (
         <label className="relative flex w-full flex-col gap-1.5">
             <p className="flex items-center gap-1.5 text-sm font-medium text-[#3E5D66]">
@@ -14,6 +14,8 @@ export function Input({ label, required, ...rest }: Input) {
                 }}
                 {...rest}
             />
+
+            {error && <span className="text-xs text-red-500">{error}</span>}
         </label>
     )
 }

@@ -1,0 +1,99 @@
+'use client'
+import { Input } from '@/components/form'
+import { InputNumber } from '@/components/form/inputNumber'
+import SelectForm from '@/components/form/select'
+import { SelectItem } from '@/components/ui/select'
+import { cn } from '@/lib/utils'
+import { Controller, useForm } from 'react-hook-form'
+
+type Props = {
+    onClose?: () => void
+}
+
+export default function RegisterForm({ onClose }: Props) {
+    const formMethod = useForm()
+
+    const formSubmit = (data: any, e: any) => {
+        e.preventDefault()
+        console.log(data)
+        onClose?.()
+    }
+
+    const Label = ({ title, error }: { title: string; error?: string }) => (
+        <span className={cn('text-xs', error ? 'text-error-500' : '')}>
+            {title}
+        </span>
+    )
+
+    return (
+        <form
+            onSubmit={formMethod?.handleSubmit(formSubmit)}
+            className="space-y-7"
+        >
+            <Controller
+                control={formMethod?.control}
+                name="phone"
+                render={({ field, fieldState }) => (
+                    <InputNumber
+                        label={
+                            <Label
+                                title=" شماره تماس *"
+                                error={fieldState.error?.message}
+                            />
+                        }
+                        placeholder="شماره تماس خود را وارد کنید"
+                        {...field}
+                        error={fieldState.error?.message}
+                    />
+                )}
+                rules={{ required: 'شماره تماس الزامی است' }}
+            />
+            <Controller
+                control={formMethod?.control}
+                name="fullname"
+                render={({ field, fieldState }) => (
+                    <Input
+                        label={
+                            <Label
+                                title="نام و تخلص *"
+                                error={fieldState.error?.message}
+                            />
+                        }
+                        {...field}
+                        placeholder="نام و تخلص خود را وارد کنید"
+                        error={fieldState.error?.message}
+                    />
+                )}
+                rules={{ required: 'نام و تخلص الزامی است' }}
+            />
+            <Controller
+                control={formMethod?.control}
+                name="industry"
+                render={({ field, fieldState }) => (
+                    <SelectForm
+                        label={
+                            <Label
+                                title="حوزه کاری *"
+                                error={fieldState.error?.message}
+                            />
+                        }
+                        dir="rtl"
+                        error={fieldState.error?.message}
+                        onValueChange={field.onChange}
+                        placeholder="حوزه کاری خود را انتخاب کنید"
+                    >
+                        <SelectItem value="1">فروشگاه</SelectItem>
+                        <SelectItem value="2">مکتب</SelectItem>
+                    </SelectForm>
+                )}
+                rules={{ required: 'حوزه کاری الزامی است' }}
+            />
+            <button
+                type="submit"
+                className="w-full rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white"
+            >
+                ثبت نام
+            </button>
+        </form>
+    )
+}
