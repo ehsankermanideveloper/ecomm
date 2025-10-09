@@ -12,13 +12,11 @@ export default function ExpandableContent({ html }: { html: string }) {
     const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
- 
-
     const [show, setShow] = useState(false)
     useTimeout(() => setShow(true), 1000)
     if (!show) return null
 
-       if (pathname !== '/') {
+    if (!(pathname === '/' || pathname === '/landing/seller')) {
         return null
     }
 
