@@ -3,7 +3,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import Logo from '@/components/logo/logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import { ArrowDown, TruckFast } from 'iconsax-react'
 import DrawerMenu from './DrawerMenu'
 import LightShape from './LightShape'
@@ -62,7 +62,7 @@ export default function HeroHeader() {
                     </div>
                     <ul className="mx-auto hidden items-center justify-center gap-10 rounded-full bg-white/10 px-6 text-base font-medium text-white backdrop-blur-lg md:flex">
                         <li className="py-3">
-                            <a href="#home">{t('home')}</a>
+                            <Link href="/">{t('home')}</Link>
                         </li>
                         <li className="py-3">
                             <a href="#faq" className="text-nowrap">

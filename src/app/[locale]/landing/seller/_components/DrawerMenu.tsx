@@ -6,6 +6,7 @@ import {
     DrawerContent,
     DrawerTrigger,
 } from '@/components/ui/drawer'
+import { Link } from '@/navigation'
 import { HambergerMenu } from 'iconsax-react'
 import { X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -50,9 +51,7 @@ export default function DrawerMenu({ className }: Props) {
                     dir="rtl"
                 >
                     <li>
-                        <button onClick={() => handleScrollTo('#home')}>
-                            {t('home')}
-                        </button>
+                        <Link href="/">{t('home')}</Link>
                     </li>
                     <li>
                         <button onClick={() => handleScrollTo('#faq')}>
