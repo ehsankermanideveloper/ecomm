@@ -717,5 +717,8 @@
     "seller-onboarding-24-7-selling": "فروش ۲۴ ساعته",
     "seller-onboarding-no-holiday": "فروش بدون تعطیلی در تمام روزهای هفته و ساعات شبانه‌روز",
     "seller-onboarding-why-sell": "چرا در چهارسوق فروشنده شویم؟",
-    "seller-onboarding-register-panel": "ثبت نام در پنل فروشندگان!"
+    "seller-onboarding-register-panel": "ثبت نام در پنل فروشندگان!",
+    "register-success": "درخواست شما با موفقیت ثبت شد.",
+    "register-success-desc": "تیم پشتیبانی به زودی برای تکمیل فرایند با شما تماس خواهد گرفت",
+    "back-to-home": "بازگشت به صفحه اصلی"
 }

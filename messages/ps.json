@@ -715,5 +715,8 @@
     "seller-onboarding-24-7-selling": "۲۴/۷ پلور",
     "seller-onboarding-no-holiday": "بې‌درېغه پلور، اوونۍ کې ۲۴ ساعته",
     "seller-onboarding-why-sell": "ولې پر ۴سوق پلورونکی شئ؟",
-    "seller-onboarding-register-panel": "په پلورونکي پینل کې ثبت کړئ!"
+    "seller-onboarding-register-panel": "په پلورونکي پینل کې ثبت کړئ!",
+    "register-success": "ستاسو غوښتنه بریالۍ ثبت شوه.",
+    "register-success-desc": "د ملاتړ ټیم به ژر د پروسې د بشپړولو لپاره تاسو سره اړیکه ونیسي",
+    "back-to-home": "بېرته کور پاڼې ته"
 }

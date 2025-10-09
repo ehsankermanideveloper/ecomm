@@ -12,6 +12,7 @@ import {
     sellerWorkScopesApi,
 } from '../_api'
 import { useTranslations } from 'next-intl'
+import RegisterSuccess from './RegisterSuccess'
 
 type Props = {
     onClose?: () => void
@@ -50,6 +51,8 @@ export default function RegisterForm({ onClose }: Props) {
             {title}
         </span>
     )
+
+    if (sellerRegister?.data?.success) return <RegisterSuccess />
 
     return (
         <form

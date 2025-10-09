@@ -717,5 +717,8 @@
     "seller-onboarding-24-7-selling": "24/7 Selling",
     "seller-onboarding-no-holiday": "Non-stop selling all week long, 24 hours a day",
     "seller-onboarding-why-sell": "Why become a seller on 4Sough?",
-    "seller-onboarding-register-panel": "Register in the Seller Panel!"
+    "seller-onboarding-register-panel": "Register in the Seller Panel!",
+    "register-success": "Your request has been successfully submitted.",
+    "register-success-desc": "The support team will contact you shortly to complete the process.",
+    "back-to-home": "Back to Home"
 }
