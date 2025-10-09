@@ -20,13 +20,12 @@ export function InputNumber({ label, error, ...rest }: Input) {
             <input
                 id={id}
                 type="text"
-                // min={1}
-                // pattern="[0-9]*"
                 onFocus={disableOnWheel}
                 onKeyDown={(e) => {
                     if (
                         !/^\d$/.test(e.key) &&
                         e.key !== '.' &&
+                        e.key !== '+' &&
                         e.key !== 'Backspace' &&
                         e.key !== 'ArrowLeft' &&
                         e.key !== 'ArrowRight'

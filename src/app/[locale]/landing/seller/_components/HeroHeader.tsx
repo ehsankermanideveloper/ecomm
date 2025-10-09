@@ -13,7 +13,6 @@ import { useTranslations } from 'next-intl'
 const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
 
 export default function HeroHeader() {
-    const router = useRouter()
     const t = useTranslations()
     const classBox =
         'relative md:max-w-[217px] bg-white/10 backdrop-blur-lg rounded-[20px] border border-white/5 p-4'
@@ -35,14 +34,6 @@ export default function HeroHeader() {
         position: 'relative',
         zIndex: 1,
         overflow: 'hidden',
-    }
-
-    const handleLogin = () => {
-        const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
-        router.push({
-            // @ts-expect-error
-            pathname: sellerLink + 'auth',
-        })
     }
 
     return (
