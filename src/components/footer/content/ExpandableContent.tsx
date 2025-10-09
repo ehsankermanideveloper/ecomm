@@ -4,16 +4,19 @@ import ContainerPrimary from '@/components/containers/primary'
 import { usePathname } from '@/navigation'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 export default function ExpandableContent({ html }: { html: string }) {
     const pathname = usePathname()
     const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
-    if (!pathname.includes('/') || !pathname.includes('/landing/seller')) {
-        return null
-    }
+    const isShow = useMemo(
+        () => pathname !== '/' && pathname !== '/landing/seller',
+        [pathname]
+    )
+
+    if (isShow) return null
 
     return (
         <div className="bg-grayscale-200 py-4">

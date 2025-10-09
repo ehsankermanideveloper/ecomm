@@ -105,6 +105,7 @@ export const routing = defineRouting({
             'fa-AF': '/contact-us',
             ps: '/contact-us',
         },
+        '/landing/seller': '/landing/seller',
     },
 })
 
