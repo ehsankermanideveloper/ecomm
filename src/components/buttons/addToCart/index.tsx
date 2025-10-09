@@ -17,7 +17,7 @@ import { Link } from '@/navigation'
 export default function ButtonAddToCart({
     className,
     productInstanceId,
-    showOutOfStuckText=true,
+    showOutOfStuckText = true,
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
@@ -120,7 +120,6 @@ export default function ButtonAddToCart({
                     'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
                     className
                 )}
-                style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
                 aria-label={t('addToCart')}
             >
                 <ShoppingCart /> {t('addToCart')}
@@ -193,14 +192,13 @@ export default function ButtonAddToCart({
                     'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
                     className
                 )}
-                style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
                 aria-label={t('addToCart')}
             >
                 <ShoppingCart /> {t('addToCart')}
             </ButtonModal>
         )
     return (
-        <p className=" flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
+        <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
             {showOutOfStuckText && t('out-of-stock')}
             <Button
                 disabled
@@ -210,7 +208,6 @@ export default function ButtonAddToCart({
                     'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl lg:w-full lg:text-lg',
                     className
                 )}
-                style={{ boxShadow: '0px 8px 40px 0px #10182833' }}
                 aria-label={t('addToCart')}
             >
                 <ShoppingCart /> {t('addToCart')}

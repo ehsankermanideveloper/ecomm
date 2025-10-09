@@ -1,5 +1,9 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import useResponsive from '@/lib/useResponsive'
+import { Link } from '@/navigation'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -10,11 +14,6 @@ import {
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import CarouselNavigationButton from './NavigationButton'
-import useResponsive from '@/lib/useResponsive'
-import { useQuery } from '@tanstack/react-query'
-import getWidgetsData, { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
-import { Link } from '@/navigation'
 
 type SlideItem = BannerData
 
@@ -41,11 +40,6 @@ export default function HeroCarousel({
 }: HeroCarouselProps) {
     const { isDesktop } = useResponsive()
 
-    const widgets = useQuery({
-        queryKey: ['widgets'],
-        queryFn: () => getWidgetsData({ locale: 'en' }),
-    })
-    console.log({ widgets })
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,
@@ -121,7 +115,10 @@ export default function HeroCarousel({
                                 width={800}
                                 height={400}
                                 className="slide-img swiper-lazy"
-                                src={s?.data?.img?.mobile?.file?.link??s?.data?.img?.desktop?.file?.link}
+                                src={
+                                    s?.data?.img?.mobile?.file?.link ??
+                                    s?.data?.img?.desktop?.file?.link
+                                }
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
                             />

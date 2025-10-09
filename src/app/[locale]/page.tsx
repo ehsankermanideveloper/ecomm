@@ -3,6 +3,7 @@ import CarouselCategories from '@/components/carousels/categories'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
@@ -37,14 +38,17 @@ export default async function IndexPage({
         carouselHeroSection,
         mostPopularCategories,
         boldCategory,
+        serviceBanners,
     } = widgets
 
     return (
         <>
-            <HeroCarousel
-                className="mt-5"
-                slides={carouselHeroSection?.data ?? []}
-            />
+            {carouselHeroSection?.data && (
+                <HeroCarousel
+                    className="mt-5"
+                    slides={carouselHeroSection?.data ?? []}
+                />
+            )}
             <FaqSection
                 className="my-10"
                 slides={[
@@ -70,6 +74,12 @@ export default async function IndexPage({
                         data={latestInChaharSough?.data ?? []}
                     />
                 )}
+            {serviceBanners?.data && (
+                <ServicesWidget
+                    data={serviceBanners?.data}
+                    title={serviceBanners?.title}
+                />
+            )}
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
@@ -83,11 +93,11 @@ export default async function IndexPage({
                 />
             )}
 
-            <CategoriesPromotionalStaticBanner
+            {mostPopularCategories?.data&&<CategoriesPromotionalStaticBanner
                 title={mostPopularCategories?.title}
                 className="my-10"
                 data={mostPopularCategories?.data ?? []}
-            />
+            />}
             {shopByBrand && (
                 <ShopByBrand
                     title={'محبوب‌ترین برندها'}

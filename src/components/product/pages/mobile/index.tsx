@@ -21,6 +21,7 @@ import InformationProduct from '../../info'
 import AddToBasketCard from '../desktop/components/AddToBasketCard'
 import Divider from '@/components/divider'
 import MarketingOptions from '../desktop/components/MarketingOptions'
+import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 
 type ProductPageMobileProps = {
     productSSR?: GetProductBySlugResult
@@ -41,7 +42,7 @@ export default function ProductPageMobile({
 
     return (
         <>
-            <HeaderProductMobile className="fixed left-0 right-0 top-0 z-50 bg-white" />
+            
 
             <ContainerPrimary className="my-5">
                 <Breadcrumb data={breadcrumbData} />
