@@ -33,10 +33,12 @@ export type BannerData = {
     productId: null
     categoryId: null
     brandId: null
+
     priority: 0
     data: {
         img: {
             desktop: {
+                caption?:string
                 id: string
                 file: {
                     link: string
@@ -45,6 +47,7 @@ export type BannerData = {
                 device: Device
             }
             mobile: {
+                caption?:string
                 id: string
                 file: {
                     link: string
@@ -157,6 +160,9 @@ export interface MostPopularCategories extends WidgetsType<BannerData> {
 export interface BoldCategory extends WidgetsType<BannerData> {
     typeName?: 'bold_category'
 }
+export interface ServiceBanners extends WidgetsType<BannerData> {
+    typeName?: 'service_banners'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -173,6 +179,7 @@ export type WidgetsDataType = {
     carouselHeroSection: CarouselHeroSection | null
     mostPopularCategories: MostPopularCategories | null
     boldCategory: BoldCategory | null
+    serviceBanners: ServiceBanners | null
 }
 
 export type WidgetsResultType =
@@ -190,6 +197,7 @@ export type WidgetsResultType =
     | CarouselHeroSection
     | MostPopularCategories
     | BoldCategory
+    | ServiceBanners
 
 export default async function getWidgetsData({
     locale,
@@ -268,8 +276,11 @@ export default async function getWidgetsData({
             widget?.typeName === 'most_popular_categories'
     )
     const boldCategory = widgets.find(
-        (widget): widget is BoldCategory =>
-            widget?.typeName === 'bold_category'
+        (widget): widget is BoldCategory => widget?.typeName === 'bold_category'
+    )
+    const serviceBanners = widgets.find(
+        (widget): widget is ServiceBanners =>
+            widget?.typeName === 'service_banners'
     )
 
     return {
@@ -286,6 +297,7 @@ export default async function getWidgetsData({
         shopByBrand: shopByBrand ?? null,
         carouselHeroSection: carouselHeroSection ?? null,
         mostPopularCategories: mostPopularCategories ?? null,
-        boldCategory:boldCategory??null
+        boldCategory: boldCategory ?? null,
+        serviceBanners: serviceBanners ?? null,
     }
 }

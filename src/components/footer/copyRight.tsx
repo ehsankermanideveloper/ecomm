@@ -1,7 +1,8 @@
 'use client'
 import useSupport from '@/queries/settings/useSupport'
 import { Facebook, Instagram } from 'iconsax-react'
-import type { FC } from 'react'
+import { useState, type FC } from 'react'
+import { useTimeout } from 'usehooks-ts'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 
@@ -28,6 +29,10 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
     const { data } = useSupport()
 
     const socials = data?.result?.social
+
+    const [show, setShow] = useState(false)
+    useTimeout(() => setShow(true), 1000)
+    if (!show) return null
 
     return (
         <div className="border-t border-grayscale-300 bg-grayscale-200">

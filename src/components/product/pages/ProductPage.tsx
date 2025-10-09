@@ -22,7 +22,7 @@ export default function ProductPage({
         clearSelectedOptions()
     }, [slug])
 
-    if (isLoading && !isDesktop) return <ProductPageSkeleton />
+    // if (isLoading && !isDesktop) return <ProductPageSkeleton />
     if (isDesktop) return <ProductPageDesktop productSSR={product} />
-    return <ProductPageMobile />
+    return <ProductPageMobile productSSR={product} />
 }
