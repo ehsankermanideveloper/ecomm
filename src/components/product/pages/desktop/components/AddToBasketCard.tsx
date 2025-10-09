@@ -5,35 +5,50 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
-import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
-import { ArrowLeft2, Profile2User, ShieldTick, Shop, TruckFast } from 'iconsax-react'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
+import {
+    ArrowLeft2,
+    Profile2User,
+    ShieldTick,
+    Shop,
+    TruckFast,
+} from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 type AddToBasketCardProps = {
     className?: string
-     productSSR?: GetProductBySlugResult
+    productSSR?: GetProductBySlugResult
 }
 
-export default function AddToBasketCard({ className,productSSR }: AddToBasketCardProps) {
+export default function AddToBasketCard({
+    className,
+    productSSR,
+}: AddToBasketCardProps) {
     const t = useTranslations()
-    const { selectedInstance:selectedInstanceCSR } = useProductData()
-    const selectedInstance=selectedInstanceCSR??productSSR?.suggestedProductInstances?.[0]
+    const { selectedInstance: selectedInstanceCSR } = useProductData()
+    const selectedInstance =
+        selectedInstanceCSR ?? productSSR?.suggestedProductInstances?.[0]
     const dataReview = useReviewRating(selectedInstance?.slug)
-
 
     return (
         <div
             className={cn(
-                'flex w-full  flex-col justify-start gap-4 rounded-xl border border-grayscale-200 p-4',
+                'flex w-full flex-col justify-start gap-4 rounded-xl border border-grayscale-400 p-4',
                 className
             )}
         >
             <ShowKeyValue
                 className="w-full justify-between text-sm"
-                title={<span className="text-grayscale-950">{'فروشنده'}</span>}
+                title={
+                    <span className="font-semibold text-grayscale-950">
+                        {'فروشنده'}
+                    </span>
+                }
                 value={
                     <span className="flex flex-row items-center justify-start gap-2 rounded-md bg-grayscale-100 p-1">
-                        <Shop />
+                        <Shop size={20} />
                         {selectedInstance?.store?.name}
                     </span>
                 }
@@ -65,7 +80,7 @@ export default function AddToBasketCard({ className,productSSR }: AddToBasketCar
                     />
                 }
             />
-            <ButtonAddToCart   />
+            <ButtonAddToCart />
             <Divider className="my-5" direction="horizontal" />
 
             <ShowKeyValue
@@ -75,28 +90,28 @@ export default function AddToBasketCard({ className,productSSR }: AddToBasketCar
                         روش و هزینه ارسال
                     </span>
                 }
-                value={<ArrowLeft2 className="cursor-pointer" />}
+                value={<ArrowLeft2 className="cursor-pointer" size={20} />}
             />
-            <section className='flex flex-row gap-2  text-xs justify-start text-grayscale-700'>
-                <span className="rounded-2xl border border-grayscale-300 p-1 px-3 flex flex-row justify-center items-center gap-2">
-                    <TruckFast size={18}/>
+            <section className="flex flex-row justify-start gap-2 text-xs text-grayscale-700">
+                <span className="flex flex-row items-center justify-center gap-2 rounded-2xl border border-grayscale-300 p-1 px-3">
+                    <TruckFast size={18} />
                     قاصد اکسپرس
                 </span>
-                <span className="rounded-2xl border border-grayscale-300 p-1 px-2 flex flex-row justify-center gap-2 items-center">
-                    <Shop size={18}/>
-                   توسط فروشنده
+                <span className="flex flex-row items-center justify-center gap-2 rounded-2xl border border-grayscale-300 p-1 px-2">
+                    <Shop size={18} />
+                    توسط فروشنده
                 </span>
             </section>
             <Divider className="my-5" direction="horizontal" />
-            <section className="flex flex-row justify-start gap-4 text-sm text-grayscale-700">
-                <ShieldTick className="" />
-                تضمین کیفیت و اصالت کالا
+            <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                <ShieldTick className="" size={24} />
+                <span>تضمین کیفیت و اصالت کالا</span>
                 <span className="cursor-pointer items-center text-primary-600 underline">
                     جزپیات
                 </span>
             </section>
-            <section className="flex flex-row justify-start gap-4 text-sm text-grayscale-700">
-                <Profile2User />
+            <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                <Profile2User size={24} />
                 ارسال رایگان برای کاربران با اشتراک پلاس
             </section>
         </div>
