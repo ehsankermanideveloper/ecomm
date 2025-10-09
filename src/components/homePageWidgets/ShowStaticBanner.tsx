@@ -27,16 +27,16 @@ export default function ShowStaticBanner({
         <ContainerPrimary className={cn('', className)}>
             <Link
                 //@ts-ignore
-                href={href??''}
+                href={href??'w-full'}
             >
                 {title && <Title title={title} />}
                 {isDesktop ? (
                     <Image
                         alt=""
                         src={img}
-                        width={1440}
+                        width={1400}
                         height={230}
-                        className="w-full rounded-2xl"
+                        className=" h-full rounded-2xl m-auto"
                     />
                 ) : (
                     <Image

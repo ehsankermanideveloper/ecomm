@@ -111,7 +111,7 @@ export default async function IndexPage({
                 />
             )}
             {hotProductTorToday && (
-                <ShowProductsByGrid className="my-5" {...hotProductTorToday} />
+                <ShowProductsByGrid className="my-5  " {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}
@@ -128,7 +128,7 @@ export default async function IndexPage({
             <ShowStaticBanner
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
-                className="lg:px-0"
+                className="lg:px-4 my-4"
             />
             {/* <CarouselCategoriesBottom /> */}
 
