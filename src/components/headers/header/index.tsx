@@ -28,15 +28,11 @@ const Header: FC<indexProps> = ({
     return (
         <>
             {lg && (
-                <div
-                    className={cn(
-                        'hidden w-full flex-col bg-white',
-                        lg && 'lg:flex'
-                    )}
+                <
                 >
-                    <HeadUp />
+                    <HeadUp className="py-4 sticky top-0 bg-white z-50 border-b border-grayscale-100 w-full " />
                     <MegaMenu />
-                </div>
+                </>
             )}
 
             <div

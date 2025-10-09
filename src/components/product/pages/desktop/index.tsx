@@ -28,7 +28,7 @@ export default function ProductPageDesktop({
         },
     ]
     return (
-        <>
+        <div className="">
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
                 <Breadcrumb data={breadcrumbData} />
                 <div className="grid grid-cols-12">
@@ -37,12 +37,12 @@ export default function ProductPageDesktop({
                         galleries={productSSR?.product?.galleries}
                     />
                     <InformationProduct
-                        className="col-span-5"
+                        className="col-span-4 xl:col-span-5"
                         productSSR={productSSR}
                     />
 
                     <AddToBasketCard
-                        className="col-span-3 h-fit"
+                        className="sticky top-10 col-span-4 xl:col-span-3  h-fit"
                         productSSR={productSSR}
                     />
                 </div>
@@ -62,12 +62,12 @@ export default function ProductPageDesktop({
                 />
                 <div className="grid w-full grid-cols-12 gap-6">
                     <AboutProduct
-                        className="col-span-9"
+                        className="col-span-8 xl:col-span-9 "
                         productSSR={productSSR}
                     />
                     <AddToBasketCard
                         productSSR={productSSR}
-                        className="col-span-3 h-fit"
+                        className="sticky top-24 col-span-4 xl:col-span-3  h-fit"
                     />
                 </div>
 
@@ -85,12 +85,19 @@ export default function ProductPageDesktop({
             />
 
             <Suspense>
-                <ProductReviews
-                    productInstanceSlug={suggestedInstance?.slug ?? ''}
-                />
+                <ContainerPrimary className="grid w-full grid-cols-12 gap-6">
+                    <ProductReviews
+                        className="col-span-8 xl:col-span-9"
+                        productInstanceSlug={suggestedInstance?.slug ?? ''}
+                    />
+                    <AddToBasketCard
+                        productSSR={productSSR}
+                        className="sticky top-0 col-span-4 xl:col-span-3  h-fit"
+                    />
+                </ContainerPrimary>
             </Suspense>
 
             <div className="py-10" />
-        </>
+        </div>
     )
 }

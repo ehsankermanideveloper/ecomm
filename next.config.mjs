@@ -42,7 +42,7 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
-                hostname: 'https://stage-4sough-core.liara.run',
+                hostname: 'stage-4sough-core.liara.run',
                 protocol: 'https',
                 pathname: '/**',
             },

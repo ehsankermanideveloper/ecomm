@@ -236,7 +236,7 @@ export default async function ProductPageComponent({
     }
 
     return (
-        <div className='relative overflow-auto'>
+        <div className=''>
             <ProductPage product={res.result} />
 
             <script
