@@ -1,13 +1,13 @@
 'use client'
-import { Button } from '@/components/ui/button'
-import { ArrowDown, TruckFast } from 'iconsax-react'
-import DrawerMenu from './DrawerMenu'
-import RegisterButton from './RegisterButton'
-import LightShape from './LightShape'
 import ContainerPrimary from '@/components/containers/primary'
+import Logo from '@/components/logo/logo'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import Logo from '@/components/logo/logo'
+import { ArrowDown, TruckFast } from 'iconsax-react'
+import DrawerMenu from './DrawerMenu'
+import LightShape from './LightShape'
+import RegisterButton from './RegisterButton'
 
 export default function HeroHeader() {
     const router = useRouter()
@@ -17,6 +17,9 @@ export default function HeroHeader() {
         'after:absolute after:h-[173px] after:w-full after:bg-transparent after:backdrop-blur-lg after:bg-gradient-to-b after:from-transparent after:to-white/5 after:bottom-full after:rounded-[20px] lg:after:my-5 xl:after:my-11 after:hidden lg:after:block after:start-0'
     const before =
         'before:absolute before:h-[173px] before:w-full before:bg-transparent before:backdrop-blur-lg before:bg-gradient-to-t before:from-transparent before:to-white/5 before:top-full before:rounded-[20px]  lg:before:my-5 xl:before:my-11 before:overflow-hidden before:hidden lg:before:block before:start-0'
+
+    const textGradient =
+        'bg-gradient-to-r from-white via-[#B5CAF1] to-white bg-clip-text text-transparent'
 
     const styleParagraph: React.CSSProperties = {
         backgroundImage:
@@ -45,16 +48,20 @@ export default function HeroHeader() {
             <LightShape />
 
             {/*  Landing content  */}
-            <VerticalLine className="start-3 lg:start-[10%]" />
-            <VerticalLine className="start-5 lg:start-[10.5%]" />
+            <VerticalLine className="left-3 lg:left-[10%]" />
+            <VerticalLine className="left-5 lg:left-[10.5%]" />
 
-            <VerticalLine className="end-3 lg:end-[10%]" />
-            <VerticalLine className="end-5 lg:end-[10.5%]" />
+            <VerticalLine className="right-3 lg:right-[10%]" />
+            <VerticalLine className="right-5 lg:right-[10.5%]" />
+
             <ContainerPrimary className="relative !max-w-[79rem] px-5">
                 <header className="flex grid-cols-3 items-start justify-between py-10 md:grid">
                     <div className="flex items-center justify-start">
                         <DrawerMenu className="me-5 md:hidden" />
-                        <Logo className="w-28 md:w-32" />
+                        <Logo
+                            type="white"
+                            className="h-9 w-[114px] md:h-12 md:w-[152px]"
+                        />
                     </div>
                     <ul className="mx-auto hidden items-center justify-center gap-10 rounded-full bg-white/10 px-6 text-base font-medium text-white backdrop-blur-lg md:flex">
                         <li className="py-3">
@@ -80,18 +87,28 @@ export default function HeroHeader() {
                 </header>
 
                 {/* description */}
-                <div className="relative z-10 py-10 text-center">
+                <div className="relative z-10 pb-10 pt-5 text-center">
                     <div className="flex items-center gap-5">
                         {/* line */}
                         <div className="flex h-px flex-1 bg-gradient-to-l from-transparent from-20% via-white/30 to-white/50" />
-                        <p className="text-center text-xl font-black leading-none text-white md:text-[40px]">
+                        <p
+                            className={cn(
+                                'text-center text-xl font-black leading-loose md:text-[40px]',
+                                textGradient
+                            )}
+                        >
                             فروش بیشتر را شروع کنید!
                         </p>
                         {/* line */}
                         <div className="flex h-px flex-1 bg-gradient-to-r from-transparent from-20% via-white/30 to-white/50" />
                     </div>
-                    <div className="mt-10">
-                        <p className="bg-gradient-to-r from-white via-[#B5CAF1] to-white bg-clip-text text-center text-xl font-bold text-transparent md:text-[40px] md:leading-relaxed">
+                    <div className="">
+                        <p
+                            className={cn(
+                                'text-center text-xl font-bold md:text-[40px] md:leading-relaxed',
+                                textGradient
+                            )}
+                        >
                             فروش آســان و ســریع با پنل فروشندگان
                         </p>
                         <p className="mt-4 text-center text-xs font-normal text-white lg:text-lg">
@@ -160,7 +177,6 @@ export default function HeroHeader() {
                             با داشبورد هوشمند چهارسوق درآمد ماهانه خود را مدیریت
                             کنید و یک حسابدار داشته باشید.
                         </p>
-                        p
                     </div>
                 </div>
 
