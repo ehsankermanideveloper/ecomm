@@ -12,13 +12,15 @@ export default function ExpandableContent({ html }: { html: string }) {
     const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
-    if (pathname !== '/') {
-        return null
-    }
+ 
 
     const [show, setShow] = useState(false)
     useTimeout(() => setShow(true), 1000)
     if (!show) return null
+
+       if (pathname !== '/') {
+        return null
+    }
 
     return (
         <div className="bg-grayscale-200 py-4">
