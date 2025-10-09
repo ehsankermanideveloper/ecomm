@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { FC } from 'react'
 import logoWhite from '../../../public/Logo-white.svg'
 import logo from '../../../public/logo.svg'
+import { Link } from '@/navigation'
 
 interface LogoTextProps {
     width?: number
@@ -18,22 +19,26 @@ const Logo: FC<LogoTextProps> = ({
 }) => {
     if ((type = 'white'))
         return (
+            <Link href="/">
+                <Image
+                    className={className}
+                    src={logoWhite}
+                    alt="4sough"
+                    width={width}
+                    height={height}
+                />
+            </Link>
+        )
+    return (
+        <Link href="/">
             <Image
                 className={className}
-                src={logoWhite}
+                src={logo}
                 alt="4sough"
                 width={width}
                 height={height}
             />
-        )
-    return (
-        <Image
-            className={className}
-            src={logo}
-            alt="4sough"
-            width={width}
-            height={height}
-        />
+        </Link>
     )
 }
 export default Logo

@@ -42,7 +42,7 @@ export default function SelectForm({
                 </label>
             )}
 
-            <Select disabled={disable ? true : false} {...rest}>
+            <Select disabled={disable ? true : false} {...rest} dir={dir}>
                 <SelectTrigger
                     className={`h-11 w-full text-grayscale-700 ${
                         noBorder

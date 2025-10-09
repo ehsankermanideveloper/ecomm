@@ -15,7 +15,14 @@ export const sellerRegisterApi = async (
         headers: { 'Content-Type': 'application/json' },
     }).then((r) => r.json())
 
-export const sellerWorkScopesApi = async (): Promise<Response<string[]>> =>
+export const sellerWorkScopesApi = async (): Promise<
+    Response<
+        {
+            name: 'برقی او الکترونیکي توکي'
+            value: 'electronics'
+        }[]
+    >
+> =>
     await fetchWithAuth(`/v1/sellers/register/work-scopes`).then((r) =>
         r.json()
     )

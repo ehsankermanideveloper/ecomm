@@ -36,7 +36,7 @@ export default function FaqSection() {
     ]
     return (
         <div id="faq">
-            <ContainerPrimary className="relative flex !max-w-[79rem] flex-col items-center justify-between gap-10 md:flex-row">
+            <ContainerPrimary className="relative flex !max-w-[79rem] flex-col items-start justify-between gap-10 md:flex-row">
                 <div className="flex w-full flex-col gap-6 md:w-[630px]">
                     <h2 className="text-2xl font-medium text-[#333740]">
                         {t('FAQ')}
@@ -62,7 +62,7 @@ export default function FaqSection() {
                         ))}
                     </Accordion>
                 </div>
-                <div className="flex max-w-[407px] flex-col items-center justify-center">
+                <div className="flex max-w-[407px] flex-col items-center justify-center md:pt-10">
                     <img src="/landing/faq.png" alt="faq" />
                     <div className="mt-14 w-full space-y-4">
                         <p className="text-xl font-semibold text-[#333740]">
