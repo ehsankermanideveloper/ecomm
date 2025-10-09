@@ -5,6 +5,7 @@ import { usePathname } from '@/navigation'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { useTimeout } from 'usehooks-ts'
 
 export default function ExpandableContent({ html }: { html: string }) {
     const pathname = usePathname()
@@ -14,6 +15,10 @@ export default function ExpandableContent({ html }: { html: string }) {
     if (pathname !== '/') {
         return null
     }
+
+    const [show, setShow] = useState(false)
+    useTimeout(() => setShow(true), 1000)
+    if (!show) return null
 
     return (
         <div className="bg-grayscale-200 py-4">

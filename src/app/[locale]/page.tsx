@@ -1,4 +1,3 @@
-import BannersBottom from '@/components/banners/bottom'
 import CarouselCategories from '@/components/carousels/categories'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
