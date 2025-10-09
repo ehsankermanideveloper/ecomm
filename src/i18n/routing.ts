@@ -47,6 +47,7 @@ export const routing = defineRouting({
             'fa-AF': '/cart',
             ps: '/cart',
         },
+        '/reviews': '/reviews',
         '/faq/account-settings-verification': {
             en: '/faq/account-settings-verification',
             'fa-AF': '/faq/account-settings-verification',

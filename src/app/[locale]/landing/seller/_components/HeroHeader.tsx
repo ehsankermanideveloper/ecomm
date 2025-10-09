@@ -116,13 +116,15 @@ export default function HeroHeader() {
                     {/* buttons */}
                     <div className="mt-10 flex items-center justify-center gap-6">
                         <RegisterButton title={t('free-registration')} />
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="rounded-xl px-4 py-2 text-white"
-                        >
-                            {t('seller-onboarding-support')}
-                        </Button>
+                        <Link href="/contact-us">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="rounded-xl px-4 py-2 text-white"
+                            >
+                                {t('seller-onboarding-support')}
+                            </Button>
+                        </Link>
                     </div>
                 </div>
 
