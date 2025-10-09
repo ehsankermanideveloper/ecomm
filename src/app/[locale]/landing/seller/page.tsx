@@ -1,10 +1,10 @@
 'use client'
-import FaqSection from './components/FaqSection'
-import HeroHeader from './components/HeroHeader'
-import QasedSection from './components/QasedSection'
-import RegisterSection from './components/RegisterSection'
-import SellerSection from './components/SellerSection'
-import StickySection from './components/StickySection'
+import FaqSection from './_components/FaqSection'
+import HeroHeader from './_components/HeroHeader'
+import QasedSection from './_components/QasedSection'
+import RegisterSection from './_components/RegisterSection'
+import SellerSection from './_components/SellerSection'
+import StickySection from './_components/StickySection'
 
 export default function LandingPage() {
     return (

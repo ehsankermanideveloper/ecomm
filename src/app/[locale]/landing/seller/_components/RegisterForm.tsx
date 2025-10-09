@@ -4,7 +4,13 @@ import { InputNumber } from '@/components/form/inputNumber'
 import SelectForm from '@/components/form/select'
 import { SelectItem } from '@/components/ui/select'
 import { cn } from '@/lib/utils'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Controller, useForm } from 'react-hook-form'
+import {
+    sellerRegisterApi,
+    sellerRegisterApiType,
+    sellerWorkScopesApi,
+} from '../_api'
 
 type Props = {
     onClose?: () => void
@@ -13,10 +19,28 @@ type Props = {
 export default function RegisterForm({ onClose }: Props) {
     const formMethod = useForm()
 
+    const sellerRegister = useMutation({
+        mutationKey: ['seller-register'],
+        mutationFn: sellerRegisterApi,
+    })
+
+    const sellerWorkScopes = useQuery({
+        queryKey: ['seller-work-scopes'],
+        queryFn: sellerWorkScopesApi,
+    })
+
     const formSubmit = (data: any, e: any) => {
         e.preventDefault()
-        console.log(data)
-        onClose?.()
+        const { name, phone, workScope } = data as sellerRegisterApiType
+
+        sellerRegister.mutateAsync(
+            { name, phone, workScope },
+            {
+                onSuccess: (res) => {
+                    if (res.success) onClose?.()
+                },
+            }
+        )
     }
 
     const Label = ({ title, error }: { title: string; error?: string }) => (
@@ -50,7 +74,7 @@ export default function RegisterForm({ onClose }: Props) {
             />
             <Controller
                 control={formMethod?.control}
-                name="fullname"
+                name="name"
                 render={({ field, fieldState }) => (
                     <Input
                         label={
@@ -68,7 +92,7 @@ export default function RegisterForm({ onClose }: Props) {
             />
             <Controller
                 control={formMethod?.control}
-                name="industry"
+                name="workScope"
                 render={({ field, fieldState }) => (
                     <SelectForm
                         label={
@@ -82,8 +106,9 @@ export default function RegisterForm({ onClose }: Props) {
                         onValueChange={field.onChange}
                         placeholder="حوزه کاری خود را انتخاب کنید"
                     >
-                        <SelectItem value="1">فروشگاه</SelectItem>
-                        <SelectItem value="2">مکتب</SelectItem>
+                        {sellerWorkScopes?.data?.result?.map((work) => (
+                            <SelectItem value={work}>{work}</SelectItem>
+                        ))}
                     </SelectForm>
                 )}
                 rules={{ required: 'حوزه کاری الزامی است' }}
