@@ -2,21 +2,23 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 import { ArrowLeft2, Shop, TruckFast, User } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import React from 'react'
 
 export default function QasedSection() {
+    const t = useTranslations()
     const qasedItems = [
         {
             icon: <Shop variant="Bold" className="md:!h-8 md:!w-8" />,
-            title: 'فروشنده',
+            title: t('seller'),
         },
         {
             icon: <TruckFast variant="Bold" className="md:!h-8 md:!w-8" />,
-            title: 'قاصد اکسپرس',
+            title: t('qased-express'),
         },
         {
             icon: <User variant="Bold" className="md:!h-8 md:!w-8" />,
-            title: 'مشتری',
+            title: t('customer'),
         },
     ]
     return (
@@ -24,13 +26,14 @@ export default function QasedSection() {
             <ContainerPrimary className="relative flex !max-w-[79rem] flex-col gap-8 md:flex-row md:gap-[108px]">
                 <div className="flex max-w-[729px] flex-col">
                     <h3 className="text-center text-xl font-normal text-grayscale-950 md:text-start md:text-2xl">
-                        ارسال هوشمندانه کالا با{' '}
-                        <span className="font-extrabold">قاصد اکسپرس</span>
+                        {t.rich('seller-onboarding-qased-smart-shipping', {
+                            qased: (text) => (
+                                <span className="font-extrabold">{text}</span>
+                            ),
+                        })}
                     </h3>
                     <p className="mt-2 text-center text-sm font-normal text-[#737780] md:text-start md:text-xl">
-                        سرویس ارسال مرسوله «قاصد اکسپرس» درحال‌حاضر در ۱۵ ولایت
-                        افغانستان فعال است و مرسوله شما در سریع‌ترین زمان ممکن
-                        برای مشتریان ارسال می‌شود.
+                        {t('seller-onboarding-qased-service-desc')}
                     </p>
 
                     <div className="relative mt-8 flex items-start justify-between gap-2 md:mt-auto">

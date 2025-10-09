@@ -12,11 +12,11 @@ export default function ExpandableContent({ html }: { html: string }) {
     const [expanded, setExpanded] = useState(false)
 
     const isShow = useMemo(
-        () => pathname !== '/' && pathname !== '/landing/seller',
+        () => pathname === '/' || pathname === '/landing/seller',
         [pathname]
     )
 
-    if (isShow) return null
+    if (!isShow) return null
 
     return (
         <div className="bg-grayscale-200 py-4">

@@ -3,16 +3,18 @@
 import { useRef } from 'react'
 import RegisterButton from './RegisterButton'
 import { useWindowScroll } from '@/hooks/useWindowScroll'
+import { useTranslations } from 'next-intl'
 
 export default function StickySection() {
     const sectionRef = useRef<HTMLDivElement | null>(null)
     const { scrollY, isAtTarget } = useWindowScroll(sectionRef)
     const showSticky = scrollY > 300 && !isAtTarget
+    const t = useTranslations()
 
     const Title = () => {
         return (
             <p className="text-lg font-medium text-[#333740]">
-                ثبت نام در پنل فروشندگان!
+                {t('seller-onboarding-register-panel')}
             </p>
         )
     }

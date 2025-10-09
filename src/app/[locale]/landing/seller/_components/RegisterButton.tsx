@@ -10,15 +10,14 @@ import {
 } from '@/components/ui/dialog'
 import RegisterForm from './RegisterForm'
 import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     title?: string
     className?: string
 }
-export default function RegisterButton({
-    title = 'ثبت نام',
-    className,
-}: Props) {
+export default function RegisterButton({ title, className }: Props) {
+    const t = useTranslations()
     return (
         <Dialog modal>
             <DialogTrigger asChild dir="rtl">
@@ -29,14 +28,13 @@ export default function RegisterButton({
                         className
                     )}
                 >
-                    {title}
+                    {title ?? t('register')}
                 </Button>
             </DialogTrigger>
             <DialogContent
                 className={cn(
                     'flex max-h-[90vh] w-[94%] max-w-sm flex-grow flex-col justify-start overflow-y-auto !rounded-2xl bg-white sm:w-full'
                 )}
-                dir="rtl"
             >
                 <DialogOverlay
                     asChild
@@ -44,7 +42,7 @@ export default function RegisterButton({
                 />
                 <DialogHeader>
                     <DialogTitle className="text-start text-xl font-bold text-grayscale-950">
-                        ثبت نام رایگان
+                        {t('free-registration')}
                     </DialogTitle>
                 </DialogHeader>
                 <RegisterForm />

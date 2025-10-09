@@ -1,13 +1,16 @@
+'use client'
 import { useId } from 'react'
 import { type Input } from './type'
 import disableOnWheel from '@/lib/disableOnWheel'
 import { cn } from '@/lib/utils'
+import useDir from '@/hooks/useDir'
 
 export function InputNumber({ label, error, ...rest }: Input) {
     const id = useId()
+    const dir = useDir()
 
     return (
-        <div className="relative flex flex-col gap-2">
+        <div className="relative flex flex-col gap-2" dir={dir}>
             <label
                 htmlFor={id}
                 className="text-sm font-medium text-grayscale-700"

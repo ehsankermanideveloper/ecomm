@@ -1,35 +1,36 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import { useTranslations } from 'next-intl'
 
 export default function SellerSection() {
+    const t = useTranslations()
     const cardItems = [
         {
             icon: '/icons/cart-3.svg',
-            title: 'بزرگ‌ترین فروشگاه اینترنتی',
-            description: '۱۴۹ کالا در ۱۷ دسته‌بندی مختلف در چهارسوق',
+            title: t('seller-onboarding-biggest-online-store'),
+            description: t('seller-onboarding-product-stats'),
         },
         {
             icon: '/icons/clock-circle.svg',
-            title: 'ثبت نام آسان و سریع',
-            description: 'ثبت فروشگاه در کمتر از  یک روز!',
+            title: t('seller-onboarding-easy-fast-registration'),
+            description: t('seller-onboarding-store-registration-time'),
         },
         {
             icon: '/icons/bank-note.svg',
-            title: 'بازپرداخت سریع',
-            description: 'بازپرداخت سریع و کمیسیون منصفانه',
+            title: t('seller-onboarding-fast-refund'),
+            description: t('seller-onboarding-commission-desc'),
         },
         {
             icon: '/icons/hourglass.svg',
-            title: 'فروش ۲۴ ساعته',
-            description:
-                'فروش بدون تعطیلی در تمام روزهای هفته و ساعات شبانه‌روز',
+            title: t('seller-onboarding-24-7-selling'),
+            description: t('seller-onboarding-no-holiday'),
         },
     ]
     return (
         <div id="seller-section">
             <ContainerPrimary className="relative !max-w-[79rem] space-y-16 text-grayscale-950">
                 <h2 className="text-center text-base font-medium md:pt-10">
-                    چرا در چهارسوق فروشنده شویم؟
+                    {t('seller-onboarding-why-sell')}
                 </h2>
 
                 <div className="grid grid-cols-1 gap-16 md:grid-cols-2">

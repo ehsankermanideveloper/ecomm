@@ -1,27 +1,26 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import RegisterButton from './RegisterButton'
+import { useTranslations } from 'next-intl'
 
 export default function RegisterSection() {
+    const t = useTranslations()
     const listItems = [
         {
-            title: 'پر کردن فرم اولیه',
-            description: 'اطلاعات شناسایی را وارد کنید تا ثبت‌نام آغاز شود.',
+            title: t('seller-onboarding-step-form-fill'),
+            description: t('seller-onboarding-step-form-desc'),
         },
         {
-            title: 'تماس تیم چهارسوق با فروشنده',
-            description:
-                'کارشناسان ما برای تکمیل اطلاعات و راهنمایی با شما تماس می‌گیرند.',
+            title: t('seller-onboarding-step-call'),
+            description: t('seller-onboarding-step-call-desc'),
         },
         {
-            title: 'آموزش پنل و اضافه کردن کالاها',
-            description:
-                'نحوه استفاده از پنل فروشندگان و روش ثبت کالاها را یاد می‌گیرید.',
+            title: t('seller-onboarding-step-training'),
+            description: t('seller-onboarding-step-training-desc'),
         },
         {
-            title: 'شروع فروش',
-            description:
-                'پس از تأیید، فروش محصولات شما در چهارسوق آغاز خواهدشد.',
+            title: t('seller-onboarding-step-start-selling'),
+            description: t('seller-onboarding-step-start-desc'),
         },
     ]
     return (
@@ -30,7 +29,7 @@ export default function RegisterSection() {
                 <div className="absolute left-1/2 top-0 z-0 h-4 w-[92%] -translate-x-1/2 -translate-y-full rounded-t-full bg-[#DEEBFB]" />
                 <div className="space-y-10">
                     <h3 className="flex flex-col gap-1 text-2xl font-medium text-grayscale-950">
-                        مراحل ثبت نام
+                        {t('seller-onboarding-registration-steps')}
                         <div className="h-px w-56 bg-[linear-gradient(-270deg,rgba(238,246,254,0.02)_0%,#000000_100%)]" />
                     </h3>
 
@@ -56,7 +55,7 @@ export default function RegisterSection() {
                     </div>
                     <div className="flex items-center justify-start gap-4">
                         <RegisterButton
-                            title="شروع ثبت نام"
+                            title={t('seller-onboarding-start-registration')}
                             className="mx-4 flex-grow md:mx-0 md:w-[440px] md:flex-grow-0"
                         />
                     </div>

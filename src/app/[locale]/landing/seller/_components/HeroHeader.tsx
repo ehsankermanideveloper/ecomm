@@ -8,9 +8,13 @@ import { ArrowDown, TruckFast } from 'iconsax-react'
 import DrawerMenu from './DrawerMenu'
 import LightShape from './LightShape'
 import RegisterButton from './RegisterButton'
+import { useTranslations } from 'next-intl'
+
+const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
 
 export default function HeroHeader() {
     const router = useRouter()
+    const t = useTranslations()
     const classBox =
         'relative md:max-w-[217px] bg-white/10 backdrop-blur-lg rounded-[20px] border border-white/5 p-4'
     const after =
@@ -34,8 +38,10 @@ export default function HeroHeader() {
     }
 
     const handleLogin = () => {
+        const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
         router.push({
-            pathname: '/auth',
+            // @ts-expect-error
+            pathname: sellerLink + 'auth',
         })
     }
 
@@ -65,24 +71,25 @@ export default function HeroHeader() {
                     </div>
                     <ul className="mx-auto hidden items-center justify-center gap-10 rounded-full bg-white/10 px-6 text-base font-medium text-white backdrop-blur-lg md:flex">
                         <li className="py-3">
-                            <a href="#home">خانه</a>
+                            <a href="#home">{t('home')}</a>
                         </li>
                         <li className="py-3">
-                            <a href="#faq">سوالات متداول</a>
+                            <a href="#faq" className="text-nowrap">
+                                {t('FAQ')}
+                            </a>
                         </li>
                         <li className="py-3">
-                            <a href="#">آموزش</a>
+                            <a href="#">{t('learn')}</a>
                         </li>
                     </ul>
                     <div className="flex justify-end">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            className="rounded-xl bg-transparent text-white"
-                            onClick={handleLogin}
+                        <a
+                            href={sellerLink + 'auth'}
+                            className="rounded-xl border border-white bg-transparent px-4 py-2 text-white"
+                            target="_blank"
                         >
-                            ورود به پنل
-                        </Button>
+                            {t('seller-onboarding-login-panel')}
+                        </a>
                     </div>
                 </header>
 
@@ -97,7 +104,7 @@ export default function HeroHeader() {
                                 textGradient
                             )}
                         >
-                            فروش بیشتر را شروع کنید!
+                            {t('seller-onboarding-start-selling-more')}
                         </p>
                         {/* line */}
                         <div className="flex h-px flex-1 bg-gradient-to-r from-transparent from-20% via-white/30 to-white/50" />
@@ -109,22 +116,21 @@ export default function HeroHeader() {
                                 textGradient
                             )}
                         >
-                            فروش آســان و ســریع با پنل فروشندگان
+                            {t('seller-onboarding-easy-fast-selling')}
                         </p>
                         <p className="mt-4 text-center text-xs font-normal text-white lg:text-lg">
-                            مدیریت محصولات، سفارش‌ها و درآمد در یک پنل ساده و
-                            کاربرپسند
+                            {t('seller-onboarding-panel-description')}
                         </p>
                     </div>
                     {/* buttons */}
                     <div className="mt-10 flex items-center justify-center gap-6">
-                        <RegisterButton title="ثبت نام رایگان" />
+                        <RegisterButton title={t('free-registration')} />
                         <Button
                             type="button"
                             variant="outline"
                             className="rounded-xl px-4 py-2 text-white"
                         >
-                            پشتیبانی
+                            {t('seller-onboarding-support')}
                         </Button>
                     </div>
                 </div>
@@ -136,10 +142,11 @@ export default function HeroHeader() {
                             src="/icons/users-white.svg"
                             className="h-10 w-10"
                         />
-                        <p style={styleParagraph}>مدیریت مشتریان</p>
+                        <p style={styleParagraph}>
+                            {t('seller-onboarding-customer-management')}
+                        </p>
                         <p className="text-sm font-normal">
-                            با سیستم مدیریت مشتری، بازار و مخاطب هدف‌تان را
-                            بشناسید تا فروش بیشتری داشته‌باشید.
+                            {t('seller-onboarding-customer-management-desc')}
                         </p>
                     </div>
                     <div className={cn(classBox, after, before, 'space-y-3')}>
@@ -148,10 +155,11 @@ export default function HeroHeader() {
                             src="/icons/box-white.svg"
                             className="h-10 w-10"
                         />
-                        <p style={styleParagraph}>مدیریت محصولات</p>
+                        <p style={styleParagraph}>
+                            {t('seller-onboarding-product-management')}
+                        </p>
                         <p className="text-sm font-normal">
-                            با داشبورد هوشمند چهارسوق تمامی محصولات فروشگاه خود
-                            را مدیریت کنید.
+                            {t('seller-onboarding-product-management-desc')}
                         </p>
                     </div>
                     <div className={cn(classBox, after, before, 'space-y-3')}>
@@ -160,10 +168,11 @@ export default function HeroHeader() {
                             variant="Bulk"
                             className="text-white"
                         />
-                        <p style={styleParagraph}>مدیریت قاصد</p>
+                        <p style={styleParagraph}>
+                            {t('seller-onboarding-qased-management')}
+                        </p>
                         <p className="text-sm font-normal">
-                            با سرویس قاصد در سریع‌ترین زمان ممکن، مرسوله را برای
-                            مشتری ارسال کنید.
+                            {t('seller-onboarding-qased-desc')}
                         </p>
                     </div>
                     <div className={cn(classBox, after, before, 'space-y-3')}>
@@ -172,10 +181,11 @@ export default function HeroHeader() {
                             src="/icons/pie-chart-white.svg"
                             className="h-10 w-10"
                         />
-                        <p style={styleParagraph}>مدیریت درآمد</p>
+                        <p style={styleParagraph}>
+                            {t('seller-onboarding-revenue-management')}
+                        </p>
                         <p className="text-sm font-normal">
-                            با داشبورد هوشمند چهارسوق درآمد ماهانه خود را مدیریت
-                            کنید و یک حسابدار داشته باشید.
+                            {t('seller-onboarding-revenue-desc')}
                         </p>
                     </div>
                 </div>

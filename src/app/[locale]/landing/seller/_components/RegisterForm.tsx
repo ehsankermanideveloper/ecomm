@@ -11,12 +11,14 @@ import {
     sellerRegisterApiType,
     sellerWorkScopesApi,
 } from '../_api'
+import { useTranslations } from 'next-intl'
 
 type Props = {
     onClose?: () => void
 }
 
 export default function RegisterForm({ onClose }: Props) {
+    const t = useTranslations()
     const formMethod = useForm()
 
     const sellerRegister = useMutation({
@@ -61,16 +63,16 @@ export default function RegisterForm({ onClose }: Props) {
                     <InputNumber
                         label={
                             <Label
-                                title=" شماره تماس *"
+                                title={t('seller-onboarding-phone-label')}
                                 error={fieldState.error?.message}
                             />
                         }
-                        placeholder="شماره تماس خود را وارد کنید"
+                        placeholder={t('seller-onboarding-phone-placeholder')}
                         {...field}
                         error={fieldState.error?.message}
                     />
                 )}
-                rules={{ required: 'شماره تماس الزامی است' }}
+                rules={{ required: t('seller-onboarding-phone-required') }}
             />
             <Controller
                 control={formMethod?.control}
@@ -79,16 +81,18 @@ export default function RegisterForm({ onClose }: Props) {
                     <Input
                         label={
                             <Label
-                                title="نام و تخلص *"
+                                title={t('seller-onboarding-fullname-label')}
                                 error={fieldState.error?.message}
                             />
                         }
                         {...field}
-                        placeholder="نام و تخلص خود را وارد کنید"
+                        placeholder={t(
+                            'seller-onboarding-fullname-placeholder'
+                        )}
                         error={fieldState.error?.message}
                     />
                 )}
-                rules={{ required: 'نام و تخلص الزامی است' }}
+                rules={{ required: t('seller-onboarding-fullname-required') }}
             />
             <Controller
                 control={formMethod?.control}
@@ -97,27 +101,26 @@ export default function RegisterForm({ onClose }: Props) {
                     <SelectForm
                         label={
                             <Label
-                                title="حوزه کاری *"
+                                title={t('seller-onboarding-field-label')}
                                 error={fieldState.error?.message}
                             />
                         }
-                        dir="rtl"
                         error={fieldState.error?.message}
                         onValueChange={field.onChange}
-                        placeholder="حوزه کاری خود را انتخاب کنید"
+                        placeholder={t('seller-onboarding-field-placeholder')}
                     >
                         {sellerWorkScopes?.data?.result?.map((work) => (
                             <SelectItem value={work}>{work}</SelectItem>
                         ))}
                     </SelectForm>
                 )}
-                rules={{ required: 'حوزه کاری الزامی است' }}
+                rules={{ required: t('seller-onboarding-field-required') }}
             />
             <button
                 type="submit"
                 className="w-full rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white"
             >
-                ثبت نام
+                {t('register')}
             </button>
         </form>
     )

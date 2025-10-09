@@ -8,33 +8,30 @@ import {
 } from '@/components/ui/accordion'
 import RegisterButton from './RegisterButton'
 import ContainerPrimary from '@/components/containers/primary'
+import { useTranslations } from 'next-intl'
 
 export default function FaqSection() {
+    const t = useTranslations()
     const faqs = [
         {
-            title: 'برای ثبت نام فروشندگان چه مدارکی نیاز است؟',
-            content:
-                'ثبت‌نام فروشندگان به اصل مدارک شناسایی شامل تذکره یا پاسپورت برای انجام فرآیند احراز هویت نیاز دارد.',
+            title: t('seller-onboarding-docs-needed-question'),
+            content: t('seller-onboarding-docs-needed-answer'),
         },
         {
-            title: 'چطور محصولاتم را وارد سایت چهارسوق کنم؟',
-            content:
-                'وارد پنل فروشنده شوید. از قسمت «Product Management» گزینه اضافه کردن محصول را انتخاب کنید. دسته‌بندی (مثلا لوازم‌تحریر) و نوع محصول (ساده/ دارای انواع) را انتخاب کنید. بعد اسم، برند و توضیحات کالا را وارد کنید. در قسمت مشخصات، وزن، ابعاد، قیمت و تعداد موجودی را درج کنید. سپس عکس محصول را بارگذاری کنید و گزینه «publish» را بزنید.',
+            title: t('seller-onboarding-add-product-question'),
+            content: t('seller-onboarding-add-product-answer'),
         },
         {
-            title: 'هزینه ارسال سفارش‌ها برعهده چه کسی است؟',
-            content:
-                'هزینه ارسال که براساس وزن کالا و مسافت محاسبه می‌شود، برعهده مشتری است.',
+            title: t('seller-onboarding-shipping-cost-question'),
+            content: t('seller-onboarding-shipping-cost-answer'),
         },
         {
-            title: 'چطور رمز عبورم را بازیابی کنم؟',
-            content:
-                'روی گزینه «فراموشی رمز عبور» کلیک و بعد از وارد کردن ایمیل، مراحل راهنما را دنبال کنید.',
+            title: t('seller-onboarding-password-recovery-question'),
+            content: t('seller-onboarding-password-recovery-answer'),
         },
         {
-            title: 'همکاری با چهارسوق چه مزایایی دارد؟',
-            content:
-                'چهارسوق، بزرگ‌ترین فروشگاه اینترنتی کشور است؛ ثبت فروشگاه در آن بسیار آسان و سریع است و کمتر از یک روز زمان می‌برد. در چهارسوق، فروش 24ساعته است و هیچ‌‎وقت تعطیل نمی‌شود و میزان کمیسیون به‌شیوه منصفانه محاسبه می‌شود.',
+            title: t('seller-onboarding-add-product-question'),
+            content: t('seller-onboarding-add-product-answer'),
         },
     ]
     return (
@@ -42,7 +39,7 @@ export default function FaqSection() {
             <ContainerPrimary className="relative flex !max-w-[79rem] flex-col items-center justify-between gap-10 md:flex-row">
                 <div className="flex w-full flex-col gap-6 md:w-[630px]">
                     <h2 className="text-2xl font-medium text-[#333740]">
-                        سوالات متداول
+                        {t('FAQ')}
                     </h2>
                     <Accordion
                         type="single"
@@ -69,10 +66,13 @@ export default function FaqSection() {
                     <img src="/landing/faq.png" alt="faq" />
                     <div className="mt-14 w-full space-y-4">
                         <p className="text-xl font-semibold text-[#333740]">
-                            سوالی داری؟ از پشتیبانی چهارسوق بپرس!
+                            {t('seller-onboarding-ask-support')}
                         </p>
 
-                        <RegisterButton title="پشتیبانی" className="w-full" />
+                        <RegisterButton
+                            title={t('seller-onboarding-support')}
+                            className="w-full"
+                        />
                     </div>
                 </div>
             </ContainerPrimary>

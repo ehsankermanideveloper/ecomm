@@ -8,10 +8,7 @@ import StickySection from './_components/StickySection'
 
 export default function LandingPage() {
     return (
-        <div
-            className="relative min-h-screen space-y-9 overflow-x-hidden md:space-y-28"
-            dir="rtl"
-        >
+        <div className="relative min-h-screen space-y-9 overflow-x-hidden md:space-y-28">
             <HeroHeader />
             <SellerSection />
             <RegisterSection />

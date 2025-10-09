@@ -8,11 +8,13 @@ import {
 } from '@/components/ui/drawer'
 import { HambergerMenu } from 'iconsax-react'
 import { X } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useCallback, useRef } from 'react'
 
 type Props = { className?: string }
 
 export default function DrawerMenu({ className }: Props) {
+    const t = useTranslations()
     const closeRef = useRef<HTMLButtonElement>(null)
 
     const handleScrollTo = useCallback(
@@ -49,17 +51,17 @@ export default function DrawerMenu({ className }: Props) {
                 >
                     <li>
                         <button onClick={() => handleScrollTo('#home')}>
-                            خانه
+                            {t('home')}
                         </button>
                     </li>
                     <li>
                         <button onClick={() => handleScrollTo('#faq')}>
-                            سوالات متداول
+                            {t('FAQ')}
                         </button>
                     </li>
                     <li>
                         <button onClick={() => handleScrollTo('#education')}>
-                            آموزش
+                            {t('learn')}
                         </button>
                     </li>
                 </ul>
