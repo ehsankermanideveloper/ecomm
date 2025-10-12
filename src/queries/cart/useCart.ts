@@ -454,10 +454,7 @@ export const useCartActions = () => {
         setLoading(false)
     }
 
-    useEffect(() => {
-        getData()
-    }, [])
-
+   
     const addToCart = useMutation({
         mutationFn: addToCartAPI,
         onMutate: () => {
