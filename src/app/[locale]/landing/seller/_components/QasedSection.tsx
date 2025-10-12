@@ -4,6 +4,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import { ArrowLeft2, Shop, TruckFast, User } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import React from 'react'
+import Image from 'next/image'
 
 export default function QasedSection() {
     const t = useTranslations()
@@ -62,14 +63,13 @@ export default function QasedSection() {
 
                 {/* map location */}
 
-                <div className="overflow-hidden rounded-[20px] border border-[#D0D1D4]">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5325.644031532515!2d11.602055012210554!3d48.1329556711231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479e757e15340001%3A0x8a7d8f0123d3fa76!2sHerat%20Afghanisches%20Restaurant%20-%20M%C3%BCnchen!5e0!3m2!1sen!2sde!4v1759836254676!5m2!1sen!2sde"
-                        width="427"
-                        height="314"
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                    ></iframe>
+                <div className="">
+                    <Image
+                        src="/landing/qased-map.jpg"
+                        height={314}
+                        width={427}
+                        alt=""
+                    />
                 </div>
             </ContainerPrimary>
         </div>
