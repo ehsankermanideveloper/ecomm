@@ -12,6 +12,7 @@ import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
+import { useEffect } from 'react'
 
 export interface CartItem {
     qty: number
@@ -397,16 +398,16 @@ export const placeOrderAPI = async (): Promise<
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
     }).then(async (data) => {
-            if (
-                data.status == 200 ||
-                data.status == 400 ||
-                data.status == 404 ||
-                data.status == 500
-            ) {
-                await newCartId()
-            }
-            return data.json()
-        })
+        if (
+            data.status == 200 ||
+            data.status == 400 ||
+            data.status == 404 ||
+            data.status == 500
+        ) {
+            await newCartId()
+        }
+        return data.json()
+    })
 }
 
 type GetSecretKeyByCartIdAPIResult = {
@@ -452,6 +453,10 @@ export const useCartActions = () => {
         await getData()
         setLoading(false)
     }
+
+    useEffect(() => {
+        getData()
+    }, [])
 
     const addToCart = useMutation({
         mutationFn: addToCartAPI,

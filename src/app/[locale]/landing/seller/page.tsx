@@ -1,4 +1,3 @@
-'use client'
 import FaqSection from './_components/FaqSection'
 import HeroHeader from './_components/HeroHeader'
 import QasedSection from './_components/QasedSection'

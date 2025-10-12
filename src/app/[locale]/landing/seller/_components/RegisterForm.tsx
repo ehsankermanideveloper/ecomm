@@ -113,7 +113,7 @@ export default function RegisterForm({ onClose }: Props) {
                         placeholder={t('seller-onboarding-field-placeholder')}
                     >
                         {sellerWorkScopes?.data?.result?.map((work) => (
-                            <SelectItem value={work.value}>
+                            <SelectItem key={work?.value} value={work.value}>
                                 {work.name}
                             </SelectItem>
                         ))}
