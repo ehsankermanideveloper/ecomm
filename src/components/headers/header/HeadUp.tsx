@@ -3,16 +3,26 @@ import UserInfo from './UserInfo'
 import LogoWithText from '@/components/logo/logoWithText'
 import SearchInput from '@/components/SearchInput'
 import ContainerPrimary from '@/components/containers/primary'
+import { cn } from '@/lib/utils'
 
-interface HeadUpProps {}
+interface HeadUpProps {
+    className?: string
+}
 
-const HeadUp: FC<HeadUpProps> = ({}) => {
+const HeadUp: FC<HeadUpProps> = ({ className }) => {
     return (
-        <ContainerPrimary className="flex justify-between gap-2 pb-4 pt-6">
-            <LogoWithText />
-            <SearchInput />
-            <UserInfo />
-        </ContainerPrimary>
+        <div className={cn('bg-white', className)}>
+            <ContainerPrimary
+                className={cn('flex justify-between gap-2 ')}
+            >
+                <div className="flex w-full max-w-[40rem] flex-row justify-start gap-6">
+                    <LogoWithText />
+                    <SearchInput />
+                </div>
+
+                <UserInfo />
+            </ContainerPrimary>
+        </div>
     )
 }
 export default HeadUp

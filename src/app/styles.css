@@ -168,12 +168,12 @@ input[type='number'] {
 }
 
 .pagination-style-1 .swiper-pagination-bullet {
-    background-color: #e0e0e0 !important;
+    background-color: #A1A4AA !important;
     @apply h-2 w-2 rounded-xl bg-[#BDBDBD] duration-200 lg:h-3 lg:w-3;
 }
 
 .pagination-style-1 .swiper-pagination-bullet-active {
-    background-color: #e0e0e0 !important;
+    background-color: #333740 !important;
     @apply !w-6;
 }
 

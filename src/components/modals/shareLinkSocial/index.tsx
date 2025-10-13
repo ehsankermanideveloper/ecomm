@@ -1,8 +1,9 @@
 'use client'
-import { cn } from '@/lib/utils'
-import { Copy, Share } from 'iconsax-react'
+import { Button } from '@/components/ui/button'
+import { Copy } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { IoShareSocialOutline } from 'react-icons/io5'
 import Modal2 from '../modal2'
 
 type Props = {
@@ -105,15 +106,14 @@ export default function ModalShareLinkSocial({ className }: Props) {
                 }
                 modalName={t('share')}
                 trigger={
-                    <button
-                        className={cn(
-                            'flex aspect-square w-9 items-center justify-center rounded-full bg-white shadow-sm-light lg:w-12',
-                            className
-                        )}
+                    <Button
+                    className='p-2'
+                        variant={'ghost'}
+                        type="button"
                         title="Share This Product"
                     >
-                        <Share className="aspect-square w-5 lg:w-6" />
-                    </button>
+                        <IoShareSocialOutline size={22} />
+                    </Button>
                 }
             />
         </>

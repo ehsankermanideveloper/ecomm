@@ -4,16 +4,23 @@ import ContainerPrimary from '@/components/containers/primary'
 import { usePathname } from '@/navigation'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { useTimeout } from 'usehooks-ts'
 
 export default function ExpandableContent({ html }: { html: string }) {
     const pathname = usePathname()
     const t = useTranslations()
     const [expanded, setExpanded] = useState(false)
 
-    if (pathname !== '/') {
-        return null
-    }
+    const [delayShow, setDelayShow] = useState(false)
+    useTimeout(() => setDelayShow(true), 1000)
+
+    const isShow = useMemo(
+        () => pathname === '/' || pathname === '/landing/seller',
+        [pathname]
+    )
+
+    if (!isShow && !delayShow) return null
 
     return (
         <div className="bg-grayscale-200 py-4">

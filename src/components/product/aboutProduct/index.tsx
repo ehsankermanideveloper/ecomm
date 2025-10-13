@@ -1,12 +1,9 @@
 'use client'
-import { CreateTicket } from '@/components/ticketing'
+import { cn } from '@/lib/utils'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { InfoCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { Suspense } from 'react'
 import 'react-quill/dist/quill.snow.css'
 import {
     Accordion,
@@ -17,9 +14,13 @@ import {
 
 interface AboutProductProps {
     productSSR?: GetProductBySlugResult
+    className?: string
 }
 
-export default function AboutProduct({ productSSR }: AboutProductProps) {
+export default function AboutProduct({
+    productSSR,
+    className,
+}: AboutProductProps) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const { product, suggestedInstance } = useProductData()
@@ -30,10 +31,10 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
     const description = product?.description ?? productSSR?.product?.description
     const highlights = product?.highlights ?? productSSR?.product?.highlights
     return (
-        <div>
-            <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
+        <div className={cn('', className)}>
+            {/* <p className="mt-5 pb-5 text-lg font-bold text-grayscale-950 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('about-item')}
-            </p>
+            </p> */}
 
             <Accordion
                 type="multiple"
@@ -41,9 +42,9 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                 className="w-full"
             >
                 {highlights && highlights?.length > 0 && (
-                    <AccordionItem value="highlights">
+                    <AccordionItem value="highlights" className='border-0'>
                         <AccordionTrigger
-                            className="text-xs font-bold text-grayscale-950 lg:text-lg"
+                            className="text-sm font-bold text-grayscale-950 lg:text-lg"
                             aria-label="highlights"
                         >
                             {t('highlights')}
@@ -61,9 +62,9 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                         </AccordionContent>
                     </AccordionItem>
                 )}
-                <AccordionItem value="item-1">
+                <AccordionItem value="item-1" id="Properties" className='border-0'>
                     <AccordionTrigger
-                        className="text-xs font-bold text-grayscale-950 lg:text-lg"
+                        className="text-sm font-bold text-grayscale-950 lg:text-lg"
                         aria-label="Description"
                     >
                         {t('descriptions')}
@@ -81,25 +82,25 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                     </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="item-2">
-                    <AccordionTrigger className="text-xs font-bold text-grayscale-950 lg:text-lg">
+                <AccordionItem value="item-2" className='border-0'>
+                    <AccordionTrigger className="text-sm font-bold text-grayscale-950 lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>
 
                     <AccordionContent aria-label="Specification">
                         {(fieldsValue ?? [])?.length > 0 ? (
-                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5 md:grid-cols-2">
+                            <ul className="grid w-full list-disc grid-cols-2 gap-y-6 text-wrap ps-5">
                                 {fieldsValue?.map(
                                     ({ id, field, type, options }) => (
                                         <li
-                                            className="flex flex-row items-start justify-start capitalize"
+                                            className="flex flex-col items-start justify-start gap-2 capitalize"
                                             key={`specification-item-${id}`}
                                         >
-                                            <span className="font-semibold">
-                                                {field?.name}:
+                                            <span className="font-normal text-grayscale-600">
+                                                {field?.name}
                                             </span>
 
-                                            <span className="ms-1 text-wrap">
+                                            <span className="ms-1 text-wrap font-semibold">
                                                 {(type === 'select' ||
                                                     type === 'text' ||
                                                     type === 'multi_select') &&
@@ -133,7 +134,7 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
-            <Suspense>
+            {/* <Suspense>
                 <CreateTicket
                     trigger={
                         <div className="mt-4 flex cursor-pointer items-center gap-1 underline-offset-4 hover:underline lg:hidden">
@@ -145,7 +146,7 @@ export default function AboutProduct({ productSSR }: AboutProductProps) {
                     refId={suggestedInstance?.id}
                     refSubject={suggestedInstance?.name}
                 />
-            </Suspense>
+            </Suspense> */}
         </div>
     )
 }

@@ -75,6 +75,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 ttl: sendCodeResult?.result?.ttl,
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
+                message: sendCodeResult?.result?.message,
             })
         }
         if (
@@ -85,6 +86,7 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 typeOfUserName: sendCodeResult?.result?.type,
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.enterPassword,
+                 message: sendCodeResult?.result?.message,
             })
         }
     }, [sendCodeResult])

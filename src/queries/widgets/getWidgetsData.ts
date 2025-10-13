@@ -2,6 +2,10 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
+export enum Device {
+    'desktop',
+    'mobile',
+}
 export type MainCategory = {
     id: string
     name: string
@@ -19,38 +23,148 @@ export type MainCategory = {
     ]
 }
 
-export interface WidgetsType {
+export type BannerData = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    deletedAt: string
+    group: string
+    type: string
+    productId: null
+    categoryId: null
+    brandId: null
+
+    priority: 0
+    data: {
+        img: {
+            desktop: {
+                caption?: string
+                id: string
+                file: {
+                    link: string
+                    mimeType: string
+                }
+                device: Device
+            }
+            mobile: {
+                caption?: string
+                id: string
+                file: {
+                    link: string
+                    mimeType: string
+                }
+                device: Device
+            }
+        }
+        href: string
+    }
+}
+
+export enum WidgetItemTypeEnum {
+    CATEGORY = 'CATEGORY',
+    PRODUCT = 'PRODUCT',
+    BANNER = 'BANNER',
+}
+
+export enum WidgetItemGroupEnum {
+    MAIN_CATEGORY = 'MAIN_CATEGORIES',
+    FIRST_FULL_BANNER = 'FIRST_FULL_BANNERS',
+    PRODUCT_CATEGORY = 'PRODUCT_CATEGORIES',
+    MOST_POPULAR_PRODUCT = 'MOST_POPULAR_PRODUCTS',
+    MOST_SOLD_PRODUCT = 'MOST_SOLD_PRODUCTS',
+    MOST_VIEWED_PRODUCT = 'MOST_VIEWED_PRODUCTS',
+    ALWAYS_NEEDED_IN_HOME = 'ALWAYS_NEEDED_IN_HOME',
+    FEATURED_THIS_WEEK = 'FEATURED_THIS_WEEK',
+    LATEST_IN_CHAHAR_SOUGH = 'LATEST_IN_CHAHAR_SOUGH',
+    CAROUSEL_HERO_SECTION = 'CAROUSEL_HERO_SECTION',
+    CAROUSEL_FAQ_SECTION = 'CAROUSEL_FAQ_SECTION',
+    hot_products_of_the_week = 'hot_products_of_the_week',
+    hot_product_for_today = 'hot_product_for_today',
+    BOLD_CATEGORY = 'BOLD_CATEGORY',
+}
+
+export enum WidgetItemDataImageDeviceEnum {
+    DESKTOP = 'desktop',
+    MOBILE = 'mobile',
+    TABLET = 'tablet',
+}
+
+export interface WidgetsType<T> {
     title?: string
     typeName?: string
-    data?: ProductPLP[]
+    data?: T[]
     viewAll?: {
         exist: boolean
         url: string
     }
 }
-export interface MostPopularProductsWidget extends WidgetsType {
+export type ShopByBrandItem = {
+    id: string
+    createdAt: string
+    updatedAt: string
+    name: string
+    slug: string
+    title: string
+    description: string
+    code: string
+    status: number
+    metaTitle: string
+    metaDescription: string
+    seoKeywords: string
+    totalProductsCount: number
+    logo: {
+        id: string
+        link: string
+    }
+}
+
+export interface MostPopularProductsWidget extends WidgetsType<ProductPLP> {
     typeName?: 'most_popular_products'
 }
-export interface MostSoldProductsWidget extends WidgetsType {
+export interface MostSoldProductsWidget extends WidgetsType<ProductPLP> {
     typeName?: 'most_sold_products'
 }
-export interface MostViewedProductsWidget extends WidgetsType {
+export interface MostViewedProductsWidget extends WidgetsType<ProductPLP> {
     typeName?: 'most_viewed_products'
 }
-export interface ProductCategoryWidget extends WidgetsType {
+export interface ProductCategoryWidget extends WidgetsType<ProductPLP> {
     typeName?: 'product_categories'
 }
-export interface AlwaysNeededInHome extends WidgetsType {
+export interface AlwaysNeededInHome extends WidgetsType<ProductPLP> {
     typeName?: 'always_needed_in_home'
 }
-export interface FeaturedThisWeek extends WidgetsType {
+export interface FeaturedThisWeek extends WidgetsType<ProductPLP> {
     typeName?: 'featured_this_week'
 }
-export interface FirstFullBanners extends WidgetsType {
+export interface FirstFullBanners extends WidgetsType<ProductPLP> {
     typeName?: 'first_full_banners'
 }
-export interface LatestInChaharSough extends WidgetsType {
+export interface LatestInChaharSough extends WidgetsType<ProductPLP> {
     typeName?: 'latest_in_chahar_sough'
+}
+export interface HotProductTorToday extends WidgetsType<ProductPLP> {
+    typeName?: 'hot_product_for_today'
+}
+export interface HotProductsOfTheWeek extends WidgetsType<ProductPLP> {
+    typeName?: 'hot_products_of_the_week'
+}
+export interface ShopByBrandWidget extends WidgetsType<ShopByBrandItem> {
+    typeName?: 'shop_by_brand'
+}
+export interface CarouselHeroSection extends WidgetsType<BannerData> {
+    typeName?: 'carousel_hero_section'
+}
+export interface MostPopularCategories extends WidgetsType<BannerData> {
+    typeName?: 'most_popular_categories'
+}
+export interface BoldCategory extends WidgetsType<BannerData> {
+    typeName?: 'bold_category'
+}
+export interface ServiceBanners extends WidgetsType<BannerData> {
+    typeName?: 'service_banners'
+}
+export interface CarouselFaqSection extends WidgetsType<BannerData> {
+    typeName?: 'carousel_faq_section'
 }
 
 export type WidgetsDataType = {
@@ -62,6 +176,14 @@ export type WidgetsDataType = {
     featuredThisWeek: FeaturedThisWeek | null
     firstFullBanners: FirstFullBanners | null
     latestInChaharSough: LatestInChaharSough | null
+    hotProductsOfTheWeek: HotProductsOfTheWeek | null
+    hotProductTorToday: HotProductTorToday | null
+    shopByBrand: ShopByBrandWidget | null
+    carouselHeroSection: CarouselHeroSection | null
+    mostPopularCategories: MostPopularCategories | null
+    boldCategory: BoldCategory | null
+    serviceBanners: ServiceBanners | null
+    carouselFaqSection: CarouselFaqSection | null
 }
 
 export type WidgetsResultType =
@@ -73,6 +195,14 @@ export type WidgetsResultType =
     | FeaturedThisWeek
     | FirstFullBanners
     | LatestInChaharSough
+    | HotProductTorToday
+    | HotProductsOfTheWeek
+    | ShopByBrandWidget
+    | CarouselHeroSection
+    | MostPopularCategories
+    | BoldCategory
+    | ServiceBanners
+    | CarouselFaqSection
 
 export default async function getWidgetsData({
     locale,
@@ -130,6 +260,37 @@ export default async function getWidgetsData({
         (widget): widget is LatestInChaharSough =>
             widget?.typeName === 'latest_in_chahar_sough'
     )
+    const hotProductsOfTheWeek = widgets.find(
+        (widget): widget is HotProductsOfTheWeek =>
+            widget?.typeName === 'hot_products_of_the_week'
+    )
+    const hotProductTorToday = widgets.find(
+        (widget): widget is HotProductTorToday =>
+            widget?.typeName === 'hot_product_for_today'
+    )
+    const shopByBrand = widgets.find(
+        (widget): widget is ShopByBrandItem =>
+            widget?.typeName === 'shop_by_brand'
+    )
+    const carouselHeroSection = widgets.find(
+        (widget): widget is CarouselHeroSection =>
+            widget?.typeName === 'carousel_hero_section'
+    )
+    const mostPopularCategories = widgets.find(
+        (widget): widget is MostPopularCategories =>
+            widget?.typeName === 'most_popular_categories'
+    )
+    const boldCategory = widgets.find(
+        (widget): widget is BoldCategory => widget?.typeName === 'bold_category'
+    )
+    const serviceBanners = widgets.find(
+        (widget): widget is ServiceBanners =>
+            widget?.typeName === 'service_banners'
+    )
+    const carouselFaqSection = widgets.find(
+        (widget): widget is CarouselFaqSection =>
+            widget?.typeName === 'carousel_faq_section'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -140,5 +301,13 @@ export default async function getWidgetsData({
         featuredThisWeek: featuredThisWeek ?? null,
         firstFullBanners: firstFullBanners ?? null,
         latestInChaharSough: latestInChaharSough ?? null,
+        hotProductsOfTheWeek: hotProductsOfTheWeek ?? null,
+        hotProductTorToday: hotProductTorToday ?? null,
+        shopByBrand: shopByBrand ?? null,
+        carouselHeroSection: carouselHeroSection ?? null,
+        mostPopularCategories: mostPopularCategories ?? null,
+        boldCategory: boldCategory ?? null,
+        serviceBanners: serviceBanners ?? null,
+        carouselFaqSection: carouselFaqSection ?? null,
     }
 }

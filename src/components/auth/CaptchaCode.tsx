@@ -67,18 +67,20 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             onSuccess()
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
-                ttl: sendOtp?.data?.result?.ttl??120,
+                ttl: sendOtp?.data?.result?.ttl ?? 120,
                 emailOrPhoneNumber,
                 needCaptcha: false,
+                message: sendOtp?.data?.result?.message,
             })
         }
         if (sendOtp.data?.success == true && !onSuccess) {
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
-                ttl: sendOtp?.data?.result?.ttl??120,
+                ttl: sendOtp?.data?.result?.ttl ?? 120,
                 formType: FormType.getVerificationCode,
                 emailOrPhoneNumber,
                 needCaptcha: false,
+                message: sendOtp?.data?.result?.message,
             })
         }
     }, [sendOtp?.data])

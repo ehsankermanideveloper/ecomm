@@ -3,126 +3,83 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import { ShieldTick, Shop } from 'iconsax-react'
-import { HelpCircle } from 'lucide-react'
-import FeatureProtection from '../features/protection'
+import { NoteRemove } from 'iconsax-react'
 
-import ButtonAddToCart from '@/components/buttons/addToCart'
+import Divider from '@/components/divider'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import FeatureColors from '../features/colors'
 import FeatureSelect from '../features/select'
-import FeatureInfoIsNotProduct from './isNotProduct'
-import FeatureInfoIsProduct from './isProduct'
+import ShowProperties from './ShowProperties'
 
 interface InformationProductProps {
     productSSR?: GetProductBySlugResult
+    className?: string
 }
 
 export default function InformationProduct({
     productSSR,
+    className,
 }: InformationProductProps) {
-    const t = useTranslations()
-    const translateProduct = useTranslations()
-
     const { attributes, suggestedInstance, product } = useProductData()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
-    const storeName = new DOMParser().parseFromString(
-        suggestedInstance?.store?.name ??
-            productSSR?.suggestedProductInstances?.[0].store?.name,
-        'text/html'
-    ).documentElement.textContent
-    const title = new DOMParser().parseFromString(
-        suggestedInstance?.title ??
-            productSSR?.suggestedProductInstances?.[0]?.title,
-        'text/html'
-    ).documentElement.textContent
 
-    const brandName = new DOMParser().parseFromString(
-        product?.brand?.name ?? productSSR?.product?.brand?.title ?? '',
-        'text/html'
-    ).documentElement.textContent
-
-     const name = new DOMParser().parseFromString(
+    const name = new DOMParser().parseFromString(
         product?.name ?? productSSR?.product?.name ?? '',
         'text/html'
     ).documentElement.textContent
 
     return (
-        <div className="sticky top-10 z-10 flex flex-1 flex-col gap-3 p-4">
-            <div className="overflow-hidden rounded-xl py-3">
-                <div className="relative flex flex-col gap-5 border-b border-l-grayscale-300 py-4">
-                    {/* <ReviewCount  /> */}
-
-                    <div className="flex flex-row justify-start">
-                        <div className="flex w-full flex-col gap-2">
-                            <span className="min-min-h-8 text-base font-medium text-warning-600 underline">
-                                {brandName}
-                            </span>
-
-                            <h1 className="min-h-8 w-[26.875rem] text-2xl font-bold">
-                                {name}
-                            </h1>
-                            <span className="min-h-8 text-grayscale-500">
-                                {title ?? ''}
-                            </span>
-                            <div className="flex min-h-8 w-fit flex-row items-center justify-start gap-3 rounded-xl bg-grayscale-100 px-2 py-1 text-grayscale-950">
-                                {storeName && (
-                                    <>
-                                        <Shop size={20} /> {storeName}
-                                    </>
-                                )}
-                            </div>
-                        </div>
-                        <div className="relative flex flex-col justify-start gap-4 px-4">
-                            <ButtonFavorite
-                                style={1}
-                                place="page"
-                                className="static end-4"
-                                productId={product?.id}
-                                productInstanceSlug={productInstanceSlug}
-                                productInstanceId={productInstanceId}
-                            />
-
-                            <CreateTicket
-                                refSubject={productInstanceSlug}
-                                trigger={
-                                    <button
-                                        className="static flex aspect-square w-[2.5em] items-center justify-center rounded-full bg-white text-grayscale-950 shadow-sm-light lg:w-[3em]"
-                                        title="Report This item"
-                                        style={{
-                                            boxShadow:
-                                                '0px 4px 24px 0px #0000001A',
-                                        }}
-                                    >
-                                        <HelpCircle />
-                                    </button>
-                                }
-                                refId={productInstanceId}
-                                refType={TicketTypeEnum.PRODUCT}
-                            />
-
-                            <ModalShareLinkSocial />
-                        </div>
+        <div className={cn('top-10 z-10 flex flex-1 flex-col p-4', className)}>
+            <div className="flex flex-col gap-6 py-3">
+                <div className="flex flex-row justify-start items-center">
+                    <div className="flex w-full flex-col gap-2">
+                        <h1 className="text-lg font-semibold">{name}</h1>
                     </div>
-                    {true ? (
-                        <FeatureInfoIsProduct
-                            suggestedInstance={suggestedInstance ?? undefined}
+                    <div className="relative flex flex-row justify-start gap-0">
+                        <CreateTicket
+                            refSubject={productInstanceSlug}
+                            trigger={
+                                <Button
+                                    className="p-2"
+                                    variant={'ghost'}
+                                    title="Report This item"
+                                >
+                                    <NoteRemove />
+                                </Button>
+                            }
+                            refId={productInstanceId}
+                            refType={TicketTypeEnum.PRODUCT}
                         />
-                    ) : (
-                        <FeatureInfoIsNotProduct />
-                    )}
+                        <ModalShareLinkSocial />
+
+                        <ButtonFavorite
+                            style={1}
+                            place="page"
+                            productId={product?.id}
+                            productInstanceSlug={productInstanceSlug}
+                            productInstanceId={productInstanceId}
+                        />
+                    </div>
                 </div>
-                {!product?.isSimpleProduct && (
-                    <div className="border-b border-l-grayscale-300 py-4">
+                <Divider className="bg-grayscale-300" direction="horizontal" />
+                {product&&!product?.isSimpleProduct && (
+                    <div>
                         {attributes?.map((item, index) => {
                             return (
                                 <Fragment key={index}>
+                                    {index > 0 && (
+                                        <Divider
+                                            className="my-6 bg-grayscale-300"
+                                            direction="horizontal"
+                                        />
+                                    )}
                                     {item?.field.type === 'select' && (
                                         <FeatureSelect
                                             {...item}
@@ -139,35 +96,14 @@ export default function InformationProduct({
                                 </Fragment>
                             )
                         })}
+                        <Divider
+                            className="my-6 bg-grayscale-300"
+                            direction="horizontal"
+                        />
                     </div>
                 )}
-                <ButtonAddToCart
-                    className="mt-4"
-                    // productInstanceId={productInstanceId}
-                />
-                {false && <FeatureProtection />}
-
-                {/* <div className="mt-5 flex items-center gap-2 px-4 text-lg text-black">
-                    <Profile2User size="1.5rem" />
-                    <span>{translateProduct('shipping-message')}</span>
-                </div> */}
-
-                <div className="my-3 flex items-center gap-2 px-4 text-lg font-bold text-black">
-                    <ShieldTick size="1.5rem" />
-                    <span>
-                        {translateProduct('authenticity-and-health-guarantee')}
-                    </span>
-                </div>
             </div>
-
-            {/* <Banner
-                image="/images/product/banner.png"
-                url="/search/ec-1725005389608-Philosophy-and-Psychology-Books"
-                title-content="Philosophy and Psychology Books"
-                className="h-auto"
-                classImage="h-auto"
-                classContent="text-base-white w-[25ch]"
-            /> */}
+            <ShowProperties productSSR={productSSR} />
         </div>
     )
 }
