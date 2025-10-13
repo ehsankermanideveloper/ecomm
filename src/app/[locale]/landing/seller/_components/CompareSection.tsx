@@ -48,9 +48,12 @@ export default function CompareSection() {
                         <h3 className="text-center text-sm font-normal text-primary-700 lg:hidden">
                             {t('chaharsough-market')}
                         </h3>
-                        <h3 className="text-sx hidden text-center font-normal text-primary-700 lg:block">
-                            {t('chaharsough-market-br')}
-                        </h3>
+                        <h3
+                            className="text-sx hidden text-center font-normal text-primary-700 lg:block"
+                            dangerouslySetInnerHTML={{
+                                __html: t('chaharsough-market-br'),
+                            }}
+                        />
                     </div>
                     <ul className="mt-6 flex w-full flex-col items-start gap-6 lg:absolute lg:end-60 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:items-end lg:gap-12">
                         {successItems[locale]?.map((item, idx) => {
