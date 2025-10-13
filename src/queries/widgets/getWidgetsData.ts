@@ -38,7 +38,7 @@ export type BannerData = {
     data: {
         img: {
             desktop: {
-                caption?:string
+                caption?: string
                 id: string
                 file: {
                     link: string
@@ -47,7 +47,7 @@ export type BannerData = {
                 device: Device
             }
             mobile: {
-                caption?:string
+                caption?: string
                 id: string
                 file: {
                     link: string
@@ -163,6 +163,9 @@ export interface BoldCategory extends WidgetsType<BannerData> {
 export interface ServiceBanners extends WidgetsType<BannerData> {
     typeName?: 'service_banners'
 }
+export interface CarouselFaqSection extends WidgetsType<BannerData> {
+    typeName?: 'carousel_faq_section'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -180,6 +183,7 @@ export type WidgetsDataType = {
     mostPopularCategories: MostPopularCategories | null
     boldCategory: BoldCategory | null
     serviceBanners: ServiceBanners | null
+    carouselFaqSection: CarouselFaqSection | null
 }
 
 export type WidgetsResultType =
@@ -198,6 +202,7 @@ export type WidgetsResultType =
     | MostPopularCategories
     | BoldCategory
     | ServiceBanners
+    | CarouselFaqSection
 
 export default async function getWidgetsData({
     locale,
@@ -282,6 +287,10 @@ export default async function getWidgetsData({
         (widget): widget is ServiceBanners =>
             widget?.typeName === 'service_banners'
     )
+    const carouselFaqSection = widgets.find(
+        (widget): widget is CarouselFaqSection =>
+            widget?.typeName === 'carousel_faq_section'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -299,5 +308,6 @@ export default async function getWidgetsData({
         mostPopularCategories: mostPopularCategories ?? null,
         boldCategory: boldCategory ?? null,
         serviceBanners: serviceBanners ?? null,
+        carouselFaqSection: carouselFaqSection ?? null,
     }
 }

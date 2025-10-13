@@ -6,7 +6,7 @@ const Title = ({
     icon,
     className,
 }: {
-    title: string
+    title: string|ReactElement
     icon?: ReactElement
     className?: string
 }) => {
