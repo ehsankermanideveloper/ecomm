@@ -50,25 +50,20 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
 
     const pathName = usePathname()
     const { isDesktop } = useResponsive()
-    const mobileMenuNotShowPages = [ 'dashboard', 'cart', 'checkout']
+    const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
     const canShowMobileMenu =
         mobileMenuNotShowPages.filter((item) => pathName.includes(item))
             .length === 0
 
     return (
-        <div
-            className={cn(
-                'relative ',
-                className
-            )}
-        >
+        <div className={cn('relative', className)}>
             {isDesktop ? (
-                <Header lg  />
+                <Header lg />
             ) : canShowMobileMenu ? (
                 <Header mobile mobileMenu />
             ) : null}
 
-            <div className="pb-24 min-h-screen  lg:pb-0">{children}</div>
+            <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
             <Footer />
         </div>
     )

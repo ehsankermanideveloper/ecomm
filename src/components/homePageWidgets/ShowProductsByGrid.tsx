@@ -16,6 +16,7 @@ import {
 import { Swiper, SwiperSlide } from 'swiper/react'
 import ContainerPrimary from '../containers/primary'
 import Title from './Title'
+import Divider from '../divider'
 
 type ShowProductsByGridProps = WidgetsType<ProductPLP> & {
     className?: string
@@ -33,43 +34,47 @@ export default function ShowProductsByGrid({
     const { isDesktop, isTablet } = useResponsive()
     if (isDesktop)
         return (
-            <ContainerPrimary
-                className={cn(
-                    'flex w-full flex-col gap-4 rounded-2xl border border-grayscale-300',
-                    className
-                )}
-            >
-                <Title
-                    className="w-full justify-start"
-                    title={title ?? ''}
-                    icon={<GiSmallFire className="mb-4 text-red-600" />}
-                />
-                <div className="flex flex-row justify-between gap-4 py-4 pb-10">
-                    <section className="grid grid-cols-12 gap-4">
-                        {data
-                            ?.slice(0, 6)
-                            ?.map((product, index) => (
-                                <ProductCard
-                                    className={cn('col-span-6')}
-                                    index={index + 1}
-                                    product={product}
-                                    key={product?.slug}
-                                />
-                            ))}
-                    </section>
-                    <div className="min-h-max w-[4px] bg-grayscale-100"></div>
-                    <section className="grid grid-cols-12 gap-4">
-                        {data
-                            ?.slice(6, 12)
-                            ?.map((product, index) => (
-                                <ProductCard
-                                    className={cn('col-span-6')}
-                                    index={index + 7}
-                                    product={product}
-                                    key={product?.slug}
-                                />
-                            ))}
-                    </section>
+            <ContainerPrimary className={cn(className)}>
+                <div
+                    className={cn(
+                        'flex w-full flex-col p-4 gap-4 rounded-2xl border border-grayscale-300'
+                    )}
+                >
+                    <Title
+                        className="w-full justify-start"
+                        title={title ?? ''}
+                        icon={<GiSmallFire className="mb-4 text-red-600" />}
+                    />
+                    <div className="flex flex-row justify-between gap-4 ">
+                        <section className="grid grid-cols-12 gap-4 w-full">
+                            {data
+                                ?.slice(0, 6)
+                                ?.map((product, index) => (
+                                    <ProductCard
+                                        className={cn('col-span-6')}
+                                        index={index + 1}
+                                        product={product}
+                                        key={product?.slug}
+                                    />
+                                ))}
+                        </section>
+                        
+                        <div  className='bg-grayscale-100 min-h-[80%]  w-[4px] ' >
+                            
+                            </div>
+                        <section className="grid grid-cols-12 gap-4 w-full">
+                            {data
+                                ?.slice(6, 12)
+                                ?.map((product, index) => (
+                                    <ProductCard
+                                        className={cn('col-span-6')}
+                                        index={index + 7}
+                                        product={product}
+                                        key={product?.slug}
+                                    />
+                                ))}
+                        </section>
+                    </div>
                 </div>
             </ContainerPrimary>
         )

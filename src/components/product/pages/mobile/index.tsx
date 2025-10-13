@@ -42,22 +42,20 @@ export default function ProductPageMobile({
 
     return (
         <>
-            
-
             <ContainerPrimary className="my-5">
                 <Breadcrumb data={breadcrumbData} />
             </ContainerPrimary>
             <ContainerPrimary className="mt-20">
                 <SliderProductMobile />
             </ContainerPrimary>
-            <ContainerPrimary className='flex flex-col justify-start gap-4'>
+            <ContainerPrimary className="flex flex-col justify-start gap-4">
                 <InformationProduct
                     className="w-full p-0"
                     productSSR={productSSR}
                 />
 
                 <AddToBasketCard
-                    className=" h-fit w-full"
+                    className="h-fit w-full"
                     productSSR={productSSR}
                 />
             </ContainerPrimary>
@@ -74,12 +72,12 @@ export default function ProductPageMobile({
                     size="1px"
                     direction="horizontal"
                 />
+                <Sellers />
                 <div className="grid w-full grid-cols-12 gap-6">
                     <AboutProduct
                         className="col-span-12"
                         productSSR={productSSR}
                     />
-                   
                 </div>
 
                 <Divider
@@ -87,69 +85,14 @@ export default function ProductPageMobile({
                     size="1px"
                     direction="horizontal"
                 />
-                <Sellers />
             </ContainerPrimary>
 
-            {/* <ContainerPrimary className="bg-white">
-                <div className="my-3 flex items-start gap-2 font-bold text-black">
-                    <ShieldTick size="1.5rem" />
-
-                    <span>
-                        {translateProduct('authenticity-and-health-guarantee')}
-                    </span>
-                </div>
-            </ContainerPrimary> */}
-
-            {/* <hr className="border-t-8" /> */}
-            <ContainerPrimary className="pb-10">
-                <Sellers />
-            </ContainerPrimary>
-            {/* <hr className="border-t-8" /> */}
-
-            {/* banner */}
-            {/* <ContainerPrimary className="py-4">
-                <div className="flex items-center gap-2 rounded-lg bg-[#F02D3A] p-4 text-white">
-                    <Image
-                        width={200}
-                        priority={false}
-                        height={200}
-                        src="/images/icons/logo-1.svg"
-                        alt=""
-                    />
-
-                    <p className="text-xs font-black">
-                        About Chaharsough + and All the benefits
-                    </p>
-
-                    <Link
-                        // @ts-expect-error
-                        href={''}
-                        className="ms-auto"
-                    >
-                        <ArrowRight2 size="1.125rem" />
-                    </Link>
-                </div>
-            </ContainerPrimary> */}
-
-            {/* <hr className="border-t-8" />
-
-            <ContainerPrimary className="p-5">
-                <div className="rounded-2xl p-5 shadow-xl">
-                    <AboutProduct />
-                </div>
-            </ContainerPrimary>
-
-            <hr className="border-t-8" /> */}
-
-            {/* <ContainerPrimary className="py-5">
-                <CustomerRatings
-                    productInstanceId={product?.suggestedInstance?.id ?? ''}
-                />
-            </ContainerPrimary> */}
-
-            <RelatedProduct categorySlug={product?.category?.slug} />
+          
 
            
+
+            <RelatedProduct categorySlug={product?.category?.slug} productId={productSSR?.product?.id}/>
+
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
             />

@@ -1,6 +1,8 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import useResponsive from '@/lib/useResponsive'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -10,13 +12,7 @@ import {
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 
-type SlideItem = {
-    id?: string | number
-    img: string
-    title?: string
-    buttonTitle?: string
-    href?: string
-}
+type SlideItem = BannerData
 
 type FaqSectionProps = {
     slides: SlideItem[]
@@ -64,8 +60,7 @@ export default function FaqSection({
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-
-                style={{height:'100px'}}
+                style={{ height: '100px' }}
             >
                 <Swiper
                     {...swiperProps}
@@ -76,10 +71,12 @@ export default function FaqSection({
                     {slides.map((s, idx) => {
                         const image = (
                             <img
-                                className="mx-auto my-auto flex h-full"
-                                src={s.img}
-                                alt={s?.title || `slide-${idx + 1}`}
+                                className="mx-auto my-auto flex h-full rounded-2xl"
+                                src={s.data?.img?.desktop?.file?.link}
+                                alt={`slide-${idx + 1}`}
                                 loading="lazy"
+                                width={200}
+                                height={100}
                             />
                         )
 
@@ -89,13 +86,11 @@ export default function FaqSection({
                                 className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
                             >
-                                {s.href ? (
+                                {s?.data?.href ? (
                                     <a
                                         className=""
-                                        href={s.href}
-                                        aria-label={
-                                            s.title || `Slide ${idx + 1}`
-                                        }
+                                        href={s?.data?.href}
+                                        aria-label={`Slide ${idx + 1}`}
                                     >
                                         {image}
                                     </a>
