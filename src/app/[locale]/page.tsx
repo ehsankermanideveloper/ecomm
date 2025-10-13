@@ -131,6 +131,7 @@ export default async function IndexPage({
 
             {/* <BannersBottom /> */}
             <ShowStaticBanner
+            href='/landing/seller'
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
                 className="my-4 lg:px-4"

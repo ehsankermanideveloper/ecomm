@@ -27,7 +27,7 @@ export default function ShowStaticBanner({
         <ContainerPrimary className={cn('', className)}>
             <Link
                 //@ts-ignore
-                href={href??'w-full'}
+                href={href??'#'}
             >
                 {title && <Title title={title} />}
                 {isDesktop ? (
