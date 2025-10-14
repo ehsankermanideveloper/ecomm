@@ -1,13 +1,12 @@
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Pagination } from 'swiper/modules'
-import CarouselPagination from '../../carousels/carousel/Pagination'
-import ButtonChangeModel from '../../buttons/change-model'
-import Button3dImage from '../../buttons/3d-image'
+import Image from '@/components/image'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import Image from '@/components/image'
+import { Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import Button3dImage from '../../buttons/3d-image'
+import ButtonChangeModel from '../../buttons/change-model'
+import CarouselPagination from '../../carousels/carousel/Pagination'
 
 type SliderProductMobileProps = {
     productSSR?: GetProductBySlugResult
@@ -22,7 +21,6 @@ export default function SliderProductMobile({
         suggestedInstance?.template?.gallery ??
         productSSR?.product?.galleries
 
-        console.log({suggestedInstance})
     return (
         <div className="relative">
             <Swiper
