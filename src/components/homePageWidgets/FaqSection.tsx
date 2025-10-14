@@ -1,8 +1,7 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import useResponsive from '@/lib/useResponsive'
+import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Link from 'next/link'
 import {
     A11y,
     Autoplay,
@@ -92,6 +91,9 @@ export default function FaqSection({
                     }}
                 >
                     {slides.map((s, idx) => {
+                        const [pathname, query] = (s?.data?.href ?? '').split(
+                            '?'
+                        )
                         const image = (
                             <img
                                 className="mx-auto my-auto flex h-full rounded-2xl"
@@ -111,8 +113,11 @@ export default function FaqSection({
                             >
                                 {s?.data?.href ? (
                                     <Link
-                                        className=""
-                                        href={s?.data?.href}
+                                        href={{
+                                            // @ts-expect-error
+                                            pathname: '/' + pathname,
+                                            query,
+                                        }}
                                         aria-label={`Slide ${idx + 1}`}
                                     >
                                         {image}
