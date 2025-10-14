@@ -141,7 +141,11 @@ export default function RegisterForm({ onClose }: Props) {
             />
             <button
                 type="submit"
-                className="w-full rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white"
+                className={cn(
+                    'w-full rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white',
+                    sellerRegister?.isPending ? 'opacity-70' : ''
+                )}
+                disabled={sellerRegister?.isPending}
             >
                 {t('register')}
             </button>
