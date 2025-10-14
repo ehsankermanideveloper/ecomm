@@ -721,15 +721,14 @@
     "register-success": "Your request has been successfully submitted.",
     "register-success-desc": "The support team will contact you shortly to complete the process.",
     "back-to-home": "Back to Home",
-    "shipping_method_and_cost":"Shipping Method & Cost",
-    "quality_and_authenticity_guarantee":"Quality & Authenticity Guarantee",
-    "free_shipping_plus_users":"Free shipping for Plus subscribers",
-    "free_shipping":"Free Shipping",
-    "cash_on_delivery":"Cash on Delivery",
-    "instant_delivery_herat":"Instant Delivery in Herat",
-    "24h_warranty":"24-Hour Warranty",
-    "Features":"Features",
-    "All_Features":"All Features"
-
-
+    "shipping_method_and_cost": "Shipping Method & Cost",
+    "quality_and_authenticity_guarantee": "Quality & Authenticity Guarantee",
+    "free_shipping_plus_users": "Free shipping for Plus subscribers",
+    "free_shipping": "Free Shipping",
+    "cash_on_delivery": "Cash on Delivery",
+    "instant_delivery_herat": "Instant Delivery in Herat",
+    "24h_warranty": "24-Hour Warranty",
+    "Features": "Features",
+    "All_Features": "All Features",
+    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "Your OTP code has been sent. If you didn’t receive it, please click on ‘Resend’ after the timer ends."
 }

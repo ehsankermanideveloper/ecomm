@@ -503,7 +503,7 @@
     "forgot-password": "رمز عبور را فراموش کرده‌اید؟",
     "Use-your-registered-phone-number-to-get-back-into-your-account": "برای بازیابی حساب خود، از شماره تلفن ثبت‌شده خود استفاده کنید.",
     "remember-your-password": "رمز عبور خود را به خاطر دارید؟",
-    "resend-in": "ارسال مجدد در",
+    "resend-in": "ارسال مجدد ",
     "welcome-back": "خوش آمدید!",
     "Please-enter-your-password-to-access-your-account": "لطفاً رمز عبور خود را برای دسترسی به حساب خود وارد کنید.",
     "enter-your-otp": "کد تأیید خود را وارد کنید",
@@ -729,5 +729,6 @@
     "instant_delivery_herat": "تحویل فوری در هرات",
     "24h_warranty": "گارانتی ۲۴ ساعته",
     "Features": "ویژگی ها",
-    "All_Features": "همه ویژگی ها"
+    "All_Features": "همه ویژگی ها",
+    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "کد تأییدی برایتان ارسال شد. اگر آن را دریافت نکردید، لطفاً پس از پایان زمان، روی «ارسال مجدد» کلیک کنید"
 }

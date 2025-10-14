@@ -69,12 +69,7 @@ export default async function IndexPage({
                         data={latestInChaharSough?.data ?? []}
                     />
                 )}
-            {serviceBanners?.data && (
-                <ServicesWidget
-                    data={serviceBanners?.data}
-                    title={serviceBanners?.title}
-                />
-            )}
+
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
@@ -130,8 +125,14 @@ export default async function IndexPage({
             {/* {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />} */}
 
             {/* <BannersBottom /> */}
+            {serviceBanners?.data && (
+                <ServicesWidget
+                    data={serviceBanners?.data}
+                    title={serviceBanners?.title}
+                />
+            )}
             <ShowStaticBanner
-            href='/landing/seller'
+                href="/landing/seller"
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
                 className="my-4 lg:px-4"

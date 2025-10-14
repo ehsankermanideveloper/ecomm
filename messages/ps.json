@@ -719,13 +719,14 @@
     "register-success": "ستاسو غوښتنه بریالۍ ثبت شوه.",
     "register-success-desc": "د ملاتړ ټیم به ژر د پروسې د بشپړولو لپاره تاسو سره اړیکه ونیسي",
     "back-to-home": "بېرته کور پاڼې ته",
-     "shipping_method_and_cost":"د لېږد طریقه او لګښت",
-    "quality_and_authenticity_guarantee":"د کیفیت او اصلت تضمین",
-    "free_shipping_plus_users":"د پلس ګډونوالو لپاره وړیا لېږد",
-    "free_shipping":"وړیا لېږد",
-    "cash_on_delivery":"په ځای تادیه",
-    "instant_delivery_herat":"په هرات کې فوري تحویل",
-    "24h_warranty":"۲۴ ساعته تضمین",
-     "Features":"ځانګړتیاوې",
-    "All_Features":"ټول ځانګړتیاوې"
+    "shipping_method_and_cost": "د لېږد طریقه او لګښت",
+    "quality_and_authenticity_guarantee": "د کیفیت او اصلت تضمین",
+    "free_shipping_plus_users": "د پلس ګډونوالو لپاره وړیا لېږد",
+    "free_shipping": "وړیا لېږد",
+    "cash_on_delivery": "په ځای تادیه",
+    "instant_delivery_herat": "په هرات کې فوري تحویل",
+    "24h_warranty": "۲۴ ساعته تضمین",
+    "Features": "ځانګړتیاوې",
+    "All_Features": "ټول ځانګړتیاوې",
+    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "ستاسو د تایید کوډ واستول شو. که یې ترلاسه نه کړ، مهرباني وکړئ د وخت له پای ته رسېدو وروسته په «بیا واستوه» کلیک وکړئ"
 }
