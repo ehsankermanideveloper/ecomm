@@ -28,11 +28,11 @@ export default function CardSeller({
     return (
         <div
             className={cn(
-                'grid grid-cols-12 rounded-3xl border border-grayscale-200 p-4 text-sm text-grayscale-950',
+                'grid grid-cols-12 gap-5 rounded-3xl border border-grayscale-200 p-4 text-sm text-grayscale-950 lg:gap-0',
                 className
             )}
         >
-            <section className="col-span-2 flex flex-row items-center justify-start gap-4">
+            <section className="col-span-12 flex flex-row items-center justify-start gap-4 lg:col-span-2">
                 <LiaUserCheckSolid size={32} />
                 <p className="flex flex-col items-start justify-start gap-1">
                     <span className="flex flex-row items-center justify-start font-bold">
@@ -44,26 +44,29 @@ export default function CardSeller({
                     </span>
                 </p>
             </section>
-            
-            <section className="col-span-6 flex flex-row items-center justify-between">
-            <Divider direction='vertical' className=''/>
-                <div className='flex flex-row items-center justify-center gap-8'>
 
-                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
-                    <ShieldTick className="" />
-                    تضمین کیفیت و اصالت کالا
-                </section>
-                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
-                    <TruckFast />
-                    ارسال قاصد اکسپرس{' '}
-                </section>
+            <section className="col-span-12 flex flex-row items-center justify-between lg:col-span-6">
+                <Divider direction="vertical" className="hidden lg:flex" />
+                <div className="flex flex-col items-start justify-start gap-2 lg:gap-8 lg:flex-row lg:items-center lg:justify-center">
+                    <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                        <ShieldTick className="" />
+                        تضمین کیفیت و اصالت کالا
+                    </section>
+                    <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                        <TruckFast />
+                        ارسال قاصد اکسپرس{' '}
+                    </section>
                 </div>
-                <Divider direction='vertical' className=''/>
+                <Divider direction="vertical" className="hidden lg:flex" />
             </section>
-            <section className="col-span-4 flex flex-row justify-around gap-4 items-center">
-                <ShowPrice price={formattedPrice} />
+            <section className="col-span-12 flex flex-col items-end justify-around gap-4 lg:col-span-4 lg:flex-row lg:items-center">
+                <ShowPrice price={formattedPrice} className="font-semibold text-base" />
 
-                <ButtonAddToCart className="h-10 w-48" productInstanceId={id} showOutOfStuckText={false} />
+                <ButtonAddToCart
+                    className="h-10 w-full lg:max-w-56"
+                    productInstanceId={id}
+                    showOutOfStuckText={false}
+                />
             </section>
         </div>
     )

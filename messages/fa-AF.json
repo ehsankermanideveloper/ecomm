@@ -725,5 +725,14 @@
     "sell-with-chaharsough": "با چهارسوق ، بدون نیاز به حضور دائمی در دکان، شبانه‌روزی بفروشید.",
     "chaharsough-market": "چهارسوق (بازار اینترنتی)",
     "chaharsough-market-br": "چهارسوق <br />(بازار اینترنتی)",
-    "shop": "دکان"
+    "shop": "دکان",
+    "shipping_method_and_cost": "روش و هزینه ارسال",
+    "quality_and_authenticity_guarantee": "تضمین کیفیت و اصالت کالا",
+    "free_shipping_plus_users": "ارسال رایگان برای کاربران با اشتراک پلاس",
+    "free_shipping": "ارسال رایگان",
+    "cash_on_delivery": "پرداخت در محل",
+    "instant_delivery_herat": "تحویل فوری در هرات",
+    "24h_warranty": "گارانتی ۲۴ ساعته",
+    "Features": "ویژگی ها",
+    "All_Features": "همه ویژگی ها"
 }

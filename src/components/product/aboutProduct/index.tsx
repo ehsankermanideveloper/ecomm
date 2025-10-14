@@ -42,7 +42,7 @@ export default function AboutProduct({
                 className="w-full"
             >
                 {highlights && highlights?.length > 0 && (
-                    <AccordionItem value="highlights">
+                    <AccordionItem value="highlights" className='border-0'>
                         <AccordionTrigger
                             className="text-sm font-bold text-grayscale-950 lg:text-lg"
                             aria-label="highlights"
@@ -62,7 +62,7 @@ export default function AboutProduct({
                         </AccordionContent>
                     </AccordionItem>
                 )}
-                <AccordionItem value="item-1" id="Properties">
+                <AccordionItem value="item-1" id="Properties" className='border-0'>
                     <AccordionTrigger
                         className="text-sm font-bold text-grayscale-950 lg:text-lg"
                         aria-label="Description"
@@ -82,7 +82,7 @@ export default function AboutProduct({
                     </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="item-2">
+                <AccordionItem value="item-2" className='border-0'>
                     <AccordionTrigger className="text-sm font-bold text-grayscale-950 lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>

@@ -1,10 +1,10 @@
-import { BannerData } from '@/queries/widgets/getWidgetsData'
-import React from 'react'
-import Title from './Title'
-import Image from 'next/image'
+'use client'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import Divider from '../divider'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
 import ContainerPrimary from '../containers/primary'
+import Divider from '../divider'
+import Title from './Title'
 
 type ServicesWidgetProps = {
     data: BannerData[]
@@ -17,8 +17,9 @@ export default function ServicesWidget({
     className,
     title,
 }: ServicesWidgetProps) {
+    const { isDesktop } = useResponsive()
     return (
-        <ContainerPrimary className='my-10'>
+        <ContainerPrimary className="my-10">
             {title && <Title title={title} />}
             <div className={cn('grid grid-cols-12 gap-y-4 lg:gap-0')}>
                 {data?.map((item, index) => (
@@ -31,7 +32,10 @@ export default function ServicesWidget({
                                 direction="vertical"
                                 length="40%"
                                 size="2px"
-                                className="absolute start-0 bg-grayscale-300"
+                                className={cn(
+                                    'absolute start-0 bg-grayscale-300',
+                                    !isDesktop && index == 2 && 'hidden'
+                                )}
                             />
                         )}
                         <img

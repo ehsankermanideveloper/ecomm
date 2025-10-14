@@ -38,6 +38,7 @@ export default async function IndexPage({
         mostPopularCategories,
         boldCategory,
         serviceBanners,
+        carouselFaqSection,
     } = widgets
 
     return (
@@ -50,13 +51,7 @@ export default async function IndexPage({
             )}
             <FaqSection
                 className="my-10"
-                slides={[
-                    { img: 'widgets-FAQ/1.svg' },
-                    { img: 'widgets-FAQ/2.svg' },
-                    { img: 'widgets-FAQ/3.svg' },
-                    { img: 'widgets-FAQ/4.svg' },
-                    { img: 'widgets-FAQ/5.svg' },
-                ]}
+                slides={carouselFaqSection?.data ?? []}
             />
             {productCategoryWidget && (
                 <CarouselCategories
@@ -69,6 +64,7 @@ export default async function IndexPage({
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
                     <SpacialDiscounts
+                        href={latestInChaharSough?.viewAll?.url}
                         className=""
                         data={latestInChaharSough?.data ?? []}
                     />
@@ -92,26 +88,35 @@ export default async function IndexPage({
                 />
             )}
 
-            {mostPopularCategories?.data&&<CategoriesPromotionalStaticBanner
-                title={mostPopularCategories?.title}
-                className="my-10"
-                data={mostPopularCategories?.data ?? []}
-            />}
+            {mostPopularCategories?.data && (
+                <CategoriesPromotionalStaticBanner
+                    // title={mostPopularCategories?.title}
+                    className="my-10"
+                    data={mostPopularCategories?.data?.slice(0, 2) ?? []}
+                />
+            )}
+            {hotProductsOfTheWeek && (
+                <ShowProductsByGrid
+                    className="my-12"
+                    {...hotProductsOfTheWeek}
+                />
+            )}
             {shopByBrand && (
                 <ShopByBrand
                     title={'محبوب‌ترین برندها'}
                     data={shopByBrand?.data ?? []}
                 />
             )}
-
-            {hotProductsOfTheWeek && (
-                <ShowProductsByGrid
-                    className="my-5"
-                    {...hotProductsOfTheWeek}
+            {mostPopularCategories?.data && (
+                <CategoriesPromotionalStaticBanner
+                    // title={mostPopularCategories?.title}
+                    className="my-10"
+                    data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
             )}
+
             {hotProductTorToday && (
-                <ShowProductsByGrid className="my-5" {...hotProductTorToday} />
+                <ShowProductsByGrid className="my-12" {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}
@@ -126,9 +131,10 @@ export default async function IndexPage({
 
             {/* <BannersBottom /> */}
             <ShowStaticBanner
+            href='/landing/seller'
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
-                className="lg:px-0"
+                className="my-4 lg:px-4"
             />
             {/* <CarouselCategoriesBottom /> */}
 

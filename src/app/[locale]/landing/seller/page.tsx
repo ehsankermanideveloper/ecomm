@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 'use client'
 import CompareSection from './_components/CompareSection'
+=======
+>>>>>>> 69c30875624019e957697e8a8c1f4a7921b14cbf
 import FaqSection from './_components/FaqSection'
 import HeroHeader from './_components/HeroHeader'
 import QasedSection from './_components/QasedSection'

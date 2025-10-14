@@ -65,6 +65,10 @@ export default function Cart() {
     const { setHeader } = useContext(dashboardCTX) || {}
 
     useEffect(() => {
+        refetch()
+    }, [step])
+
+    useEffect(() => {
         if (
             ['address', 'delivery', 'payment'].includes(step as string) &&
             userStatus !== 'succeeded'

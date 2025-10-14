@@ -87,11 +87,13 @@ export default function CategoriesPromotionalStaticBanner({
                 >
                     {data?.map((s, idx) => {
                         const image = (
-                            <img
+                            <Image
                                 className="mx-auto my-auto flex h-full"
                                 src={s?.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
+                                width={1200}
+                                height={900}
                             />
                         )
 
