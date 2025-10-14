@@ -20,11 +20,14 @@ export default function SliderProduct({
     const previewCountImage = 4
     const { suggestedInstance, product } = useProductData()
     const galleriesPic =
-        suggestedInstance?.template?.gallery ?? product?.galleries ?? galleries
+        suggestedInstance?.gallery ??
+        suggestedInstance?.template?.gallery ??
+        product?.galleries ??
+        galleries
 
     return (
         <div className={cn('flex flex-col items-start gap-0', className)}>
-            <ProductMainImage slides={galleries} />
+            <ProductMainImage slides={galleriesPic} />
             <div className="flex w-full flex-row gap-5 overflow-auto">
                 {galleriesPic?.map(
                     ({ file }, index) =>
