@@ -1,3 +1,4 @@
+'use client'
 import {
     Select,
     SelectContent,
@@ -6,6 +7,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
@@ -22,6 +24,7 @@ import {
 
 export type PhoneNumberInputProps = {
     label?: string
+    classNameLabel?: string
     button?: ReactNode
     onChangeValue?: ({
         country,
@@ -33,6 +36,8 @@ export type PhoneNumberInputProps = {
     icon?: ReactNode
     error?: string
     className?: string
+    classNameError?: string
+    classNameInput?: string
     value?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
@@ -47,6 +52,9 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             error,
             value,
             className,
+            classNameLabel,
+            classNameError,
+            classNameInput,
             ...rest
         },
         ref
@@ -96,13 +104,21 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 className={cn('relative flex w-full flex-col gap-1', className)}
             >
                 {label && (
-                    <label className="text-sm font-medium text-[#3E5D66]">
+                    <label
+                        className={cn(
+                            'text-sm font-medium text-[#3E5D66]',
+                            classNameLabel
+                        )}
+                    >
                         {label}
                         {required && <span className="text-error-600">*</span>}
                     </label>
                 )}
                 <div
-                    className="flex w-full flex-row items-center gap-2 rounded-lg border border-[#ACC6CD] bg-white px-3"
+                    className={cn(
+                        'flex w-full flex-row items-center rounded-lg border border-[#ACC6CD] bg-white pe-3',
+                        classNameInput
+                    )}
                     style={{ direction: 'ltr' }}
                 >
                     <Select
@@ -115,7 +131,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             if (selected) setCountry(selected)
                         }}
                     >
-                        <SelectTrigger className="w-44 border-none text-base text-grayscale-700">
+                        <SelectTrigger className="w-40 border-none text-base text-grayscale-700">
                             <SelectValue placeholder="...." />
                         </SelectTrigger>
                         <SelectContent className="!z-[100]">
@@ -141,7 +157,11 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     />
                     {button}
                 </div>
-                {error && <span className="text-red-500">{error}</span>}
+                {error && (
+                    <span className={cn('text-red-500', classNameError)}>
+                        {error}
+                    </span>
+                )}
                 {errorState && (
                     <span className="text-red-500">{errorState}</span>
                 )}
