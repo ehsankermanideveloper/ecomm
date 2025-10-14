@@ -6,7 +6,7 @@ import { useMutation } from '@tanstack/react-query'
 
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
@@ -20,6 +20,7 @@ import { InputType } from './VerifyEmailOrMobile'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import useLoading from '@/hooks/useLoading'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -41,6 +42,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const translateAuth = useTranslations()
     const { hideModal } = useShowModal()
     const { setLoading } = useLoading()
+    const [showMessage, setShowMessage] = useState(false)
 
     const dispatch = useAppDispatch()
 
@@ -49,7 +51,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
-    const message = param(ParamsEnum.message)
     const ttl = param(ParamsEnum.ttl)
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
@@ -250,17 +251,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 <span className="mx-auto text-[#6D6D6D]">
                     {t('Didn’t-get-the-code')}
                     <strong
-                        className={cn(
-                            'font-medium text-[#6D6D6D]',
-                            secondsLeft === 0 &&
-                                'cursor-pointer text-primary-600'
-                        )}
+                        className={cn('cursor-pointer text-primary-600')}
                         onClick={() => {
-                            if (secondsLeft === 0)
+                            if (secondsLeft === 0) {
+                                setShowMessage(false)
                                 setParamsFn({ formType: FormType.captchaCode })
+                            } else {
+                                setShowMessage(true)
+                            }
                         }}
                     >
-                        {` ${t('resend')} `}
+                        {secondsLeft === 0
+                            ? `${t('resend')}`
+                            : ` ${t('resend-in')} ${ShowTimeToMinutes(secondsLeft)}`}
                     </strong>
                 </span>
             }
@@ -275,10 +278,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     ? t('Verify-Email-Address')
                     : t('Verify-Mobile-Number')}
             </Button>
-            {message && (
-                <span className="mx-auto cursor-pointer text-error-600">
-                    {message}
-                    
+            {showMessage && (
+                <span className="mx-auto cursor-pointer text-start text-sm text-grayscale-700">
+                    {t(
+                        'Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends'
+                    )}
                 </span>
             )}
         </form>

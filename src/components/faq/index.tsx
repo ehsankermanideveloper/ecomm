@@ -8,16 +8,29 @@ import {
 } from '@/components/ui/accordion'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
-import getFAQdata from '@/queries/faq/useFAQ'
+import getFAQdata, { FaqItem } from '@/queries/faq/useFAQ'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import LayoutMobile from '../mobileLayout'
 import { LocaleCode } from '@/hooks/useLocale'
+import { useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
 
 export default function FAQ({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
     const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE
     const data = getFAQdata(locale)
+    const params = useSearchParams()
+    const id = params.get('id') ?? ''
+    useEffect(() => {
+        if (id) {
+            console.log({ element: document.getElementById(id), id })
+            document
+                .getElementById(id)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+    }, [id, data])
+
     return (
         <LayoutMobile title={t('FAQ')} backUrl="/">
             <ContainerPrimary className="py-20">
@@ -31,27 +44,40 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                     </p>
 
                     <div className="mt-10 w-full rounded-2xl bg-[#F3F5F6] p-5 lg:p-10">
-                        <Accordion type="single" collapsible>
+                        <Accordion
+                            type="multiple"
+                            value={
+                                id.length > 0
+                                    ? data?.faqs?.map((item) => item.key)
+                                    : []
+                            }
+                        >
                             {data?.faqs?.map((item: any, index: number) => (
                                 <AccordionItem
                                     key={index}
-                                    value={`title-${index}`}
+                                    value={item.key}
                                     className="mb-4 rounded-2xl bg-white px-5"
                                 >
-                                    <AccordionTrigger className="text-start text-lg font-bold text-grayscale-950">
+                                    <AccordionTrigger
+                                        id={item?.key}
+                                        className="text-start text-lg font-bold text-grayscale-950"
+                                    >
                                         {item?.title}
                                     </AccordionTrigger>
 
                                     <AccordionContent className="relative">
-                                        <Accordion collapsible type="single">
+                                        <Accordion type="single" defaultValue={id}>
                                             {item?.faqs?.map(
-                                                (faq: any, i: number) => (
+                                                (faq: FaqItem, i: number) => (
                                                     <AccordionItem
                                                         key={i}
-                                                        value={`faq-${i}`}
+                                                        value={faq.key}
                                                         className="mb-4 rounded-2xl bg-white px-5"
                                                     >
-                                                        <AccordionTrigger className="text-start font-semibold text-grayscale-900">
+                                                        <AccordionTrigger
+                                                            id={faq.key}
+                                                            className="text-start font-semibold text-grayscale-900"
+                                                        >
                                                             {faq?.title}
                                                         </AccordionTrigger>
                                                         <AccordionContent className="text-grayscale-700">
