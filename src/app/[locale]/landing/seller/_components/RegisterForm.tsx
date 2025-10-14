@@ -78,7 +78,7 @@ export default function RegisterForm({ onClose }: Props) {
                                 `${e.country?.phonePrefix}${e.number}`
                             )
                         }}
-                        value={field?.value}
+                        value={field?.value?.number}
                         classNameLabel={`text-xs ${
                             fieldState.error?.message ? 'text-error-500' : ''
                         }`}

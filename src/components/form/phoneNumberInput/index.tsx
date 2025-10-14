@@ -7,7 +7,6 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
@@ -91,7 +90,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 )
             ) {
                 setErrorState(false)
-                onChangeValue({ country, number })
+                onChangeValue?.({ country, number })
             } else setErrorState(errorMessage)
         }
 
