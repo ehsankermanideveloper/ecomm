@@ -40,7 +40,7 @@ export default function SellerSection() {
                             key={index}
                         >
                             <img src={item.icon} alt="" />
-                            <h3 className="text-center text-base font-medium">
+                            <h3 className="text-center text-base font-semibold">
                                 {item.title}
                             </h3>
                             <p className="text-center font-medium text-grayscale-800">
