@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils'
 import { motion } from 'framer-motion'
+import { ShowTimeToMinutes } from './ShowTimeToMinutes'
 
 interface CountdownTimerProps {
     timeLeft: number
@@ -13,12 +14,6 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
     timeLeft,
 }) => {
     const progress = (timeLeft / seconds) * 100
-
-    const formatTime = (time: number) => {
-        const minutes = Math.floor(time / 60)
-        const seconds = time % 60
-        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
-    }
 
     return (
         <div
@@ -58,7 +53,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
                     timeLeft === 0 && 'text-grayscale-300'
                 )}
             >
-                {formatTime(timeLeft)}
+                {ShowTimeToMinutes(timeLeft)}
             </span>
         </div>
     )
