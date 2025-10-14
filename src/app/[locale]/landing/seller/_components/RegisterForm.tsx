@@ -13,6 +13,7 @@ import {
 } from '../_api'
 import { useTranslations } from 'next-intl'
 import RegisterSuccess from './RegisterSuccess'
+import { toast } from 'react-toastify'
 
 type Props = {
     onClose?: () => void
@@ -41,6 +42,10 @@ export default function RegisterForm({ onClose }: Props) {
             {
                 onSuccess: (res) => {
                     if (res.success) onClose?.()
+
+                    toast[res.success ? 'success' : 'warning'](
+                        res?.snackbar?.message
+                    )
                 },
             }
         )
