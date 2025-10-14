@@ -9,6 +9,9 @@ import {
 import RegisterButton from './RegisterButton'
 import ContainerPrimary from '@/components/containers/primary'
 import { useTranslations } from 'next-intl'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 
 export default function FaqSection() {
     const t = useTranslations()
@@ -69,10 +72,16 @@ export default function FaqSection() {
                             {t('seller-onboarding-ask-support')}
                         </p>
 
-                        <RegisterButton
-                            title={t('seller-onboarding-support')}
-                            className="w-full"
-                        />
+                        <Link href={'/contact-us'}>
+                            <Button
+                                type="button"
+                                className={cn(
+                                    'w-full rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white'
+                                )}
+                            >
+                                {t('contact-support')}
+                            </Button>
+                        </Link>
                     </div>
                 </div>
             </ContainerPrimary>
