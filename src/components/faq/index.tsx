@@ -24,7 +24,6 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
     const id = params.get('id') ?? ''
     useEffect(() => {
         if (id) {
-            console.log({ element: document.getElementById(id), id })
             document
                 .getElementById(id)
                 ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -66,7 +65,10 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                     </AccordionTrigger>
 
                                     <AccordionContent className="relative">
-                                        <Accordion type="single" defaultValue={id}>
+                                        <Accordion
+                                            type="single"
+                                            defaultValue={id}
+                                        >
                                             {item?.faqs?.map(
                                                 (faq: FaqItem, i: number) => (
                                                     <AccordionItem
