@@ -43,7 +43,6 @@ type ProductMainImageProps = {
 
 export default function ProductMainImage({
     slides = [],
-
     autoplay = false,
     loop = true,
     effect = 'slide',

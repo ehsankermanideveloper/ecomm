@@ -32,7 +32,7 @@ export type InstancesProps = {
 }
 export type Galleries = {
     id: string
-    priority: number
+    priority?: number
     file: {
         id?: string
         mimeType: 'image/jpeg'
@@ -85,6 +85,7 @@ export type SuggestedInstanceProps = {
     formattedPrice: FormattedPrice
     currency?: string
     priceUpdatedAt: null
+    gallery: Galleries[]
     template?: {
         id: string
         gallery: {
