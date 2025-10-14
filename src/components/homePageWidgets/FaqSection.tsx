@@ -2,7 +2,7 @@
 import ContainerPrimary from '@/components/containers/primary'
 import useResponsive from '@/lib/useResponsive'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Link from 'next/link'
 import {
     A11y,
     Autoplay,
@@ -32,8 +32,6 @@ export default function FaqSection({
     className = '',
     breakpoints,
 }: FaqSectionProps) {
-    const { isDesktop, isTablet, isMobile } = useResponsive()
-
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop,
@@ -55,6 +53,31 @@ export default function FaqSection({
             1024: { slidesPerView: 5 },
         },
     }
+
+    console.log({ slides })
+
+    // const urls = [
+    //     {
+    //         link: 'faq?id=how-can-i-place-an-order',
+    //         text: 'چطور سفارش ثبت کنم',
+    //     },
+    //     {
+    //         link: 'landing/seller',
+    //         text: 'چطور دکان را فعال کنم',
+    //     },
+    //     {
+    //         link: 'faq?id=how-much-is-the-shipping-cost',
+    //         text: 'ایا ارسال رایگان است',
+    //     },
+    //     {
+    //         link: 'faq?id=how-can-i-track-my-order-shipment',
+    //         text: 'پیگیری سفارش',
+    //     },
+    //     {
+    //         link: 'faq?id=how-can-i-contact-customer-support',
+    //         text: 'چطور با پشتیبانی تماس بگیرم',
+    //     },
+    // ]
 
     return (
         <ContainerPrimary>
@@ -87,13 +110,13 @@ export default function FaqSection({
                                 style={{ display: 'flex' }}
                             >
                                 {s?.data?.href ? (
-                                    <a
+                                    <Link
                                         className=""
                                         href={s?.data?.href}
                                         aria-label={`Slide ${idx + 1}`}
                                     >
                                         {image}
-                                    </a>
+                                    </Link>
                                 ) : (
                                     image
                                 )}

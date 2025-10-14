@@ -17,7 +17,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
     const handleClick = (id: string) => (e: React.MouseEvent) => {
-        console.log(document.getElementById(id))
+        
         e.preventDefault()
         document
             .getElementById(id)
