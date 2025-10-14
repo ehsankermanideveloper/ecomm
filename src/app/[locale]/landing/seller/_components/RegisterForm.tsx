@@ -14,6 +14,7 @@ import {
 import { useTranslations } from 'next-intl'
 import RegisterSuccess from './RegisterSuccess'
 import { toast } from 'react-toastify'
+import { PhoneNumberInput } from '@/components/form/phoneNumberInput'
 
 type Props = {
     onClose?: () => void
@@ -68,16 +69,25 @@ export default function RegisterForm({ onClose }: Props) {
                 control={formMethod?.control}
                 name="phone"
                 render={({ field, fieldState }) => (
-                    <InputNumber
-                        label={
-                            <Label
-                                title={t('seller-onboarding-phone-label')}
-                                error={fieldState.error?.message}
-                            />
-                        }
-                        placeholder={t('seller-onboarding-phone-placeholder')}
-                        {...field}
+                    <PhoneNumberInput
+                        label={t('seller-onboarding-phone-label')}
+                        style={{ direction: 'ltr' }}
                         error={fieldState.error?.message}
+                        onChangeValue={(e) => {
+                            field.onChange(
+                                `${e.country?.phonePrefix}${e.number}`
+                            )
+                        }}
+                        value={field?.value}
+                        classNameLabel={`text-xs ${
+                            fieldState.error?.message ? 'text-error-500' : ''
+                        }`}
+                        classNameError={`text-sm ${
+                            fieldState.error?.message ? '!text-error-500' : ''
+                        }`}
+                        classNameInput={
+                            fieldState.error?.message ? '!border-error-500' : ''
+                        }
                     />
                 )}
                 rules={{ required: t('seller-onboarding-phone-required') }}
@@ -98,6 +108,9 @@ export default function RegisterForm({ onClose }: Props) {
                             'seller-onboarding-fullname-placeholder'
                         )}
                         error={fieldState.error?.message}
+                        className={
+                            fieldState.error?.message ? 'border-error-500' : ''
+                        }
                     />
                 )}
                 rules={{ required: t('seller-onboarding-fullname-required') }}

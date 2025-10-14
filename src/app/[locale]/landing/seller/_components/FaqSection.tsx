@@ -33,8 +33,8 @@ export default function FaqSection() {
             content: t('seller-onboarding-password-recovery-answer'),
         },
         {
-            title: t('seller-onboarding-add-product-question'),
-            content: t('seller-onboarding-add-product-answer'),
+            title: t('seller-onboarding-benefits-question'),
+            content: t('seller-onboarding-benefits-answer'),
         },
     ]
     return (
@@ -72,7 +72,7 @@ export default function FaqSection() {
                             {t('seller-onboarding-ask-support')}
                         </p>
 
-                        <Link href={'/contact-us'}>
+                        <Link href={'/contact-us'} className="block">
                             <Button
                                 type="button"
                                 className={cn(
