@@ -1,7 +1,9 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import RegisterButton from './RegisterButton'
 import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { useEffect } from 'react'
+import RegisterButton from './RegisterButton'
 
 export default function RegisterSection() {
     const t = useTranslations()
@@ -23,8 +25,18 @@ export default function RegisterSection() {
             description: t('seller-onboarding-step-start-desc'),
         },
     ]
+    const id = useSearchParams().get('id')
+
+    useEffect(() => {
+        if (id) {
+            document
+                .getElementById(id)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }
+    }, [id])
+
     return (
-        <div className="px-4 lg:px-0">
+        <div id="seller-register-step" className="px-4 lg:px-0">
             <ContainerPrimary className="relative z-10 flex !max-w-[79rem] flex-col items-center justify-between gap-10 rounded-[20px] bg-[linear-gradient(249.84deg,_#F0F7FE_14.61%,_#DEEBFB_75.58%)] px-6 py-10 md:flex-row md:px-20 md:py-10">
                 <div className="absolute left-1/2 top-0 z-0 h-4 w-[92%] -translate-x-1/2 -translate-y-full rounded-t-full bg-[#DEEBFB]" />
                 <div className="space-y-10">
