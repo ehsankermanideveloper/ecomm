@@ -1,5 +1,5 @@
 'use client'
-import { type FC } from 'react'
+import { useMemo, type FC } from 'react'
 
 import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
@@ -12,6 +12,11 @@ const Footer: FC<indexProps> = ({}) => {
     const pathname = usePathname()
     const largeScreen = useLargeScreen()
 
+    const isShow = useMemo(
+        () => pathname === '/reviews' || pathname === '/landing/seller',
+        [pathname]
+    )
+
     return (
         <>
             <div className="mt-auto hidden lg:block">
@@ -20,7 +25,7 @@ const Footer: FC<indexProps> = ({}) => {
                 {/* <DownloadSection /> */}
             </div>
             {(!largeScreen && pathname.includes('/product')) ||
-            pathname.includes('/reviews') ? null : (
+            isShow ? null : (
                 <div className="relative flex w-full lg:hidden">
                     <MobileNavigation />
                 </div>

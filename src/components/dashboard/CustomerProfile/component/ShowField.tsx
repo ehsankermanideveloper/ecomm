@@ -81,10 +81,7 @@ const ShowField: FC<ShowFieldProps> = ({
                         }
                     />
                 </div>
-                <span
-                    className={cn('font-semibold text-[#252525] lg:text-xl')}
-                    dir="ltr"
-                >
+                <span className={cn('font-semibold text-[#252525] lg:text-xl')}>
                     {value}
                 </span>
             </div>

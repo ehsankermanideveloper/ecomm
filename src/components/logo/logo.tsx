@@ -1,24 +1,44 @@
-import useLocale from '@/hooks/useLocale'
 import Image from 'next/image'
 import type { FC } from 'react'
+import logoWhite from '../../../public/Logo-white.svg'
 import logo from '../../../public/logo.svg'
+import { Link } from '@/navigation'
 
 interface LogoTextProps {
     width?: number
     height?: number
     className?: string
+    type?: 'primary' | 'white'
 }
 
-const Logo: FC<LogoTextProps> = ({ height = 80, width = 200, className }) => {
-    const { locale } = useLocale()
+const Logo: FC<LogoTextProps> = ({
+    height = 80,
+    width = 200,
+    className,
+    type = 'primary',
+}) => {
+    if ((type = 'white'))
+        return (
+            <Link href="/">
+                <Image
+                    className={className}
+                    src={logoWhite}
+                    alt="4sough"
+                    width={width}
+                    height={height}
+                />
+            </Link>
+        )
     return (
-        <Image
-            className={className}
-            src={logo}
-            alt=""
-            width={width}
-            height={height}
-        />
+        <Link href="/">
+            <Image
+                className={className}
+                src={logo}
+                alt="4sough"
+                width={width}
+                height={height}
+            />
+        </Link>
     )
 }
 export default Logo

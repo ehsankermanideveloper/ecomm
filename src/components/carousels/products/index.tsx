@@ -3,10 +3,11 @@ import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
+import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 
-type Props = WidgetsType & {
+type Props = WidgetsType<ProductPLP> & {
     className?: string
     subTitle?: string
 }

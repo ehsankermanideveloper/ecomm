@@ -5,7 +5,7 @@ import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 import SearchInput from '@/components/SearchInput'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
+import { Link, usePathname } from '@/navigation'
 import type { FC } from 'react'
 import HeadUp from './HeadUp'
 
@@ -20,19 +20,19 @@ const Header: FC<indexProps> = ({
     lg = false,
     mobileMenu = false,
 }) => {
- 
+    const pathname = usePathname()
+
+    if (pathname.includes('/landing/seller')) {
+        return
+    }
     return (
         <>
             {lg && (
-                <div
-                    className={cn(
-                        'hidden w-full flex-col bg-white',
-                        lg && 'lg:flex'
-                    )}
+                <
                 >
-                    <HeadUp />
+                    <HeadUp className="py-4 sticky top-0 bg-white z-50 border-b border-grayscale-100 w-full " />
                     <MegaMenu />
-                </div>
+                </>
             )}
 
             <div

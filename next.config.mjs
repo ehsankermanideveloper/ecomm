@@ -25,6 +25,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'api.4sough.shop',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'api-dev.bsla.shop',
                 port: '',
                 pathname: '/**',
@@ -36,7 +42,7 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
-                hostname: 'https://stage-4sough-core.liara.run',
+                hostname: 'stage-4sough-core.liara.run',
                 protocol: 'https',
                 pathname: '/**',
             },

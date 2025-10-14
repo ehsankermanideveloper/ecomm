@@ -5,29 +5,29 @@ import useReviews from '@/queries/reviews/useReviews'
 import type { FC } from 'react'
 import AllReviews from '../../allReviews'
 import CustomerRatings from '../../customerRatings'
+import { cn } from '@/lib/utils'
 
 interface ProductReviewsProps {
-  
     productInstanceSlug: string
+    className?: string
 }
 
 const ProductReviews: FC<ProductReviewsProps> = ({
-   productInstanceSlug
+    productInstanceSlug,
+    className,
 }) => {
     const { data } = useReviews(productInstanceSlug)
 
-
-
     if (data?.result?.length === 0)
         return (
-            <ContainerPrimary className="">
+            <ContainerPrimary className={cn("",className)}>
                 <CustomerRatings productInstanceId={productInstanceSlug} />
             </ContainerPrimary>
         )
 
     if (data?.result?.length ?? 0)
         return (
-            <ContainerPrimary className="flex flex-row items-start justify-start">
+            <ContainerPrimary className={cn("flex flex-row items-start justify-start",className)}>
                 <ContainerProduct className="ms-0 mt-10 pt-3 text-start">
                     <CustomerRatings productInstanceId={productInstanceSlug} />
 
