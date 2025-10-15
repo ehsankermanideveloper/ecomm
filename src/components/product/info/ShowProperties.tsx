@@ -45,8 +45,12 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                             (item) =>
                                 item?.options?.filter(
                                     (option) =>
-                                        option.name == 'ندارد' ||
-                                        option.value == 'ندارد'
+                                        ['ندارد', 'خیر'].includes(
+                                            option?.name?.trim()
+                                        ) ||
+                                        ['ندارد', 'خیر'].includes(
+                                            option?.value.trim()
+                                        )
                                 ).length == 0
                         )
                         ?.slice(0, 4)
