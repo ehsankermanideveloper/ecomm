@@ -46,19 +46,17 @@ export default function FaqSection({
               }
             : false,
         breakpoints: breakpoints || {
-            0: { slidesPerView: 2 },
-            500: { slidesPerView: 2.5 },
-            768: { slidesPerView: 4 },
-            1024: { slidesPerView: 5 },
+            0: { slidesPerView: 1.5, spaceBetween: 20 },
+            420: { slidesPerView: 2, spaceBetween: 20 },
+            500: { slidesPerView: 2.5, spaceBetween: 20 },
+            768: { slidesPerView: 4, spaceBetween: 20 },
+            1024: { slidesPerView: 5, spaceBetween: 20 },
         },
     }
 
     return (
         <ContainerPrimary>
-            <div
-                className={`hero-carousel ${className}`}
-              
-            >
+            <div className={`hero-carousel ${className}`}>
                 <Swiper
                     {...swiperProps}
                     pagination={{
@@ -88,6 +86,7 @@ export default function FaqSection({
                             >
                                 {s?.data?.href ? (
                                     <Link
+                                    className='pt-5 lg:pt-0'
                                         href={{
                                             // @ts-expect-error
                                             pathname: '/' + pathname,
