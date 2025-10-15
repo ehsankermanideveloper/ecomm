@@ -43,7 +43,6 @@ export default function ShopByBrand({
     breakpoints,
     title,
 }: ShopByBrandProps) {
-    const { isDesktop, isTablet } = useResponsive()
 
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
@@ -69,7 +68,7 @@ export default function ShopByBrand({
 
     return (
         <ContainerPrimary className={cn('', className)}>
-            {title && <Title title={title} />}
+            {title && <Title title={title} className='justify-center' />}
             <div
                 className={`hero-carousel ${className}`}
                 style={{

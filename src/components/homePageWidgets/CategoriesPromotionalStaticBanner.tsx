@@ -71,7 +71,7 @@ export default function CategoriesPromotionalStaticBanner({
     }
 
     return (
-        <ContainerPrimary>
+        <ContainerPrimary className=''>
             {title && <Title title={title} className="-mb-6 mt-8" />}
             <div
                 className={`hero-carousel ${className}`}
