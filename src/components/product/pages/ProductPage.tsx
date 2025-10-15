@@ -6,8 +6,8 @@ import useProductData, {
 import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
 import ProductPageDesktop from './desktop'
-import ProductPageSkeleton from './desktop/ProductPageSkeleton'
 import ProductPageMobile from './mobile'
+u
 
 export default function ProductPage({
     product,
@@ -22,7 +22,6 @@ export default function ProductPage({
         clearSelectedOptions()
     }, [slug])
 
-    // if (isLoading && !isDesktop) return <ProductPageSkeleton />
     if (isDesktop) return <ProductPageDesktop productSSR={product} />
     return <ProductPageMobile productSSR={product} />
 }
