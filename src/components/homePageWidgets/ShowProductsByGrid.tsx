@@ -181,7 +181,7 @@ const ProductCard = ({
                 src={product?.gallery?.[0]?.url ?? ''}
             />
             <span className="text-3xl font-bold text-primary-400">{index}</span>
-            <h3 className="text-xs">{product?.title}</h3>
+            <h3 className="text-base">{product?.title}</h3>
         </Link>
     )
 }
