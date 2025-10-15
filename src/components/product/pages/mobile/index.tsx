@@ -33,6 +33,8 @@ export default function ProductPageMobile({
     const translateProduct = useTranslations()
     const { suggestedInstance, product, attributes } = useProductData()
 
+    
+
     const breadcrumbData = [
         {
             title: product?.category?.name ?? 'Category Name',
@@ -46,7 +48,7 @@ export default function ProductPageMobile({
                 <Breadcrumb data={breadcrumbData} />
             </ContainerPrimary>
             <ContainerPrimary className="mt-20">
-                <SliderProductMobile />
+                <SliderProductMobile productSSR={productSSR} />
             </ContainerPrimary>
             <ContainerPrimary className="flex flex-col justify-start gap-4">
                 <InformationProduct

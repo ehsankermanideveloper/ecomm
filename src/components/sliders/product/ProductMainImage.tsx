@@ -15,18 +15,7 @@ import Image from 'next/image'
 import { Galleries } from '@/components/product/type'
 import CarouselPagination from '@/components/carousels/carousel/Pagination'
 
-type SlideItem = {
-    id?: string | number
-    img: string
-    alt?: string
-    href?: string
-    caption?: {
-        title?: string
-        subtitle?: string
-        ctaLabel?: string
-        ctaHref?: string
-    }
-}
+
 
 type ProductMainImageProps = {
     slides: Galleries[]
@@ -43,7 +32,6 @@ type ProductMainImageProps = {
 
 export default function ProductMainImage({
     slides = [],
-
     autoplay = false,
     loop = true,
     effect = 'slide',

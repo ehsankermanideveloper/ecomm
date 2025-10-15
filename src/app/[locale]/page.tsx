@@ -42,28 +42,29 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <>
+        <div className='flex flex-col justify-start gap-10'>
             {carouselHeroSection?.data && (
                 <HeroCarousel
-                    className="mt-5"
+                    className=""
                     slides={carouselHeroSection?.data ?? []}
                 />
             )}
             <FaqSection
-                className="my-10"
+                className=""
                 slides={carouselFaqSection?.data ?? []}
             />
             {productCategoryWidget && (
                 <CarouselCategories
                     title=" خرید بر اساس دسته بندی اجناس"
                     data={productCategoryWidget}
-                    className="my-5"
+                    className=""
                 />
             )}
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
                     <SpacialDiscounts
+                    title={latestInChaharSough?.title}
                         href={latestInChaharSough?.viewAll?.url}
                         className=""
                         data={latestInChaharSough?.data ?? []}
@@ -79,20 +80,20 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
-                    className="my-5"
+                    className=""
                 />
             )}
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
-                    className="my-10"
+                    className=""
                     data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                 />
             )}
             {hotProductsOfTheWeek && (
                 <ShowProductsByGrid
-                    className="my-12"
+                    className=""
                     {...hotProductsOfTheWeek}
                 />
             )}
@@ -105,13 +106,13 @@ export default async function IndexPage({
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
-                    className="my-10"
+                    className=""
                     data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
             )}
 
             {hotProductTorToday && (
-                <ShowProductsByGrid className="my-12" {...hotProductTorToday} />
+                <ShowProductsByGrid className="" {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}
@@ -135,7 +136,7 @@ export default async function IndexPage({
                 href="/landing/seller"
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
-                className="my-4 lg:px-4"
+                className=" lg:px-4"
             />
             {/* <CarouselCategoriesBottom /> */}
 
@@ -143,6 +144,6 @@ export default async function IndexPage({
             {/* <CarouselSparingSaving /> */}
 
             <div className="py-5 lg:py-10" />
-        </>
+        </div>
     )
 }

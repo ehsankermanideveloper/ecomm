@@ -28,9 +28,8 @@ const Header: FC<indexProps> = ({
     return (
         <>
             {lg && (
-                <
-                >
-                    <HeadUp className="py-4 sticky top-0 bg-white z-50 border-b border-grayscale-100 w-full " />
+                <>
+                    <HeadUp className="sticky top-0 z-50 w-full border-b border-grayscale-100 bg-white py-4" />
                     <MegaMenu />
                 </>
             )}

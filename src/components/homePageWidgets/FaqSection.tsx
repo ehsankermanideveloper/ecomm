@@ -46,44 +46,17 @@ export default function FaqSection({
               }
             : false,
         breakpoints: breakpoints || {
-            0: { slidesPerView: 2 },
-            500: { slidesPerView: 2.5 },
-            768: { slidesPerView: 4 },
-            1024: { slidesPerView: 5 },
+            0: { slidesPerView: 1.5, spaceBetween: 20 },
+            420: { slidesPerView: 2, spaceBetween: 20 },
+            500: { slidesPerView: 2.5, spaceBetween: 20 },
+            768: { slidesPerView: 4, spaceBetween: 20 },
+            1024: { slidesPerView: 5, spaceBetween: 20 },
         },
     }
 
-    console.log({ slides })
-
-    // const urls = [
-    //     {
-    //         link: 'faq?id=how-can-i-place-an-order',
-    //         text: 'چطور سفارش ثبت کنم',
-    //     },
-    //     {
-    //         link: 'landing/seller',
-    //         text: 'چطور دکان را فعال کنم',
-    //     },
-    //     {
-    //         link: 'faq?id=how-much-is-the-shipping-cost',
-    //         text: 'ایا ارسال رایگان است',
-    //     },
-    //     {
-    //         link: 'faq?id=how-can-i-track-my-order-shipment',
-    //         text: 'پیگیری سفارش',
-    //     },
-    //     {
-    //         link: 'faq?id=how-can-i-contact-customer-support',
-    //         text: 'چطور با پشتیبانی تماس بگیرم',
-    //     },
-    // ]
-
     return (
         <ContainerPrimary>
-            <div
-                className={`hero-carousel ${className}`}
-                style={{ height: '100px' }}
-            >
+            <div className={`hero-carousel ${className}`}>
                 <Swiper
                     {...swiperProps}
                     pagination={{
@@ -113,6 +86,7 @@ export default function FaqSection({
                             >
                                 {s?.data?.href ? (
                                     <Link
+                                    className='pt-5 lg:pt-0'
                                         href={{
                                             // @ts-expect-error
                                             pathname: '/' + pathname,

@@ -18,10 +18,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { Response } from '../types'
 
-type Props = {
-    value?: string
-    field?: string
-}
+
 export type GetProductBySlugResult = {
     product: Product
     instances: InstancesProps[]

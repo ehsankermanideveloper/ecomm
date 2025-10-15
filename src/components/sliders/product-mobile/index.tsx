@@ -1,19 +1,28 @@
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Pagination } from 'swiper/modules'
-import CarouselPagination from '../../carousels/carousel/Pagination'
-import ButtonChangeModel from '../../buttons/change-model'
-import Button3dImage from '../../buttons/3d-image'
-import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
 import Image from '@/components/image'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
+import { Pagination } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import Button3dImage from '../../buttons/3d-image'
+import ButtonChangeModel from '../../buttons/change-model'
+import CarouselPagination from '../../carousels/carousel/Pagination'
 
-type SliderProductMobileProps={
+type SliderProductMobileProps = {
     productSSR?: GetProductBySlugResult
 }
 
-export default function SliderProductMobile({productSSR}:SliderProductMobileProps) {
-    const { product, suggestedInstance } = useProductData()
-    const galleries = suggestedInstance?.template?.gallery ?? product?.galleries??productSSR?.product?.galleries
+export default function SliderProductMobile({
+    productSSR,
+}: SliderProductMobileProps) {
+    const {product, suggestedInstance } = useProductData()
+    const galleries =
+        suggestedInstance?.gallery ??
+        suggestedInstance?.template?.gallery ??
+        product?.galleries??
+        productSSR?.product?.galleries
+        
+
     return (
         <div className="relative">
             <Swiper
@@ -51,7 +60,7 @@ export default function SliderProductMobile({productSSR}:SliderProductMobileProp
                 className="bottom-1 start-[45%]"
             />
 
-            { false&&(
+            {false && (
                 <>
                     <ButtonChangeModel className="absolute start-4 top-4 z-10" />
                     <Button3dImage className="absolute end-4 top-4 z-10" />
