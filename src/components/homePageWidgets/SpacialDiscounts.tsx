@@ -16,12 +16,14 @@ export type SpacialDiscountsProps = {
     className?: string
     href?: string
     data: ProductPLP[]
+    title?: string
 }
 
 export default function SpacialDiscounts({
     className,
     data,
     href,
+    title,
 }: SpacialDiscountsProps) {
     const { isDesktop } = useResponsive()
 
@@ -38,7 +40,7 @@ export default function SpacialDiscounts({
                         /> */}
 
                     <span className="text-start text-3xl font-bold leading-10 text-grayscale-950">
-                        پرفروش ترین ها در چهارسوق
+                        {title}
                     </span>
                     <Link href={href ?? '#'}>
                         <Button variant={'default'} className="">
@@ -68,8 +70,8 @@ export default function SpacialDiscounts({
         <ContainerPrimary>
             <Title
                 title={
-                    <div className="flex flex-row items-center justify-between gap-2 w-full">
-                        <span className="">محبوب ترین ها در چهارسوق</span>
+                    <div className="flex w-full flex-row items-center justify-between gap-2">
+                        <span className="">{title}</span>
                         <Link
                             href={href ?? '#'}
                             className="text-sm text-primary-600 underline"

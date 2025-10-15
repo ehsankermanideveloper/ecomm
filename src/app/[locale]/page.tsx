@@ -64,6 +64,7 @@ export default async function IndexPage({
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
                     <SpacialDiscounts
+                    title={latestInChaharSough?.title}
                         href={latestInChaharSough?.viewAll?.url}
                         className=""
                         data={latestInChaharSough?.data ?? []}
