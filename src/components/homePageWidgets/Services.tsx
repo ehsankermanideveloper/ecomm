@@ -19,8 +19,8 @@ export default function ServicesWidget({
 }: ServicesWidgetProps) {
     const { isDesktop } = useResponsive()
     return (
-        <ContainerPrimary className="my-10">
-            {title && <Title title={title} />}
+        <ContainerPrimary className="">
+            {title && <Title title={title} className='justify-center' />}
             <div className={cn('grid grid-cols-12 gap-y-4 lg:gap-0')}>
                 {data?.map((item, index) => (
                     <section
@@ -39,12 +39,12 @@ export default function ServicesWidget({
                             />
                         )}
                         <img
-                            width={150}
-                            height={150}
+                            width={isDesktop?150:80}
+                            height={isDesktop?150:80}
                             src={item?.data?.img?.desktop?.file?.link}
                             alt={item.data?.img?.desktop?.caption ?? item?.id}
                         />
-                        <span className="">
+                        <span className="text-base lg:text-lg">
                             {item.data?.img?.desktop?.caption}
                         </span>
                     </section>
