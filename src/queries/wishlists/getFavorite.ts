@@ -1,3 +1,4 @@
+import { Galleries } from '@/components/product/type'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { FormattedPrice, Response } from '../types'
 
@@ -8,6 +9,7 @@ export type FavoritesResultType = {
         title: string
         slug: string
         uniqueSlug: string
+        gallery?:Galleries[]
         amount: number
         price: number
         formattedPrice: FormattedPrice

@@ -234,6 +234,7 @@ export default async function ProductPageComponent({
             url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
         },
     }
+    
 
     return (
         <div className=''>

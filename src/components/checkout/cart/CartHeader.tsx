@@ -12,6 +12,7 @@ import Image from 'next/image'
 import { Fragment, type FC } from 'react'
 import ShowItemQuantity from './components/ShowItemQuantity'
 import PaymentNotice from './components/PaymentNotice'
+import ShowItemProperties from './components/ShowItemProperties'
 
 interface CartHeaderProps {}
 
@@ -60,8 +61,8 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                             className="h-20 w-20 rounded-lg bg-gray-400"
                                             src={
                                                 product?.productInstance
-                                                    ?.product?.galleries?.[0]
-                                                    ?.file?.link
+                                                    ?.gallery?.[0]?.file
+                                                    ?.link ?? ''
                                             }
                                             alt=""
                                             width={80}
@@ -87,7 +88,12 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                                     </span> */}
                                                 </Link>
                                             </div>
-
+                                            <ShowItemProperties
+                                                fieldsValue={
+                                                    product?.productInstance
+                                                        ?.fieldsValue
+                                                }
+                                            />
                                             <ShowPrice
                                                 className="text-sm font-bold"
                                                 price={
@@ -95,88 +101,6 @@ const CartHeader: FC<CartHeaderProps> = ({}) => {
                                                         ?.formattedPrice
                                                 }
                                             />
-
-                                            {/* <div>
-                                                        {product
-                                                        ?.productInstance
-                                                        ?.fieldsValue
-                                                        ?.length ? (
-                                                            <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5">
-                                                            {product?.productInstance?.fieldsValue?.map(
-                                                                ({
-                                                                    id,
-                                                                    field,
-                                                                    type,
-                                                                    options,
-                                                                    }) => (
-                                                                        <li
-                                                                        className="flex flex-row items-center justify-start capitalize"
-                                                                        key={`specification-item-${id}`}
-                                                                        >
-                                                                        <span className="font-semibold">
-                                                                        {
-                                                                            field?.name
-                                                                            }
-                                                                            
-                                                                            :
-                                                                            </span>
-                                                                            <span className="ms-1 text-wrap">
-                                                                            {type ===
-                                                                            'select' &&
-                                                                            options
-                                                                            ?.map(
-                                                                                (
-                                                                                    item
-                                                                                    ) =>
-                                                                                    item?.value
-                                                                                    )
-                                                                                    .join(
-                                                                                        ', '
-                                                                                        )}
-                                                                                        </span>
-                                                                                        
-                                                                                        {type ===
-                                                                                        'color' &&
-                                                                                        options?.map(
-                                                                                            (
-                                                                                                item
-                                                                                                ) => (
-                                                                                                    <div
-                                                                                                    className="h-5 w-5 rounded-full"
-                                                                                                    style={{
-                                                                                                        backgroundColor:
-                                                                                                        item?.value,
-                                                                                                        }}
-                                                                                                        />
-                                                                                                        )
-                                                                                                        )}
-                                                                                                        
-                                                                                                        <span className="ms-1 text-wrap">
-                                                                                                        {type ===
-                                                                                                        'multi_select' &&
-                                                                                                        options
-                                                                                                        ?.map(
-                                                                                                            (
-                                                                                                                item
-                                                                                                                ) =>
-                                                                                                                item?.value
-                                                                                                                )
-                                                                                                                .join(
-                                                                                                                    ', '
-                                                                                                                    )}
-                                                                                                                    </span>
-                                                                                                                    </li>
-                                                                                                                    )
-                                                                                                                    )}
-                                                                                                                    </ul>
-                                                                                                                    ) : (
-                                                                                                                        <p>
-                                                                                                                        {t(
-                                                                                                                            'not-specification'
-                                                                                                                            )}
-                                                                                                                            </p>
-                                                                                                                            )}
-                                                                                                                            </div> */}
                                         </section>
                                     </div>
                                     <div className="flex w-full flex-row justify-between">
