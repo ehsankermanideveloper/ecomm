@@ -15,7 +15,7 @@ export default function ProductPage({
     product?: GetProductBySlugResult
 }) {
     const { slug } = useParams()
-    const { isLoading, clearSelectedOptions } = useProductData()
+    const { clearSelectedOptions } = useProductData()
     const { isDesktop } = useResponsive()
 
     useEffect(() => {
