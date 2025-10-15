@@ -129,86 +129,50 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                         subCategories?.length ? 'border-e' : ''
                                     )}
                                 >
-                                    {categories?.map((item) => (
-                                        <li
-                                            key={item?.id}
-                                            className="w-full pe-6"
-                                        >
-                                            <Button
-                                                type="button"
-                                                variant="ghost"
-                                                className={cn(
-                                                    'relative w-full justify-start gap-1 truncate hover:bg-primary-600 hover:text-white',
-                                                    activeCategory?.category ===
-                                                        item?.id
-                                                        ? 'bg-primary-600 text-white'
-                                                        : ''
-                                                )}
-                                                onClick={() => {
-                                                    isTouchDevice
-                                                        ? handleCategory(item)
-                                                        : handleClick(
-                                                              item?.slug
-                                                          )
-                                                }}
-                                                onMouseEnter={() => {
-                                                    handleCategory(item)
-                                                }}
-                                            >
-                                                <Image
-                                                    src={
-                                                        item.icon
-                                                            ?.link as string
-                                                    }
-                                                    alt=""
-                                                    width={20}
-                                                    height={20}
-                                                />
-                                                <p>{item?.name}</p>
-                                                {item?.children?.length ? (
-                                                    <ArrowIcon />
-                                                ) : (
-                                                    ''
-                                                )}
-                                            </Button>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {subCategories?.length ? (
-                                    <ul className="h-full w-[315px] overflow-y-auto border-e px-6 pb-6">
-                                        {subCategories?.map((item) => (
+                                    {categories?.map((item) => {
+                                        const name =
+                                            new DOMParser().parseFromString(
+                                                item?.name ?? '',
+                                                'text/html'
+                                            ).documentElement.textContent
+                                        return (
                                             <li
                                                 key={item?.id}
-                                                className="w-full"
+                                                className="w-full pe-6"
                                             >
                                                 <Button
                                                     type="button"
-                                                    variant={'ghost'}
+                                                    variant="ghost"
                                                     className={cn(
-                                                        'relative w-full justify-between rounded-none border-s-2 border-transparent hover:bg-transparent hover:text-primary-600',
-                                                        subSubCategories?.length &&
-                                                            activeCategory
-                                                                ?.subcategory
-                                                                ?.id ===
-                                                                item?.id
-                                                            ? 'border-primary-600 text-primary-600'
+                                                        'relative w-full justify-start gap-1 truncate hover:bg-primary-600 hover:text-white',
+                                                        activeCategory?.category ===
+                                                            item?.id
+                                                            ? 'bg-primary-600 text-white'
                                                             : ''
                                                     )}
-                                                    onMouseEnter={() => {
-                                                        handleSubCategory(item)
-                                                    }}
                                                     onClick={() => {
                                                         isTouchDevice
-                                                            ? handleSubCategory(
+                                                            ? handleCategory(
                                                                   item
                                                               )
                                                             : handleClick(
                                                                   item?.slug
                                                               )
                                                     }}
+                                                    onMouseEnter={() => {
+                                                        handleCategory(item)
+                                                    }}
                                                 >
-                                                    {item?.name}
+                                                    <Image
+                                                        src={
+                                                            item.icon
+                                                                ?.link as string
+                                                        }
+                                                        alt=""
+                                                        width={20}
+                                                        height={20}
+                                                    />
+                                                    <p>{name}</p>
                                                     {item?.children?.length ? (
                                                         <ArrowIcon />
                                                     ) : (
@@ -216,7 +180,63 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                     )}
                                                 </Button>
                                             </li>
-                                        ))}
+                                        )
+                                    })}
+                                </ul>
+
+                                {subCategories?.length ? (
+                                    <ul className="h-full w-[315px] overflow-y-auto border-e px-6 pb-6">
+                                        {subCategories?.map((item) => {
+                                            const name =
+                                                new DOMParser().parseFromString(
+                                                    item?.name ?? '',
+                                                    'text/html'
+                                                ).documentElement.textContent
+
+                                            return (
+                                                <li
+                                                    key={item?.id}
+                                                    className="w-full"
+                                                >
+                                                    <Button
+                                                        type="button"
+                                                        variant={'ghost'}
+                                                        className={cn(
+                                                            'relative w-full justify-between rounded-none border-s-2 border-transparent hover:bg-transparent hover:text-primary-600',
+                                                            subSubCategories?.length &&
+                                                                activeCategory
+                                                                    ?.subcategory
+                                                                    ?.id ===
+                                                                    item?.id
+                                                                ? 'border-primary-600 text-primary-600'
+                                                                : ''
+                                                        )}
+                                                        onMouseEnter={() => {
+                                                            handleSubCategory(
+                                                                item
+                                                            )
+                                                        }}
+                                                        onClick={() => {
+                                                            isTouchDevice
+                                                                ? handleSubCategory(
+                                                                      item
+                                                                  )
+                                                                : handleClick(
+                                                                      item?.slug
+                                                                  )
+                                                        }}
+                                                    >
+                                                        {name}
+                                                        {item?.children
+                                                            ?.length ? (
+                                                            <ArrowIcon />
+                                                        ) : (
+                                                            ''
+                                                        )}
+                                                    </Button>
+                                                </li>
+                                            )
+                                        })}
                                     </ul>
                                 ) : (
                                     ''
@@ -228,32 +248,40 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                             {activeCategory?.subcategory?.name}
                                         </p>
                                         <ul className="grid grid-cols-4 items-start gap-4">
-                                            {subSubCategories?.map((item) => (
-                                                <li key={item?.id}>
-                                                    <button
-                                                        className={cn(
-                                                            'flex flex-col items-center gap-2 text-sm'
-                                                        )}
-                                                        onClick={() =>
-                                                            handleClick(
-                                                                item?.slug
-                                                            )
-                                                        }
-                                                    >
-                                                        <Image
-                                                            src={
-                                                                item?.image
-                                                                    ?.link as string
+                                            {subSubCategories?.map((item) => {
+                                                const name =
+                                                    new DOMParser().parseFromString(
+                                                        item?.name ?? '',
+                                                        'text/html'
+                                                    ).documentElement
+                                                        .textContent
+                                                return (
+                                                    <li key={item?.id}>
+                                                        <button
+                                                            className={cn(
+                                                                'flex flex-col items-center gap-2 text-sm'
+                                                            )}
+                                                            onClick={() =>
+                                                                handleClick(
+                                                                    item?.slug
+                                                                )
                                                             }
-                                                            alt=""
-                                                            width={80}
-                                                            height={80}
-                                                            className="rounded-full bg-grayscale-100"
-                                                        />
-                                                        {item?.name}
-                                                    </button>
-                                                </li>
-                                            ))}
+                                                        >
+                                                            <Image
+                                                                src={
+                                                                    item?.image
+                                                                        ?.link as string
+                                                                }
+                                                                alt=""
+                                                                width={80}
+                                                                height={80}
+                                                                className="rounded-full bg-grayscale-100"
+                                                            />
+                                                            {name}
+                                                        </button>
+                                                    </li>
+                                                )
+                                            })}
                                         </ul>
                                     </div>
                                 ) : (
