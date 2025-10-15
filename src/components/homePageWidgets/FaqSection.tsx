@@ -53,36 +53,11 @@ export default function FaqSection({
         },
     }
 
-    console.log({ slides })
-
-    // const urls = [
-    //     {
-    //         link: 'faq?id=how-can-i-place-an-order',
-    //         text: 'چطور سفارش ثبت کنم',
-    //     },
-    //     {
-    //         link: 'landing/seller',
-    //         text: 'چطور دکان را فعال کنم',
-    //     },
-    //     {
-    //         link: 'faq?id=how-much-is-the-shipping-cost',
-    //         text: 'ایا ارسال رایگان است',
-    //     },
-    //     {
-    //         link: 'faq?id=how-can-i-track-my-order-shipment',
-    //         text: 'پیگیری سفارش',
-    //     },
-    //     {
-    //         link: 'faq?id=how-can-i-contact-customer-support',
-    //         text: 'چطور با پشتیبانی تماس بگیرم',
-    //     },
-    // ]
-
     return (
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-                style={{ height: '100px' }}
+              
             >
                 <Swiper
                     {...swiperProps}

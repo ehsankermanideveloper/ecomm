@@ -68,8 +68,8 @@ export default function SpacialDiscounts({
         <ContainerPrimary>
             <Title
                 title={
-                    <div className="flex flex-row items-center justify-start gap-2">
-                        <span className="">پرفروش ترین ها در چهارسوق</span>
+                    <div className="flex flex-row items-center justify-between gap-2 w-full">
+                        <span className="">محبوب ترین ها در چهارسوق</span>
                         <Link
                             href={href ?? '#'}
                             className="text-sm text-primary-600 underline"

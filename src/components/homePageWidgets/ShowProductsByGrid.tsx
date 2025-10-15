@@ -106,17 +106,15 @@ export default function ShowProductsByGrid({
     const slides = data && data?.length > 3 ? changeArray(data, 3) : []
 
     return (
-        <ContainerPrimary>
+        <ContainerPrimary className='my-0'>
             <Title
                 title={title ?? ''}
-                icon={<GiSmallFire className="mb-4 text-red-600" />}
+                icon={<GiSmallFire className=" text-red-600" />}
             />
 
             <div
                 className={`hero-carousel ${className}`}
-                style={{
-                    height: '350px',
-                }}
+                
             >
                 <Swiper
                     {...swiperProps}
