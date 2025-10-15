@@ -17,7 +17,6 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
     const handleClick = (id: string) => (e: React.MouseEvent) => {
-        
         e.preventDefault()
         document
             .getElementById(id)
@@ -42,6 +41,14 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                 </section>
                 <ul className="grid w-full grid-cols-2 text-wrap rounded-lg border border-grayscale-300 p-4">
                     {fieldsValue
+                        ?.filter(
+                            (item) =>
+                                item?.options?.filter(
+                                    (option) =>
+                                        option.name == 'ندارد' ||
+                                        option.value == 'ندارد'
+                                ).length == 0
+                        )
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }, index) => (
                             <li
