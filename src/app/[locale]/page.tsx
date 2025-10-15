@@ -42,17 +42,14 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <div className='flex flex-col justify-start gap-10'>
+        <div className="my-8 flex flex-col justify-start gap-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
                     className=""
                     slides={carouselHeroSection?.data ?? []}
                 />
             )}
-            <FaqSection
-                className=""
-                slides={carouselFaqSection?.data ?? []}
-            />
+            <FaqSection className="" slides={carouselFaqSection?.data ?? []} />
             {productCategoryWidget && (
                 <CarouselCategories
                     title=" خرید بر اساس دسته بندی اجناس"
@@ -64,7 +61,7 @@ export default async function IndexPage({
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
                     <SpacialDiscounts
-                    title={latestInChaharSough?.title}
+                        title={latestInChaharSough?.title}
                         href={latestInChaharSough?.viewAll?.url}
                         className=""
                         data={latestInChaharSough?.data ?? []}
@@ -92,10 +89,7 @@ export default async function IndexPage({
                 />
             )}
             {hotProductsOfTheWeek && (
-                <ShowProductsByGrid
-                    className=""
-                    {...hotProductsOfTheWeek}
-                />
+                <ShowProductsByGrid className="" {...hotProductsOfTheWeek} />
             )}
             {shopByBrand && (
                 <ShopByBrand
@@ -136,14 +130,12 @@ export default async function IndexPage({
                 href="/landing/seller"
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
-                className=" lg:px-4"
+                className="lg:px-4"
             />
             {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}
-
-            <div className="py-5 lg:py-10" />
         </div>
     )
 }
