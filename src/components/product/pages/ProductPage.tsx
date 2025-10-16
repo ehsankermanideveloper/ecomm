@@ -7,7 +7,7 @@ import { useParams } from 'next/navigation'
 import { useEffect } from 'react'
 import ProductPageDesktop from './desktop'
 import ProductPageMobile from './mobile'
-u
+
 
 export default function ProductPage({
     product,
