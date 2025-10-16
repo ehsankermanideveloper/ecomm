@@ -1,6 +1,5 @@
 'use client'
 import { CheckBox, Input, InputPoints, TextArea } from '@/components/form'
-import { FileType } from '@/components/form/uploadImage/type'
 import Image from '@/components/image'
 import Rating from '@/components/rating'
 import { useRouter } from '@/navigation'

@@ -1,5 +1,6 @@
 'use client'
 
+import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
 import ContainerPrimary from '@/components/containers/primary'
 import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
@@ -143,8 +144,9 @@ export default function Page() {
                                             width={100}
                                             height={100}
                                             src={
-                                                item?.product?.galleries?.[0]
-                                                    ?.file?.link ?? ''
+                                                item?.productInstance
+                                                    ?.gallery?.[0]?.file
+                                                    ?.link ?? ''
                                             }
                                             alt=""
                                             className="aspect-square w-20 rounded-lg bg-grayscale-300"
@@ -153,6 +155,12 @@ export default function Page() {
                                             <p className="max-w-64 truncate text-sm font-semibold text-grayscale-950 print:max-w-none">
                                                 {item?.productInstance?.title}
                                             </p>
+                                            <ShowItemProperties
+                                                fieldsValue={
+                                                    item?.productInstance
+                                                        ?.fieldsValue
+                                                }
+                                            />
                                             <p className="text-xs font-medium text-grayscale-950">
                                                 <span className="text-grayscale-700">
                                                     {t('quantity')}:{' '}

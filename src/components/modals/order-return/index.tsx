@@ -88,7 +88,8 @@ export default function ModalOrderReturn({ id }: { id: string }) {
                             alt=""
                             className="h-10 w-10 rounded-lg"
                             src={
-                                item?.product?.galleries?.[0]?.file?.link || ''
+                                item?.productInstance?.gallery?.[0]?.file
+                                    ?.link || ''
                             }
                         />
 

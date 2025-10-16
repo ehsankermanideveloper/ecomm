@@ -47,7 +47,7 @@ export async function generateMetadata({
             { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
             {
                 rel: 'icon',
-                url: '/favicon.png',
+                url: '/favicon.svg',
                 sizes: '32x32',
                 type: 'image/x-icon',
             },
