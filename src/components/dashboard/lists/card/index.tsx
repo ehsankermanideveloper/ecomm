@@ -23,7 +23,7 @@ export default function MyListCard({
 
     const reviews = async () => await getRatingReviews(productInstance?.slug)
 
-    const image = product?.galleries?.[0]?.file?.link
+    const image = productInstance?.gallery?.[0]?.file?.link
     const price = {
         min: productInstance?.price,
         max: productInstance?.price,

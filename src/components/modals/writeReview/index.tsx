@@ -19,7 +19,7 @@ type Props = {
 }
 
 export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
-    const { data, isLoading, isError } = useQuery({
+    const { data } = useQuery({
         queryKey: [slug],
         // refetchOnMount: false,
         queryFn: async () => await getProductBySlug(slug as string),
@@ -91,7 +91,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                                 width={100}
                                 priority={false}
                                 height={100}
-                                src={product?.galleries?.[0]?.file?.link || ''}
+                                src={suggestedInstance?.gallery?.[0]?.file?.link || ''}
                                 className="w-full"
                             />
                         </div>

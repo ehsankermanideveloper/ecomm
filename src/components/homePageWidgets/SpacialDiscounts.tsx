@@ -29,9 +29,10 @@ export default function SpacialDiscounts({
 
     if (isDesktop)
         return (
-            <ContainerPrimary className="relative flex flex-row rounded-2xl bg-primary-200 p-5 ps-[230px]">
-                <div className="absolute start-5 flex h-full w-[200px] flex-col items-start justify-center gap-10 bg-transparent">
-                    {/* <Image
+            <ContainerPrimary>
+                <div className="relative flex flex-row rounded-2xl bg-primary-200 p-5 ps-[230px]">
+                    <div className="absolute start-5 flex h-full w-[200px] flex-col items-start justify-center gap-10 bg-transparent">
+                        {/* <Image
                             alt="Spacial Discounts"
                             className="h-auto w-[270px]"
                             width={300}
@@ -39,31 +40,32 @@ export default function SpacialDiscounts({
                             src={'/widgets-SpacialDiscounts/1.png'}
                         /> */}
 
-                    <span className="text-start text-3xl font-bold leading-10 text-grayscale-950">
-                        {title}
-                    </span>
-                    <Link href={href ?? '#'}>
-                        <Button variant={'default'} className="">
-                            مشاهده همه
-                        </Button>
-                    </Link>
-                </div>
-                <HorizontalScroll className="">
-                    <div
-                        className={cn(
-                            'no-scroll p-s-[200px relative flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl',
-                            className
-                        )}
-                    >
-                        {data?.map((product) => (
-                            <ProductItem
-                                key={product?.slug}
-                                product={product}
-                                className="h-full w-[210px] bg-white"
-                            />
-                        ))}
+                        <span className="text-start text-3xl font-bold leading-10 text-grayscale-950">
+                            {title}
+                        </span>
+                        <Link href={href ?? '#'}>
+                            <Button variant={'default'} className="">
+                                مشاهده همه
+                            </Button>
+                        </Link>
                     </div>
-                </HorizontalScroll>
+                    <HorizontalScroll className="">
+                        <div
+                            className={cn(
+                                'no-scroll p-s-[200px relative flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl',
+                                className
+                            )}
+                        >
+                            {data?.map((product) => (
+                                <ProductItem
+                                    key={product?.slug}
+                                    product={product}
+                                    className="h-full w-[210px] bg-white"
+                                />
+                            ))}
+                        </div>
+                    </HorizontalScroll>
+                </div>
             </ContainerPrimary>
         )
     return (
