@@ -28,81 +28,76 @@ export default function ProductPageDesktop({
         },
     ]
     return (
-        <div className="max-w-[90rem] mx-auto px-4 pb-32">
-            <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-12 space-y-10 lg:col-span-9">
-                    <ContainerPrimary className="mt-10 flex flex-col gap-5 p-0">
-                        <Breadcrumb data={breadcrumbData} />
-
-                        <div className="grid grid-cols-12 gap-6">
-                            <SliderProduct
-                                className="col-span-12 md:col-span-5"
-                                galleries={productSSR?.product?.galleries}
-                            />
-                            <InformationProduct
-                                className="col-span-12 md:col-span-7 lg:col-span-7"
-                                productSSR={productSSR}
-                            />
-                        </div>
-                    </ContainerPrimary>
-
-                    <ContainerPrimary className="w-[130%] p-0">
-                        <Divider
-                            className="my-8 bg-grayscale-300"
-                            size="1px"
-                            direction="horizontal"
-                        />
-                        <MarketingOptions className="" />
-                        <Divider
-                            className="my-12 bg-grayscale-300"
-                            size="1px"
-                            direction="horizontal"
-                        />
-                    </ContainerPrimary>
-                    <div className="grid grid-cols-12 gap-6">
-                        <AboutProduct
-                            className="col-span-12"
-                            productSSR={productSSR}
-                        />
-                    </div>
-
-                    <Divider
-                        className="my-12 bg-grayscale-300"
-                        size="1px"
-                        direction="horizontal"
+        <div className="">
+            <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
+                <Breadcrumb data={breadcrumbData} />
+                <div className="grid grid-cols-12 gap-2">
+                    <SliderProduct
+                        className="col-span-4"
+                        galleries={productSSR?.product?.galleries}
                     />
-                    <Sellers />
+                    <InformationProduct
+                        className="col-span-4 xl:col-span-5 w-full"
+                        productSSR={productSSR}
+                    />
 
-                    <ContainerPrimary className="w-[135%] p-0">
-                        <RelatedProduct
-                            categorySlug={product?.category?.slug}
-                            productId={product?.id}
-                        />
-                    </ContainerPrimary>
+                    <AddToBasketCard
+                        className="sticky top-10 col-span-4 xl:col-span-3  h-fit"
+                        productSSR={productSSR}
+                    />
+                </div>
+            </ContainerPrimary>
 
-                    <Suspense>
-                        <ContainerPrimary className='p-0'>
-                            <ProductReviews
-                                className=""
-                                productInstanceSlug={
-                                    suggestedInstance?.slug ?? ''
-                                }
-                            />
-                        </ContainerPrimary>
-                    </Suspense>
-
-                    
+            <ContainerPrimary>
+                <Divider
+                    className="my-8 bg-grayscale-300"
+                    size="1px"
+                    direction="horizontal"
+                />
+                <MarketingOptions />
+                <Divider
+                    className="my-12 bg-grayscale-300"
+                    size="1px"
+                    direction="horizontal"
+                />
+                <div className="grid w-full grid-cols-12 gap-2">
+                    <AboutProduct
+                        className="col-span-8 xl:col-span-9 "
+                        productSSR={productSSR}
+                    />
+                    <AddToBasketCard
+                        productSSR={productSSR}
+                        className="sticky top-24 col-span-4 xl:col-span-3  h-fit"
+                    />
                 </div>
 
-                <aside className="hidden lg:col-span-3 lg:block">
-                    <div className="sticky top-28 mt-10 z-10">
-                        <AddToBasketCard
-                            productSSR={productSSR}
-                            className="h-fit bg-white"
-                        />
-                    </div>
-                </aside>
-            </div>
+                <Divider
+                    className="my-12 bg-grayscale-300"
+                    size="1px"
+                    direction="horizontal"
+                />
+                <Sellers />
+            </ContainerPrimary>
+
+            <RelatedProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
+            />
+
+            <Suspense>
+                <ContainerPrimary className="grid w-full grid-cols-12 gap-6">
+                    <ProductReviews
+                        className="col-span-8 xl:col-span-9"
+                        productInstanceSlug={suggestedInstance?.slug ?? ''}
+                    />
+                    <AddToBasketCard
+                        productSSR={productSSR}
+                        className="sticky top-0 col-span-4 xl:col-span-3  h-fit"
+                    />
+                </ContainerPrimary>
+            </Suspense>
+
+            <div className="py-10" />
         </div>
     )
 }
