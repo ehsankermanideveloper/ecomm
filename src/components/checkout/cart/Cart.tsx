@@ -346,7 +346,7 @@ export default function Cart() {
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !cart?.address?.id) ||
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
-                        (cart?.scheduleDate &&
+                        (currentStep === 'delivery' &&cart?.scheduleDate &&
                             !deliveryDates?.result
                                 ?.map((date) => date.date)
                                 .includes(cart?.scheduleDate)) ||
