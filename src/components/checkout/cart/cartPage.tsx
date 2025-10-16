@@ -12,6 +12,7 @@ import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import CartDelete from './components/CartDelete'
 import ShowItemQuantity from './components/ShowItemQuantity'
+import ShowItemProperties from './components/ShowItemProperties'
 
 interface CartPageProps {
     className?: string
@@ -41,8 +42,8 @@ const CartPage: FC<CartPageProps> = ({
                             priority={false}
                             className="h-28 w-28 rounded-lg bg-gray-400"
                             src={
-                                product?.productInstance?.product
-                                    ?.galleries?.[0]?.file?.link
+                                product?.productInstance?.gallery?.[0]?.file
+                                    ?.link ?? ''
                             }
                             alt=""
                             width={104}
@@ -55,16 +56,15 @@ const CartPage: FC<CartPageProps> = ({
                                     href={`/product/${product.productInstance.slug}`}
                                 >
                                     {product?.productInstance?.product?.name}
-                                    {/* <span className="text-base font-light text-[#101622]">
-                                            {
-                                                product
-                                                ?.productInstance
-                                                ?.product
-                                                ?.modelName
-                                                }
-                                                </span> */}
                                 </Link>
                             </div>
+                            <section>
+                                <ShowItemProperties
+                                    fieldsValue={
+                                        product?.productInstance?.fieldsValue
+                                    }
+                                />
+                            </section>
                             <div className="flex w-full flex-col justify-between lg:flex-row">
                                 <div className="flex flex-row items-center justify-start gap-1 rounded-lg text-sm text-grayscale-950">
                                     {t('store') + ': '}
@@ -80,104 +80,11 @@ const CartPage: FC<CartPageProps> = ({
                                     }
                                 />
                             </div>
-                            {/* <div>
-                                    {product
-                                    ?.productInstance
-                                    ?.fieldsValue
-                                    ?.length ? (
-                                        <ul className="grid w-full list-disc grid-cols-1 gap-y-2.5 text-wrap ps-5">
-                                        {product?.productInstance?.fieldsValue?.map(
-                                            ({
-                                                id,
-                                                field,
-                                                type,
-                                                options,
-                                                }) => (
-                                                    <li
-                                                    className="flex flex-row items-center justify-start capitalize"
-                                                    key={`specification-item-${id}`}
-                                                    >
-                                                    <span className="font-semibold">
-                                                    {
-                                                        field?.name
-                                                        }
-                                                        
-                                                        :
-                                                        </span>
-                                                        <span className="ms-1 text-wrap">
-                                                        {type ===
-                                                        'select' &&
-                                                        options
-                                                        ?.map(
-                                                            (
-                                                                item
-                                                                ) =>
-                                                                item?.value
-                                                                )
-                                                                .join(
-                                                                    ', '
-                                                                    )}
-                                                                    </span>
-                                                                    
-                                                                    {type ===
-                                                                    'color' &&
-                                                                    options?.map(
-                                                                        (
-                                                                            item
-                                                                            ) => (
-                                                                                <div
-                                                                                className="h-5 w-5 rounded-full"
-                                                                                style={{
-                                                                                    backgroundColor:
-                                                                                    item?.value,
-                                                                                    }}
-                                                                                    />
-                                                                                    )
-                                                                                    )}
-                                                                                    
-                                                                                    <span className="ms-1 text-wrap">
-                                                                                    {type ===
-                                                                                    'multi_select' &&
-                                                                                    options
-                                                                                    ?.map(
-                                                                                        (
-                                                                                            item
-                                                                                            ) =>
-                                                                                            item?.value
-                                                                                            )
-                                                                                            .join(
-                                                                                                ', '
-                                                                                                )}
-                                                                                                </span>
-                                                                                                </li>
-                                                                                                )
-                                                                                                )}
-                                                                                                </ul>
-                                                                                                ) : (
-                                                                                                    <p>
-                                                                                                    {t(
-                                                                                                        'not-specification'
-                                                                                                        )}
-                                                                                                        </p>
-                                                                                                        )}
-                                                                                                        </div> */}
                         </section>
                     </div>
                     <div className="flex w-full flex-row justify-between">
                         <ShowItemQuantity product={product} />
 
-                        {/* <Button
-                            onClick={() =>
-                                handleDeleteItem({
-                                    itemId: product?.id,
-                                })
-                            }
-                            className="h-9 w-9 border-[#b0b0b0]"
-                            variant="outline"
-                            size="icon"
-                        >
-                            <Trash className="h-5 w-5 text-[#df5d54]" />
-                        </Button> */}
                         <CartDelete productId={product?.id} />
                     </div>
                 </div>
@@ -218,7 +125,8 @@ const CartPage: FC<CartPageProps> = ({
                                 deleteItemFromCart
                                     ?.mutateAsync(productId)
                                     .then((res) => {
-                                        if (res?.success) setProductId(undefined)
+                                        if (res?.success)
+                                            setProductId(undefined)
                                     })
                         }}
                     >

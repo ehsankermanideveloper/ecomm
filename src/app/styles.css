@@ -283,3 +283,7 @@ a[href^='tel:*'] {
 #footer-content h3 {
     @apply leading-normal text-grayscale-950;
 }
+*:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

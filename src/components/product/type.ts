@@ -1,5 +1,20 @@
 import { FormattedPrice } from '@/queries/types'
 
+export type FieldsValueProduct = {
+    type: 'select' | 'color' | 'multi_select' | 'text'
+    id: string
+    fieldId: string
+    field: {
+        name: string
+        fieldName: string
+        affectPrice: boolean
+    }
+    options: {
+        name: string
+        value: string
+    }[]
+}
+
 export type InstancesProps = {
     id: string
     title: string
@@ -16,18 +31,7 @@ export type InstancesProps = {
             html: string
         }
     }
-    fieldsValue: {
-        id: string
-        fieldId: string
-        optionId: string
-        value: string
-        type: 'select' | 'color' | 'size'
-        field: {
-            name: string
-            fieldName: string
-            affectPrice: boolean
-        }
-    }[]
+    fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
 }
 export type Galleries = {
@@ -103,24 +107,7 @@ export type SuggestedInstanceProps = {
             html: string
         }
     }
-    fieldsValue: {
-        type: 'select' | 'color' | 'multi_select' | 'text'
-
-        id: string
-        fieldId: string
-
-        field: {
-            name: string
-            fieldName: string
-            affectPrice: boolean
-        }
-        options: [
-            {
-                name: string
-                value: string
-            },
-        ]
-    }[]
+    fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
 }
 

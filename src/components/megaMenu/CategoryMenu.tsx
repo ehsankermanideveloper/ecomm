@@ -120,12 +120,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                     >
                         <ContainerPrimary className="flex">
                             <div
-                                className="flex h-[38rem] max-w-[80rem]  items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
+                                className="flex h-[38rem] max-w-[80rem] items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
                                 ref={containerRef}
                             >
                                 <ul
                                     className={cn(
-                                        'h-full w-[300px] lg:w-[300px] xl:w-[400px] overflow-y-auto',
+                                        'h-full w-[300px] overflow-y-auto lg:w-[300px] xl:w-[400px]',
                                         subCategories?.length ? 'border-e' : ''
                                     )}
                                 >
@@ -185,7 +185,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                 </ul>
 
                                 {subCategories?.length ? (
-                                    <ul className="h-full w-[300px] lg:w-[300px] xl:w-[380px] overflow-y-auto border-e px-6 pb-6">
+                                    <ul className="h-full w-[300px] overflow-y-auto border-e px-6 pb-6 lg:w-[300px] xl:w-[380px]">
                                         {subCategories?.map((item) => {
                                             const name =
                                                 new DOMParser().parseFromString(
@@ -243,9 +243,15 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                 )}
 
                                 {subSubCategories?.length ? (
-                                    <div className="h-full w-[300px] lg:w-[350px] xl:w-[500px] overflow-y-auto px-6">
+                                    <div className="h-full w-[300px] overflow-y-auto px-6 lg:w-[350px] xl:w-[500px]">
                                         <p className="mb-6 text-sm font-semibold">
-                                            {activeCategory?.subcategory?.name}
+                                            {
+                                                new DOMParser().parseFromString(
+                                                    activeCategory?.subcategory
+                                                        ?.name ?? '',
+                                                    'text/html'
+                                                ).documentElement.textContent
+                                            }
                                         </p>
                                         <ul className="grid grid-cols-4 items-start gap-4">
                                             {subSubCategories?.map((item) => {
@@ -289,9 +295,11 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                 )}
                             </div>
                             <style>{`
-                                #dialog-bg {
+                                #dialog-bg {                                
+                                overflow:scroll;
                                     top: 8rem !important;
                                     background-color: rgb(47 50 55 / 0.74);
+
                                 }
                             `}</style>
                         </ContainerPrimary>

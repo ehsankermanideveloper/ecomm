@@ -6,6 +6,8 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 import { FormattedPrice } from '@/queries/types'
 import { AddressType } from '@/queries/addresses/addresses'
+import { Galleries } from '@/components/modals/product-gallery/type'
+import { FieldsValueProduct } from '@/components/product/type'
 
 export interface CartItem {
     id: string
@@ -17,6 +19,7 @@ export interface CartItem {
         uniqueSlug: string
         amount: number
         formattedPrice: FormattedPrice
+        gallery?:Galleries[]
         price: number
         currency?: {
             name: string
@@ -28,24 +31,7 @@ export interface CartItem {
             slug: string
             code: string
         }
-        fieldsValue: {
-            type: 'select' | 'color' | 'multi_select'
-
-            id: string
-            fieldId: string
-
-            field: {
-                name: string
-                fieldName: string
-                affectPrice: boolean
-            }
-            options: [
-                {
-                    name: string
-                    value: string
-                },
-            ]
-        }[]
+        fieldsValue:FieldsValueProduct[]
         product: {
             id: string
             name: string

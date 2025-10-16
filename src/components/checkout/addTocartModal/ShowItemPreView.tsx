@@ -9,18 +9,18 @@ import ShowItemQuantity from '../cart/components/ShowItemQuantity'
 import { cn } from '@/lib/utils'
 import { CartItem } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
+import ShowItemProperties from '../cart/components/ShowItemProperties'
 
 interface ShowItemPreViewProps {
     className?: string
     useActions?: typeof useCartActions
     item: CartItem
-    
 }
 
 const ShowItemPreView: FC<ShowItemPreViewProps> = ({
     className,
     useActions = useCartActions,
-    item
+    item,
 }) => {
     const t = useTranslations()
     const { deleteItemFromCart } = useActions()
@@ -39,25 +39,25 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         >
             <Image
                 className="col-span-2 my-auto h-auto w-full"
-                src={
-                    product?.productInstance?.product?.galleries?.[0]?.file
-                        ?.link
-                }
+                src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
                 alt={product?.productInstance?.product?.name || ''}
                 priority={false}
                 width={200}
                 height={200}
             />
             <section className="col-span-10 mt-4 flex w-full flex-col gap-2">
-                <div className="flex flex-col justify-between text-base font-bold text-base-black lg:text-lg">
+                <div className="flex flex-col justify-between gap-1 text-base font-bold text-base-black lg:text-lg">
                     <span className="flex flex-col">
                         <span className="max-w-[200px] truncate lg:max-w-[300px]">
                             {product?.productInstance?.title}
                         </span>
-                        <span className="text-base font-light text-[#101622]">
+                        {/* <span className="text-base font-light text-[#101622]">
                             {product?.productInstance?.product?.modelName}
-                        </span>
+                        </span> */}
                     </span>
+                    <ShowItemProperties
+                        fieldsValue={product?.productInstance?.fieldsValue}
+                    />
                     <ShowPrice
                         price={product?.productInstance?.formattedPrice}
                     />
@@ -75,7 +75,6 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
         </div>
     )
 
-    
     if (item) return renderProductItem(item)
     return <div className={className} />
 }

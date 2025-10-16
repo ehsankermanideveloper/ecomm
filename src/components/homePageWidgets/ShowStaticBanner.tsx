@@ -36,7 +36,7 @@ export default function ShowStaticBanner({
                         src={img}
                         width={1400}
                         height={230}
-                        className="m-auto h-full rounded-2xl"
+                        className="w-full h-auto rounded-2xl"
                     />
                 ) : (
                     <Image

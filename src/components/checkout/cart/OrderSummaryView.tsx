@@ -6,6 +6,7 @@ import useOrderDetails from '@/queries/order/useOrderDetails'
 import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
+import ShowItemProperties from './components/ShowItemProperties'
 
 type Props = {
     orderCode: string
@@ -71,8 +72,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         width={100}
                                         height={100}
                                         src={
-                                            item?.product?.galleries?.[0]?.file
-                                                ?.link ?? ''
+                                            item?.productInstance?.gallery?.[0]
+                                                ?.file?.link ?? ''
                                         }
                                         alt=""
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
@@ -81,6 +82,12 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         <p className="max-w-64 truncate text-sm font-semibold text-grayscale-950 print:max-w-none">
                                             {item?.productInstance?.title}
                                         </p>
+                                        <ShowItemProperties
+                                            fieldsValue={
+                                                item?.productInstance
+                                                    ?.fieldsValue
+                                            }
+                                        />
                                         <p className="text-xs font-medium text-grayscale-950">
                                             <span className="text-grayscale-700">
                                                 {t('quantity')}:{' '}
