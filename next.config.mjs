@@ -66,6 +66,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'api.4sough.xyz',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'ecomm-api.liara.run',
                 port: '',
                 pathname: '/**',
