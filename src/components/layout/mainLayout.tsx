@@ -15,7 +15,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
-            process?.env?.NEXT_PUBLIC_ENV !== 'production' &&
+            process?.env?.NEXT_PUBLIC_ENV === 'production' &&
             process.env.NODE_ENV === 'production'
         ) {
             ;(function (
