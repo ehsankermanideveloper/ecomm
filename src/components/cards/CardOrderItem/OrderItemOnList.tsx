@@ -1,5 +1,6 @@
 'use client'
 import ButtonModal from '@/components/buttons/modal'
+import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
 import { cardOrderContext } from '@/components/dashboard/order/details'
 import FieldsList, { FieldsType } from '@/components/FieldsList'
 import ShowKeyValue from '@/components/FieldsList/ShowKeyValue'
@@ -59,7 +60,7 @@ export default function OrderItemOnList({
                 )}
                 <div className="flex w-full flex-col items-start justify-start gap-2 lg:flex-row lg:gap-4">
                     <Image
-                        src={product?.galleries?.[0]?.file?.link ?? ''}
+                        src={productInstance?.gallery?.[0]?.file?.link ?? ''}
                         alt=""
                         width={200}
                         height={200}
@@ -79,10 +80,8 @@ export default function OrderItemOnList({
                             }
                         />
 
-                        <FieldsList
-                            fields={
-                                productInstance?.fieldsValue as FieldsType[]
-                            }
+                        <ShowItemProperties
+                            fieldsValue={productInstance?.fieldsValue}
                         />
 
                         <div className="flex text-lg font-bold text-black">

@@ -15,6 +15,7 @@ import {
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import Script from 'next/script'
 
 type Props = {
     params: { locale: Locale }
@@ -47,7 +48,7 @@ export async function generateMetadata({
             { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
             {
                 rel: 'icon',
-                url: '/favicon.png',
+                url: '/favicon.svg',
                 sizes: '32x32',
                 type: 'image/x-icon',
             },
@@ -79,6 +80,25 @@ export default async function LocaleLayout({
             dir={isRTL ? 'rtl' : 'ltr'}
             className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
         >
+            {  process?.env?.NEXT_PUBLIC_ENV == 'production' &&
+            process.env.NODE_ENV === 'production'&&
+                <>
+                    <Script
+                        src="https://www.googletagmanager.com/gtag/js?id=G-FCPXCYCM1Z"
+                        strategy="afterInteractive"
+                    />
+
+                    <Script id="google-analytics" strategy="afterInteractive">
+                        {`
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag(){dataLayer.push(arguments);}
+                    gtag('js', new Date());
+                    gtag('config', 'G-FCPXCYCM1Z');
+                    `}
+                    </Script>
+                </>
+            }
+
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
                     <AppProviders>

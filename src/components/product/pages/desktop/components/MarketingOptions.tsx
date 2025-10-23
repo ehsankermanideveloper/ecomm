@@ -31,8 +31,8 @@ export default function MarketingOptions({ className }: MarketingOptionsProps) {
             text: t('cash_on_delivery'),
         },
         {
-            icon: <Moneys size={36} />,
-            text: t('24h_warranty'),
+            icon: <PiHourglassSimpleHighDuotone size={36} />,
+            text: t('seller-onboarding-24-7-selling'),
         },
     ]
 

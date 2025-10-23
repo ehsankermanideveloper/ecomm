@@ -80,7 +80,7 @@ export default function HeroCarousel({
         .hero-carousel .swiper { height: 100%; border-radius: 16px; overflow: hidden; }
         .hero-carousel .swiper-slide { position: relative; }
         .hero-carousel .slide-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .hero-carousel .overlay-gradient { position:absolute; inset:0; background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.05) 70%, rgba(0,0,0,0) 100%); pointer-events:none; }
+        .hero-carousel .overlay-gradient { position:absolute; inset:0;  pointer-events:none; }
         .hero-carousel .caption { position: absolute; left: 4%; bottom: 10%; color: #fff; max-width: 680px; }
         .hero-carousel .caption h2 { font-size: clamp(22px, 3.4vw, 42px); margin: 0 0 8px; font-weight: 800; }
         .hero-carousel .caption p { font-size: clamp(14px, 1.6vw, 18px); opacity: .9; margin: 0 0 16px; }

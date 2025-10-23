@@ -21,13 +21,13 @@ export default function ShowStaticBanner({
     title,
     href,
 }: ShowStaticBannerProps) {
-    const { isDesktop, isMobile, isTablet } = useResponsive()
+    const { isDesktop } = useResponsive()
 
     return (
         <ContainerPrimary className={cn('', className)}>
             <Link
                 //@ts-ignore
-                href={href??'#'}
+                href={href ?? '#'}
             >
                 {title && <Title title={title} />}
                 {isDesktop ? (
@@ -36,14 +36,15 @@ export default function ShowStaticBanner({
                         src={img}
                         width={1400}
                         height={230}
-                        className=" h-full rounded-2xl m-auto"
+                        className="w-full h-auto rounded-2xl"
                     />
                 ) : (
                     <Image
                         alt=""
                         src={imgMobile}
-                        width={400}
-                        height={270}
+                        width={1200}
+                        height={900}
+                        loading="lazy"
                         className="w-full rounded-xl"
                     />
                 )}

@@ -66,23 +66,30 @@ export function MegaMenu() {
                             <CategoryMenu />
                         </NavigationMenuItem>
                         {categories?.length > 0 &&
-                            categories?.map((item) => (
-                                <NavigationMenuItem
-                                    key={item.slug}
-                                    className={cn(
-                                        // navigationMenuTriggerStyle(),
-                                        '  py-0 text-center text-grayscale-900 rounded-none'
-                                    )}
-                                >
-                                    <Link
-                                        className={cn('bg-transparent')}
-                                        // @ts-expect-error
-                                        href={`/search/${item.slug}`}
+                            categories?.map((item) => {
+                                const name = new DOMParser().parseFromString(
+                                    item?.name ?? '',
+                                    'text/html'
+                                ).documentElement.textContent
+                                return (
+                                    <NavigationMenuItem
+                                        key={item.slug}
+                                        className={cn(
+                                            // navigationMenuTriggerStyle(),
+                                            'rounded-none py-0 text-center text-grayscale-900'
+                                        )}
                                     >
-                                        {item.name}
-                                    </Link>
-                                </NavigationMenuItem>
-                            ))}
+                                        <Link
+                                            className={cn('bg-transparent')}
+                                            // @ts-expect-error
+                                            href={`/search/${item.slug}`}
+                                        >
+                                            {name}
+                                            
+                                        </Link>
+                                    </NavigationMenuItem>
+                                )
+                            })}
                     </NavigationMenuList>
                 </NavigationMenu>
 

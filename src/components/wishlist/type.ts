@@ -1,4 +1,5 @@
 import { FormattedPrice } from '@/queries/types'
+import { FieldsValueProduct } from '../product/type'
 
 export type WishlistHeaderProps = {
     success: boolean
@@ -17,18 +18,7 @@ export type WishlistHeaderProps = {
                 name: string
                 code: string
             }
-            fieldsValue: {
-                id: string
-                fieldId: string
-                optionId: string
-                value: string
-                type: 'select' | 'color'
-                field: {
-                    name: string
-                    fieldName: string
-                    affectPrice: boolean
-                }
-            }[]
+            fieldsValue: FieldsValueProduct[]
         }
 
         product: {

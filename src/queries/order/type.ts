@@ -1,3 +1,4 @@
+import { FieldsValueProduct, Galleries } from '@/components/product/type'
 import { FormattedPrice } from '../types'
 
 export type Pagination = {
@@ -15,22 +16,9 @@ export type OrderItems = {
         slug?: string
         uniqueSlug?: string
         price?: number
+        gallery?: Galleries[]
         formattedPrice: FormattedPrice
-        fieldsValue?: {
-            id?: string
-            fieldId?: string
-            optionId?: string
-            value?: string
-            type?: 'select' | 'color'
-            option?: {
-                name: string
-            }
-            field?: {
-                name?: string
-                fieldName?: string
-                affectPrice?: true
-            }
-        }[]
+        fieldsValue?: FieldsValueProduct[]
         reviews: {
             id: string
             createdAt: string

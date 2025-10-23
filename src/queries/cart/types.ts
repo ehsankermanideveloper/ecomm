@@ -1,3 +1,4 @@
+import { FieldsValueProduct } from '@/components/product/type'
 import { FormattedPrice } from '../types'
 
 export type CartProductProps = {
@@ -12,18 +13,7 @@ export type CartProductProps = {
             amount: number
             price: number
             formattedPrice: FormattedPrice
-            fieldsValue: {
-                id: string
-                fieldId: string
-                optionId: string
-                value: string
-                type: 'select' | 'color'
-                field: {
-                    name: string
-                    fieldName: string
-                    affectPrice: boolean
-                }
-            }[]
+            fieldsValue: FieldsValueProduct[]
             store: {
                 id: string
                 name: string

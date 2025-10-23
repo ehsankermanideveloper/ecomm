@@ -31,13 +31,13 @@ export default function ProductPageDesktop({
         <div className="">
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
                 <Breadcrumb data={breadcrumbData} />
-                <div className="grid grid-cols-12">
+                <div className="grid grid-cols-12 gap-2">
                     <SliderProduct
                         className="col-span-4"
                         galleries={productSSR?.product?.galleries}
                     />
                     <InformationProduct
-                        className="col-span-4 xl:col-span-5"
+                        className="col-span-4 xl:col-span-5 w-full"
                         productSSR={productSSR}
                     />
 
@@ -60,7 +60,7 @@ export default function ProductPageDesktop({
                     size="1px"
                     direction="horizontal"
                 />
-                <div className="grid w-full grid-cols-12 gap-6">
+                <div className="grid w-full grid-cols-12 gap-2">
                     <AboutProduct
                         className="col-span-8 xl:col-span-9 "
                         productSSR={productSSR}
