@@ -15,8 +15,8 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
-            process?.env?.NEXT_PUBLIC_ENV === 'production' &&
-            process.env.NODE_ENV === 'production'
+            process.env.NEXT_PUBLIC_CLARITY_CODE 
+           
         ) {
             ;(function (
                 c: any,
@@ -42,7 +42,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 document,
                 'clarity',
                 'script',
-                'qkhubs47no',
+                process.env.NEXT_PUBLIC_CLARITY_CODE,
                 undefined,
                 undefined
             )
