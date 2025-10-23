@@ -80,11 +80,10 @@ export default async function LocaleLayout({
             dir={isRTL ? 'rtl' : 'ltr'}
             className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
         >
-            {  process?.env?.NEXT_PUBLIC_ENV == 'production' &&
-            process.env.NODE_ENV === 'production'&&
+            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
                 <>
                     <Script
-                        src="https://www.googletagmanager.com/gtag/js?id=G-FCPXCYCM1Z"
+                        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_ANALYTICS_ID}`}
                         strategy="afterInteractive"
                     />
 
@@ -93,11 +92,11 @@ export default async function LocaleLayout({
                     window.dataLayer = window.dataLayer || [];
                     function gtag(){dataLayer.push(arguments);}
                     gtag('js', new Date());
-                    gtag('config', 'G-FCPXCYCM1Z');
+                    gtag('config', ${process.env.NEXT_PUBLIC_ANALYTICS_ID});
                     `}
                     </Script>
                 </>
-            }
+            )}
 
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
