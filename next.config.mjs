@@ -31,35 +31,6 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
-                hostname: 'api-dev.bsla.shop',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
-                hostname: 'stage-4sough-core.liara.run',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                hostname: 'stage-4sough-core.liara.run',
-                protocol: 'https',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
-                hostname: 'api-prod.liara.run',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
-                hostname: 'api.bsla.shop',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
                 hostname: 'www.pngmart.com',
                 port: '',
                 pathname: '/**',
@@ -72,10 +43,11 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
-                hostname: 'ecomm-api.liara.run',
+                hostname: 'api.4sough.info',
                 port: '',
                 pathname: '/**',
             },
+
             {
                 protocol: 'https',
                 hostname: 'maps.googleapis.com',
@@ -97,12 +69,6 @@ const nextConfig = {
                 protocol: 'http',
                 hostname: 'yssokogkk0c8oswo44k8080c.65.108.240.159.sslip.io',
                 port: '',
-                pathname: '/**',
-            },
-            {
-                hostname: '192.168.2.47',
-                port: '8080',
-                protocol: 'http',
                 pathname: '/**',
             },
         ],
