@@ -31,6 +31,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'stage-4sough-core.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'www.pngmart.com',
                 port: '',
                 pathname: '/**',
