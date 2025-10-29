@@ -22,7 +22,11 @@ export const routing = defineRouting({
             'fa-AF': '/product',
             ps: '/product',
         },
-        '/product/[slug]': '/product/[slug]',
+        '/product/[slug]': {
+            en: '/product/[slug]',
+            'fa-AF': '/product/[slug]',
+            ps: '/product/[slug]',
+        },
         '/category': {
             en: '/category',
             'fa-AF': '/category',
