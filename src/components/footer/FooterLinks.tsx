@@ -188,8 +188,8 @@ export default FooterLinks
 
 function TitleList({ title }: { title: string }) {
     return (
-        <h4 className="relative flex items-center font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]">
+        <span className="relative flex items-center font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]">
             {title}
-        </h4>
+        </span>
     )
 }
