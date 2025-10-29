@@ -9,15 +9,6 @@ import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import { Metadata } from 'next'
-
-export const generateMetadata = async (): Promise<Metadata> => {
-    return {
-        title: 'خرید آنلاین در افغانستان | فروشگاه چهار سوق با پرداخت درب منزل',
-        description:
-            'فروشگاه اینترنتی چهار سوق، مرجع خرید آنلاین در افغانستان. انواع لوازم خانگی، پوشاک، مواد غذایی و الکترونیک با تحویل سریع و پرداخت در محل. ✅برای خرید کلیک کنید.',
-    }
-}
 
 export default async function IndexPage({
     params: { locale },
