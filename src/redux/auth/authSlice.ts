@@ -34,30 +34,16 @@ const initialState: AuthState = {
 
 export const login = createAsyncThunk(
     'auth/login',
-    async (
-        {
-            accessToken,
-            refreshToken,
-            userInit,
-        }: {
-            accessToken: string
-            refreshToken: string
-            userInit: InitUserDataType
-        },
-        { dispatch }
-    ) => {
+    async ({
+        accessToken,
+        refreshToken,
+        userInit,
+    }: {
+        accessToken: string
+        refreshToken: string
+        userInit: InitUserDataType
+    }) => {
         await setSession({ accessToken, refreshToken })
-        if (userInit) {
-            const cart = await mergeCartAPI({ accessToken })
-
-            if (cart?.result?.id) {
-                addCartIdToCookies({ cartId: cart.result.id })
-            } else {
-                await getCartId()
-            }
-
-            await dispatch(getCartData())
-        }
 
         return { accessToken, refreshToken, userInit }
     }
@@ -152,6 +138,7 @@ const authSlice = createSlice({
                     state.accessToken = action?.payload?.accessToken
                     state.refreshToken = action?.payload?.refreshToken
                     state.error = null
+                    
                 }
             )
             .addCase(login.rejected, (state, action) => {

@@ -448,13 +448,17 @@ export const useCartActions = () => {
         setLoading(true)
         await dispatchFunc(getCartData()).finally(() => setLoading(false))
     }
+
+    const setCartData = async (cart: CartData) => {
+        dispatchFunc(setCart(cart))
+    }
+
     const refetch = async () => {
         setLoading(true)
         await getData()
         setLoading(false)
     }
 
-   
     const addToCart = useMutation({
         mutationFn: addToCartAPI,
         onMutate: () => {
@@ -647,5 +651,6 @@ export const useCartActions = () => {
         deleteDiscountCart,
         partialAddInfoPending,
         secretKeyByCartId,
+        setCartData,
     }
 }
