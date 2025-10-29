@@ -17,8 +17,6 @@ import { usePathname, useRouter } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Add } from 'iconsax-react'
-import { useLocale } from 'next-intl'
-import { useRouter as useRouterNext } from 'next/navigation'
 
 type Props = {
     open?: boolean
@@ -46,9 +44,7 @@ export default function CustomModal({
     onCloseUrl,
 }: Props) {
     const pathname = usePathname()
-    const locale = useLocale()
     const router = useRouter()
-    const { push } = useRouterNext()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
     const authData = useAppSelector(selectAuth)
@@ -72,9 +68,10 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        if (!!open && onCloseUrl)
-            push(`/${locale}/${onCloseUrl}`, { scroll: false })
-        if (!!open && !onCloseUrl) router.push(pathname, { scroll: false })
+        // if (!!open && onCloseUrl)
+        //     push(`/${locale}/${onCloseUrl}`, { scroll: false })
+        if (!!open && !onCloseUrl)
+            router.push(pathname as any, { scroll: false })
     }
 
     if (isDesktop) {
