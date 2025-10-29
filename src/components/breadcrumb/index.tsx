@@ -21,7 +21,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
             </Link>
 
             {data?.map((item, index) => (
-                <Fragment key={item?.url}>
+                <div className="flex items-center gap-2" key={item?.url}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="16"
@@ -58,7 +58,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                     >
                         {item?.title}
                     </Link>
-                </Fragment>
+                </div>
             ))}
         </div>
     )

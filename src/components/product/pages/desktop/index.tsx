@@ -30,19 +30,28 @@ export default function ProductPageDesktop({
     return (
         <div className="">
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
-                <Breadcrumb data={breadcrumbData} />
+                <Breadcrumb
+                    data={
+                        product?.category?.hiararchyCategories?.map(
+                            (category) => ({
+                                title: category.name,
+                                url: `/search/${category.slug}`,
+                            })
+                        ) ?? []
+                    }
+                />
                 <div className="grid grid-cols-12 gap-2">
                     <SliderProduct
                         className="col-span-4"
                         galleries={productSSR?.product?.galleries}
                     />
                     <InformationProduct
-                        className="col-span-4 xl:col-span-5 w-full"
+                        className="col-span-4 w-full xl:col-span-5"
                         productSSR={productSSR}
                     />
 
                     <AddToBasketCard
-                        className="sticky top-10 col-span-4 xl:col-span-3  h-fit"
+                        className="sticky top-10 col-span-4 h-fit xl:col-span-3"
                         productSSR={productSSR}
                     />
                 </div>
@@ -62,12 +71,12 @@ export default function ProductPageDesktop({
                 />
                 <div className="grid w-full grid-cols-12 gap-2">
                     <AboutProduct
-                        className="col-span-8 xl:col-span-9 "
+                        className="col-span-8 xl:col-span-9"
                         productSSR={productSSR}
                     />
                     <AddToBasketCard
                         productSSR={productSSR}
-                        className="sticky top-24 col-span-4 xl:col-span-3  h-fit"
+                        className="sticky top-24 col-span-4 h-fit xl:col-span-3"
                     />
                 </div>
 
@@ -92,7 +101,7 @@ export default function ProductPageDesktop({
                     />
                     <AddToBasketCard
                         productSSR={productSSR}
-                        className="sticky top-0 col-span-4 xl:col-span-3  h-fit"
+                        className="sticky top-0 col-span-4 h-fit xl:col-span-3"
                     />
                 </ContainerPrimary>
             </Suspense>
