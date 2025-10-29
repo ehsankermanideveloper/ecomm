@@ -7,8 +7,7 @@ import ProductPage from '@/components/product/pages/ProductPage'
 import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN =
-    process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://www.4sough.com'
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
 
 // ---------- helpers
 function stripHtml(input?: string | { html?: string } | null): string {
@@ -109,7 +108,7 @@ export async function generateMetadata({
             title,
             description,
             alternates: {
-                canonical: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+                canonical: `/product/${slug}`,
             },
         }
     }
@@ -136,7 +135,7 @@ export async function generateMetadata({
         : []
 
     // Canonical
-    const canonical = `${SITE_ORIGIN}/${locale}/product/${slug}`
+    const canonical = `/product/${slug}`
 
     // Hreflang for all known locales
     const languages = Object.fromEntries(
@@ -234,10 +233,9 @@ export default async function ProductPageComponent({
             url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
         },
     }
-    
 
     return (
-        <div className=''>
+        <div className="">
             <ProductPage product={res.result} />
 
             <script

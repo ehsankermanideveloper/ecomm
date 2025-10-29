@@ -37,6 +37,8 @@ export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
     const t = await getTranslations({ locale })
+    const SITE_ORIGIN =
+        process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
 
     return {
         title: t('websiteName'),
@@ -53,6 +55,10 @@ export async function generateMetadata({
                 type: 'image/x-icon',
             },
         ],
+        metadataBase: new URL(SITE_ORIGIN),
+        alternates: {
+            canonical: './',
+        },
     }
 }
 
