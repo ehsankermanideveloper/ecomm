@@ -14,6 +14,7 @@ import AddToBasketCard from './components/AddToBasketCard'
 import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
 import Sellers from '../../sellers'
+import ProductData from './components/ProductData'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -42,8 +43,11 @@ export default function ProductPageDesktop({
                 id="right-container"
                 className="col-span-7 flex flex-col gap-12"
             >
-                <SliderProduct galleries={productSSR?.product?.galleries} />
+                <div className="h-[600px] w-full bg-[#F2F2F2]" />
+
+                <ProductData />
             </div>
+
             <div id="left-container" className="col-span-5"></div>
         </section>
     )
