@@ -7,7 +7,6 @@ import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
 import { startTransition, useEffect, type FC } from 'react'
 
-import useUserData from '@/queries/user/useUserData'
 import Image from 'next/image'
 import {
     Select,
