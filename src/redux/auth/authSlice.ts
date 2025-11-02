@@ -133,13 +133,11 @@ const authSlice = createSlice({
                         userInit: InitUserDataType
                     }>
                 ) => {
-                    setTimeout(() => {
-                        state.status = 'succeeded'
-                        state.user = action?.payload?.userInit
-                        state.accessToken = action?.payload?.accessToken
-                        state.refreshToken = action?.payload?.refreshToken
-                        state.error = null
-                    }, 300)
+                    state.status = 'succeeded'
+                    state.user = action?.payload?.userInit
+                    state.accessToken = action?.payload?.accessToken
+                    state.refreshToken = action?.payload?.refreshToken
+                    state.error = null
                 }
             )
             .addCase(login.rejected, (state, action) => {
