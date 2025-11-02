@@ -15,6 +15,7 @@ import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
 import Sellers from '../../sellers'
 import ProductData from './components/ProductData'
+import { Product } from '@/components/product/type'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -23,6 +24,17 @@ export default function ProductPageDesktop({
 }: ProductPageDesktopProps) {
     console.log(productSSR)
     const { product, suggestedInstance } = useProductData()
+
+    // const highlights: Product['highlights'] =
+    //     product?.highlights || productSSR?.product?.highlights || []
+    const highlights: Product['highlights'] = [
+        'ماژیک وایت‌برد با زنده‌ترین جوهر تا کنون از برند EXPO',
+        'جوهر پررنگ باعث می‌شود اطلاعات از فاصله دور راحت‌تر خوانده شود.',
+        'ساخته شده برای وایت‌برد و فراتر از آن، نوشته‌ها روی بیشتر سطوح غیرمتخلخل مانند شیشه، آکریلیک و غیره به خوبی دیده می‌شوند!',
+        'به‌راحتی و تمیز با پاک‌کن EXPO یا یک پارچه خشک پاک می‌شود.',
+        'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
+        'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
+    ]
 
     return (
         <section className="grid grid-cols-12 px-16">
@@ -45,7 +57,7 @@ export default function ProductPageDesktop({
             >
                 <div className="h-[600px] w-full bg-[#F2F2F2]" />
 
-                <ProductData />
+                <ProductData highlights={highlights} />
             </div>
 
             <div id="left-container" className="col-span-5"></div>
