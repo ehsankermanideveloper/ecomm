@@ -37,8 +37,6 @@ export const login = createAsyncThunk(
         refreshToken: string
         userInit: InitUserDataType
     }) => {
-        setSession({ accessToken, refreshToken })
-
         return { accessToken, refreshToken, userInit }
     }
 )
@@ -132,6 +130,10 @@ const authSlice = createSlice({
                     state.accessToken = action?.payload?.accessToken
                     state.refreshToken = action?.payload?.refreshToken
                     state.error = null
+                    setSession({
+                        accessToken: action?.payload?.accessToken,
+                        refreshToken: action?.payload?.refreshToken,
+                    })
                 }
             )
             .addCase(login.rejected, (state, action) => {
