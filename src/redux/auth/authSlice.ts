@@ -34,7 +34,7 @@ const initialState: AuthState = {
 
 export const login = createAsyncThunk(
     'auth/login',
-    async ({
+    ({
         accessToken,
         refreshToken,
         userInit,
@@ -43,7 +43,7 @@ export const login = createAsyncThunk(
         refreshToken: string
         userInit: InitUserDataType
     }) => {
-        await setSession({ accessToken, refreshToken })
+        setSession({ accessToken, refreshToken })
 
         return { accessToken, refreshToken, userInit }
     }
@@ -133,12 +133,13 @@ const authSlice = createSlice({
                         userInit: InitUserDataType
                     }>
                 ) => {
-                    state.status = 'succeeded'
-                    state.user = action?.payload?.userInit
-                    state.accessToken = action?.payload?.accessToken
-                    state.refreshToken = action?.payload?.refreshToken
-                    state.error = null
-                    
+                    setTimeout(() => {
+                        state.status = 'succeeded'
+                        state.user = action?.payload?.userInit
+                        state.accessToken = action?.payload?.accessToken
+                        state.refreshToken = action?.payload?.refreshToken
+                        state.error = null
+                    }, 300)
                 }
             )
             .addCase(login.rejected, (state, action) => {
