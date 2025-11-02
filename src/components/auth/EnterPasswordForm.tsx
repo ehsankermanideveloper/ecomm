@@ -45,7 +45,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 codeTime: data?.result?.ts,
                 ttl: data.result?.ttl,
                 formType: FormType.getVerificationCode,
-                message:data?.result?.message
+                message: data?.result?.message,
             })
         }
         if (!data?.success && data?.error?.code === 9014)
@@ -88,11 +88,15 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                dispatch(login({...result?.token,userInit:result?.userInit})).finally(() => {
-                    clearParams()
-                    setLoading(false)
-                    hideModal()
-                })
+                setTimeout(() => {
+                    dispatch(
+                        login({ ...result?.token, userInit: result?.userInit })
+                    ).finally(() => {
+                        clearParams()
+                        setLoading(false)
+                        hideModal()
+                    })
+                }, 200)
                 hideModal()
             }
         },
