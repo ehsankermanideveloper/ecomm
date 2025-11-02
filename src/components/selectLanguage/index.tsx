@@ -44,13 +44,13 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
         } else return
     }
 
-    useEffect(() => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== locale?.localeCode
-        )
-            handleChangeLocale(user.user.defaultLanguage)
-    }, [user?.user?.defaultLanguage])
+    // useEffect(() => {
+    //     if (
+    //         user?.user?.defaultLanguage &&
+    //         user?.user?.defaultLanguage !== locale?.localeCode
+    //     )
+    //         handleChangeLocale(user.user.defaultLanguage)
+    // }, [user?.user?.defaultLanguage])
 
     useEffect(() => {
         if (locale) {
