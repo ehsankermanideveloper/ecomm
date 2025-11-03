@@ -736,5 +736,10 @@
     "Features": "Features",
     "All_Features": "All Features",
     "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "Your OTP code has been sent. If you didn’t receive it, please click on ‘Resend’ after the timer ends.",
-    "viewMore": "Show More"
+    "view-more": "Show More",
+    "view-more-products": "Show More Products",
+    "return-product-policy": "Return Product Policy",
+    "return-policy-1": "This item can be returned to any 4Sough store or 4Sough.com website.",
+    "return-policy-2": "This item must be returned within 90 days of the date of in-store purchase, shipment, delivery by Shipt courier, or preparation for pickup.",
+    "return-policy-3": "For complete information, please see the <link>return policy</link>."
 }

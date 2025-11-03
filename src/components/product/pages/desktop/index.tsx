@@ -24,16 +24,8 @@ export default function ProductPageDesktop({
 }: ProductPageDesktopProps) {
     const { product, suggestedInstance } = useProductData()
 
-    // const highlights: Product['highlights'] =
-    //     product?.highlights || productSSR?.product?.highlights || []
-    const highlights: Product['highlights'] = [
-        'ماژیک وایت‌برد با زنده‌ترین جوهر تا کنون از برند EXPO',
-        'جوهر پررنگ باعث می‌شود اطلاعات از فاصله دور راحت‌تر خوانده شود.',
-        'ساخته شده برای وایت‌برد و فراتر از آن، نوشته‌ها روی بیشتر سطوح غیرمتخلخل مانند شیشه، آکریلیک و غیره به خوبی دیده می‌شوند!',
-        'به‌راحتی و تمیز با پاک‌کن EXPO یا یک پارچه خشک پاک می‌شود.',
-        'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
-        'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
-    ]
+    const highlights: Product['highlights'] =
+        product?.highlights || productSSR?.product?.highlights || []
     const description: Product['description'] = product?.description ||
         productSSR?.product?.description || { html: '' }
     const fieldsValue: FieldsValueProduct[] =

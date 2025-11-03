@@ -58,7 +58,7 @@ const Highlights: FC<IProps> = ({ highlights }) => {
                             hasIcon={false}
                             className="text-md font-semibold text-primary-600 hover:no-underline"
                         >
-                            {isOpen ? t('close') : t('viewMore')}
+                            {isOpen ? t('close') : t('view-more-products')}
                         </AccordionTrigger>
                     </div>
                 )}

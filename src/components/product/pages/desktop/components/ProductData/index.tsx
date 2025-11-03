@@ -6,6 +6,7 @@ import Services from './Services'
 import Highlights from './Highlights'
 import ProductDescription from './ProductDescription'
 import Specifications from './specifications'
+import ReturnPolicy from './ReturnPolicy'
 
 interface IProps {
     highlights: Product['highlights']
@@ -26,14 +27,19 @@ const ProductData: FC<IProps> = ({ highlights, description, fieldsValue }) => {
             </span>
 
             {highlights && highlights?.length > 0 && (
-                <Highlights highlights={highlights} />
+                <>
+                    <Highlights highlights={highlights} />
+                    <div className="h-[1px] w-full bg-grayscale-200" />
+                </>
             )}
-            <div className="h-[1px] w-full bg-grayscale-200" />
 
             <ProductDescription description={description} />
             <div className="h-[1px] w-full bg-grayscale-200" />
 
             <Specifications fieldsValue={fieldsValue} />
+            <div className="h-[1px] w-full bg-grayscale-200" />
+
+            <ReturnPolicy />
             <div className="h-[1px] w-full bg-grayscale-200" />
         </section>
     )

@@ -112,6 +112,7 @@ export const routing = defineRouting({
             ps: '/contact-us',
         },
         '/landing/seller': '/landing/seller',
+        '/policy': '/policy',
     },
 })
 
