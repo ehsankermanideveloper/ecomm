@@ -35,6 +35,8 @@ export default function ProductPageDesktop({
         'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
         'ماژیک‌های نوک‌ریز مناسب برای خطوط دقیق و جزئیات کامل هستند.',
     ]
+    const description: Product['description'] = product?.description ||
+        productSSR?.product?.description || { html: '' }
 
     return (
         <section className="grid grid-cols-12 px-16">
@@ -57,7 +59,10 @@ export default function ProductPageDesktop({
             >
                 <div className="h-[600px] w-full bg-[#F2F2F2]" />
 
-                <ProductData highlights={highlights} />
+                <ProductData
+                    highlights={highlights}
+                    description={description}
+                />
             </div>
 
             <div id="left-container" className="col-span-5"></div>

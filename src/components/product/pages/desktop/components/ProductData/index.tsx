@@ -4,12 +4,14 @@ import { useTranslations } from 'next-intl'
 import { Product } from '@/components/product/type'
 import Services from './Services'
 import Highlights from './Highlights'
+import ProductDescription from './ProductDescription'
 
 interface IProps {
     highlights: Product['highlights']
+    description: Product['description']
 }
 
-const ProductData: FC<IProps> = ({ highlights }) => {
+const ProductData: FC<IProps> = ({ highlights, description }) => {
     const t = useTranslations()
 
     return (
@@ -26,6 +28,8 @@ const ProductData: FC<IProps> = ({ highlights }) => {
             )}
 
             <div className="h-[1px] w-full bg-grayscale-200" />
+
+            <ProductDescription description={description} />
         </section>
     )
 }
