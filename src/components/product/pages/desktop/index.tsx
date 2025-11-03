@@ -15,7 +15,7 @@ import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
 import Sellers from '../../sellers'
 import ProductData from './components/ProductData'
-import { Product } from '@/components/product/type'
+import { FieldsValueProduct, Product } from '@/components/product/type'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -37,6 +37,9 @@ export default function ProductPageDesktop({
     ]
     const description: Product['description'] = product?.description ||
         productSSR?.product?.description || { html: '' }
+    const fieldsValue: FieldsValueProduct[] =
+        suggestedInstance?.fieldsValue ??
+        productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
     return (
         <section className="grid grid-cols-12 px-16">
@@ -62,6 +65,7 @@ export default function ProductPageDesktop({
                 <ProductData
                     highlights={highlights}
                     description={description}
+                    fieldsValue={fieldsValue}
                 />
             </div>
 

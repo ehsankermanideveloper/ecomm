@@ -1,17 +1,19 @@
 import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 
-import { Product } from '@/components/product/type'
+import { FieldsValueProduct, Product } from '@/components/product/type'
 import Services from './Services'
 import Highlights from './Highlights'
 import ProductDescription from './ProductDescription'
+import Specifications from './specifications'
 
 interface IProps {
     highlights: Product['highlights']
     description: Product['description']
+    fieldsValue: FieldsValueProduct[]
 }
 
-const ProductData: FC<IProps> = ({ highlights, description }) => {
+const ProductData: FC<IProps> = ({ highlights, description, fieldsValue }) => {
     const t = useTranslations()
 
     return (
@@ -26,10 +28,13 @@ const ProductData: FC<IProps> = ({ highlights, description }) => {
             {highlights && highlights?.length > 0 && (
                 <Highlights highlights={highlights} />
             )}
-
             <div className="h-[1px] w-full bg-grayscale-200" />
 
             <ProductDescription description={description} />
+            <div className="h-[1px] w-full bg-grayscale-200" />
+
+            <Specifications fieldsValue={fieldsValue} />
+            <div className="h-[1px] w-full bg-grayscale-200" />
         </section>
     )
 }
