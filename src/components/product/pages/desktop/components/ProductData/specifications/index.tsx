@@ -18,7 +18,7 @@ interface IProps {
 const Specifications: FC<IProps> = ({ fieldsValue }) => {
     const t = useTranslations()
 
-    const [isOpen, setIsOpen] = useState(false)
+    const [isOpen, setIsOpen] = useState<boolean>(false)
 
     return (
         <Accordion

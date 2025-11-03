@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import {
@@ -8,6 +8,7 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion'
 import { Product } from '@/components/product/type'
+import { openHighlightsCount } from '@/const/product'
 
 interface IProps {
     highlights: Product['highlights']
@@ -16,22 +17,51 @@ interface IProps {
 const Highlights: FC<IProps> = ({ highlights }) => {
     const t = useTranslations()
 
+    const [isOpen, setIsOpen] = useState<boolean>(false)
+
     return (
-        <Accordion type="single" collapsible defaultValue="highlights">
+        <Accordion
+            type="single"
+            collapsible
+            onValueChange={(val) => setIsOpen(!!val)}
+        >
             <AccordionItem value="highlights" className="border-0">
                 <AccordionTrigger
-                    className="text-sm font-bold text-grayscale-950 lg:text-lg"
-                    aria-label="highlights"
+                    disabled
+                    hasIcon={highlights?.length > openHighlightsCount}
+                    className="text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
                 >
                     {t('highlights')}
                 </AccordionTrigger>
-                <AccordionContent className="text-grayscale-800">
-                    <ul className="list-disc space-y-3 ps-5">
-                        {highlights.map((item) => (
-                            <li key={item}>{item}</li>
-                        ))}
-                    </ul>
-                </AccordionContent>
+
+                <ul className="list-disc space-y-3 ps-5">
+                    {highlights.slice(0, openHighlightsCount).map((item) => (
+                        <li key={item} className="text-grayscale-800">
+                            {item}
+                        </li>
+                    ))}
+                </ul>
+
+                {highlights.length > openHighlightsCount && (
+                    <div className="flex flex-col gap-3">
+                        <AccordionContent className="text-grayscale-800">
+                            <ul className="list-disc space-y-3 ps-5">
+                                {highlights
+                                    .slice(openHighlightsCount)
+                                    .map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                            </ul>
+                        </AccordionContent>
+
+                        <AccordionTrigger
+                            hasIcon={false}
+                            className="text-md font-semibold text-primary-600 hover:no-underline"
+                        >
+                            {isOpen ? t('close') : t('viewMore')}
+                        </AccordionTrigger>
+                    </div>
+                )}
             </AccordionItem>
         </Accordion>
     )
