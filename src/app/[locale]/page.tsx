@@ -1,4 +1,5 @@
 import CarouselCategories from '@/components/carousels/categories'
+import CarouselProducts from '@/components/carousels/products'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
@@ -18,7 +19,7 @@ export default async function IndexPage({
     const widgets = await getWidgetsData({ locale })
 
     const {
-        // alwaysNeededInHome,
+        alwaysNeededInHome,
         // featuredThisWeek,
         latestInChaharSough,
         productCategoryWidget,
@@ -108,7 +109,7 @@ export default async function IndexPage({
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
             )} */}
 
-            {/* {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />} */}
+            {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />}
 
             {/* <BannersBottom /> */}
             {serviceBanners?.data && (

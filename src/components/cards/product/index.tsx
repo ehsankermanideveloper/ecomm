@@ -2,6 +2,14 @@ import ColorBullets from '@/components/color__bullets'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { Picture } from './Picture'
+import { Title } from './Title'
+import { RateReview } from './RateReview'
+import { Price } from './Price'
+import { VariantColor } from './VariantColor'
+import ButtonFavorite from '@/components/buttons/favorite'
+
+type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
 export default function CardProduct({
     gallery,
@@ -9,7 +17,41 @@ export default function CardProduct({
     formattedPrice,
     review,
     title,
-}: ProductPLP) {
+    version,
+    slug,
+    productId,
+}: Props) {
+    if (version === 'v1.1') {
+        return (
+            <div className="space-y-4">
+                <Picture
+                    src={gallery?.[0]?.url || ''}
+                    alt=""
+                    className="bg-[#F2F2F2]"
+                >
+                    <VariantColor colors={colorOptions || []} />
+                    <ButtonFavorite
+                        productInstanceSlug={slug || ''}
+                        productInstanceId={productId || ''}
+                        place="card"
+                        style={1}
+                        className="absolute end-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white p-0 [&_svg]:w-5 [&_svg]:text-grayscale-950"
+                    />
+                </Picture>
+                <div className="space-y-2">
+                    <Title title={title} />
+                    <RateReview
+                        rate={review?.avg}
+                        reviewCount={review?.count}
+                    />
+                    <Price
+                        symble={formattedPrice?.fixed?.currency?.symbol}
+                        price={formattedPrice?.fixed?.value as number}
+                    />
+                </div>
+            </div>
+        )
+    }
     return (
         <div className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl">
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">

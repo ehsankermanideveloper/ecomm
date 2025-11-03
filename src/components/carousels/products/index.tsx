@@ -1,4 +1,5 @@
 'use client'
+import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductItem from '@/components/productList/products/ProductItem'
@@ -65,8 +66,8 @@ export default function CarouselProducts({
             >
                 {data?.map((product) => (
                     <SwiperSlide key={product?.productId}>
-                        <ProductItem product={product} className="h-full" />
-                        {/* <CardProduct {...product} /> */}
+                        {/* <ProductItem product={product} className="h-full" /> */}
+                        <CardProduct {...product} version="v1.1" />
                     </SwiperSlide>
                 ))}
             </Carousel>
