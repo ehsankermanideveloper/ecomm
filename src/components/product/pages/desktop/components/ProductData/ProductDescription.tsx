@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import {
@@ -15,31 +15,40 @@ interface IProps {
 
 const ProductDescription: FC<IProps> = ({ description }) => {
     const t = useTranslations()
+    const [isOpen, setIsOpen] = useState(false)
 
     return (
-        <Accordion type="single" collapsible defaultValue="description">
-            <AccordionItem value="description" className="border-0">
-                <AccordionTrigger
-                    className="text-sm font-bold text-grayscale-950 lg:text-lg"
-                    aria-label="description"
-                >
-                    {t('descriptions')}
-                </AccordionTrigger>
-                <AccordionContent className="text-grayscale-800">
-                    <AccordionContent className="text-grayscale-950">
+        <div>
+            <Accordion
+                type="single"
+                collapsible
+                defaultValue="description"
+                onValueChange={(val) => setIsOpen(Boolean(val))}
+            >
+                <AccordionItem value="description" className="border-0">
+                    <AccordionTrigger
+                        disabled
+                        className="flex w-full items-center justify-between text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                        aria-label="description"
+                    >
+                        {t('descriptions')}
+                    </AccordionTrigger>
+
+                    <AccordionContent>
                         {description?.html ? (
                             <div
+                                className="whitespace-pre-line text-grayscale-800"
                                 dangerouslySetInnerHTML={{
-                                    __html: `${description?.html}`,
+                                    __html: description.html,
                                 }}
                             />
                         ) : (
                             <p>{t('not-descriptions')}</p>
                         )}
                     </AccordionContent>
-                </AccordionContent>
-            </AccordionItem>
-        </Accordion>
+                </AccordionItem>
+            </Accordion>
+        </div>
     )
 }
 

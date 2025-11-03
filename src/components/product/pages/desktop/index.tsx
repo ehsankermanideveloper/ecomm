@@ -22,7 +22,6 @@ interface ProductPageDesktopProps {
 export default function ProductPageDesktop({
     productSSR,
 }: ProductPageDesktopProps) {
-    console.log(productSSR)
     const { product, suggestedInstance } = useProductData()
 
     // const highlights: Product['highlights'] =

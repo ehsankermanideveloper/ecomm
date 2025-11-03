@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import {
@@ -18,8 +18,14 @@ interface IProps {
 const Specifications: FC<IProps> = ({ fieldsValue }) => {
     const t = useTranslations()
 
+    const [isOpen, setIsOpen] = useState(false)
+
     return (
-        <Accordion type="single" collapsible>
+        <Accordion
+            type="single"
+            collapsible
+            onValueChange={(val) => setIsOpen(!!val)}
+        >
             <AccordionItem value="specifications" className="border-0">
                 <AccordionTrigger
                     disabled
@@ -45,7 +51,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                 )}
 
                 {fieldsValue?.length > openSpecificationsCount && (
-                    <div className="mt-3 flex flex-col">
+                    <div className="flex flex-col gap-3">
                         <AccordionContent aria-label="Specification">
                             <ul className="flex w-full flex-col gap-3 text-wrap">
                                 {fieldsValue
@@ -63,7 +69,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                             hasIcon={false}
                             className="text-md font-semibold text-primary-600 hover:no-underline"
                         >
-                            {t('viewMore')}
+                            {isOpen ? t('close') : t('viewMore')}
                         </AccordionTrigger>
                     </div>
                 )}
