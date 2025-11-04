@@ -18,15 +18,19 @@ export default function ButtonAddToCart({
     className,
     productInstanceId,
     showOutOfStuckText = true,
+    minimal = false,
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
     const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
-    const { suggestedInstance, canAddToCart } = useProductData()
-    const amount = suggestedInstance?.amount
+    const { suggestedInstance, canAddToCart, selectedInstances } =
+        useProductData()
     const productId = productInstanceId ?? suggestedInstance?.id
+    const amount = selectedInstances.find(
+        (item) => item.id === productId
+    )?.amount
 
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
@@ -117,12 +121,18 @@ export default function ButtonAddToCart({
                 onClick={handleAddToCart}
                 data-testid="addToCart"
                 className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full',
                     className
                 )}
                 aria-label={t('addToCart')}
             >
-                <ShoppingCart /> {t('addToCart')}
+                {minimal ? (
+                    <>{t('addToCart-minimal')}</>
+                ) : (
+                    <>
+                        <ShoppingCart /> {t('addToCart')}
+                    </>
+                )}
             </ButtonModal>
         )
 
@@ -189,12 +199,18 @@ export default function ButtonAddToCart({
                 onClick={handleAddToCart}
                 data-testid="addToCart"
                 className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white',
                     className
                 )}
                 aria-label={t('addToCart')}
             >
-                <ShoppingCart /> {t('addToCart')}
+                {minimal ? (
+                    <>{t('addToCart-minimal')}</>
+                ) : (
+                    <>
+                        <ShoppingCart /> {t('addToCart')}
+                    </>
+                )}
             </ButtonModal>
         )
     return (
@@ -205,12 +221,18 @@ export default function ButtonAddToCart({
                 onClick={handleAddToCart}
                 data-testid="addToCart"
                 className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl lg:w-full lg:text-lg',
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
                     className
                 )}
                 aria-label={t('addToCart')}
             >
-                <ShoppingCart /> {t('addToCart')}
+                {minimal ? (
+                    <>{t('addToCart-minimal')}</>
+                ) : (
+                    <>
+                        <ShoppingCart /> {t('addToCart')}
+                    </>
+                )}
             </Button>
         </p>
     )

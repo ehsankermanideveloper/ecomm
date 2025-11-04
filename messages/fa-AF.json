@@ -36,6 +36,7 @@
     "review-title": "نظر خود را بیان کنید",
     "details": "جزئیات",
     "addToCart": "افزودن به سبد خرید",
+    "addToCart-minimal": "افزودن به سبد",
     "satisfaction": "رضایت",
     "excellent": "بسیار عالی",
     "performance": "عملکرد",
@@ -746,5 +747,10 @@
     "question": "پرسش",
     "answer": "پاسخ",
     "view-all-question": "مشاهده همه پرسش‌ها",
-    "ask-your-question": "پرسش خود را بپرسید"
+    "ask-your-question": "پرسش خود را بپرسید",
+    "view-more-sellers": "فروشنده‌های بیشتر",
+    "seller-verified": "احرازهویت شده",
+    "seller-new-4sough": "در ۴سوق",
+    "seller-authenticity-guaranteed": "اصالت محصول تضمین‌شده",
+    "seller-fast-delivery": "تحویل توسط «قاصد»"
 }

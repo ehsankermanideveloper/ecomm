@@ -13,17 +13,17 @@ import ProductReviews from '../productReviews'
 import AddToBasketCard from './components/AddToBasketCard'
 import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
-import Sellers from '../../sellers'
 import ProductData from './components/ProductData'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
+import Sellers from './components/sellers'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
 export default function ProductPageDesktop({
     productSSR,
 }: ProductPageDesktopProps) {
-    const { product, suggestedInstance } = useProductData()
+    const { product, suggestedInstance, sellers } = useProductData()
 
     const highlights: Product['highlights'] =
         product?.highlights || productSSR?.product?.highlights || []
@@ -94,6 +94,8 @@ export default function ProductPageDesktop({
                     fieldsValue={fieldsValue}
                     faqList={faqList}
                 />
+
+                {sellers.length > 0 && <Sellers />}
             </div>
 
             <div id="left-container" className="col-span-5"></div>

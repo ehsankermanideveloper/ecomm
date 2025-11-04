@@ -31,6 +31,7 @@
     "upload-title-3": "انځور اضافه کړئ",
     "rate-it": "ارزونه وکړئ",
     "addToCart": "کارت ته اضافه کړئ",
+    "addToCart-minimal": "کارت ته اضافه کړئ",
     "satisfaction": "رضایت",
     "excellent": "عالی",
     "performance": "د فعالیت",
@@ -744,5 +745,10 @@
     "question": "پوښتنه",
     "answer": "ځواب",
     "view-all-question": "ټولې پوښتنې وګورئ",
-    "ask-your-question": "خپل پوښتنه وکړئ"
+    "ask-your-question": "خپل پوښتنه وکړئ",
+    "view-more-sellers": "نور پلورونکي وګورئ",
+    "seller-verified": "پلورونکی تایید شوی",
+    "seller-new-4sough": "په ۴سوق",
+    "seller-authenticity-guaranteed": "د محصول اصالت تضمین شوی",
+    "seller-fast-delivery": "د «قاصد» لخوا چټک تحویل"
 }
