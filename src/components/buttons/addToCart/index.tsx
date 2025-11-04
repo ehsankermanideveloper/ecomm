@@ -155,7 +155,7 @@ export default function ButtonAddToCart({
                 </div>
 
                 <Modal2
-                    className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
+                    className="w-full rounded-t-3xl px-0 max-md:h-[85vh] lg:max-w-[600px]"
                     open={open}
                     onClose={() => setOpen(false)}
                     // closeTime={open ? 4000 : undefined}
