@@ -29,7 +29,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
             startTransition(() => {
-                replace({ pathname: pathname || '/' }, { locale: thisLocale })
+                replace(pathname as any, { locale: thisLocale })
             })
     }
     // const handleChange = (language: LocaleCode) => {
