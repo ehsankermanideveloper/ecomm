@@ -67,9 +67,16 @@ export type Product = {
     galleries: Galleries[]
     highlights: string[]
     category: {
+        id: string
+        name: string
         slug: string
+        productTitlePattern: string
         description: string
-        name?: string
+        hiararchyParents: string[]
+        hiararchyCategories: {
+            name: string
+            slug: string
+        }[]
     }
     brand: {
         name: string
