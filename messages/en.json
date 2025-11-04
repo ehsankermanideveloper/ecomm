@@ -741,5 +741,10 @@
     "return-product-policy": "Return Product Policy",
     "return-policy-1": "This item can be returned to any 4Sough store or 4Sough.com website.",
     "return-policy-2": "This item must be returned within 90 days of the date of in-store purchase, shipment, delivery by Shipt courier, or preparation for pickup.",
-    "return-policy-3": "For complete information, please see the <link>return policy</link>."
+    "return-policy-3": "For complete information, please see the <link>return policy</link>.",
+    "faq-title": "FAQ",
+    "question": "Question",
+    "answer": "Answer",
+    "view-all-question": "All Questions",
+    "ask-your-question": "Ask Your Question"
 }

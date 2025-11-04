@@ -7,14 +7,22 @@ import Highlights from './Highlights'
 import ProductDescription from './ProductDescription'
 import Specifications from './specifications'
 import ReturnPolicy from './ReturnPolicy'
+import { TFaqItem } from '@/types/product'
+import ProductFaq from './productFaq'
 
 interface IProps {
     highlights: Product['highlights']
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
+    faqList: TFaqItem[]
 }
 
-const ProductData: FC<IProps> = ({ highlights, description, fieldsValue }) => {
+const ProductData: FC<IProps> = ({
+    highlights,
+    description,
+    fieldsValue,
+    faqList,
+}) => {
     const t = useTranslations()
 
     return (
@@ -40,6 +48,9 @@ const ProductData: FC<IProps> = ({ highlights, description, fieldsValue }) => {
             <div className="h-[1px] w-full bg-grayscale-200" />
 
             <ReturnPolicy />
+            <div className="h-[1px] w-full bg-grayscale-200" />
+
+            <ProductFaq faqList={faqList} />
             <div className="h-[1px] w-full bg-grayscale-200" />
         </section>
     )
