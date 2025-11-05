@@ -72,9 +72,9 @@ export default function Modal2({
 
         if (!e) {
             handleClose()
-            if (pathname.includes('product')) {
-                router.push((pathname + window.location.search) as any)
-            }
+            // if (pathname.includes('product')) {
+            //     router.push((pathname + window.location.search) as any)
+            // }
         }
     }
 

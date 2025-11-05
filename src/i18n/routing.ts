@@ -42,11 +42,8 @@ export const routing = defineRouting({
             'fa-AF': '/welcome',
             ps: '/welcome',
         },
-        '/search': {
-            en: '/search',
-            'fa-AF': '/search',
-            ps: '/search',
-        },
+        '/search': '/search',
+        '/search/[slug]': '/search/[slug]',
         '/cart': {
             en: '/cart',
             'fa-AF': '/cart',

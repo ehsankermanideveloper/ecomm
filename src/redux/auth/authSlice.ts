@@ -3,18 +3,12 @@
 import { InitUserDataType } from '@/_types/user'
 import { logoutUser } from '@/queries/auth/logout'
 import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import {
-    addCartIdToCookies,
-    clearCartIdFromCookies,
-    getCartId,
-} from '@/queries/cart/cartId'
-import { mergeCartAPI } from '@/queries/cart/useCart'
+import { clearCartIdFromCookies } from '@/queries/cart/cartId'
 import { getUserDataInit } from '@/queries/user/getUserData'
 import { clearSession, getSession, setSession } from '@/utils/session'
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { getCartData } from '../cart/cartSlice'
 import { RootState } from '../store'
-import { toast } from 'react-toastify'
 
 interface AuthState {
     user: InitUserDataType | null
@@ -34,7 +28,7 @@ const initialState: AuthState = {
 
 export const login = createAsyncThunk(
     'auth/login',
-    async ({
+    ({
         accessToken,
         refreshToken,
         userInit,
@@ -43,8 +37,6 @@ export const login = createAsyncThunk(
         refreshToken: string
         userInit: InitUserDataType
     }) => {
-        await setSession({ accessToken, refreshToken })
-
         return { accessToken, refreshToken, userInit }
     }
 )
@@ -133,12 +125,18 @@ const authSlice = createSlice({
                         userInit: InitUserDataType
                     }>
                 ) => {
+                    console.log({action})
                     state.status = 'succeeded'
                     state.user = action?.payload?.userInit
                     state.accessToken = action?.payload?.accessToken
                     state.refreshToken = action?.payload?.refreshToken
                     state.error = null
-                    
+
+
+                    setSession({
+                        accessToken: action?.payload?.accessToken,
+                        refreshToken: action?.payload?.refreshToken,
+                    })
                 }
             )
             .addCase(login.rejected, (state, action) => {
