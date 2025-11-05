@@ -7,8 +7,7 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useParams } from 'next/navigation'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -35,10 +34,12 @@ const ProductItem: FC<ProductItemProps> = ({
     } = product
 
     const t = useTranslations()
-    const { locale } = useParams()
     return (
         <Link
-            href={`/${locale}/product/${slug}`}
+            href={{
+                pathname: `/product/[slug]`,
+                params: { slug },
+            }}
             className={cn(
                 'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
                 className,
