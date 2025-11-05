@@ -13,7 +13,7 @@ import ProductReviews from '../productReviews'
 import AddToBasketCard from './components/AddToBasketCard'
 import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
-import ProductData from './components/ProductData'
+import ProductData from './components/productData2'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
@@ -68,8 +68,8 @@ export default function ProductPageDesktop({
     ]
 
     return (
-        <section className="grid grid-cols-12 px-16">
-            <div className="col-span-12 py-6">
+        <section className="grid grid-cols-12 gap-6 px-16">
+            <div className="col-span-12 pt-6">
                 <Breadcrumb
                     data={
                         product?.category?.hiararchyCategories?.map(
@@ -98,7 +98,10 @@ export default function ProductPageDesktop({
                 {sellers.length > 0 && <Sellers />}
             </div>
 
-            <div id="left-container" className="col-span-5"></div>
+            <div
+                id="left-container"
+                className="col-span-5 flex flex-col gap-6"
+            ></div>
         </section>
     )
 }
