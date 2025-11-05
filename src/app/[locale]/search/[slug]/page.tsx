@@ -1,25 +1,10 @@
-'use client'
 import dynamic from 'next/dynamic'
-// import { routing } from '@/i18n/routing'
-// import { ResultPLP } from '@/queries/productList/getProductList'
-// import { Response } from '@/queries/types'
-// import dynamic from 'next/dynamic'
 
-// const apiBase = process.env.NEXT_PUBLIC_API_URL
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import { routing } from '@/i18n/routing'
 
-// export async function generateStaticParams() {
-//     const res = await fetch(`${apiBase}/v1/categories?offset=0&size=300`).then(
-//         (r) => r.json()
-//     )
-//     const locales = routing?.locales
-
-//     return res?.result?.map((product: { slug: string; productId: string }) =>
-//         locales.map((locale) => ({
-//             slug: [product.slug, product.productId],
-//             locale,
-//         }))
-//     )
-// }
+const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 // async function getProductData({
 //     slug,
@@ -43,36 +28,43 @@ import dynamic from 'next/dynamic'
 //     return res.json()
 // }
 
-// export async function generateMetadata({
-//     params,
-// }: {
-//     params: { slug: string; locale: string }
-// }) {
-//     const product = await getProductData({
-//         slug: params.slug,
-//         locale: params?.locale,
-//     })
+export async function generateMetadata({
+    params,
+}: {
+    params: { slug: string; locale: string }
+}) {
+    const { slug, locale } = params
 
-//     if (!product?.result) {
-//         return {
-//             title: 'category Not Found',
-//             description: 'The requested category does not exist.',
-//         }
-//     }
+    // Canonical
+    const isDefaultLocale = locale === routing.defaultLocale
+    const canonical = isDefaultLocale
+        ? `/search/${slug}`
+        : `/${locale}/search/${slug}`
+    const readableSlug = decodeURIComponent(slug)
 
-//     return {
-//         title: `${product?.result?.category?.name} | 4sough`,
-//         description:
-//             product.result.category?.description ||
-//             'Check out this category on My Store.',
-//         openGraph: {
-//             title: `${product.result.category?.name} | 4sough`,
-//             description:
-//                 product.result.category.description ||
-//                 'Check out this category on My Store.',
-//         },
-//     }
-// }
+    // const product = await getProductData({
+    //     slug: params.slug,
+    //     locale: params?.locale,
+    // })
+
+    // if (!product?.result) {
+    //     return {
+    //         title: 'category Not Found',
+    //         description: 'The requested category does not exist.',
+    //         alternates: {
+    //             canonical,
+    //         },
+    //     }
+    // }
+
+    return {
+        title: readableSlug,
+        description: readableSlug,
+        alternates: {
+            canonical,
+        },
+    }
+}
 
 export default function Page() {
     const ProductListPage = dynamic(

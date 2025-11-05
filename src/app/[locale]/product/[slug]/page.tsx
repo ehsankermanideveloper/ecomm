@@ -98,6 +98,12 @@ export async function generateMetadata({
     const t = await getTranslations()
     const { slug, locale } = params
 
+    // Canonical
+    const isDefaultLocale = locale === routing.defaultLocale
+    const canonical = isDefaultLocale
+        ? `/product/${slug}`
+        : `/${locale}/product/${slug}`
+
     const productRes = await getProductData({ slug, locale })
     const p = productRes?.result?.product
 
@@ -108,7 +114,7 @@ export async function generateMetadata({
             title,
             description,
             alternates: {
-                canonical: `/product/${slug}`,
+                canonical,
             },
         }
     }
@@ -133,9 +139,6 @@ export async function generateMetadata({
               alt: `${p.name}${model ? ` ${model}` : ''}${brandName ? ` ${brandName}` : ''}`,
           }))
         : []
-
-    // Canonical
-    const canonical = `/product/${slug}`
 
     // Hreflang for all known locales
     const languages = Object.fromEntries(
