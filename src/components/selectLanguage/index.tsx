@@ -15,6 +15,7 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
+import { useParams } from 'next/navigation'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -24,12 +25,13 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { locales, locale } = useLocale()
     const { replace } = useRouter()
     const pathname = usePathname()
+    const params = useParams()
     // const { user, changeLanguage } = useUserData()
 
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
             startTransition(() => {
-                replace(pathname as any, { locale: thisLocale })
+                replace({ pathname, params } as any, { locale: thisLocale })
             })
     }
     // const handleChange = (language: LocaleCode) => {

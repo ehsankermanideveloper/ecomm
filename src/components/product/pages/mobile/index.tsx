@@ -30,22 +30,22 @@ type ProductPageMobileProps = {
 export default function ProductPageMobile({
     productSSR,
 }: ProductPageMobileProps) {
-    const translateProduct = useTranslations()
-    const { suggestedInstance, product, attributes } = useProductData()
-
-    
-
-    const breadcrumbData = [
-        {
-            title: product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.category?.slug}`,
-        },
-    ]
+    const { suggestedInstance, product } = useProductData()
 
     return (
         <>
             <ContainerPrimary className="my-5">
-                <Breadcrumb data={breadcrumbData} />
+                <Breadcrumb
+                    className="scroll-0 overflow-x-auto whitespace-nowrap"
+                    data={
+                        product?.category?.hiararchyCategories?.map(
+                            (category) => ({
+                                title: category.name,
+                                url: `/search/${category.slug}`,
+                            })
+                        ) ?? []
+                    }
+                />
             </ContainerPrimary>
             <ContainerPrimary className="mt-20">
                 <SliderProductMobile productSSR={productSSR} />
@@ -89,11 +89,10 @@ export default function ProductPageMobile({
                 />
             </ContainerPrimary>
 
-          
-
-           
-
-            <RelatedProduct categorySlug={product?.category?.slug} productId={productSSR?.product?.id}/>
+            <RelatedProduct
+                categorySlug={product?.category?.slug}
+                productId={productSSR?.product?.id}
+            />
 
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}

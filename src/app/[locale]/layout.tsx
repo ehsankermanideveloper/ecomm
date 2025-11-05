@@ -37,13 +37,23 @@ export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
     const t = await getTranslations({ locale })
+    const SITE_ORIGIN =
+        process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
+    const basePath = locale === 'fa-AF' ? '' : `/${locale}`
+    const canonicalUrl = `${SITE_ORIGIN}${basePath}`
+
+    const title =
+        'خرید آنلاین در افغانستان | فروشگاه چهار سوق با پرداخت درب منزل'
+    const description =
+        'فروشگاه اینترنتی چهار سوق، مرجع خرید آنلاین در افغانستان. انواع لوازم خانگی، پوشاک، مواد غذایی و الکترونیک با تحویل سریع و پرداخت در محل. ✅برای خرید کلیک کنید.'
 
     return {
-        title: t('websiteName'),
-        description: '4Sough - Online Commerce',
+        title,
+        description,
         generator: 'Next.js',
         manifest: '/manifest.json',
-        keywords: ['4Sough'],
+        keywords: ['4Sough', 'Online Commerce'],
+        metadataBase: new URL(SITE_ORIGIN),
         icons: [
             { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
             {
@@ -53,6 +63,32 @@ export async function generateMetadata({
                 type: 'image/x-icon',
             },
         ],
+        alternates: {
+            canonical: canonicalUrl,
+            languages: {
+                'fa-AF': `${SITE_ORIGIN}/`,
+                'ps-AF': `${SITE_ORIGIN}/ps/`,
+                'en-AF': `${SITE_ORIGIN}/en/`,
+                'x-default': `${SITE_ORIGIN}/`,
+            },
+        },
+        robots: {
+            index: true,
+            follow: true,
+        },
+        openGraph: {
+            type: 'website',
+            locale: locale,
+            url: canonicalUrl,
+            siteName: t('websiteName'),
+            title,
+            description,
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+        },
     }
 }
 
