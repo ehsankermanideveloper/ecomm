@@ -68,8 +68,6 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        // if (!!open && onCloseUrl)
-        //     push(`/${locale}/${onCloseUrl}`, { scroll: false })
         if (!!open && !onCloseUrl)
             router.push(pathname as any, { scroll: false })
     }
