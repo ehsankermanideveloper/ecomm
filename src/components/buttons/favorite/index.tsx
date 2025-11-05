@@ -86,11 +86,10 @@ export default function ButtonFavorite({
         <>
             {style == 1 && (
                 <Button
-                    variant={'ghost'}
                     type="button"
                     aria-label="favorite"
                     title="Add this product to your wish list"
-                    className="p-2"
+                    className="h-11 w-11 rounded-full bg-base-white p-0 shadow-sm"
                     onClick={handleFavoriteClick}
                     {...rest}
                     disabled={addFav.isPending || deleteFav?.isPending}
@@ -99,7 +98,7 @@ export default function ButtonFavorite({
                         <Loader2 className="animate-spin text-primary-600" />
                     ) : (
                         <Heart
-                            color={status ? '#F02D3A' : '#292D32'}
+                            color={status ? '#F02D3A' : '#878FA4'}
                             variant={status ? 'Bold' : 'Outline'}
                             className="aspect-square w-[1.5rem] lg:w-[1.5rem]"
                         />

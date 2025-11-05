@@ -67,7 +67,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
 
                         <AccordionTrigger
                             hasIcon={false}
-                            className="text-md font-semibold text-primary-600 hover:no-underline"
+                            className="text-base font-semibold text-primary-600 hover:no-underline"
                         >
                             {isOpen ? t('close') : t('view-more')}
                         </AccordionTrigger>

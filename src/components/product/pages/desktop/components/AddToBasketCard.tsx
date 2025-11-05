@@ -66,11 +66,16 @@ export default function AddToBasketCard({
                             {`(${dataReview?.result?.total} ${t('review')})`}
                         </span>
                     }
-                    value={<ShowRate rate={dataReview?.result?.avg} />}
+                    value={
+                        <ShowRate
+                            rate={dataReview?.result?.avg}
+                            total={dataReview?.result?.total}
+                        />
+                    }
                 />
             )}
             <Divider className="my-5" direction="horizontal" />
-            <div className='flex flex-col justify-start gap-4'>
+            <div className="flex flex-col justify-start gap-4">
                 <ShowKeyValue
                     className="w-full justify-end text-sm"
                     title={''}
@@ -105,19 +110,18 @@ export default function AddToBasketCard({
                 </span>
             </section>
             <Divider className="my-5" direction="horizontal" />
-            <div className='flex flex-col justify-start gap-3'>
-
-            <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
-                <ShieldTick className="" size={24} />
-                <span>{t('quality_and_authenticity_guarantee')}</span>
-                <span className="cursor-pointer items-center text-primary-600 underline">
-                    {t('details')}
-                </span>
-            </section>
-            <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
-                <Profile2User size={24} />
-                {t('free_shipping_plus_users')}
-            </section>
+            <div className="flex flex-col justify-start gap-3">
+                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                    <ShieldTick className="" size={24} />
+                    <span>{t('quality_and_authenticity_guarantee')}</span>
+                    <span className="cursor-pointer items-center text-primary-600 underline">
+                        {t('details')}
+                    </span>
+                </section>
+                <section className="flex flex-row items-center justify-start gap-4 text-sm text-grayscale-700">
+                    <Profile2User size={24} />
+                    {t('free_shipping_plus_users')}
+                </section>
             </div>
         </div>
     )

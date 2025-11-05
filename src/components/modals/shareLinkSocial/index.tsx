@@ -107,8 +107,7 @@ export default function ModalShareLinkSocial({ className }: Props) {
                 modalName={t('share')}
                 trigger={
                     <Button
-                    className='p-2'
-                        variant={'ghost'}
+                        className="h-11 w-11 rounded-full bg-base-white p-0 text-grayscale-600 shadow-sm"
                         type="button"
                         title="Share This Product"
                     >

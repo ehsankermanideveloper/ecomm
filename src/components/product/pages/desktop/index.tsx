@@ -13,10 +13,11 @@ import ProductReviews from '../productReviews'
 import AddToBasketCard from './components/AddToBasketCard'
 import MarketingOptions from './components/MarketingOptions'
 import AboutProduct from '../../aboutProduct'
-import ProductData from './components/productData2'
+import ProductData from './components/productData'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
+import ProductInfo from './components/productInfo'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -98,10 +99,9 @@ export default function ProductPageDesktop({
                 {sellers.length > 0 && <Sellers />}
             </div>
 
-            <div
-                id="left-container"
-                className="col-span-5 flex flex-col gap-6"
-            ></div>
+            <div id="left-container" className="col-span-5 pe-2">
+                <ProductInfo productSSR={productSSR ?? null} />
+            </div>
         </section>
     )
 }

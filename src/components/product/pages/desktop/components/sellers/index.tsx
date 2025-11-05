@@ -49,7 +49,7 @@ const Sellers: FC = () => {
                             </ul>
                         </AccordionContent>
 
-                        <AccordionTrigger className="text-md mx-auto flex-none gap-2 font-semibold text-primary-600 hover:no-underline">
+                        <AccordionTrigger className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline">
                             {t('view-more-sellers')}
                         </AccordionTrigger>
                     </div>
