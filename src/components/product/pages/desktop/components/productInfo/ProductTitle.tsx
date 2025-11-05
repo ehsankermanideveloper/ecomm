@@ -43,10 +43,12 @@ const ProductTitle: FC<IProps> = ({
                     </h1>
                 </div>
 
-                <ShowRate
-                    rate={dataReview?.result?.avg ?? 0}
-                    total={dataReview?.result?.total ?? 0}
-                />
+                {dataReview?.result?.avg && (
+                    <ShowRate
+                        rate={dataReview?.result?.avg ?? 0}
+                        total={dataReview?.result?.total ?? 0}
+                    />
+                )}
 
                 <ShowPrice
                     price={selectedInstance?.formattedPrice}
