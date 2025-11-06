@@ -15,6 +15,7 @@ import { shallowEqual, useSelector } from 'react-redux'
 import FavoriteDelete from './FavoriteDelete'
 import { ButtonFavoriteProps } from './type'
 import { cn } from '@/lib/utils'
+import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function ButtonFavorite({
     place,
@@ -36,12 +37,14 @@ export default function ButtonFavorite({
 
     useEffect(() => {
         if (dataFav?.result?.length) {
-            const favoriteItem = dataFav?.result?.find(
-                (item: any) => item.productInstance.id === productInstanceId
+            const favoriteItem = dataFav?.result?.some(
+                (item: FavoritesResultType) =>
+                    item.productInstance.id === productInstanceId ||
+                    item.product.id === productId
             )
-            setStatus(!!favoriteItem)
+            setStatus(favoriteItem)
         }
-    }, [dataFav, productInstanceId])
+    }, [dataFav, productInstanceId, productId])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
         refetch()
@@ -76,7 +79,9 @@ export default function ButtonFavorite({
                     : { productId, productInstanceSlug }
 
             status
-                ? deleteFav.mutateAsync(productInstanceId as string)
+                ? deleteFav.mutateAsync(
+                      (productInstanceId || productId) as string
+                  )
                 : addFav.mutateAsync(mutationData)
         } else {
             setModal('auth')

@@ -2,11 +2,11 @@
 import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductItem from '@/components/productList/products/ProductItem'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
+import DiscountCountdown from './DiscountCountdown'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
@@ -32,7 +32,20 @@ export default function CarouselProducts({
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
-                title={title}
+                title={
+                    <div className="flex items-center gap-4">
+                        <h2 className="text-base font-bold capitalize leading-tight lg:text-[2rem]">
+                            {title}
+                        </h2>
+                        <DiscountCountdown
+                            endDate="2025-12-31T23:59:59Z"
+                            onExpire={() => console.log('expired')}
+                            showDays={false}
+                            persianDigits={false}
+                            classNameBadge="bg-warning-300"
+                        />
+                    </div>
+                }
                 subTitle={subTitle}
                 nextID={nextID}
                 prevID={prevID}

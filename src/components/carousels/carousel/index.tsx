@@ -7,9 +7,10 @@ import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import CarouselNavigationButton from './NavigationButton'
 import Title from './Title'
+import { ReactNode } from 'react'
 
 type Props = Children & {
-    title?: string
+    title?: ReactNode
     subTitle?: string
     url?: string
     nextID: string

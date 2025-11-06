@@ -42,6 +42,11 @@ export type ProductPLP = {
         max: Price
         fixed: Price
     }
+    totalPrice?: string
+    createdAt?: string
+    categoryId?: string
+    productInstanceIds?: string[]
+    rn?: string
 }
 
 export type CategoryType = {
@@ -113,7 +118,8 @@ export const useGetProductList = ({
         queryKey: ['productList', query, slug, sort],
 
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
-            const response = await fetchWithAuthWithoutTranslate(`/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
+            const response = await fetchWithAuthWithoutTranslate(
+                `/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },

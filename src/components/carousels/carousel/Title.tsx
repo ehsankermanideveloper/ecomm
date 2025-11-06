@@ -1,8 +1,9 @@
 'use client'
 import { useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
+import { ReactNode } from 'react'
 
-type Props = { title?: string; url?: string; subTitle?: string }
+type Props = { title?: ReactNode; url?: string; subTitle?: string }
 
 export default function Title({ title, url, subTitle }: Props) {
     const t = useTranslations()
@@ -14,9 +15,13 @@ export default function Title({ title, url, subTitle }: Props) {
     return (
         <div className="mb-4 flex items-end justify-between text-black lg:mb-7">
             <div>
-                <p className="text-xl font-bold capitalize leading-tight lg:text-[2rem]">
-                    {title}
-                </p>
+                {typeof title === 'string' ? (
+                    <h2 className="text-base font-bold capitalize leading-tight lg:text-[2rem]">
+                        {title}
+                    </h2>
+                ) : (
+                    title
+                )}
                 {subTitle && (
                     <p className="text-lg text-[#595D62]">{subTitle}</p>
                 )}

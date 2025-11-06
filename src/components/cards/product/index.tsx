@@ -20,6 +20,7 @@ export default function CardProduct({
     version,
     slug,
     productId,
+    productInstanceIds,
 }: Props) {
     if (version === 'v1.1') {
         return (
@@ -32,7 +33,8 @@ export default function CardProduct({
                     <VariantColor colors={colorOptions || []} />
                     <ButtonFavorite
                         productInstanceSlug={slug || ''}
-                        productInstanceId={productId || ''}
+                        productId={productId || ''}
+                        productInstanceId={productInstanceIds?.[0] || ''}
                         place="card"
                         style={1}
                         className="absolute end-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white p-0 [&_svg]:w-5 [&_svg]:text-grayscale-950"
