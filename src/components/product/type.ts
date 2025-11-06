@@ -72,10 +72,22 @@ export type Product = {
         slug: string
         productTitlePattern: string
         description: string
-        hiararchyParents: string[]
-        hiararchyCategories: {
+        hierarchyCategories: {
+            id: string
             name: string
             slug: string
+            description: string
+            type: string
+            priority: number
+            parentId: string | null
+            image: {
+                id: string
+                link: string
+            }
+            icon: {
+                id: string
+                link: string
+            }
         }[]
     }
     brand: {

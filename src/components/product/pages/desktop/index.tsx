@@ -27,7 +27,7 @@ export default function ProductPageDesktop({
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
                 <Breadcrumb
                     data={
-                        product?.category?.hiararchyCategories?.map(
+                        product?.category?.hierarchyCategories?.map(
                             (category) => ({
                                 title: category.name,
                                 url: `/search/${category.slug}`,
