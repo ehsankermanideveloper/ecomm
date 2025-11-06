@@ -11,7 +11,7 @@ export const Price: FC<IPriceProps> = (props) => {
     return (
         <div className="flex items-center gap-2">
             <span
-                className="text-2xl font-bold text-grayscale-950"
+                className="text-sm font-bold text-grayscale-950 lg:text-2xl"
                 title="price"
             >
                 {props?.symble}
@@ -19,7 +19,7 @@ export const Price: FC<IPriceProps> = (props) => {
             </span>
 
             {props?.currentPrice && (
-                <span className="text-xl font-medium text-grayscale-700 line-through">
+                <span className="text-xs font-medium text-grayscale-700 line-through lg:text-xl">
                     {props?.currentPrice}
                 </span>
             )}

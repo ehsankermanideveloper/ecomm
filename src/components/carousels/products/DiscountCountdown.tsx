@@ -112,7 +112,7 @@ export default function DiscountCountdown({
         return (
             <span
                 className={cn(
-                    'flex h-[30px] w-10 items-center justify-center rounded-[4px] bg-white font-semibold text-grayscale-950',
+                    'flex h-6 w-6 items-center justify-center rounded-[4px] bg-white font-semibold text-grayscale-950 max-lg:text-xs lg:h-[30px] lg:w-10',
                     classNameBadge
                 )}
             >

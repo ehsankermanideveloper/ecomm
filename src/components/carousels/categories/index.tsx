@@ -19,10 +19,9 @@ export default function CarouselCategories({
 }) {
     if (data?.data?.length === 0) return null
 
-    
     return (
         <ContainerPrimary className={cn('relative', className)}>
-            {title && <Title className='justify-center' title={title} />}
+            {title && <Title title={title} />}
             <Carousel
                 nextID="carousel-cats-nextID"
                 prevID="carousel-cats-prevID"
@@ -31,7 +30,7 @@ export default function CarouselCategories({
                         slidesPerView: 3.5,
                         spaceBetween: 20,
                     },
-                     760: {
+                    760: {
                         slidesPerView: 5.5,
                         spaceBetween: 20,
                     },

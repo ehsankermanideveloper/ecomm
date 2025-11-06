@@ -24,11 +24,11 @@ export default function CardProduct({
 }: Props) {
     if (version === 'v1.1') {
         return (
-            <div className="space-y-4">
+            <div className="flex flex-col gap-4">
                 <Picture
                     src={gallery?.[0]?.url || ''}
                     alt=""
-                    className="bg-[#F2F2F2]"
+                    className="max-w-80 bg-[#F2F2F2]"
                 >
                     <VariantColor colors={colorOptions || []} />
                     <ButtonFavorite
@@ -40,9 +40,10 @@ export default function CardProduct({
                         className="absolute end-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white p-0 [&_svg]:w-5 [&_svg]:text-grayscale-950"
                     />
                 </Picture>
-                <div className="space-y-2">
-                    <Title title={title} />
+                <div className="flex flex-1 flex-col gap-2">
+                    <Title title={title} className="mb-auto" />
                     <RateReview
+                        className="max-md:hidden"
                         rate={review?.avg}
                         reviewCount={review?.count}
                     />

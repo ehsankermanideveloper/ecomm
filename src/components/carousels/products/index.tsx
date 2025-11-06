@@ -7,11 +7,14 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import DiscountCountdown from './DiscountCountdown'
+import { SwiperOptions } from 'swiper/types'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
+    classNameCarousel?: string
     subTitle?: string
     discountTime?: string
+    responsive?: NonNullable<SwiperOptions['breakpoints']>
 }
 
 export default function CarouselProducts({
@@ -20,7 +23,9 @@ export default function CarouselProducts({
     data,
     viewAll,
     className,
+    classNameCarousel,
     discountTime,
+    responsive,
 }: Props) {
     if (data?.length === 0) return null
 
@@ -58,33 +63,36 @@ export default function CarouselProducts({
                 subTitle={subTitle}
                 nextID={nextID}
                 prevID={prevID}
-                responsive={{
-                    320: {
-                        slidesPerView: 2.3,
-                        spaceBetween: 8,
-                    },
-                    420: {
-                        slidesPerView: 2.5,
-                        spaceBetween: 8,
-                    },
-                    768: {
-                        slidesPerView: 2.8,
-                        spaceBetween: 12,
-                    },
-                    992: {
-                        slidesPerView: 3.5,
-                        spaceBetween: 16,
-                    },
-                    1024: {
-                        slidesPerView: 4,
-                        spaceBetween: 24,
-                    },
-                    1280: {
-                        slidesPerView: 4.5,
-                        spaceBetween: 30,
-                    },
-                }}
+                responsive={
+                    responsive ?? {
+                        320: {
+                            slidesPerView: 2.3,
+                            spaceBetween: 8,
+                        },
+                        420: {
+                            slidesPerView: 2.5,
+                            spaceBetween: 8,
+                        },
+                        768: {
+                            slidesPerView: 2.8,
+                            spaceBetween: 12,
+                        },
+                        992: {
+                            slidesPerView: 3.5,
+                            spaceBetween: 16,
+                        },
+                        1024: {
+                            slidesPerView: 4,
+                            spaceBetween: 24,
+                        },
+                        1280: {
+                            slidesPerView: 4.5,
+                            spaceBetween: 30,
+                        },
+                    }
+                }
                 url={viewAll?.exist ? viewAll?.url : ''}
+                className={cn('items-stretch', classNameCarousel)}
             >
                 {data?.map((product) => (
                     <SwiperSlide key={product?.productId}>

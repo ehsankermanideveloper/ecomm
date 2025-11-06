@@ -9,7 +9,7 @@ export const Title: FC<ITitleProps> = (props) => {
     return (
         <p
             className={cn(
-                'text-base font-semibold text-grayscale-950',
+                'text-xs font-semibold text-grayscale-950 lg:text-base',
                 props?.className
             )}
         >

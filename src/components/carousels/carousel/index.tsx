@@ -22,8 +22,16 @@ type Props = Children & {
 
 export default function Carousel(props: Props) {
     const dir = useDir() as Locale
-    const { title, subTitle, url, nextID, prevID, responsive, onSlideChange } =
-        props
+    const {
+        title,
+        subTitle,
+        url,
+        nextID,
+        prevID,
+        responsive,
+        onSlideChange,
+        className,
+    } = props
 
     return (
         <div className="relative">
@@ -43,6 +51,7 @@ export default function Carousel(props: Props) {
                 // }}
                 onSlideChange={onSlideChange}
                 dir={dir}
+                className={className}
             >
                 {props.children}
             </Swiper>

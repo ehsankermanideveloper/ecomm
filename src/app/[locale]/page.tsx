@@ -1,5 +1,6 @@
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
+import { fakeDataProduct } from '@/components/carousels/products/fakeData'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
@@ -48,6 +49,17 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
+
+            {/* fake data */}
+            <CarouselProducts
+                title="پیشنهادهای ویژه برای شما"
+                subTitle="پیشنهادهایی بر اساس سلیقه و عادت‌های خرید شما."
+                viewAll={{
+                    url: '/products',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -119,7 +131,6 @@ export default async function IndexPage({
                 href="/landing/seller"
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
-                className="lg:px-4"
             />
             {/* <CarouselCategoriesBottom /> */}
 
