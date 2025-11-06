@@ -80,12 +80,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 return
             }
             if (result?.token?.available === true) {
-                dispatch(login(result?.token)).finally(() => {
-                    clearParams()
+                setTimeout(() => {
+                    dispatch(login(result?.token)).finally(() => {
+                        clearParams()
+                        hideModal()
+                        setLoading(false)
+                    })
                     hideModal()
-                    setLoading(false)
-                })
-                hideModal()
+                }, 200)
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.PHONE &&
@@ -111,13 +113,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                dispatch(login(result?.token))
-                    .then(() =>
-                        setParamsFn({
-                            formType: FormType.AddEmailAddress,
-                        })
-                    )
-                    .finally(() => setLoading(false))
+                setTimeout(() => {
+                    dispatch(login(result?.token))
+                        .then(() =>
+                            setParamsFn({
+                                formType: FormType.AddEmailAddress,
+                            })
+                        )
+                        .finally(() => setLoading(false))
+                }, 200)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
