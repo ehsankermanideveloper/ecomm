@@ -37,16 +37,15 @@ export default async function IndexPage({
         <div className="my-8 flex flex-col justify-start gap-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
-                    className=""
                     slides={carouselHeroSection?.data ?? []}
+                    showNav={false}
                 />
             )}
-            <FaqSection className="" slides={carouselFaqSection?.data ?? []} />
+            <FaqSection slides={carouselFaqSection?.data ?? []} />
             {productCategoryWidget && (
                 <CarouselCategories
                     title=" خرید بر اساس دسته بندی اجناس"
                     data={productCategoryWidget}
-                    className=""
                 />
             )}
 
@@ -55,7 +54,6 @@ export default async function IndexPage({
                     <SpacialDiscounts
                         title={latestInChaharSough?.title}
                         href={latestInChaharSough?.viewAll?.url}
-                        className=""
                         data={latestInChaharSough?.data ?? []}
                     />
                 )}
@@ -69,19 +67,18 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
-                    className=""
                 />
             )}
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
-                    className=""
+
                     data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                 />
             )}
             {hotProductsOfTheWeek && (
-                <ShowProductsByGrid className="" {...hotProductsOfTheWeek} />
+                <ShowProductsByGrid {...hotProductsOfTheWeek} />
             )}
             {shopByBrand && (
                 <ShopByBrand
@@ -92,13 +89,13 @@ export default async function IndexPage({
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
-                    className=""
+
                     data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
             )}
 
             {hotProductTorToday && (
-                <ShowProductsByGrid className="" {...hotProductTorToday} />
+                <ShowProductsByGrid {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}

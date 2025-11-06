@@ -37,6 +37,7 @@ export default function HeroCarousel({
     showPagination = true,
     className = '',
     breakpoints,
+    showNav,
 }: HeroCarouselProps) {
     const { isDesktop } = useResponsive()
 
@@ -47,7 +48,9 @@ export default function HeroCarousel({
         effect,
         keyboard: { enabled: true },
         a11y: { enabled: true },
-        pagination: showPagination ? { clickable: true } : false,
+        pagination: {
+            clickable: showPagination ? true : false,
+        },
         autoplay: autoplay
             ? {
                   delay: 5000,
@@ -73,13 +76,13 @@ export default function HeroCarousel({
         <ContainerPrimary>
             <div
                 className={`hero-carousel ${className}`}
-                style={{ aspectRatio: isDesktop ? '24/5' : '10/5' }}
+                style={{ aspectRatio: isDesktop ? '1312/350' : '360/180' }}
             >
                 <style>{`
         .hero-carousel { position: relative; width: 100%; display: block; }
         .hero-carousel .swiper { height: 100%; border-radius: 16px; overflow: hidden; }
         .hero-carousel .swiper-slide { position: relative; }
-        .hero-carousel .slide-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-carousel .slide-img { width: 100%; height: 100%; display: block; }
         .hero-carousel .overlay-gradient { position:absolute; inset:0;  pointer-events:none; }
         .hero-carousel .caption { position: absolute; left: 4%; bottom: 10%; color: #fff; max-width: 680px; }
         .hero-carousel .caption h2 { font-size: clamp(22px, 3.4vw, 42px); margin: 0 0 8px; font-weight: 800; }
@@ -87,9 +90,9 @@ export default function HeroCarousel({
         .hero-carousel .caption .cta { display:inline-flex; padding:.75rem 1rem; border-radius:9999px; background:#1F38C8; color:#fff; font-weight:700; text-decoration:none; }
         .hero-carousel .swiper-button-prev, .hero-carousel .swiper-button-next { color: #4b5563; background: rgba(255,255,255,.85); width: 40px; height: 40px; border-radius:9999px; box-shadow: 0 2px 10px rgba(0,0,0,.15);  }
         .hero-carousel .swiper-button-prev:after, .hero-carousel .swiper-button-next:after { font-size: 16px; }
-        .hero-carousel .swiper-pagination-bullet { background: #9CA3AF; opacity: 1; width: 8px; height: 8px; }
-        .hero-carousel .swiper-pagination-bullet-active { background: #F59E0B; }
-        .hero-carousel .swiper-pagination { bottom: 18px !important; }
+        .hero-carousel .swiper-pagination-bullet { background: #9CA3AF; opacity: 1; width: 8px; height: 8px;transition-duration: 200ms;}
+        .hero-carousel .swiper-pagination-bullet-active { background: #F59E0B; width:32px;border-radius:4px; }
+        .hero-carousel .swiper-pagination { bottom: 10px !important; }
       `}</style>
 
                 <Swiper
@@ -99,7 +102,9 @@ export default function HeroCarousel({
                     }}
                     {...swiperProps}
                 >
-                    <CarouselNavigationButton {...{ nextID, prevID }} />
+                    {showNav && (
+                        <CarouselNavigationButton {...{ nextID, prevID }} />
+                    )}
                     {slides?.map((s, idx) => {
                         const image = isDesktop ? (
                             <Image
@@ -125,7 +130,7 @@ export default function HeroCarousel({
                         )
 
                         const content = (
-                            <div className="swiper-slide-content">
+                            <div className="swiper-slide-content h-full">
                                 {image}
                                 <div className="overlay-gradient" />
                             </div>
@@ -138,6 +143,7 @@ export default function HeroCarousel({
                                         //@ts-ignore
                                         href={s?.data?.href}
                                         aria-label={`Slide ${idx + 1}`}
+                                        className="h-full"
                                     >
                                         {content}
                                     </Link>

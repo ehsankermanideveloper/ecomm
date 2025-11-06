@@ -7,19 +7,18 @@ type Props = {
 
 export default function Card({ image, title }: Props) {
     return (
-        <div className=' flex flex-col justify-center gap-2 items-center'>
-            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-full  duration-200  border-grayscale-100 border-[2px] p-1 ">
+        <div className="flex flex-col items-center justify-center gap-2">
+            <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-full border-[2px] border-grayscale-100 p-1 duration-200">
                 <Image
-                
                     src={image}
                     alt={title ?? ''}
                     priority={false}
                     width={96}
                     height={96}
-                    className="aspect-square bg-grayscale-100 w-20 duration-200 lg:w-32 lg:p-7 rounded-full p-4"
+                    className="aspect-square w-20 rounded-full bg-grayscale-100 p-4 duration-200 lg:w-32 lg:p-7"
                 />
             </div>
-            <h2 className="w-20 line-clamp-2 text-ellipsis overflow-hidden text-center text-sm font-medium text-black lg:text-lg">
+            <h2 className="line-clamp-2 w-20 overflow-hidden text-ellipsis text-center text-sm font-medium text-black lg:text-lg">
                 {title}
             </h2>
         </div>
