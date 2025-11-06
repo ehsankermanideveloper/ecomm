@@ -1,78 +1,91 @@
-'use client'
 import dynamic from 'next/dynamic'
-// import { routing } from '@/i18n/routing'
-// import { ResultPLP } from '@/queries/productList/getProductList'
-// import { Response } from '@/queries/types'
-// import dynamic from 'next/dynamic'
 
-// const apiBase = process.env.NEXT_PUBLIC_API_URL
+import { Response } from '@/queries/types'
+import { routing } from '@/i18n/routing'
+import { getTranslations } from 'next-intl/server'
 
-// export async function generateStaticParams() {
-//     const res = await fetch(`${apiBase}/v1/categories?offset=0&size=300`).then(
-//         (r) => r.json()
-//     )
-//     const locales = routing?.locales
+interface ICategoryData {
+    name: string
+    slug: string
+    description: string
+    seoKeywords: string
+    metaTitle: string
+    metaDescription: string
+    image: {
+        link: string
+    }
+}
 
-//     return res?.result?.map((product: { slug: string; productId: string }) =>
-//         locales.map((locale) => ({
-//             slug: [product.slug, product.productId],
-//             locale,
-//         }))
-//     )
-// }
+const apiBase = process.env.NEXT_PUBLIC_API_URL
 
-// async function getProductData({
-//     slug,
-//     locale,
-// }: {
-//     slug: string
-//     locale: string
-// }): Promise<Response<ResultPLP>> {
-//     const headers = new Headers()
+async function getCategoryData({
+    slug,
+    locale,
+}: {
+    slug: string
+    locale: string
+}): Promise<Response<ICategoryData>> {
+    const headers = new Headers()
 
-//     headers.set('Accept-Language', locale)
+    headers.set('Accept-Language', locale)
 
-//     const res = await fetch(
-//         `${apiBase}/market/by-category/${slug}?size=${1}&offset=${1}`,
-//         {
-//             headers,
-//             next: { revalidate: 60 * 10 },
-//         }
-//     )
+    const res = await fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
+        headers,
+        next: { revalidate: 60 * 10 },
+    })
 
-//     return res.json()
-// }
+    return res.json()
+}
 
-// export async function generateMetadata({
-//     params,
-// }: {
-//     params: { slug: string; locale: string }
-// }) {
-//     const product = await getProductData({
-//         slug: params.slug,
-//         locale: params?.locale,
-//     })
+export async function generateMetadata({
+    params,
+}: {
+    params: { slug: string; locale: string }
+}) {
+    const { slug, locale } = params
 
-//     if (!product?.result) {
-//         return {
-//             title: 'category Not Found',
-//             description: 'The requested category does not exist.',
-//         }
-//     }
+    const t = await getTranslations({ locale })
 
-//     return {
-//         title: `${product?.result?.category?.name} | 4sough`,
-//         description:
-//             product.result.category?.description ||
-//             'Check out this category on My Store.',
-//         openGraph: {
-//             title: `${product.result.category?.name} | 4sough`,
-//             description:
-//                 product.result.category.description ||
-//                 'Check out this category on My Store.',
-//         },
-//     }
-// }
+    // Canonical
+    const isDefaultLocale = locale === routing.defaultLocale
+    const canonical = isDefaultLocale
+        ? `/search/${slug}`
+        : `/${locale}/search/${slug}`
+    const readableSlug = decodeURIComponent(slug)
+
+    const categoryData = await getCategoryData({
+        slug: params.slug,
+        locale: params?.locale,
+    })
+    const category = categoryData?.result
+    const title = category?.metaTitle
+    const description = category?.metaDescription
+    const imageUrl = category?.image?.link
+
+    return {
+        title: title || readableSlug,
+        description: description || readableSlug,
+        alternates: {
+            canonical,
+        },
+        openGraph: {
+            type: 'website',
+            locale: locale,
+            url: canonical,
+            siteName: t('websiteName'),
+            title,
+            description,
+            images: [
+                {
+                    url: imageUrl,
+                    width: 1200,
+                    height: 630,
+                    alt: title,
+                },
+            ],
+        },
+    }
+}
 
 export default function Page() {
     const ProductListPage = dynamic(

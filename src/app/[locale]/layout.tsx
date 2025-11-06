@@ -1,6 +1,5 @@
 import { Children } from '@/_types'
 
-import FooterContent from '@/components/footer/content/FooterContent'
 import CopyRight from '@/components/footer/copyRight'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -66,8 +65,11 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
+                fa: `${SITE_ORIGIN}/`,
                 'fa-AF': `${SITE_ORIGIN}/`,
+                ps: `${SITE_ORIGIN}/ps/`,
                 'ps-AF': `${SITE_ORIGIN}/ps/`,
+                en: `${SITE_ORIGIN}/en/`,
                 'en-AF': `${SITE_ORIGIN}/en/`,
                 'x-default': `${SITE_ORIGIN}/`,
             },
@@ -83,11 +85,27 @@ export async function generateMetadata({
             siteName: t('websiteName'),
             title,
             description,
+            images: [
+                {
+                    url: '/logo.svg',
+                    width: 1200,
+                    height: 630,
+                    alt: title,
+                },
+            ],
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
+            images: [
+                {
+                    url: '/logo.svg',
+                    width: 1200,
+                    height: 630,
+                    alt: title,
+                },
+            ],
         },
     }
 }
@@ -148,9 +166,6 @@ export default async function LocaleLayout({
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">
-                            <FooterContent
-                                params={Promise.resolve({ locale })}
-                            />
                             <CopyRight />
                         </div>
                     </AppProviders>
