@@ -69,7 +69,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
             <Breadcrumb
                 className="mt-6 px-4"
                 data={
-                    data?.pages[0]?.result?.category?.hiararchyCategories?.map(
+                    data?.pages[0]?.result?.category?.hierarchyCategories?.map(
                         (category) => ({
                             title: category.name,
                             url: `/search/${category.slug}`,
