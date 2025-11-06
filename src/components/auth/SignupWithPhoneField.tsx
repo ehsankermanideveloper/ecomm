@@ -61,18 +61,19 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             toast.error(errorMessage)
         },
         onSuccess: async (data) => {
-            if (!data.success) toast.error(data?.snackbar?.message)
-            if (data.result?.accessToken && data.result?.refreshToken) {
-                await dispatch(login(data?.result))
-
-                setParamsFn({
-                    emailOrPhoneNumber: getValues('phone'),
-                    formType: FormType.verifyMobile,
-                    ttl:data?.result?.ttl??120,
-                    typeOfUserName:InputType.VerifyPhone,
-                })
-                setModal('auth')
-            }
+            setTimeout(() => {
+                if (!data.success) toast.error(data?.snackbar?.message)
+                if (data.result?.accessToken && data.result?.refreshToken) {
+                    dispatch(login(data?.result))
+                    setParamsFn({
+                        emailOrPhoneNumber: getValues('phone'),
+                        formType: FormType.verifyMobile,
+                        ttl: data?.result?.ttl ?? 120,
+                        typeOfUserName: InputType.VerifyPhone,
+                    })
+                    setModal('auth')
+                }
+            }, 200)
         },
     })
 

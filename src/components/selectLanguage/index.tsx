@@ -7,7 +7,6 @@ import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
 import { startTransition, useEffect, type FC } from 'react'
 
-import useUserData from '@/queries/user/useUserData'
 import Image from 'next/image'
 import {
     Select,
@@ -27,7 +26,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
-    const { user, changeLanguage } = useUserData()
+    // const { user, changeLanguage } = useUserData()
 
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
@@ -35,24 +34,24 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                 replace({ pathname, params } as any, { locale: thisLocale })
             })
     }
-    const handleChange = (language: LocaleCode) => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== language
-        ) {
-            changeLanguage.mutate(language)
-        } else if (language !== locale?.localeCode) {
-            handleChangeLocale(language)
-        } else return
-    }
+    // const handleChange = (language: LocaleCode) => {
+    //     if (
+    //         user?.user?.defaultLanguage &&
+    //         user?.user?.defaultLanguage !== language
+    //     ) {
+    //         changeLanguage.mutate(language)
+    //     } else if (language !== locale?.localeCode) {
+    //         handleChangeLocale(language)
+    //     } else return
+    // }
 
-    useEffect(() => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== locale?.localeCode
-        )
-            handleChangeLocale(user.user.defaultLanguage)
-    }, [user?.user?.defaultLanguage])
+    // useEffect(() => {
+    //     if (
+    //         user?.user?.defaultLanguage &&
+    //         user?.user?.defaultLanguage !== locale?.localeCode
+    //     )
+    //         handleChangeLocale(user.user.defaultLanguage)
+    // }, [user?.user?.defaultLanguage])
 
     useEffect(() => {
         if (locale) {
@@ -66,7 +65,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
             <Select
                 defaultValue={defaultLocale}
                 value={locale?.localeCode}
-                onValueChange={handleChange}
+                onValueChange={handleChangeLocale}
             >
                 <SelectTrigger
                     className={cn(

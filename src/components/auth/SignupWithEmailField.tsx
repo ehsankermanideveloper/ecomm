@@ -70,23 +70,25 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             toast.error(errorMessage)
         },
         onSuccess: async (data) => {
-            if (!data.success) toast.error(data?.snackbar?.message)
-            if (data.result?.accessToken && data.result?.refreshToken) {
-                await dispatch(login(data?.result))
-                clearParams()
-                if ((getValues('email') ?? '').length > 3)
-                    setParamsFn({
-                        emailOrPhoneNumber: getValues('email'),
-                        typeOfUserName:InputType.VerifyEmail,
-                        ttl:data?.result?.ttl??120,
-                        formType: FormType.verifyEmail,
-                    })
-                else
-                    setParamsFn({
-                        formType: FormType.welcome,
-                    })
-                setModal('auth')
-            }
+            setTimeout(() => {
+                if (!data.success) toast.error(data?.snackbar?.message)
+                if (data.result?.accessToken && data.result?.refreshToken) {
+                    dispatch(login(data?.result))
+                    clearParams()
+                    if ((getValues('email') ?? '').length > 3)
+                        setParamsFn({
+                            emailOrPhoneNumber: getValues('email'),
+                            typeOfUserName: InputType.VerifyEmail,
+                            ttl: data?.result?.ttl ?? 120,
+                            formType: FormType.verifyEmail,
+                        })
+                    else
+                        setParamsFn({
+                            formType: FormType.welcome,
+                        })
+                    setModal('auth')
+                }
+            }, 200)
         },
     })
 
