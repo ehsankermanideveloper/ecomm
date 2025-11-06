@@ -78,8 +78,8 @@ export async function generateMetadata({
             images: [
                 {
                     url: imageUrl,
-                    width: 1200,
-                    height: 630,
+                    width: 1042,
+                    height: 1042,
                     alt: title,
                 },
             ],
@@ -91,8 +91,8 @@ export async function generateMetadata({
             images: [
                 {
                     url: imageUrl,
-                    width: 1200,
-                    height: 630,
+                    width: 1042,
+                    height: 1042,
                     alt: title,
                 },
             ],
