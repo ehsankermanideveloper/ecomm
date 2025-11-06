@@ -36,8 +36,7 @@ export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN =
-        process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
+    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
