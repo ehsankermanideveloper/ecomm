@@ -1,6 +1,5 @@
 import { Children } from '@/_types'
 
-import FooterContent from '@/components/footer/content/FooterContent'
 import CopyRight from '@/components/footer/copyRight'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -162,9 +161,6 @@ export default async function LocaleLayout({
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">
-                            <FooterContent
-                                params={Promise.resolve({ locale })}
-                            />
                             <CopyRight />
                         </div>
                     </AppProviders>
