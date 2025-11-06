@@ -54,7 +54,11 @@ export async function generateMetadata({
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
         icons: [
-            { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
+            {
+                rel: 'apple-touch-icon',
+                sizes: '180x180',
+                url: '/icons/apple-touch-icon.png',
+            },
             {
                 rel: 'icon',
                 url: '/favicon.svg',
@@ -87,7 +91,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: `${SITE_ORIGIN}/logo.svg`,
+                    url: '/logo.png',
                     width: 1200,
                     height: 630,
                     alt: title,
@@ -100,7 +104,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: `${SITE_ORIGIN}/logo.svg`,
+                    url: '/logo.png',
                     width: 1200,
                     height: 630,
                     alt: title,
