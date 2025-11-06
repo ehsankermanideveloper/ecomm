@@ -7,7 +7,7 @@ import ProductPage from '@/components/product/pages/ProductPage'
 import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
 
 // ---------- helpers
 function stripHtml(input?: string | { html?: string } | null): string {
