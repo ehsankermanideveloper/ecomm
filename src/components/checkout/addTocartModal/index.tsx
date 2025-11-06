@@ -23,7 +23,7 @@ export default function ModalAddToCart({
     )?.[0]
 
     return (
-        <div className="mt-auto flex flex-col justify-start gap-4">
+        <div className="mt-auto flex flex-col justify-start gap-4 overflow-y-auto px-4">
             <div className="flex w-fit flex-row items-center justify-center rounded-full bg-success-50 p-2">
                 <TickCircle
                     size="2.5rem"
@@ -66,7 +66,7 @@ export default function ModalAddToCart({
                 </span>
             </div>
 
-            <div className="flex flex-row justify-start gap-2 py-4">
+            <div className="sticky bottom-0 left-0 right-0 z-30 flex w-full flex-row justify-start gap-2 bg-white py-4">
                 <Link href={'/cart'}>
                     <Button variant="outline" className="">
                         {t('cart-view')}

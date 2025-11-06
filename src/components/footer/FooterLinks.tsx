@@ -10,7 +10,8 @@ import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
 import useSupport from '@/queries/settings/useSupport'
-import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface FooterLinksProps {}
 
@@ -22,6 +23,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
 
     const locale = useLocale() as Locale
     const { account, company, socialNetworks, useful } = useFooterData()
+    const { status } = useUserData()
+    const { setModal } = useShowModal()
 
     return (
         <div className="bg-grayscale-100 py-10">
@@ -54,12 +57,21 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                     index: number
                                 ) => (
                                     <li key={`account-item-${index}`}>
-                                        <Link
-                                            // @ts-expect-error
-                                            href={item.link}
-                                        >
-                                            {item.name}
-                                        </Link>
+                                        {status === 'succeeded' ? (
+                                            <Link
+                                                // @ts-expect-error
+                                                href={item.link}
+                                            >
+                                                {item.name}
+                                            </Link>
+                                        ) : (
+                                            <button
+                                                className="cursor-pointer"
+                                                onClick={() => setModal('auth')}
+                                            >
+                                                {item.name}
+                                            </button>
+                                        )}
                                     </li>
                                 )
                             )}
@@ -188,8 +200,8 @@ export default FooterLinks
 
 function TitleList({ title }: { title: string }) {
     return (
-        <h4 className="relative flex items-center font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]">
+        <span className="relative flex items-center font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]">
             {title}
-        </h4>
+        </span>
     )
 }
