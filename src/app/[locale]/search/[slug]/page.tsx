@@ -1,8 +1,7 @@
-import dynamic from 'next/dynamic'
-
 import { Response } from '@/queries/types'
 import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
+import ProductListPage from '@/components/productList/ProductListPage'
 
 interface ICategoryData {
     name: string
@@ -101,8 +100,5 @@ export async function generateMetadata({
 }
 
 export default function Page() {
-    const ProductListPage = dynamic(
-        () => import('@/components/productList/ProductListPage')
-    )
     return <ProductListPage />
 }
