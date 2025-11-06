@@ -1,6 +1,5 @@
 import { Children } from '@/_types'
 
-import FooterContent from '@/components/footer/content/FooterContent'
 import CopyRight from '@/components/footer/copyRight'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -37,8 +36,7 @@ export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN =
-        process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
+    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -55,7 +53,11 @@ export async function generateMetadata({
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
         icons: [
-            { rel: 'apple-touch-icon', url: '/icons/logo-144x144.png' },
+            {
+                rel: 'apple-touch-icon',
+                sizes: '180x180',
+                url: '/icons/apple-touch-icon.png',
+            },
             {
                 rel: 'icon',
                 url: '/favicon.svg',
@@ -66,8 +68,11 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
+                fa: `${SITE_ORIGIN}/`,
                 'fa-AF': `${SITE_ORIGIN}/`,
+                ps: `${SITE_ORIGIN}/ps/`,
                 'ps-AF': `${SITE_ORIGIN}/ps/`,
+                en: `${SITE_ORIGIN}/en/`,
                 'en-AF': `${SITE_ORIGIN}/en/`,
                 'x-default': `${SITE_ORIGIN}/`,
             },
@@ -83,11 +88,27 @@ export async function generateMetadata({
             siteName: t('websiteName'),
             title,
             description,
+            images: [
+                {
+                    url: '/logo.png',
+                    width: 1042,
+                    height: 1042,
+                    alt: title,
+                },
+            ],
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description,
+            images: [
+                {
+                    url: '/logo.png',
+                    width: 1042,
+                    height: 1042,
+                    alt: title,
+                },
+            ],
         },
     }
 }
@@ -148,9 +169,6 @@ export default async function LocaleLayout({
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">
-                            <FooterContent
-                                params={Promise.resolve({ locale })}
-                            />
                             <CopyRight />
                         </div>
                     </AppProviders>

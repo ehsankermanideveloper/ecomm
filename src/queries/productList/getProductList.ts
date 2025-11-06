@@ -2,7 +2,6 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Price, Response } from '../types'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 
@@ -49,6 +48,23 @@ export type CategoryType = {
     priority: number
     description: string
     slug: string
+    hierarchyCategories: {
+        id: string
+        name: string
+        slug: string
+        description: string
+        type: string
+        priority: number
+        parentId: string | null
+        image: {
+            id: string
+            link: string
+        }
+        icon: {
+            id: string
+            link: string
+        }
+    }[]
 }
 export type AttributesType = {
     id: string
@@ -113,7 +129,8 @@ export const useGetProductList = ({
         queryKey: ['productList', query, slug, sort],
 
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
-            const response = await fetchWithAuthWithoutTranslate(`/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
+            const response = await fetchWithAuthWithoutTranslate(
+                `/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },
