@@ -4,9 +4,14 @@ import { ArrowLeft2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { ReactNode } from 'react'
 
-type Props = { title?: ReactNode; url?: string; subTitle?: string }
+type Props = {
+    title?: ReactNode
+    icon?: ReactNode
+    url?: string
+    subTitle?: string
+}
 
-export default function Title({ title, url, subTitle }: Props) {
+export default function Title({ title, url, subTitle, icon }: Props) {
     const t = useTranslations()
     const router = useRouter()
 
@@ -14,28 +19,36 @@ export default function Title({ title, url, subTitle }: Props) {
         router.push(url as any)
     }
     return (
-        <div className="mb-4 flex items-end justify-between lg:mb-7">
-            <div className="space-y-2">
-                {typeof title === 'string' ? (
-                    <h2 className="text-base font-bold capitalize leading-tight text-grayscale-950 lg:text-[2rem]">
+        <div className="relative flex flex-col items-start justify-between gap-2 lg:mb-7">
+            {typeof title === 'string' ? (
+                <div className="relative flex w-full items-center gap-2">
+                    {icon ?? ''}
+
+                    <h2 className="text-base font-bold capitalize text-grayscale-950 lg:text-2xl">
                         {title}
                     </h2>
-                ) : (
-                    title
-                )}
-                {subTitle && (
-                    <p className="text-base text-grayscale-700">{subTitle}</p>
-                )}
-            </div>
-            {url && (
-                <button
-                    type="button"
-                    onClick={handleClick}
-                    className="flex items-center gap-1 text-base font-medium text-primary-600 underline-offset-4 hover:underline lg:text-2xl"
-                >
-                    {t('view-all')}{' '}
-                    <ArrowLeft2 className="ltr:rotate-180" size={20} />
-                </button>
+
+                    {url && (
+                        <button
+                            type="button"
+                            onClick={handleClick}
+                            className="absolute end-0 flex items-center gap-x-1 text-nowrap border-b border-transparent text-xs font-medium text-primary-600 duration-200 hover:border-primary-600 max-lg:border-primary-600 lg:text-base"
+                        >
+                            {t('view-all')}{' '}
+                            <ArrowLeft2
+                                className="max-lg:hidden ltr:rotate-180"
+                                size={20}
+                            />
+                        </button>
+                    )}
+                </div>
+            ) : (
+                title
+            )}
+            {subTitle && (
+                <p className="text-base text-grayscale-700 max-lg:text-xs">
+                    {subTitle}
+                </p>
             )}
         </div>
     )

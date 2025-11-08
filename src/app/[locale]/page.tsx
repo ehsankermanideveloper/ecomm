@@ -4,6 +4,7 @@ import { fakeDataProduct } from '@/components/carousels/products/fakeData'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+import { ProductGrid } from '@/components/homePageWidgets/ProductsGrid'
 import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
@@ -55,7 +56,7 @@ export default async function IndexPage({
                 title="پیشنهادهای ویژه برای شما"
                 subTitle="پیشنهادهایی بر اساس سلیقه و عادت‌های خرید شما."
                 viewAll={{
-                    url: '/products',
+                    url: '/search',
                     exist: true,
                 }}
                 data={fakeDataProduct}
@@ -70,6 +71,36 @@ export default async function IndexPage({
                     />
                 )}
 
+            {hotProductsOfTheWeek && (
+                <ProductGrid
+                    {...hotProductsOfTheWeek}
+                    subTitle="محصولاتی که امروز بیشترین فروش را داشته‌اند — ببینید مردم چه چیزی را دوست دارند!"
+                />
+            )}
+
+            {mostPopularCategories?.data && (
+                <CategoriesPromotionalStaticBanner
+                    // title={mostPopularCategories?.title}
+
+                    data={mostPopularCategories?.data?.slice(0, 2) ?? []}
+                />
+            )}
+
+            {/* fake data */}
+            <CarouselProducts
+                title="تازه‌رسیده‌ها"
+                subTitle="اولین کسی باشید که محصولات جدید را مشاهده و خریداری می‌کند."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
+
+            {/* {hotProductsOfTheWeek && (
+                <ShowProductsByGrid {...hotProductsOfTheWeek} />
+            )} */}
+
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
@@ -82,16 +113,6 @@ export default async function IndexPage({
                 />
             )}
 
-            {mostPopularCategories?.data && (
-                <CategoriesPromotionalStaticBanner
-                    // title={mostPopularCategories?.title}
-
-                    data={mostPopularCategories?.data?.slice(0, 2) ?? []}
-                />
-            )}
-            {hotProductsOfTheWeek && (
-                <ShowProductsByGrid {...hotProductsOfTheWeek} />
-            )}
             {shopByBrand && (
                 <ShopByBrand
                     title={'محبوب‌ترین برندها'}
@@ -104,10 +125,6 @@ export default async function IndexPage({
 
                     data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
-            )}
-
-            {hotProductTorToday && (
-                <ShowProductsByGrid {...hotProductTorToday} />
             )}
 
             {/* <CarouselSomeProducts /> */}

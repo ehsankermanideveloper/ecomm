@@ -37,7 +37,7 @@ export default function CarouselProducts({
     const prevID = `${name}-prevId`
 
     const Title = () =>
-        discountTime ? (
+        discountTime && (
             <div className="flex items-center gap-4">
                 <h2 className="text-base font-bold capitalize leading-tight lg:text-[2rem]">
                     {title}
@@ -50,16 +50,12 @@ export default function CarouselProducts({
                     classNameBadge="bg-warning-300"
                 />
             </div>
-        ) : (
-            <h2 className="text-base font-bold capitalize leading-tight lg:text-[2rem]">
-                {title}
-            </h2>
         )
 
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
-                title={<Title />}
+                title={discountTime ? <Title /> : title}
                 subTitle={subTitle}
                 nextID={nextID}
                 prevID={prevID}

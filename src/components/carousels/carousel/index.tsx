@@ -34,7 +34,7 @@ export default function Carousel(props: Props) {
     } = props
 
     return (
-        <div className="relative">
+        <div className="relative space-y-4">
             {title && <Title {...{ title, url, subTitle }} />}
 
             <Swiper

@@ -41,7 +41,7 @@ export default function CategoriesPromotionalStaticBanner({
                         key={image?.id}
                         //@ts-ignore
                         href={image?.data?.href}
-                        className="col-span-12 rounded-2xl overflow-hidden lg:col-span-6"
+                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
                     >
                         <Image
                             className=""
@@ -71,7 +71,7 @@ export default function CategoriesPromotionalStaticBanner({
     }
 
     return (
-        <ContainerPrimary className=''>
+        <ContainerPrimary className="">
             {title && <Title title={title} className="-mb-6 mt-8" />}
             <div
                 className={`hero-carousel ${className}`}
