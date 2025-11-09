@@ -1,5 +1,6 @@
 import BannersMiddle from '@/components/banners/middle'
 import CarouselCategories from '@/components/carousels/categories'
+import CarouselCategoriesBottom from '@/components/carousels/categories-bottom'
 import CarouselProducts from '@/components/carousels/products'
 import { fakeDataProduct } from '@/components/carousels/products/fakeData'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
@@ -154,6 +155,8 @@ export default async function IndexPage({
                 />
             )}
 
+            <CarouselCategoriesBottom />
+
             {shopByBrand && (
                 <ShopByBrand
                     title={'محبوب‌ترین برندها'}
@@ -182,7 +185,6 @@ export default async function IndexPage({
                 img={'/startSellingWidget/1.webp'}
                 imgMobile={'/startSellingWidget/1m.webp'}
             />
-            {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}

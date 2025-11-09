@@ -1,6 +1,8 @@
-import Image from '@/components/image'
+// import Image from '@/components/image'
+import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import React from 'react'
+import Image from 'next/image'
+import React, { useId } from 'react'
 
 type Props = {
     id: string
@@ -9,17 +11,21 @@ type Props = {
 }
 
 export default function Card({ id, gallery, title }: Props) {
+    const idKey = useId()
     return (
         <Link
             // @ts-expect-error
             href={`/category/${id}`}
-            className="flex flex-col items-center rounded-[1.25rem] bg-[#EDEDED] p-2 lg:p-4"
+            className="flex flex-col items-center gap-6 rounded-[1.25rem] bg-gray-50 p-2 lg:p-4"
         >
-            <div className="relative grid h-full w-full grid-cols-2 gap-0.5 bg-white">
-                {gallery.map((image, j) => (
+            <p className="text-center text-sm font-semibold text-grayscale-950 lg:text-lg">
+                {title}
+            </p>
+            <div className="relative grid h-full w-full grid-cols-2 gap-3">
+                {gallery.map((image, i) => (
                     <div
-                        key={`cate-b--${j}`}
-                        className={`bg-[#EDEDED] ${j <= 1 ? 'pb-2 lg:pb-4' : 'pt-2 lg:pt-4'} ${(j + 1) % 2 == 0 ? 'ps-2 lg:ps-4' : 'pe-2 lg:pe-4'}`}
+                        key={idKey + i}
+                        className="flex flex-col items-center gap-2"
                     >
                         <Image
                             priority={false}
@@ -27,14 +33,12 @@ export default function Card({ id, gallery, title }: Props) {
                             alt={``}
                             width={320}
                             height={320}
-                            className="h-full w-full rounded-xl"
+                            className="aspect-[136/120] w-full rounded-xl"
                         />
+                        <span className="max-md:line-clamp-1">{title}</span>
                     </div>
                 ))}
             </div>
-            <p className="mt-6 text-center text-sm font-medium text-black lg:text-2xl">
-                {title}
-            </p>
         </Link>
     )
 }
