@@ -749,5 +749,8 @@
     "seller-verified": "پلورونکی تایید شوی",
     "seller-new-4sough": "په ۴سوق",
     "seller-authenticity-guaranteed": "د محصول اصالت تضمین شوی",
-    "seller-fast-delivery": "د «قاصد» لخوا چټک تحویل"
+    "seller-fast-delivery": "د «قاصد» لخوا چټک تحویل",
+    "returnable": "بېرته ستنیدونکی او د تبادلې وړ",
+    "free-delivery": "هغه غړي چې د «پلس» حالت لري د وړیا آنلاین لېږد څخه ګټه اخلي.",
+    "free-return": "وړیا بېرته ستنونه تر ۱۰ ورځو پورې"
 }

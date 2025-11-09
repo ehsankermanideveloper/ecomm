@@ -8,6 +8,7 @@ import FeatureSelect from '@/components/product/features/select'
 import FeatureColors from '@/components/product/features/colors'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowProperties from '@/components/product/info/ShowProperties'
+import WarrantyData from './WarrantyData'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -54,6 +55,9 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             <ButtonAddToCart className="w-full" />
 
             <ShowProperties productSSR={productSSR} />
+
+            <WarrantyData />
+            <div className="h-[1px] w-full bg-grayscale-200" />
         </section>
     )
 }
