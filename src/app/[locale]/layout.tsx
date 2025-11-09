@@ -90,9 +90,9 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.svg',
-                    width: 1042,
-                    height: 1042,
+                    url: '/logo.png',
+                    width: 1024,
+                    height: 331,
                     alt: title,
                 },
             ],
@@ -103,9 +103,9 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.svg',
-                    width: 1042,
-                    height: 1042,
+                    url: '/logo.png',
+                    width: 1024,
+                    height: 331,
                     alt: title,
                 },
             ],
@@ -144,19 +144,19 @@ export default async function LocaleLayout({
                         strategy="afterInteractive"
                     />
 
-                     <Script id="gtag-init" strategy="afterInteractive">
-          {`
+                    <Script id="gtag-init" strategy="afterInteractive">
+                        {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ""}';
+            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ''}';
             if (GA_ID) {
               gtag('config', GA_ID, { page_path: window.location.pathname });
             } else {
               console.warn('NEXT_PUBLIC_ANALYTICS_ID is missing');
             }
           `}
-        </Script>
+                    </Script>
                 </>
             )}
 
