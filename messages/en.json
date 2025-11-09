@@ -754,5 +754,7 @@
     "seller-fast-delivery": "Fast Delivery by ‘Qased’",
     "returnable": "Returnable and exchangeable",
     "free-delivery": "Members with 'Plus' status enjoy free online delivery.",
-    "free-return": "Free return within 10 days"
+    "free-return": "Free return within 10 days",
+    "delivery-types": "Delivery methods",
+    "qased-free-delivery": "Free standard delivery by 'Qased'"
 }

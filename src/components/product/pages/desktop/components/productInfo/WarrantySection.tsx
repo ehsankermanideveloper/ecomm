@@ -2,7 +2,7 @@ import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 import { Profile2User, RefreshLeftSquare, ShieldTick } from 'iconsax-react'
 
-const WarrantyData: FC = () => {
+const WarrantySection: FC = () => {
     const t = useTranslations()
 
     return (
@@ -25,4 +25,4 @@ const WarrantyData: FC = () => {
     )
 }
 
-export default WarrantyData
+export default WarrantySection
