@@ -8,6 +8,7 @@ import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import DiscountCountdown from './DiscountCountdown'
 import { SwiperOptions } from 'swiper/types'
+import { ReactNode } from 'react'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
@@ -15,6 +16,8 @@ type Props = WidgetsType<ProductPLP> & {
     subTitle?: string
     discountTime?: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
+    children?: ReactNode
+    icon?: ReactNode
 }
 
 export default function CarouselProducts({
@@ -26,6 +29,8 @@ export default function CarouselProducts({
     classNameCarousel,
     discountTime,
     responsive,
+    children,
+    icon,
 }: Props) {
     if (data?.length === 0) return null
 
@@ -56,6 +61,7 @@ export default function CarouselProducts({
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
                 title={discountTime ? <Title /> : title}
+                icon={icon}
                 subTitle={subTitle}
                 nextID={nextID}
                 prevID={prevID}
@@ -90,12 +96,13 @@ export default function CarouselProducts({
                 url={viewAll?.exist ? viewAll?.url : ''}
                 className={cn('items-stretch', classNameCarousel)}
             >
-                {data?.map((product) => (
-                    <SwiperSlide key={product?.productId}>
-                        {/* <ProductItem product={product} className="h-full" /> */}
-                        <CardProduct {...product} version="v1.1" />
-                    </SwiperSlide>
-                ))}
+                {children ??
+                    data?.map((product) => (
+                        <SwiperSlide key={product?.productId}>
+                            {/* <ProductItem product={product} className="h-full" /> */}
+                            <CardProduct {...product} version="v1.1" />
+                        </SwiperSlide>
+                    ))}
             </Carousel>
         </ContainerPrimary>
     )

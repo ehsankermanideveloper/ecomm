@@ -11,6 +11,7 @@ import { ReactNode } from 'react'
 
 type Props = Children & {
     title?: ReactNode
+    icon?: ReactNode
     subTitle?: string
     url?: string
     nextID: string
@@ -31,11 +32,12 @@ export default function Carousel(props: Props) {
         responsive,
         onSlideChange,
         className,
+        icon,
     } = props
 
     return (
         <div className="relative space-y-4">
-            {title && <Title {...{ title, url, subTitle }} />}
+            {title && <Title {...{ title, url, subTitle, icon }} />}
 
             <Swiper
                 modules={[Navigation, Autoplay]}
