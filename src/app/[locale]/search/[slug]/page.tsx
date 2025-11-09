@@ -68,13 +68,13 @@ export async function generateMetadata({
         alternates: {
             canonical,
             languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
+                fa: `${SITE_ORIGIN}/search/${slug}`,
+                'fa-AF': `${SITE_ORIGIN}/search/${slug}`,
+                ps: `${SITE_ORIGIN}/ps/search/${slug}`,
+                'ps-AF': `${SITE_ORIGIN}/ps/search/${slug}`,
+                en: `${SITE_ORIGIN}/en/search/${slug}`,
+                'en-AF': `${SITE_ORIGIN}/en/search/${slug}`,
+                'x-default': `${SITE_ORIGIN}/search/${slug}`,
             },
         },
         openGraph: {
