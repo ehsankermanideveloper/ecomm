@@ -21,18 +21,13 @@ export default function ProductPageDesktop({
     productSSR,
 }: ProductPageDesktopProps) {
     const { product, suggestedInstance } = useProductData()
-    const breadcrumbData = [
-        {
-            title: product?.category?.name ?? 'Category Name',
-            url: `/search/${product?.category?.slug}`,
-        },
-    ]
+
     return (
         <div className="">
             <ContainerPrimary className="mt-10 flex flex-col justify-start gap-5">
                 <Breadcrumb
                     data={
-                        product?.category?.hiararchyCategories?.map(
+                        product?.category?.hierarchyCategories?.map(
                             (category) => ({
                                 title: category.name,
                                 url: `/search/${category.slug}`,

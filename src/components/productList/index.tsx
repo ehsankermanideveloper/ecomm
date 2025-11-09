@@ -19,6 +19,7 @@ import ChangeProductDirectionItem, {
 } from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
 import SkeletonProductList from './SkeletonProductList'
+import Breadcrumb from '../breadcrumb'
 
 export interface ProductsListProps {
     title: string
@@ -38,7 +39,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
         sort,
         setSort,
     } = useFilterQuery()
-
 
     const { attributes, brands } = selectedFilters
 
@@ -65,8 +65,19 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
     }, [data])
 
     return (
-        <>
-            <div className="grid w-full grid-cols-12 gap-6">
+        <div className="flex flex-col">
+            <Breadcrumb
+                className="mt-6 px-4"
+                data={
+                    data?.pages[0]?.result?.category?.hierarchyCategories?.map(
+                        (category) => ({
+                            title: category.name,
+                            url: `/search/${category.slug}`,
+                        })
+                    ) ?? []
+                }
+            />
+            <div className="grid w-full grid-cols-12 gap-2">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     {!isDesktop && (
                         <div className="flex w-full flex-row items-center justify-between">
@@ -102,7 +113,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
                         </div>
                     )}
                 </div>
-
                 {isLoading ? (
                     <SkeletonCard className="col-span-3 my-0 h-96" />
                 ) : (
@@ -111,7 +121,6 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
                         filters={filters}
                     />
                 )}
-
                 {isLoading ? (
                     <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
                 ) : (
@@ -160,7 +169,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
                     </div>
                 )}
             </div>
-        </>
+        </div>
     )
 }
 export default ProductsList
