@@ -9,7 +9,6 @@ import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
 import { ProductGrid } from '@/components/homePageWidgets/ProductsGrid'
 import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
-import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 
@@ -156,6 +155,57 @@ export default async function IndexPage({
             )}
 
             <CarouselCategoriesBottom />
+
+            {/* fake data */}
+            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                    className="h-[350px]"
+                />
+            )}
+
+            {/* fake data */}
+            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                />
+            )}
+
+            {/* fake data */}
+            <CarouselProducts
+                title="محبوبترین های مشتریان"
+                subTitle="اولین کسی باشید که محصولات جدید را مشاهده و خریداری می‌کند."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                isBanner
+                src="/widgets-categoryPromotionalBanner/1.webp"
+                data={fakeDataProduct}
+            />
+
+            {/* fake data */}
+            <CarouselProducts
+                title="مجموعه های ویژه"
+                subTitle="مجموعه‌هایی منتخب و اختصاصی برای شما — خرید بر اساس موضوع، سبک یا فصل."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
 
             {shopByBrand && (
                 <ShopByBrand

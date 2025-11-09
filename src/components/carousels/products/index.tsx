@@ -18,6 +18,8 @@ type Props = WidgetsType<ProductPLP> & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     children?: ReactNode
     icon?: ReactNode
+    isBanner?: boolean
+    src?: string
 }
 
 export default function CarouselProducts({
@@ -31,6 +33,8 @@ export default function CarouselProducts({
     responsive,
     children,
     icon,
+    isBanner,
+    src,
 }: Props) {
     if (data?.length === 0) return null
 
@@ -52,34 +56,46 @@ export default function CarouselProducts({
             </div>
         )
 
-    const defaultResponsive = {
-        320: {
-            slidesPerView: 2.3,
-            spaceBetween: 8,
-        },
-        420: {
-            slidesPerView: 2.5,
-            spaceBetween: 8,
-        },
-        768: {
-            slidesPerView: 2.8,
-            spaceBetween: 12,
-        },
-        992: {
-            slidesPerView: 3.5,
-            spaceBetween: 16,
-        },
-        1024: {
-            slidesPerView: 4,
-            spaceBetween: 24,
-        },
-        1280: {
-            slidesPerView: 4.5,
-            spaceBetween: 30,
-        },
-    }
+    const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> =
+        isBanner
+            ? {
+                  320: {
+                      slidesPerView: 2.3,
+                      spaceBetween: 16,
+                  },
+                  992: {
+                      slidesPerView: 2,
+                      spaceBetween: 24,
+                  },
+              }
+            : {
+                  320: {
+                      slidesPerView: 2.3,
+                      spaceBetween: 8,
+                  },
+                  420: {
+                      slidesPerView: 2.5,
+                      spaceBetween: 8,
+                  },
+                  768: {
+                      slidesPerView: 2.8,
+                      spaceBetween: 12,
+                  },
+                  992: {
+                      slidesPerView: 3.5,
+                      spaceBetween: 16,
+                  },
+                  1024: {
+                      slidesPerView: 4,
+                      spaceBetween: 24,
+                  },
+                  1280: {
+                      slidesPerView: 4.5,
+                      spaceBetween: 30,
+                  },
+              }
     return (
-        <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
+        <ContainerPrimary>
             <Carousel
                 title={discountTime ? <Title /> : title}
                 icon={icon}
@@ -88,7 +104,9 @@ export default function CarouselProducts({
                 prevID={`prevId-${random}`}
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
-                className={cn('items-stretch', classNameCarousel)}
+                className={cn('items-stretch', className)}
+                src={src}
+                isBanner={isBanner}
             >
                 {children ??
                     data?.map((product) => (

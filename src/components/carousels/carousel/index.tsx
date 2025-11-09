@@ -8,6 +8,8 @@ import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import CarouselNavigationButton from './NavigationButton'
 import Title from './Title'
 import { ReactNode } from 'react'
+import Image, { ImageProps } from 'next/image'
+import { cn } from '@/lib/utils'
 
 type Props = Children & {
     title?: ReactNode
@@ -19,6 +21,8 @@ type Props = Children & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
     className?: string
+    isBanner?: boolean
+    src?: string
 }
 
 export default function Carousel(props: Props) {
@@ -33,33 +37,51 @@ export default function Carousel(props: Props) {
         onSlideChange,
         className,
         icon,
+        isBanner,
+        src = '',
     } = props
 
     return (
-        <div className="relative space-y-4">
+        <div className={cn('relative space-y-4', className)}>
             {title && <Title {...{ title, url, subTitle, icon }} />}
 
-            <Swiper
-                modules={[Navigation, Autoplay]}
-                breakpoints={responsive}
-                navigation={{
-                    nextEl: `#${nextID}`,
-                    prevEl: `#${prevID}`,
-                }}
-                loop={false}
-                // autoplay={{
-                //     delay: 2500,
-                //     disableOnInteraction: false,
-                // }}
-                onSlideChange={onSlideChange}
-                dir={dir}
-                className={className}
+            <div
+                className={cn(
+                    'w-full',
+                    isBanner ? 'lg:grid lg:grid-cols-2 lg:gap-6' : ''
+                )}
             >
-                {props.children}
-            </Swiper>
-
-            {/* navigation buttons */}
-            <CarouselNavigationButton {...{ nextID, prevID }} />
+                <div className="relative">
+                    <Swiper
+                        modules={[Navigation, Autoplay]}
+                        breakpoints={responsive}
+                        navigation={{
+                            nextEl: `#${nextID}`,
+                            prevEl: `#${prevID}`,
+                        }}
+                        loop={false}
+                        // autoplay={{
+                        //     delay: 2500,
+                        //     disableOnInteraction: false,
+                        // }}
+                        onSlideChange={onSlideChange}
+                        dir={dir}
+                    >
+                        {props.children}
+                    </Swiper>
+                    {/* navigation buttons */}
+                    <CarouselNavigationButton {...{ nextID, prevID }} />
+                </div>
+                {isBanner && (
+                    <Image
+                        src={src}
+                        alt=""
+                        width={644}
+                        height={447}
+                        className="overflow-hidden rounded-[20px] max-md:hidden"
+                    />
+                )}
+            </div>
         </div>
     )
 }
