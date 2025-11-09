@@ -5,10 +5,10 @@ import ContainerPrimary from '@/components/containers/primary'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
-import { SwiperSlide } from 'swiper/react'
-import DiscountCountdown from './DiscountCountdown'
-import { SwiperOptions } from 'swiper/types'
 import { ReactNode } from 'react'
+import { SwiperSlide } from 'swiper/react'
+import { SwiperOptions } from 'swiper/types'
+import DiscountCountdown from './DiscountCountdown'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
@@ -27,24 +27,19 @@ export default function CarouselProducts({
     viewAll,
     className,
     classNameCarousel,
-    discountTime,
+    discountTime, // 2025-12-31T23:59:59Z
     responsive,
     children,
     icon,
 }: Props) {
     if (data?.length === 0) return null
 
-    const generateId = (base: string) =>
-        base.toLocaleLowerCase().split(' ').join('-')
-
-    const name = generateId(title ?? 'carousel')
-    const nextID = `${name}-nextId`
-    const prevID = `${name}-prevId`
+    const random = Math.random().toString(36).substring(2, 9)
 
     const Title = () =>
         discountTime && (
             <div className="flex items-center gap-4">
-                <h2 className="text-base font-bold capitalize leading-tight lg:text-[2rem]">
+                <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
                     {title}
                 </h2>
                 <DiscountCountdown
@@ -57,42 +52,41 @@ export default function CarouselProducts({
             </div>
         )
 
+    const defaultResponsive = {
+        320: {
+            slidesPerView: 2.3,
+            spaceBetween: 8,
+        },
+        420: {
+            slidesPerView: 2.5,
+            spaceBetween: 8,
+        },
+        768: {
+            slidesPerView: 2.8,
+            spaceBetween: 12,
+        },
+        992: {
+            slidesPerView: 3.5,
+            spaceBetween: 16,
+        },
+        1024: {
+            slidesPerView: 4,
+            spaceBetween: 24,
+        },
+        1280: {
+            slidesPerView: 4.5,
+            spaceBetween: 30,
+        },
+    }
     return (
         <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
             <Carousel
                 title={discountTime ? <Title /> : title}
                 icon={icon}
                 subTitle={subTitle}
-                nextID={nextID}
-                prevID={prevID}
-                responsive={
-                    responsive ?? {
-                        320: {
-                            slidesPerView: 2.3,
-                            spaceBetween: 8,
-                        },
-                        420: {
-                            slidesPerView: 2.5,
-                            spaceBetween: 8,
-                        },
-                        768: {
-                            slidesPerView: 2.8,
-                            spaceBetween: 12,
-                        },
-                        992: {
-                            slidesPerView: 3.5,
-                            spaceBetween: 16,
-                        },
-                        1024: {
-                            slidesPerView: 4,
-                            spaceBetween: 24,
-                        },
-                        1280: {
-                            slidesPerView: 4.5,
-                            spaceBetween: 30,
-                        },
-                    }
-                }
+                nextID={`nextId-${random}`}
+                prevID={`prevId-${random}`}
+                responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
                 className={cn('items-stretch', classNameCarousel)}
             >

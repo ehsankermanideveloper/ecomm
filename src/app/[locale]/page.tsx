@@ -1,3 +1,4 @@
+import BannersMiddle from '@/components/banners/middle'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
 import { fakeDataProduct } from '@/components/carousels/products/fakeData'
@@ -78,11 +79,53 @@ export default async function IndexPage({
                 />
             )}
 
+            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                />
+            )}
+
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
 
                     data={mostPopularCategories?.data?.slice(0, 2) ?? []}
+                />
+            )}
+
+            <BannersMiddle />
+
+            {/* fake data */}
+            <CarouselProducts
+                title="پیشنهادهای محدود به زمان!"
+                discountTime="2025-12-31T23:59:59Z"
+                subTitle="فرصت را از دست ندهید — تخفیف‌های ویژه‌ای که به‌زودی پایان می‌یابند!"
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
+
+            {/* fake data */}
+            {hotProductsOfTheWeek && (
+                <ProductGrid
+                    {...hotProductsOfTheWeek}
+                    subTitle="محصولاتی که امروز بیشترین فروش را داشته‌اند — ببینید مردم چه چیزی را دوست دارند!"
+                />
+            )}
+
+            {mostPopularCategories?.data && (
+                <CategoriesPromotionalStaticBanner
+                    // title={mostPopularCategories?.title}
+
+                    data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
             )}
 
@@ -97,10 +140,7 @@ export default async function IndexPage({
                 data={fakeDataProduct}
             />
 
-            {/* {hotProductsOfTheWeek && (
-                <ShowProductsByGrid {...hotProductsOfTheWeek} />
-            )} */}
-
+            {/* fake data */}
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
@@ -110,6 +150,7 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
+                    className="h-[350px]"
                 />
             )}
 
@@ -119,18 +160,10 @@ export default async function IndexPage({
                     data={shopByBrand?.data ?? []}
                 />
             )}
-            {mostPopularCategories?.data && (
-                <CategoriesPromotionalStaticBanner
-                    // title={mostPopularCategories?.title}
-
-                    data={mostPopularCategories?.data?.slice(2, 4) ?? []}
-                />
-            )}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
-            {/* <BannersMiddle /> */}
             {/* {featuredThisWeek && (
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
             )} */}
