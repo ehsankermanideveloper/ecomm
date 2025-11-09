@@ -100,7 +100,7 @@ export default function ProductPageDesktop({
             </div>
 
             <div id="left-container" className="col-span-5 pe-2">
-                <ProductInfo productSSR={productSSR ?? null} />
+                <ProductInfo productSSR={productSSR} />
             </div>
         </section>
     )
