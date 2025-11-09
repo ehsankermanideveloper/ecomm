@@ -127,7 +127,7 @@ export default function ButtonAddToCart({
                 aria-label={t('addToCart')}
             >
                 {minimal ? (
-                    <>{t('addToCart-minimal')}</>
+                    <>{t('addToCart')}</>
                 ) : (
                     <>
                         <ShoppingCart /> {t('addToCart')}
@@ -138,29 +138,26 @@ export default function ButtonAddToCart({
 
     if (amount && amount > 0 && !productInstanceId && productOnCart)
         return (
-            <div className="flex w-full flex-row items-center justify-between gap-7">
-                <div className="flex h-12 flex-row items-center justify-center">
-                    <Button
-                        disabled={qty <= 1}
-                        onClick={handleMinesQty}
-                        variant={'outline'}
-                        className="text text-xl rounded-te-none rounded-be-none"
-                    >
-                        -
-                    </Button>
-                    <Button
-                        variant={'outline'}
-                        className="w-10 cursor-default rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm text-grayscale-950"
-                    >
-                        {qty}
-                    </Button>
+            <div className="flex w-full flex-row items-center gap-4">
+                <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300">
                     <Button
                         disabled={qty >= suggestedInstance?.amount}
                         onClick={handleAddQty}
-                        variant={'outline'}
-                        className="text-xl rounded-ts-none rounded-bs-none"
+                        variant="outline"
+                        className="w-12 border-none p-3 text-xl text-grayscale-950"
                     >
                         +
+                    </Button>
+                    <span className="flex h-12 w-12 items-center justify-center border border-grayscale-300 bg-grayscale-50 p-3 text-lg font-semibold text-grayscale-950">
+                        {qty}
+                    </span>
+                    <Button
+                        disabled={qty <= 1}
+                        onClick={handleMinesQty}
+                        variant="outline"
+                        className="w-12 border-none p-3 text-xl text-grayscale-950"
+                    >
+                        -
                     </Button>
                 </div>
 
@@ -168,7 +165,6 @@ export default function ButtonAddToCart({
                     className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
                     open={open}
                     onClose={() => setOpen(false)}
-                    // closeTime={open ? 4000 : undefined}
                     modalName=""
                     trigger={''}
                     component={() => (
@@ -178,18 +174,10 @@ export default function ButtonAddToCart({
                         />
                     )}
                 />
-                <Link href={'/cart'} className="w-full">
-                    <Button
-                        variant={'outline'}
-                        data-testid="addToCart"
-                        className={cn(
-                            'w-full gap-2 border-primary-600 font-semibold text-primary-600',
-                            className
-                        )}
-                        aria-label={t('cart')}
-                    >
-                        <ShoppingCart /> {t('cart')}
-                    </Button>
+                <Link href={'/cart'} className="px-5 py-3">
+                    <span className="text-md font-semibold text-primary-600 underline">
+                        {t('cart-view')}
+                    </span>
                 </Link>
             </div>
         )
@@ -205,7 +193,7 @@ export default function ButtonAddToCart({
                 aria-label={t('addToCart')}
             >
                 {minimal ? (
-                    <>{t('addToCart-minimal')}</>
+                    <>{t('addToCart')}</>
                 ) : (
                     <>
                         <ShoppingCart /> {t('addToCart')}
@@ -227,7 +215,7 @@ export default function ButtonAddToCart({
                 aria-label={t('addToCart')}
             >
                 {minimal ? (
-                    <>{t('addToCart-minimal')}</>
+                    <>{t('addToCart')}</>
                 ) : (
                     <>
                         <ShoppingCart /> {t('addToCart')}

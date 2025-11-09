@@ -1,20 +1,18 @@
-import { FC, Fragment } from 'react'
-import { useTranslations } from 'next-intl'
+import { FC } from 'react'
 
 import ProductTitle from './ProductTitle'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import Divider from '@/components/divider'
 import FeatureSelect from '@/components/product/features/select'
 import FeatureColors from '@/components/product/features/colors'
+import ButtonAddToCart from '@/components/buttons/addToCart'
 
 interface IProps {
     productSSR: GetProductBySlugResult | null
 }
 
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
-    const t = useTranslations()
     const { attributes, suggestedInstance, product, selectedInstance } =
         useProductData()
 
@@ -48,9 +46,11 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
                             </li>
                         )
                     })}
-                    <div className="h-[1px] w-full bg-grayscale-200" />
                 </ul>
             )}
+            <div className="h-[1px] w-full bg-grayscale-200" />
+
+            <ButtonAddToCart className="w-full" />
         </section>
     )
 }
