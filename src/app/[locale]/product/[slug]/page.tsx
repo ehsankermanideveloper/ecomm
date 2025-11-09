@@ -115,6 +115,15 @@ export async function generateMetadata({
             description,
             alternates: {
                 canonical,
+                languages: {
+                    fa: `${SITE_ORIGIN}/`,
+                    'fa-AF': `${SITE_ORIGIN}/`,
+                    ps: `${SITE_ORIGIN}/ps/`,
+                    'ps-AF': `${SITE_ORIGIN}/ps/`,
+                    en: `${SITE_ORIGIN}/en/`,
+                    'en-AF': `${SITE_ORIGIN}/en/`,
+                    'x-default': `${SITE_ORIGIN}/`,
+                },
             },
         }
     }
@@ -141,12 +150,12 @@ export async function generateMetadata({
         : []
 
     // Hreflang for all known locales
-    const languages = Object.fromEntries(
-        (routing.locales || []).map((loc) => [
-            loc,
-            `${SITE_ORIGIN}/${loc}/product/${slug}`,
-        ])
-    )
+    // const languages = Object.fromEntries(
+    //     (routing.locales || []).map((loc) => [
+    //         loc,
+    //         `${SITE_ORIGIN}/${loc}/product/${slug}`,
+    //     ])
+    // )
 
     // Keywords (optional; harmless but low impact)
     const keywords = [
@@ -167,7 +176,15 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages,
+            languages: {
+                fa: `${SITE_ORIGIN}/product/${slug}`,
+                'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
+                ps: `${SITE_ORIGIN}/ps/product/${slug}`,
+                'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
+                en: `${SITE_ORIGIN}/en/product/${slug}`,
+                'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
+                'x-default': `${SITE_ORIGIN}/product/${slug}`,
+            },
         },
         openGraph: {
             type: 'website',

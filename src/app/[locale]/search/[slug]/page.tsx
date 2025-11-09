@@ -41,6 +41,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
+    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
     const { slug, locale } = params
 
     const t = await getTranslations({ locale })
@@ -66,6 +67,15 @@ export async function generateMetadata({
         description: description || readableSlug,
         alternates: {
             canonical,
+            languages: {
+                fa: `${SITE_ORIGIN}/search/${slug}`,
+                'fa-AF': `${SITE_ORIGIN}/search/${slug}`,
+                ps: `${SITE_ORIGIN}/ps/search/${slug}`,
+                'ps-AF': `${SITE_ORIGIN}/ps/search/${slug}`,
+                en: `${SITE_ORIGIN}/en/search/${slug}`,
+                'en-AF': `${SITE_ORIGIN}/en/search/${slug}`,
+                'x-default': `${SITE_ORIGIN}/search/${slug}`,
+            },
         },
         openGraph: {
             type: 'website',
