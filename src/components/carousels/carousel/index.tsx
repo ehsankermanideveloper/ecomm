@@ -2,14 +2,14 @@
 import { Children } from '@/_types'
 import useDir from '@/hooks/useDir'
 import { Locale } from '@/i18n/routing'
+import { cn } from '@/lib/utils'
+import Image from 'next/image'
+import { ReactNode } from 'react'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import CarouselNavigationButton from './NavigationButton'
 import Title from './Title'
-import { ReactNode } from 'react'
-import Image, { ImageProps } from 'next/image'
-import { cn } from '@/lib/utils'
 
 type Props = Children & {
     title?: ReactNode

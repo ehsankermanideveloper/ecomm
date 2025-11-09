@@ -16,7 +16,7 @@ export default function CarouselNavigationButton({
 }: Props) {
     const dir = useDir()
     const classBtn =
-        '-mb-5  -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg'
+        '-mb-5 -mt-5 flex aspect-square w-10 items-center justify-center rounded-full bg-white shadow-lg'
 
     return (
         <div

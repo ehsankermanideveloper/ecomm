@@ -21,7 +21,7 @@ export default function SpacialDiscounts({
 }: SpacialDiscountsProps) {
     return (
         <ContainerPrimary>
-            <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
+            <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:ps-4 lg:pt-6">
                 <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
                     <Image
                         alt="Spacial Discounts"
