@@ -9,7 +9,7 @@ import FeatureColors from '@/components/product/features/colors'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowProperties from '@/components/product/info/ShowProperties'
 import WarrantySection from './WarrantySection'
-import DeliverySection from './deliverySection'
+import DeliverySection from './DeliverySection'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
