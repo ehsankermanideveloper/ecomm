@@ -109,6 +109,10 @@ export default function ProductPageDesktop({
                 categorySlug={product?.category?.slug}
                 productId={product?.id}
             />
+
+            <ProductReviews
+                productInstanceSlug={suggestedInstance?.slug ?? ''}
+            />
         </section>
     )
 }

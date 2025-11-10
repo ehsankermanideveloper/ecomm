@@ -20,15 +20,20 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     if (data?.result?.length === 0)
         return (
-            <ContainerPrimary className={cn("",className)}>
+            <ContainerPrimary className={cn('', className)}>
                 <CustomerRatings productInstanceId={productInstanceSlug} />
             </ContainerPrimary>
         )
 
-    if (data?.result?.length ?? 0)
+    if (data?.result?.length)
         return (
-            <ContainerPrimary className={cn("flex flex-row items-start justify-start",className)}>
-                <ContainerProduct className="ms-0 mt-10 pt-3 text-start">
+            <ContainerPrimary
+                className={cn(
+                    'flex flex-row items-start justify-start bg-red-400',
+                    className
+                )}
+            >
+                <ContainerProduct className="ms-0 pt-3 text-start">
                     <CustomerRatings productInstanceId={productInstanceSlug} />
 
                     {(data?.result?.length ?? 0) > 0 && (

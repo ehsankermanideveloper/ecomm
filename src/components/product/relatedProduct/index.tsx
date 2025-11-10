@@ -30,8 +30,6 @@ const RelatedProduct: FC<RelatedProductProps> = ({
         productId,
     })
 
-    console.log(data)
-
     const title = useMemo(
         () => translateProduct('products-related'),
         [translateProduct]
