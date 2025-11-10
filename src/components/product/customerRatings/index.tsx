@@ -39,20 +39,20 @@ export default function CustomerRatings({
     }
 
     return (
-        <>
-            <h2 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
+        <section className="flex flex-col gap-8">
+            <h2 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
                 {translateProduct('customer-review')}
             </h2>
 
             <div className="flex items-start">
                 <div className="flex w-full flex-col items-start gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
-                        <p className="text-base font-normal text-base-black">
+                        <p className="text-base font-normal text-grayscale-950">
                             {t('Your-experience-is-valuable')}
                         </p>
                     ) : (
                         <>
-                            <p className="text-[2rem] font-bold leading-tight lg:text-[4rem]">
+                            <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
                                 {data?.result?.avg?.toFixed(1)} {t('outOf')} 5
                             </p>
 
@@ -60,7 +60,7 @@ export default function CustomerRatings({
                                 rate={Number(data?.result?.avg)}
                                 number={data?.result?.total ?? 0}
                                 className="text-lg"
-                                sizeStar="24"
+                                sizeStar="20"
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
 
@@ -85,6 +85,7 @@ export default function CustomerRatings({
                         >
                             {t('writeAReview')}
                         </button>
+
                         {open && (
                             <Modal2
                                 trigger={''}
@@ -120,6 +121,6 @@ export default function CustomerRatings({
                     />
                 )}
             </div>
-        </>
+        </section>
     )
 }
