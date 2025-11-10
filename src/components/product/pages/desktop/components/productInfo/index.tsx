@@ -38,23 +38,31 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             <div className="h-[1px] w-full bg-grayscale-200" />
 
             {product && !product?.isSimpleProduct && (
-                <ul className="flex flex-col gap-6">
-                    {attributes?.map((item, index) => {
-                        return (
-                            <li key={index}>
-                                {item?.field.type === 'select' && (
-                                    <FeatureSelect {...item} index={index} />
-                                )}
+                <>
+                    <ul className="flex flex-col gap-6">
+                        {attributes?.map((item, index) => {
+                            return (
+                                <li key={index}>
+                                    {item?.field.type === 'select' && (
+                                        <FeatureSelect
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
 
-                                {item?.field.type === 'color' && (
-                                    <FeatureColors {...item} index={index} />
-                                )}
-                            </li>
-                        )
-                    })}
-                </ul>
+                                    {item?.field.type === 'color' && (
+                                        <FeatureColors
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+                                </li>
+                            )
+                        })}
+                    </ul>
+                    <div className="h-[1px] w-full bg-grayscale-200" />
+                </>
             )}
-            <div className="h-[1px] w-full bg-grayscale-200" />
 
             <ButtonAddToCart className="w-full" />
 

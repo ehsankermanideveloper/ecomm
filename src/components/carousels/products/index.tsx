@@ -1,7 +1,8 @@
 'use client'
+
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductItem from '@/components/productList/products/ProductItem'
+import ProductDetailsItem from '@/components/productList/products/ProductDetailsItem'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
@@ -29,7 +30,7 @@ export default function CarouselProducts({
     const prevID = `${name}-prevId`
 
     return (
-        <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
+        <ContainerPrimary className={cn('', className)}>
             <Carousel
                 title={title}
                 subTitle={subTitle}
@@ -65,8 +66,7 @@ export default function CarouselProducts({
             >
                 {data?.map((product) => (
                     <SwiperSlide key={product?.productId}>
-                        <ProductItem product={product} className="h-full" />
-                        {/* <CardProduct {...product} /> */}
+                        <ProductDetailsItem product={product} />
                     </SwiperSlide>
                 ))}
             </Carousel>

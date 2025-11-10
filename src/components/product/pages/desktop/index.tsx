@@ -69,39 +69,46 @@ export default function ProductPageDesktop({
     ]
 
     return (
-        <section className="grid grid-cols-12 gap-6 px-16">
-            <div className="col-span-12 pt-6">
-                <Breadcrumb
-                    data={
-                        product?.category?.hiararchyCategories?.map(
-                            (category) => ({
-                                title: category.name,
-                                url: `/search/${category.slug}`,
-                            })
-                        ) ?? []
-                    }
-                />
+        <section className="flex flex-col gap-16 px-16">
+            <div className="grid grid-cols-12 gap-6">
+                <div className="col-span-12 pt-6">
+                    <Breadcrumb
+                        data={
+                            product?.category?.hiararchyCategories?.map(
+                                (category) => ({
+                                    title: category.name,
+                                    url: `/search/${category.slug}`,
+                                })
+                            ) ?? []
+                        }
+                    />
+                </div>
+
+                <div
+                    id="right-container"
+                    className="col-span-7 flex flex-col gap-12"
+                >
+                    <div className="h-[600px] w-full bg-[#F2F2F2]" />
+
+                    <ProductData
+                        highlights={highlights}
+                        description={description}
+                        fieldsValue={fieldsValue}
+                        faqList={faqList}
+                    />
+
+                    {sellers.length > 0 && <Sellers />}
+                </div>
+
+                <div id="left-container" className="col-span-5 pe-2">
+                    <ProductInfo productSSR={productSSR} />
+                </div>
             </div>
 
-            <div
-                id="right-container"
-                className="col-span-7 flex flex-col gap-12"
-            >
-                <div className="h-[600px] w-full bg-[#F2F2F2]" />
-
-                <ProductData
-                    highlights={highlights}
-                    description={description}
-                    fieldsValue={fieldsValue}
-                    faqList={faqList}
-                />
-
-                {sellers.length > 0 && <Sellers />}
-            </div>
-
-            <div id="left-container" className="col-span-5 pe-2">
-                <ProductInfo productSSR={productSSR} />
-            </div>
+            <RelatedProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
+            />
         </section>
     )
 }

@@ -32,7 +32,7 @@
     "from": "از",
     "now": "اکنون",
     "review": "نظر",
-    "reviews": "نظرات",
+    "reviews": "نظر",
     "review-title": "نظر خود را بیان کنید",
     "details": "جزئیات",
     "addToCart": "افزودن به سبد",
@@ -357,7 +357,7 @@
     "not-descriptions": "توضیحاتی موجود نیست.",
     "not-specification": "مشخصاتی موجود نیست.",
     "customer-review": "امتیاز و نظرات مشتریان",
-    "products-related": "محصولات مرتبط",
+    "products-related": "محصولات مرتبط با این کالا",
     "quantity": "تعداد",
     "EnterPostalAddress": "آدرس پستی را وارد کنید",
     "ThisFieldIsRequired": "این فیلد الزامی است",
@@ -757,5 +757,6 @@
     "free-return": "بازگشت رایگان تا ۱۰ روز",
     "delivery-types": "روش‌های ارسال",
     "qased-free-delivery": "ارسال استاندارد رایگان توسط «قاصد»",
-    "sold-products": "کالای فروخته‌شده"
+    "sold-products": "کالای فروخته‌شده",
+    "related-product-subtitle": "سایر آیتم‌هایی که ممکن است برایتان جالب باشد."
 }

@@ -28,6 +28,7 @@ export type ProductPLP = {
     instanceCount?: string
     salesCount?: string
     colorOptions?: string[]
+    productInstanceIds?: string[]
     gallery?: {
         url: string
         fileId: string
@@ -113,7 +114,8 @@ export const useGetProductList = ({
         queryKey: ['productList', query, slug, sort],
 
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
-            const response = await fetchWithAuthWithoutTranslate(`/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
+            const response = await fetchWithAuthWithoutTranslate(
+                `/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },

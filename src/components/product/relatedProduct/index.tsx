@@ -30,8 +30,15 @@ const RelatedProduct: FC<RelatedProductProps> = ({
         productId,
     })
 
+    console.log(data)
+
     const title = useMemo(
         () => translateProduct('products-related'),
+        [translateProduct]
+    )
+
+    const subtitle = useMemo(
+        () => translateProduct('related-product-subtitle'),
         [translateProduct]
     )
 
@@ -40,9 +47,10 @@ const RelatedProduct: FC<RelatedProductProps> = ({
     }
 
     return (
-        <ContainerPrimary className="pb-10 px-0">
+        <ContainerPrimary className="px-0">
             <CarouselProducts
                 title={title}
+                subTitle={subtitle}
                 data={data?.result}
                 viewAll={{
                     exist: true,

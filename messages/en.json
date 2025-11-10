@@ -100,7 +100,7 @@
     "from": "From",
     "now": "Now",
     "review": "Review",
-    "reviews": "Reviews",
+    "reviews": "Review",
     "details": "Details",
     "review-title": "Describe your point of view",
     "review-anonymously": "Post a comment anonymously",
@@ -757,5 +757,6 @@
     "free-return": "Free return within 10 days",
     "delivery-types": "Delivery methods",
     "qased-free-delivery": "Free standard delivery by 'Qased'",
-    "sold-products": "Sold products"
+    "sold-products": "Sold products",
+    "related-product-subtitle": "Other items you might find interesting."
 }
