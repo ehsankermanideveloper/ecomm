@@ -4,6 +4,7 @@ import ProductTitle from './ProductTitle'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
+import { Separator } from '@/components/ui/separator'
 import FeatureSelect from '@/components/product/features/select'
 import FeatureColors from '@/components/product/features/colors'
 import ButtonAddToCart from '@/components/buttons/addToCart'
@@ -35,7 +36,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
                 suggestedInstance={suggestedInstance}
                 productId={product?.id || ''}
             />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             {product && !product?.isSimpleProduct && (
                 <>
@@ -60,7 +61,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
                             )
                         })}
                     </ul>
-                    <div className="h-[1px] w-full bg-grayscale-200" />
+                    <Separator />
                 </>
             )}
 
@@ -69,10 +70,10 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             <ShowProperties productSSR={productSSR} />
 
             <WarrantySection />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <DeliverySection />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <ShopSection store={selectedInstanceP?.store} />
         </section>

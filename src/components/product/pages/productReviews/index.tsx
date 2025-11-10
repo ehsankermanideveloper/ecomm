@@ -29,7 +29,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
         return (
             <ContainerPrimary
                 className={cn(
-                    'flex flex-row items-start justify-start bg-red-400',
+                    'flex flex-row items-start justify-start',
                     className
                 )}
             >

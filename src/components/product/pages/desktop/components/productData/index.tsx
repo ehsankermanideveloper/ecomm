@@ -9,6 +9,7 @@ import Specifications from './specifications'
 import ReturnPolicy from './ReturnPolicy'
 import { TFaqItem } from '@/types/product'
 import ProductFaq from './productFaq'
+import { Separator } from '@/components/ui/separator'
 
 interface IProps {
     highlights: Product['highlights']
@@ -28,7 +29,7 @@ const ProductData: FC<IProps> = ({
     return (
         <section className="flex flex-col gap-5">
             <Services />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <span className="text-xl font-bold text-grayscale-950">
                 {t('about-item')}
@@ -37,21 +38,21 @@ const ProductData: FC<IProps> = ({
             {highlights && highlights?.length > 0 && (
                 <>
                     <Highlights highlights={highlights} />
-                    <div className="h-[1px] w-full bg-grayscale-200" />
+                    <Separator />
                 </>
             )}
 
             <ProductDescription description={description} />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <Specifications fieldsValue={fieldsValue} />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <ReturnPolicy />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
 
             <ProductFaq faqList={faqList} />
-            <div className="h-[1px] w-full bg-grayscale-200" />
+            <Separator />
         </section>
     )
 }

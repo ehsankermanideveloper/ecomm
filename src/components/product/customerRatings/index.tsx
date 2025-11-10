@@ -40,9 +40,10 @@ export default function CustomerRatings({
 
     return (
         <>
-            <h3 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
+            <h2 className="mb-3 text-lg font-bold text-black lg:mb-10 lg:text-[2rem] lg:leading-tight">
                 {translateProduct('customer-review')}
-            </h3>
+            </h2>
+
             <div className="flex items-start">
                 <div className="flex w-full flex-col items-start gap-5 lg:w-auto">
                     {data?.result?.avg === null ? (
