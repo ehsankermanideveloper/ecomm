@@ -21,6 +21,7 @@ import useShowModal from '../ShowModalWithRedux/useShowModal'
 import useLoading from '@/hooks/useLoading'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -43,6 +44,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { hideModal } = useShowModal()
     const { setLoading } = useLoading()
     const [showMessage, setShowMessage] = useState(false)
+    const { userData } = useUserData()
 
     const dispatch = useAppDispatch()
 
@@ -177,6 +179,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 dir="ltr"
                                 className="cursor-pointer text-primary-600 underline"
                                 onClick={() => {
+                                    if (userData?.phone || userData?.email)
+                                        return
                                     setParamsFn({
                                         formType: FormType.getUserName,
                                     })

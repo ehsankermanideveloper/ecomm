@@ -14,6 +14,7 @@ import Description from './components/Description'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { forgotPassword } from '@/queries/auth/forgotPassword'
 import { InputType } from './VerifyEmailOrMobile'
+import useUserData from '@/queries/user/useUserData'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -26,7 +27,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     className,
 }) => {
     const t = useTranslations()
-    const translateAuth = useTranslations()
+    const { userData } = useUserData()
     const {
         watch,
         register,
@@ -43,7 +44,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     } = useSendOTP()
 
     const { param, setParamsFn } = useParams()
-     const typeOfUserName = param(ParamsEnum.typeOfUserName)
+    const typeOfUserName = param(ParamsEnum.typeOfUserName)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
@@ -85,9 +86,9 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
     }, [sendCodeResult])
 
     const validateInput = (value: string) => {
-        if (!value) return translateAuth('message-email-required')
+        if (!value) return t('message-email-required')
         if (emailRegex.test(value) || phoneNumberRegex.test(value)) return true
-        return translateAuth('message-email-valid')
+        return t('message-email-valid')
     }
 
     return (
@@ -98,7 +99,7 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
             <div className="flex flex-col justify-start gap-1">
                 <TitlePage title={t('forgot-password')} />
                 <Description
-                    description={translateAuth(
+                    description={t(
                         'Use-your-registered-phone-number-to-get-back-into-your-account'
                     )}
                 />
@@ -145,28 +146,32 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
-                 {typeOfUserName === InputType.VerifyEmail ? (
-                    <TitlePage title={translateAuth('Verify-Email-Address')} />
+                {typeOfUserName === InputType.VerifyEmail ? (
+                    <TitlePage title={t('Verify-Email-Address')} />
                 ) : (
-                    <TitlePage title={translateAuth('verify-mobile-number')} />
+                    <TitlePage title={t('verify-mobile-number')} />
                 )}
             </Button>
-            <Description
-                className="mx-auto mt-10"
-                description={
-                    <>
-                        {t('remember-your-password')}
-                        <span
-                            className="cursor-pointer font-semibold text-primary-600 underline"
-                            onClick={() =>
-                                setParamsFn({ formType: FormType.getUserName })
-                            }
-                        >
-                            {t('sign-in')}
-                        </span>
-                    </>
-                }
-            />
+            {!(userData?.phone || userData?.email) && (
+                <Description
+                    className="mx-auto mt-10"
+                    description={
+                        <>
+                            {t('remember-your-password')}
+                            <span
+                                className="cursor-pointer font-semibold text-primary-600 underline"
+                                onClick={() =>
+                                    setParamsFn({
+                                        formType: FormType.getUserName,
+                                    })
+                                }
+                            >
+                                {t('sign-in')}
+                            </span>
+                        </>
+                    }
+                />
+            )}
         </form>
     )
 }

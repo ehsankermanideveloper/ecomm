@@ -15,6 +15,7 @@ import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { useCountdown } from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import useUserData from '@/queries/user/useUserData'
 
 export enum InputType {
     VerifyEmail = 'EMAIL',
@@ -34,8 +35,9 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
     const t = useTranslations()
 
     const { param, setParamsFn } = useParams()
+    const { userData } = useUserData()
 
-    const ttl = 120//param(ParamsEnum.ttl)
+    const ttl = 120 //param(ParamsEnum.ttl)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)
     const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
@@ -99,7 +101,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                         : t('Verify-Mobile-Number')
                 }
             />
-            
+
             <Description
                 description={
                     <>
@@ -108,6 +110,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                             dir="ltr"
                             className="cursor-pointer text-primary-600 underline"
                             onClick={() => {
+                                if (userData?.phone || userData?.email) return
                                 setParamsFn({ formType: FormType.getUserName })
                             }}
                         >
@@ -119,7 +122,6 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                     </>
                 }
             />
-
 
             <div className="mx-auto w-fit justify-center">
                 <div style={{ direction: 'ltr' }}>
