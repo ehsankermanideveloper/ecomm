@@ -12,6 +12,7 @@ import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 
 interface ChangePasswordFormProps {}
 
@@ -34,15 +35,17 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
     const router = useRouter()
     const token = param(ParamsEnum.token) ?? ''
 
-    const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
+    const { hideModal } = useShowModal()
+
+    const { mutate, isPending } = useMutation({
         mutationFn: changePassword,
         onSuccess: ({ success, snackbar }) => {
             if (success) {
-                toast.success(snackbar?.message)
                 setParamsFn({ formType: FormType.getUserName })
-            } else {
-                toast.error(snackbar?.message)
+                hideModal()
             }
+
+            toast[success ? 'success' : 'error'](snackbar?.message)
         },
         onError: (error) => {
             if (error?.message) {
