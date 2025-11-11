@@ -50,7 +50,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         >
             <div
                 className={cn(
-                    'relative rounded-2xl bg-[#F2F2F2] p-2',
+                    'relative rounded-2xl bg-[#F2F2F2]',
                     direction == 'horizontal'
                         ? 'w-full'
                         : 'col-span-6 rounded-e-none'

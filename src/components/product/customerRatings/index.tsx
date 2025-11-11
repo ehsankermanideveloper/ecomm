@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import ReviewCount from '../reviewCount'
+import { Button } from '@/components/ui/button'
 
 export default function CustomerRatings({
     productInstanceId,
@@ -45,7 +46,7 @@ export default function CustomerRatings({
             </h2>
 
             <div className="flex items-start">
-                <div className="flex w-full flex-col items-start gap-5 lg:w-auto">
+                <div className="flex w-full flex-col items-start gap-4 lg:w-auto">
                     {data?.result?.avg === null ? (
                         <p className="text-base font-normal text-grayscale-950">
                             {t('Your-experience-is-valuable')}
@@ -59,7 +60,6 @@ export default function CustomerRatings({
                             <ReviewCount
                                 rate={Number(data?.result?.avg)}
                                 number={data?.result?.total ?? 0}
-                                className="text-lg"
                                 sizeStar="20"
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
@@ -72,10 +72,9 @@ export default function CustomerRatings({
                         </>
                     )}
 
-                    <div className="mt-5 flex gap-5 text-sm font-semibold">
-                        <button
+                    <div className="flex gap-5 text-sm font-semibold">
+                        <Button
                             type="button"
-                            className="ms-auto flex h-10 w-32 items-center justify-center rounded-lg border border-primary-600 bg-primary-600 text-white lg:ms-0"
                             onClick={() => {
                                 if (user) setOpen(true)
                                 else {
@@ -84,7 +83,7 @@ export default function CustomerRatings({
                             }}
                         >
                             {t('writeAReview')}
-                        </button>
+                        </Button>
 
                         {open && (
                             <Modal2

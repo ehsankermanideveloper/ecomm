@@ -31,7 +31,7 @@ export default function ReviewCount({
     return (
         <div
             className={cn(
-                'flex items-center gap-1 text-xs font-normal',
+                'flex items-center gap-1 text-base font-normal',
                 className
             )}
         >
@@ -65,7 +65,7 @@ export default function ReviewCount({
             <span className="mt-1 flex items-center gap-2">
                 {dataReview?.result?.avg ?? rate?.toFixed(1) ?? 0}
                 {number && (
-                    <span className="text-base text-grayscale-950">
+                    <span className="text-base text-grayscale-700">
                         ({number} {t('review')})
                     </span>
                 )}
