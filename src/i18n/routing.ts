@@ -17,6 +17,7 @@ export const routing = defineRouting({
         '/category-mobile': '/category-mobile',
         '/welcome': '/welcome',
         '/search': '/search',
+        '/search/[slug]': '/search/[slug]',
         '/cart': '/cart',
         '/reviews': '/reviews',
         '/faq/account-settings-verification':
