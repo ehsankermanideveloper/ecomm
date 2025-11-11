@@ -12,12 +12,11 @@ import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams as nextUseParams } from 'next/navigation'
 import { type FC } from 'react'
-import { AuthModal } from '../auth/AuthModal'
+import Logout from '../logout/Logout'
 import PopoverCustom from '../popover'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
-import Logout from '../logout/Logout'
 
 interface AccountHeaderProps {}
 
@@ -25,7 +24,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     const { locale } = nextUseParams()
 
     const router = useRouter()
-    const { hideModal, setModal } = useShowModal()
+    const { setModal } = useShowModal()
 
     const { userData, user, status } = useUserData()
 

@@ -7,7 +7,7 @@ import ProductPage from '@/components/product/pages/ProductPage'
 import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_ORIGIN || 'https://4sough.com'
+const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
 
 // ---------- helpers
 function stripHtml(input?: string | { html?: string } | null): string {
@@ -98,6 +98,12 @@ export async function generateMetadata({
     const t = await getTranslations()
     const { slug, locale } = params
 
+    // Canonical
+    const isDefaultLocale = locale === routing.defaultLocale
+    const canonical = isDefaultLocale
+        ? `/product/${slug}`
+        : `/${locale}/product/${slug}`
+
     const productRes = await getProductData({ slug, locale })
     const p = productRes?.result?.product
 
@@ -108,7 +114,16 @@ export async function generateMetadata({
             title,
             description,
             alternates: {
-                canonical: `/product/${slug}`,
+                canonical,
+                languages: {
+                    fa: `${SITE_ORIGIN}/`,
+                    'fa-AF': `${SITE_ORIGIN}/`,
+                    ps: `${SITE_ORIGIN}/ps/`,
+                    'ps-AF': `${SITE_ORIGIN}/ps/`,
+                    en: `${SITE_ORIGIN}/en/`,
+                    'en-AF': `${SITE_ORIGIN}/en/`,
+                    'x-default': `${SITE_ORIGIN}/`,
+                },
             },
         }
     }
@@ -134,16 +149,13 @@ export async function generateMetadata({
           }))
         : []
 
-    // Canonical
-    const canonical = `/product/${slug}`
-
     // Hreflang for all known locales
-    const languages = Object.fromEntries(
-        (routing.locales || []).map((loc) => [
-            loc,
-            `${SITE_ORIGIN}/${loc}/product/${slug}`,
-        ])
-    )
+    // const languages = Object.fromEntries(
+    //     (routing.locales || []).map((loc) => [
+    //         loc,
+    //         `${SITE_ORIGIN}/${loc}/product/${slug}`,
+    //     ])
+    // )
 
     // Keywords (optional; harmless but low impact)
     const keywords = [
@@ -164,7 +176,15 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages,
+            languages: {
+                fa: `${SITE_ORIGIN}/product/${slug}`,
+                'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
+                ps: `${SITE_ORIGIN}/ps/product/${slug}`,
+                'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
+                en: `${SITE_ORIGIN}/en/product/${slug}`,
+                'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
+                'x-default': `${SITE_ORIGIN}/product/${slug}`,
+            },
         },
         openGraph: {
             type: 'website',

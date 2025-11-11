@@ -41,7 +41,7 @@ if (!api) {
 
 type Props = { params: Promise<{ locale: Locale }> }
 
-export default async function FooterContent({ params }: Props) {
+export default async function AboutHome({ params }: Props) {
     const { locale } = await params
     const route = `${api}/v1/settings/by-key/CONTENT_${locale}_homepage`
 

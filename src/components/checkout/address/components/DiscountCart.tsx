@@ -18,12 +18,10 @@ export default function DiscountCart() {
         register,
         handleSubmit,
         reset,
-
         formState: { errors },
+        watch,
     } = useForm<Inputs>()
     const onSubmit: SubmitHandler<Inputs> = (data) => {
-        if (data.code === '') return
-
         addDiscountCart({ code: data.code }).then((res) => {
             if (res?.success) {
                 refetch()
@@ -57,7 +55,11 @@ export default function DiscountCart() {
                     placeholder={t('discount-code')}
                     className="bg-white"
                 />
-                <Button className="bg-primary-100 px-4 py-2.5 text-sm text-primary-600">
+                <Button
+                    type="submit"
+                    className="bg-primary-100 px-4 py-2.5 text-sm text-primary-600"
+                    disabled={!watch('code')}
+                >
                     {t('apply')}
                 </Button>
             </form>

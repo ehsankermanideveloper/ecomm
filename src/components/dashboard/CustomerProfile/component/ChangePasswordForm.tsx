@@ -1,14 +1,14 @@
 'use client'
 import { InputPassword } from '@/components/form/InputPassword'
 import { Button } from '@/components/ui/button'
-import { Link } from '@/navigation'
-import useUserData from '@/queries/user/useUserData'
+import { Link, useRouter } from '@/navigation'
 import { changePasswordAPI } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
@@ -25,7 +25,6 @@ interface IFormInput {
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
-    const { locale } = useParams()
     const {
         register,
         handleSubmit,
@@ -34,13 +33,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         watch,
     } = useForm<IFormInput>()
     const router = useRouter()
-    const { refetch: refetchUserData } = useUserData()
+    const { refetch: refetchUserData, userData } = useUserData()
+    const { setModal, hideModal } = useShowModal()
 
-    const { data, isError, isSuccess, error, mutate, isPending } = useMutation({
+    const { data, isError, isSuccess, error, mutate } = useMutation({
         mutationFn: changePasswordAPI,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            toast[data?.success ? 'success' : 'error'](data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -58,7 +57,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         if (isSuccess && data?.success) {
             refetchUserData()
             handleClose()
-            router.push(`/${locale}/dashboard/profile`)
+            router.push(`/dashboard/profile`)
         } else {
             setError('password', {
                 message: data?.snackbar?.message,
@@ -105,8 +104,19 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             />
 
             <Link
-                // @ts-expect-error
-                href={'/auth?form=getUserNameForgetPassword'}
+                href={{
+                    pathname: '/dashboard/profile',
+                    query: {
+                        formType: 'getUserNameForgetPassword',
+                        type: 'FORGOTPASSWORD',
+                        emailOrPhoneNumber: userData?.phone,
+                        typeOfUserName: 'PHONE',
+                        ttl: 120,
+                    },
+                }}
+                onClick={() => {
+                    setModal('auth')
+                }}
             >
                 <span className="text-base font-medium text-[#3570DB]">
                     {t('password-forget')}

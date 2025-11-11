@@ -18,6 +18,7 @@ import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import useUserData from '@/queries/user/useUserData'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -29,6 +30,7 @@ interface IFormInput {
 }
 const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
     const t = useTranslations()
+    const { userData } = useUserData()
 
     const translateAuth = useTranslations()
     const { setLoading } = useLoading()
@@ -128,6 +130,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                     dir="ltr"
                     className="cursor-pointer text-primary-600 underline"
                     onClick={() => {
+                        if (userData?.phone || userData?.email) return
                         setParamsFn({
                             formType: FormType.getUserName,
                         })
