@@ -15,6 +15,8 @@ import useParams, { ParamsEnum } from './hooks/useParams'
 import TitlePage from './components/TitlePage'
 import { useCountdown } from './hooks/useTimeLeft'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
+import useUserData from '@/queries/user/useUserData'
 
 interface VerifyCodeForgotPasswordProps {}
 
@@ -26,7 +28,8 @@ interface IFormInput {
 const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     const t = useTranslations()
 
-    const { param, setParamsFn, clearParams } = useParams()
+    const { param, setParamsFn } = useParams()
+    const { userData } = useUserData()
 
     const codeTime = param(ParamsEnum.codeTime)
     const ttl = param(ParamsEnum.ttl)
@@ -107,6 +110,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
                             dir="ltr"
                             className="cursor-pointer text-primary-600 underline"
                             onClick={() => {
+                                if (userData?.phone || userData?.email) return
                                 setParamsFn({ formType: FormType.getUserName })
                             }}
                         >
