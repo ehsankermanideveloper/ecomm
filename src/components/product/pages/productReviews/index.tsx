@@ -6,7 +6,8 @@ import type { FC } from 'react'
 import AllReviews from '../../allReviews'
 import CustomerRatings from '../../customerRatings'
 import { cn } from '@/lib/utils'
-import ReviewItem from './ReviewItem'
+import { Separator } from '@/components/ui/separator'
+import ShowReviews from './ShowReviews'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
@@ -34,10 +35,13 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     className
                 )}
             >
-                <ContainerProduct className="ms-0">
+                <ContainerProduct className="flex flex-col gap-8 px-0">
                     <CustomerRatings productInstanceId={productInstanceSlug} />
 
-                    {data?.result?.length > 0 && <ReviewItem />}
+                    <Separator />
+
+                    <ShowReviews />
+                    {/* {data?.result?.length > 0 && <ShowReviews />} */}
                 </ContainerProduct>
             </ContainerPrimary>
         )
