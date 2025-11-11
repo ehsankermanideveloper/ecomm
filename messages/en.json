@@ -759,5 +759,9 @@
     "qased-free-delivery": "Free standard delivery by 'Qased'",
     "sold-products": "Sold products",
     "related-product-subtitle": "Other items you might find interesting.",
-    "show-all-reviews": "View all reviews"
+    "show-all-reviews": "View all reviews",
+    "product-detail": "product details",
+    "send-with": "sold and shipped by",
+    "qased": "Qased",
+    "is-useful": "Was it useful?"
 }

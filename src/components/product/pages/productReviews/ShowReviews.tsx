@@ -8,8 +8,9 @@ import {
 } from '@/components/ui/accordion'
 import ReviewItem from './ReviewItem'
 import { openReviewsCount } from '@/const/product'
+import { ReviewsResultType } from '@/queries/reviews/useReviews'
 
-const result = [
+const result: ReviewsResultType[] = [
     {
         id: '2d483ef1-1927-4773-8afc-088153140a56',
         title: 'سبیشسیبشسیب',
@@ -33,6 +34,9 @@ const result = [
                 },
             },
         ],
+        likeCount: 0,
+        dislikeCount: 0,
+        userReaction: null,
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a42',
@@ -57,6 +61,9 @@ const result = [
                 },
             },
         ],
+        likeCount: 0,
+        dislikeCount: 0,
+        userReaction: null,
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a74',
@@ -81,6 +88,9 @@ const result = [
                 },
             },
         ],
+        likeCount: 1,
+        dislikeCount: 5,
+        userReaction: null,
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a69',
@@ -105,6 +115,9 @@ const result = [
                 },
             },
         ],
+        likeCount: 2,
+        dislikeCount: 3,
+        userReaction: null,
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a52',
@@ -129,6 +142,9 @@ const result = [
                 },
             },
         ],
+        likeCount: 0,
+        dislikeCount: 0,
+        userReaction: null,
     },
 ]
 
@@ -146,7 +162,7 @@ const ShowReviews: FC = () => {
             <AccordionItem value="reviews" className="border-0">
                 <ul className="flex w-full flex-col gap-6">
                     {result.slice(0, openReviewsCount).map((review) => (
-                        <ReviewItem key={review.id} />
+                        <ReviewItem key={review.id} review={review} />
                     ))}
                 </ul>
 
@@ -157,7 +173,10 @@ const ShowReviews: FC = () => {
                                 {result
                                     ?.slice(openReviewsCount)
                                     ?.map((review) => (
-                                        <ReviewItem key={review.id} />
+                                        <ReviewItem
+                                            key={review.id}
+                                            review={review}
+                                        />
                                     ))}
                             </ul>
                         </AccordionContent>

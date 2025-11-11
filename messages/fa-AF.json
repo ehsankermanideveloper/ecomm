@@ -754,10 +754,14 @@
     "seller-fast-delivery": "تحویل توسط «قاصد»",
     "returnable": "قابل بازگشت و تعویض",
     "free-delivery": "اعضای دارای وضعیت «پلاس» از ارسال رایگان آنلاین بهره‌مند می‌شوند.",
-    "free-return": "بازگشت رایگان تا ۱۰ روز",
+    "free-return": "بازگشت رایگان تا 10 روز",
     "delivery-types": "روش‌های ارسال",
     "qased-free-delivery": "ارسال استاندارد رایگان توسط «قاصد»",
     "sold-products": "کالای فروخته‌شده",
     "related-product-subtitle": "سایر آیتم‌هایی که ممکن است برایتان جالب باشد.",
-    "show-all-reviews": "مشاهده همه نظرات"
+    "show-all-reviews": "مشاهده همه نظرات",
+    "product-detail": "جزئیات کالا",
+    "send-with": "فروش و ارسال توسط",
+    "qased": "قاصد",
+    "is-useful": "آیا مفید بود؟"
 }
