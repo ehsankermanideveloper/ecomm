@@ -15,7 +15,7 @@ export const protectedRoutes = [
     '/checkout',
 ]
 
-export const localePrefix: LocalePrefix<typeof locales> = 'always'
+// export const localePrefix: LocalePrefix<typeof locales> = 'always'
 
 export const port = process.env.PORT || 3000
 export const host = process.env.VERCEL_URL

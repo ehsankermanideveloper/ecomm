@@ -43,7 +43,7 @@ export async function generateMetadata({
     const title =
         'خرید آنلاین در افغانستان | فروشگاه چهار سوق با پرداخت درب منزل'
     const description =
-        'فروشگاه اینترنتی چهار سوق، مرجع خرید آنلاین در افغانستان. انواع لوازم خانگی، پوشاک، مواد غذایی و الکترونیک با تحویل سریع و پرداخت در محل. ✅برای خرید کلیک کنید.'
+        'فروشگاه اینترنتی چهار سوق، مرجع خرید آنلاین در افغانستان. انواع لوازم خانگی، پوشاک، مواد غذایی و الکترونیک با تحویل سریع و پرداخت در محل.برای خرید کلیک کنید.'
 
     return {
         title,
@@ -118,7 +118,7 @@ export default async function LocaleLayout({
     params: { locale },
 }: Props) {
     // Ensure that the incoming `locale` is valid
-    if (!routing.locales.includes(locale as any)) {
+    if (!routing.locales.includes(locale as Locale)) {
         notFound()
     }
 

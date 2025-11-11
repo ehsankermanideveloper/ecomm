@@ -1,23 +1,12 @@
 'use client'
 
-import { cn } from '@/lib/utils'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import { cn } from '@/lib/utils'
+import { usePathname, useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import {
-    useParams,
-    usePathname,
-    useRouter,
-    useSearchParams,
-} from 'next/navigation'
-import {
-    FormEvent,
-    useEffect,
-    useRef,
-    useState,
-    useCallback,
-    type FC,
-} from 'react'
+import { useSearchParams } from 'next/navigation'
+import { FormEvent, useCallback, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 
 const Icon = () => (
@@ -56,7 +45,6 @@ const Content: FC<ContentProps> = ({
 }) => {
     const searchParams = useSearchParams()
     const { sort } = useFilterQuery()
-    const { locale } = useParams()
     const pathname = usePathname()
     const { push, replace } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
@@ -64,47 +52,26 @@ const Content: FC<ContentProps> = ({
 
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
-    const [debouncedInput, setDebouncedInput] = useState<string>(qParam)
-
-    // debounce search input
-    useEffect(() => {
-        const timeout = setTimeout(() => {
-            setDebouncedInput(searchInput)
-        }, 500)
-        return () => clearTimeout(timeout)
-    }, [searchInput])
-
-    useEffect(() => {
-        if (qParam !== searchInput) {
-            setSearchInput(qParam)
-            setDebouncedInput(qParam)
-        }
-    }, [qParam])
 
     const handleSubmit = useCallback(
         (e: FormEvent) => {
             e.preventDefault()
-            if (searchInput) {
+            if (searchInput !== qParam) {
                 setOpenSuggestions?.(false)
-                push(
-                    `/${locale}/search?q=${searchInput}${
-                        sort ? `&sort=${sort}` : ''
-                    }`
-                )
+                push({
+                    pathname: `/search`,
+                    query: {
+                        q: searchInput,
+                    },
+                })
             }
         },
-        [locale, push, searchInput, setOpenSuggestions, sort]
+        [push, searchInput, setOpenSuggestions, sort]
     )
 
     const handleRemove = useCallback(() => {
-        const params = new URLSearchParams(searchParams.toString())
-        params.delete('q')
         setSearchInput('')
-        setDebouncedInput('')
-        const newPath = params.toString()
-            ? `${pathname}?${params.toString()}`
-            : pathname
-        replace(newPath, { scroll: false })
+        replace(pathname as any, { scroll: false })
     }, [searchParams, pathname, replace])
 
     return (
@@ -140,7 +107,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={debouncedInput}
+                    searchKey={searchInput}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}
