@@ -67,7 +67,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-6">
             <Breadcrumb
-                className="col-span-12 -mb-6 mt-6 flex px-4"
+                className="col-span-12 -mb-6 mt-6 px-4"
                 data={
                     data?.pages[0]?.result?.category?.hierarchyCategories?.map(
                         (category) => ({
