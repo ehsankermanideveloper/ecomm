@@ -200,7 +200,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
 
             <Button
                 onClick={handleSubmit(onSubmit)}
-                disabled={code?.length < 6}
+                disabled={code?.length !== 6}
                 loading={isPending}
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"

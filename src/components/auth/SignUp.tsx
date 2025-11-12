@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { useEffect, useRef, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
@@ -10,13 +10,18 @@ import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
-import moment from 'moment-jalaali'
-import { DatePickerInput } from '../form/datePicker'
+import { ChevronDownIcon } from 'lucide-react'
+import { useParams as useParamsNext } from 'next/navigation'
+import CustomCalendar from '../customCalendar'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import { useParams as useParamsNext } from 'next/navigation'
+import { useOnClickOutside } from 'usehooks-ts'
+import ShowDateAndTime from '../ShowDateAndTime'
+import formatDate from '@/lib/formatDate'
+import { Calendar } from 'iconsax-react'
 
 interface SignUpProps {
     className?: string
@@ -32,6 +37,14 @@ interface IFormInput {
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
 
+    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
+    const datePickerRef = useRef<HTMLDivElement | null>(null)
+    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
+    const today = new Date()
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 7
+    const [date, setDate] = useState<string | undefined>(String(maxAge))
+
     const {
         watch,
         setValue,
@@ -42,8 +55,13 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
+    useEffect(() => {
+        if (date) {
+            setValue('birthDate', date)
+        }
+    }, [date, setValue])
+
     const { setParamsFn } = useParams()
-    const { locale } = useParamsNext()
 
     const {
         data: sendCodeResult,
@@ -102,7 +120,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 message: sendCodeResult?.result?.message,
             })
         }
-    }, [sendCodeResult])
+    }, [sendCodeResult, getValues, setParamsFn])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
@@ -111,7 +129,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     return (
         <form
             className={cn(
-                'flex h-full flex-col items-start justify-start gap-1',
+                'relative flex h-full flex-col items-start justify-start gap-1',
                 className
             )}
         >
@@ -165,79 +183,38 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.emailOrPhoneNumber?.message}
             />
 
-            <div className="mx-auto flex w-full flex-row items-center justify-center">
-                <DatePickerInput
-                    onSelectDate={(date) => {
-                        setError('birthDate', { message: '' })
-                        setValue(
-                            'birthDate',
-                            moment(
-                                `${date?.year}-${date?.month}-${date?.day}`,
-                                'jYYYY-jMM-jDD'
-                            ).format('YYYY-MM-DD')
-                        )
-                    }}
-                    value={
-                        watch('birthDate')
-                            ? {
-                                  year: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jYear(),
-                                  day: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jDate(),
-                                  month:
-                                      moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).jMonth() + 1,
-                              }
-                            : undefined
-                    }
-                    calendarPopperPosition="top"
-                    placeholder={t('date-of-birth')}
-                    label={t('select-date-of-birth')}
-                    calendarTodayClassName="calendarToday"
-                    calendarSelectedDayClassName="calendarSelectedDay"
-                    inputClassName="w-full "
-                    defaultDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 20,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 20,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    maximumDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 13,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 13,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    {...register('birthDate', {
-                        required: {
-                            message: t('ThisFieldIsRequired'),
-                            value: true,
-                        },
-                    })}
-                    error={errors?.birthDate?.message}
-                />
+            <div className="relative w-full" ref={datePickerRef}>
+                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
+                    {t('select-date-of-birth')}{' '}
+                </label>
+                <Button
+                    type="button"
+                    variant="outline"
+                    id="date"
+                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
+                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+                >
+                    {date ? (
+                        <ShowDateAndTime date={date} showDate />
+                    ) : (
+                        t('select-date-of-birth')
+                    )}
+                    <Calendar size={20} />
+                </Button>
+                {isDatePickerOpen && (
+                    <div className="absolute bottom-full left-1/2 z-[9999] mb-1 w-full -translate-x-1/2">
+                        <CustomCalendar
+                            date={date}
+                            setDate={setDate}
+                            minAge={minAge}
+                            maxAge={maxAge}
+                            calendarSelectedDayClassName="!bg-green-500 text-white"
+                            calendarClassName="!w-full"
+                            onDateChange={() => setIsDatePickerOpen(false)}
+                        />
+                    </div>
+                )}
             </div>
-
             <Button
                 loading={isPending || sendingCode}
                 onClick={handleSubmit(onSubmit)}
