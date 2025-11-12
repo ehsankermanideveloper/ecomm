@@ -9,8 +9,9 @@ import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 import { Locale } from '@/i18n/routing'
-
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import imageDesktop from '@/startSellingWidget/1.webp'
+import imageMobile from '@/startSellingWidget/1m.webp'
 
 export default async function IndexPage({
     params: { locale },
@@ -121,8 +122,8 @@ export default async function IndexPage({
             )}
             <ShowStaticBanner
                 href="/landing/seller"
-                img={'/startSellingWidget/1.webp'}
-                imgMobile={'/startSellingWidget/1m.webp'}
+                img={imageDesktop}
+                imgMobile={imageMobile}
                 className="lg:px-4"
             />
             {/* <CarouselCategoriesBottom /> */}
