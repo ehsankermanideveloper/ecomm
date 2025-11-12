@@ -8,9 +8,13 @@ import {
 } from '@/components/ui/accordion'
 import ReviewItem from './ReviewItem'
 import { openReviewsCount } from '@/const/product'
-import { ReviewsResultType } from '@/queries/reviews/useReviews'
+import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
 
-const result: ReviewsResultType[] = [
+interface IProps {
+    reviews: TReviewsWithDetailResult[]
+}
+
+const result: TReviewsWithDetailResult[] = [
     {
         id: '2d483ef1-1927-4773-8afc-088153140a56',
         title: 'سبیشسیبشسیب',
@@ -37,6 +41,9 @@ const result: ReviewsResultType[] = [
         likeCount: 0,
         dislikeCount: 0,
         userReaction: null,
+        createdDate: '',
+        fieldsValue: [],
+        orderInfo: [{ storeId: 'jsgbdhg', storeName: 'gsd' }],
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a42',
@@ -64,6 +71,9 @@ const result: ReviewsResultType[] = [
         likeCount: 0,
         dislikeCount: 0,
         userReaction: null,
+        createdDate: '',
+        fieldsValue: [],
+        orderInfo: [{ storeId: 'jsgbdhg', storeName: 'gsd' }],
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a74',
@@ -91,6 +101,9 @@ const result: ReviewsResultType[] = [
         likeCount: 1,
         dislikeCount: 5,
         userReaction: null,
+        createdDate: '',
+        fieldsValue: [],
+        orderInfo: [{ storeId: 'jsgbdhg', storeName: 'gsd' }],
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a69',
@@ -118,6 +131,9 @@ const result: ReviewsResultType[] = [
         likeCount: 2,
         dislikeCount: 3,
         userReaction: null,
+        createdDate: '',
+        fieldsValue: [],
+        orderInfo: [{ storeId: 'jsgbdhg', storeName: 'gsd' }],
     },
     {
         id: '2d483ef1-1927-4773-8afc-088153140a52',
@@ -145,10 +161,13 @@ const result: ReviewsResultType[] = [
         likeCount: 0,
         dislikeCount: 0,
         userReaction: null,
+        createdDate: '',
+        fieldsValue: [],
+        orderInfo: [{ storeId: 'jsgbdhg', storeName: 'gsd' }],
     },
 ]
 
-const ShowReviews: FC = () => {
+const ShowReviews: FC<IProps> = ({reviews}) => {
     const t = useTranslations()
 
     const [isOpen, setIsOpen] = useState<boolean>(false)
@@ -161,16 +180,16 @@ const ShowReviews: FC = () => {
         >
             <AccordionItem value="reviews" className="border-0">
                 <ul className="flex w-full flex-col gap-6">
-                    {result.slice(0, openReviewsCount).map((review) => (
+                    {reviews.slice(0, openReviewsCount).map((review) => (
                         <ReviewItem key={review.id} review={review} />
                     ))}
                 </ul>
 
-                {result?.length > openReviewsCount && (
+                {reviews?.length > openReviewsCount && (
                     <div className="flex flex-col">
                         <AccordionContent aria-label="reviews">
                             <ul className="flex w-full flex-col gap-6">
-                                {result
+                                {reviews
                                     ?.slice(openReviewsCount)
                                     ?.map((review) => (
                                         <ReviewItem
@@ -182,7 +201,7 @@ const ShowReviews: FC = () => {
                         </AccordionContent>
 
                         <AccordionTrigger className="mx-auto mt-6 flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline">
-                            {t('show-all-reviews')} ({result.length})
+                            {t('show-all-reviews')} ({reviews.length})
                         </AccordionTrigger>
                     </div>
                 )}

@@ -40,8 +40,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
                     <Separator />
 
-                    <ShowReviews />
-                    {/* {data?.result?.length > 0 && <ShowReviews />} */}
+                    <ShowReviews reviews={data?.result} />
                 </ContainerProduct>
             </ContainerPrimary>
         )

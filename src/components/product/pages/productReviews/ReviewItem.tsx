@@ -2,12 +2,13 @@ import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 import { User } from 'iconsax-react'
 
-import { ReviewsResultType } from '@/queries/reviews/useReviews'
+import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
 import Star from '@/components/icons/star'
 import LikeDislike from './LikeDislike'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 interface IProps {
-    review: ReviewsResultType
+    review: TReviewsWithDetailResult
 }
 
 const ReviewItem: FC<IProps> = ({ review }) => {
@@ -20,7 +21,7 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                 className="flex w-[200px] min-w-[200px] flex-col gap-6"
             >
                 <span className="text-xs font-semibold text-grayscale-700">
-                    18 دی 1402
+                    <ShowDateAndTime date={review.createdDate} showDate />
                 </span>
 
                 <div className="flex items-center gap-2 text-grayscale-950">
@@ -51,7 +52,7 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                         {t('send-with')}
                     </span>
                     <span className="text-sm font-normal text-grayscale-700">
-                        {t('qased')}
+                        {review?.orderInfo[0]?.storeName}
                     </span>
                 </div>
             </div>
@@ -104,6 +105,8 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                     <LikeDislike
                         likeCount={review.likeCount}
                         dislikeCount={review.dislikeCount}
+                        reviewId={review.id ?? ''}
+                        userReaction={review.userReaction}
                     />
                 </div>
             </div>
