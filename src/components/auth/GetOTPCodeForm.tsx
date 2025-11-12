@@ -21,6 +21,7 @@ import useShowModal from '../ShowModalWithRedux/useShowModal'
 import useLoading from '@/hooks/useLoading'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
+import useUserData from '@/queries/user/useUserData'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -43,6 +44,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { hideModal } = useShowModal()
     const { setLoading } = useLoading()
     const [showMessage, setShowMessage] = useState(false)
+    const { userData } = useUserData()
 
     const dispatch = useAppDispatch()
 
@@ -80,12 +82,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 return
             }
             if (result?.token?.available === true) {
-                dispatch(login(result?.token)).finally(() => {
-                    clearParams()
+                setTimeout(() => {
+                    dispatch(login(result?.token)).finally(() => {
+                        clearParams()
+                        hideModal()
+                        setLoading(false)
+                    })
                     hideModal()
-                    setLoading(false)
-                })
-                hideModal()
+                }, 200)
             } else if (
                 result?.token?.available === false &&
                 result?.inputType === AuthUserNameInputType.PHONE &&
@@ -111,13 +115,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                dispatch(login(result?.token))
-                    .then(() =>
-                        setParamsFn({
-                            formType: FormType.AddEmailAddress,
-                        })
-                    )
-                    .finally(() => setLoading(false))
+                setTimeout(() => {
+                    dispatch(login(result?.token))
+                        .then(() =>
+                            setParamsFn({
+                                formType: FormType.AddEmailAddress,
+                            })
+                        )
+                        .finally(() => setLoading(false))
+                }, 200)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
@@ -173,6 +179,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 dir="ltr"
                                 className="cursor-pointer text-primary-600 underline"
                                 onClick={() => {
+                                    if (userData?.phone || userData?.email)
+                                        return
                                     setParamsFn({
                                         formType: FormType.getUserName,
                                     })

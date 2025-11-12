@@ -3,6 +3,7 @@ import CarouselCategories from '@/components/carousels/categories'
 import CarouselCategoriesBottom from '@/components/carousels/categories-bottom'
 import CarouselProducts from '@/components/carousels/products'
 import { fakeDataProduct } from '@/components/carousels/products/fakeData'
+import AboutHome from '@/components/homePageWidgets/aboutHome'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
@@ -11,6 +12,7 @@ import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
+import { Locale } from '@/i18n/routing'
 
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
@@ -37,7 +39,7 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <div className="my-8 flex flex-col justify-start gap-10">
+        <div className="mt-8 flex flex-col justify-start gap-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
                     slides={carouselHeroSection?.data ?? []}
@@ -238,6 +240,8 @@ export default async function IndexPage({
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}
+
+            <AboutHome params={Promise.resolve({ locale: locale as Locale })} />
         </div>
     )
 }

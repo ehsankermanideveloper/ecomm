@@ -38,7 +38,7 @@ export default function ProductPageMobile({
                 <Breadcrumb
                     className="scroll-0 overflow-x-auto whitespace-nowrap"
                     data={
-                        product?.category?.hiararchyCategories?.map(
+                        product?.category?.hierarchyCategories?.map(
                             (category) => ({
                                 title: category.name,
                                 url: `/search/${category.slug}`,
