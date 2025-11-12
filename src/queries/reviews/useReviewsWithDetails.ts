@@ -30,15 +30,14 @@ export type TReviewsWithDetailResult = {
     createdDate: string
     fieldsValue: {
         id: string
-        createdAt: string
-        updatedAt: string
-        deletedAt: string
-        productId: string
-        productInstanceId: string
-        fieldId: string
-        optionId: string
         value: string
         type: string
+        optionId: string
+        fieldId: string
+        name: string
+        fieldName: string
+        fieldType: string
+        affectPrice: boolean
     }[]
     orderInfo: {
         storeId: string

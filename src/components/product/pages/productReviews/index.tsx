@@ -22,7 +22,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     if (data?.result?.length === 0)
         return (
-            <ContainerPrimary className={cn('', className)}>
+            <ContainerPrimary className={cn('bg-orange-500', className)}>
                 <CustomerRatings productInstanceId={productInstanceSlug} />
             </ContainerPrimary>
         )

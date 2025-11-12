@@ -31,21 +31,25 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                     </span>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold text-grayscale-950">
-                        {t('product-detail')}
-                    </span>
-                    <div className="flex flex-wrap gap-6">
-                        <div className="flex items-center gap-1">
-                            <span className="text-sm font-normal text-grayscale-600">
-                                سایز:
-                            </span>
-                            <span className="text-sm font-normal text-grayscale-950">
-                                مدیوم
-                            </span>
+                {review.fieldsValue.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {t('product-detail')}
+                        </span>
+                        <div className="flex flex-wrap gap-6">
+                            {review.fieldsValue.map((field) => (
+                                <div className="flex items-center gap-1">
+                                    <span className="text-sm font-normal text-grayscale-600">
+                                        {field.name}:
+                                    </span>
+                                    <span className="text-sm font-normal text-grayscale-950">
+                                        {field.value}
+                                    </span>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                </div>
+                )}
 
                 <div className="flex flex-col gap-2">
                     <span className="text-sm font-semibold text-grayscale-950">

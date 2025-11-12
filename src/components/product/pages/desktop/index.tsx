@@ -18,9 +18,21 @@ import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
 import ProductInfo from './components/productInfo'
+import ProductGallery from './components/ProductGallery'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
+
+const images = [
+    '/landing/register.png',
+    '/landing/qased-map.jpg',
+    '/landing/register.png',
+    '/landing/qased-map.jpg',
+    '/landing/register.png',
+    '/landing/qased-map.jpg',
+    '/landing/register.png',
+]
+
 export default function ProductPageDesktop({
     productSSR,
 }: ProductPageDesktopProps) {
@@ -88,7 +100,9 @@ export default function ProductPageDesktop({
                     id="right-container"
                     className="col-span-7 flex flex-col gap-12"
                 >
-                    <div className="h-[600px] w-full bg-[#F2F2F2]" />
+                    <ProductGallery
+                        galleries={productSSR?.product?.galleries ?? []}
+                    />
 
                     <ProductData
                         highlights={highlights}
