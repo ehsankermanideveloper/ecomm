@@ -143,6 +143,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 type="submit"
                 variant="default"
                 className="w-full rounded-xl"
+                disabled={otp?.length !== 6 || isPending}
             >
                 Verify
             </Button>
