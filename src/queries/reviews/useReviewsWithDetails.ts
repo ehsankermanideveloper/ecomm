@@ -27,6 +27,7 @@ export type TReviewsWithDetailResult = {
     likeCount: number
     dislikeCount: number
     userReaction: null | 'like' | 'dislike'
+    createdDate: string
     fieldsValue: {
         id: string
         createdAt: string
