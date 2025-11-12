@@ -28,7 +28,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
 
     const responsive = {
         320: {
-            slidesPerView: 1.1,
+            slidesPerView: 1.2,
             spaceBetween: 24,
         },
         768: {
@@ -41,9 +41,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
         },
     }
     return (
-        <ContainerPrimary
-            className={cn('space-y-6 max-lg:px-0', props?.className)}
-        >
+        <ContainerPrimary className={cn('max-lg:px-0', props?.className)}>
             <CarouselProducts
                 title={props?.title}
                 subTitle={props?.subTitle}
@@ -93,9 +91,6 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                     </SwiperSlide>
                 ))}
             </CarouselProducts>
-            <div className="scroll-md overflow-x-auto">
-                <div className="grid w-[1312px] grid-cols-4 overflow-hidden lg:gap-12"></div>
-            </div>
         </ContainerPrimary>
     )
 }

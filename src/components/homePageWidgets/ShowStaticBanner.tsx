@@ -30,14 +30,14 @@ export default function ShowStaticBanner({
 
     return (
         <ContainerPrimary className={cn('', className)}>
-            <Link href={href as any}>
+            <Link href={href as any} className="h-full">
                 {title && <Title title={title} />}
                 <Image
                     alt=""
                     src={imgSrc}
                     width={width}
                     height={height}
-                    className="h-auto w-full rounded-2xl"
+                    className="h-full w-full rounded-2xl"
                 />
             </Link>
         </ContainerPrimary>

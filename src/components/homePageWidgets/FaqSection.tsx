@@ -2,6 +2,7 @@
 import ContainerPrimary from '@/components/containers/primary'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -69,13 +70,14 @@ export default function FaqSection({
                             '?'
                         )
                         const image = (
-                            <img
+                            <Image
                                 className="flex h-full w-full"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
                                 width={200}
                                 height={100}
+                                unoptimized
                             />
                         )
 

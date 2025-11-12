@@ -19,7 +19,7 @@ export const VariantColor: FC<IVariantColorProps> = (props) => {
             {props?.colors?.map((color, index) => (
                 <div
                     key={id + index}
-                    className={`-mt-1.5 h-5 w-5 rounded-full border-2 border-[#EEEEEE] first:mt-0`}
+                    className={`-mt-1.5 aspect-square w-3.5 rounded-full border border-[#EEEEEE] first:mt-0 lg:w-5 lg:border-2`}
                     style={{ backgroundColor: color, zIndex: 5 - index }}
                 />
             ))}

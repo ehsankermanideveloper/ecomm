@@ -6,7 +6,7 @@ import Card from './card'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 
-export default function CarouselCategoriesBottom() {
+export default function CarouselCategoriesGroup() {
     const id = useId()
     return (
         <ContainerPrimary className="relative">

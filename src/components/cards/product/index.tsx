@@ -37,7 +37,7 @@ export default function CardProduct({
                         productInstanceId={productInstanceIds?.[0] || ''}
                         place="card"
                         style={1}
-                        className="absolute end-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white p-0 [&_svg]:w-5 [&_svg]:text-grayscale-950"
+                        className="absolute bottom-3 start-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">

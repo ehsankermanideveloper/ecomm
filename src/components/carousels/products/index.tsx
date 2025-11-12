@@ -2,6 +2,7 @@
 import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import useIdGen from '@/hooks/useIdGen'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
@@ -36,9 +37,7 @@ export default function CarouselProducts({
     isBanner,
     src,
 }: Props) {
-    if (data?.length === 0) return null
-
-    const random = Math.random().toString(36).substring(2, 9)
+    const id = useIdGen()
 
     const Title = () =>
         discountTime && (
@@ -94,14 +93,16 @@ export default function CarouselProducts({
                       spaceBetween: 30,
                   },
               }
+
+    if (data?.length === 0) return null
     return (
         <ContainerPrimary>
             <Carousel
                 title={discountTime ? <Title /> : title}
                 icon={icon}
                 subTitle={subTitle}
-                nextID={`nextId-${random}`}
-                prevID={`prevId-${random}`}
+                nextID={`nextId-${id}`}
+                prevID={`prevId-${id}`}
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
                 className={cn('items-stretch', className)}

@@ -1,8 +1,6 @@
 'use client'
 import { cn } from '@/lib/utils'
-import React from 'react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import ContainerPrimary from '../containers/primary'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -10,9 +8,9 @@ import {
     Keyboard,
     Pagination,
 } from 'swiper/modules'
-import useResponsive from '@/lib/useResponsive'
-import Image from 'next/image'
-import Title from './Title'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import ContainerPrimary from '../containers/primary'
+import Title from '../carousels/carousel/Title'
 
 export type Brand = {
     id?: string
@@ -43,7 +41,6 @@ export default function ShopByBrand({
     breakpoints,
     title,
 }: ShopByBrandProps) {
-
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop: false,
@@ -68,25 +65,21 @@ export default function ShopByBrand({
 
     return (
         <ContainerPrimary className={cn('', className)}>
-            {title && <Title title={title} className='justify-center' />}
-            <div
-                className={`hero-carousel ${className}`}
-                style={{
-                //    height:'100px'
-                }}
-            >
-                <Swiper
-                    {...swiperProps}
-                    // pagination={{
-                    //     type: 'progressbar',
-                    // }}
-                >
+            {title && (
+                <Title
+                    title={title}
+                    subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
+                    url="#"
+                />
+            )}
+            <div className={`hero-carousel ${className}`}>
+                <Swiper {...swiperProps}>
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
                                 width={200}
                                 height={200}
-                                className="mx-auto my-auto flex h-28 w-28 overflow-hidden rounded-full border border-primary-600"
+                                className="mx-auto my-auto flex h-28 w-28 overflow-hidden rounded-full border border-primary-600 shadow-[0_2px_8px_0_#00000014]"
                                 src={s?.logo?.link}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
@@ -97,11 +90,9 @@ export default function ShopByBrand({
                             <SwiperSlide
                                 key={s.id ?? idx}
                                 className="flex h-full w-full flex-col items-center justify-center"
-                                style={{ display: 'flex' }}
                             >
                                 {s.href ? (
                                     <a
-                                        className=""
                                         href={s.href}
                                         aria-label={
                                             s.title || `Slide ${idx + 1}`

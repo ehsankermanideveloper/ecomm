@@ -1,6 +1,5 @@
 import BannersMiddle from '@/components/banners/middle'
 import CarouselCategories from '@/components/carousels/categories'
-import CarouselCategoriesBottom from '@/components/carousels/categories-bottom'
 import CarouselProducts from '@/components/carousels/products'
 import { fakeDataProduct } from '@/components/carousels/products/fakeData'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
@@ -17,6 +16,8 @@ import { Locale } from '@/i18n/routing'
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
+import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
+import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
 export default async function IndexPage({
@@ -42,7 +43,7 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <div className="mt-8 flex flex-col justify-start gap-10">
+        <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
                     slides={carouselHeroSection?.data ?? []}
@@ -159,7 +160,7 @@ export default async function IndexPage({
                 />
             )}
 
-            <CarouselCategoriesBottom />
+            <CarouselCategoriesGroup />
 
             {/* fake data */}
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
@@ -219,6 +220,8 @@ export default async function IndexPage({
                 />
             )}
 
+            <CarouselCategoriesGroup />
+
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
@@ -226,7 +229,48 @@ export default async function IndexPage({
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
             )} */}
 
-            {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />}
+            {alwaysNeededInHome && (
+                <CarouselProducts
+                    {...alwaysNeededInHome}
+                    discountTime="2025-12-31T23:59:59Z"
+                />
+            )}
+
+            {/* fake data */}
+            <CarouselProducts
+                title="مواردی که اخیراً دیده‌اید"
+                subTitle="از همان‌جایی که رها کرده بودید، ادامه دهید — همه‌ی کالاهای بازدیدشده‌ی اخیر در یک‌جا."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
+
+            {/* fake data */}
+            <CarouselProducts
+                title="ترندهای حال حاضر"
+                subTitle="با جدیدترین و پُرطرفدارترین محصولات بازار همراه شوید."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
+
+            {/* fake data */}
+            <BannerGrid style="1" />
+
+            {/* fake data */}
+            <CarouselProducts
+                title="هرچیزی که نیاز دارید، همه در یک‌جا!"
+                subTitle="تجربه‌ای آسان و کامل از خرید با هزاران محصول تنها با یک کلیک."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            />
 
             {/* <BannersBottom /> */}
             {serviceBanners?.data && (
