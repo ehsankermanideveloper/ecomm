@@ -1,13 +1,13 @@
 'use client'
+
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
-import useReviews from '@/queries/reviews/useReviews'
 import type { FC } from 'react'
-import AllReviews from '../../allReviews'
 import CustomerRatings from '../../customerRatings'
 import { cn } from '@/lib/utils'
 import { Separator } from '@/components/ui/separator'
 import ShowReviews from './ShowReviews'
+import useReviewsWithDetails from '@/queries/reviews/useReviewsWithDetails'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
@@ -18,7 +18,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     productInstanceSlug,
     className,
 }) => {
-    const { data } = useReviews(productInstanceSlug)
+    const { data } = useReviewsWithDetails(productInstanceSlug)
 
     if (data?.result?.length === 0)
         return (

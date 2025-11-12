@@ -167,7 +167,7 @@ const ShowReviews: FC = () => {
                 </ul>
 
                 {result?.length > openReviewsCount && (
-                    <div className="flex flex-col gap-4">
+                    <div className="flex flex-col">
                         <AccordionContent aria-label="reviews">
                             <ul className="flex w-full flex-col gap-6">
                                 {result
@@ -181,7 +181,7 @@ const ShowReviews: FC = () => {
                             </ul>
                         </AccordionContent>
 
-                        <AccordionTrigger className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline">
+                        <AccordionTrigger className="mx-auto mt-6 flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline">
                             {t('show-all-reviews')} ({result.length})
                         </AccordionTrigger>
                     </div>
