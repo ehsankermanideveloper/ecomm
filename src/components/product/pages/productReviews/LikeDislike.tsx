@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import { Dislike, Like1 } from 'iconsax-react'
+import { useQueryClient } from '@tanstack/react-query'
 
 import useReviewReaction from '@/queries/reviews/useReviewReaction'
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
@@ -18,7 +19,28 @@ const LikeDislike: FC<IProps> = ({
     reviewId,
     userReaction,
 }) => {
-    const { mutate: reactionMutate } = useReviewReaction()
+    const queryClient = useQueryClient()
+
+    const { mutate: reactionMutate, isPending: reactionPending } =
+        useReviewReaction({
+            onSuccess: (data) => {
+                queryClient.setQueryData(
+                    ['reviews-with-detail'],
+                    (oldData: any) => {
+                        if (!oldData?.result) return oldData
+                        return {
+                            ...oldData,
+                            result: oldData.result.map(
+                                (review: TReviewsWithDetailResult) =>
+                                    review.id === reviewId
+                                        ? { ...review, ...data.result }
+                                        : review
+                            ),
+                        }
+                    }
+                )
+            },
+        })
 
     const handleLike = () => {
         reactionMutate({ reviewId, type: 'like' })
@@ -32,7 +54,7 @@ const LikeDislike: FC<IProps> = ({
         <div className="flex items-center gap-4 text-sm font-semibold text-grayscale-950">
             <div className="flex items-center gap-2">
                 <span>({dislikeCount})</span>
-                <button onClick={handleDislike}>
+                <button onClick={handleDislike} disabled={reactionPending}>
                     <Dislike
                         size="20"
                         className={cn({
@@ -44,7 +66,7 @@ const LikeDislike: FC<IProps> = ({
 
             <div className="flex items-center gap-2">
                 <span>({likeCount})</span>
-                <button onClick={handleLike}>
+                <button onClick={handleLike} disabled={reactionPending}>
                     <Like1
                         size="20"
                         className={cn({
