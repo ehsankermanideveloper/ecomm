@@ -66,6 +66,18 @@ const ProductsList: FC<ProductsListProps> = ({ description, title }) => {
 
     return (
         <div className="grid w-full grid-cols-12 gap-6">
+            <Breadcrumb
+                className="col-span-12 -mb-6 mt-6 flex px-4"
+                data={
+                    data?.pages[0]?.result?.category?.hierarchyCategories?.map(
+                        (category) => ({
+                            title: category.name,
+                            url: `/search/${category.slug}`,
+                        })
+                    ) ?? []
+                }
+            />
+
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                 {!isDesktop && (
                     <div className="flex w-full flex-row items-center justify-between">
