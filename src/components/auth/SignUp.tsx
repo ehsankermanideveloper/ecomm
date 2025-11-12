@@ -197,7 +197,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     {date ? (
                         <ShowDateAndTime date={date} showDate />
                     ) : (
-                        'Select date'
+                        t('select-date-of-birth')
                     )}
                     <Calendar size={20} />
                 </Button>
