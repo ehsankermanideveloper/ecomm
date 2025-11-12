@@ -7,6 +7,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
@@ -63,6 +64,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const [number, setNumber] = useState<string>()
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
+        const dir = useDir()
 
         const { data: countries, isSuccess } = useQuery({
             queryKey: ['countries'],
@@ -129,6 +131,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
 
                             if (selected) setCountry(selected)
                         }}
+                        dir={dir}
                     >
                         <SelectTrigger className="w-40 border-none text-base text-grayscale-700">
                             <SelectValue placeholder="...." />
