@@ -8,6 +8,10 @@ import StepVertical from '@/components/step/StepVertical'
 import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
 
+import { dashboardCTX } from '@/appProviders'
+import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
 import {
     GetDeliveryDate,
@@ -16,24 +20,21 @@ import {
     TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
+import useUserData from '@/queries/user/useUserData'
+import { selectModalState } from '@/redux/modal/modalSlice'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { useSelector } from 'react-redux'
+import { toast } from 'react-toastify'
+import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
-import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
-import { cn } from '@/lib/utils'
-import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
-import { dashboardCTX } from '@/appProviders'
-import useUserData from '@/queries/user/useUserData'
-import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
-import { AuthModal } from '@/components/auth/AuthModal'
-import { toast } from 'react-toastify'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -53,6 +54,7 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
 
 export default function Cart() {
     const { setModal } = useShowModal()
+    const { component } = useSelector(selectModalState)
     const { locale, step } = useParams()
     const { status: userStatus } = useUserData()
     const router = useRouter()
@@ -63,18 +65,26 @@ export default function Cart() {
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
+    console.log('hello')
 
     useEffect(() => {
         refetch()
     }, [step])
 
     useEffect(() => {
-        if (
-            ['address', 'delivery', 'payment'].includes(step as string) &&
-            userStatus !== 'succeeded'
-        )
-            setModal('auth', '/cart')
-    }, [setModal, step, userStatus])
+        const timer = setTimeout(() => {
+            if (
+                ['address', 'delivery', 'payment'].includes(step as string) &&
+                userStatus !== 'succeeded' &&
+                component !== 'auth'
+            ) {
+                setModal('auth', '/cart')
+            }
+        }, 500)
+        return () => {
+            clearTimeout(timer)
+        }
+    }, [step, userStatus])
 
     useEffect(() => {
         if (setHeader) setHeader({ title: '', backUrl: '' })
@@ -158,7 +168,7 @@ export default function Cart() {
         } catch (error) {
             console.error('Error placing order:', error)
         }
-    }, [router])
+    }, [])
 
     const selectedStripe = (): boolean => {
         if (
@@ -346,7 +356,8 @@ export default function Cart() {
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !cart?.address?.id) ||
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
-                        (currentStep === 'delivery' &&cart?.scheduleDate &&
+                        (currentStep === 'delivery' &&
+                            cart?.scheduleDate &&
                             !deliveryDates?.result
                                 ?.map((date) => date.date)
                                 .includes(cart?.scheduleDate)) ||
