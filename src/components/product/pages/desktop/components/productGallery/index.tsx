@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 
@@ -13,14 +13,25 @@ interface ProductGalleryProps {
 }
 
 export default function ProductGallery({ galleries }: ProductGalleryProps) {
+    const mainImageRef = useRef<HTMLDivElement>(null)
+
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
-    const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
 
     const selectedGallery = galleries[selectedIndex]
     const thumbnailLimit = 3
     const extraCount = galleries.length - thumbnailLimit
     const shownImageCount = extraCount > 0 ? thumbnailLimit : galleries.length
+
+    const handleFullscreen = () => {
+        if (!document.fullscreenElement && mainImageRef.current) {
+            mainImageRef.current.requestFullscreen().catch((err) => {
+                console.error('Error attempting to enable fullscreen', err)
+            })
+        } else if (document.fullscreenElement) {
+            document.exitFullscreen()
+        }
+    }
 
     const nextImage = () =>
         setSelectedIndex((prev) => (prev + 1) % shownImageCount)
@@ -76,7 +87,10 @@ export default function ProductGallery({ galleries }: ProductGalleryProps) {
                 )}
             </div>
 
-            <div className="relative h-[600px] w-full overflow-hidden rounded-[20px] bg-[#F2F2F2]">
+            <div
+                ref={mainImageRef}
+                className="relative h-[600px] w-full overflow-hidden rounded-[20px] bg-[#F2F2F2]"
+            >
                 <Image
                     key={selectedGallery.id}
                     src={selectedGallery.file.link}
@@ -104,7 +118,7 @@ export default function ProductGallery({ galleries }: ProductGalleryProps) {
                 )}
 
                 <button
-                    onClick={() => setIsFullscreen(true)}
+                    onClick={handleFullscreen}
                     className="absolute left-3 top-3 rounded-full bg-base-white p-3 text-grayscale-950 shadow-sm"
                 >
                     <Maximize4 size="20" />
