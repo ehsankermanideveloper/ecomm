@@ -18,7 +18,7 @@ import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
 import ProductInfo from './components/productInfo'
-import ProductGallery from './components/ProductGallery'
+import ProductGallery from './components/productGallery'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }

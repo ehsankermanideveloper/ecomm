@@ -6,15 +6,17 @@ import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 
 import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import ShowAllDialog from './ShowAllDialog'
 
 interface ProductGalleryProps {
     galleries: Galleries[]
 }
 
 export default function ProductGallery({ galleries }: ProductGalleryProps) {
-    const [selectedIndex, setSelectedIndex] = useState(0)
-    const [isDialogOpen, setIsDialogOpen] = useState(false)
-    const [isFullscreen, setIsFullscreen] = useState(false)
+    const [selectedIndex, setSelectedIndex] = useState<number>(0)
+    const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
+    const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
 
     const selectedGallery = galleries[selectedIndex]
     const thumbnailLimit = 3
@@ -111,47 +113,11 @@ export default function ProductGallery({ galleries }: ProductGalleryProps) {
             </div>
 
             {/* Dialog for all images */}
-            {/* <Dialog
+            <ShowAllDialog
                 open={isDialogOpen}
-                onClose={() => setIsDialogOpen(false)}
-                className="relative z-50"
-            >
-                <div className="fixed inset-0 bg-black/60" aria-hidden="true" />
-                <div className="fixed inset-0 flex items-center justify-center p-4">
-                    <Dialog.Panel className="w-full max-w-4xl rounded-xl bg-white p-6">
-                        <div className="mb-4 flex items-center justify-between">
-                            <h2 className="text-lg font-semibold">
-                                All Images
-                            </h2>
-                            <button
-                                onClick={() => setIsDialogOpen(false)}
-                                className="text-gray-500 hover:text-gray-800"
-                            >
-                                <X className="h-5 w-5" />
-                            </button>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-                            {images.map((img, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => {
-                                        setSelectedIndex(idx)
-                                        setIsDialogOpen(false)
-                                    }}
-                                    className="relative aspect-square w-full overflow-hidden rounded-lg"
-                                >
-                                    <Image
-                                        src={img}
-                                        alt={`Dialog image ${idx}`}
-                                        fill
-                                        className="object-cover"
-                                    />
-                                </button>
-                            ))}
-                        </div>
-                    </Dialog.Panel>
-                </div>
-            </Dialog> */}
+                galleries={galleries}
+                onOpenChange={setIsDialogOpen}
+            />
 
             {/* Fullscreen View */}
             {/* <Dialog
