@@ -27,7 +27,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const [date, setDate] = useState<string>()
     const today = new Date()
     const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 7
+    const maxAge = today.getFullYear() - 13
 
     const { handleSubmit } = useForm<IFormInput>({
         defaultValues: {},
