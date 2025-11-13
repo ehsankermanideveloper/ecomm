@@ -36,6 +36,7 @@ export const routing = defineRouting({
         '/dashboard/profile/delete': '/dashboard/profile/delete',
         '/contact-us': '/contact-us',
         '/landing/seller': '/landing/seller',
+        '/cart/address': '/cart/address',
     },
 })
 

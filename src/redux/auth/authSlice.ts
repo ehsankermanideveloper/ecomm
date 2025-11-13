@@ -125,13 +125,11 @@ const authSlice = createSlice({
                         userInit: InitUserDataType
                     }>
                 ) => {
-                    console.log({action})
                     state.status = 'succeeded'
                     state.user = action?.payload?.userInit
                     state.accessToken = action?.payload?.accessToken
                     state.refreshToken = action?.payload?.refreshToken
                     state.error = null
-
 
                     setSession({
                         accessToken: action?.payload?.accessToken,
