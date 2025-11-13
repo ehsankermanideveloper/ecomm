@@ -42,7 +42,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
     const today = new Date()
     const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 7
+    const maxAge = today.getFullYear() - 13
     const [date, setDate] = useState<string | undefined>(String(maxAge))
 
     const {
