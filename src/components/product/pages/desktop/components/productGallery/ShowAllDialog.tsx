@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 interface IProps {
     open: boolean
-    galleries: Galleries[]
+    galleries: Galleries['file'][]
     onOpenChange: (open: boolean) => void
 }
 
@@ -59,7 +59,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                     <div className="relative aspect-square h-full max-w-[600px] flex-1 overflow-hidden rounded-[20px] bg-[#F2F2F2]">
                         <Image
                             key={selectedGallery.id}
-                            src={selectedGallery.file.link}
+                            src={selectedGallery.link}
                             alt="Product main"
                             fill
                             className="object-contain transition-all duration-300"
@@ -121,7 +121,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                                     )}
                                 >
                                     <Image
-                                        src={gallery.file.link}
+                                        src={gallery.link}
                                         alt={`Thumbnail ${idx}`}
                                         fill
                                         className="object-cover"

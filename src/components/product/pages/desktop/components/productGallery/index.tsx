@@ -113,7 +113,7 @@ export default function ProductGallery({ galleries }: ProductGalleryProps) {
 
             <ShowAllDialog
                 open={isDialogOpen}
-                galleries={galleries}
+                galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
         </div>

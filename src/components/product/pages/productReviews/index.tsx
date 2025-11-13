@@ -1,8 +1,9 @@
 'use client'
 
+import type { FC } from 'react'
+
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
-import type { FC } from 'react'
 import CustomerRatings from '../../customerRatings'
 import { cn } from '@/lib/utils'
 import { Separator } from '@/components/ui/separator'
@@ -15,42 +16,6 @@ interface ProductReviewsProps {
     productInstanceSlug: string
     className?: string
 }
-
-const testResult = [
-    {
-        reviewId: '94b1ddb7-cf8c-4c00-9787-54c4be3b9bf6',
-        files: [
-            {
-                id: '23171d1a-ac97-4e84-a493-9b040351c6ee',
-                type: 'IMAGE',
-                link: 'https://api.4sough.xyz/api/v1/storages/public/?fileKey=markets/2025/8/10/2d308fbe-9d92-4d4d-aba4-ed05380a10d7.png',
-                mimeType: 'image/png',
-            },
-        ],
-    },
-    {
-        reviewId: '94b1ddb7-cf8c-4c00-9745-54c1be3b9bf6',
-        files: [
-            {
-                id: '23171d1a-ac97-4e84-a49d-9b040351c61e',
-                type: 'IMAGE',
-                link: 'https://api.4sough.xyz/api/v1/storages/public/?fileKey=markets/2025/8/10/2d308fbe-9d92-4d4d-aba4-ed05380a10d7.png',
-                mimeType: 'image/png',
-            },
-        ],
-    },
-    {
-        reviewId: '94b1dab7-cf8c-4c00-9745-54c1be3b9bf6',
-        files: [
-            {
-                id: '23171d2a-ac97-4e84-a49d-9b040351c61e',
-                type: 'IMAGE',
-                link: 'https://api.4sough.xyz/api/v1/storages/public/?fileKey=markets/2025/8/10/2d308fbe-9d92-4d4d-aba4-ed05380a10d7.png',
-                mimeType: 'image/png',
-            },
-        ],
-    },
-]
 
 const ProductReviews: FC<ProductReviewsProps> = ({
     productInstanceSlug,
@@ -79,8 +44,16 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     <CustomerRatings productInstanceId={productInstanceSlug} />
                     <Separator />
 
-                    <CustomerImages customerFiles={testResult} />
-                    <Separator />
+                    {(customersImagesData?.result ?? []).length > 0 && (
+                        <>
+                            <CustomerImages
+                                customerFiles={
+                                    customersImagesData?.result ?? []
+                                }
+                            />
+                            <Separator />
+                        </>
+                    )}
 
                     <ShowReviews reviews={reviewsData?.result} />
                 </ContainerProduct>

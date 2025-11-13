@@ -2,15 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 
 import { Response } from '../types'
 import getCustomersImages from './getCustomersImages'
+import { Galleries } from '@/components/product/type'
 
 export type TCustomersImagesResult = {
     reviewId: string
-    files: {
-        id: string
-        type: string
-        link: string
-        mimeType: string
-    }[]
+    files: Galleries['file'][]
 }
 
 export default function useCustomersImages(slug?: string) {
