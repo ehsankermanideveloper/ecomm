@@ -6,7 +6,6 @@ import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 
 import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
 import ShowAllDialog from './ShowAllDialog'
 
 interface ProductGalleryProps {
@@ -112,51 +111,11 @@ export default function ProductGallery({ galleries }: ProductGalleryProps) {
                 </button>
             </div>
 
-            {/* Dialog for all images */}
             <ShowAllDialog
                 open={isDialogOpen}
                 galleries={galleries}
                 onOpenChange={setIsDialogOpen}
             />
-
-            {/* Fullscreen View */}
-            {/* <Dialog
-                open={isFullscreen}
-                onClose={() => setIsFullscreen(false)}
-                className="relative z-[60]"
-            >
-                <div className="fixed inset-0 flex items-center justify-center bg-black/90">
-                    <button
-                        onClick={() => setIsFullscreen(false)}
-                        className="absolute right-4 top-4 p-2 text-white/80 hover:text-white"
-                    >
-                        <X className="h-6 w-6" />
-                    </button>
-
-                    <button
-                        onClick={prevImage}
-                        className="absolute left-6 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 hover:bg-white/30"
-                    >
-                        <ChevronLeft className="h-8 w-8 text-white" />
-                    </button>
-
-                    <div className="relative h-[90vh] w-[90vw]">
-                        <Image
-                            src={selectedImage}
-                            alt="Fullscreen"
-                            fill
-                            className="object-contain"
-                        />
-                    </div>
-
-                    <button
-                        onClick={nextImage}
-                        className="absolute right-6 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 hover:bg-white/30"
-                    >
-                        <ChevronRight className="h-8 w-8 text-white" />
-                    </button>
-                </div>
-            </Dialog> */}
         </div>
     )
 }
