@@ -55,6 +55,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </>
                     )}
 
+                    <div className="flex items-center justify-between">
+                        <span className="text-xl font-bold text-grayscale-950">
+                            نمایش ۱ تا ۳ از ۱۸۲ نظر
+                        </span>
+                    </div>
+
                     <ShowReviews reviews={reviewsData?.result} />
                 </ContainerProduct>
             </ContainerPrimary>
