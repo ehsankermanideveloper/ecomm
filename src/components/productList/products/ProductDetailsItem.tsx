@@ -9,6 +9,7 @@ import Image from 'next/image'
 import { Link } from '@/navigation'
 import Star from '@/components/icons/star'
 import ButtonFavorite from '@/components/buttons/favorite'
+import ColorBullets from '@/components/color__bullets'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -30,6 +31,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         productName,
         productInstanceIds,
         review,
+        colorOptions,
     } = product
     const productInstanceId = !!productInstanceIds ? productInstanceIds[0] : ''
 
@@ -83,7 +85,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                     className="aspect-square w-full overflow-hidden"
                 />
 
-                {/* <ColorBullets colors={colorOptions} /> */}
+                <ColorBullets colors={colorOptions ?? []} />
             </div>
 
             <div
@@ -96,25 +98,21 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                     {productName}
                 </span>
 
-                {review?.count && review?.count > 0 ? (
-                    <div className="flex flex-row items-center gap-2">
-                        <div className="flex items-center gap-1.5 text-sm font-normal text-grayscale-950">
-                            <Star
-                                color="#E5C60D"
-                                stroke="#C69B08"
-                                size="1rem"
-                                type="outline-2"
-                            />
-                            {review?.avg}
-                        </div>
-
-                        <span className="text-sm font-normal text-grayscale-700">
-                            ({review?.count} {t('reviews')})
-                        </span>
+                <div className="flex flex-row items-center gap-2">
+                    <div className="flex items-center gap-1.5 text-sm font-normal text-grayscale-950">
+                        <Star
+                            color="#E5C60D"
+                            stroke="#C69B08"
+                            size="1rem"
+                            type="outline-2"
+                        />
+                        {review?.avg}
                     </div>
-                ) : (
-                    <div />
-                )}
+
+                    <span className="text-sm font-normal text-grayscale-700">
+                        ({review?.count} {t('reviews')})
+                    </span>
+                </div>
 
                 <ShowPrice
                     price={formattedPrice}

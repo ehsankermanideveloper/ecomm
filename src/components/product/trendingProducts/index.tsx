@@ -12,8 +12,8 @@ interface ITrendingProductProps {
     categoryId?: string
 }
 
-const CarouselProducts = dynamic(
-    () => import('@/components/carousels/products'),
+const TrendCarouselProducts = dynamic(
+    () => import('@/components/carousels/products/TrendProductsCarousel'),
     { ssr: false }
 )
 
@@ -34,20 +34,14 @@ const TrendingProducts: FC<ITrendingProductProps> = ({
         [translateProduct]
     )
 
-    const subtitle = useMemo(
-        () => translateProduct('trending-product-subtitle'),
-        [translateProduct]
-    )
-
     if (!data?.result?.length) {
         return null
     }
 
     return (
         <ContainerPrimary className="px-0">
-            <CarouselProducts
+            <TrendCarouselProducts
                 title={title}
-                subTitle={subtitle}
                 data={data?.result}
                 viewAll={{
                     exist: true,

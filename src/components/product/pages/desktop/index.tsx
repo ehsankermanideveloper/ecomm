@@ -83,7 +83,7 @@ export default function ProductPageDesktop({
     ]
 
     return (
-        <section className="flex flex-col gap-16 px-16">
+        <section className="flex flex-col gap-16 px-16 pb-16">
             <div className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
@@ -126,13 +126,13 @@ export default function ProductPageDesktop({
                 productId={product?.id}
             />
 
-            <ProductReviews
-                productInstanceSlug={suggestedInstance?.slug ?? ''}
-            />
-
             <TrendingProducts
                 categorySlug={product?.category?.slug}
                 categoryId={product?.categoryId}
+            />
+
+            <ProductReviews
+                productInstanceSlug={suggestedInstance?.slug ?? ''}
             />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />
