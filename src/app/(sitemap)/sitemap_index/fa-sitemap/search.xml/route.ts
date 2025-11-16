@@ -46,7 +46,7 @@ export async function GET() {
 
                 return `
   <url>
-    <loc>${host}/fa${defaultUrl}</loc>
+    <loc>${host}${defaultUrl}</loc>
     <lastmod>${category.updatedAt ?? category.createdAt ? format((category.updatedAt ?? category.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' }) : getWeeklyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}

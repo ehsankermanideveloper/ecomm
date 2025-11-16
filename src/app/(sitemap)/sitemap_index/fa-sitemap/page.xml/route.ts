@@ -38,7 +38,7 @@ export async function GET() {
 
             return `
   <url>
-    <loc>${host}/fa${defaultPath}</loc>
+    <loc>${defaultLoc}</loc>
     <lastmod>${getWeeklyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}

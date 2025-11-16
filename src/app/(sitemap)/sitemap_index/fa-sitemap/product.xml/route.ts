@@ -66,7 +66,7 @@ export async function GET() {
 
             return `
   <url>
-    <loc>${host}/fa${defaultPath}</loc>
+    <loc>${defaultLoc}</loc>
     <lastmod>${format((product.updatedAt ?? product.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' })}</lastmod>
     ${alternates}
     ${xDefault}
