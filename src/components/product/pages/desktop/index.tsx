@@ -19,6 +19,7 @@ import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
 import ProductInfo from './components/productInfo'
 import ProductGallery from './components/productGallery'
+import TrendingProducts from '../../trendingProducts'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -126,6 +127,11 @@ export default function ProductPageDesktop({
 
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
+            />
+
+            <TrendingProducts
+                categorySlug={product?.category?.slug}
+                categoryId={product?.categoryId}
             />
         </section>
     )
