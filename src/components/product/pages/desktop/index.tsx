@@ -20,6 +20,7 @@ import Sellers from './components/sellers'
 import ProductInfo from './components/productInfo'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
+import LastViewedProducts from '../../lastViewedProducts'
 interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
@@ -133,6 +134,8 @@ export default function ProductPageDesktop({
                 categorySlug={product?.category?.slug}
                 categoryId={product?.categoryId}
             />
+
+            <LastViewedProducts categorySlug={product?.category?.slug} />
         </section>
     )
 }
