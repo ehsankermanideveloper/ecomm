@@ -23,7 +23,7 @@ export default function CategoryMobile() {
 
     const categories = data?.result || []
 
-    const [categoryId, setCategoryId] = useState<string>()
+    const categoryId = param('categoryId')
 
     const category = useMemo(
         () => categories?.find((cat) => cat?.id === categoryId),
@@ -49,11 +49,11 @@ export default function CategoryMobile() {
                 {categories?.map((cat, index) => (
                     <button
                         key={cat?.id}
-                        onClick={() => setCategoryId(cat?.id)}
-                        onLoad={(e) => {
-                            if (cat?.id === (param('categoryId') as string))
-                                e.currentTarget.click()
-                            else if (index === 0) e.currentTarget.click()
+                        onClick={() => {
+                            if (cat?.id)
+                                setParam([
+                                    { name: 'categoryId', value: cat?.id },
+                                ])
                         }}
                         className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
                             cat?.id === categoryId
@@ -78,7 +78,7 @@ export default function CategoryMobile() {
                 <Accordion
                     type="single"
                     collapsible
-                    defaultValue={param('subCategoryId') as string}
+                    value={param('subCategoryId') as string}
                 >
                     {category?.children?.map((subCategory) => (
                         <AccordionItem
