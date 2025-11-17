@@ -1,18 +1,9 @@
-import ContainerPrimary from '@/components/containers/primary'
-import InformationProduct from '@/components/product/info'
-import SliderProduct from '@/components/sliders/product'
-import { Suspense } from 'react'
 import RelatedProduct from '../../relatedProduct'
-
 import Breadcrumb from '@/components/breadcrumb'
-import Divider from '@/components/divider'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
 import ProductReviews from '../productReviews'
-import AddToBasketCard from './components/AddToBasketCard'
-import MarketingOptions from './components/MarketingOptions'
-import AboutProduct from '../../aboutProduct'
 import ProductData from './components/productData'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
@@ -73,9 +64,9 @@ export default function ProductPageDesktop({
     ]
 
     return (
-        <section className="flex flex-col gap-16 px-16 pb-16">
+        <section className="flex flex-col gap-16 px-16 pb-16 sm:gap-6 sm:px-4">
             <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-12 pt-6">
+                <div className="col-span-12 hidden pt-6 md:block">
                     <Breadcrumb
                         data={
                             product?.category?.hiararchyCategories?.map(
@@ -90,42 +81,58 @@ export default function ProductPageDesktop({
 
                 <div
                     id="right-container"
-                    className="col-span-7 flex flex-col gap-12"
+                    className="col-span-7 flex flex-col gap-12 sm:col-span-12 sm:gap-5"
                 >
                     <ProductGallery
                         galleries={productSSR?.product?.galleries ?? []}
                     />
 
-                    <ProductData
+                    <div className="block md:hidden">
+                        <Breadcrumb
+                            data={
+                                product?.category?.hiararchyCategories?.map(
+                                    (category) => ({
+                                        title: category.name,
+                                        url: `/search/${category.slug}`,
+                                    })
+                                ) ?? []
+                            }
+                        />
+                    </div>
+
+                    {/* <ProductData
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
                         faqList={faqList}
                     />
 
-                    {sellers.length > 0 && <Sellers />}
+                    {sellers.length > 0 && <Sellers />} */}
                 </div>
 
-                <div id="left-container" className="col-span-5 pe-2">
+                {/* <div
+                    id="left-container"
+                    className="col-span-5 pe-2 sm:col-span-12"
+                >
                     <ProductInfo productSSR={productSSR} />
-                </div>
+                </div> */}
             </div>
 
-            <RelatedProduct
+            {/* <RelatedProduct
                 categorySlug={product?.category?.slug}
                 productId={product?.id}
-            />
+            /> */}
 
-            <TrendingProducts
+            {/* <TrendingProducts
                 categorySlug={product?.category?.slug}
                 categoryId={product?.categoryId}
-            />
+            /> */}
 
-            <ProductReviews
+            {/* <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
-            />
+            /> */}
 
-            <LastViewedProducts categorySlug={product?.category?.slug} />
+            {/* <LastViewedProducts categorySlug={product?.category?.slug} /> */}
         </section>
     )
 }

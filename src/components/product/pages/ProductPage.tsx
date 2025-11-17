@@ -8,7 +8,6 @@ import { useEffect } from 'react'
 import ProductPageDesktop from './desktop'
 import ProductPageMobile from './mobile'
 
-
 export default function ProductPage({
     product,
 }: {
@@ -22,6 +21,6 @@ export default function ProductPage({
         clearSelectedOptions()
     }, [slug])
 
-    if (isDesktop) return <ProductPageDesktop productSSR={product} />
-    return <ProductPageMobile productSSR={product} />
+    return <ProductPageDesktop productSSR={product} />
+    // return <ProductPageMobile productSSR={product} />
 }
