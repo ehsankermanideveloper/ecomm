@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
 import { TCustomersImagesResult } from '@/queries/reviews/useCustomersImages'
-import ShowAllDialog from '../desktop/components/productGallery/ShowAllDialog'
+import ShowAllDialog from '../productPage/components/productGallery/ShowAllDialog'
 
 interface IProps {
     customerFiles: TCustomersImagesResult[]

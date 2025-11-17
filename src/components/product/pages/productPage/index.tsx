@@ -1,25 +1,28 @@
-import RelatedProduct from '../../relatedProduct'
-import Breadcrumb from '@/components/breadcrumb'
+'use client'
+
+import { useEffect } from 'react'
+import { useParams } from 'next/navigation'
+
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import ProductReviews from '../productReviews'
-import ProductData from './components/productData'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
-import Sellers from './components/sellers'
-import ProductInfo from './components/productInfo'
-import ProductGallery from './components/productGallery'
-import TrendingProducts from '../../trendingProducts'
-import LastViewedProducts from '../../lastViewedProducts'
-interface ProductPageDesktopProps {
+import DesktopScreen from './DesktopScreen'
+import MobileScreen from './MobileScreen'
+
+interface IProps {
     productSSR?: GetProductBySlugResult
 }
 
-export default function ProductPageDesktop({
-    productSSR,
-}: ProductPageDesktopProps) {
+export default function ProductPage({ productSSR }: IProps) {
+    const { slug } = useParams()
+    const { clearSelectedOptions } = useProductData()
     const { product, suggestedInstance, sellers } = useProductData()
+
+    useEffect(() => {
+        clearSelectedOptions()
+    }, [slug])
 
     const highlights: Product['highlights'] =
         product?.highlights || productSSR?.product?.highlights || []
@@ -64,75 +67,28 @@ export default function ProductPageDesktop({
     ]
 
     return (
-        <section className="flex flex-col gap-16 px-16 pb-16 sm:gap-6 sm:px-4">
-            <div className="grid grid-cols-12 gap-6">
-                <div className="col-span-12 hidden pt-6 md:block">
-                    <Breadcrumb
-                        data={
-                            product?.category?.hiararchyCategories?.map(
-                                (category) => ({
-                                    title: category.name,
-                                    url: `/search/${category.slug}`,
-                                })
-                            ) ?? []
-                        }
-                    />
-                </div>
+        <>
+            <DesktopScreen
+                productSSR={productSSR}
+                product={product}
+                suggestedInstance={suggestedInstance}
+                sellers={sellers}
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={faqList}
+            />
 
-                <div
-                    id="right-container"
-                    className="col-span-7 flex flex-col gap-12 sm:col-span-12 sm:gap-5"
-                >
-                    <ProductGallery
-                        galleries={productSSR?.product?.galleries ?? []}
-                    />
-
-                    <div className="block md:hidden">
-                        <Breadcrumb
-                            data={
-                                product?.category?.hiararchyCategories?.map(
-                                    (category) => ({
-                                        title: category.name,
-                                        url: `/search/${category.slug}`,
-                                    })
-                                ) ?? []
-                            }
-                        />
-                    </div>
-
-                    {/* <ProductData
-                        highlights={highlights}
-                        description={description}
-                        fieldsValue={fieldsValue}
-                        faqList={faqList}
-                    />
-
-                    {sellers.length > 0 && <Sellers />} */}
-                </div>
-
-                {/* <div
-                    id="left-container"
-                    className="col-span-5 pe-2 sm:col-span-12"
-                >
-                    <ProductInfo productSSR={productSSR} />
-                </div> */}
-            </div>
-
-            {/* <RelatedProduct
-                categorySlug={product?.category?.slug}
-                productId={product?.id}
-            /> */}
-
-            {/* <TrendingProducts
-                categorySlug={product?.category?.slug}
-                categoryId={product?.categoryId}
-            /> */}
-
-            {/* <ProductReviews
-                productInstanceSlug={suggestedInstance?.slug ?? ''}
-            /> */}
-
-            {/* <LastViewedProducts categorySlug={product?.category?.slug} /> */}
-        </section>
+            <MobileScreen
+                productSSR={productSSR}
+                product={product}
+                suggestedInstance={suggestedInstance}
+                sellers={sellers}
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={faqList}
+            />
+        </>
     )
 }
