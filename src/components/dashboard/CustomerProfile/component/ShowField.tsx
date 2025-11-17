@@ -63,7 +63,7 @@ const ShowField: FC<ShowFieldProps> = ({
                     )}
                     <Modal2
                         onClose={clearParams}
-                        className="h-auto w-full md:max-w-md"
+                        className="h-auto w-full items-center"
                         modalName={modalName}
                         component={editForm}
                         trigger={
