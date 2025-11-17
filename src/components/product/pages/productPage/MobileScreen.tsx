@@ -60,6 +60,15 @@ export default function MobileScreen({
                     <ProductInfo productSSR={productSSR} />
                 </div>
 
+                <div className="col-span-12">
+                    <ProductData
+                        highlights={highlights}
+                        description={description}
+                        fieldsValue={fieldsValue}
+                        faqList={faqList}
+                    />
+                </div>
+
                 {/* <ProductData
                         highlights={highlights}
                         description={description}

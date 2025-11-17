@@ -36,7 +36,7 @@ const ProductFaq: FC<IProps> = ({ faqList }) => {
                 <AccordionTrigger
                     disabled
                     hasIcon={faqList?.length > openFaqCount}
-                    className="text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                    className="text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                 >
                     {t('faq-title')}
                 </AccordionTrigger>

@@ -17,7 +17,7 @@ const ReturnPolicy: FC = () => {
             <AccordionItem value="policy" className="border-0">
                 <AccordionTrigger
                     disabled
-                    className="flex w-full items-center justify-between text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                    className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                     aria-label="policy"
                     hasIcon={false}
                 >

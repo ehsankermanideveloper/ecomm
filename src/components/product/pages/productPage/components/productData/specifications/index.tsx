@@ -30,7 +30,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                 <AccordionTrigger
                     disabled
                     hasIcon={fieldsValue?.length > openSpecificationsCount}
-                    className="text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                    className="text-base font-bold text-grayscale-950 hover:no-underline lg:text-lg"
                 >
                     {t('specification')}
                 </AccordionTrigger>
@@ -67,7 +67,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
 
                         <AccordionTrigger
                             hasIcon={false}
-                            className="text-base font-semibold text-primary-600 hover:no-underline"
+                            className="text-sm font-semibold text-primary-600 hover:no-underline md:text-base"
                         >
                             {isOpen ? t('close') : t('view-more')}
                         </AccordionTrigger>

@@ -28,11 +28,11 @@ const Services: FC = () => {
     ]
 
     return (
-        <ul className="flex items-center justify-between">
+        <ul className="mt-6 grid grid-cols-4 items-center justify-between gap-6 md:mt-0">
             {serviceItems.map(({ icon, text }) => (
                 <li
                     key={text}
-                    className="flex flex-col items-center gap-3 px-4"
+                    className="col-span-2 flex flex-col items-center gap-3 px-4 md:col-span-1"
                 >
                     <div className="flex items-center justify-center rounded-full border-[3px] border-primary-50 bg-primary-100 p-2 text-primary-600">
                         {icon}

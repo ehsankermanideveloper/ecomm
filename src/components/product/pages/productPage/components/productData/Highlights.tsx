@@ -29,14 +29,17 @@ const Highlights: FC<IProps> = ({ highlights }) => {
                 <AccordionTrigger
                     disabled
                     hasIcon={highlights?.length > openHighlightsCount}
-                    className="text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                    className="text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                 >
                     {t('highlights')}
                 </AccordionTrigger>
 
                 <ul className="list-disc space-y-3 ps-5">
                     {highlights.slice(0, openHighlightsCount).map((item) => (
-                        <li key={item} className="text-grayscale-800">
+                        <li
+                            key={item}
+                            className="text-sm text-grayscale-800 md:text-base"
+                        >
                             {item}
                         </li>
                     ))}
@@ -49,14 +52,19 @@ const Highlights: FC<IProps> = ({ highlights }) => {
                                 {highlights
                                     .slice(openHighlightsCount)
                                     .map((item) => (
-                                        <li key={item}>{item}</li>
+                                        <li
+                                            key={item}
+                                            className='md:text-base" text-sm text-grayscale-800'
+                                        >
+                                            {item}
+                                        </li>
                                     ))}
                             </ul>
                         </AccordionContent>
 
                         <AccordionTrigger
                             hasIcon={false}
-                            className="text-base font-semibold text-primary-600 hover:no-underline"
+                            className="text-sm font-semibold text-primary-600 hover:no-underline md:text-base"
                         >
                             {isOpen ? t('close') : t('view-more-products')}
                         </AccordionTrigger>

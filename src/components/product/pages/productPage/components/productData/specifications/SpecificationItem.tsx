@@ -9,11 +9,11 @@ interface IProps {
 const SpecificationItem: FC<IProps> = ({ specification }) => {
     return (
         <li className="flex items-center gap-2 capitalize">
-            <span className="w-56 min-w-56 font-normal text-grayscale-700">
+            <span className="w-56 min-w-56 text-sm font-normal text-grayscale-700 md:text-base">
                 {specification.field?.name}:
             </span>
 
-            <span className="text-wrap font-semibold text-grayscale-950">
+            <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
                 {(specification.type === 'select' ||
                     specification.type === 'text' ||
                     specification.type === 'multi_select') &&
@@ -26,7 +26,7 @@ const SpecificationItem: FC<IProps> = ({ specification }) => {
                 specification.options?.map((item) => (
                     <div
                         key={item?.name}
-                        className="h-5 w-5 rounded-full"
+                        className="size-4 rounded-full md:size-5"
                         style={{
                             backgroundColor: item?.value,
                         }}

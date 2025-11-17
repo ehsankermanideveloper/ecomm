@@ -28,7 +28,7 @@ const ProductDescription: FC<IProps> = ({ description }) => {
                 <AccordionItem value="description" className="border-0">
                     <AccordionTrigger
                         disabled
-                        className="flex w-full items-center justify-between text-sm font-bold text-grayscale-950 hover:no-underline lg:text-lg"
+                        className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                         aria-label="description"
                     >
                         {t('descriptions')}
@@ -37,7 +37,7 @@ const ProductDescription: FC<IProps> = ({ description }) => {
                     <AccordionContent>
                         {description?.html ? (
                             <div
-                                className="whitespace-pre-line text-grayscale-800"
+                                className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
                                 dangerouslySetInnerHTML={{
                                     __html: description.html,
                                 }}
