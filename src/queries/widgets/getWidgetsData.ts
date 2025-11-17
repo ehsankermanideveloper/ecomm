@@ -167,6 +167,10 @@ export interface CarouselFaqSection extends WidgetsType<BannerData> {
     typeName?: 'carousel_faq_section'
 }
 
+export interface CarouselProductTrend extends WidgetsType<ProductPLP> {
+    typeName?: 'carousel_trend_product'
+}
+
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
     mostSoldProductsWidget: MostSoldProductsWidget | null
@@ -184,6 +188,7 @@ export type WidgetsDataType = {
     boldCategory: BoldCategory | null
     serviceBanners: ServiceBanners | null
     carouselFaqSection: CarouselFaqSection | null
+    carouselProductTrend: CarouselProductTrend
 }
 
 export type WidgetsResultType =
@@ -203,6 +208,7 @@ export type WidgetsResultType =
     | BoldCategory
     | ServiceBanners
     | CarouselFaqSection
+    | CarouselProductTrend
 
 export default async function getWidgetsData({
     locale,
@@ -292,7 +298,14 @@ export default async function getWidgetsData({
             widget?.typeName === 'carousel_faq_section'
     )
 
+    const carouselProductTrend = await fetchWithAuth(
+        '/v1/market/trending-products'
+    ).then((r) => r.json())
+
+    if (carouselProductTrend) console.log(carouselProductTrend)
+
     return {
+        carouselProductTrend,
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
         mostSoldProductsWidget: mostSoldProductsWidget ?? null,
         mostViewedProductsWidget: mostViewedProductsWidget ?? null,
@@ -309,5 +322,6 @@ export default async function getWidgetsData({
         boldCategory: boldCategory ?? null,
         serviceBanners: serviceBanners ?? null,
         carouselFaqSection: carouselFaqSection ?? null,
+        // carouselProductTrend,
     }
 }
