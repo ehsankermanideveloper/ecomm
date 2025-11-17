@@ -1,4 +1,4 @@
-import { FC, useState } from 'react'
+import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 
 import {
@@ -15,16 +15,10 @@ const Sellers: FC = () => {
     const t = useTranslations()
     const { sellers } = useProductData()
 
-    const [isOpen, setIsOpen] = useState<boolean>(false)
-
     return (
-        <Accordion
-            type="single"
-            collapsible
-            onValueChange={(val) => setIsOpen(!!val)}
-        >
+        <Accordion type="single" collapsible>
             <AccordionItem value="sellers" className="border-0">
-                <span className="text-sm font-bold text-grayscale-950 lg:text-2xl">
+                <span className="text-base font-bold text-grayscale-950 md:text-2xl">
                     {t('seller-list-title')}
                 </span>
 
@@ -49,7 +43,7 @@ const Sellers: FC = () => {
                             </ul>
                         </AccordionContent>
 
-                        <AccordionTrigger className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline">
+                        <AccordionTrigger className="mx-auto flex-none gap-2 text-sm font-semibold text-primary-600 hover:no-underline md:text-base">
                             {t('view-more-sellers')}
                         </AccordionTrigger>
                     </div>

@@ -37,47 +37,28 @@ export default function MobileScreen({
     faqList,
 }: IProps) {
     return (
-        <section className="flex flex-col gap-6 px-4 pb-16 md:hidden">
-            <div className="grid grid-cols-12 gap-5">
-                <div className="col-span-12 flex flex-col gap-6">
-                    <ProductGallery
-                        galleries={productSSR?.product?.galleries ?? []}
-                    />
+        <section className="flex flex-col gap-5 px-4 pb-16 md:hidden">
+            <ProductGallery galleries={productSSR?.product?.galleries ?? []} />
 
-                    <Breadcrumb
-                        data={
-                            product?.category?.hiararchyCategories?.map(
-                                (category) => ({
-                                    title: category.name,
-                                    url: `/search/${category.slug}`,
-                                })
-                            ) ?? []
-                        }
-                    />
-                </div>
+            <Breadcrumb
+                data={
+                    product?.category?.hiararchyCategories?.map((category) => ({
+                        title: category.name,
+                        url: `/search/${category.slug}`,
+                    })) ?? []
+                }
+            />
 
-                <div className="col-span-12">
-                    <ProductInfo productSSR={productSSR} />
-                </div>
+            <ProductInfo productSSR={productSSR} />
 
-                <div className="col-span-12">
-                    <ProductData
-                        highlights={highlights}
-                        description={description}
-                        fieldsValue={fieldsValue}
-                        faqList={faqList}
-                    />
-                </div>
+            <ProductData
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={faqList}
+            />
 
-                {/* <ProductData
-                        highlights={highlights}
-                        description={description}
-                        fieldsValue={fieldsValue}
-                        faqList={faqList}
-                    />
-
-                    {sellers.length > 0 && <Sellers />} */}
-            </div>
+            {sellers.length > 0 && <Sellers />}
 
             {/* <RelatedProduct
                 categorySlug={product?.category?.slug}
