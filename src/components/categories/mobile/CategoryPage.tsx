@@ -12,7 +12,6 @@ export default function CategoryPage() {
     )
     return (
         <Suspense>
-            <HeaderMobileMinimal />
             <CategoryMobile />
         </Suspense>
     )
