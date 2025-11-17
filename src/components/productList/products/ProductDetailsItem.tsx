@@ -66,7 +66,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 >
                     <ButtonFavorite
                         style={1}
-                        place="card"
+                        place="page"
                         productId={productId}
                         productInstanceSlug={slug}
                         productInstanceId={productInstanceId}

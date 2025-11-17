@@ -25,16 +25,6 @@ interface ProductPageDesktopProps {
     productSSR?: GetProductBySlugResult
 }
 
-const images = [
-    '/landing/register.png',
-    '/landing/qased-map.jpg',
-    '/landing/register.png',
-    '/landing/qased-map.jpg',
-    '/landing/register.png',
-    '/landing/qased-map.jpg',
-    '/landing/register.png',
-]
-
 export default function ProductPageDesktop({
     productSSR,
 }: ProductPageDesktopProps) {

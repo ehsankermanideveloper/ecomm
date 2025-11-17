@@ -27,7 +27,7 @@ const ShopSection: FC<IProps> = ({ store }) => {
                     <span className="text-xl font-semibold">{store.name}</span>
                     <span className="text-base font-normal text-grayscale-700">
                         <span className="font-semibold text-grayscale-950">
-                            584{' '}
+                            {store?.storeSalesCount}{' '}
                         </span>
                         {t('sold-products')}
                     </span>

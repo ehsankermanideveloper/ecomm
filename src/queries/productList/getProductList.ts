@@ -43,6 +43,9 @@ export type ProductPLP = {
         max: Price
         fixed: Price
     }
+    wishList: {
+        favorite: boolean
+    }
 }
 
 export type CategoryType = {

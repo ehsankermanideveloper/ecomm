@@ -108,11 +108,13 @@ export type SuggestedInstanceProps = {
         }[]
     }
     store: {
+        id: string
         name: string
         slug: string
         description: {
             html: string
         }
+        storeSalesCount: number
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
