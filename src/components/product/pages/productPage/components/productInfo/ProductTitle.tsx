@@ -38,7 +38,7 @@ const ProductTitle: FC<IProps> = ({
                     <span className="text-base font-semibold text-warning-600 underline">
                         {brand}
                     </span>
-                    <h1 className="line-clamp-2 text-xl font-semibold text-grayscale-950">
+                    <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
                         {name}
                     </h1>
                 </div>
@@ -50,13 +50,15 @@ const ProductTitle: FC<IProps> = ({
                     />
                 )}
 
-                <ShowPrice
-                    price={selectedInstance?.formattedPrice}
-                    className="text-2xl font-bold text-grayscale-950"
-                />
+                <div className="hidden md:block">
+                    <ShowPrice
+                        price={selectedInstance?.formattedPrice}
+                        className="text-2xl font-bold text-grayscale-950"
+                    />
+                </div>
             </div>
 
-            <div className="flex flex-col gap-4">
+            <div className="hidden flex-col gap-4 md:flex">
                 <ButtonFavorite
                     style={1}
                     place="page"

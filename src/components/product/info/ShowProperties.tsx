@@ -15,14 +15,6 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
-    const handleClick = (id: string) => (e: React.MouseEvent) => {
-        e.preventDefault()
-        document
-            .getElementById(id)
-            ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        history.replaceState(null, '', `#${id}`)
-    }
-
     if (fieldsValue?.length > 0)
         return (
             <div className="flex flex-col justify-start gap-3">
@@ -30,15 +22,6 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                     <span className="text-base font-bold text-grayscale-950">
                         {t('Features')}
                     </span>
-                    {/* {fieldsValue?.length > 4 && (
-                        <Button
-                            onClick={handleClick('Properties')}
-                            className="rounded-lg border-grayscale-300 text-base text-grayscale-950"
-                            variant={'outline'}
-                        >
-                            {t('All_Features')}{' '}
-                        </Button>
-                    )} */}
                 </section>
 
                 <ul className="grid w-full grid-cols-2 gap-4">
@@ -63,11 +46,11 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                                 )}
                                 key={`specification-item-${id}`}
                             >
-                                <span className="text-base font-normal text-grayscale-700">
+                                <span className="text-sm font-normal text-grayscale-700 md:text-base">
                                     {field?.name}
                                 </span>
 
-                                <span className="text-wrap text-base font-semibold text-grayscale-950">
+                                <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
                                     {(type === 'select' ||
                                         type === 'text' ||
                                         type === 'multi_select') &&
@@ -83,7 +66,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                                     options?.map((item) => (
                                         <div
                                             key={item?.name}
-                                            className="h-5 w-5 rounded-full"
+                                            className="size-4 rounded-full md:size-5"
                                             style={{
                                                 backgroundColor: item?.value,
                                             }}

@@ -1,8 +1,6 @@
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
-import useProductData, {
-    GetProductBySlugResult,
-} from '@/queries/product/useProductData'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import ProductReviews from '../productReviews'
 import ProductData from './components/productData'
 import {
@@ -40,11 +38,8 @@ export default function MobileScreen({
 }: IProps) {
     return (
         <section className="flex flex-col gap-6 px-4 pb-16 md:hidden">
-            <div className="grid grid-cols-12 gap-6">
-                <div
-                    id="right-container"
-                    className="col-span-7 flex flex-col gap-12 sm:col-span-12 sm:gap-5"
-                >
+            <div className="grid grid-cols-12 gap-5">
+                <div className="col-span-12 flex flex-col gap-6">
                     <ProductGallery
                         galleries={productSSR?.product?.galleries ?? []}
                     />
@@ -59,8 +54,13 @@ export default function MobileScreen({
                             ) ?? []
                         }
                     />
+                </div>
 
-                    {/* <ProductData
+                <div className="col-span-12">
+                    <ProductInfo productSSR={productSSR} />
+                </div>
+
+                {/* <ProductData
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
@@ -68,14 +68,6 @@ export default function MobileScreen({
                     />
 
                     {sellers.length > 0 && <Sellers />} */}
-                </div>
-
-                {/* <div
-                    id="left-container"
-                    className="col-span-5 pe-2 sm:col-span-12"
-                >
-                    <ProductInfo productSSR={productSSR} />
-                </div> */}
             </div>
 
             {/* <RelatedProduct
