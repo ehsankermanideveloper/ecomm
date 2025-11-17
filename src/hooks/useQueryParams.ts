@@ -1,44 +1,64 @@
 'use client'
 
-
-import { usePathname, useRouter,useSearchParams } from 'next/navigation'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 interface SetParamProps {
     name: string
     value: string | boolean
 }
 
-export default function useQueryParams() {
-    const router = useRouter()
-    const pathname = usePathname()
-    const searchParams = useSearchParams()
+export default function useQueryParamsNoReload() {
+    const [params, setParams] = useState<URLSearchParams | null>(null)
 
-    const param = useMemo(
-        () => (key: string) => searchParams.get(key),
-        [searchParams]
+    useEffect(() => {
+        if (typeof window === 'undefined') return
+        setParams(new URLSearchParams(window.location.search))
+    }, [])
+
+    const param = useCallback(
+        (key: string) => {
+            if (!params) return null
+            return params.get(key)
+        },
+        [params]
     )
+
+    const updateUrl = useCallback((newParams: URLSearchParams) => {
+        if (typeof window === 'undefined') return
+
+        const search = newParams.toString()
+        const base = window.location.pathname
+        const hash = window.location.hash || ''
+
+        const newUrl = search ? `${base}?${search}${hash}` : `${base}${hash}`
+
+        window.history.replaceState(null, '', newUrl)
+        setParams(newParams)
+    }, [])
 
     const clear = useCallback(
         (name: string) => {
-            const params = new URLSearchParams(searchParams.toString())
-            params.delete(name)
-         
-            router.replace(`${pathname}?${params.toString()}`)
+            const current = params ?? new URLSearchParams()
+            const newParams = new URLSearchParams(current.toString())
+            newParams.delete(name)
+
+            updateUrl(newParams)
         },
-        [router, pathname, searchParams]
+        [params, updateUrl]
     )
 
     const setParam = useCallback(
         (props: SetParamProps[]) => {
-            const params = new URLSearchParams(searchParams.toString())
+            const current = params ?? new URLSearchParams()
+            const newParams = new URLSearchParams(current.toString())
+
             props.forEach(({ name, value }) => {
-                params.set(name, value as string)
+                newParams.set(name, value.toString())
             })
-          
-            router.replace(`${pathname}?${params.toString()}`)
+
+            updateUrl(newParams)
         },
-        [router, pathname, searchParams]
+        [params, updateUrl]
     )
 
     return { param, setParam, clear }
