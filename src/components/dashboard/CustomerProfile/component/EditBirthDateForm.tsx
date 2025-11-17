@@ -66,6 +66,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                     minAge={minAge}
                     maxAge={maxAge}
                     calendarSelectedDayClassName="!bg-green-500 text-white"
+                    calendarClassName="max-lg:!shadow-none"
                 />
             </div>
 
