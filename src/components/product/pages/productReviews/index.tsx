@@ -52,17 +52,17 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                                     customersImagesData?.result ?? []
                                 }
                             />
-                            {/* <CustomerImages
+                            <CustomerImages
                                 customerFiles={
                                     customersImagesData?.result ?? []
                                 }
-                            /> */}
+                            />
                             <Separator />
                         </>
                     )}
 
                     <div className="flex items-center justify-between">
-                        <span className="text-xl font-bold text-grayscale-950">
+                        <span className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
                             نمایش ۱ تا ۳ از ۱۸۲ نظر
                         </span>
                     </div>

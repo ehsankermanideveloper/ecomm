@@ -15,7 +15,7 @@ const ReviewItem: FC<IProps> = ({ review }) => {
     const t = useTranslations()
 
     return (
-        <div className="flex gap-16 border-b border-grayscale-200 pb-6">
+        <div className="hidden gap-16 border-b border-grayscale-200 pb-6 md:flex">
             <div
                 id="right-container"
                 className="flex w-[200px] min-w-[200px] flex-col gap-6"

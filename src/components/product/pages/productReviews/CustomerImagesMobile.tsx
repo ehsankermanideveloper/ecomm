@@ -25,7 +25,7 @@ const CustomerImagesMobile: FC<IProps> = ({ customerFiles }) => {
     }, [customerFiles])
 
     return (
-        <section className="flex flex-col gap-4 md:gap-6">
+        <section className="flex flex-col gap-4 md:hidden md:gap-6">
             <ShowAllDialog
                 open={isDialogOpen}
                 galleries={imagesList}

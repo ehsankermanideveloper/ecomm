@@ -24,7 +24,7 @@ const CustomerImages: FC<IProps> = ({ customerFiles }) => {
     const extraCount = imagesList.length - thumbnailLimit
 
     return (
-        <section className="flex flex-col gap-4 md:gap-6">
+        <section className="hidden flex-col gap-4 md:flex md:gap-6">
             <ShowAllDialog
                 open={isDialogOpen}
                 galleries={imagesList}
