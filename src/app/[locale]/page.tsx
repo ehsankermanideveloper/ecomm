@@ -40,6 +40,8 @@ export default async function IndexPage({
         boldCategory,
         serviceBanners,
         carouselFaqSection,
+        carouselProductTrend,
+        firstThreeBanners,
     } = widgets
 
     return (
@@ -199,7 +201,7 @@ export default async function IndexPage({
                 }}
                 isBanner
                 src="/widgets-categoryPromotionalBanner/1.webp"
-                data={fakeDataProduct}
+                data={firstThreeBanners?.data ?? []}
             />
 
             {/* fake data */}

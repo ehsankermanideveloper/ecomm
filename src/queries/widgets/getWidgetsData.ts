@@ -163,10 +163,24 @@ export interface BoldCategory extends WidgetsType<BannerData> {
 export interface ServiceBanners extends WidgetsType<BannerData> {
     typeName?: 'service_banners'
 }
+export interface FiveBanners extends WidgetsType<BannerData> {
+    typeName?: 'five_sections_banners'
+}
+export interface SuperMarketBanners extends WidgetsType<BannerData> {
+    typeName?: 'digital_products_banners'
+}
+export interface DigitalProductBanners extends WidgetsType<BannerData> {
+    typeName?: 'digital_products_banners'
+}
+export interface FirstFourBanners extends WidgetsType<BannerData> {
+    typeName?: 'first_four_sections_banners'
+}
+export interface FirstThreeBanners extends WidgetsType<ProductPLP> {
+    typeName?: 'first_three_in_row_banners'
+}
 export interface CarouselFaqSection extends WidgetsType<BannerData> {
     typeName?: 'carousel_faq_section'
 }
-
 export interface CarouselProductTrend extends WidgetsType<ProductPLP> {
     typeName?: 'carousel_trend_product'
 }
@@ -188,7 +202,12 @@ export type WidgetsDataType = {
     boldCategory: BoldCategory | null
     serviceBanners: ServiceBanners | null
     carouselFaqSection: CarouselFaqSection | null
-    carouselProductTrend: CarouselProductTrend
+    carouselProductTrend?: CarouselProductTrend
+    fiveBanners?: FiveBanners
+    superMarketBanners?: SuperMarketBanners
+    digitalProductBanners?: DigitalProductBanners
+    firstFourBanners?: FirstFourBanners
+    firstThreeBanners?: FirstThreeBanners
 }
 
 export type WidgetsResultType =
@@ -209,6 +228,11 @@ export type WidgetsResultType =
     | ServiceBanners
     | CarouselFaqSection
     | CarouselProductTrend
+    | FiveBanners
+    | SuperMarketBanners
+    | DigitalProductBanners
+    | FirstFourBanners
+    | FirstThreeBanners
 
 export default async function getWidgetsData({
     locale,
@@ -297,12 +321,14 @@ export default async function getWidgetsData({
         (widget): widget is CarouselFaqSection =>
             widget?.typeName === 'carousel_faq_section'
     )
+    const firstThreeBanners = widgets.find(
+        (widget): widget is FirstThreeBanners =>
+            widget?.typeName === 'first_three_in_row_banners'
+    )
 
     const carouselProductTrend = await fetchWithAuth(
         '/v1/market/trending-products'
     ).then((r) => r.json())
-
-    if (carouselProductTrend) console.log(carouselProductTrend)
 
     return {
         carouselProductTrend,
@@ -322,6 +348,6 @@ export default async function getWidgetsData({
         boldCategory: boldCategory ?? null,
         serviceBanners: serviceBanners ?? null,
         carouselFaqSection: carouselFaqSection ?? null,
-        // carouselProductTrend,
+        firstThreeBanners,
     }
 }
