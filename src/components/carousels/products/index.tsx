@@ -5,7 +5,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import useIdGen from '@/hooks/useIdGen'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
-import { WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { ReactNode } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
@@ -19,8 +19,7 @@ type Props = WidgetsType<ProductPLP> & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     children?: ReactNode
     icon?: ReactNode
-    isBanner?: boolean
-    src?: string
+    banner?: BannerData
 }
 
 export default function CarouselProducts({
@@ -29,13 +28,11 @@ export default function CarouselProducts({
     data,
     viewAll,
     className,
-    classNameCarousel,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
     children,
     icon,
-    isBanner,
-    src,
+    banner,
 }: Props) {
     const id = useIdGen()
 
@@ -55,46 +52,45 @@ export default function CarouselProducts({
             </div>
         )
 
-    const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> =
-        isBanner
-            ? {
-                  320: {
-                      slidesPerView: 2.3,
-                      spaceBetween: 16,
-                  },
-                  992: {
-                      slidesPerView: 2,
-                      spaceBetween: 24,
-                  },
-              }
-            : {
-                  320: {
-                      slidesPerView: 2.3,
-                      spaceBetween: 8,
-                  },
-                  420: {
-                      slidesPerView: 2.5,
-                      spaceBetween: 8,
-                  },
-                  768: {
-                      slidesPerView: 2.8,
-                      spaceBetween: 12,
-                  },
-                  992: {
-                      slidesPerView: 3.5,
-                      spaceBetween: 16,
-                  },
-                  1024: {
-                      slidesPerView: 4,
-                      spaceBetween: 24,
-                  },
-                  1280: {
-                      slidesPerView: 4.5,
-                      spaceBetween: 30,
-                  },
-              }
+    const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
+        ? {
+              320: {
+                  slidesPerView: 2.3,
+                  spaceBetween: 16,
+              },
+              992: {
+                  slidesPerView: 2,
+                  spaceBetween: 24,
+              },
+          }
+        : {
+              320: {
+                  slidesPerView: 2.3,
+                  spaceBetween: 8,
+              },
+              420: {
+                  slidesPerView: 2.5,
+                  spaceBetween: 8,
+              },
+              768: {
+                  slidesPerView: 2.8,
+                  spaceBetween: 12,
+              },
+              992: {
+                  slidesPerView: 3.5,
+                  spaceBetween: 16,
+              },
+              1024: {
+                  slidesPerView: 4,
+                  spaceBetween: 24,
+              },
+              1280: {
+                  slidesPerView: 4.5,
+                  spaceBetween: 30,
+              },
+          }
 
-    if (data?.length === 0) return null
+    // if (data?.length === 0) return null
     return (
         <ContainerPrimary>
             <Carousel
@@ -106,8 +102,7 @@ export default function CarouselProducts({
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
                 className={cn('items-stretch', className)}
-                src={src}
-                isBanner={isBanner}
+                banner={banner}
             >
                 {children ??
                     data?.map((product) => (

@@ -34,7 +34,7 @@ export type BannerData = {
     categoryId: null
     brandId: null
 
-    priority: 0
+    priority: number
     data: {
         img: {
             desktop: {
@@ -91,6 +91,7 @@ export enum WidgetItemDataImageDeviceEnum {
 
 export interface WidgetsType<T> {
     title?: string
+    description?: string
     typeName?: string
     data?: T[]
     viewAll?: {
@@ -175,8 +176,17 @@ export interface DigitalProductBanners extends WidgetsType<BannerData> {
 export interface FirstFourBanners extends WidgetsType<BannerData> {
     typeName?: 'first_four_sections_banners'
 }
-export interface FirstThreeBanners extends WidgetsType<ProductPLP> {
+export interface FirstThreeBanners extends WidgetsType<BannerData> {
     typeName?: 'first_three_in_row_banners'
+}
+export interface NewArrivalProducts extends WidgetsType<ProductPLP> {
+    typeName?: 'new_arrival_products'
+}
+export interface WinterChoices extends WidgetsType<ProductPLP> {
+    typeName?: 'winter_choices'
+}
+export interface CustomerFavorites extends WidgetsType<ProductPLP> {
+    typeName?: 'customer_favorites'
 }
 export interface CarouselFaqSection extends WidgetsType<BannerData> {
     typeName?: 'carousel_faq_section'
@@ -208,6 +218,9 @@ export type WidgetsDataType = {
     digitalProductBanners?: DigitalProductBanners
     firstFourBanners?: FirstFourBanners
     firstThreeBanners?: FirstThreeBanners
+    newArrivalProducts?: NewArrivalProducts
+    winterChoices?: WinterChoices
+    customerFavorites?: CustomerFavorites
 }
 
 export type WidgetsResultType =
@@ -233,6 +246,9 @@ export type WidgetsResultType =
     | DigitalProductBanners
     | FirstFourBanners
     | FirstThreeBanners
+    | NewArrivalProducts
+    | WinterChoices
+    | CustomerFavorites
 
 export default async function getWidgetsData({
     locale,
@@ -325,6 +341,22 @@ export default async function getWidgetsData({
         (widget): widget is FirstThreeBanners =>
             widget?.typeName === 'first_three_in_row_banners'
     )
+    const newArrivalProducts = widgets.find(
+        (widget): widget is NewArrivalProducts =>
+            widget?.typeName === 'new_arrival_products'
+    )
+    const customerFavorites = widgets.find(
+        (widget): widget is CustomerFavorites =>
+            widget?.typeName === 'customer_favorites'
+    )
+    const winterChoices = widgets.find(
+        (widget): widget is WinterChoices =>
+            widget?.typeName === 'winter_choices'
+    )
+    const fiveBanners = widgets.find(
+        (widget): widget is FiveBanners =>
+            widget?.typeName === 'five_sections_banners'
+    )
 
     const carouselProductTrend = await fetchWithAuth(
         '/v1/market/trending-products'
@@ -349,5 +381,9 @@ export default async function getWidgetsData({
         serviceBanners: serviceBanners ?? null,
         carouselFaqSection: carouselFaqSection ?? null,
         firstThreeBanners,
+        newArrivalProducts,
+        winterChoices,
+        customerFavorites,
+        fiveBanners,
     }
 }

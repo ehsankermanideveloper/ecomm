@@ -1,9 +1,10 @@
 'use client'
 import { Children } from '@/_types'
+import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import useDir from '@/hooks/useDir'
 import { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
-import Image from 'next/image'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
 import { ReactNode } from 'react'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
@@ -21,8 +22,7 @@ type Props = Children & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
     className?: string
-    isBanner?: boolean
-    src?: string
+    banner?: BannerData
 }
 
 export default function Carousel(props: Props) {
@@ -37,8 +37,7 @@ export default function Carousel(props: Props) {
         onSlideChange,
         className,
         icon,
-        isBanner,
-        src = '',
+        banner,
     } = props
 
     return (
@@ -48,7 +47,7 @@ export default function Carousel(props: Props) {
             <div
                 className={cn(
                     'w-full',
-                    isBanner ? 'lg:grid lg:grid-cols-2 lg:gap-6' : ''
+                    banner ? 'lg:grid lg:grid-cols-2 lg:gap-6' : ''
                 )}
             >
                 <div className="relative">
@@ -72,13 +71,11 @@ export default function Carousel(props: Props) {
                     {/* navigation buttons */}
                     <CarouselNavigationButton {...{ nextID, prevID }} />
                 </div>
-                {isBanner && (
-                    <Image
-                        src={src}
-                        alt=""
-                        width={644}
-                        height={447}
-                        className="overflow-hidden rounded-[20px] max-md:hidden"
+                {banner && (
+                    <ShowStaticBanner
+                        href={banner?.data?.href}
+                        img={banner?.data?.img?.desktop?.file?.link}
+                        imgMobile={banner?.data?.img?.mobile?.file?.link}
                     />
                 )}
             </div>

@@ -42,7 +42,13 @@ export default async function IndexPage({
         carouselFaqSection,
         carouselProductTrend,
         firstThreeBanners,
+        newArrivalProducts,
+        winterChoices,
+        customerFavorites,
+        fiveBanners,
     } = widgets
+
+    if (fiveBanners) console.log({ fiveBanners })
 
     return (
         <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
@@ -107,7 +113,7 @@ export default async function IndexPage({
                 />
             )}
 
-            <BannersMiddle />
+            <BannersMiddle {...fiveBanners} />
 
             {/* fake data */}
             <CarouselProducts
@@ -137,15 +143,19 @@ export default async function IndexPage({
                 />
             )}
 
-            {/* fake data */}
+            {/* new arrive products */}
             <CarouselProducts
-                title="تازه‌رسیده‌ها"
-                subTitle="اولین کسی باشید که محصولات جدید را مشاهده و خریداری می‌کند."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
+                title={newArrivalProducts?.title}
+                subTitle={newArrivalProducts?.description}
+                viewAll={newArrivalProducts?.viewAll}
+                data={newArrivalProducts?.data}
+            />
+
+            <CarouselProducts
+                title={winterChoices?.title}
+                subTitle={winterChoices?.description}
+                viewAll={winterChoices?.viewAll}
+                data={winterChoices?.data}
             />
 
             {/* fake data */}
@@ -191,17 +201,13 @@ export default async function IndexPage({
                 />
             )}
 
-            {/* fake data */}
+            {/* Customer Favorites */}
             <CarouselProducts
-                title="محبوبترین های مشتریان"
-                subTitle="اولین کسی باشید که محصولات جدید را مشاهده و خریداری می‌کند."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                isBanner
-                src="/widgets-categoryPromotionalBanner/1.webp"
-                data={firstThreeBanners?.data ?? []}
+                title={customerFavorites?.title}
+                subTitle={customerFavorites?.description}
+                viewAll={customerFavorites?.viewAll}
+                banner={firstThreeBanners?.data?.[0]}
+                data={customerFavorites?.data}
             />
 
             {/* fake data */}
