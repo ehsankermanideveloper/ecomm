@@ -65,7 +65,7 @@ export default function ReviewCount({
             <span className="mt-1 flex items-center gap-2">
                 {dataReview?.result?.avg ?? rate?.toFixed(1) ?? 0}
                 {number && (
-                    <span className="text-base text-grayscale-700">
+                    <span className="whitespace-nowrap text-base text-grayscale-700">
                         ({number} {t('review')})
                     </span>
                 )}

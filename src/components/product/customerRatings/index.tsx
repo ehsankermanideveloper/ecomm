@@ -40,7 +40,7 @@ export default function CustomerRatings({
     }
 
     return (
-        <section className="flex flex-col gap-8">
+        <section className="flex flex-col gap-4 md:gap-8">
             <h2 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
                 {translateProduct('customer-review')}
             </h2>
@@ -64,6 +64,30 @@ export default function CustomerRatings({
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
 
+                            <div className="my-2 flex gap-4 text-sm font-semibold md:hidden">
+                                <Button
+                                    type="button"
+                                    onClick={() => {
+                                        if (user) setOpen(true)
+                                        else {
+                                            setModal('auth')
+                                        }
+                                    }}
+                                >
+                                    {t('writeAReview')}
+                                </Button>
+
+                                {false && (
+                                    <button
+                                        type="button"
+                                        className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
+                                        onClick={handleViewAll}
+                                    >
+                                        View all reviews
+                                    </button>
+                                )}
+                            </div>
+
                             {!largeScreen && (
                                 <ProgressbarProductRating
                                     productInstanceSlug={productInstanceSlug}
@@ -72,7 +96,7 @@ export default function CustomerRatings({
                         </>
                     )}
 
-                    <div className="flex gap-5 text-sm font-semibold">
+                    <div className="hidden gap-5 text-sm font-semibold md:flex">
                         <Button
                             type="button"
                             onClick={() => {
@@ -85,23 +109,6 @@ export default function CustomerRatings({
                             {t('writeAReview')}
                         </Button>
 
-                        {open && (
-                            <Modal2
-                                trigger={''}
-                                open={open}
-                                onClose={() => {
-                                    setOpen(false)
-                                }}
-                                component={(props) => (
-                                    <ModalWriteReview
-                                        slug={productInstanceSlug}
-                                        onClose={props.handleClose}
-                                    />
-                                )}
-                                modalName=""
-                                className="max-w-md p-0 lg:h-[90vh]"
-                            />
-                        )}
                         {false && (
                             <button
                                 type="button"
@@ -113,6 +120,24 @@ export default function CustomerRatings({
                         )}
                     </div>
                 </div>
+
+                {open && (
+                    <Modal2
+                        trigger={''}
+                        open={open}
+                        onClose={() => {
+                            setOpen(false)
+                        }}
+                        component={(props) => (
+                            <ModalWriteReview
+                                slug={productInstanceSlug}
+                                onClose={props.handleClose}
+                            />
+                        )}
+                        modalName=""
+                        className="max-w-md p-0 lg:h-[90vh]"
+                    />
+                )}
 
                 {data?.result?.avg !== null && largeScreen && (
                     <ProgressbarProductRating

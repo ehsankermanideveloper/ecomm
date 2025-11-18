@@ -40,7 +40,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     className
                 )}
             >
-                <ContainerProduct className="flex flex-col gap-8 px-0">
+                <ContainerProduct className="flex flex-col gap-6 px-0 md:gap-8">
                     <CustomerRatings productInstanceId={productInstanceSlug} />
                     <Separator />
 

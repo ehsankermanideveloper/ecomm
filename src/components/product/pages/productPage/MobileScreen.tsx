@@ -70,9 +70,9 @@ export default function MobileScreen({
                 categoryId={product?.categoryId}
             />
 
-            {/* <ProductReviews
+            <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
-            /> */}
+            />
 
             {/* <LastViewedProducts categorySlug={product?.category?.slug} /> */}
         </section>
