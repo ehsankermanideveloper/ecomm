@@ -60,15 +60,15 @@ export default function MobileScreen({
 
             {sellers.length > 0 && <Sellers />}
 
-            {/* <RelatedProduct
+            <RelatedProduct
                 categorySlug={product?.category?.slug}
                 productId={product?.id}
-            /> */}
+            />
 
-            {/* <TrendingProducts
+            <TrendingProducts
                 categorySlug={product?.category?.slug}
                 categoryId={product?.categoryId}
-            /> */}
+            />
 
             {/* <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}

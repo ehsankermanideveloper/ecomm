@@ -29,7 +29,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 params: { slug },
             }}
             className={cn(
-                'h-[564px] w-full overflow-hidden rounded-2xl border border-grayscale-200 bg-base-white',
+                'w-full overflow-hidden rounded-2xl border border-grayscale-200 bg-base-white',
                 className,
                 direction == 'horizontal'
                     ? 'flex flex-col justify-between'
@@ -47,13 +47,13 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 <Image
                     src={
                         gallery?.[0]?.url
-                            ? `${gallery?.[0]?.url}`
+                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
                             : '/images/placeholder.webp'
                     }
                     width={310}
-                    height={440}
+                    height={310}
                     alt={productName || ''}
-                    className="h-[440px] w-full"
+                    className="w-full"
                 />
 
                 <ColorBullets colors={colorOptions ?? []} />
@@ -68,10 +68,10 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 <ShowPrice
                     price={formattedPrice}
                     className={cn(
-                        'truncate text-xl font-bold text-grayscale-950'
+                        'truncate text-base font-bold text-grayscale-950 md:text-xl'
                     )}
                 />
-                <span className="line-clamp-2 text-start text-sm font-normal text-grayscale-700">
+                <span className="line-clamp-2 text-start text-xs font-normal text-grayscale-700 md:text-sm">
                     {productName}
                 </span>
             </div>
