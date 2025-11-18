@@ -129,7 +129,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     return (
         <form
             className={cn(
-                'relative flex h-full flex-col items-start justify-start gap-1',
+                'relative flex h-full flex-col items-start justify-start gap-2',
                 className
             )}
         >
@@ -183,7 +183,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.emailOrPhoneNumber?.message}
             />
 
-            <div className="relative w-full" ref={datePickerRef}>
+            <div
+                className="relative flex w-full flex-col gap-1"
+                ref={datePickerRef}
+            >
                 <label className={cn('text-sm font-medium text-[#3E5D66]')}>
                     {t('select-date-of-birth')}{' '}
                 </label>
