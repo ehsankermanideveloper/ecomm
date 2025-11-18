@@ -24,14 +24,14 @@ const CustomerImages: FC<IProps> = ({ customerFiles }) => {
     const extraCount = imagesList.length - thumbnailLimit
 
     return (
-        <section className="flex flex-col gap-6">
+        <section className="flex flex-col gap-4 md:gap-6">
             <ShowAllDialog
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}
             />
 
-            <h3 className="text-xl font-bold text-grayscale-950">
+            <h3 className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
                 {t('customer-images')}
             </h3>
 

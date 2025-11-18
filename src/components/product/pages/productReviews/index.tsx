@@ -11,6 +11,7 @@ import ShowReviews from './ShowReviews'
 import useReviewsWithDetails from '@/queries/reviews/useReviewsWithDetails'
 import CustomerImages from './CustomerImages'
 import useCustomersImages from '@/queries/reviews/useCustomersImages'
+import CustomerImagesMobile from './CustomerImagesMobile'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
@@ -46,11 +47,16 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
                     {(customersImagesData?.result ?? []).length > 0 && (
                         <>
-                            <CustomerImages
+                            <CustomerImagesMobile
                                 customerFiles={
                                     customersImagesData?.result ?? []
                                 }
                             />
+                            {/* <CustomerImages
+                                customerFiles={
+                                    customersImagesData?.result ?? []
+                                }
+                            /> */}
                             <Separator />
                         </>
                     )}
