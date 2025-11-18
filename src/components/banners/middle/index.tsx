@@ -1,21 +1,15 @@
 'use client'
 
-import { Locale } from '@/i18n/routing'
-import { useLocale } from 'next-intl'
-import ContainerPrimary from '../../containers/primary'
-import Banner from '../banner'
-import bannerData from '../banner/bannerData'
+import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { useEffect } from 'react'
-import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
+import ContainerPrimary from '../../containers/primary'
 
 interface IBannersMiddle extends WidgetsType<BannerData> {}
 export default function BannersMiddle({ data }: IBannersMiddle) {
     useEffect(() => {
         if (data) console.log({ data })
     }, [data])
-    const locale = useLocale() as Locale
-    const banner = bannerData[locale]
 
     const banner1 = data?.find((r) => r.priority === 0)
     const banner2 = data?.find((r) => r.priority === 1)
@@ -26,8 +20,8 @@ export default function BannersMiddle({ data }: IBannersMiddle) {
         <ContainerPrimary className="grid aspect-[361/254] grid-flow-col grid-rows-2 gap-3 md:aspect-[1312/556] lg:gap-5">
             <ShowStaticBanner
                 href={banner1?.data?.href}
-                img={banner1?.data?.img?.desktop?.file?.link!}
-                imgMobile={banner1?.data?.img?.mobile?.file?.link!}
+                img={banner1?.data?.img?.desktop?.file?.link}
+                imgMobile={banner1?.data?.img?.mobile?.file?.link}
                 className="col-span-6 row-span-2 max-md:hidden"
             />
 
