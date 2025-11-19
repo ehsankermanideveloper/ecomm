@@ -550,7 +550,7 @@ export const useCartActions = () => {
                     dispatchFunc(setCart(data.result))
                 } else {
                     toast.error(data?.snackbar?.message)
-                    getData()
+                    // getData()
                 }
                 setLoading(false)
             },

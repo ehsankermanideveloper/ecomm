@@ -20,7 +20,6 @@ interface AddNewAddressBtnProps {
 const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     className,
     triggerComponent,
-    onClose,
     isResponsive,
     addToCart,
 }) => {
