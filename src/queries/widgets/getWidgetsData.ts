@@ -168,7 +168,7 @@ export interface FiveBanners extends WidgetsType<BannerData> {
     typeName?: 'five_sections_banners'
 }
 export interface SuperMarketBanners extends WidgetsType<BannerData> {
-    typeName?: 'digital_products_banners'
+    typeName?: 'supermarket_banners'
 }
 export interface DigitalProductBanners extends WidgetsType<BannerData> {
     typeName?: 'digital_products_banners'
@@ -337,12 +337,20 @@ export default async function getWidgetsData({
         (widget): widget is CarouselFaqSection =>
             widget?.typeName === 'carousel_faq_section'
     )
+    const firstFourBanners = widgets.find(
+        (widget): widget is FirstFourBanners =>
+            widget?.typeName === 'first_four_sections_banners'
+    )
     const firstThreeBanners = widgets.find(
         (widget): widget is FirstThreeBanners =>
             widget?.typeName === 'first_three_in_row_banners'
     )
     const superMarketBanners = widgets.find(
         (widget): widget is SuperMarketBanners =>
+            widget?.typeName === 'supermarket_banners'
+    )
+    const digitalProductBanners = widgets.find(
+        (widget): widget is DigitalProductBanners =>
             widget?.typeName === 'digital_products_banners'
     )
     const newArrivalProducts = widgets.find(
@@ -390,5 +398,7 @@ export default async function getWidgetsData({
         customerFavorites,
         fiveBanners,
         superMarketBanners,
+        digitalProductBanners,
+        firstFourBanners,
     }
 }

@@ -19,6 +19,7 @@ import bannerMobile from '@/startSellingWidget/1m.webp'
 import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
 import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import ContainerPrimary from '@/components/containers/primary'
 
 export default async function IndexPage({
     params: { locale },
@@ -47,6 +48,8 @@ export default async function IndexPage({
         customerFavorites,
         fiveBanners,
         superMarketBanners,
+        digitalProductBanners,
+        firstFourBanners,
     } = widgets
 
     return (
@@ -150,6 +153,7 @@ export default async function IndexPage({
                 data={newArrivalProducts?.data}
             />
 
+            {/* Winter products */}
             <CarouselProducts
                 title={winterChoices?.title}
                 subTitle={winterChoices?.description}
@@ -157,6 +161,7 @@ export default async function IndexPage({
                 data={winterChoices?.data}
             />
 
+            {/* super market banner */}
             {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={superMarketBanners?.data?.[0]?.data?.href}
@@ -175,14 +180,17 @@ export default async function IndexPage({
             <CarouselCategoriesGroup />
 
             {/* fake data */}
-            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+            {digitalProductBanners?.data?.[0]?.data?.img?.desktop?.file
+                ?.link && (
                 <ShowStaticBanner
-                    href={boldCategory?.data?.[0]?.data?.href}
+                    href={digitalProductBanners?.data?.[0]?.data?.href}
                     img={
-                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                        digitalProductBanners?.data?.[0]?.data?.img?.desktop
+                            ?.file?.link
                     }
                     imgMobile={
-                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                        digitalProductBanners?.data?.[0]?.data?.img?.mobile
+                            ?.file?.link
                     }
                     className="h-[350px]"
                 />
@@ -220,6 +228,20 @@ export default async function IndexPage({
                 }}
                 data={fakeDataProduct}
             />
+
+            {/* Four banner */}
+            {firstFourBanners?.data?.length && (
+                <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+                    {firstFourBanners?.data?.map((banner) => (
+                        <ShowStaticBanner
+                            href={banner?.data?.href}
+                            img={banner?.data?.img?.desktop?.file?.link}
+                            imgMobile={banner?.data?.img?.mobile?.file?.link}
+                            className="max-lg:px-0"
+                        />
+                    ))}
+                </ContainerPrimary>
+            )}
 
             {shopByBrand && (
                 <ShopByBrand
