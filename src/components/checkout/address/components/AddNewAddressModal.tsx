@@ -112,14 +112,6 @@ const AddNewAddressModal = ({
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
 
     const form = useForm<CardAddress>({ defaultValues })
-    const {
-        register,
-        handleSubmit,
-        control,
-        formState: { errors },
-        setValue,
-        getValues,
-    } = form
     const [isRecipient, setIsRecipient] = useState<boolean>(
         defaultValues?.isRecipientMyself ?? false
     )
@@ -157,50 +149,40 @@ const AddNewAddressModal = ({
             },
             postalCode,
             phone,
-            name,
+            name: name?.trim(),
             deliveryDescription,
-            label,
+            label: label?.trim(),
             isDefault,
             isRecipientMyself: isRecipient,
         }
 
         const handleSuccess = async () => {
-            await refetchAddress()
-            if (onClose) onClose()
+            onClose?.()
         }
-
-        const handleError = (message?: string) => toast.error(message)
 
         if (addressId) {
             updateAddress.mutateAsync(
                 { id: addressId, data: dataInsert },
                 {
                     onSuccess: (res) => {
-                        res?.success
-                            ? handleSuccess()
-                            : handleError(res.snackbar?.message)
+                        if (res?.success) handleSuccess()
                     },
-                    onError: () => handleError(),
                 }
             )
         } else {
             addToCart
                 ? partialAddInfo({ addressId, address: dataInsert }).then(
                       (res) => {
-                          res?.success
-                              ? handleSuccess()
-                              : handleError(res?.snackbar?.message)
+                          if (res?.success) handleSuccess()
+                          else toast.warning(res?.snackbar?.message)
                       }
                   )
                 : newAddress.mutateAsync(
                       { ...dataInsert, type: 'user' },
                       {
                           onSuccess: (res) => {
-                              res?.success
-                                  ? handleSuccess()
-                                  : handleError(res.snackbar?.message)
+                              if (res?.success) handleSuccess()
                           },
-                          onError: () => handleError(),
                       }
                   )
         }
@@ -227,10 +209,10 @@ const AddNewAddressModal = ({
 
     useEffect(() => {
         if (isRecipient) {
-            setValue('name', `${firstName} ${lastName}`.trim())
-            setValue('phone', phone)
+            form.setValue('name', `${firstName} ${lastName}`.trim())
+            form.setValue('phone', phone)
         }
-    }, [isRecipient, firstName, lastName, phone, setValue])
+    }, [isRecipient, firstName, lastName, phone])
 
     const handlePinAddressChange = (data: LocationType) => {
         setPinAddress(data)
@@ -246,7 +228,7 @@ const AddNewAddressModal = ({
                     onSubmit={form.handleSubmit(onSubmit)}
                     className={cn('space-y-6', className)}
                 >
-                    <div className="grid gap-4 lg:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                         <FormField
                             control={form.control}
                             name="countryId"
@@ -446,7 +428,7 @@ const AddNewAddressModal = ({
                                                     ...prev,
                                                     address: value,
                                                 }))
-                                                setValue(
+                                                form?.setValue(
                                                     'additionalForAddress',
                                                     value
                                                 )
@@ -661,6 +643,5 @@ const AddNewAddressModal = ({
         </>
     )
 }
-
 
 export default AddNewAddressModal
