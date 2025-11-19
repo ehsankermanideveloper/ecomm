@@ -770,5 +770,6 @@
     "is-useful": "Was it useful?",
     "customer-images": "Customer Images",
     "sku-id": "Product ID (SKU):",
-    "upc-id": "Product code (UPC):"
+    "upc-id": "Product code (UPC):",
+    "continue-buy": "Checkout"
 }

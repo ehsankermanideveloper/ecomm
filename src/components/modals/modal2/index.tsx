@@ -55,7 +55,6 @@ export default function Modal2({
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState<boolean>(false)
-    const { isDesktop } = useResponsive()
 
     const handleClose = () => {
         setOpen(false)
@@ -91,6 +90,7 @@ export default function Modal2({
     }, [closeTime, open])
 
     const isLeft = direction === 'left'
+    const isBottom = direction === 'bottom'
 
     return (
         <Dialog open={open} onOpenChange={handleDialog}>
@@ -101,9 +101,13 @@ export default function Modal2({
                 aria-describedby="show modal"
                 dir={dir}
                 className={cn(
-                    isLeft
-                        ? 'fixed bottom-0 left-0 top-0 w-[406px] translate-x-0 translate-y-0 overflow-y-auto !rounded-none bg-base-white'
-                        : 'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    {
+                        'bottom-0 left-0 top-0 max-h-none w-[406px] max-w-none translate-x-0 translate-y-0 overflow-y-auto !rounded-none bg-base-white':
+                            isLeft,
+                        'bottom-0 left-0 right-0 top-auto flex h-max max-h-none max-w-none translate-x-0 translate-y-0 flex-col justify-start overflow-y-auto !rounded-b-none bg-white':
+                            isBottom,
+                    },
                     className
                 )}
             >

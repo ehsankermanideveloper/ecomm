@@ -13,6 +13,8 @@ import { toast } from 'react-toastify'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
 import { Link } from '@/navigation'
+import useResponsive from '@/lib/useResponsive'
+import { useMediaQuery } from 'usehooks-ts'
 
 export default function ButtonAddToCart({
     className,
@@ -22,8 +24,10 @@ export default function ButtonAddToCart({
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
+
     const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
+
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
     const { suggestedInstance, canAddToCart, selectedInstances } =
         useProductData()
@@ -35,6 +39,8 @@ export default function ButtonAddToCart({
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
     )?.[0]
+
+    const isMdOrLarger = useMediaQuery('(min-width: 768px)')
 
     useEffect(() => {
         if (productOnCart?.qty && productOnCart?.qty !== qty)
@@ -155,8 +161,8 @@ export default function ButtonAddToCart({
                 </div>
 
                 <Modal2
-                    className="flex flex-col p-0"
-                    direction="left"
+                    className="flex-col p-0"
+                    direction={isMdOrLarger ? 'left' : 'bottom'}
                     open={open}
                     onClose={() => setOpen(false)}
                     modalName=""
@@ -165,6 +171,7 @@ export default function ButtonAddToCart({
                         <ModalAddToCart
                             {...cart}
                             productInstanceId={productId}
+                            setOpen={setOpen}
                         />
                     )}
                 />

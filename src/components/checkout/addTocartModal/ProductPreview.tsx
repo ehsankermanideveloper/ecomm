@@ -12,8 +12,6 @@ interface IProps {
 const ProductPreview: FC<IProps> = ({ product }) => {
     const t = useTranslations()
 
-    console.log(product)
-
     return (
         <div className="flex gap-4">
             <Image
