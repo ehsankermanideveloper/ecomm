@@ -72,6 +72,7 @@ const AddNewAddressModal = ({
     const firstName = userData?.firstName
     const phone = userData?.phone
     const [isPin, setIsPin] = useState(false)
+    const [onFocus, setOnFocus] = useState(false)
     const [pinAddress, setPinAddress] = useState<LocationType | undefined>(
         undefined
     )
@@ -173,7 +174,6 @@ const AddNewAddressModal = ({
                 ? partialAddInfo({ addressId, address: dataInsert }).then(
                       (res) => {
                           if (res?.success) handleSuccess()
-                          else toast.warning(res?.snackbar?.message)
                       }
                   )
                 : newAddress.mutateAsync(
@@ -221,6 +221,7 @@ const AddNewAddressModal = ({
     }
 
     const onFocusScroll = (e: React.FocusEvent<HTMLElement>) => {
+        setOnFocus(true)
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
@@ -388,6 +389,10 @@ const AddNewAddressModal = ({
                                             )}
                                             onFocus={onFocusScroll}
                                             {...field}
+                                            onBlur={() => {
+                                                field.onBlur()
+                                                setOnFocus(false)
+                                            }}
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -424,6 +429,7 @@ const AddNewAddressModal = ({
                                                 }))
                                                 setPinAddressError(null)
                                             }}
+                                            onBlur={() => setOnFocus(false)}
                                             onFocus={onFocusScroll}
                                         />
                                         <GPSbutton
@@ -503,6 +509,10 @@ const AddNewAddressModal = ({
                                                 )}
                                                 onFocus={onFocusScroll}
                                                 {...field}
+                                                onBlur={() => {
+                                                    field.onBlur()
+                                                    setOnFocus(false)
+                                                }}
                                             />
                                         </FormControl>
                                         <FormMessage />
@@ -529,8 +539,12 @@ const AddNewAddressModal = ({
                                                         'bg-grayscale-50 text-grayscale-600'
                                                 )}
                                                 dir="ltr"
-                                                onFocus={onFocusScroll}
                                                 {...field}
+                                                onBlur={() => {
+                                                    field.onBlur()
+                                                    setOnFocus(false)
+                                                }}
+                                                onFocus={onFocusScroll}
                                             />
                                         </FormControl>
                                         <FormMessage />
@@ -554,6 +568,10 @@ const AddNewAddressModal = ({
                                             )}
                                             onFocus={onFocusScroll}
                                             {...field}
+                                            onBlur={() => {
+                                                field.onBlur()
+                                                setOnFocus(false)
+                                            }}
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -572,11 +590,15 @@ const AddNewAddressModal = ({
                                     <FormLabel>{t('address-label')}</FormLabel>
                                     <FormControl>
                                         <Input
+                                            {...field}
                                             placeholder={t(
                                                 'address-label-placeholder'
                                             )}
                                             onFocus={onFocusScroll}
-                                            {...field}
+                                            onBlur={() => {
+                                                field.onBlur()
+                                                setOnFocus(false)
+                                            }}
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -604,7 +626,12 @@ const AddNewAddressModal = ({
                         />
                     </div>
 
-                    <div className="sticky -bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4">
+                    <div
+                        className={cn(
+                            '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
+                            onFocus ? '' : 'sticky'
+                        )}
+                    >
                         <Button
                             variant="outline"
                             type="button"
