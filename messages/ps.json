@@ -92,6 +92,7 @@
     "payment-amount": "د پیسو مقدار",
     "successful": "بریالی",
     "addedToCart": "کارت ته اضافه شو",
+    "added-to-your-cart": "دا محصول ستاسو په کارت کې اضافه شو.",
     "taxes": "مالیې",
     "cart-view": "کارت وګورئ",
     "checkout-calculated": "د چیک آوټ په وخت محاسبه شوی",
@@ -765,5 +766,7 @@
     "send-with": "پلورل او لېږل د",
     "qased": "قاصد",
     "is-useful": "ایا دا ګټور و؟",
-    "customer-images": "د پېرودونکو انځورونه"
+    "customer-images": "د پېرودونکو انځورونه",
+    "sku-id": "د محصول پېژند شمېر (SKU):",
+    "upc-id": "د محصول کوډ (UPC):"
 }

@@ -177,6 +177,7 @@
     "payment-amount": "Payment Amount",
     "successful": "Successful",
     "addedToCart": "Added To Cart",
+    "added-to-your-cart": "This product has been added to your cart.",
     "taxes": "Taxes",
     "cart-view": "View cart",
     "checkout-calculated": "Calculated at checkout",
@@ -767,5 +768,7 @@
     "send-with": "sold and shipped by",
     "qased": "Qased",
     "is-useful": "Was it useful?",
-    "customer-images": "Customer Images"
+    "customer-images": "Customer Images",
+    "sku-id": "Product ID (SKU):",
+    "upc-id": "Product code (UPC):"
 }

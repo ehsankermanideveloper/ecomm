@@ -108,7 +108,8 @@
     "successful": "موفق",
     "taxes": "مالیات‌ها",
     "cart-view": "مشاهده سبد خرید",
-    "addedToCart": "به سبد خرید اضافه شد",
+    "addedToCart": "به سبد خرید افزوده شد",
+    "added-to-your-cart": "این محصول به سبد خرید شما اضافه شد.",
     "checkout-calculated": "در زمان پرداخت محاسبه میشود",
     "total-estimated": "مجموع تخمینی",
     "order-my": "سفارش من",
@@ -767,5 +768,7 @@
     "send-with": "فروش و ارسال توسط",
     "qased": "قاصد",
     "is-useful": "آیا مفید بود؟",
-    "customer-images": "تصاویر مشتریان"
+    "customer-images": "تصاویر مشتریان",
+    "sku-id": "شناسه کالا (SKU):",
+    "upc-id": " کد محصول (UPC):"
 }

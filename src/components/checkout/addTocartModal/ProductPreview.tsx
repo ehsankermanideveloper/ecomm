@@ -1,0 +1,93 @@
+import { FC } from 'react'
+import Image from 'next/image'
+import { useTranslations } from 'next-intl'
+
+import { CartItem } from '@/redux/cart/cartSlice'
+import ShowPrice from '@/components/showPrice'
+
+interface IProps {
+    product: CartItem
+}
+
+const ProductPreview: FC<IProps> = ({ product }) => {
+    const t = useTranslations()
+
+    console.log(product)
+
+    return (
+        <div className="flex gap-4">
+            <Image
+                className="rounded-2xl"
+                src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
+                alt={product?.productInstance?.product?.name || ''}
+                width={120}
+                height={120}
+            />
+
+            <div className="flex flex-col gap-1.5">
+                <span className="text-sm font-semibold text-grayscale-950">
+                    {product?.productInstance?.title}
+                </span>
+
+                <ul className="flex flex-wrap gap-6">
+                    {product.productInstance.fieldsValue
+                        ?.slice(0, 4)
+                        ?.map(({ id, field, type, options }) => (
+                            <li
+                                className="flex items-center gap-1 capitalize"
+                                key={id}
+                            >
+                                <span className="text-sm font-normal text-grayscale-700">
+                                    {field?.name}:
+                                </span>
+
+                                <span className="text-wrap text-sm font-normal text-grayscale-950">
+                                    {(type === 'select' ||
+                                        type === 'text' ||
+                                        type === 'multi_select') &&
+                                        options
+                                            ?.map(
+                                                (item) =>
+                                                    item?.name ?? item?.value
+                                            )
+                                            .join(', ')}
+                                </span>
+
+                                {type === 'color' &&
+                                    options?.map((item) => (
+                                        <div
+                                            key={item?.name}
+                                            className="size-4 rounded-full"
+                                            style={{
+                                                backgroundColor: item?.value,
+                                            }}
+                                        />
+                                    ))}
+                            </li>
+                        ))}
+                </ul>
+
+                <div className="flex items-center">
+                    <span className="text-sm text-grayscale-600">
+                        {t('sku-id')}
+                    </span>
+                    <span className="text-base font-semibold text-grayscale-950"></span>
+                </div>
+
+                <div className="flex items-center">
+                    <span className="text-sm text-grayscale-600">
+                        {t('upc-id')}
+                    </span>
+                    <span className="text-base font-semibold text-grayscale-950"></span>
+                </div>
+
+                <ShowPrice
+                    className="text-lg font-bold"
+                    price={product?.productInstance?.formattedPrice}
+                />
+            </div>
+        </div>
+    )
+}
+
+export default ProductPreview

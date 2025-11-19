@@ -41,13 +41,6 @@ export default function ButtonAddToCart({
             setQty(productOnCart?.qty)
     }, [productOnCart?.qty])
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            if (open) setOpen(false)
-        }, 5000)
-        return clearTimeout(timer)
-    }, [open])
-
     const showWarningToast = () => {
         toast.error(
             <div
@@ -162,7 +155,8 @@ export default function ButtonAddToCart({
                 </div>
 
                 <Modal2
-                    className="h-auto w-full rounded-t-3xl lg:max-w-[600px]"
+                    className="flex flex-col p-0"
+                    direction="left"
                     open={open}
                     onClose={() => setOpen(false)}
                     modalName=""
@@ -174,6 +168,7 @@ export default function ButtonAddToCart({
                         />
                     )}
                 />
+
                 <Link href={'/cart'} className="hidden px-5 py-3 lg:block">
                     <span className="text-md font-semibold text-primary-600 underline">
                         {t('cart-view')}

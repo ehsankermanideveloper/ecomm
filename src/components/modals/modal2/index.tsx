@@ -36,6 +36,7 @@ type Props = {
     componentProps?: any
     closeTime?: number
     isDialog?: boolean
+    direction?: 'top' | 'bottom' | 'left' | 'right'
 }
 
 export default function Modal2({
@@ -48,6 +49,7 @@ export default function Modal2({
     componentProps,
     closeTime,
     isDialog,
+    direction,
 }: Props) {
     const pathname = usePathname()
     const router = useRouter()
@@ -88,7 +90,9 @@ export default function Modal2({
         }
     }, [closeTime, open])
 
-    return isDesktop || isDialog ? (
+    const isLeft = direction === 'left'
+
+    return (
         <Dialog open={open} onOpenChange={handleDialog}>
             <DialogTrigger asChild dir={dir}>
                 {trigger}
@@ -97,7 +101,9 @@ export default function Modal2({
                 aria-describedby="show modal"
                 dir={dir}
                 className={cn(
-                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    isLeft
+                        ? 'fixed bottom-0 left-0 top-0 w-[406px] translate-x-0 translate-y-0 overflow-y-auto !rounded-none bg-base-white'
+                        : 'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
                     className
                 )}
             >
@@ -122,45 +128,5 @@ export default function Modal2({
                 />
             </DialogContent>
         </Dialog>
-    ) : (
-        <Drawer open={open} onOpenChange={handleDialog} modal={false}>
-            <DrawerTrigger asChild dir={dir}>
-                {trigger}
-            </DrawerTrigger>
-            <DrawerContent
-                className={cn(
-                    'max-w-screen start-0 flex max-h-screen w-full justify-start rounded-t-3xl bg-white p-4',
-                    className
-                )}
-                dir={dir}
-            >
-                {modalName && (
-                    <DrawerHeader
-                        className="flex flex-row justify-between text-start"
-                        dir={dir}
-                    >
-                        <Button
-                            variant="ghost"
-                            onClick={handleClose}
-                            className="hidden rtl:rotate-180"
-                        >
-                            <ArrowLeft />
-                        </Button>
-                        <DrawerTitle
-                            className="text-2xl font-bold text-black"
-                            dir={dir}
-                        >
-                            {modalName}
-                        </DrawerTitle>
-                        <div />
-                    </DrawerHeader>
-                )}
-
-                <ComponentWithClose
-                    handleClose={handleClose}
-                    {...componentProps}
-                />
-            </DrawerContent>
-        </Drawer>
     )
 }
