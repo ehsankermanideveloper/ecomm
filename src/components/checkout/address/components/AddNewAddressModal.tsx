@@ -106,7 +106,6 @@ const AddNewAddressModal = ({
         getStates,
         getCities,
         updateAddress,
-        refetch: refetchAddress,
         newAddress,
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
@@ -219,6 +218,10 @@ const AddNewAddressModal = ({
         setPinAddressError(null)
         setDetailAddress((prev) => ({ ...prev, address: data.address }))
         setIsPin(false)
+    }
+
+    const onFocusScroll = (e: React.FocusEvent<HTMLElement>) => {
+        e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
     return (
@@ -383,6 +386,7 @@ const AddNewAddressModal = ({
                                             placeholder={t(
                                                 'postal-code-placeholder'
                                             )}
+                                            onFocus={onFocusScroll}
                                             {...field}
                                         />
                                     </FormControl>
@@ -420,6 +424,7 @@ const AddNewAddressModal = ({
                                                 }))
                                                 setPinAddressError(null)
                                             }}
+                                            onFocus={onFocusScroll}
                                         />
                                         <GPSbutton
                                             className="absolute end-2 hover:scale-105 hover:bg-transparent"
@@ -496,6 +501,7 @@ const AddNewAddressModal = ({
                                                     isRecipient &&
                                                         'bg-grayscale-50 text-grayscale-600'
                                                 )}
+                                                onFocus={onFocusScroll}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -523,6 +529,7 @@ const AddNewAddressModal = ({
                                                         'bg-grayscale-50 text-grayscale-600'
                                                 )}
                                                 dir="ltr"
+                                                onFocus={onFocusScroll}
                                                 {...field}
                                             />
                                         </FormControl>
@@ -545,6 +552,7 @@ const AddNewAddressModal = ({
                                             placeholder={t(
                                                 'delivery-instructions-placeholder'
                                             )}
+                                            onFocus={onFocusScroll}
                                             {...field}
                                         />
                                     </FormControl>
@@ -567,6 +575,7 @@ const AddNewAddressModal = ({
                                             placeholder={t(
                                                 'address-label-placeholder'
                                             )}
+                                            onFocus={onFocusScroll}
                                             {...field}
                                         />
                                     </FormControl>
