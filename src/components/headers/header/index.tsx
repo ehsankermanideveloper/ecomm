@@ -4,8 +4,11 @@ import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCate
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 import SearchInput from '@/components/SearchInput'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
+import CartIcon from '@/components/cartIcon/CartIcon'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
+import { useRouter } from 'next/navigation'
+import { ArrowRight, More } from 'iconsax-react'
 import type { FC } from 'react'
 import HeadUp from './HeadUp'
 
@@ -21,6 +24,7 @@ const Header: FC<indexProps> = ({
     mobileMenu = false,
 }) => {
     const pathname = usePathname()
+    const router = useRouter()
 
     if (pathname.includes('/landing/seller')) {
         return
@@ -42,15 +46,42 @@ const Header: FC<indexProps> = ({
                 )}
             >
                 {mobileMenu && <MobileMenu />}
-                <div className="flex w-full items-stretch">
-                    <SearchInput />
-                    <Link
-                        href={'/dashboard/myList' as any}
-                        className="me-4 flex items-center justify-center rounded-lg border p-1.5"
-                    >
-                        <WishlistIcon />
-                    </Link>
-                </div>
+                {pathname.startsWith('/product/') ? (
+                    <div className="flex w-full items-center justify-between px-4 py-3">
+                        <button onClick={() => router.back()}>
+                            <ArrowRight size="24" />
+                        </button>
+                        <div className="flex items-center gap-6">
+                            <Link
+                                href={'/cart' as any}
+                                className="flex items-center justify-center"
+                            >
+                                <CartIcon />
+                            </Link>
+
+                            <Link
+                                href={'/dashboard/myList' as any}
+                                className="flex items-center justify-center"
+                            >
+                                <WishlistIcon />
+                            </Link>
+
+                            <button>
+                                <More size="24" className="rotate-90" />
+                            </button>
+                        </div>
+                    </div>
+                ) : (
+                    <div className="flex w-full items-stretch">
+                        <SearchInput />
+                        <Link
+                            href={'/dashboard/myList' as any}
+                            className="me-4 flex items-center justify-center rounded-lg border p-1.5"
+                        >
+                            <WishlistIcon />
+                        </Link>
+                    </div>
+                )}
             </div>
 
             {mobileMenu && (
