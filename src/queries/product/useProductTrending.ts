@@ -11,7 +11,16 @@ export type TTrendingProductProps = {
     size?: number
 }
 
-export type TTrendingProductResult = ProductPLP[]
+export type TTrendingProductResult = {
+    data: ProductPLP[]
+    title: string
+    description: string
+    typeName: string
+    viewAll: {
+        exist: boolean
+        url: string
+    }
+}
 
 export const trendingProductApi = async ({
     categoryId,

@@ -34,19 +34,20 @@ const LastViewedProducts: FC<ILastViewedProductProps> = ({ categorySlug }) => {
         [translateProduct]
     )
 
-    if (!data?.result?.length) {
+    if ((data?.result?.data?.length ?? 0) === 0) {
         return null
     }
 
     return (
         <ContainerPrimary className="px-0">
             <CarouselProducts
-                title={title}
-                subTitle={subtitle}
-                data={data?.result}
+                title={data?.result?.title}
+                subTitle={data?.result?.description}
+                data={data?.result?.data}
                 viewAll={{
                     exist: true,
-                    url: `/search/${categorySlug}`,
+                    url:
+                        data?.result?.viewAll?.url || `/search/${categorySlug}`,
                 }}
             />
         </ContainerPrimary>

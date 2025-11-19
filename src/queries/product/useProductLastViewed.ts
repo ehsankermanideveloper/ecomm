@@ -11,7 +11,16 @@ export type TLastViewedProductProps = {
     size?: number
 }
 
-export type TLastViewedProductResult = ProductPLP[]
+export type TLastViewedProductResult = {
+    data: ProductPLP[]
+    title: string
+    description: string
+    typeName: string
+    viewAll: {
+        exist: boolean
+        url: string
+    }
+}
 
 export const lastViewedProductApi = async ({
     locale,

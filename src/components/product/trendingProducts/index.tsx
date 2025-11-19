@@ -34,18 +34,20 @@ const TrendingProducts: FC<ITrendingProductProps> = ({
         [translateProduct]
     )
 
-    if (!data?.result?.length) {
+    if ((data?.result?.data?.length ?? 0) === 0) {
         return null
     }
 
     return (
         <ContainerPrimary className="px-0">
             <TrendCarouselProducts
-                title={title}
-                data={data?.result}
+                title={data?.result?.title}
+                subTitle={data?.result?.description}
+                data={data?.result?.data}
                 viewAll={{
                     exist: true,
-                    url: `/search/${categorySlug}`,
+                    url:
+                        data?.result?.viewAll?.url || `/search/${categorySlug}`,
                 }}
             />
         </ContainerPrimary>
