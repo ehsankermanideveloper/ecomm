@@ -242,7 +242,7 @@ export default function AddressCart({
                     </>
                 }
                 className={cn(
-                    'px-0',
+                    'w-white z-[999] px-0',
                     activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
                     activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
                 )}
@@ -250,10 +250,10 @@ export default function AddressCart({
 
             <div
                 className={cn(
-                    'flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all hover:border-primary-600'
+                    'relative flex w-full flex-col gap-5 rounded-2xl border border-grayscale-200 p-4 transition-all hover:border-primary-600'
                 )}
             >
-                <div className="flex items-center justify-between">
+                <div className="relative flex items-center justify-between">
                     <div className="flex items-center gap-2 truncate">
                         {type === 'select' && !isDesktop && (
                             <input
@@ -276,11 +276,15 @@ export default function AddressCart({
                             </span>
                         )}
                     </div>
-                    {isSelect && <OptionButton options={options} />}
-                    {isPreview && <OptionButton options={options} />}
+                    {isSelect && (
+                        <OptionButton options={options} className="z-[999]" />
+                    )}
+                    {isPreview && (
+                        <OptionButton options={options} className="z-[999]" />
+                    )}
                 </div>
 
-                <div className="flex items-start gap-4">
+                <div className="relative z-0 flex items-start gap-4">
                     <Image
                         src={getMapUrl(location?.latitude, location?.longitude)}
                         alt={`${label} map`}
