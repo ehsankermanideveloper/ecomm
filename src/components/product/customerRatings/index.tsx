@@ -48,9 +48,22 @@ export default function CustomerRatings({
             <div className="flex items-start">
                 <div className="flex w-full flex-col items-start gap-4 lg:w-auto">
                     {data?.result?.avg === null ? (
-                        <p className="text-base font-normal text-grayscale-950">
-                            {t('Your-experience-is-valuable')}
-                        </p>
+                        <>
+                            <p className="text-base font-normal text-grayscale-950">
+                                {t('Your-experience-is-valuable')}
+                            </p>
+                            <Button
+                                type="button"
+                                onClick={() => {
+                                    if (user) setOpen(true)
+                                    else {
+                                        setModal('auth')
+                                    }
+                                }}
+                            >
+                                {t('writeAReview')}
+                            </Button>
+                        </>
                     ) : (
                         <>
                             <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
@@ -96,29 +109,31 @@ export default function CustomerRatings({
                         </>
                     )}
 
-                    <div className="hidden gap-5 text-sm font-semibold md:flex">
-                        <Button
-                            type="button"
-                            onClick={() => {
-                                if (user) setOpen(true)
-                                else {
-                                    setModal('auth')
-                                }
-                            }}
-                        >
-                            {t('writeAReview')}
-                        </Button>
-
-                        {false && (
-                            <button
+                    {!!data?.result?.avg && (
+                        <div className="hidden gap-5 text-sm font-semibold md:flex">
+                            <Button
                                 type="button"
-                                className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
-                                onClick={handleViewAll}
+                                onClick={() => {
+                                    if (user) setOpen(true)
+                                    else {
+                                        setModal('auth')
+                                    }
+                                }}
                             >
-                                View all reviews
-                            </button>
-                        )}
-                    </div>
+                                {t('writeAReview')}
+                            </Button>
+
+                            {false && (
+                                <button
+                                    type="button"
+                                    className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
+                                    onClick={handleViewAll}
+                                >
+                                    View all reviews
+                                </button>
+                            )}
+                        </div>
+                    )}
                 </div>
 
                 {open && (

@@ -18,7 +18,8 @@ interface IProps {
 export default function ProductPage({ productSSR }: IProps) {
     const { slug } = useParams()
     const { clearSelectedOptions } = useProductData()
-    const { product, suggestedInstance, sellers } = useProductData()
+    const { product, suggestedInstance, sellers, selectedInstance } =
+        useProductData()
 
     useEffect(() => {
         clearSelectedOptions()
@@ -83,6 +84,7 @@ export default function ProductPage({ productSSR }: IProps) {
                 productSSR={productSSR}
                 product={product}
                 suggestedInstance={suggestedInstance}
+                selectedInstance={selectedInstance}
                 sellers={sellers}
                 highlights={highlights}
                 description={description}

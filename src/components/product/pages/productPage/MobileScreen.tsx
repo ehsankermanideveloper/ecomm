@@ -14,11 +14,14 @@ import ProductInfo from './components/productInfo'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import ShowPrice from '@/components/showPrice'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
     product: Product | undefined
     suggestedInstance: SuggestedInstanceProps
+    selectedInstance: SuggestedInstanceProps
     sellers: SuggestedInstanceProps[]
     highlights: Product['highlights']
     description: Product['description']
@@ -30,6 +33,7 @@ export default function MobileScreen({
     productSSR,
     product,
     suggestedInstance,
+    selectedInstance,
     sellers,
     highlights,
     description,
@@ -74,7 +78,16 @@ export default function MobileScreen({
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
             />
 
-            {/* <LastViewedProducts categorySlug={product?.category?.slug} /> */}
+            <LastViewedProducts categorySlug={product?.category?.slug} />
+
+            <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm">
+                <ShowPrice
+                    price={selectedInstance?.formattedPrice}
+                    className="text-base font-bold text-grayscale-950"
+                />
+
+                <ButtonAddToCart className="w-fit" />
+            </div>
         </section>
     )
 }
