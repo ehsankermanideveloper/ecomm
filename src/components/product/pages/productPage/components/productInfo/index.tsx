@@ -65,7 +65,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
                 </>
             )}
 
-            <ButtonAddToCart className="hidden w-full md:flex" />
+            <ButtonAddToCart className="hidden w-full lg:flex" />
 
             <ShowProperties productSSR={productSSR} />
 

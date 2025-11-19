@@ -174,13 +174,13 @@ export default function ButtonAddToCart({
                         />
                     )}
                 />
-                <Link href={'/cart'} className="hidden px-5 py-3 md:block">
+                <Link href={'/cart'} className="hidden px-5 py-3 lg:block">
                     <span className="text-md font-semibold text-primary-600 underline">
                         {t('cart-view')}
                     </span>
                 </Link>
 
-                <Link href={'/cart'} className="w-full md:hidden">
+                <Link href={'/cart'} className="w-full lg:hidden">
                     <Button className="h-12 w-full border-primary-50 bg-primary-50 text-sm font-semibold text-primary-600">
                         {t('cart-view')}
                     </Button>

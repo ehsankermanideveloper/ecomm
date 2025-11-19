@@ -58,7 +58,7 @@ const ProductTitle: FC<IProps> = ({
                 </div>
             </div>
 
-            <div className="hidden flex-col gap-4 md:flex">
+            <div className="hidden flex-col gap-4 lg:flex">
                 <ButtonFavorite
                     style={1}
                     place="page"

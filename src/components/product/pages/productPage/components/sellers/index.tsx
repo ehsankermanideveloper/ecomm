@@ -18,7 +18,7 @@ const Sellers: FC = () => {
     return (
         <Accordion type="single" collapsible>
             <AccordionItem value="sellers" className="border-0">
-                <span className="text-base font-bold text-grayscale-950 md:text-2xl">
+                <span className="text-base font-bold text-grayscale-950 lg:text-2xl">
                     {t('seller-list-title')}
                 </span>
 
@@ -43,7 +43,7 @@ const Sellers: FC = () => {
                             </ul>
                         </AccordionContent>
 
-                        <AccordionTrigger className="mx-auto flex-none gap-2 text-sm font-semibold text-primary-600 hover:no-underline md:text-base">
+                        <AccordionTrigger className="mx-auto flex-none gap-2 text-sm font-semibold text-primary-600 hover:no-underline lg:text-base">
                             {t('view-more-sellers')}
                         </AccordionTrigger>
                     </div>

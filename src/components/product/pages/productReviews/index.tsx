@@ -41,7 +41,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     className
                 )}
             >
-                <ContainerProduct className="flex flex-col gap-6 px-0 md:gap-8">
+                <ContainerProduct className="flex flex-col gap-6 px-0 lg:gap-8">
                     <CustomerRatings productInstanceId={productInstanceSlug} />
                     <Separator />
 
@@ -62,7 +62,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     )}
 
                     <div className="flex items-center justify-between">
-                        <span className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
+                        <span className="text-base font-semibold text-grayscale-950 lg:text-xl lg:font-bold">
                             نمایش ۱ تا ۳ از ۱۸۲ نظر
                         </span>
                     </div>

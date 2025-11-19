@@ -37,7 +37,7 @@ export default function DesktopScreen({
     faqList,
 }: IProps) {
     return (
-        <section className="hidden flex-col gap-16 px-16 pb-16 md:flex">
+        <section className="hidden flex-col gap-16 px-16 pb-16 lg:flex">
             <div className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
