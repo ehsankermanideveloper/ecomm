@@ -46,6 +46,7 @@ export default async function IndexPage({
         winterChoices,
         customerFavorites,
         fiveBanners,
+        superMarketBanners,
     } = widgets
 
     return (
@@ -156,15 +157,16 @@ export default async function IndexPage({
                 data={winterChoices?.data}
             />
 
-            {/* fake data */}
-            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+            {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
-                    href={boldCategory?.data?.[0]?.data?.href}
+                    href={superMarketBanners?.data?.[0]?.data?.href}
                     img={
-                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                        superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
+                            ?.link
                     }
                     imgMobile={
-                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                        superMarketBanners?.data?.[0]?.data?.img?.mobile?.file
+                            ?.link
                     }
                     className="h-[350px]"
                 />

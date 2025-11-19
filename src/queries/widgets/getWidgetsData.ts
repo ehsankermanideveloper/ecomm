@@ -341,6 +341,10 @@ export default async function getWidgetsData({
         (widget): widget is FirstThreeBanners =>
             widget?.typeName === 'first_three_in_row_banners'
     )
+    const superMarketBanners = widgets.find(
+        (widget): widget is SuperMarketBanners =>
+            widget?.typeName === 'digital_products_banners'
+    )
     const newArrivalProducts = widgets.find(
         (widget): widget is NewArrivalProducts =>
             widget?.typeName === 'new_arrival_products'
@@ -385,5 +389,6 @@ export default async function getWidgetsData({
         winterChoices,
         customerFavorites,
         fiveBanners,
+        superMarketBanners,
     }
 }

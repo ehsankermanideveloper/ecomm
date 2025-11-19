@@ -22,35 +22,35 @@ export default function BannersMiddle({ data }: IBannersMiddle) {
                 href={banner1?.data?.href}
                 img={banner1?.data?.img?.desktop?.file?.link}
                 imgMobile={banner1?.data?.img?.mobile?.file?.link}
-                className="col-span-6 row-span-2 max-md:hidden"
+                className="col-span-6 row-span-2 max-lg:px-0 max-md:hidden"
             />
 
             <ShowStaticBanner
                 href={banner2?.data?.href}
                 img={banner2?.data?.img?.desktop?.file?.link!}
                 imgMobile={banner2?.data?.img?.mobile?.file?.link!}
-                className="col-span-6 row-span-1 md:col-span-4"
+                className="col-span-6 row-span-1 max-lg:px-0 md:col-span-4"
             />
 
             <ShowStaticBanner
                 href={banner3?.data?.href}
                 img={banner3?.data?.img?.desktop?.file?.link!}
                 imgMobile={banner3?.data?.img?.mobile?.file?.link!}
-                className="col-span-3 row-span-1 md:col-span-2"
+                className="col-span-3 row-span-1 max-lg:px-0 md:col-span-2"
             />
 
             <ShowStaticBanner
                 href={banner4?.data?.href}
                 img={banner4?.data?.img?.desktop?.file?.link!}
                 imgMobile={banner4?.data?.img?.mobile?.file?.link!}
-                className="col-span-3 row-span-1 md:col-span-2"
+                className="col-span-3 row-span-1 max-lg:px-0 md:col-span-2"
             />
 
             <ShowStaticBanner
                 href={banner5?.data?.href}
                 img={banner5?.data?.img?.desktop?.file?.link!}
                 imgMobile={banner5?.data?.img?.mobile?.file?.link!}
-                className="col-span-6 row-span-2 md:col-span-2"
+                className="col-span-6 row-span-2 max-lg:px-0 md:col-span-2"
             />
         </ContainerPrimary>
     )

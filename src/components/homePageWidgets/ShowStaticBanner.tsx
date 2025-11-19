@@ -31,7 +31,7 @@ export default function ShowStaticBanner({
     const height = isDesktop ? 230 : 900
 
     return (
-        <ContainerPrimary className={cn('max-lg:px-0', className)}>
+        <ContainerPrimary className={cn(className)}>
             <Link
                 href={href as any}
                 className="relative inline-block h-full w-full"
