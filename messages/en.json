@@ -351,7 +351,7 @@
     "profileManagement": "Profile Management",
     "Title-is-required": "Title is required",
     "Message-is-required": "Message is required",
-    "Report-This-item": "Report This Item",
+    "Report-This-item": "Report This Product",
     "cart-is-empty": "Cart is empty",
     "wishlist-is-empty": "Wishlist is empty",
     "sortBy": "Sort By",
@@ -776,5 +776,6 @@
     "sku-id": "Product ID (SKU)",
     "upc-id": "code (UPC)",
     "continue-buy": "Checkout",
-    "add-review-description": "Tell us what you think about this product — your feedback helps other buyers make better decisions and allows us to improve our products!"
+    "add-review-description": "Tell us what you think about this product — your feedback helps other buyers make better decisions and allows us to improve our products!",
+    "more-options": "More options"
 }

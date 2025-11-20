@@ -8,9 +8,15 @@ import CartIcon from '@/components/cartIcon/CartIcon'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, More } from 'iconsax-react'
-import type { FC } from 'react'
+import { ArrowRight, More, NoteRemove } from 'iconsax-react'
+import { useState, type FC } from 'react'
 import HeadUp from './HeadUp'
+import Modal2 from '@/components/modals/modal2'
+import { useTranslations } from 'next-intl'
+import { Separator } from '@/components/ui/separator'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
 
 interface indexProps {
     mobile?: boolean
@@ -25,6 +31,9 @@ const Header: FC<indexProps> = ({
 }) => {
     const pathname = usePathname()
     const router = useRouter()
+    const t = useTranslations()
+
+    const [open, setOpen] = useState<boolean>(false)
 
     if (pathname.includes('/landing/seller')) {
         return
@@ -66,10 +75,40 @@ const Header: FC<indexProps> = ({
                                 <WishlistIcon />
                             </Link>
 
-                            <button>
+                            <button onClick={() => setOpen(true)}>
                                 <More size="24" className="rotate-90" />
                             </button>
                         </div>
+
+                        <Modal2
+                            className="p-0"
+                            direction="bottom"
+                            open={open}
+                            onClose={() => setOpen(false)}
+                            trigger={''}
+                            component={() => (
+                                <div className="flex flex-col gap-1 pb-6">
+                                    <span className="text-center text-lg font-bold text-grayscale-950">
+                                        {t('more-options')}
+                                    </span>
+
+                                    <Separator className="my-2" />
+
+                                    <ModalShareLinkSocial label={t('share')} />
+
+                                    <CreateTicket
+                                        trigger={
+                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
+                                                <NoteRemove size="20" />
+                                                <span className="text-sm font-semibold">
+                                                    {t('Report-This-item')}
+                                                </span>
+                                            </Button>
+                                        }
+                                    />
+                                </div>
+                            )}
+                        />
                     </div>
                 ) : (
                     <div className="flex w-full items-stretch">
