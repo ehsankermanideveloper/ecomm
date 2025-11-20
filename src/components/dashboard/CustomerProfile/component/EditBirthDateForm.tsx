@@ -7,6 +7,7 @@ import CustomCalendar from '@/components/customCalendar'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
+// @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 
 interface EditBirthDateFormProps {
@@ -24,6 +25,9 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
     const [date, setDate] = useState<string>()
+    const today = new Date()
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 13
 
     const { handleSubmit } = useForm<IFormInput>({
         defaultValues: {},
@@ -32,10 +36,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     useEffect(() => {
         if (userData?.birthDate) setDate(userData.birthDate)
     }, [userData?.birthDate])
-
-    const today = new Date()
-    const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 7
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
         updateUserData({
@@ -66,6 +66,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                     minAge={minAge}
                     maxAge={maxAge}
                     calendarSelectedDayClassName="!bg-green-500 text-white"
+                    calendarClassName="max-lg:!shadow-none"
                 />
             </div>
 

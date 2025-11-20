@@ -20,7 +20,6 @@ import * as React from 'react'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { usePathname, useRouter } from '@/navigation'
 import { ArrowLeft } from 'iconsax-react'
 
 type Props = {
@@ -49,8 +48,6 @@ export default function Modal2({
     closeTime,
     isDialog,
 }: Props) {
-    const pathname = usePathname()
-    const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState<boolean>(false)
     const { isDesktop } = useResponsive()
@@ -104,7 +101,7 @@ export default function Modal2({
                 <DialogHeader dir={dir}>
                     {modalName ? (
                         <DialogTitle
-                            className="text-start text-2xl font-bold text-black"
+                            className="w-full text-start text-2xl font-bold text-black"
                             dir={dir}
                         >
                             {modalName}
@@ -136,7 +133,7 @@ export default function Modal2({
             >
                 {modalName && (
                     <DrawerHeader
-                        className="flex flex-row justify-between text-start"
+                        className="flex w-full max-w-md flex-row justify-between text-start"
                         dir={dir}
                     >
                         <Button

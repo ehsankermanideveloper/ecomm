@@ -53,7 +53,13 @@ export default function CustomModal({
 
     const handleClose = () => {
         setOpen(false)
-        if (onClose) onClose()
+        if (onClose) {
+            onClose()
+        }
+        if (onCloseUrl) {
+            //@ts-ignore
+            router.push(onCloseUrl)
+        }
     }
 
     React.useEffect(() => {

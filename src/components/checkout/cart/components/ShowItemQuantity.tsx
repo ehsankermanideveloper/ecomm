@@ -53,8 +53,6 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         return () => clearTimeout(delayDebounceFn)
     }, [qty])
 
-console.log({product})
-
     return (
         <div
             className={cn(

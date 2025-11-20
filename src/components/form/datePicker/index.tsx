@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils'
 import DatePicker, {
     Locale,
 } from '@amir04lm26/react-modern-calendar-date-picker'
+// @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 import { forwardRef, useEffect, useState } from 'react'
 

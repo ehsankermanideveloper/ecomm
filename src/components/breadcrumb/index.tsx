@@ -12,7 +12,7 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
     return (
         <div
             className={cn(
-                'flex flex-row items-center justify-start gap-2 text-sm font-normal text-grayscale-600',
+                'scroll-0 flex flex-row items-center justify-start gap-2 overflow-x-auto whitespace-nowrap text-sm font-normal text-grayscale-600',
                 className
             )}
         >

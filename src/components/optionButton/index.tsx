@@ -41,7 +41,7 @@ export default function OptionButton({
                 </PopoverTrigger>
                 <PopoverContent
                     align={position}
-                    className={cn('w-[10.5rem] p-1', className)}
+                    className={cn('relative w-[10.5rem] p-1', className)}
                 >
                     <div className="grid">
                         {options?.map((option, index) => (
