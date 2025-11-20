@@ -1,6 +1,6 @@
 import { FC, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Messages2 } from 'iconsax-react'
+import { Copy, Messages2 } from 'iconsax-react'
 
 import { Separator } from '@/components/ui/separator'
 
@@ -38,23 +38,23 @@ const SocialModalData: FC = () => {
         },
     ]
 
-    // const copyURL = () => {
-    //     setIsCopy(true)
-    //     navigator.clipboard
-    //         .writeText(decodeURIComponent(currentURL))
-    //         .then(() => {
-    //             setTimeout(() => {
-    //                 setIsCopy(false)
-    //             }, 1000)
-    //         })
-    //         .catch((err) => {
-    //             console.error('Error copying address: ', err)
-    //         })
-    // }
+    const copyURL = () => {
+        setIsCopy(true)
+        navigator.clipboard
+            .writeText(decodeURIComponent(currentURL))
+            .then(() => {
+                setTimeout(() => {
+                    setIsCopy(false)
+                }, 2000)
+            })
+            .catch((err) => {
+                console.error('Error copying address: ', err)
+            })
+    }
 
     return (
-        <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-4 px-6">
+        <div className="flex flex-col gap-4 pb-6">
+            <div className="hidden flex-col gap-4 px-6 md:flex">
                 <div className="flex w-fit items-center justify-center rounded-full bg-primary-50 p-3">
                     <div className="rounded-full bg-primary-100 p-3 text-primary-600">
                         <Messages2 />
@@ -71,11 +71,15 @@ const SocialModalData: FC = () => {
                 </div>
             </div>
 
+            <span className="text-center text-lg font-bold text-grayscale-950 md:hidden">
+                {t('share')}
+            </span>
+
             <Separator />
 
             <div className="flex flex-col gap-5 px-6">
                 <div className="flex gap-4">
-                    {dataSocials?.map((social, index) => (
+                    {dataSocials?.map((social) => (
                         <a
                             href={social.link}
                             key={social.name}
@@ -89,6 +93,35 @@ const SocialModalData: FC = () => {
                             />
                         </a>
                     ))}
+                </div>
+
+                <div className="flex items-center rounded-lg border border-grayscale-300 bg-base-white">
+                    <span
+                        dir="ltr"
+                        className="flex min-w-0 flex-1 items-center border-l border-grayscale-300 px-3 py-2.5"
+                    >
+                        <span className="truncate text-left text-base text-grayscale-600">
+                            {decodeURIComponent(currentURL)}
+                        </span>
+                    </span>
+
+                    <button
+                        className="flex items-center gap-2 px-4 py-2.5 text-grayscale-700"
+                        onClick={copyURL}
+                    >
+                        {isCopy ? (
+                            <span className="text-sm font-semibold">
+                                {t('copied')}
+                            </span>
+                        ) : (
+                            <>
+                                <span className="text-sm font-semibold">
+                                    {t('copy')}
+                                </span>
+                                <Copy size="20" />
+                            </>
+                        )}
+                    </button>
                 </div>
             </div>
         </div>

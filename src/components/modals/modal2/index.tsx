@@ -36,7 +36,7 @@ type Props = {
     componentProps?: any
     closeTime?: number
     isDialog?: boolean
-    direction?: 'top' | 'bottom' | 'left' | 'right'
+    direction?: 'top' | 'bottom' | 'left' | 'right' | ''
 }
 
 export default function Modal2({
