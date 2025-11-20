@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { IoShareSocialOutline } from 'react-icons/io5'
 import Modal2 from '../modal2'
+import SocialModalData from './SocialModalData'
 
 type Props = {
     className?: string
@@ -61,50 +62,49 @@ export default function ModalShareLinkSocial({ className }: Props) {
             </div> */}
 
             <Modal2
-                className="h-auto max-w-sm"
+                className="max-w-lg p-0"
                 component={
-                    <div className="z-20">
-                        <div className="flex flex-col gap-3 border-b border-[#DDDDDD] px-4 py-4">
-                            <span className="text-black">
-                                {t('share-title')}
-                            </span>
-
-                            <div className="flex gap-2.5">
-                                {dataSocials?.map((social, index) => (
-                                    <a
-                                        href={social.link}
-                                        key={`social-icon-${index}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        <img
-                                            src={social.image}
-                                            alt=""
-                                            className="aspect-square w-16"
-                                        />
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="grid h-16 w-full items-center gap-4 px-4 pb-2 pt-4">
-                            <button
-                                className="flex items-center justify-center gap-2 rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold text-[#344054]"
-                                onClick={copyURL}
-                            >
-                                {!isCopy ? (
-                                    <>
-                                        <Copy size="1.25rem" />{' '}
-                                        <span>{t('copy-link')}</span>
-                                    </>
-                                ) : (
-                                    t('copied')
-                                )}
-                            </button>
-                        </div>
-                    </div>
+                    <SocialModalData />
+                    // <div className="z-20">
+                    //     <div className="flex flex-col gap-3 border-b border-[#DDDDDD] px-4 py-4">
+                    //         <span className="text-black">
+                    //             {t('share-title')}
+                    //         </span>
+                    //         <div className="flex gap-2.5">
+                    //             {dataSocials?.map((social, index) => (
+                    //                 <a
+                    //                     href={social.link}
+                    //                     key={`social-icon-${index}`}
+                    //                     target="_blank"
+                    //                     rel="noopener noreferrer"
+                    //                 >
+                    //                     <img
+                    //                         src={social.image}
+                    //                         alt=""
+                    //                         className="aspect-square w-16"
+                    //                     />
+                    //                 </a>
+                    //             ))}
+                    //         </div>
+                    //     </div>
+                    //     <div className="grid h-16 w-full items-center gap-4 px-4 pb-2 pt-4">
+                    //         <button
+                    //             className="flex items-center justify-center gap-2 rounded-xl border border-[#DDDDDD] py-2 text-base font-semibold text-[#344054]"
+                    //             onClick={copyURL}
+                    //         >
+                    //             {!isCopy ? (
+                    //                 <>
+                    //                     <Copy size="1.25rem" />{' '}
+                    //                     <span>{t('copy-link')}</span>
+                    //                 </>
+                    //             ) : (
+                    //                 t('copied')
+                    //             )}
+                    //         </button>
+                    //     </div>
+                    // </div>
                 }
-                modalName={t('share')}
+                // modalName={t('share')}
                 trigger={
                     <Button
                         className="h-11 w-11 rounded-full bg-base-white p-0 text-grayscale-600 shadow-sm"
