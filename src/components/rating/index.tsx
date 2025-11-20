@@ -39,7 +39,9 @@ export default function Rating({
                 ))}
             </div>
             {error && (
-                <span className="w-full text-start text-red-500">{error}</span>
+                <span className="mt-2 w-full text-start text-sm text-red-500">
+                    {error}
+                </span>
             )}
         </div>
     )
