@@ -13,6 +13,9 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import { Button } from '@/components/ui/button'
 import { Add } from 'iconsax-react'
+import useUserData from '@/queries/user/useUserData'
+import { useCartActions } from '@/queries/cart/useCart'
+import { useRouter } from 'next/navigation'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -39,6 +42,21 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
     const productInstanceId = !!productInstanceIds ? productInstanceIds[0] : ''
 
     const t = useTranslations()
+    const { user } = useUserData()
+    const { addToCart } = useCartActions()
+    const router = useRouter()
+
+    const handleAddToCart = () => {
+        if (!user) {
+            router.push('/login')
+            return
+        }
+        if (!productInstanceId) return
+        addToCart.mutate({
+            productInstanceId,
+            qty: 1,
+        })
+    }
     return (
         <Link
             href={{
@@ -86,6 +104,10 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                     <Button
                         variant="outline"
                         className="h-9 w-9 rounded-lg border-gray-300 bg-base-white p-0 text-grayscale-950"
+                        onClick={(e) => {
+                            e.preventDefault()
+                            handleAddToCart()
+                        }}
                     >
                         <Add size="20" />
                     </Button>
