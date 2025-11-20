@@ -23,9 +23,18 @@ const ProductPreview: FC<IProps> = ({ product }) => {
             />
 
             <div className="flex flex-col gap-1.5">
-                <span className="text-sm font-semibold text-grayscale-950">
+                <span className="line-clamp-3 text-sm font-semibold text-grayscale-950">
                     {product?.productInstance?.title}
                 </span>
+
+                <div className="flex items-center gap-2">
+                    <span className="text-sm text-grayscale-600">
+                        {t('store')}:
+                    </span>
+                    <span className="text-sm text-warning-600 underline">
+                        {product?.productInstance?.store?.name}
+                    </span>
+                </div>
 
                 <ul className="flex flex-wrap gap-6">
                     {product.productInstance.fieldsValue
@@ -67,16 +76,9 @@ const ProductPreview: FC<IProps> = ({ product }) => {
 
                 <div className="flex items-center">
                     <span className="text-sm text-grayscale-600">
-                        {t('sku-id')}
+                        {t('upc-id')}:
                     </span>
-                    <span className="text-base font-semibold text-grayscale-950"></span>
-                </div>
-
-                <div className="flex items-center">
-                    <span className="text-sm text-grayscale-600">
-                        {t('upc-id')}
-                    </span>
-                    <span className="text-base font-semibold text-grayscale-950"></span>
+                    <span className="text-sm font-semibold text-grayscale-950"></span>
                 </div>
 
                 <ShowPrice

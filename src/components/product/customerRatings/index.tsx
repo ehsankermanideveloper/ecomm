@@ -150,7 +150,7 @@ export default function CustomerRatings({
                             />
                         )}
                         modalName=""
-                        className="max-w-md p-0 lg:h-[90vh]"
+                        className="max-w-[640px] p-0"
                     />
                 )}
 

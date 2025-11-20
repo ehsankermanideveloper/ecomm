@@ -12,6 +12,9 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
+import { Messages2 } from 'iconsax-react'
+import { Separator } from '@/components/ui/separator'
+import ProductPreview from './ProductPreview'
 
 type Props = {
     slug: string
@@ -75,15 +78,60 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     }
 
     return (
-        <>
-            <form className="relative z-20 h-dvh lg:h-full">
-                <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
-                    <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
-                        {t('writeAReview')}
-                    </p>
+        <form className="relative overflow-hidden">
+            <div className="flex flex-col gap-5 overflow-y-auto">
+                <div className="flex flex-col gap-3 px-6">
+                    <div className="flex w-fit items-center justify-center rounded-full bg-primary-50 p-2">
+                        <div className="rounded-full bg-primary-100 p-2 text-primary-600">
+                            <Messages2 />
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                        <p className="text-lg font-semibold text-grayscale-950">
+                            {t('writeAReview')}
+                        </p>
+                        <p className="text-sm text-grayscale-700">
+                            {t('add-review-description')}
+                        </p>
+                    </div>
                 </div>
 
-                <div className="h-[80vh] overflow-y-auto lg:pb-20">
+                <Separator />
+
+                <div className="flex flex-col gap-4 px-6">
+                    {!!product && (
+                        <ProductPreview product={suggestedInstance} />
+                    )}
+
+                    <div className="flex flex-col gap-3">
+                        <span className="text-sm text-grayscale-950">
+                            {t('rate-it')}
+                        </span>
+
+                        <div className="flex items-center gap-6">
+                            <Rating
+                                {...register('rating', {
+                                    required: {
+                                        message: t('Please select rate'),
+                                        value: true,
+                                    },
+                                })}
+                                className="gap-5"
+                                setCount={(e) =>
+                                    setValue('rating', e as number)
+                                }
+                                count={watch('rating')}
+                                error={errors?.rating?.message}
+                            />
+                            <span className="text-sm text-grayscale-600">
+                                {watch('rating') || 0} {t('star')}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* <div className="h-[80vh] lg:pb-20">
                     <div className="flex gap-3 border-b border-[#DDDDDD] p-4">
                         <div className="aspect-square w-40 overflow-hidden rounded-2xl">
                             <Image
@@ -91,7 +139,10 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                                 width={100}
                                 priority={false}
                                 height={100}
-                                src={suggestedInstance?.gallery?.[0]?.file?.link || ''}
+                                src={
+                                    suggestedInstance?.gallery?.[0]?.file
+                                        ?.link || ''
+                                }
                                 className="w-full"
                             />
                         </div>
@@ -200,8 +251,9 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                             />
                         </div>
                     </div>
-                </div>
-                <div className="absolute bottom-0 z-30 flex w-full items-start gap-4 bg-white p-4 shadow-lg-medium">
+                </div> */}
+
+                {/* <div className="absolute bottom-0 z-30 flex w-full items-start gap-4 bg-white p-4 shadow-lg-medium">
                     <Button type="button" variant="outline" onClick={onClose}>
                         {t('cancel')}
                     </Button>
@@ -212,8 +264,8 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                     >
                         {t('review-register')}
                     </Button>
-                </div>
-            </form>
-        </>
+                </div> */}
+            </div>
+        </form>
     )
 }

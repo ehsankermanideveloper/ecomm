@@ -114,7 +114,7 @@
     "upload-title-1": "Upload image (Optional)",
     "upload-title-2": "Upload image (JPG, PNG)",
     "upload-title-3": "Add image",
-    "rate-it": "Rate it",
+    "rate-it": "What rating would you give this product?",
     "addToCart": "Add to Cart",
     "satisfaction": "Satisfaction",
     "excellent": "Excellent",
@@ -770,7 +770,8 @@
     "qased": "Qased",
     "is-useful": "Was it useful?",
     "customer-images": "Customer Images",
-    "sku-id": "Product ID (SKU):",
-    "upc-id": "Product code (UPC):",
-    "continue-buy": "Checkout"
+    "sku-id": "Product ID (SKU)",
+    "upc-id": "code (UPC)",
+    "continue-buy": "Checkout",
+    "add-review-description": "Tell us what you think about this product — your feedback helps other buyers make better decisions and allows us to improve our products!"
 }
