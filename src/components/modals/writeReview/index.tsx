@@ -81,7 +81,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
         <form className="relative flex overflow-hidden">
             <div className="flex flex-col gap-5 overflow-y-auto">
                 <div className="flex flex-col gap-3 px-6">
-                    <div className="flex w-fit items-center justify-center rounded-full bg-primary-50 p-2">
+                    <div className="hidden w-fit items-center justify-center rounded-full bg-primary-50 p-2 md:flex">
                         <div className="rounded-full bg-primary-100 p-2 text-primary-600">
                             <Messages2 />
                         </div>
@@ -91,7 +91,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                         <p className="text-lg font-semibold text-grayscale-950">
                             {t('writeAReview')}
                         </p>
-                        <p className="text-sm text-grayscale-700">
+                        <p className="hidden text-sm text-grayscale-700 md:block">
                             {t('add-review-description')}
                         </p>
                     </div>

@@ -16,6 +16,7 @@ import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
+import { Separator } from '@/components/ui/separator'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -77,6 +78,8 @@ export default function MobileScreen({
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
             />
+
+            <Separator />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />
 

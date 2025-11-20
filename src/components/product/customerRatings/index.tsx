@@ -13,6 +13,7 @@ import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import ReviewCount from '../reviewCount'
 import { Button } from '@/components/ui/button'
+import { useMediaQuery } from 'usehooks-ts'
 
 export default function CustomerRatings({
     productInstanceId,
@@ -33,6 +34,7 @@ export default function CustomerRatings({
     const data = useReviewRating(productInstanceSlug)
 
     const largeScreen = useLargeScreen()
+    const isLowerMd = useMediaQuery('(max-width: 768px)')
 
     const handleViewAll = () => {
         // @ts-expect-error
@@ -139,6 +141,7 @@ export default function CustomerRatings({
                 {open && (
                     <Modal2
                         trigger={''}
+                        direction={isLowerMd ? 'bottom' : ''}
                         open={open}
                         onClose={() => {
                             setOpen(false)
@@ -149,7 +152,6 @@ export default function CustomerRatings({
                                 onClose={props.handleClose}
                             />
                         )}
-                        modalName=""
                         className="max-w-[640px] p-0"
                     />
                 )}
