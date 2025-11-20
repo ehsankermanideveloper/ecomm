@@ -64,7 +64,7 @@ export default function CardProduct({
                     priority={false}
                     width={360}
                     height={360}
-                    className="aspect-square w-full"
+                    className="w-ful aspect-square object-cover"
                 />
                 <ColorBullets colors={colorOptions || []} />
             </div>

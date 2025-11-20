@@ -6,20 +6,25 @@ import useIdGen from '@/hooks/useIdGen'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
-import { ReactNode } from 'react'
+import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
+import CarouselLoading from './CarouselLoading'
 import DiscountCountdown from './DiscountCountdown'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
-    classNameCarousel?: string
     subTitle?: string
     discountTime?: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     children?: ReactNode
     icon?: ReactNode
     banner?: BannerData
+    loading?: boolean
+    skeletonCount?: number
+    countdownProps?: Partial<
+        Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
+    >
 }
 
 export default function CarouselProducts({
@@ -33,24 +38,31 @@ export default function CarouselProducts({
     children,
     icon,
     banner,
+    loading = false,
+    skeletonCount = 4,
+    countdownProps,
 }: Props) {
     const id = useIdGen()
 
-    const Title = () =>
-        discountTime && (
+    const titleNode = useMemo(() => {
+        if (!discountTime) return title
+        const dcDefaults: Partial<
+            Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
+        > = {
+            showDays: false,
+            persianDigits: false,
+            classNameBadge: 'bg-warning-300',
+        }
+        const dc = { ...dcDefaults, ...(countdownProps || {}) }
+        return (
             <div className="flex items-center gap-4">
                 <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
                     {title}
                 </h2>
-                <DiscountCountdown
-                    endDate={discountTime}
-                    onExpire={() => console.log('expired')}
-                    showDays={false}
-                    persianDigits={false}
-                    classNameBadge="bg-warning-300"
-                />
+                <DiscountCountdown endDate={discountTime} {...dc} />
             </div>
         )
+    }, [discountTime, title, countdownProps])
 
     const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
         ? {
@@ -90,11 +102,12 @@ export default function CarouselProducts({
               },
           }
 
-    // if (data?.length === 0) return null
+    if (loading) <CarouselLoading skeletonCount={skeletonCount} />
+
     return (
         <ContainerPrimary>
             <Carousel
-                title={discountTime ? <Title /> : title}
+                title={titleNode}
                 icon={icon}
                 subTitle={subTitle}
                 nextID={`nextId-${id}`}
@@ -107,7 +120,6 @@ export default function CarouselProducts({
                 {children ??
                     data?.map((product) => (
                         <SwiperSlide key={product?.productId}>
-                            {/* <ProductItem product={product} className="h-full" /> */}
                             <CardProduct {...product} version="v1.1" />
                         </SwiperSlide>
                     ))}

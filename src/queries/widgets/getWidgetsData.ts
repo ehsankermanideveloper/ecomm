@@ -370,12 +370,7 @@ export default async function getWidgetsData({
             widget?.typeName === 'five_sections_banners'
     )
 
-    const carouselProductTrend = await fetchWithAuth(
-        '/v1/market/trending-products'
-    ).then((r) => r.json())
-
     return {
-        carouselProductTrend,
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
         mostSoldProductsWidget: mostSoldProductsWidget ?? null,
         mostViewedProductsWidget: mostViewedProductsWidget ?? null,

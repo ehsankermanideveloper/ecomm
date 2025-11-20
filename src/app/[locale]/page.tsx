@@ -17,9 +17,11 @@ import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
 import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
+import ContainerPrimary from '@/components/containers/primary'
 import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import ContainerPrimary from '@/components/containers/primary'
+import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
+import LastViewProducts from '@/components/carousels/last-view-products'
 
 export default async function IndexPage({
     params: { locale },
@@ -41,7 +43,6 @@ export default async function IndexPage({
         boldCategory,
         serviceBanners,
         carouselFaqSection,
-        carouselProductTrend,
         firstThreeBanners,
         newArrivalProducts,
         winterChoices,
@@ -266,27 +267,11 @@ export default async function IndexPage({
                 />
             )}
 
-            {/* fake data */}
-            <CarouselProducts
-                title="مواردی که اخیراً دیده‌اید"
-                subTitle="از همان‌جایی که رها کرده بودید، ادامه دهید — همه‌ی کالاهای بازدیدشده‌ی اخیر در یک‌جا."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            />
+            {/* Last View Products */}
+            <LastViewProducts />
 
-            {/* fake data */}
-            <CarouselProducts
-                title="ترندهای حال حاضر"
-                subTitle="با جدیدترین و پُرطرفدارترین محصولات بازار همراه شوید."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            />
+            {/* Trend Products */}
+            <TrendingProductsV2 />
 
             {/* fake data */}
             <BannerGrid style="1" />
