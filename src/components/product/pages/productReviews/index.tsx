@@ -48,7 +48,10 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     if (reviewsData?.result?.length === 0)
         return (
             <ContainerPrimary className={cn('', className)}>
-                <CustomerRatings productInstanceId={productInstanceSlug} />
+                <CustomerRatings
+                    productInstanceId={productInstanceSlug}
+                    total={reviewsData?.pagination?.total || 0}
+                />
             </ContainerPrimary>
         )
 
@@ -61,7 +64,10 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                 )}
             >
                 <ContainerProduct className="flex flex-col gap-6 px-0 lg:gap-8">
-                    <CustomerRatings productInstanceId={productInstanceSlug} />
+                    <CustomerRatings
+                        productInstanceId={productInstanceSlug}
+                        total={reviewsData?.pagination?.total || 0}
+                    />
                     <Separator />
 
                     {(customersImagesData?.result ?? []).length > 0 && (

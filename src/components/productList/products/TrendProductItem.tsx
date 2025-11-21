@@ -71,7 +71,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                         'truncate text-base font-bold text-grayscale-950 md:text-xl'
                     )}
                 />
-                <span className="line-clamp-2 text-start text-xs font-normal text-grayscale-700 md:text-sm">
+                <span className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm">
                     {productName}
                 </span>
             </div>

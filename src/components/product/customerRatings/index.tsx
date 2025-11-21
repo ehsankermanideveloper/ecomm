@@ -17,8 +17,10 @@ import { useMediaQuery } from 'usehooks-ts'
 
 export default function CustomerRatings({
     productInstanceId,
+    total,
 }: {
     productInstanceId: string
+    total: number
 }) {
     const t = useTranslations()
     const translateProduct = useTranslations()
@@ -92,15 +94,14 @@ export default function CustomerRatings({
                                     {t('writeAReview')}
                                 </Button>
 
-                                {false && (
-                                    <button
-                                        type="button"
-                                        className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
-                                        onClick={handleViewAll}
-                                    >
-                                        View all reviews
-                                    </button>
-                                )}
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    className="text-grayscale-700"
+                                    onClick={handleViewAll}
+                                >
+                                    {t('see-all-reviews')} ({total})
+                                </Button>
                             </div>
 
                             {!largeScreen && (
@@ -125,15 +126,14 @@ export default function CustomerRatings({
                                 {t('writeAReview')}
                             </Button>
 
-                            {false && (
-                                <button
-                                    type="button"
-                                    className="flex h-10 w-32 items-center justify-center rounded-lg border border-border-primary text-font-gray"
-                                    onClick={handleViewAll}
-                                >
-                                    View all reviews
-                                </button>
-                            )}
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="text-grayscale-700"
+                                onClick={handleViewAll}
+                            >
+                                {t('see-all-reviews')} ({total})
+                            </Button>
                         </div>
                     )}
                 </div>
