@@ -18,6 +18,7 @@
     "now": "اوس",
     "review": "کتنه",
     "reviews": "کتنې",
+    "showing-reviews": "ښودل {from} تر {to} څخه {total} نظرونه",
     "details": "تفصیلات",
     "review-title": "خپل نظر څرګند کړئ",
     "review-anonymously": "زما نظر په نااشنا توګه ولېږئ",

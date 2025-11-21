@@ -103,6 +103,7 @@
     "now": "Now",
     "review": "Review",
     "reviews": "Review",
+    "showing-reviews": "Showing {from} to {to} of {total} reviews",
     "details": "Details",
     "review-title": "Describe your point of view",
     "review-anonymously": "Submit my review anonymously",

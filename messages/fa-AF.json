@@ -33,6 +33,7 @@
     "now": "اکنون",
     "review": "نظر",
     "reviews": "نظر",
+    "showing-reviews": "نمایش {from} تا {to} از {total} نظر",
     "review-title": "نظر خود را بیان کنید",
     "details": "جزئیات",
     "addToCart": "افزودن به سبد",
