@@ -54,6 +54,7 @@ export type Product = {
     nameSearch: string
     keywords: string
     sku: string | number | null
+    code: string
     modelName: string
     isSimpleProduct: boolean
     description: {

@@ -27,11 +27,13 @@ import { openReviewsCount } from '@/const/product'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
+    size?: number
     className?: string
 }
 
 const ProductReviews: FC<ProductReviewsProps> = ({
     productInstanceSlug,
+    size,
     className,
 }) => {
     const [sortValue, setSortValue] = useState<TReviewsWithDetail['sort']>(10)
@@ -39,8 +41,9 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     const t = useTranslations()
 
     const { data: reviewsData } = useReviewsWithDetails({
-        productInstanceSlug,
+        slug: productInstanceSlug,
         sort: sortValue,
+        size,
     })
     const { data: customersImagesData } =
         useCustomersImages(productInstanceSlug)

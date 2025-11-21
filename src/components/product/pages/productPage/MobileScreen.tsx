@@ -17,6 +17,7 @@ import LastViewedProducts from '../../lastViewedProducts'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
 import { Separator } from '@/components/ui/separator'
+import { openReviewsCount } from '@/const/product'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -77,6 +78,7 @@ export default function MobileScreen({
 
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
+                size={openReviewsCount}
             />
 
             <Separator />

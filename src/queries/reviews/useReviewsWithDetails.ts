@@ -1,10 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { Response } from '../types'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { openReviewsCount } from '@/const/product'
 
 export type TReviewsWithDetail = {
-    productInstanceSlug?: string
+    slug?: string
     offset?: number
     size?: number
     sort?: 10 | 20
@@ -54,19 +53,19 @@ export type TReviewsWithDetailResult = {
 }
 
 export const getReviewsWithDetailApi = async ({
-    productInstanceSlug,
+    slug,
     offset = 0,
-    size = openReviewsCount,
+    size = 100,
     sort = 10,
 }: TReviewsWithDetail) => {
     return fetchWithAuth(
-        `/v1/reviews/with-details/by-product/${productInstanceSlug}?offset=${offset}&size=${size}&sort=${sort}`
+        `/v1/reviews/with-details/by-product/${slug}?offset=${offset}&size=${size}&sort=${sort}`
     ).then((r) => r.json())
 }
 
 export default function useReviewsWithDetails(data: TReviewsWithDetail) {
     return useQuery({
-        enabled: !!data.productInstanceSlug,
+        enabled: !!data.slug,
         queryKey: ['reviews-with-detail', data],
         queryFn: async (): Promise<Response<TReviewsWithDetailResult[]>> =>
             await getReviewsWithDetailApi(data),

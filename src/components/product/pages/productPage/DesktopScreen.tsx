@@ -14,6 +14,7 @@ import ProductInfo from './components/productInfo'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
+import { openReviewsCount } from '@/const/product'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -87,6 +88,7 @@ export default function DesktopScreen({
 
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
+                size={openReviewsCount}
             />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />
