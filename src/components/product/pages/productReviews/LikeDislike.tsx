@@ -1,10 +1,13 @@
 import { FC } from 'react'
 import { Dislike, Like1 } from 'iconsax-react'
 import { useQueryClient } from '@tanstack/react-query'
+import { shallowEqual, useSelector } from 'react-redux'
 
 import useReviewReaction from '@/queries/reviews/useReviewReaction'
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
 import { cn } from '@/lib/utils'
+import { selectAuth } from '@/redux/auth/authSlice'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 
 interface IProps {
     likeCount: number
@@ -20,34 +23,34 @@ const LikeDislike: FC<IProps> = ({
     userReaction,
 }) => {
     const queryClient = useQueryClient()
+    const { setModal } = useShowModal()
+    const userData = useSelector(selectAuth, shallowEqual)
+    const user = userData?.user
+    const authStatus = userData?.status
 
     const { mutate: reactionMutate, isPending: reactionPending } =
         useReviewReaction({
-            onSuccess: (data) => {
-                queryClient.setQueryData(
-                    ['reviews-with-detail'],
-                    (oldData: any) => {
-                        if (!oldData?.result) return oldData
-                        return {
-                            ...oldData,
-                            result: oldData.result.map(
-                                (review: TReviewsWithDetailResult) =>
-                                    review.id === reviewId
-                                        ? { ...review, ...data.result }
-                                        : review
-                            ),
-                        }
-                    }
-                )
+            onSuccess: () => {
+                queryClient.invalidateQueries({
+                    queryKey: ['reviews-with-detail'],
+                })
             },
         })
 
     const handleLike = () => {
-        reactionMutate({ reviewId, type: 'like' })
+        if (authStatus === 'succeeded' && user !== null) {
+            reactionMutate({ reviewId, type: 'like' })
+        } else {
+            setModal('auth')
+        }
     }
 
     const handleDislike = () => {
-        reactionMutate({ reviewId, type: 'dislike' })
+        if (authStatus === 'succeeded' && user !== null) {
+            reactionMutate({ reviewId, type: 'dislike' })
+        } else {
+            setModal('auth')
+        }
     }
 
     return (
