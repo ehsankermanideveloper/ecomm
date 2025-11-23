@@ -57,8 +57,8 @@ export default function FeatureSelect({
         return null
     }
 
-    const textValue=()=>{
-       return value?.filter(item=>item?.value===fieldValue)?.[0]?.name
+    const textValue = () => {
+        return value?.filter((item) => item?.value === fieldValue)?.[0]?.name
     }
 
     return (
@@ -85,23 +85,20 @@ export default function FeatureSelect({
 
                         return (
                             <Button
-                                style={
-                                    available
-                                        ? { opacity: '100%' }
-                                        : { opacity: '40%' }
-                                }
                                 disabled={!available}
                                 type="button"
                                 aria-label={item?.value}
                                 variant={'outline'}
                                 key={`product-size-${item?.value}`}
                                 className={cn(
-                                    `relative w-min rounded-lg border text-lg font-medium`,
-                                    !selectedValue(item?.value)
-                                        ? ''
-                                        : 'border-primary-500',
-                                    !available && 'line-through',
-                                    error && 'border-error-600'
+                                    'relative w-min rounded-lg border text-lg font-medium',
+                                    {
+                                        'border-primary-500 bg-primary-50 text-primary-600':
+                                            selectedValue(item?.value),
+                                        'border-grayscale-200 bg-grayscale-100 text-grayscale-400':
+                                            !available,
+                                        'border-error-600': error,
+                                    }
                                 )}
                                 onClick={() => {
                                     if (selectedValue(item?.value))

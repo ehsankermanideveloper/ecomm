@@ -1,51 +1,35 @@
-'use client'
+import { useTranslations } from 'next-intl'
+
 import Star from '@/components/icons/star'
 import { cn } from '@/lib/utils'
 
 type Props = {
     rate: number
+    total: number
     className?: string
     sizeStar?: string | number
 }
 
-export default function ShowRate({
-    rate,
-    className,
-    sizeStar,
-}: Props) {
+export default function ShowRate({ rate, total, className, sizeStar }: Props) {
+    const t = useTranslations()
+
     return (
-        <div
-            className={cn(
-                'flex items-center gap-1 text-xs font-medium',
-                className
-            )}
-        >
-            {[...Array(5)].map((_, index) => {
-                const fullStars = Math.floor(rate)
-                const decimal = rate % 1
+        <div className={cn('flex items-center gap-2', className)}>
+            <div className="flex items-center gap-1">
+                <Star
+                    color="#E5C60D"
+                    stroke="#C69B08"
+                    size={sizeStar ?? '1.25rem'}
+                    type="outline-2"
+                />
+                <span className="text-base font-normal text-grayscale-950">
+                    {rate}
+                </span>
+            </div>
 
-                let color = '#fff'
-                let stroke = '#C9D0D8'
-
-                if (index < fullStars) {
-                    color = '#FFC700'
-                    stroke = '#C69B08'
-                } else if (index === fullStars && decimal > 0) {
-                    // Handle partial stars
-                    color = '#FFC700'
-                    stroke = '#C69B08'
-                }
-
-                return (
-                    <Star
-                        key={index}
-                        color={color}
-                        stroke={stroke}
-                        size={sizeStar ?? '1rem'}
-                        type="outline-2"
-                    />
-                )
-            })}
+            <span className="text-base font-normal text-grayscale-700">
+                ({total} {t('review')})
+            </span>
         </div>
     )
 }

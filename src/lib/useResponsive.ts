@@ -5,7 +5,5 @@ export default function useResponsive() {
     const isTablet = useMediaQuery('(min-width: 540px) and (max-width: 1023px)')
     const isMobile = useMediaQuery('(max-width: 539px)')
 
-
-
-    return { isDesktop,isTablet,isMobile }
+    return { isDesktop, isTablet, isMobile }
 }

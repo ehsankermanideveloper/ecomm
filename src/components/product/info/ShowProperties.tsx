@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import useProductData, {
     GetProductBySlugResult,
@@ -16,30 +15,16 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
-    const handleClick = (id: string) => (e: React.MouseEvent) => {
-        e.preventDefault()
-        document
-            .getElementById(id)
-            ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        history.replaceState(null, '', `#${id}`)
-    }
-
     if (fieldsValue?.length > 0)
         return (
-            <div className="flex flex-col justify-start gap-2">
-                <section className="flex w-full flex-row items-center justify-between text-base">
-                    <span>{t('Features')}</span>
-                    {fieldsValue?.length > 4 && (
-                        <Button
-                            onClick={handleClick('Properties')}
-                            className="rounded-lg border-grayscale-300 text-base text-grayscale-950"
-                            variant={'outline'}
-                        >
-                            {t('All_Features')}{' '}
-                        </Button>
-                    )}
+            <div className="flex flex-col justify-start gap-3">
+                <section className="flex w-full flex-row items-center justify-between">
+                    <span className="text-base font-bold text-grayscale-950">
+                        {t('Features')}
+                    </span>
                 </section>
-                <ul className="grid w-full grid-cols-2 text-wrap rounded-lg border border-grayscale-300 p-4">
+
+                <ul className="grid w-full grid-cols-2 gap-4">
                     {fieldsValue
                         ?.filter(
                             (item) =>
@@ -57,17 +42,15 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                         ?.map(({ id, field, type, options }, index) => (
                             <li
                                 className={cn(
-                                    'flex flex-col items-start justify-start gap-2 capitalize',
-                                    index > 1 &&
-                                        'mt-2 border-t border-grayscale-300 pt-2'
+                                    'col-span-1 flex flex-col gap-2 rounded-lg bg-primary-50 px-4 py-2 capitalize'
                                 )}
                                 key={`specification-item-${id}`}
                             >
-                                <span className="font-normal text-grayscale-600">
+                                <span className="text-sm font-normal text-grayscale-700 md:text-base">
                                     {field?.name}
                                 </span>
 
-                                <span className="ms-1 text-wrap font-semibold">
+                                <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
                                     {(type === 'select' ||
                                         type === 'text' ||
                                         type === 'multi_select') &&
@@ -83,7 +66,7 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                                     options?.map((item) => (
                                         <div
                                             key={item?.name}
-                                            className="h-5 w-5 rounded-full"
+                                            className="size-4 rounded-full md:size-5"
                                             style={{
                                                 backgroundColor: item?.value,
                                             }}

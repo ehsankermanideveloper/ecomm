@@ -20,6 +20,24 @@ export default function Star({ color, size, type = 'solid', stroke }: Icon) {
                 </svg>
             )}
 
+            {type === 'solid2' && (
+                <svg
+                    width={s}
+                    height={s}
+                    viewBox="0 0 20 21"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M11.4421 3.42813L12.9087 6.36146C13.1087 6.76979 13.6421 7.16146 14.0921 7.23646L16.7504 7.67812C18.4504 7.96146 18.8504 9.19479 17.6254 10.4115L15.5587 12.4781C15.2087 12.8281 15.0171 13.5031 15.1254 13.9865L15.7171 16.5448C16.1837 18.5698 15.1087 19.3531 13.3171 18.2948L10.8254 16.8198C10.3754 16.5531 9.63375 16.5531 9.17541 16.8198L6.68375 18.2948C4.90041 19.3531 3.81708 18.5615 4.28375 16.5448L4.87541 13.9865C4.98375 13.5031 4.79208 12.8281 4.44208 12.4781L2.37541 10.4115C1.15875 9.19479 1.55041 7.96146 3.25041 7.67812L5.90875 7.23646C6.35041 7.16146 6.88375 6.76979 7.08375 6.36146L8.55041 3.42813C9.35041 1.83646 10.6504 1.83646 11.4421 3.42813Z"
+                        fill={color ?? '#B0B0B0'}
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            )}
+
             {type === 'outline' && (
                 <svg
                     width={s}
@@ -37,8 +55,8 @@ export default function Star({ color, size, type = 'solid', stroke }: Icon) {
             )}
             {type === 'outline-2' && (
                 <svg
-                    width="20"
-                    height="21"
+                    width={s}
+                    height={s}
                     viewBox="0 0 20 21"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"

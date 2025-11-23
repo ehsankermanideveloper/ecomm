@@ -27,6 +27,7 @@ export type ProductPLP = {
     instanceCount?: string
     salesCount?: string
     colorOptions?: string[]
+    productInstanceIds?: string[]
     gallery?: {
         url: string
         fileId: string
@@ -40,6 +41,9 @@ export type ProductPLP = {
         min: Price
         max: Price
         fixed: Price
+    }
+    wishList: {
+        favorite: boolean
     }
 }
 
