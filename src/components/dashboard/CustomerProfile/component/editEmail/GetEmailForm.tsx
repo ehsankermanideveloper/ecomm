@@ -111,7 +111,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className={cn('flex flex-col gap-6 md:max-w-md', className)}
+            className={cn('flex w-full flex-col gap-6 md:max-w-md', className)}
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">

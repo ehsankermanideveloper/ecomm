@@ -6,11 +6,12 @@ import ContainerPrimary from '../containers/primary'
 import { cn } from '@/lib/utils'
 import Title from './Title'
 import { Link } from '@/navigation'
+import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 
 type ShowStaticBannerProps = {
     className?: string
-    img: string
-    imgMobile: string
+    img: string | StaticImport
+    imgMobile: string | StaticImport
     title?: string
     href?: string
 }
@@ -23,31 +24,21 @@ export default function ShowStaticBanner({
 }: ShowStaticBannerProps) {
     const { isDesktop } = useResponsive()
 
+    const imgSrc = isDesktop ? img : imgMobile
+    const width = isDesktop ? 1400 : 1200
+    const height = isDesktop ? 230 : 900
+
     return (
         <ContainerPrimary className={cn('', className)}>
-            <Link
-                //@ts-ignore
-                href={href ?? '#'}
-            >
+            <Link href={href as any}>
                 {title && <Title title={title} />}
-                {isDesktop ? (
-                    <Image
-                        alt=""
-                        src={img}
-                        width={1400}
-                        height={230}
-                        className="w-full h-auto rounded-2xl"
-                    />
-                ) : (
-                    <Image
-                        alt=""
-                        src={imgMobile}
-                        width={1200}
-                        height={900}
-                        loading="lazy"
-                        className="w-full rounded-xl"
-                    />
-                )}
+                <Image
+                    alt=""
+                    src={imgSrc}
+                    width={width}
+                    height={height}
+                    className="h-auto w-full rounded-2xl"
+                />
             </Link>
         </ContainerPrimary>
     )

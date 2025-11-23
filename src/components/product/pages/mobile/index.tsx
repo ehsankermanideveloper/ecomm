@@ -18,9 +18,9 @@ import RelatedProduct from '../../relatedProduct'
 import Sellers from '../../sellers'
 import ProductReviews from '../productReviews'
 import InformationProduct from '../../info'
-import AddToBasketCard from '../desktop/components/AddToBasketCard'
+import AddToBasketCard from '../productPage/components/AddToBasketCard'
 import Divider from '@/components/divider'
-import MarketingOptions from '../desktop/components/MarketingOptions'
+import MarketingOptions from '../productPage/components/MarketingOptions'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 
 type ProductPageMobileProps = {

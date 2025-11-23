@@ -75,7 +75,7 @@ export default function Addresses({ className }: Props) {
                                     <p className="text-base font-semibold text-grayscale-950">
                                         {t('other-address')}
                                     </p>
-                                    <div className="grid grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                                         {otherAddress?.map((address) => {
                                             return (
                                                 <AddressCart
