@@ -38,7 +38,10 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                         </span>
                         <div className="flex flex-wrap gap-6">
                             {review.fieldsValue.map((field) => (
-                                <div className="flex items-center gap-1">
+                                <div
+                                    key={field.id}
+                                    className="flex items-center gap-1"
+                                >
                                     <span className="text-sm font-normal text-grayscale-600">
                                         {field.name}:
                                     </span>

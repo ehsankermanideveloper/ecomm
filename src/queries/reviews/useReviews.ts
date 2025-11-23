@@ -24,9 +24,9 @@ export type ReviewsResultType = {
         }
     }[]
     reply?: any
-    likeCount: number
-    dislikeCount: number
-    userReaction: null | 'like' | 'dislike'
+    likeCount?: number
+    dislikeCount?: number
+    userReaction?: null | 'like' | 'dislike'
 }
 
 export default function useReviews(slug?: string) {

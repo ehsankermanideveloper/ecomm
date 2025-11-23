@@ -14,7 +14,7 @@ import useReviewRating from '@/hooks/useReviewRating'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'iconsax-react'
 
-export default async function ReviewPageComponent({ slug }: { slug: string }) {
+export default function ReviewPageComponent({ slug }: { slug: string }) {
     const t = useTranslations()
     const router = useRouter()
 
@@ -27,7 +27,7 @@ export default async function ReviewPageComponent({ slug }: { slug: string }) {
                 <Breadcrumb
                     className="my-6"
                     data={
-                        product?.category?.hiararchyCategories?.map(
+                        product?.category?.hierarchyCategories?.map(
                             (category) => ({
                                 title: category.name,
                                 url: `/search/${category.slug}`,
@@ -64,7 +64,7 @@ export default async function ReviewPageComponent({ slug }: { slug: string }) {
                                 {t('upc-id')}:
                             </span>
                             <span className="text-sm font-semibold text-grayscale-950">
-                                {product?.code}
+                                {/* {product?.code} */}
                             </span>
                         </div>
 

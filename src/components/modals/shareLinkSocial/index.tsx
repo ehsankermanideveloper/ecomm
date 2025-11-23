@@ -6,18 +6,20 @@ import Modal2 from '../modal2'
 import SocialModalData from './SocialModalData'
 import { useMediaQuery } from 'usehooks-ts'
 import { Share } from 'iconsax-react'
+import { cn } from '@/lib/utils'
 
 interface IProps {
     label?: string
+    className?: string
 }
 
-export default function ModalShareLinkSocial({ label }: IProps) {
+export default function ModalShareLinkSocial({ label, className }: IProps) {
     const isMdLower = useMediaQuery('(max-width: 768px)')
 
     return (
         <>
             <Modal2
-                className="p-0 md:max-w-lg"
+                className={cn('p-0 md:max-w-lg', className)}
                 direction={isMdLower ? 'bottom' : ''}
                 component={<SocialModalData />}
                 trigger={

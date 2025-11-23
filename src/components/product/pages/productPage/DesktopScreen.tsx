@@ -43,7 +43,7 @@ export default function DesktopScreen({
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={
-                            product?.category?.hiararchyCategories?.map(
+                            product?.category?.hierarchyCategories?.map(
                                 (category) => ({
                                     title: category.name,
                                     url: `/search/${category.slug}`,

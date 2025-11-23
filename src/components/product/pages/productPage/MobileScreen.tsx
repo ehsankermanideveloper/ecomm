@@ -48,7 +48,7 @@ export default function MobileScreen({
 
             <Breadcrumb
                 data={
-                    product?.category?.hiararchyCategories?.map((category) => ({
+                    product?.category?.hierarchyCategories?.map((category) => ({
                         title: category.name,
                         url: `/search/${category.slug}`,
                     })) ?? []
