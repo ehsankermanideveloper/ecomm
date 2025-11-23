@@ -52,6 +52,9 @@ export async function generateMetadata({
         manifest: '/manifest.json',
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
+        verification: {
+            google: 'fUVEwS54JeEVS2PxIjENT1xi6cRXvPsPO5SwDtVKsjg',
+        },
         icons: [
             {
                 rel: 'apple-touch-icon',
@@ -146,16 +149,16 @@ export default async function LocaleLayout({
 
                     <Script id="gtag-init" strategy="afterInteractive">
                         {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ''}';
-            if (GA_ID) {
-              gtag('config', GA_ID, { page_path: window.location.pathname });
-            } else {
-              console.warn('NEXT_PUBLIC_ANALYTICS_ID is missing');
-            }
-          `}
+                            window.dataLayer = window.dataLayer || [];
+                            function gtag(){dataLayer.push(arguments);}
+                            gtag('js', new Date());
+                            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ''}';
+                            if (GA_ID) {
+                            gtag('config', GA_ID, { page_path: window.location.pathname });
+                            } else {
+                            console.warn('NEXT_PUBLIC_ANALYTICS_ID is missing');
+                            }
+                        `}
                     </Script>
                 </>
             )}

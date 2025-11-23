@@ -23,6 +23,7 @@ export default function ButtonFavorite({
     productInstanceSlug,
     productId,
     className,
+    iconClassName,
     style = 1,
     ...rest
 }: ButtonFavoriteProps) {

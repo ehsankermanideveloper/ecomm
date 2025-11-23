@@ -170,6 +170,14 @@ const config = {
                 },
             },
 
+            screens: {
+                sm: '390px',
+                md: '768px',
+                lg: '1024px',
+                xl: '1280px',
+                '2xl': '1536px',
+            },
+
             keyframes: {
                 'accordion-down': {
                     from: { height: '0' },

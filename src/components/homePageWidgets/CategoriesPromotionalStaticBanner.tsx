@@ -29,7 +29,7 @@ export default function CategoriesPromotionalStaticBanner({
     title,
     className,
 }: CategoriesPromotionalStaticBannerProps) {
-    const { isDesktop, isMobile, isTablet } = useResponsive()
+    const { isDesktop, isTablet } = useResponsive()
     if (isDesktop)
         return (
             <ContainerPrimary
@@ -70,6 +70,31 @@ export default function CategoriesPromotionalStaticBanner({
         },
     }
 
+    if (isDesktop)
+        return (
+            <ContainerPrimary
+                className={cn('grid grid-cols-12 gap-5', className)}
+            >
+                {title && <Title title={title} />}
+                {data?.map((image, index) => (
+                    <Link
+                        key={image?.id}
+                        //@ts-ignore
+                        href={image?.data?.href}
+                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
+                    >
+                        <Image
+                            className=""
+                            width={1000}
+                            height={500}
+                            alt={`Categories Promotional Banner ${index}`}
+                            src={image?.data?.img?.desktop?.file?.link}
+                        />
+                    </Link>
+                ))}
+            </ContainerPrimary>
+        )
+
     return (
         <ContainerPrimary className="">
             {title && <Title title={title} className="-mb-6 mt-8" />}
@@ -106,8 +131,8 @@ export default function CategoriesPromotionalStaticBanner({
                                 {s?.data?.img?.desktop?.file?.link ? (
                                     <Link
                                         className=""
-                                        //@ts-ignore
-                                        href={s?.data?.img?.desktop?.file?.link}
+                                        // @ts-ignore
+                                        href={s?.data?.href}
                                     >
                                         {image}
                                     </Link>

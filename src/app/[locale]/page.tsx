@@ -235,6 +235,7 @@ export default async function IndexPage({
                 <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
                     {firstFourBanners?.data?.map((banner) => (
                         <ShowStaticBanner
+                            key={banner?.brandId}
                             href={banner?.data?.href}
                             img={banner?.data?.img?.desktop?.file?.link}
                             imgMobile={banner?.data?.img?.mobile?.file?.link}

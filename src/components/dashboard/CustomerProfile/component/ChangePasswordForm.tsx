@@ -78,7 +78,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex flex-col items-start justify-center gap-4 md:max-w-md"
+            className="z-20 flex w-full flex-col items-start justify-center gap-4 md:max-w-md"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">

@@ -3,6 +3,8 @@ import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import useIdGen from '@/hooks/useIdGen'
+
+import ProductDetailsItem from '@/components/productList/products/ProductDetailsItem'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
@@ -105,7 +107,7 @@ export default function CarouselProducts({
     if (loading) <CarouselLoading skeletonCount={skeletonCount} />
 
     return (
-        <ContainerPrimary>
+        <ContainerPrimary className={cn('', className)}>
             <Carousel
                 title={titleNode}
                 icon={icon}

@@ -6,4 +6,5 @@ export type Rating = {
     count: number
     size?: string
     error?: string
+    className?: string
 }

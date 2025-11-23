@@ -4,7 +4,6 @@ import useProductData from '@/queries/product/useProductData'
 import { useEffect, useMemo, useRef } from 'react'
 import { AttributesProps } from '../../type'
 import { cn } from '@/lib/utils'
-import { BsCheck2 } from 'react-icons/bs'
 
 export default function FeatureColors({
     value,
@@ -22,8 +21,6 @@ export default function FeatureColors({
         optionErrors,
         setFiledValue,
     } = useProductData()
-
-    console.log({ value, field, fieldId })
 
     const fieldSuggest = selectedInstance?.fieldsValue?.find(
         (v) => v.fieldId === fieldId
@@ -75,16 +72,6 @@ export default function FeatureColors({
         return null
     }
 
-    const isLightColor = (colorCode: string) => {
-        const color = colorCode.slice(1)
-        const r = parseInt(color.slice(0, 2), 16)
-        const g = parseInt(color.slice(2, 4), 16)
-        const b = parseInt(color.slice(4, 6), 16)
-        const brightness = 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-        return brightness > 127.5
-    }
-
     return (
         <div className="" ref={optionRef}>
             <div className="flex items-center gap-1 text-lg text-black">
@@ -107,41 +94,29 @@ export default function FeatureColors({
                         handleDeSelect()
                     }
                     return (
-                        <div key={item.value} className='p-[3px] bg-transparent border-[2px] border-grayscale-300 rounded-2xl'>
                         <button
+                            key={item.value}
                             disabled={!available}
-                            style={{
-                                opacity: available ? '100%' : '40%',
-                                background: item?.value,
-                            }}
                             type="button"
                             aria-label={item?.value}
-                            key={`product-color-${item?.value}`}
                             className={cn(
-                                `relative flex h-10 w-10 flex-row items-center justify-center rounded-full border bg-white p-0 transition-colors duration-200 ${
-                                    isSelected(item?.value)
-                                        ? 'border-primary-600'
-                                        : 'border-grayscale-200'
-                                }`,
-                                error && 'border-error-600'
+                                'relative flex items-center justify-center rounded-xl border border-grayscale-200 bg-base-white p-2',
+                                {
+                                    'border-primary-600 bg-primary-50':
+                                        isSelected(item?.value),
+                                    'bg-grayscale-100 opacity-90': !available,
+                                    'border-error-600': error,
+                                }
                             )}
                             onClick={() => {
                                 if (isSelected(item?.value)) handleDeSelect()
                                 else handleSelect(item?.value)
                             }}
                         >
-                            {isSelected(item?.value) && (
-                                <BsCheck2
-                                    size={28}
-                                    style={{
-                                        color: isLightColor(item?.value)
-                                            ? '#000'
-                                            : '#fff',
-                                    }}
-                                    className="text-white"
-                                />
-                            )}
-
+                            <div
+                                className="h-10 w-10 rounded-full shadow-xs"
+                                style={{ background: item?.value }}
+                            />
                             {!available && (
                                 <>
                                     <div className="absolute left-0 top-[50%] h-[1px] w-full rotate-45 bg-grayscale-800" />
@@ -149,7 +124,6 @@ export default function FeatureColors({
                                 </>
                             )}
                         </button>
-                        </div>
                     )
                 })}
             </div>

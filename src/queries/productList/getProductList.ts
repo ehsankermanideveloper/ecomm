@@ -27,6 +27,7 @@ export type ProductPLP = {
     instanceCount?: string
     salesCount?: string
     colorOptions?: string[]
+    productInstanceIds?: string[]
     gallery?: {
         url: string
         fileId: string
@@ -44,8 +45,10 @@ export type ProductPLP = {
     totalPrice?: string
     createdAt?: string
     categoryId?: string
-    productInstanceIds?: string[]
     rn?: string
+    wishList: {
+        favorite: boolean
+    }
 }
 
 export type CategoryType = {

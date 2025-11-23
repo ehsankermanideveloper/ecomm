@@ -445,8 +445,7 @@ export const useCartActions = () => {
     const cartData = useAppSelector(selectCart)
 
     const getData = async () => {
-        setLoading(true)
-        await dispatchFunc(getCartData()).finally(() => setLoading(false))
+        await dispatchFunc(getCartData())
     }
 
     const setCartData = async (cart: CartData) => {
@@ -551,7 +550,7 @@ export const useCartActions = () => {
                     dispatchFunc(setCart(data.result))
                 } else {
                     toast.error(data?.snackbar?.message)
-                    getData()
+                    // getData()
                 }
                 setLoading(false)
             },
