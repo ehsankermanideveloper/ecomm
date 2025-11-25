@@ -15,7 +15,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
     return (
         <div className="flex gap-4">
             <Image
-                className="rounded-2xl"
+                className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
                 alt={product?.productInstance?.product?.name || ''}
                 width={120}
