@@ -55,8 +55,6 @@ export default async function IndexPage({
         firstFourCategoryBanners,
     } = widgets
 
-    if (secondFourCategoryBanners) console.log(secondFourCategoryBanners.data)
-
     return (
         <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
@@ -114,8 +112,6 @@ export default async function IndexPage({
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
-                    // title={mostPopularCategories?.title}
-
                     data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                 />
             )}
