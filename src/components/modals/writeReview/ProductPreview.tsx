@@ -36,7 +36,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                     </span>
                 </div>
 
-                <ul className="flex flex-wrap gap-6">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {product?.fieldsValue
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }) => (
@@ -74,12 +74,16 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                         ))}
                 </ul>
 
-                <div className="flex items-center">
-                    <span className="text-sm text-grayscale-600">
-                        {t('upc-id')}:
-                    </span>
-                    <span className="text-sm font-semibold text-grayscale-950"></span>
-                </div>
+                {!!product?.productIdentifier && (
+                    <div className="flex items-center">
+                        <span className="text-sm text-grayscale-600">
+                            {t('upc-id')}:
+                        </span>
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {product?.productIdentifier}
+                        </span>
+                    </div>
+                )}
 
                 <ShowPrice
                     className="text-lg font-bold"
