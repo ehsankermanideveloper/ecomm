@@ -130,6 +130,8 @@ export type SuggestedInstanceProps = {
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
+    sku: string | null
+    productIdentifier: string | null
 }
 
 export type AttributesProps = {
