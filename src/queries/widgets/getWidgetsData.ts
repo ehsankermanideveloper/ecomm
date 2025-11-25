@@ -1,3 +1,4 @@
+import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
@@ -81,6 +82,8 @@ export enum WidgetItemGroupEnum {
     hot_products_of_the_week = 'hot_products_of_the_week',
     hot_product_for_today = 'hot_product_for_today',
     BOLD_CATEGORY = 'BOLD_CATEGORY',
+    FIRST_FOUR_CATEGORY_BANNERS = 'FIRST_FOUR_CATEGORY_BANNERS',
+    SECOND_FOUR_CATEGORY_BANNERS = 'SECOND_FOUR_CATEGORY_BANNERS',
 }
 
 export enum WidgetItemDataImageDeviceEnum {
@@ -195,6 +198,15 @@ export interface CarouselProductTrend extends WidgetsType<ProductPLP> {
     typeName?: 'carousel_trend_product'
 }
 
+export interface SecondFourCategoryBanners
+    extends WidgetsType<CarouselCategoriesGroupTypeData> {
+    typeName?: 'second_four_category_banners'
+}
+export interface FirstFourCategoryBanners
+    extends WidgetsType<CarouselCategoriesGroupTypeData> {
+    typeName?: 'first_four_category_banners'
+}
+
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
     mostSoldProductsWidget: MostSoldProductsWidget | null
@@ -221,6 +233,8 @@ export type WidgetsDataType = {
     newArrivalProducts?: NewArrivalProducts
     winterChoices?: WinterChoices
     customerFavorites?: CustomerFavorites
+    secondFourCategoryBanners?: SecondFourCategoryBanners
+    firstFourCategoryBanners?: FirstFourCategoryBanners
 }
 
 export type WidgetsResultType =
@@ -249,6 +263,8 @@ export type WidgetsResultType =
     | NewArrivalProducts
     | WinterChoices
     | CustomerFavorites
+    | SecondFourCategoryBanners
+    | FirstFourCategoryBanners
 
 export default async function getWidgetsData({
     locale,
@@ -369,6 +385,14 @@ export default async function getWidgetsData({
         (widget): widget is FiveBanners =>
             widget?.typeName === 'five_sections_banners'
     )
+    const secondFourCategoryBanners = widgets.find(
+        (widget): widget is SecondFourCategoryBanners =>
+            widget?.typeName === 'second_four_category_banners'
+    )
+    const firstFourCategoryBanners = widgets.find(
+        (widget): widget is FirstFourCategoryBanners =>
+            widget?.typeName === 'second_four_category_banners'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -395,5 +419,7 @@ export default async function getWidgetsData({
         superMarketBanners,
         digitalProductBanners,
         firstFourBanners,
+        secondFourCategoryBanners,
+        firstFourCategoryBanners,
     }
 }

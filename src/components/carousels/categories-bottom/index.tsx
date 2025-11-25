@@ -1,12 +1,47 @@
 'use client'
-import React, { useId } from 'react'
-import { SwiperSlide } from 'swiper/react'
-import data from './data'
-import Card from './card'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import { WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { useId } from 'react'
+import { SwiperSlide } from 'swiper/react'
+import Card from './card'
 
-export default function CarouselCategoriesGroup() {
+type CategoryType = {
+    id?: string
+    name?: string
+    slug?: string
+    description: string
+    type?: 'GROUP' | 'PRODUCT'
+    image?: {
+        id: string
+        link: string
+        alt?: string
+    }
+    icon?: {
+        id: string
+        link: string
+    }
+    href?: string
+}
+
+export type CarouselCategoriesGroupTypeData = {
+    category: CategoryType
+    children?: CategoryType[]
+}
+
+type Props = WidgetsType<CarouselCategoriesGroupTypeData> & {
+    className?: string
+    subTitle?: string
+}
+
+export default function CarouselCategoriesGroup({
+    subTitle,
+    typeName,
+    viewAll,
+    description,
+    title,
+    data,
+}: Props) {
     const id = useId()
     return (
         <ContainerPrimary className="relative">
@@ -23,6 +58,9 @@ export default function CarouselCategoriesGroup() {
                         spaceBetween: 24,
                     },
                 }}
+                title={title}
+                subTitle={description}
+                url={viewAll?.url}
             >
                 {data?.map((item, index) => (
                     <SwiperSlide key={id + index}>

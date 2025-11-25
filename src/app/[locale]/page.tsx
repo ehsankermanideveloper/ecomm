@@ -51,7 +51,11 @@ export default async function IndexPage({
         superMarketBanners,
         digitalProductBanners,
         firstFourBanners,
+        secondFourCategoryBanners,
+        firstFourCategoryBanners,
     } = widgets
+
+    if (secondFourCategoryBanners) console.log(secondFourCategoryBanners.data)
 
     return (
         <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
@@ -178,7 +182,7 @@ export default async function IndexPage({
                 />
             )}
 
-            <CarouselCategoriesGroup />
+            <CarouselCategoriesGroup data={firstFourCategoryBanners?.data} />
 
             {/* fake data */}
             {digitalProductBanners?.data?.[0]?.data?.img?.desktop?.file
@@ -252,7 +256,7 @@ export default async function IndexPage({
                 />
             )}
 
-            <CarouselCategoriesGroup />
+            <CarouselCategoriesGroup data={secondFourCategoryBanners?.data} />
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}

@@ -1,3 +1,5 @@
+import { ProductPLP } from '@/queries/productList/getProductList'
+
 export const fakeDataProduct = [
     {
         title: 'ظرف غذا مدل GH-34 برند LUNCH BOX',
@@ -668,4 +670,4 @@ export const fakeDataProduct = [
             },
         },
     },
-]
+] as ProductPLP[]

@@ -31,6 +31,7 @@ export type ProductPLP = {
     gallery?: {
         url: string
         fileId: string
+        priority?: number
     }[]
     viewsCount?: string
     review?: {
