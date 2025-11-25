@@ -116,7 +116,7 @@ export default function CarouselProducts({
                 prevID={`prevId-${id}`}
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
-                className={cn('items-stretch', className)}
+                className={cn('items-stretch')}
                 banner={banner}
             >
                 {children ??

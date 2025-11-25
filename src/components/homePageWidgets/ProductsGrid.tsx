@@ -56,7 +56,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                     exist: true,
                 }}
                 responsive={responsive}
-                className="!px-0"
+                className="lg:!px-0"
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>

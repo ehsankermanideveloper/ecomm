@@ -20,44 +20,46 @@ export default function SpacialDiscounts({
     title,
 }: SpacialDiscountsProps) {
     return (
-        <ContainerPrimary className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:ps-4 lg:pt-6">
-            <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
-                <Image
-                    alt="Spacial Discounts"
-                    className="w-full"
-                    width={300}
-                    height={300}
-                    src={'/widgets-SpacialDiscounts/1.png'}
-                />
+        <ContainerPrimary>
+            <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
+                <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
+                    <Image
+                        alt="Spacial Discounts"
+                        className="w-full"
+                        width={300}
+                        height={300}
+                        src={'/widgets-SpacialDiscounts/1.png'}
+                    />
 
-                <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-3xl">
-                    {title}
-                </p>
-                <DiscountCountdown
-                    endDate="2025-12-31T23:59:59Z"
-                    onExpire={() => console.log('expired')}
-                    showDays={true}
-                    persianDigits={true}
+                    <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-3xl">
+                        {title}
+                    </p>
+                    <DiscountCountdown
+                        endDate="2025-12-31T23:59:59Z"
+                        onExpire={() => console.log('expired')}
+                        showDays={true}
+                        persianDigits={true}
+                    />
+                </div>
+                <CarouselProducts
+                    data={data}
+                    responsive={{
+                        320: {
+                            slidesPerView: 1.3,
+                            spaceBetween: 8,
+                        },
+                        393: {
+                            slidesPerView: 1.5,
+                            spaceBetween: 8,
+                        },
+                        992: {
+                            slidesPerView: 3.2,
+                            spaceBetween: 24,
+                        },
+                    }}
+                    className="!mt-0 w-[calc(100%-131px)] max-w-none lg:w-[calc(100%-284px)]"
                 />
             </div>
-            <CarouselProducts
-                data={data}
-                responsive={{
-                    320: {
-                        slidesPerView: 1.3,
-                        spaceBetween: 8,
-                    },
-                    393: {
-                        slidesPerView: 1.5,
-                        spaceBetween: 8,
-                    },
-                    992: {
-                        slidesPerView: 3.2,
-                        spaceBetween: 24,
-                    },
-                }}
-                className="!mt-0 w-[calc(100%-131px)] max-w-none lg:w-[calc(100%-284px)]"
-            />
         </ContainerPrimary>
     )
 }
