@@ -1,28 +1,22 @@
 'use client'
 
-import { FC, useMemo, useState } from 'react'
+import { FC, useState } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import Carousel from '@/components/carousels/carousel'
 import { SwiperSlide } from 'swiper/react'
 
-import { TCustomersImagesResult } from '@/queries/reviews/useCustomersImages'
 import ShowAllDialog from '../productPage/components/productGallery/ShowAllDialog'
+import { Galleries } from '../../type'
 
 interface IProps {
-    customerFiles: TCustomersImagesResult[]
+    imagesList: Galleries['file'][]
 }
 
-const CustomerImagesMobile: FC<IProps> = ({ customerFiles }) => {
+const CustomerImagesMobile: FC<IProps> = ({ imagesList }) => {
     const t = useTranslations()
 
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
-
-    const imagesList = useMemo(() => {
-        return customerFiles
-            .map((item) => item.files.map((file) => file))
-            .flat()
-    }, [customerFiles])
 
     return (
         <section className="flex flex-col gap-4 md:hidden md:gap-6">
