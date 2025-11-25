@@ -735,5 +735,15 @@
     "24h_warranty": "گارانتی ۲۴ ساعته",
     "Features": "ویژگی ها",
     "All_Features": "همه ویژگی ها",
-    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "کد تأییدی برایتان ارسال شد. اگر آن را دریافت نکردید، لطفاً پس از پایان زمان، روی «ارسال مجدد» کلیک کنید"
+    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "کد تأییدی برایتان ارسال شد. اگر آن را دریافت نکردید، لطفاً پس از پایان زمان، روی «ارسال مجدد» کلیک کنید",
+    "product-not-found-title": "404 - محصول یافت نشد",
+    "product-not-found-h1": "404",
+    "product-not-found-h2": "محصول مورد نظر پیدا نشد",
+    "product-not-found-p": "متاسفانه محصولی با این مشخصات در فروشگاه یافت نشد.",
+    "product-not-found-a": "بازگشت به صفحه اصلی",
+    "product-deleted-title": "410 - محصول ناموجود",
+    "product-deleted-h1": "410",
+    "product-deleted-h2": "محصول مورد نظر حذف شده است",
+    "product-deleted-p": "این محصول دیگر در دسترس نیست و به صورت دائمی حذف شده است.",
+    "product-deleted-a": "بازگشت به صفحه اصلی"
 }
