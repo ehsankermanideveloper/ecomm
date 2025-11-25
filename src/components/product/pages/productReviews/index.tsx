@@ -1,7 +1,7 @@
 'use client'
 
 import type { FC } from 'react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import ContainerPrimary from '@/components/containers/primary'
@@ -48,6 +48,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     const { data: customersImagesData } =
         useCustomersImages(productInstanceSlug)
 
+    const imagesList = useMemo(() => {
+        return (customersImagesData?.result ?? [])
+            .map((item) => item.files.map((file) => file))
+            .flat()
+    }, [customersImagesData])
+
     if (reviewsData?.result?.length === 0)
         return (
             <ContainerPrimary className={cn('', className)}>
@@ -73,18 +79,10 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                     />
                     <Separator />
 
-                    {(customersImagesData?.result ?? []).length > 0 && (
+                    {imagesList.length > 0 && (
                         <>
-                            <CustomerImagesMobile
-                                customerFiles={
-                                    customersImagesData?.result ?? []
-                                }
-                            />
-                            <CustomerImages
-                                customerFiles={
-                                    customersImagesData?.result ?? []
-                                }
-                            />
+                            <CustomerImagesMobile imagesList={imagesList} />
+                            <CustomerImages imagesList={imagesList} />
                             <Separator />
                         </>
                     )}

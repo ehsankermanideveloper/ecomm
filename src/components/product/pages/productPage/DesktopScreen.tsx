@@ -15,6 +15,7 @@ import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
+import ContainerPrimary from '@/components/containers/primary'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -38,8 +39,8 @@ export default function DesktopScreen({
     faqList,
 }: IProps) {
     return (
-        <section className="hidden flex-col gap-16 px-16 pb-16 lg:flex">
-            <div className="grid grid-cols-12 gap-6">
+        <section className="hidden flex-col gap-16 pb-16 lg:flex">
+            <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={
@@ -74,7 +75,7 @@ export default function DesktopScreen({
                 <div id="left-container" className="col-span-5 pe-2">
                     <ProductInfo productSSR={productSSR} />
                 </div>
-            </div>
+            </ContainerPrimary>
 
             <RelatedProduct
                 categorySlug={product?.category?.slug}
