@@ -5,6 +5,7 @@ import type { Locale } from './i18n/routing'
 import { defaultLocale, locales, protectedRoutes } from './config'
 
 const intlMiddleware = createMiddleware(routing)
+const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 function stripLocalePrefix(pathname: string) {
     const parts = pathname.split('/').filter(Boolean)
@@ -18,7 +19,7 @@ function stripLocalePrefix(pathname: string) {
     return pathname
 }
 
-export default function middleware(req: NextRequest) {
+export default async function middleware(req: NextRequest) {
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
     const needsAuth = protectedRoutes.some(
         (r) => nakedPath === r || nakedPath.startsWith(r + '/')
@@ -30,6 +31,59 @@ export default function middleware(req: NextRequest) {
             defaultLocale) as Locale
         const dest = lang === defaultLocale ? '/' : `/${lang}/`
         return NextResponse.redirect(new URL(dest, req.url))
+    }
+
+    const productMatch = nakedPath.match(/^\/product\/([^/]+)$/)
+
+    if (productMatch) {
+        const slug = productMatch[1]
+
+        try {
+            const res = await fetch(
+                `${apiBase}/v1/market/product/by-slug/${slug}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'accept-language': 'fa-AF',
+                        'content-type': 'application/json',
+                    },
+                    cache: 'no-store',
+                }
+            )
+            console.log(res)
+            if (res.status === 410) {
+                return new NextResponse(
+                    `<!DOCTYPE html>
+                    <html lang="fa" dir="rtl">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>410 - محصول ناموجود</title>
+                        <meta name="robots" content="noindex">
+                        <style>
+                            body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
+                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: #DF5D54; }
+                            h2 { font-size: 1.5rem; margin: 1rem 0; }
+                            p { color: #2F3237; margin-bottom: 2rem; }
+                            a { background: #3570DB; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
+                            a:hover { background: #3570DB; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>410</h1>
+                        <h2>محصول مورد نظر حذف شده است</h2>
+                        <p>این محصول دیگر در دسترس نیست و به صورت دائمی حذف شده است.</p>
+                        <a href="/">بازگشت به صفحه اصلی</a>
+                    </body>
+                    </html>`,
+                    {
+                        status: 410,
+                        headers: {
+                            'Content-Type': 'text/html; charset=utf-8',
+                        },
+                    }
+                )
+            }
+        } catch (error) {}
     }
 
     return intlMiddleware(req)
