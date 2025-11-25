@@ -9,13 +9,33 @@ interface IProps {
     galleries: Galleries[]
 }
 
+interface VisualRect {
+    width: number
+    height: number
+    left: number
+    top: number
+}
+
 const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     const mainImageRef = useRef<HTMLDivElement>(null)
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
 
+    // Track natural dimensions of loaded image
+    const [naturalSize, setNaturalSize] = useState<{
+        w: number
+        h: number
+    } | null>(null)
+
     const [showMagnifier, setShowMagnifier] = useState(false)
-    const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 })
+    const [magnifierState, setMagnifierState] = useState({
+        x: 0,
+        y: 0,
+        bgSizeX: 0,
+        bgSizeY: 0,
+        bgPosX: 0,
+        bgPosY: 0,
+    })
 
     const [isFullscreen, setIsFullscreen] = useState(false)
 
@@ -24,11 +44,15 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     const extraCount = galleries.length - thumbnailLimit
     const shownImageCount = extraCount > 0 ? thumbnailLimit : galleries.length
 
-    const FLYOUT_SIZE = 600
+    // CONFIGURATION
+    const ZOOM_LEVEL = 1.6
+    const LENS_SIZE = 300 // Common size for width and height
 
-    const ZOOM_LEVEL = 2.5
-
-    const LENS_SIZE = FLYOUT_SIZE / ZOOM_LEVEL
+    // Reset on image change
+    useEffect(() => {
+        setNaturalSize(null)
+        setShowMagnifier(false)
+    }, [selectedIndex])
 
     useEffect(() => {
         const handleFullscreenChange = () => {
@@ -48,31 +72,92 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     }, [])
 
     const handleMouseEnter = () => {
-        if (!isFullscreen) setShowMagnifier(true)
+        // Wait for mouse move to validate bounds
     }
 
     const handleMouseLeave = () => {
         setShowMagnifier(false)
     }
 
+    // Calculate the actual visual rectangle of the image inside the container
+    const getVisualRect = (
+        containerW: number,
+        containerH: number,
+        naturalW: number,
+        naturalH: number
+    ): VisualRect => {
+        const containerRatio = containerW / containerH
+        const imageRatio = naturalW / naturalH
+
+        let width, height, left, top
+
+        if (imageRatio > containerRatio) {
+            // Image wider than container
+            width = containerW
+            height = containerW / imageRatio
+            left = 0
+            top = (containerH - height) / 2
+        } else {
+            // Image taller than container
+            height = containerH
+            width = containerH * imageRatio
+            top = 0
+            left = (containerW - width) / 2
+        }
+
+        return { width, height, left, top }
+    }
+
     const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-        if (!mainImageRef.current || isFullscreen) return
+        if (!mainImageRef.current || isFullscreen || !naturalSize) return
 
-        const { left, top, width, height } =
-            mainImageRef.current.getBoundingClientRect()
+        const rect = mainImageRef.current.getBoundingClientRect()
+        const cursorX = e.clientX - rect.left
+        const cursorY = e.clientY - rect.top
 
-        const x = e.clientX - left
-        const y = e.clientY - top
+        // 1. Get visual bounds
+        const visual = getVisualRect(
+            rect.width,
+            rect.height,
+            naturalSize.w,
+            naturalSize.h
+        )
 
-        let newX = x - LENS_SIZE / 2
-        let newY = y - LENS_SIZE / 2
+        // 2. Check if cursor is strictly inside the visual image
+        if (
+            cursorX < visual.left ||
+            cursorX > visual.left + visual.width ||
+            cursorY < visual.top ||
+            cursorY > visual.top + visual.height
+        ) {
+            setShowMagnifier(false)
+            return
+        }
 
-        if (newX < 0) newX = 0
-        if (newX > width - LENS_SIZE) newX = width - LENS_SIZE
-        if (newY < 0) newY = 0
-        if (newY > height - LENS_SIZE) newY = height - LENS_SIZE
+        setShowMagnifier(true)
 
-        setCursorPosition({ x: newX, y: newY })
+        // 3. Lens Position (Centered on cursor)
+        const lensLeft = cursorX - LENS_SIZE / 2
+        const lensTop = cursorY - LENS_SIZE / 2
+
+        // 4. Background Position Logic
+        const relX = cursorX - visual.left
+        const relY = cursorY - visual.top
+
+        const bgSizeX = visual.width * ZOOM_LEVEL
+        const bgSizeY = visual.height * ZOOM_LEVEL
+
+        const bgPosX = LENS_SIZE / 2 - relX * ZOOM_LEVEL
+        const bgPosY = LENS_SIZE / 2 - relY * ZOOM_LEVEL
+
+        setMagnifierState({
+            x: lensLeft,
+            y: lensTop,
+            bgSizeX,
+            bgSizeY,
+            bgPosX,
+            bgPosY,
+        })
     }
 
     const handleFullscreen = () => {
@@ -138,8 +223,9 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     ref={mainImageRef}
                     className={cn(
                         'relative h-full w-full overflow-hidden rounded-[20px]',
-                        // Only show crosshair if not fullscreen
-                        !isFullscreen && 'cursor-crosshair'
+                        !isFullscreen && showMagnifier
+                            ? 'cursor-none'
+                            : 'cursor-crosshair'
                     )}
                     onMouseEnter={handleMouseEnter}
                     onMouseLeave={handleMouseLeave}
@@ -151,40 +237,32 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                         alt="Product main"
                         fill
                         className="object-contain transition-all duration-300"
+                        onLoad={(e) => {
+                            const img = e.currentTarget
+                            setNaturalSize({
+                                w: img.naturalWidth,
+                                h: img.naturalHeight,
+                            })
+                        }}
                     />
 
                     {showMagnifier && !isFullscreen && (
                         <div
-                            className="pointer-events-none absolute border border-primary-500/50 bg-base-white/20 shadow-sm backdrop-blur-[1px]"
+                            // Added 'rounded-full' to make it circular
+                            className="pointer-events-none absolute z-20 rounded-full border-2 border-white bg-white shadow-2xl"
                             style={{
-                                left: `${cursorPosition.x}px`,
-                                top: `${cursorPosition.y}px`,
+                                left: `${magnifierState.x}px`,
+                                top: `${magnifierState.y}px`,
                                 width: `${LENS_SIZE}px`,
                                 height: `${LENS_SIZE}px`,
+                                backgroundImage: `url(${selectedGallery.file.link})`,
+                                backgroundRepeat: 'no-repeat',
+                                backgroundSize: `${magnifierState.bgSizeX}px ${magnifierState.bgSizeY}px`,
+                                backgroundPosition: `${magnifierState.bgPosX}px ${magnifierState.bgPosY}px`,
                             }}
                         />
                     )}
                 </div>
-
-                {showMagnifier && !isFullscreen && (
-                    <div
-                        className="absolute top-0 z-50 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl ltr:left-[102%] rtl:left-auto rtl:right-[102%]"
-                        style={{
-                            width: `${FLYOUT_SIZE}px`,
-                            height: `${FLYOUT_SIZE}px`,
-                        }}
-                    >
-                        <div
-                            className="h-full w-full bg-[#F2F2F2]"
-                            style={{
-                                backgroundImage: `url(${selectedGallery.file.link})`,
-                                backgroundRepeat: 'no-repeat',
-                                backgroundSize: `${(mainImageRef.current?.offsetWidth || 0) * ZOOM_LEVEL}px ${(mainImageRef.current?.offsetHeight || 0) * ZOOM_LEVEL}px`,
-                                backgroundPosition: `-${cursorPosition.x * ZOOM_LEVEL}px -${cursorPosition.y * ZOOM_LEVEL}px`,
-                            }}
-                        />
-                    </div>
-                )}
 
                 {galleries.length > 1 && (
                     <>
