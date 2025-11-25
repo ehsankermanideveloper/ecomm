@@ -735,5 +735,15 @@
     "24h_warranty": "24-Hour Warranty",
     "Features": "Features",
     "All_Features": "All Features",
-    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "Your OTP code has been sent. If you didn’t receive it, please click on ‘Resend’ after the timer ends."
+    "Your-OTP-code-has-been-sent-If-you-did-receive-it-please-click-onResend-after-the-timer-ends": "Your OTP code has been sent. If you didn’t receive it, please click on 'Resend' after the timer ends.",
+    "product-not-found-title": "404 - Product Not Found",
+    "product-not-found-h1": "404",
+    "product-not-found-h2": "Product Not Found",
+    "product-not-found-p": "Unfortunately, no product with these specifications was found in the store.",
+    "product-not-found-a": "Back to Home Page",
+    "product-deleted-title": "410 - Product Unavailable",
+    "product-deleted-h1": "410",
+    "product-deleted-h2": "The product has been deleted",
+    "product-deleted-p": "This product is no longer available and has been permanently deleted.",
+    "product-deleted-a": "Back to Home Page"
 }
