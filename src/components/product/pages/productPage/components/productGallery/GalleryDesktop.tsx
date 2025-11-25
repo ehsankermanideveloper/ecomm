@@ -44,11 +44,9 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     const extraCount = galleries.length - thumbnailLimit
     const shownImageCount = extraCount > 0 ? thumbnailLimit : galleries.length
 
-    // CONFIGURATION
-    const ZOOM_LEVEL = 1.6
-    const LENS_SIZE = 300 // Common size for width and height
+    const ZOOM_LEVEL = 1.5
+    const LENS_SIZE = 300
 
-    // Reset on image change
     useEffect(() => {
         setNaturalSize(null)
         setShowMagnifier(false)
@@ -71,15 +69,12 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         }
     }, [])
 
-    const handleMouseEnter = () => {
-        // Wait for mouse move to validate bounds
-    }
+    const handleMouseEnter = () => {}
 
     const handleMouseLeave = () => {
         setShowMagnifier(false)
     }
 
-    // Calculate the actual visual rectangle of the image inside the container
     const getVisualRect = (
         containerW: number,
         containerH: number,
@@ -92,13 +87,11 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         let width, height, left, top
 
         if (imageRatio > containerRatio) {
-            // Image wider than container
             width = containerW
             height = containerW / imageRatio
             left = 0
             top = (containerH - height) / 2
         } else {
-            // Image taller than container
             height = containerH
             width = containerH * imageRatio
             top = 0
@@ -115,7 +108,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         const cursorX = e.clientX - rect.left
         const cursorY = e.clientY - rect.top
 
-        // 1. Get visual bounds
         const visual = getVisualRect(
             rect.width,
             rect.height,
@@ -123,7 +115,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
             naturalSize.h
         )
 
-        // 2. Check if cursor is strictly inside the visual image
         if (
             cursorX < visual.left ||
             cursorX > visual.left + visual.width ||
@@ -136,11 +127,9 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
 
         setShowMagnifier(true)
 
-        // 3. Lens Position (Centered on cursor)
         const lensLeft = cursorX - LENS_SIZE / 2
         const lensTop = cursorY - LENS_SIZE / 2
 
-        // 4. Background Position Logic
         const relX = cursorX - visual.left
         const relY = cursorY - visual.top
 
@@ -248,7 +237,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
 
                     {showMagnifier && !isFullscreen && (
                         <div
-                            // Added 'rounded-full' to make it circular
                             className="pointer-events-none absolute z-20 rounded-full border-2 border-white bg-white shadow-2xl"
                             style={{
                                 left: `${magnifierState.x}px`,
