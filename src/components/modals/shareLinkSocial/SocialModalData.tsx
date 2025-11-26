@@ -26,11 +26,11 @@ const SocialModalData: FC = () => {
             image: '/images/icons/whatsup.png',
             link: `https://api.whatsapp.com/send/?text=${currentURL}`,
         },
-        // {
-        //     name:"instagram",
-        //     image: '/images/icons/instagram.png',
-        //     link: `https://www.instagram.com/sharer/sharer.php?u=${currentURL}`,
-        // },
+        {
+            name: 'instagram',
+            image: '/images/icons/instagram.png',
+            link: 'https://www.instagram.com/',
+        },
         {
             name: 'telegram',
             image: '/images/icons/telegram.png',
