@@ -15,13 +15,12 @@ type SliderProductMobileProps = {
 export default function SliderProductMobile({
     productSSR,
 }: SliderProductMobileProps) {
-    const {product, suggestedInstance } = useProductData()
+    const { product, suggestedInstance } = useProductData()
     const galleries =
         suggestedInstance?.gallery ??
         suggestedInstance?.template?.gallery ??
-        product?.galleries??
+        product?.galleries ??
         productSSR?.product?.galleries
-        
 
     return (
         <div className="relative">

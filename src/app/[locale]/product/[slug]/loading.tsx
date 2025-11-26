@@ -1,4 +1,4 @@
-import ProductPageSkeleton from '@/components/product/pages/desktop/ProductPageSkeleton'
+import ProductPageSkeleton from '@/components/product/pages/productPage/ProductPageSkeleton'
 import React from 'react'
 
 export default function Loading() {

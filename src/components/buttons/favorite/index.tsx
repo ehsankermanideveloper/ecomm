@@ -14,6 +14,7 @@ import { Loader2 } from 'lucide-react'
 import { shallowEqual, useSelector } from 'react-redux'
 import FavoriteDelete from './FavoriteDelete'
 import { ButtonFavoriteProps } from './type'
+import { cn } from '@/lib/utils'
 
 export default function ButtonFavorite({
     place,
@@ -21,6 +22,7 @@ export default function ButtonFavorite({
     productInstanceSlug,
     productId,
     className,
+    iconClassName,
     style = 1,
     ...rest
 }: ButtonFavoriteProps) {
@@ -86,11 +88,13 @@ export default function ButtonFavorite({
         <>
             {style == 1 && (
                 <Button
-                    variant={'ghost'}
                     type="button"
                     aria-label="favorite"
                     title="Add this product to your wish list"
-                    className="p-2"
+                    className={cn(
+                        'h-9 w-9 rounded-full bg-base-white p-0 shadow-sm md:h-11 md:w-11',
+                        className
+                    )}
                     onClick={handleFavoriteClick}
                     {...rest}
                     disabled={addFav.isPending || deleteFav?.isPending}
@@ -99,9 +103,15 @@ export default function ButtonFavorite({
                         <Loader2 className="animate-spin text-primary-600" />
                     ) : (
                         <Heart
-                            color={status ? '#F02D3A' : '#292D32'}
                             variant={status ? 'Bold' : 'Outline'}
-                            className="aspect-square w-[1.5rem] lg:w-[1.5rem]"
+                            className={cn(
+                                'aspect-square w-[1.25rem] md:w-[1.5rem]',
+                                {
+                                    'text-[#F02D3A]': status,
+                                    'text-[#878FA4]': !status,
+                                },
+                                iconClassName
+                            )}
                         />
                     )}
                 </Button>
