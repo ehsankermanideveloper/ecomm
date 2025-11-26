@@ -91,7 +91,10 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         <span className="text-base font-semibold text-grayscale-950 lg:text-xl lg:font-bold">
                             {t('showing-reviews', {
                                 from: 1,
-                                to: openReviewsCount,
+                                to: Math.min(
+                                    openReviewsCount,
+                                    reviewsData?.pagination?.total || 0
+                                ),
                                 total: reviewsData?.pagination?.total || 0,
                             })}
                         </span>
