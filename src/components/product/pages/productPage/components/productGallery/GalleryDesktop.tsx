@@ -21,7 +21,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
 
-    // Track natural dimensions of loaded image
     const [naturalSize, setNaturalSize] = useState<{
         w: number
         h: number
@@ -37,6 +36,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         bgPosY: 0,
     })
 
+    const [isMagnifierImageLoaded, setIsMagnifierImageLoaded] = useState(false)
     const [isFullscreen, setIsFullscreen] = useState(false)
 
     const selectedGallery = galleries[selectedIndex]
@@ -50,7 +50,17 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
     useEffect(() => {
         setNaturalSize(null)
         setShowMagnifier(false)
-    }, [selectedIndex])
+        setIsMagnifierImageLoaded(false)
+
+        const imageSrc = galleries[selectedIndex]?.file.link
+        if (imageSrc) {
+            const img = new window.Image()
+            img.src = imageSrc
+            img.onload = () => {
+                setIsMagnifierImageLoaded(true)
+            }
+        }
+    }, [selectedIndex, galleries])
 
     useEffect(() => {
         const handleFullscreenChange = () => {
@@ -212,7 +222,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     ref={mainImageRef}
                     className={cn(
                         'relative h-full w-full overflow-hidden rounded-[20px]',
-                        !isFullscreen && showMagnifier
+                        !isFullscreen && showMagnifier && isMagnifierImageLoaded
                             ? 'cursor-none'
                             : 'cursor-crosshair'
                     )}
@@ -235,21 +245,23 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                         }}
                     />
 
-                    {showMagnifier && !isFullscreen && (
-                        <div
-                            className="pointer-events-none absolute z-20 rounded-full border-2 border-white bg-white shadow-2xl"
-                            style={{
-                                left: `${magnifierState.x}px`,
-                                top: `${magnifierState.y}px`,
-                                width: `${LENS_SIZE}px`,
-                                height: `${LENS_SIZE}px`,
-                                backgroundImage: `url(${selectedGallery.file.link})`,
-                                backgroundRepeat: 'no-repeat',
-                                backgroundSize: `${magnifierState.bgSizeX}px ${magnifierState.bgSizeY}px`,
-                                backgroundPosition: `${magnifierState.bgPosX}px ${magnifierState.bgPosY}px`,
-                            }}
-                        />
-                    )}
+                    {showMagnifier &&
+                        !isFullscreen &&
+                        isMagnifierImageLoaded && (
+                            <div
+                                className="pointer-events-none absolute z-20 rounded-full border-2 border-white bg-white shadow-2xl"
+                                style={{
+                                    left: `${magnifierState.x}px`,
+                                    top: `${magnifierState.y}px`,
+                                    width: `${LENS_SIZE}px`,
+                                    height: `${LENS_SIZE}px`,
+                                    backgroundImage: `url(${selectedGallery.file.link})`,
+                                    backgroundRepeat: 'no-repeat',
+                                    backgroundSize: `${magnifierState.bgSizeX}px ${magnifierState.bgSizeY}px`,
+                                    backgroundPosition: `${magnifierState.bgPosX}px ${magnifierState.bgPosY}px`,
+                                }}
+                            />
+                        )}
                 </div>
 
                 {galleries.length > 1 && (
