@@ -3,8 +3,12 @@ import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 import type { Locale } from './i18n/routing'
 import { defaultLocale, locales, protectedRoutes } from './config'
+import enMessages from '../messages/en.json'
+import faAFMessages from '../messages/fa-AF.json'
+import psMessages from '../messages/ps.json'
 
 const intlMiddleware = createMiddleware(routing)
+const apiBase = process.env.NEXT_PUBLIC_API_URL
 
 function stripLocalePrefix(pathname: string) {
     const parts = pathname.split('/').filter(Boolean)
@@ -18,7 +22,7 @@ function stripLocalePrefix(pathname: string) {
     return pathname
 }
 
-export default function middleware(req: NextRequest) {
+export default async function middleware(req: NextRequest) {
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
     const needsAuth = protectedRoutes.some(
         (r) => nakedPath === r || nakedPath.startsWith(r + '/')
@@ -30,6 +34,115 @@ export default function middleware(req: NextRequest) {
             defaultLocale) as Locale
         const dest = lang === defaultLocale ? '/' : `/${lang}/`
         return NextResponse.redirect(new URL(dest, req.url))
+    }
+
+    const lang = (req.cookies.get('NEXT_LOCALE')?.value ||
+        defaultLocale) as Locale
+    let messages
+    switch (lang) {
+        case 'en':
+            messages = enMessages
+            break
+        case 'fa-AF':
+            messages = faAFMessages
+            break
+        case 'ps':
+            messages = psMessages
+            break
+        default:
+            messages = enMessages // fallback
+    }
+    const isRTL = lang !== 'en'
+    const htmlLang = lang === 'en' ? 'en' : lang === 'ps' ? 'ps' : 'fa'
+    const dir = isRTL ? 'rtl' : 'ltr'
+    const homeHref = lang === defaultLocale ? '/' : `/${lang}/`
+
+    const productMatch = nakedPath.match(/^\/product\/([^/]+)$/)
+
+    if (productMatch) {
+        const slug = productMatch[1]
+
+        try {
+            const res = await fetch(
+                `${apiBase}/v1/market/product/by-slug/${slug}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'accept-language': 'fa-AF',
+                        'content-type': 'application/json',
+                    },
+                    cache: 'no-store',
+                }
+            )
+
+            if (res.status === 410) {
+                return new NextResponse(
+                    `<!DOCTYPE html>
+                    <html lang="${htmlLang}" dir="${dir}">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>${(messages as any)['product-deleted-title']}</title>
+                        <meta name="robots" content="noindex">
+                        <style>
+                            body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
+                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: #DF5D54; }
+                            h2 { font-size: 1.5rem; margin: 1rem 0; }
+                            p { color: #2F3237; margin-bottom: 2rem; }
+                            a { background: #3570DB; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
+                            a:hover { background: #2563eb; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>${(messages as any)['product-deleted-h1']}</h1>
+                        <h2>${(messages as any)['product-deleted-h2']}</h2>
+                        <p>${(messages as any)['product-deleted-p']}</p>
+                        <a href="${homeHref}">${(messages as any)['product-deleted-a']}</a>
+                    </body>
+                    </html>`,
+                    {
+                        status: 410,
+                        headers: {
+                            'Content-Type': 'text/html; charset=utf-8',
+                        },
+                    }
+                )
+            }
+
+            if (res.status === 404) {
+                return new NextResponse(
+                    `<!DOCTYPE html>
+                    <html lang="${htmlLang}" dir="${dir}">
+                    <head>
+                        <meta charset="UTF-8">
+                        <title>${(messages as any)['product-not-found-title']}</title>
+                        <meta name="robots" content="noindex">
+                        <style>
+                            body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
+                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: #3570DB; }
+                            h2 { font-size: 1.5rem; margin: 1rem 0; }
+                            p { color: #2F3237; margin-bottom: 2rem; }
+                            a { background: #3570DB; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
+                            a:hover { background: #2563eb; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>${(messages as any)['product-not-found-h1']}</h1>
+                        <h2>${(messages as any)['product-not-found-h2']}</h2>
+                        <p>${(messages as any)['product-not-found-p']}</p>
+                        <a href="${homeHref}">${(messages as any)['product-not-found-a']}</a>
+                    </body>
+                    </html>`,
+                    {
+                        status: 404,
+                        headers: {
+                            'Content-Type': 'text/html; charset=utf-8',
+                        },
+                    }
+                )
+            }
+        } catch (error) {
+            console.error('Middleware fetch error:', error)
+        }
     }
 
     return intlMiddleware(req)
