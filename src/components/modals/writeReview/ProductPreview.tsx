@@ -63,12 +63,20 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                                 {type === 'color' &&
                                     options?.map((item) => (
                                         <div
+                                            className="flex items-center gap-1"
                                             key={item?.name}
-                                            className="size-4 rounded-full"
-                                            style={{
-                                                backgroundColor: item?.value,
-                                            }}
-                                        />
+                                        >
+                                            <div
+                                                className="size-4 rounded-full"
+                                                style={{
+                                                    backgroundColor:
+                                                        item?.value,
+                                                }}
+                                            />
+                                            <span className="text-sm text-gray-950">
+                                                {item?.name}
+                                            </span>
+                                        </div>
                                     ))}
                             </li>
                         ))}

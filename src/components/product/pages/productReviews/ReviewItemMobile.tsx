@@ -3,9 +3,9 @@ import { useTranslations } from 'next-intl'
 import { User } from 'iconsax-react'
 
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
-import Star from '@/components/icons/star'
 import LikeDislike from './LikeDislike'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { Rating } from '@/components/ui/rating'
 
 interface IProps {
     review: TReviewsWithDetailResult
@@ -18,31 +18,11 @@ const ReviewItemMobile: FC<IProps> = ({ review }) => {
         <div className="flex flex-col gap-4 border-b border-grayscale-200 pb-5 md:hidden">
             <div className="flex w-full items-center justify-between">
                 <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, index) => {
-                        const rating = Number(review?.rating ?? 0)
-                        const fullStars = Math.floor(rating)
-                        const decimal = rating % 1
-
-                        let color = '#fff'
-                        let stroke = '#C9D0D8'
-
-                        if (index < fullStars) {
-                            color = '#FFC700'
-                            stroke = '#C69B08'
-                        } else if (index === fullStars && decimal > 0) {
-                            color = '#FFC700'
-                            stroke = '#C69B08'
-                        }
-                        return (
-                            <Star
-                                key={index}
-                                color={color}
-                                stroke={stroke}
-                                size="1rem"
-                                type="outline-2"
-                            />
-                        )
-                    })}
+                    <Rating
+                        value={Number(review?.rating ?? 0)}
+                        max={5}
+                        readOnly
+                    />
                     <span className="pt-0.5 text-sm text-grayscale-950">
                         {review?.rating}
                     </span>
