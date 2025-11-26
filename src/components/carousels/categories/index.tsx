@@ -1,12 +1,13 @@
 'use client'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import Title from '@/components/homePageWidgets/Title'
+import useIdGen from '@/hooks/useIdGen'
+import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
-import { cn } from '@/lib/utils'
-import Title from '@/components/homePageWidgets/Title'
 
 export default function CarouselCategories({
     data,
@@ -17,21 +18,22 @@ export default function CarouselCategories({
     className?: string
     title?: string
 }) {
+    const id = useIdGen()
+
     if (data?.data?.length === 0) return null
 
-    
     return (
         <ContainerPrimary className={cn('relative', className)}>
-            {title && <Title className='justify-center' title={title} />}
+            {title && <Title title={title} />}
             <Carousel
-                nextID="carousel-cats-nextID"
-                prevID="carousel-cats-prevID"
+                nextID={'next-' + id}
+                prevID={'prev-' + id}
                 responsive={{
                     320: {
                         slidesPerView: 3.5,
                         spaceBetween: 20,
                     },
-                     760: {
+                    760: {
                         slidesPerView: 5.5,
                         spaceBetween: 20,
                     },
@@ -52,8 +54,10 @@ export default function CarouselCategories({
                         <SwiperSlide key={slug}>
                             {slug && (
                                 <Link
-                                    //@ts-ignore
-                                    href={`/search/${slug}`}
+                                    href={{
+                                        pathname: `/search/[slug]`,
+                                        params: { slug },
+                                    }}
                                     className="flex flex-col items-center gap-4"
                                 >
                                     <Card {...{ image, title }} />

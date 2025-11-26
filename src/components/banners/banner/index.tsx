@@ -2,34 +2,28 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import Image from 'next/image'
 
-import { ReactNode } from 'react'
-
 type Props = {
     image: string
     query?: string
-    link?: string
-    'title-content': ReactNode
-    'btn-content'?: ReactNode
-    classTitle?: string
     className?: string
     classImage?: string
-    classBtn?: string
-    classContent?: string
 }
-export default function Banner(props: Props) {
+export default function Banner({ query, className, image, classImage }: Props) {
     return (
         <Link
-            //@ts-ignore
-            href={`/${props.query}`}
+            href={{
+                pathname: `/`,
+                query,
+            }}
             className={cn(
-                'relative block flex-grow overflow-hidden rounded-3xl',
-                props?.className
+                'relative block flex-grow overflow-hidden rounded-lg lg:rounded-3xl',
+                className
             )}
         >
             <Image
-                src={props?.image}
+                src={image}
                 alt=""
-                className={cn('h-full w-full', props?.classImage)}
+                className={cn('h-full w-full', classImage)}
                 width={1080}
                 height={358}
                 quality={100}

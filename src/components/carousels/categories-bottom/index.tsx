@@ -1,30 +1,69 @@
 'use client'
-import React from 'react'
-import { SwiperSlide } from 'swiper/react'
-import data from './data'
-import Card from './card'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
+import { WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { useId } from 'react'
+import { SwiperSlide } from 'swiper/react'
+import Card from './card'
 
-export default function CarouselCategoriesBottom() {
+type CategoryType = {
+    id?: string
+    name?: string
+    slug?: string
+    description: string
+    type?: 'GROUP' | 'PRODUCT'
+    image?: {
+        id: string
+        link: string
+        alt?: string
+    }
+    icon?: {
+        id: string
+        link: string
+    }
+    href?: string
+}
+
+export type CarouselCategoriesGroupTypeData = {
+    category: CategoryType
+    children?: CategoryType[]
+}
+
+type Props = WidgetsType<CarouselCategoriesGroupTypeData> & {
+    className?: string
+    subTitle?: string
+}
+
+export default function CarouselCategoriesGroup({
+    subTitle,
+    typeName,
+    viewAll,
+    description,
+    title,
+    data,
+}: Props) {
+    const id = useId()
     return (
-        <ContainerPrimary className="relative mt-10 opacity-30 lg:mt-20">
+        <ContainerPrimary className="relative">
             <Carousel
                 nextID="cats-bottom-nextID"
                 prevID="cats-bottom-prevID"
                 responsive={{
                     320: {
-                        slidesPerView: 1.8,
+                        slidesPerView: 1.3,
                         spaceBetween: 12,
                     },
-                    1000: {
-                        slidesPerView: 4.1,
-                        spaceBetween: 20,
+                    992: {
+                        slidesPerView: 4,
+                        spaceBetween: 24,
                     },
                 }}
+                title={title}
+                subTitle={description}
+                url={viewAll?.url}
             >
-                {data.map((item, index) => (
-                    <SwiperSlide key={`carousel-category-${index}`}>
+                {data?.map((item, index) => (
+                    <SwiperSlide key={id + index}>
                         <Card {...item} />
                     </SwiperSlide>
                 ))}
