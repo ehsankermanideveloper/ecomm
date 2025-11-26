@@ -7,7 +7,7 @@ export default function useFavorites() {
     const { user, status } = useUserData()
     return useQuery({
         refetchOnMount: false,
-        refetchOnWindowFocus:false,
+        refetchOnWindowFocus: false,
         queryKey: ['favorites'],
         queryFn: getFavorite,
         enabled: status === 'succeeded',

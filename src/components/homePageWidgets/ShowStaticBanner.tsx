@@ -10,9 +10,10 @@ import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 
 type ShowStaticBannerProps = {
     className?: string
-    img: string | StaticImport
-    imgMobile: string | StaticImport
+    img?: string | StaticImport
+    imgMobile?: string | StaticImport
     title?: string
+    alt?: string
     href?: string
 }
 export default function ShowStaticBanner({
@@ -21,23 +22,30 @@ export default function ShowStaticBanner({
     className,
     title,
     href,
+    alt,
 }: ShowStaticBannerProps) {
     const { isDesktop } = useResponsive()
 
-    const imgSrc = isDesktop ? img : imgMobile
+    const imgSrc = (isDesktop ? img : imgMobile ?? img) as string | StaticImport
     const width = isDesktop ? 1400 : 1200
     const height = isDesktop ? 230 : 900
 
     return (
-        <ContainerPrimary className={cn('', className)}>
-            <Link href={href as any}>
+        <ContainerPrimary className={cn(className)}>
+            <Link
+                href={href as any}
+                className="relative inline-block h-full w-full"
+            >
                 {title && <Title title={title} />}
                 <Image
-                    alt=""
+                    alt={`${alt ?? title}`}
                     src={imgSrc}
                     width={width}
                     height={height}
-                    className="h-auto w-full rounded-2xl"
+                    className="h-full w-full rounded-xl object-cover lg:rounded-2xl"
+                    unoptimized={
+                        typeof imgSrc === 'string' && imgSrc.includes('.svg')
+                    }
                 />
             </Link>
         </ContainerPrimary>

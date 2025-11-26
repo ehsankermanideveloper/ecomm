@@ -16,6 +16,7 @@ import {
     SelectTrigger,
 } from '../ui/select'
 import { useParams } from 'next/navigation'
+import useDir from '@/hooks/useDir'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
@@ -23,6 +24,7 @@ interface SelectLanguageProps {
 
 const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
     const { locales, locale } = useLocale()
+    const dir = useDir()
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
@@ -65,6 +67,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
             <Select
                 defaultValue={defaultLocale}
                 value={locale?.localeCode}
+                dir={dir}
                 onValueChange={handleChangeLocale}
             >
                 <SelectTrigger

@@ -65,10 +65,13 @@ export default function Cart() {
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
-    console.log('hello')
+    const prevStepRef = useRef<string | undefined>(undefined)
 
     useEffect(() => {
-        refetch()
+        if (prevStepRef.current !== (step as string | undefined)) {
+            prevStepRef.current = step as string | undefined
+            refetch()
+        }
     }, [step])
 
     useEffect(() => {

@@ -39,7 +39,7 @@ export type Galleries = {
     priority?: number
     file: {
         id?: string
-        mimeType: 'image/jpeg'
+        mimeType: 'image/jpeg' | 'image/png'
         link: string
         type: 'IMAGE' | 'VIDEO'
     }
@@ -120,14 +120,18 @@ export type SuggestedInstanceProps = {
         }[]
     }
     store: {
+        id: string
         name: string
         slug: string
         description: {
             html: string
         }
+        storeSalesCount: number
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
+    sku: string | null
+    productIdentifier: string | null
 }
 
 export type AttributesProps = {

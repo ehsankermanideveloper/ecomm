@@ -1,15 +1,32 @@
 'use client'
+import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductItem from '@/components/productList/products/ProductItem'
+import useIdGen from '@/hooks/useIdGen'
+
+import ProductDetailsItem from '@/components/productList/products/ProductDetailsItem'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
-import { WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
+import { SwiperOptions } from 'swiper/types'
+import CarouselLoading from './CarouselLoading'
+import DiscountCountdown from './DiscountCountdown'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
     subTitle?: string
+    discountTime?: string
+    responsive?: NonNullable<SwiperOptions['breakpoints']>
+    children?: ReactNode
+    icon?: ReactNode
+    banner?: BannerData
+    loading?: boolean
+    skeletonCount?: number
+    countdownProps?: Partial<
+        Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
+    >
 }
 
 export default function CarouselProducts({
@@ -18,57 +35,96 @@ export default function CarouselProducts({
     data,
     viewAll,
     className,
+    discountTime, // 2025-12-31T23:59:59Z
+    responsive,
+    children,
+    icon,
+    banner,
+    loading = false,
+    skeletonCount = 4,
+    countdownProps,
 }: Props) {
-    if (data?.length === 0) return null
+    const id = useIdGen()
 
-    const generateId = (base: string) =>
-        base.toLocaleLowerCase().split(' ').join('-')
+    const titleNode = useMemo(() => {
+        if (!discountTime) return title
+        const dcDefaults: Partial<
+            Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
+        > = {
+            showDays: false,
+            persianDigits: false,
+            classNameBadge: 'bg-warning-300',
+        }
+        const dc = { ...dcDefaults, ...(countdownProps || {}) }
+        return (
+            <div className="flex items-center gap-4">
+                <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
+                    {title}
+                </h2>
+                <DiscountCountdown endDate={discountTime} {...dc} />
+            </div>
+        )
+    }, [discountTime, title, countdownProps])
 
-    const name = generateId(title ?? 'carousel')
-    const nextID = `${name}-nextId`
-    const prevID = `${name}-prevId`
+    const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
+        ? {
+              320: {
+                  slidesPerView: 2.3,
+                  spaceBetween: 16,
+              },
+              992: {
+                  slidesPerView: 2,
+                  spaceBetween: 24,
+              },
+          }
+        : {
+              320: {
+                  slidesPerView: 2.3,
+                  spaceBetween: 8,
+              },
+              420: {
+                  slidesPerView: 2.5,
+                  spaceBetween: 8,
+              },
+              768: {
+                  slidesPerView: 2.8,
+                  spaceBetween: 12,
+              },
+              992: {
+                  slidesPerView: 3.5,
+                  spaceBetween: 16,
+              },
+              1024: {
+                  slidesPerView: 4,
+                  spaceBetween: 24,
+              },
+              1280: {
+                  slidesPerView: 4.5,
+                  spaceBetween: 30,
+              },
+          }
+
+    if (loading) <CarouselLoading skeletonCount={skeletonCount} />
 
     return (
-        <ContainerPrimary className={cn('mt-10 lg:mt-20', className)}>
+        <ContainerPrimary className={cn('', className)}>
             <Carousel
-                title={title}
+                title={titleNode}
+                icon={icon}
                 subTitle={subTitle}
-                nextID={nextID}
-                prevID={prevID}
-                responsive={{
-                    320: {
-                        slidesPerView: 2.3,
-                        spaceBetween: 8,
-                    },
-                    420: {
-                        slidesPerView: 2.5,
-                        spaceBetween: 8,
-                    },
-                    768: {
-                        slidesPerView: 2.8,
-                        spaceBetween: 12,
-                    },
-                    992: {
-                        slidesPerView: 3.5,
-                        spaceBetween: 16,
-                    },
-                    1024: {
-                        slidesPerView: 4,
-                        spaceBetween: 24,
-                    },
-                    1280: {
-                        slidesPerView: 4.5,
-                        spaceBetween: 30,
-                    },
-                }}
+                nextID={`nextId-${id}`}
+                prevID={`prevId-${id}`}
+                responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
+                className={cn('items-stretch')}
+                banner={banner}
             >
-                {data?.map((product) => (
-                    <SwiperSlide key={product?.productId}>
-                        <ProductItem product={product} className="h-full" />
-                        {/* <CardProduct {...product} /> */}
-                    </SwiperSlide>
-                ))}
+                {children ??
+                    data?.map((product) => (
+                        <SwiperSlide key={product?.productId}>
+                            <CardProduct {...product} version="v1.1" />
+                        </SwiperSlide>
+                    ))}
             </Carousel>
         </ContainerPrimary>
     )
