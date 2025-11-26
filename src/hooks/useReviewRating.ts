@@ -24,6 +24,7 @@ export default function useReviewRating(productInstanceSlug: string): Data {
     const { data } = useQuery({
         queryKey: ['get-reviews-rating', productInstanceSlug],
         queryFn: async () => await getRatingReviews(productInstanceSlug),
+        enabled: !!productInstanceSlug,
     })
 
     useEffect(() => {

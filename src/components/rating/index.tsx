@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { type Rating } from './type'
 import Star from '../icons/star'
+import { cn } from '@/lib/utils'
 
 export default function Rating({
     range = 5,
@@ -9,6 +10,7 @@ export default function Rating({
     count,
     setCount,
     error,
+    className,
     ...rest
 }: Rating) {
     // useEffect(() => {
@@ -17,7 +19,7 @@ export default function Rating({
 
     return (
         <div className="flex flex-col justify-end">
-            <div className="flex" {...rest}>
+            <div className={cn('flex', className)} {...rest}>
                 {Array.from({ length: range }).map((_, index) => (
                     <button
                         key={index}
@@ -28,15 +30,18 @@ export default function Rating({
                         }}
                     >
                         <Star
-                            type={count >= index + 1 ? 'solid' : 'outline'}
-                            color={count >= index + 1 ? '#FFC700' : '#B0B0B0'}
+                            type={count >= index + 1 ? 'solid2' : 'outline-2'}
+                            color={count >= index + 1 ? '#FFC700' : '#fff'}
+                            stroke={count >= index + 1 ? '#FFC700' : '#C9D0D8'}
                             size={size}
                         />
                     </button>
                 ))}
             </div>
             {error && (
-                <span className="w-full text-start text-red-500">{error}</span>
+                <span className="mt-2 w-full text-start text-sm text-red-500">
+                    {error}
+                </span>
             )}
         </div>
     )

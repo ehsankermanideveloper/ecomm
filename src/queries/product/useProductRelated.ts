@@ -11,7 +11,16 @@ export type RelatedProductProps = {
     locale?: string
 }
 
-export type RelatedProductResult = ProductPLP[]
+export type RelatedProductResult = {
+    data: ProductPLP[]
+    title: string
+    description: string
+    typeName: string
+    viewAll: {
+        exist: boolean
+        url: string
+    }
+}
 
 export const relatedProductApi = async ({
     categorySlug,
@@ -21,7 +30,7 @@ export const relatedProductApi = async ({
     return fetchWithAuthWithoutTranslate(
         `/v1/market/related-products/by-category/${categorySlug}?productId=${productId}`,
         {
-            // headers: locale ? { 'Accept-Language': locale } : {},
+            headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },
         }
     ).then((r) => r.json())

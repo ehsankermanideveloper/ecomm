@@ -3,7 +3,7 @@ import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import ProductPage from '@/components/product/pages/ProductPage'
+import ProductPage from '@/components/product/pages/productPage'
 import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
@@ -207,7 +207,8 @@ export default async function ProductPageComponent({
 
     return (
         <div className="">
-            <ProductPage product={res.result} />
+            <ProductPage productSSR={res.result} />
+
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

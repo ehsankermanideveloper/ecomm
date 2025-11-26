@@ -1,5 +1,6 @@
 'use client'
-import Star from '@/components/icons/star'
+
+import { Rating } from '@/components/ui/rating'
 import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -31,46 +32,24 @@ export default function ReviewCount({
     return (
         <div
             className={cn(
-                'flex items-center gap-1 text-xs font-medium',
+                'flex items-center gap-1 text-base font-normal',
                 className
             )}
         >
-            {[...Array(5)].map((_, index) => {
-                const rating = dataReview?.result?.avg ?? rate ?? 0
-                const fullStars = Math.floor(rating)
-                const decimal = rating % 1
-
-                let color = '#fff'
-                let stroke = '#C9D0D8'
-
-                if (index < fullStars) {
-                    color = '#FFC700'
-                    stroke = '#C69B08'
-                } else if (index === fullStars && decimal > 0) {
-                    // Handle partial stars
-                    color = '#FFC700'
-                    stroke = '#C69B08'
-                }
-
-                return (
-                    <Star
-                        key={index}
-                        color={color}
-                        stroke={stroke}
-                        size={sizeStar ?? '1rem'}
-                        type="outline-2"
-                    />
-                )
-            })}
-            <span className="pt-2">
+            <Rating
+                value={Number(dataReview?.result?.avg ?? rate ?? 0)}
+                max={5}
+                readOnly
+            />
+            <span className="mt-1 flex items-center gap-2">
                 {dataReview?.result?.avg ?? rate?.toFixed(1) ?? 0}
                 {number && (
-                    <span className="text-grayscale-950">
+                    <span className="whitespace-nowrap text-base text-grayscale-700">
                         ({number} {t('review')})
                     </span>
                 )}
                 {dataReview?.result?.total && title && (
-                    <span className="text-font-dark">
+                    <span className="text-base text-grayscale-700">
                         {title ?? dataReview?.result?.total}
                     </span>
                 )}
