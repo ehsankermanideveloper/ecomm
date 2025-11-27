@@ -237,7 +237,7 @@ const cartSlice = createSlice({
                     if (action?.payload?.result) {
                         state.isLoading = false
                         state.error = null
-                        state.cart = action.payload.result
+                        state.cart = action.payload?.result
                     }
                 }
             )
