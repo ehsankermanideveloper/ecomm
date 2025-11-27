@@ -51,8 +51,8 @@ const ProductData: FC<IProps> = ({
             <ReturnPolicy />
             <Separator />
 
-            <ProductFaq faqList={faqList} />
-            <Separator />
+            {/* <ProductFaq faqList={faqList} />
+            <Separator /> */}
         </section>
     )
 }

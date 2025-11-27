@@ -1,7 +1,6 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { useAppSelector } from '@/redux/store'
-import { selectCart } from '@/redux/cart/cartSlice'
 import { ShoppingCart } from 'iconsax-react'
 
 interface indexProps {
@@ -13,8 +12,9 @@ export default function CartIcon({
     className,
     variant = 'Outline',
 }: indexProps) {
-    const { cart } = useAppSelector(selectCart)
-    const count = cart?.cartItems?.length || 0
+    const cartData = useAppSelector((state) => state.cart)
+    const count = cartData?.cart?.cartItems?.length || 0
+
     return (
         <div className={cn('relative inline-block w-6', className)}>
             {count > 0 && (
