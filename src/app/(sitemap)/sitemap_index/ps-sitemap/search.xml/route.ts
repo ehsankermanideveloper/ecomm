@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server'
 import { routing } from '@/i18n/routing'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
-import { getWeeklyLastMod } from '@/app/(sitemap)/sitemap_index.xml/route'
 import { format } from 'date-fns-tz'
+import { getWeeklyLastMod } from '@/lib/sitemap-utils'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
 const { locales, defaultLocale } = routing

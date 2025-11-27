@@ -1,5 +1,5 @@
-import { getWeeklyLastMod } from '@/app/(sitemap)/sitemap_index.xml/route'
 import { getPathname, Pathnames, routing } from '@/i18n/routing'
+import { getWeeklyLastMod } from '@/lib/sitemap-utils'
 import { NextResponse } from 'next/server'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
