@@ -1,6 +1,6 @@
 import { getPathname, Pathnames, routing } from '@/i18n/routing'
+import { getWeeklyLastMod } from '@/lib/sitemap-utils'
 import { NextResponse } from 'next/server'
-import { getWeeklyLastMod } from '@/app/(sitemap)/sitemap_index.xml/route'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
 const { locales, defaultLocale } = routing

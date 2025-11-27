@@ -23,7 +23,6 @@ export const routing = defineRouting({
         '/reviews': '/reviews',
         '/faq/account-settings-verification':
             '/faq/account-settings-verification',
-
         '/checkout/address': '/checkout/address',
         '/dashboard/order/*/details/:orderCode':
             'dashboard/order/*/details/:orderCode',
@@ -39,7 +38,6 @@ export const routing = defineRouting({
         '/contact-us': '/contact-us',
         '/landing/seller': '/landing/seller',
         '/cart/address': '/cart/address',
-        '/policy': '/policy',
     },
 })
 
