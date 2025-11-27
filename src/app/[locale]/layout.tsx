@@ -1,8 +1,16 @@
 import { Children } from '@/_types'
 
-import CopyRight from '@/components/footer/copyRight'
-import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+const CopyRight = dynamic(() => import('@/components/footer/copyRight'), {
+    ssr: false,
+})
+const SpinnerMainPage = dynamic(
+    () => import('@/components/loading/SpinnerMainPage'),
+    { ssr: false }
+)
+const ShowModalWithRedux = dynamic(
+    () => import('@/components/ShowModalWithRedux/ShowModalWithRedux'),
+    { ssr: false }
+)
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -15,6 +23,8 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import Script from 'next/script'
+import ClientSideOnly from '@/components/ClientSideOnly'
+import NoScriptLayout from '@/components/NoScriptLayout'
 
 type Props = {
     params: { locale: Locale }
@@ -131,8 +141,10 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const AppProviders = dynamic(() => import('@/appProviders'))
-    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'))
+    const AppProviders = dynamic(() => import('@/appProviders'), { ssr: false })
+    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'), {
+        ssr: false,
+    })
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
@@ -165,16 +177,11 @@ export default async function LocaleLayout({
 
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
-                    <AppProviders>
-                        <MainLayout>
-                            <SpinnerMainPage />
-                            <ShowModalWithRedux />
-                            {children}
-                        </MainLayout>
-                        <div className="hidden lg:block">
-                            <CopyRight />
-                        </div>
-                    </AppProviders>
+                    <ClientSideOnly
+                        fallback={<NoScriptLayout>{children}</NoScriptLayout>}
+                    >
+                        {children}
+                    </ClientSideOnly>
                 </NextIntlClientProvider>
             </body>
         </html>
