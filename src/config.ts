@@ -5,7 +5,7 @@ export const defaultLocale = process.env.NEXT_PUBLIC_DEFAULT_LOCALE as
     | 'fa-AF'
     | 'ps'
 
-export const locales = ['en', 'fa-AF', 'ps'] as const
+export const locales = ['fa-AF', 'en', 'ps'] as const
 
 export const protectedRoutes = [
     '/profile',
