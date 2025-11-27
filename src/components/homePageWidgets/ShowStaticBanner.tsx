@@ -33,7 +33,7 @@ export default function ShowStaticBanner({
     return (
         <ContainerPrimary className={cn(className)}>
             <Link
-                href={href as any}
+                href={(href ?? '') as any}
                 className="relative inline-block h-full w-full"
             >
                 {title && <Title title={title} />}
