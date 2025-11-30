@@ -8,6 +8,7 @@ import { RateReview } from './RateReview'
 import { Price } from './Price'
 import { VariantColor } from './VariantColor'
 import ButtonFavorite from '@/components/buttons/favorite'
+import { Link } from '@/navigation'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -24,7 +25,13 @@ export default function CardProduct({
 }: Props) {
     if (version === 'v1.1') {
         return (
-            <div className="flex flex-col gap-4">
+            <Link
+                href={{
+                    pathname: '/product/[slug]',
+                    params: { slug },
+                }}
+                className="flex h-full flex-col gap-4"
+            >
                 <Picture
                     src={gallery?.[0]?.url || ''}
                     alt=""
@@ -41,7 +48,7 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={title} className="mb-auto" />
+                    <Title title={title} className="mb-auto h-12" />
                     <RateReview
                         className="max-md:hidden"
                         rate={review?.avg}
@@ -52,11 +59,17 @@ export default function CardProduct({
                         price={formattedPrice?.fixed?.value as number}
                     />
                 </div>
-            </div>
+            </Link>
         )
     }
     return (
-        <div className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl">
+        <Link
+            href={{
+                pathname: '/product/[slug]',
+                params: { slug },
+            }}
+            className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
+        >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
                     src={gallery?.[0]?.url || ''}
@@ -75,6 +88,6 @@ export default function CardProduct({
                 review={review}
                 title={title}
             />
-        </div>
+        </Link>
     )
 }
