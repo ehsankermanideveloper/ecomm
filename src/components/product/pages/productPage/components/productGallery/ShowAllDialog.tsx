@@ -59,7 +59,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent
-                className="h-screen w-screen max-w-none overflow-y-auto px-16 py-8"
+                className="h-screen w-screen max-w-none overflow-y-auto px-16 py-4"
                 showCloseButton={false}
             >
                 <Tabs defaultValue="gallery" className="h-full">
@@ -81,7 +81,10 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                         </TabsList>
                     </div>
 
-                    <TabsContent value="gallery" className="h-full pt-5">
+                    <TabsContent
+                        value="gallery"
+                        className="h-full overflow-y-auto pt-5"
+                    >
                         <div className="flex flex-col items-center gap-6">
                             <div className="relative aspect-square w-full max-w-[600px] rounded-[20px] bg-[#F2F2F2]">
                                 <Image
