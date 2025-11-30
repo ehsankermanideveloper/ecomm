@@ -89,38 +89,25 @@ export async function generateMetadata({
     const productRes = await getProductData({ slug, locale })
     const p = productRes?.result?.product
 
-    if (!p) {
-        return {
-            title: t('not-found-page-title'),
-            description: stripHtml(t('not-found-page-content')),
-            alternates: {
-                canonical: isDefaultLocale
-                    ? `/product/${slug}`
-                    : `/${locale}/product/${slug}`,
-            },
-            robots: { index: false, follow: false },
-        }
-    }
-
-    const title = p.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
     const description =
-        p.metaDescription ||
+        p?.metaDescription ||
         `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${p?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
     const canonical =
-        p.seoCanonicalTag || isDefaultLocale
+        p?.seoCanonicalTag || isDefaultLocale
             ? `/product/${slug}`
             : `/${locale}/product/${slug}`
-    const follow = p.seoFollow ?? true
-    const index = p.seoIndex ?? true
-    const images = p.galleries?.length
+    const follow = p?.seoFollow ?? true
+    const index = p?.seoIndex ?? true
+    const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
               url: g.file?.link,
               alt: g?.file?.altText || p.name,
           }))
         : []
-    const keywords = p.seoKeywords
+    const keywords = p?.seoKeywords
         ? p.seoKeywords.split(',').map((k) => k.trim())
-        : [p.name, 'چهارسوق']
+        : ['چهارسوق']
 
     return {
         metadataBase: new URL(SITE_ORIGIN),
@@ -155,11 +142,6 @@ export async function generateMetadata({
             images: images?.[0]?.url ? [images[0].url] : [],
         },
         keywords,
-        other: {
-            'product:highlights': Array.isArray(p.highlights)
-                ? p.highlights.join(' • ')
-                : '',
-        },
     }
 }
 
