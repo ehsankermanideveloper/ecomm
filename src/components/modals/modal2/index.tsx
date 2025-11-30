@@ -50,6 +50,7 @@ export default function Modal2({
     isDialog,
     direction,
 }: Props) {
+    const { isDesktop } = useResponsive()
     const dir = useDir()
     const [open, setOpen] = React.useState<boolean>(false)
 
@@ -89,7 +90,7 @@ export default function Modal2({
     const isLeft = direction === 'left'
     const isBottom = direction === 'bottom'
 
-    return (
+    return isDesktop || isDialog || !!direction ? (
         <Dialog open={open} onOpenChange={handleDialog}>
             <DialogTrigger asChild dir={dir}>
                 {trigger}
@@ -129,5 +130,45 @@ export default function Modal2({
                 />
             </DialogContent>
         </Dialog>
+    ) : (
+        <Drawer open={open} onOpenChange={handleDialog} modal={false}>
+            <DrawerTrigger asChild dir={dir}>
+                {trigger}
+            </DrawerTrigger>
+            <DrawerContent
+                className={cn(
+                    'max-w-screen start-0 flex max-h-screen w-full justify-start rounded-t-3xl bg-white p-4',
+                    className
+                )}
+                dir={dir}
+            >
+                {modalName && (
+                    <DrawerHeader
+                        className="flex flex-row justify-between text-start"
+                        dir={dir}
+                    >
+                        <Button
+                            variant="ghost"
+                            onClick={handleClose}
+                            className="hidden rtl:rotate-180"
+                        >
+                            <ArrowLeft />
+                        </Button>
+                        <DrawerTitle
+                            className="text-2xl font-bold text-black"
+                            dir={dir}
+                        >
+                            {modalName}
+                        </DrawerTitle>
+                        <div />
+                    </DrawerHeader>
+                )}
+
+                <ComponentWithClose
+                    handleClose={handleClose}
+                    {...componentProps}
+                />
+            </DrawerContent>
+        </Drawer>
     )
 }
