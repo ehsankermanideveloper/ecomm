@@ -16,10 +16,8 @@ import { Button } from '@/components/ui/button'
 import { useMediaQuery } from 'usehooks-ts'
 
 export default function CustomerRatings({
-    productInstanceId,
     total,
 }: {
-    productInstanceId: string
     total: number
 }) {
     const t = useTranslations()
@@ -71,7 +69,7 @@ export default function CustomerRatings({
                     ) : (
                         <>
                             <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
-                                {data?.result?.avg?.toFixed(1)} {t('outOf')} 5
+                                {data?.result?.avg} {t('outOf')} 5
                             </p>
 
                             <ReviewCount
