@@ -42,6 +42,7 @@ export type Galleries = {
         mimeType: 'image/jpeg' | 'image/png'
         link: string
         type: 'IMAGE' | 'VIDEO'
+        altText: null | string
     }
 }
 
