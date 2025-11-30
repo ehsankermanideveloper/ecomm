@@ -5,6 +5,7 @@ import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Galleries } from '@/components/product/type'
 import { cn } from '@/lib/utils'
+import useProductData from '@/queries/product/useProductData'
 
 interface IProps {
     open: boolean
@@ -13,6 +14,8 @@ interface IProps {
 }
 
 const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
+    const { product } = useProductData()
+
     const scrollRef = useRef<HTMLDivElement | null>(null)
 
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
@@ -60,7 +63,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                         <Image
                             key={selectedGallery.id}
                             src={selectedGallery.link}
-                            alt="Product main"
+                            alt={selectedGallery.altText || product?.name || ''}
                             fill
                             className="object-contain transition-all duration-300"
                         />
@@ -122,7 +125,11 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                                 >
                                     <Image
                                         src={gallery.link}
-                                        alt={`Thumbnail ${idx}`}
+                                        alt={
+                                            gallery.altText ||
+                                            product?.name ||
+                                            ''
+                                        }
                                         fill
                                         className="object-cover"
                                     />
