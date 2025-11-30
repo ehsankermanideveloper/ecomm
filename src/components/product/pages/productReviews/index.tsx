@@ -114,7 +114,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </Select>
                     </div>
 
-                    <ShowReviews reviews={reviewsData?.result} />
+                    <ShowReviews key={sortValue} reviews={reviewsData?.result} />
                 </ContainerProduct>
             </ContainerPrimary>
         )

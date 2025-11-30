@@ -66,7 +66,7 @@ export const getReviewsWithDetailApi = async ({
 export default function useReviewsWithDetails(data: TReviewsWithDetail) {
     return useQuery({
         enabled: !!data.slug,
-        queryKey: ['reviews-with-detail', data],
+        queryKey: ['reviews-with-detail', data.slug, data.sort, data.size],
         queryFn: async (): Promise<Response<TReviewsWithDetailResult[]>> =>
             await getReviewsWithDetailApi(data),
     })
