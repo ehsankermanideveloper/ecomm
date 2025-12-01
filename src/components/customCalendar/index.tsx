@@ -10,15 +10,15 @@ import { Dispatch, SetStateAction, useCallback, useEffect } from 'react'
 import { calendarDari, calendarEN, calendarPS } from './calendarLocal'
 
 interface CalendarLocale {
-    'fa-AF': Locale
-    ps: Locale
-    en: Locale
+    'fa-AF': 'fa' | 'en'
+    ps: 'fa' | 'en'
+    en: 'fa' | 'en'
 }
 
 const calendarLocale: CalendarLocale = {
-    'fa-AF': calendarDari,
-    ps: calendarPS,
-    en: calendarEN,
+    'fa-AF': 'fa',
+    ps: 'fa',
+    en: 'en',
 }
 
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>

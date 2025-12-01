@@ -17,9 +17,9 @@ import {
 import { useParams } from 'next/navigation'
 
 interface CalendarLocale {
-    'fa-AF': Locale
-    ps: Locale
-    en: Locale
+    'fa-AF': 'fa' | 'en'
+    ps: 'fa' | 'en'
+    en: 'fa' | 'en'
 }
 
 export type DatePickerProps = {
@@ -63,10 +63,12 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
         const { locale } = useParams()
 
         const calendarLocale: CalendarLocale = {
-            'fa-AF': calendarDari,
-            ps: calendarPS,
-            en: calendarEN,
+            'fa-AF': 'fa',
+            ps: 'fa',
+            en: 'en',
         }
+        const localeCalendar =
+            calendarLocale[locale as keyof CalendarLocale] || calendarEN
 
         useEffect(() => {
             if (date && onSelectDate) onSelectDate(date)
@@ -101,10 +103,7 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
                             if (e) setDate(e)
                         }}
                         maximumDate={maximumDate}
-                        locale={
-                            calendarLocale[locale as keyof CalendarLocale] ||
-                            calendarEN
-                        }
+                        locale={localeCalendar}
                     />
                     <Calendar size={'1rem'} />
                 </div>
