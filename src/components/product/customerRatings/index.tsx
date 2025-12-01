@@ -15,11 +15,7 @@ import ReviewCount from '../reviewCount'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from 'usehooks-ts'
 
-export default function CustomerRatings({
-    total,
-}: {
-    total: number
-}) {
+export default function CustomerRatings({ total }: { total: number }) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const router = useRouter()
@@ -75,7 +71,7 @@ export default function CustomerRatings({
                             <ReviewCount
                                 rate={Number(data?.result?.avg)}
                                 number={data?.result?.total ?? 0}
-                                sizeStar="20"
+                                sizeStar={20}
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
 

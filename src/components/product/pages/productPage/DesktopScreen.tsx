@@ -16,6 +16,7 @@ import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
 import ContainerPrimary from '@/components/containers/primary'
+import ProductStickyHeader from './components/ProductStickyHeader'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -39,7 +40,9 @@ export default function DesktopScreen({
     faqList,
 }: IProps) {
     return (
-        <section className="hidden flex-col gap-16 pb-16 lg:flex">
+        <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
+            <ProductStickyHeader />
+
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
