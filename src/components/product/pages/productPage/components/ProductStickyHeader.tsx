@@ -7,13 +7,19 @@ import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
 import useProductData from '@/queries/product/useProductData'
 
-const ProductStickyHeader: FC = () => {
+interface IProps {
+    isVisible: boolean
+}
+
+const ProductStickyHeader: FC<IProps> = ({ isVisible }) => {
     const { product, selectedInstance } = useProductData()
 
     const data = useReviewRating(selectedInstance?.slug || '')
 
     return (
-        <section className="absolute left-0 right-0 top-0 z-50 flex items-center justify-center bg-primary-100 px-16 py-3">
+        <section
+            className={`${isVisible ? 'sticky top-20 opacity-100' : 'hidden opacity-0'} left-0 right-0 top-0 z-50 flex items-center justify-center bg-primary-100 px-16 py-3 transition-opacity duration-300`}
+        >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
                 <div className="flex items-center gap-4">
                     <Image

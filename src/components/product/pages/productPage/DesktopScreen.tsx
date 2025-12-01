@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -39,9 +40,19 @@ export default function DesktopScreen({
     fieldsValue,
     faqList,
 }: IProps) {
+    const [isStickyVisible, setIsStickyVisible] = useState(false)
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsStickyVisible(window.scrollY > 120)
+        }
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
+
     return (
         <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
-            <ProductStickyHeader />
+            <ProductStickyHeader isVisible={isStickyVisible} />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
