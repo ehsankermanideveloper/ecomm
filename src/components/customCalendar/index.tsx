@@ -48,7 +48,7 @@ const CustomCalendar = ({
     const isJalaali = locale === 'fa-AF' || locale === 'ps'
 
     const localeCalendar =
-        calendarLocale[locale as keyof CalendarLocale] || calendarEN
+        calendarLocale[locale as keyof CalendarLocale] || 'fa'
 
     const minimumDate = minAge
         ? {
@@ -131,7 +131,7 @@ const CustomCalendar = ({
 
     return (
         <Calendar
-            locale={localeCalendar}
+            locale={'en'}
             value={getDateObject(date)}
             onChange={handleDateChange}
             minimumDate={minimumDate}
