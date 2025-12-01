@@ -25,41 +25,43 @@ export default function CardProduct({
 }: Props) {
     if (version === 'v1.1') {
         return (
-            <Link
-                href={{
-                    pathname: '/product/[slug]',
-                    params: { slug },
-                }}
-                className="flex h-full flex-col gap-4"
-            >
-                <Picture
-                    src={gallery?.[0]?.url || ''}
-                    alt=""
-                    className="max-w-80 bg-[#F2F2F2]"
+            <div className="relative">
+                <ButtonFavorite
+                    productInstanceSlug={slug || ''}
+                    productId={productId || ''}
+                    productInstanceId={productInstanceIds?.[0] || ''}
+                    place="card"
+                    style={1}
+                    className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
+                />
+                <Link
+                    href={{
+                        pathname: '/product/[slug]',
+                        params: { slug },
+                    }}
+                    className="flex h-full flex-col gap-4"
                 >
-                    <VariantColor colors={colorOptions || []} />
-                    <ButtonFavorite
-                        productInstanceSlug={slug || ''}
-                        productId={productId || ''}
-                        productInstanceId={productInstanceIds?.[0] || ''}
-                        place="card"
-                        style={1}
-                        className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
-                    />
-                </Picture>
-                <div className="flex flex-1 flex-col gap-2">
-                    <Title title={title} className="mb-auto h-12" />
-                    <RateReview
-                        className="max-md:hidden"
-                        rate={review?.avg}
-                        reviewCount={review?.count}
-                    />
-                    <Price
-                        symble={formattedPrice?.fixed?.currency?.symbol}
-                        price={formattedPrice?.fixed?.value as number}
-                    />
-                </div>
-            </Link>
+                    <Picture
+                        src={gallery?.[0]?.url || ''}
+                        alt=""
+                        className="max-w-80 bg-[#F2F2F2]"
+                    >
+                        <VariantColor colors={colorOptions || []} />
+                    </Picture>
+                    <div className="flex flex-1 flex-col gap-2">
+                        <Title title={title} className="mb-auto h-12" />
+                        <RateReview
+                            className="max-md:hidden"
+                            rate={review?.avg}
+                            reviewCount={review?.count}
+                        />
+                        <Price
+                            symble={formattedPrice?.fixed?.currency?.symbol}
+                            price={formattedPrice?.fixed?.value as number}
+                        />
+                    </div>
+                </Link>
+            </div>
         )
     }
     return (

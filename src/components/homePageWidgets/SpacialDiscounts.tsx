@@ -4,7 +4,7 @@ import ContainerPrimary from '../containers/primary'
 
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
-import DiscountCountdown from '../carousels/products/DiscountCountdown'
+import { Link } from '@/navigation'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -23,23 +23,25 @@ export default function SpacialDiscounts({
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
                 <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
-                    <Image
-                        alt="Spacial Discounts"
-                        className="w-full"
-                        width={300}
-                        height={300}
-                        src={'/widgets-SpacialDiscounts/1.png'}
-                    />
+                    <Link href={href as any}>
+                        <Image
+                            alt="Spacial Discounts"
+                            className="w-full"
+                            width={300}
+                            height={300}
+                            src={'/widgets-SpacialDiscounts/1.png'}
+                        />
+                    </Link>
 
                     <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-3xl">
                         {title}
                     </p>
-                    <DiscountCountdown
+                    {/* <DiscountCountdown
                         endDate="2025-12-31T23:59:59Z"
                         onExpire={() => console.log('expired')}
                         showDays={true}
                         persianDigits={true}
-                    />
+                    /> */}
                 </div>
                 <CarouselProducts
                     data={data}
