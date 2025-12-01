@@ -4,7 +4,7 @@ import addFile from '@/queries/uploadFile/addFile'
 import deleteFile from '@/queries/uploadFile/deleteFile'
 import { useMutation } from '@tanstack/react-query'
 import { DocumentUpload } from 'iconsax-react'
-import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -83,6 +83,27 @@ export function UploadImage({
         }
     }
 
+    const handleDrop = (e: DragEvent<HTMLButtonElement>) => {
+        e.preventDefault()
+        const files = e.dataTransfer.files
+
+        if (files && files.length > 0) {
+            if (images.length >= maxImages) {
+                alert(`Maximum ${maxImages} images allowed`)
+                return
+            }
+
+            const formData = new FormData()
+
+            formData.append('file', files[0])
+            formData.append('description', files[0].name)
+            formData.append('isPublic', 'true')
+            formData.append('storagePath', 'markets')
+
+            addFileMutation.mutateAsync(formData)
+        }
+    }
+
     useEffect(() => {
         if (filesID) filesID(images)
     }, [images])
@@ -103,6 +124,8 @@ export function UploadImage({
                 }
                 className="flex h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border border-grayscale-200 px-6 py-4 font-normal text-grayscale-950 disabled:opacity-50"
                 onClick={uploadHandle}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={handleDrop}
             >
                 {addFileMutation.isPending ? (
                     <Loader2 className="h-8 w-8 animate-spin" />

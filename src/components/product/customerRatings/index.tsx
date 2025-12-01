@@ -136,6 +136,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                     <Modal2
                         trigger={''}
                         direction={isLowerMd ? 'bottom' : ''}
+                        isDialog
                         open={open}
                         onClose={() => {
                             setOpen(false)
@@ -146,7 +147,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                                 onClose={props.handleClose}
                             />
                         )}
-                        className="max-w-[640px] p-0"
+                        className="w-full p-0 md:max-w-[640px]"
                     />
                 )}
 
