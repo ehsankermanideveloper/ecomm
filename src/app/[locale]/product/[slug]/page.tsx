@@ -4,7 +4,11 @@ import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import NotFoundPage from '../../not-found'
 import ProductPage from '@/components/product/pages/productPage'
+import ServerProductPage from '@/components/product/pages/productPage/ServerProductPage'
+import ProductPageSkeleton from '@/components/product/pages/productPage/ProductPageSkeleton'
+import ClientSideOnly from '@/components/ClientSideOnly'
 import { Metadata } from 'next'
+import { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
@@ -149,14 +153,6 @@ export async function generateMetadata({
           }))
         : []
 
-    // Hreflang for all known locales
-    // const languages = Object.fromEntries(
-    //     (routing.locales || []).map((loc) => [
-    //         loc,
-    //         `${SITE_ORIGIN}/${loc}/product/${slug}`,
-    //     ])
-    // )
-
     // Keywords (optional; harmless but low impact)
     const keywords = [
         p.name,
@@ -201,7 +197,6 @@ export async function generateMetadata({
             description,
             images: images?.[0]?.url ? [images[0].url] : [],
         },
-        // keep, but ensure it's a string array
         keywords,
         other: {
             'product:highlights': Array.isArray(p.highlights)
@@ -256,7 +251,14 @@ export default async function ProductPageComponent({
 
     return (
         <div className="">
-            <ProductPage productSSR={res.result} />
+            {/* For non-JS browsers, show static UI */}
+            <noscript>
+                <ServerProductPage productSSR={res.result} />
+            </noscript>
+
+            <Suspense fallback={<ProductPageSkeleton />}>
+                <ProductPage productSSR={res.result} />
+            </Suspense>
 
             <script
                 type="application/ld+json"
