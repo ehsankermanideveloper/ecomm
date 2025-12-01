@@ -53,7 +53,7 @@ const CustomCalendar = ({
     const minimumDate = minAge
         ? {
               year: isJalaali
-                  ? moment(`${minAge}-01-01`, 'YYYY-MM-DD').jYear()
+                  ? moment(`${minAge}-01-01`, 'jYYYY-jMM-jDD').jYear()
                   : minAge,
               month: 1,
               day: 1,
@@ -63,7 +63,7 @@ const CustomCalendar = ({
     const maximumDate = maxAge
         ? {
               year: isJalaali
-                  ? moment(`${maxAge}-12-31`, 'YYYY-MM-DD').jYear()
+                  ? moment(`${maxAge}-12-31`, 'jYYYY-jMM-jDD').jYear()
                   : maxAge,
               month: 12,
               day: 31,
@@ -88,14 +88,12 @@ const CustomCalendar = ({
                 )
                 return {
                     year: isJalaali
-                        ? Number(moment().format('jYYYY'))
+                        ? Number(moment().jYear())
                         : moment().year(),
                     month: isJalaali
-                        ? Number(moment().format('jMM'))
+                        ? Number(moment().jMonth())
                         : moment().month() + 1,
-                    day: isJalaali
-                        ? Number(moment().format('jDD'))
-                        : moment().date(),
+                    day: isJalaali ? Number(moment().jDate()) : moment().date(),
                 }
             }
         },

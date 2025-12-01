@@ -9,6 +9,7 @@ import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
+import { format } from 'date-fns'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -34,7 +35,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     })
 
     useEffect(() => {
-        if (userData?.birthDate) setDate(userData.birthDate)
+        if (userData?.birthDate) setDate(userData?.birthDate)
     }, [userData?.birthDate])
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
