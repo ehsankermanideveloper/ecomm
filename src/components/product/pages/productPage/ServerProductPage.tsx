@@ -5,7 +5,11 @@ import {
     Profile2User,
     ShieldTick,
     NoteRemove,
+    Box,
+    Clock,
+    Moneys,
 } from 'iconsax-react'
+import { PiHourglassSimpleHighDuotone } from 'react-icons/pi'
 
 interface IProps {
     productSSR: GetProductBySlugResult
@@ -26,6 +30,24 @@ export default function ServerProductPage({ productSSR }: IProps) {
         suggestedInstances?.[0]?.formattedPrice?.fixed?.currency?.symbol ||
         'AFN'
     const imageUrl = p.galleries?.[0]?.file?.link
+
+    // Sample FAQ list for demo
+    const faqList = [
+        {
+            id: 0,
+            question: 'آیا روی خود ماژیک نوشته شده که قابل شستشو است؟',
+            answer: 'سلام – سؤال بسیار خوبی است. این محصول از پوست، اکثر لباس‌های قابل شستشو و بیشتر دیوارهای رنگ‌شده پاک می‌شود.',
+            questionDate: '18 دی 1402',
+            answerDate: '20 دی 1402',
+        },
+        {
+            id: 1,
+            question: 'آیا این محصول گارانتی دارد؟',
+            answer: 'بله، این محصول دارای گارانتی اصل بودن کالا است.',
+            questionDate: '15 دی 1402',
+            answerDate: '17 دی 1402',
+        },
+    ]
 
     return (
         <ContainerPrimary>
@@ -90,39 +112,357 @@ export default function ServerProductPage({ productSSR }: IProps) {
                         </div>
                     </div>
 
-                    <div className="col-span-7 flex gap-5">
-                        {/* Thumbnails */}
-                        <div className="flex flex-col gap-3">
-                            {p.galleries?.slice(0, 3).map((gallery, idx) => (
-                                <div
-                                    key={idx}
-                                    className={`h-[138px] w-[138px] overflow-hidden rounded-2xl bg-gray-100 ${
-                                        idx === 0
-                                            ? 'border-2 border-blue-500'
-                                            : 'border-2 border-transparent'
-                                    }`}
-                                >
+                    {/* سمت چپ - Product Gallery + ProductData + Sellers */}
+                    <div className="col-span-7">
+                        {/* Product Gallery */}
+                        <div className="flex gap-5">
+                            {/* Thumbnails */}
+                            <div className="flex flex-col gap-3">
+                                {p.galleries
+                                    ?.slice(0, 3)
+                                    .map((gallery, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={`h-[138px] w-[138px] overflow-hidden rounded-2xl bg-gray-100 ${
+                                                idx === 0
+                                                    ? 'border-2 border-blue-500'
+                                                    : 'border-2 border-transparent'
+                                            }`}
+                                        >
+                                            <img
+                                                src={gallery.file?.link}
+                                                alt={`Thumbnail ${idx}`}
+                                                className="h-full w-full object-cover"
+                                            />
+                                        </div>
+                                    ))}
+                            </div>
+
+                            {/* Main Image */}
+                            {imageUrl ? (
+                                <div className="relative box-border h-[550px] flex-1 rounded-[20px] bg-gray-100 p-5">
                                     <img
-                                        src={gallery.file?.link}
-                                        alt={`Thumbnail ${idx}`}
-                                        className="h-full w-full object-cover"
+                                        src={imageUrl}
+                                        alt={p.name}
+                                        className="h-full w-full rounded-lg object-contain"
                                     />
                                 </div>
-                            ))}
+                            ) : null}
                         </div>
 
-                        {/* Main Image */}
-                        {imageUrl ? (
-                            <div className="relative box-border h-[550px] flex-1 rounded-[20px] bg-gray-100 p-5">
-                                <img
-                                    src={imageUrl}
-                                    alt={p.name}
-                                    className="h-full w-full rounded-lg object-contain"
-                                />
+                        {/* ProductData Section - زیر عکس */}
+                        <div className="mt-8 flex flex-col gap-5">
+                            {/* Services */}
+                            <ul className="grid grid-cols-4 items-center justify-between gap-6">
+                                <li className="col-span-2 flex flex-col items-center gap-3 px-4 md:col-span-1">
+                                    <div className="flex items-center justify-center rounded-full border-[3px] border-primary-50 bg-primary-100 p-2 text-primary-600">
+                                        <Box size={32} />
+                                    </div>
+                                    <span className="text-sm text-grayscale-800">
+                                        ارسال رایگان
+                                    </span>
+                                </li>
+                                <li className="col-span-2 flex flex-col items-center gap-3 px-4 md:col-span-1">
+                                    <div className="flex items-center justify-center rounded-full border-[3px] border-primary-50 bg-primary-100 p-2 text-primary-600">
+                                        <Clock size={32} />
+                                    </div>
+                                    <span className="text-sm text-grayscale-800">
+                                        تحویل فوری در هرات
+                                    </span>
+                                </li>
+                                <li className="col-span-2 flex flex-col items-center gap-3 px-4 md:col-span-1">
+                                    <div className="flex items-center justify-center rounded-full border-[3px] border-primary-50 bg-primary-100 p-2 text-primary-600">
+                                        <Moneys size={32} />
+                                    </div>
+                                    <span className="text-sm text-grayscale-800">
+                                        پرداخت در محل
+                                    </span>
+                                </li>
+                                <li className="col-span-2 flex flex-col items-center gap-3 px-4 md:col-span-1">
+                                    <div className="flex items-center justify-center rounded-full border-[3px] border-primary-50 bg-primary-100 p-2 text-primary-600">
+                                        <PiHourglassSimpleHighDuotone
+                                            size={32}
+                                        />
+                                    </div>
+                                    <span className="text-sm text-grayscale-800">
+                                        فروش ۲۴ ساعته
+                                    </span>
+                                </li>
+                            </ul>
+
+                            <hr className="border-gray-200" />
+
+                            {/* About Item Title */}
+                            <span className="text-xl font-bold text-grayscale-950">
+                                درباره این محصول
+                            </span>
+
+                            {/* Highlights */}
+                            {p.highlights && p.highlights.length > 0 && (
+                                <>
+                                    <div className="flex flex-col gap-3">
+                                        <span className="text-base font-bold text-grayscale-950 md:text-lg">
+                                            نکات برجسته
+                                        </span>
+                                        <ul className="list-disc space-y-3 ps-5">
+                                            {p.highlights
+                                                .slice(0, 5)
+                                                .map((item, index) => (
+                                                    <li
+                                                        key={index}
+                                                        className="text-sm text-grayscale-800 md:text-base"
+                                                    >
+                                                        {item}
+                                                    </li>
+                                                ))}
+                                        </ul>
+                                        {p.highlights.length > 5 && (
+                                            <span className="text-sm text-grayscale-600">
+                                                و {p.highlights.length - 5} نکته
+                                                دیگر...
+                                            </span>
+                                        )}
+                                    </div>
+                                    <hr className="border-gray-200" />
+                                </>
+                            )}
+
+                            {/* Product Description */}
+                            <div className="flex flex-col gap-3">
+                                <span className="text-base font-bold text-grayscale-950 md:text-lg">
+                                    توضیحات
+                                </span>
+                                {p.description?.html ? (
+                                    <div
+                                        className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
+                                        dangerouslySetInnerHTML={{
+                                            __html: p.description.html,
+                                        }}
+                                    />
+                                ) : (
+                                    <p className="text-sm text-grayscale-600">
+                                        توضیحاتی موجود نیست
+                                    </p>
+                                )}
                             </div>
-                        ) : null}
+
+                            <hr className="border-gray-200" />
+
+                            {/* Specifications */}
+                            {suggestedInstances?.[0]?.fieldsValue &&
+                                suggestedInstances[0].fieldsValue.length >
+                                    0 && (
+                                    <>
+                                        <div className="flex flex-col gap-3">
+                                            <span className="text-base font-bold text-grayscale-950 lg:text-lg">
+                                                ویژگی‌ها
+                                            </span>
+                                            <ul className="flex w-full flex-col gap-3 text-wrap">
+                                                {suggestedInstances[0].fieldsValue
+                                                    .filter(
+                                                        (item) =>
+                                                            item?.options?.filter(
+                                                                (option) =>
+                                                                    [
+                                                                        'ندارد',
+                                                                        'خیر',
+                                                                    ].includes(
+                                                                        option?.name?.trim()
+                                                                    ) ||
+                                                                    [
+                                                                        'ندارد',
+                                                                        'خیر',
+                                                                    ].includes(
+                                                                        option?.value?.trim()
+                                                                    )
+                                                            ).length === 0
+                                                    )
+                                                    .slice(0, 5)
+                                                    .map(
+                                                        ({
+                                                            id,
+                                                            field,
+                                                            type,
+                                                            options,
+                                                        }) => (
+                                                            <li
+                                                                className="flex items-center gap-2 capitalize"
+                                                                key={`specification-item-${id}`}
+                                                            >
+                                                                <span className="w-56 min-w-56 text-sm font-normal text-grayscale-700 md:text-base">
+                                                                    {
+                                                                        field?.name
+                                                                    }
+                                                                    :
+                                                                </span>
+                                                                <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
+                                                                    {(type ===
+                                                                        'select' ||
+                                                                        type ===
+                                                                            'text' ||
+                                                                        type ===
+                                                                            'multi_select') &&
+                                                                        options
+                                                                            ?.map(
+                                                                                (
+                                                                                    item
+                                                                                ) =>
+                                                                                    item?.name ??
+                                                                                    item?.value
+                                                                            )
+                                                                            .join(
+                                                                                ', '
+                                                                            )}
+                                                                </span>
+                                                                {type ===
+                                                                    'color' &&
+                                                                    options?.map(
+                                                                        (
+                                                                            item
+                                                                        ) => (
+                                                                            <div
+                                                                                key={
+                                                                                    item?.name
+                                                                                }
+                                                                                className="size-4 rounded-full md:size-5"
+                                                                                style={{
+                                                                                    backgroundColor:
+                                                                                        item?.value,
+                                                                                }}
+                                                                            />
+                                                                        )
+                                                                    )}
+                                                            </li>
+                                                        )
+                                                    )}
+                                            </ul>
+                                            {suggestedInstances[0].fieldsValue
+                                                .length > 5 && (
+                                                <span className="text-sm text-grayscale-600">
+                                                    و{' '}
+                                                    {suggestedInstances[0]
+                                                        .fieldsValue.length -
+                                                        5}{' '}
+                                                    ویژگی دیگر...
+                                                </span>
+                                            )}
+                                        </div>
+                                        <hr className="border-gray-200" />
+                                    </>
+                                )}
+
+                            {/* ReturnPolicy */}
+                            <div className="flex flex-col gap-3">
+                                <span className="text-base font-bold text-grayscale-950 md:text-lg">
+                                    سیاست بازگشت کالا
+                                </span>
+                                <div className="flex flex-col gap-2">
+                                    <span className="block text-sm text-grayscale-800">
+                                        محصولات دارای گارانتی اصل بودن کالا
+                                        هستند.
+                                    </span>
+                                    <span className="block text-sm text-grayscale-800">
+                                        امکان بازگشت کالا در صورت وجود مشکل یا
+                                        مغایرت با مشخصات اعلام شده وجود دارد.
+                                    </span>
+                                    <span className="block text-sm text-grayscale-800">
+                                        برای اطلاعات بیشتر به صفحه{' '}
+                                        <a
+                                            href="/policy#return"
+                                            className="text-sm text-primary-600 underline"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            سیاست بازگشت
+                                        </a>{' '}
+                                        مراجعه کنید.
+                                    </span>
+                                </div>
+                            </div>
+
+                            <hr className="border-gray-200" />
+
+                            {/* ProductFaq */}
+                            {faqList && faqList.length > 0 && (
+                                <div className="flex flex-col gap-3">
+                                    <span className="text-base font-bold text-grayscale-950 md:text-lg">
+                                        سوالات متداول
+                                    </span>
+                                    <ul className="flex w-full flex-col gap-4">
+                                        {faqList.slice(0, 3).map((faq) => (
+                                            <li
+                                                key={faq.id}
+                                                className="flex flex-col gap-2"
+                                            >
+                                                <span className="text-sm font-semibold text-grayscale-950">
+                                                    {faq.question}
+                                                </span>
+                                                <span className="text-sm text-grayscale-800">
+                                                    {faq.answer}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    {faqList.length > 3 && (
+                                        <span className="text-sm text-grayscale-600">
+                                            و {faqList.length - 3} سوال دیگر...
+                                        </span>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Sellers */}
+                        {suggestedInstances &&
+                            suggestedInstances.length > 1 && (
+                                <div className="mt-8 flex flex-col gap-3">
+                                    <span className="text-base font-bold text-grayscale-950 md:text-lg">
+                                        سایر فروشندگان
+                                    </span>
+                                    <div className="flex flex-col gap-4">
+                                        {suggestedInstances
+                                            .slice(0, 3)
+                                            .map((seller, index) => (
+                                                <div
+                                                    key={index}
+                                                    className="flex items-center justify-between rounded-lg border border-gray-200 p-4"
+                                                >
+                                                    <div className="flex items-center gap-3">
+                                                        <img
+                                                            className="h-12 w-12 rounded-full"
+                                                            src="/images/product/seller-default.png"
+                                                            alt="shop"
+                                                        />
+                                                        <div>
+                                                            <span className="text-sm font-semibold text-grayscale-950">
+                                                                {seller.store
+                                                                    ?.name ||
+                                                                    'فروشگاه'}
+                                                            </span>
+                                                            <span className="block text-xs text-grayscale-600">
+                                                                {seller.store
+                                                                    ?.storeSalesCount ||
+                                                                    0}{' '}
+                                                                فروش
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="text-left">
+                                                        <span className="text-sm font-bold text-primary-600">
+                                                            {seller.price?.toLocaleString(
+                                                                'fa-AF'
+                                                            )}{' '}
+                                                            {currencySymbol}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                    </div>
+                                </div>
+                            )}
                     </div>
 
+                    {/* سمت راست - ProductInfo */}
                     <div className="col-span-5 pr-2">
                         {/* Product Info */}
                         <div className="flex flex-col gap-4 rounded-lg bg-white p-6 shadow-md">
@@ -356,7 +696,6 @@ export default function ServerProductPage({ productSSR }: IProps) {
                                                             <span className="text-sm font-normal text-grayscale-700 md:text-base">
                                                                 {field?.name}
                                                             </span>
-
                                                             <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
                                                                 {(type ===
                                                                     'select' ||
@@ -418,8 +757,6 @@ export default function ServerProductPage({ productSSR }: IProps) {
                                 </div>
                             </section>
 
-                            <hr className="border-gray-200" />
-
                             {/* DeliverySection */}
                             <section className="flex flex-col gap-3">
                                 <span className="text-base font-semibold text-grayscale-700">
@@ -448,8 +785,6 @@ export default function ServerProductPage({ productSSR }: IProps) {
                                 </ul>
                             </section>
 
-                            <hr className="border-gray-200" />
-
                             {/* ShopSection */}
                             {suggestedInstances?.[0]?.store && (
                                 <section className="flex flex-col gap-3">
@@ -459,7 +794,7 @@ export default function ServerProductPage({ productSSR }: IProps) {
 
                                     <div className="flex items-center gap-4">
                                         <img
-                                            className="md:w-18 md:h-18 h-14 w-14"
+                                            className="md:h-18 md:w-18 h-14 w-14"
                                             src="/images/product/seller-default.png"
                                             alt="shop"
                                             width={72}
