@@ -36,8 +36,7 @@ export default function ProductPage({ productSSR }: IProps) {
     const fieldsValue: FieldsValueProduct[] =
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
-
-    return (
+    const videoLink = productSSR?.product?.return(
         <>
             <DesktopScreen
                 productSSR={productSSR}
@@ -48,6 +47,7 @@ export default function ProductPage({ productSSR }: IProps) {
                 description={description}
                 fieldsValue={fieldsValue}
                 faqList={[]}
+                videoLink={pro}
             />
 
             <MobileScreen

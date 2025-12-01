@@ -28,6 +28,7 @@ interface IProps {
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
     faqList: TFaqItem[]
+    videoLink?: string
 }
 
 export default function DesktopScreen({
