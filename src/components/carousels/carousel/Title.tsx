@@ -2,10 +2,16 @@
 import { useRouter } from '@/navigation'
 import { ArrowLeft2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import { ReactNode } from 'react'
 
-type Props = { title?: string; url?: string; subTitle?: string }
+type Props = {
+    title?: ReactNode
+    icon?: ReactNode
+    url?: string
+    subTitle?: string
+}
 
-export default function Title({ title, url, subTitle }: Props) {
+export default function Title({ title, url, subTitle, icon }: Props) {
     const t = useTranslations()
     const router = useRouter()
 
@@ -13,26 +19,36 @@ export default function Title({ title, url, subTitle }: Props) {
         router.push(url as any)
     }
     return (
-        <div className="mb-4 flex items-start justify-between gap-2 md:mb-6">
-            <div className="text-grayscale-950">
-                <h2 className="text-base font-semibold capitalize leading-tight md:text-2xl md:font-bold">
-                    {title}
-                </h2>
-                {subTitle && (
-                    <p className="mt-2 text-xs font-normal text-grayscale-700 md:text-base">
-                        {subTitle}
-                    </p>
-                )}
-            </div>
-            {url && (
-                <button
-                    type="button"
-                    onClick={handleClick}
-                    className="flex min-w-[84px] justify-end gap-2 px-1 py-1 text-xs font-semibold text-primary-600 md:text-sm"
-                >
-                    {t('view-more')}
-                    <ArrowLeft2 size="20" className="hidden md:block" />
-                </button>
+        <div className="relative flex flex-col items-start justify-between gap-2 lg:mb-7">
+            {typeof title === 'string' ? (
+                <div className="relative flex w-full items-center gap-2">
+                    {icon ?? ''}
+
+                    <h2 className="text-base font-bold capitalize text-grayscale-950 lg:text-2xl">
+                        {title}
+                    </h2>
+
+                    {url && (
+                        <button
+                            type="button"
+                            onClick={handleClick}
+                            className="absolute end-0 flex items-center gap-x-1 text-nowrap border-b border-transparent text-xs font-medium text-primary-600 duration-200 hover:border-primary-600 max-lg:border-primary-600 lg:text-base"
+                        >
+                            {t('view-all')}{' '}
+                            <ArrowLeft2
+                                className="max-lg:hidden ltr:rotate-180"
+                                size={20}
+                            />
+                        </button>
+                    )}
+                </div>
+            ) : (
+                title
+            )}
+            {subTitle && (
+                <p className="text-base text-grayscale-700 max-lg:text-xs">
+                    {subTitle}
+                </p>
             )}
         </div>
     )

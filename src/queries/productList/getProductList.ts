@@ -31,6 +31,7 @@ export type ProductPLP = {
     gallery?: {
         url: string
         fileId: string
+        priority?: number
     }[]
     viewsCount?: string
     review?: {
@@ -42,6 +43,10 @@ export type ProductPLP = {
         max: Price
         fixed: Price
     }
+    totalPrice?: string
+    createdAt?: string
+    categoryId?: string
+    rn?: string
     wishList: {
         favorite: boolean
     }

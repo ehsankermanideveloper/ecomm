@@ -44,7 +44,7 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                             h_={500}
                             w_={500}
                             className="mx-auto h-full w-auto"
-                            alt={''}
+                            alt={item.file?.altText || product?.name || ''}
                         />
                     </SwiperSlide>
                 ))}

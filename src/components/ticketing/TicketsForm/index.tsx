@@ -50,7 +50,7 @@ const CreateTicket: FC<indexProps> = ({
 
     return (
         <Modal2
-            className={cn('max-w-lg p-0', className)}
+            className={cn('max-w-lg', className)}
             trigger={trigger}
             onClose={handleClose}
             component={Component}

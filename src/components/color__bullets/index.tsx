@@ -4,7 +4,8 @@ type Props = {
     colors: string[]
 }
 export default function ColorBullets({ colors }: Props) {
-    return colors?.length ? (
+    if (!colors?.length) return null
+    return (
         <div className="absolute start-2 top-2 flex flex-col items-center lg:start-4 lg:top-4">
             {colors?.map(
                 (color, index) =>
@@ -12,12 +13,12 @@ export default function ColorBullets({ colors }: Props) {
                     index < 3 && (
                         <div
                             key={color}
-                            className="mt-0.5 aspect-square w-2.5 rounded-full lg:w-3"
+                            className="mt-0.5 aspect-square w-2 rounded-full lg:w-3"
                             style={{ backgroundColor: color }}
                         />
                     )
             )}
             {colors?.length > 3 && '+'}
         </div>
-    ) : null
+    )
 }
