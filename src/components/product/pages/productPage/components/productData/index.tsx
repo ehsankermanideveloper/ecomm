@@ -51,8 +51,12 @@ const ProductData: FC<IProps> = ({
             <Specifications fieldsValue={fieldsValue} />
             <Separator />
 
-            <EmbedVideo videoLink="https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
-            <Separator />
+            {videoLink && (
+                <>
+                    <EmbedVideo videoLink={videoLink ?? ''} />
+                    <Separator />
+                </>
+            )}
 
             <ReturnPolicy />
             <Separator />

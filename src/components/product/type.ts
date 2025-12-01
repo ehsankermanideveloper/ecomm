@@ -96,6 +96,13 @@ export type Product = {
         title: string
         code: string
     }
+    metaTitle: null | string
+    metaDescription: null | string
+    seoKeywords: null | string
+    seoCanonicalTag: null | string
+    seoIndex: boolean
+    seoFollow: boolean
+    videoEmbedCode: null | string
 }
 
 export type SuggestedInstanceProps = {

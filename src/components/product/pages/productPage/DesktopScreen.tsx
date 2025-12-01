@@ -40,6 +40,7 @@ export default function DesktopScreen({
     description,
     fieldsValue,
     faqList,
+    videoLink,
 }: IProps) {
     const [isStickyVisible, setIsStickyVisible] = useState(false)
 
@@ -82,6 +83,7 @@ export default function DesktopScreen({
                         description={description}
                         fieldsValue={fieldsValue}
                         faqList={faqList}
+                        videoLink={videoLink}
                     />
 
                     {sellers.length > 0 && <Sellers />}

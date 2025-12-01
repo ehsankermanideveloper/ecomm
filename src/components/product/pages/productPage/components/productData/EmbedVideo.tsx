@@ -15,7 +15,6 @@ interface IProps {
 
 const EmbedVideo: FC<IProps> = ({ videoLink }) => {
     const embedUrl = getYouTubeEmbedUrl(videoLink)
-
     if (!embedUrl) {
         return null
     }
