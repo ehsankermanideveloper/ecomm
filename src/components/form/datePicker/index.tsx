@@ -68,7 +68,7 @@ const DatePickerInput = forwardRef<HTMLInputElement, DatePickerProps>(
             en: 'en',
         }
         const localeCalendar =
-            calendarLocale[locale as keyof CalendarLocale] || calendarEN
+            calendarLocale[locale as keyof CalendarLocale] || 'fa'
 
         useEffect(() => {
             if (date && onSelectDate) onSelectDate(date)

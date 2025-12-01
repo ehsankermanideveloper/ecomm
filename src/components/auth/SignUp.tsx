@@ -198,21 +198,37 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     }}
                     value={
                         watch('birthDate')
-                            ? {
-                                  year: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jYear(),
-                                  day: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jDate(),
-                                  month:
-                                      moment(
+                            ? locale == 'en'
+                                ? {
+                                      year: moment(
                                           watch('birthDate'),
                                           'YYYY-MM-DD'
-                                      ).jMonth() + 1,
-                              }
+                                      ).year(),
+                                      day: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).date(),
+                                      month:
+                                          moment(
+                                              watch('birthDate'),
+                                              'YYYY-MM-DD'
+                                          ).month() + 1,
+                                  }
+                                : {
+                                      year: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jYear(),
+                                      day: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jDate(),
+                                      month:
+                                          moment(
+                                              watch('birthDate'),
+                                              'YYYY-MM-DD'
+                                          ).jMonth() + 1,
+                                  }
                             : undefined
                     }
                     calendarPopperPosition="top"
