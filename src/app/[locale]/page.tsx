@@ -1,7 +1,6 @@
 import BannersMiddle from '@/components/banners/middle'
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
-import { fakeDataProduct } from '@/components/carousels/products/fakeData'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
@@ -12,16 +11,14 @@ import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 import { Locale } from '@/i18n/routing'
-
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
 import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
-import ContainerPrimary from '@/components/containers/primary'
-import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
-import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
 import LastViewProducts from '@/components/carousels/last-view-products'
+import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
+import ContainerPrimary from '@/components/containers/primary'
+import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
 export default async function IndexPage({
     params: { locale },
@@ -66,13 +63,13 @@ export default async function IndexPage({
             <FaqSection slides={carouselFaqSection?.data ?? []} />
             {productCategoryWidget && (
                 <CarouselCategories
-                    title=" خرید بر اساس دسته بندی اجناس"
+                    title={productCategoryWidget?.title}
                     data={productCategoryWidget}
                 />
             )}
 
             {/* fake data */}
-            <CarouselProducts
+            {/* <CarouselProducts
                 title="پیشنهادهای ویژه برای شما"
                 subTitle="پیشنهادهایی بر اساس سلیقه و عادت‌های خرید شما."
                 viewAll={{
@@ -80,7 +77,7 @@ export default async function IndexPage({
                     exist: true,
                 }}
                 data={fakeDataProduct}
-            />
+            /> */}
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -94,7 +91,7 @@ export default async function IndexPage({
             {hotProductsOfTheWeek && (
                 <ProductGrid
                     {...hotProductsOfTheWeek}
-                    subTitle="محصولاتی که امروز بیشترین فروش را داشته‌اند — ببینید مردم چه چیزی را دوست دارند!"
+                    subTitle={hotProductsOfTheWeek?.description}
                 />
             )}
 
@@ -119,7 +116,7 @@ export default async function IndexPage({
             <BannersMiddle {...fiveBanners} />
 
             {/* fake data */}
-            <CarouselProducts
+            {/* <CarouselProducts
                 title="پیشنهادهای محدود به زمان!"
                 discountTime="2025-12-31T23:59:59Z"
                 subTitle="فرصت را از دست ندهید — تخفیف‌های ویژه‌ای که به‌زودی پایان می‌یابند!"
@@ -128,15 +125,15 @@ export default async function IndexPage({
                     exist: true,
                 }}
                 data={fakeDataProduct}
-            />
+            /> */}
 
             {/* fake data */}
-            {hotProductsOfTheWeek && (
+            {/* {hotProductsOfTheWeek && (
                 <ProductGrid
                     {...hotProductsOfTheWeek}
                     subTitle="محصولاتی که امروز بیشترین فروش را داشته‌اند — ببینید مردم چه چیزی را دوست دارند!"
                 />
-            )}
+            )} */}
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
@@ -180,7 +177,6 @@ export default async function IndexPage({
 
             <CarouselCategoriesGroup data={firstFourCategoryBanners?.data} />
 
-            {/* fake data */}
             {digitalProductBanners?.data?.[0]?.data?.img?.desktop?.file
                 ?.link && (
                 <ShowStaticBanner
@@ -197,7 +193,6 @@ export default async function IndexPage({
                 />
             )}
 
-            {/* fake data */}
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
@@ -220,7 +215,7 @@ export default async function IndexPage({
             />
 
             {/* fake data */}
-            <CarouselProducts
+            {/* <CarouselProducts
                 title="مجموعه های ویژه"
                 subTitle="مجموعه‌هایی منتخب و اختصاصی برای شما — خرید بر اساس موضوع، سبک یا فصل."
                 viewAll={{
@@ -228,7 +223,7 @@ export default async function IndexPage({
                     exist: true,
                 }}
                 data={fakeDataProduct}
-            />
+            /> */}
 
             {/* Four banner */}
             {firstFourBanners?.data?.length && (
@@ -247,7 +242,7 @@ export default async function IndexPage({
 
             {shopByBrand && (
                 <ShopByBrand
-                    title={'محبوب‌ترین برندها'}
+                    title={shopByBrand.title}
                     data={shopByBrand?.data ?? []}
                 />
             )}
@@ -264,7 +259,7 @@ export default async function IndexPage({
             {alwaysNeededInHome && (
                 <CarouselProducts
                     {...alwaysNeededInHome}
-                    discountTime="2025-12-31T23:59:59Z"
+                    // discountTime="2025-12-31T23:59:59Z"
                 />
             )}
 
@@ -275,10 +270,10 @@ export default async function IndexPage({
             <TrendingProductsV2 />
 
             {/* fake data */}
-            <BannerGrid style="1" />
+            {/* <BannerGrid style="1" /> */}
 
             {/* fake data */}
-            <CarouselProducts
+            {/* <CarouselProducts
                 title="هرچیزی که نیاز دارید، همه در یک‌جا!"
                 subTitle="تجربه‌ای آسان و کامل از خرید با هزاران محصول تنها با یک کلیک."
                 viewAll={{
@@ -286,7 +281,7 @@ export default async function IndexPage({
                     exist: true,
                 }}
                 data={fakeDataProduct}
-            />
+            /> */}
 
             {/* <BannersBottom /> */}
             {serviceBanners?.data && (
