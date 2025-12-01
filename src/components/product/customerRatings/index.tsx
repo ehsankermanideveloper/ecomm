@@ -15,13 +15,7 @@ import ReviewCount from '../reviewCount'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from 'usehooks-ts'
 
-export default function CustomerRatings({
-    productInstanceId,
-    total,
-}: {
-    productInstanceId: string
-    total: number
-}) {
+export default function CustomerRatings({ total }: { total: number }) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const router = useRouter()
@@ -71,13 +65,13 @@ export default function CustomerRatings({
                     ) : (
                         <>
                             <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
-                                {data?.result?.avg?.toFixed(1)} {t('outOf')} 5
+                                {data?.result?.avg} {t('outOf')} 5
                             </p>
 
                             <ReviewCount
                                 rate={Number(data?.result?.avg)}
                                 number={data?.result?.total ?? 0}
-                                sizeStar="20"
+                                sizeStar={20}
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
 
@@ -142,6 +136,7 @@ export default function CustomerRatings({
                     <Modal2
                         trigger={''}
                         direction={isLowerMd ? 'bottom' : ''}
+                        isDialog
                         open={open}
                         onClose={() => {
                             setOpen(false)
@@ -152,7 +147,7 @@ export default function CustomerRatings({
                                 onClose={props.handleClose}
                             />
                         )}
-                        className="max-w-[640px] p-0"
+                        className="w-full p-0 md:max-w-[640px]"
                     />
                 )}
 

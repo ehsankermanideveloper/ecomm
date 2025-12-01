@@ -78,7 +78,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     }
 
     return (
-        <form className="relative flex overflow-hidden">
+        <form className="relative flex justify-center overflow-hidden">
             <div className="flex flex-col gap-5 overflow-y-auto">
                 <div className="flex flex-col gap-3 px-6">
                     <div className="hidden w-fit items-center justify-center rounded-full bg-primary-50 p-2 md:flex">

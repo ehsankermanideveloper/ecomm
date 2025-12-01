@@ -6,11 +6,12 @@ export const routing = defineRouting({
     locales,
     defaultLocale,
     localeDetection: false,
-    localePrefix: {
-        mode: 'as-needed',
-    },
+    localePrefix: { mode: 'as-needed' },
     pathnames: {
         '/': '/',
+        '/policy': '/policy',
+        '/faq': '/faq',
+        '/about-us': '/about-us',
         '/auth': '/auth',
         '/product/[slug]': '/product/[slug]',
         '/category': '/category',
@@ -37,7 +38,6 @@ export const routing = defineRouting({
         '/contact-us': '/contact-us',
         '/landing/seller': '/landing/seller',
         '/cart/address': '/cart/address',
-        '/policy': '/policy',
     },
 })
 

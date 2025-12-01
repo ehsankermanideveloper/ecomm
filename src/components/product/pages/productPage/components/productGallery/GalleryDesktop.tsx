@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 import ShowAllDialog from './ShowAllDialog'
+import useProductData from '@/queries/product/useProductData'
 
 interface IProps {
     galleries: Galleries[]
@@ -17,6 +18,8 @@ interface VisualRect {
 }
 
 const GalleryDesktop: FC<IProps> = ({ galleries }) => {
+    const { product } = useProductData()
+
     const mainImageRef = useRef<HTMLDivElement>(null)
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -191,7 +194,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     >
                         <Image
                             src={gallery.file.link}
-                            alt={`Thumbnail ${idx}`}
+                            alt={gallery.file?.altText || product?.name || ''}
                             fill
                             className="object-cover"
                         />
@@ -233,7 +236,9 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     <Image
                         key={selectedGallery.id}
                         src={selectedGallery.file.link}
-                        alt="Product main"
+                        alt={
+                            selectedGallery.file?.altText || product?.name || ''
+                        }
                         fill
                         className="object-contain transition-all duration-300"
                         onLoad={(e) => {

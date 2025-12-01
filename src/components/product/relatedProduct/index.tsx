@@ -55,6 +55,7 @@ const RelatedProduct: FC<RelatedProductProps> = ({
                     url:
                         data?.result?.viewAll?.url || `/search/${categorySlug}`,
                 }}
+                style="2"
             />
         </ContainerPrimary>
     )
