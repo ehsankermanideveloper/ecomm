@@ -131,7 +131,7 @@ const CustomCalendar = ({
 
     return (
         <Calendar
-            locale={'en'}
+            locale={localeCalendar}
             value={getDateObject(date)}
             onChange={handleDateChange}
             minimumDate={minimumDate}
