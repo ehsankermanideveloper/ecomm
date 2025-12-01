@@ -11,6 +11,9 @@ const ShowModalWithRedux = dynamic(
     () => import('@/components/ShowModalWithRedux/ShowModalWithRedux'),
     { ssr: false }
 )
+const MainLayout = dynamic(() => import('@/components/layout/mainLayout'), {
+    ssr: false,
+})
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
