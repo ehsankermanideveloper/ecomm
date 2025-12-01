@@ -138,12 +138,12 @@ export default function ButtonAddToCart({
     if (amount && amount > 0 && !productInstanceId && productOnCart)
         return (
             <div className="flex w-full flex-row items-center gap-4">
-                <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300">
+                <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300 bg-base-white">
                     <Button
                         disabled={qty >= suggestedInstance?.amount}
                         onClick={handleAddQty}
                         variant="outline"
-                        className="w-12 border-none p-3 text-xl text-grayscale-950"
+                        className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
                     >
                         +
                     </Button>
@@ -154,7 +154,7 @@ export default function ButtonAddToCart({
                         disabled={qty <= 1}
                         onClick={handleMinesQty}
                         variant="outline"
-                        className="w-12 border-none p-3 text-xl text-grayscale-950"
+                        className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
                     >
                         -
                     </Button>

@@ -6,6 +6,7 @@ import Services from './Services'
 import Highlights from './Highlights'
 import ProductDescription from './ProductDescription'
 import Specifications from './specifications'
+import EmbedVideo from './EmbedVideo'
 import ReturnPolicy from './ReturnPolicy'
 import { TFaqItem } from '@/types/product'
 import ProductFaq from './productFaq'
@@ -16,6 +17,7 @@ interface IProps {
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
     faqList: TFaqItem[]
+    videoLink?: string
 }
 
 const ProductData: FC<IProps> = ({
@@ -23,6 +25,7 @@ const ProductData: FC<IProps> = ({
     description,
     fieldsValue,
     faqList,
+    videoLink,
 }) => {
     const t = useTranslations()
 
@@ -47,6 +50,13 @@ const ProductData: FC<IProps> = ({
 
             <Specifications fieldsValue={fieldsValue} />
             <Separator />
+
+            {videoLink && (
+                <>
+                    <EmbedVideo videoLink={videoLink ?? ''} />
+                    <Separator />
+                </>
+            )}
 
             <ReturnPolicy />
             <Separator />

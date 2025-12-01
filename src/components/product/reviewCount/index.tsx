@@ -1,7 +1,6 @@
 'use client'
 
 import { Rating } from '@/components/ui/rating'
-import useReviewRating from '@/hooks/useReviewRating'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 
@@ -9,9 +8,9 @@ type Props = {
     rate?: number
     number?: number
     className?: string
-    sizeStar?: string | number
+    sizeStar?: number
     title?: string
-    instanceSlug: string
+    instanceSlug?: string
 }
 
 export default function ReviewCount({
@@ -22,13 +21,8 @@ export default function ReviewCount({
     title,
     instanceSlug,
 }: Props) {
-    const dataReview = useReviewRating(instanceSlug)
-
     const t = useTranslations()
 
-    if (number === 0) {
-        return null
-    }
     return (
         <div
             className={cn(
@@ -36,21 +30,21 @@ export default function ReviewCount({
                 className
             )}
         >
-            <Rating
-                value={Number(dataReview?.result?.avg ?? rate ?? 0)}
-                max={5}
-                readOnly
-            />
+            <Rating value={rate ?? 0} max={5} readOnly size={sizeStar} />
             <span className="mt-1 flex items-center gap-2">
-                {dataReview?.result?.avg ?? rate?.toFixed(1) ?? 0}
+                {!!rate && (
+                    <span className="whitespace-nowrap text-base text-grayscale-700">
+                        {rate}
+                    </span>
+                )}
                 {number && (
                     <span className="whitespace-nowrap text-base text-grayscale-700">
                         ({number} {t('review')})
                     </span>
                 )}
-                {dataReview?.result?.total && title && (
+                {title && (
                     <span className="text-base text-grayscale-700">
-                        {title ?? dataReview?.result?.total}
+                        {title ?? number}
                     </span>
                 )}
             </span>

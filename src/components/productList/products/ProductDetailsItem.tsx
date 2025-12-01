@@ -80,13 +80,13 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 )}
             >
                 <div
-                    className="absolute bottom-2 right-2 z-10 md:left-4 md:top-4"
+                    className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4"
                     onClick={(e) => {
                         e.preventDefault()
                     }}
                 >
                     <ButtonFavorite
-                        iconClassName="text-grayscale-950"
+                        className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
                         style={1}
                         place="page"
                         productId={productId}
