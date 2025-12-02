@@ -1,4 +1,5 @@
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import { Separator } from '@/components/ui/separator'
 import Attributes from './Attributes'
 import Breadcrumb from './Breadcrumb'
 import ButtonAddToCart from './ButtonAddToCart'
@@ -83,7 +84,7 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
 
                     <hr className="border-gray-200" />
 
-                    <ProductFaq faqList={faqList} />
+                    <ProductFaq />
                 </div>
 
                 {/* سایر فروشندگان حذف شد چون وجود ندارد */}
@@ -114,8 +115,10 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
                     />
 
                     <WarrantySection />
+                    <Separator />
 
                     <DeliverySection />
+                    <Separator />
 
                     <ShopSection store={suggestedInstances?.[0]?.store} />
                 </div>
