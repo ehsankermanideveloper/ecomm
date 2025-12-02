@@ -48,13 +48,13 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                         />
                     </SwiperSlide>
                 ))}
-            </Swiper>
 
-            <CarouselPagination
-                paginateID="slider-product-mobile"
-                style={1}
-                className="bottom-1 start-[45%]"
-            />
+                <CarouselPagination
+                    paginateID="slider-product-mobile"
+                    style={1}
+                    className="bottom-1 start-[45%]"
+                />
+            </Swiper>
 
             {false && (
                 <>
