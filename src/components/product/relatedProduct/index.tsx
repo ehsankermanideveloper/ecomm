@@ -35,19 +35,27 @@ const RelatedProduct: FC<RelatedProductProps> = ({
         [translateProduct]
     )
 
-    if (!data?.result?.length) {
+    const subtitle = useMemo(
+        () => translateProduct('related-product-subtitle'),
+        [translateProduct]
+    )
+
+    if ((data?.result?.data?.length ?? 0) === 0) {
         return null
     }
 
     return (
-        <ContainerPrimary className="pb-10 px-0">
+        <ContainerPrimary className="px-0">
             <CarouselProducts
-                title={title}
-                data={data?.result}
+                title={data?.result?.title}
+                subTitle={data?.result?.description}
+                data={data?.result?.data}
                 viewAll={{
                     exist: true,
-                    url: `/search/${categorySlug}`,
+                    url:
+                        data?.result?.viewAll?.url || `/search/${categorySlug}`,
                 }}
+                style="2"
             />
         </ContainerPrimary>
     )

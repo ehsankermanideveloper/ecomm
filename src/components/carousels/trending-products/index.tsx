@@ -9,7 +9,7 @@ import Carousel from '@/components/carousels/carousel'
 export default function CarouselTrendingProducts() {
     const [activeSlide, setActiveSlide] = useState<number>(0)
     return (
-        <ContainerPrimary className="mt-10 opacity-30">
+        <ContainerPrimary>
             <Carousel
                 title="Trending Products"
                 url="#"
@@ -31,7 +31,7 @@ export default function CarouselTrendingProducts() {
             >
                 {data.map((item, index) => (
                     <SwiperSlide key={`trending-card-${index}`}>
-                        {/* <Card {...item} activeSlide={activeSlide === index} /> */}
+                        <Card {...item} activeSlide={activeSlide === index} />
                     </SwiperSlide>
                 ))}
             </Carousel>

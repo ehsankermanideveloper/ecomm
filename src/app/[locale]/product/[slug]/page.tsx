@@ -3,7 +3,7 @@ import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import ProductPage from '@/components/product/pages/ProductPage'
+import ProductPage from '@/components/product/pages/productPage'
 import { Metadata } from 'next'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
@@ -84,47 +84,30 @@ export async function generateMetadata({
     const t = await getTranslations()
     const { slug, locale } = params
 
-    // Canonical
     const isDefaultLocale = locale === routing.defaultLocale
-    const canonical = isDefaultLocale
-        ? `/product/${slug}`
-        : `/${locale}/product/${slug}`
 
     const productRes = await getProductData({ slug, locale })
     const p = productRes?.result?.product
 
-    if (!p) {
-        return {
-            title: t('not-found-page-title'),
-            description: stripHtml(t('not-found-page-content')),
-            alternates: { canonical },
-            robots: { index: false, follow: false },
-        }
-    }
-
-    const brandName = p.brand?.name || p.brand?.title || ''
-    const model = p.modelName ? ` مدل ${p.modelName}` : ''
-    const baseTitle = ` ${p.name}${model}${brandName ? ` برند ${brandName}` : ''}`
-    const title = `${baseTitle} | خرید آنلاین 4Sough`
-    const descriptionSource =
-        stripHtml(p.description as any) ||
-        (Array.isArray(p.highlights) ? p.highlights.join(' • ') : '') ||
-        'خرید آنلاین با ارسال قاصد و ضمانت اصالت.'
-    const description = truncate(descriptionSource, 165)
-    const images = p.galleries?.length
-        ? p.galleries
-              .slice(0, 4)
-              .map((g) => ({ url: g.file?.link, alt: title }))
+    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const description =
+        p?.metaDescription ||
+        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${p?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+    const canonical =
+        p?.seoCanonicalTag || isDefaultLocale
+            ? `/product/${slug}`
+            : `/${locale}/product/${slug}`
+    const follow = p?.seoFollow ?? true
+    const index = p?.seoIndex ?? true
+    const images = p?.galleries?.length
+        ? p.galleries.map((g) => ({
+              url: g.file?.link,
+              alt: g?.file?.altText || p.name,
+          }))
         : []
-    const keywords = [
-        p.name,
-        ...(Array.isArray(p.highlights) ? p.highlights : []),
-        ...(p.keywords || []),
-        p.category?.name,
-        brandName,
-        '4sough',
-        'online store',
-    ].filter(Boolean) as string[]
+    const keywords = p?.seoKeywords
+        ? p.seoKeywords.split(',').map((k) => k.trim())
+        : ['چهارسوق']
 
     return {
         metadataBase: new URL(SITE_ORIGIN),
@@ -142,6 +125,7 @@ export async function generateMetadata({
                 'x-default': `${SITE_ORIGIN}/product/${slug}`,
             },
         },
+        robots: { follow, index },
         openGraph: {
             type: 'website',
             siteName: '4Sough',
@@ -158,11 +142,6 @@ export async function generateMetadata({
             images: images?.[0]?.url ? [images[0].url] : [],
         },
         keywords,
-        other: {
-            'product:highlights': Array.isArray(p.highlights)
-                ? p.highlights.join(' • ')
-                : '',
-        },
     }
 }
 
@@ -207,7 +186,8 @@ export default async function ProductPageComponent({
 
     return (
         <div className="">
-            <ProductPage product={res.result} />
+            <ProductPage productSSR={res.result} />
+
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

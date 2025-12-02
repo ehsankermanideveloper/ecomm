@@ -1,0 +1,83 @@
+import { FC } from 'react'
+
+import ProductTitle from './ProductTitle'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
+import { Separator } from '@/components/ui/separator'
+import FeatureSelect from '@/components/product/features/select'
+import FeatureColors from '@/components/product/features/colors'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import ShowProperties from '@/components/product/info/ShowProperties'
+import WarrantySection from './WarrantySection'
+import DeliverySection from './DeliverySection'
+import ShopSection from './ShopSection'
+
+interface IProps {
+    productSSR?: GetProductBySlugResult
+}
+
+const ProductInfo: FC<IProps> = ({ productSSR }) => {
+    const { attributes, suggestedInstance, product, selectedInstance } =
+        useProductData()
+
+    const productName = productSSR?.product?.name || product?.name || ''
+    const productBrand =
+        productSSR?.product?.brand?.title || product?.brand?.title || ''
+    const selectedInstanceP =
+        selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
+
+    return (
+        <section className="flex flex-col gap-6">
+            <ProductTitle
+                brand={productBrand}
+                name={productName}
+                selectedInstance={selectedInstance}
+                suggestedInstance={suggestedInstance}
+                productId={product?.id || ''}
+            />
+            <Separator />
+
+            {product && !product?.isSimpleProduct && (
+                <>
+                    <ul className="flex flex-col gap-6">
+                        {attributes?.map((item, index) => {
+                            return (
+                                <li key={index}>
+                                    {item?.field.type === 'select' && (
+                                        <FeatureSelect
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+
+                                    {item?.field.type === 'color' && (
+                                        <FeatureColors
+                                            {...item}
+                                            index={index}
+                                        />
+                                    )}
+                                </li>
+                            )
+                        })}
+                    </ul>
+                    <Separator />
+                </>
+            )}
+
+            <ButtonAddToCart className="hidden w-full lg:flex" />
+
+            <ShowProperties productSSR={productSSR} />
+
+            <WarrantySection />
+            <Separator />
+
+            <DeliverySection />
+            <Separator />
+
+            <ShopSection store={selectedInstanceP?.store} />
+        </section>
+    )
+}
+
+export default ProductInfo

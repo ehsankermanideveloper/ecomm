@@ -39,9 +39,10 @@ export type Galleries = {
     priority?: number
     file: {
         id?: string
-        mimeType: 'image/jpeg'
+        mimeType: 'image/jpeg' | 'image/png'
         link: string
         type: 'IMAGE' | 'VIDEO'
+        altText: null | string
     }
 }
 
@@ -95,6 +96,13 @@ export type Product = {
         title: string
         code: string
     }
+    metaTitle: null | string
+    metaDescription: null | string
+    seoKeywords: null | string
+    seoCanonicalTag: null | string
+    seoIndex: boolean
+    seoFollow: boolean
+    videoEmbedCode: null | string
 }
 
 export type SuggestedInstanceProps = {
@@ -120,14 +128,18 @@ export type SuggestedInstanceProps = {
         }[]
     }
     store: {
+        id: string
         name: string
         slug: string
         description: {
             html: string
         }
+        storeSalesCount: number
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
+    sku: string | null
+    productIdentifier: string | null
 }
 
 export type AttributesProps = {

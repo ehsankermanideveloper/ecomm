@@ -1,0 +1,167 @@
+'use client'
+
+import type { FC } from 'react'
+
+import ShowPrice from '@/components/showPrice'
+import { cn } from '@/lib/utils'
+import { ProductPLP } from '@/queries/productList/getProductList'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { Link } from '@/navigation'
+import Star from '@/components/icons/star'
+import ButtonFavorite from '@/components/buttons/favorite'
+import ColorBullets from '@/components/color__bullets'
+import { Button } from '@/components/ui/button'
+import { Add } from 'iconsax-react'
+import useUserData from '@/queries/user/useUserData'
+import { useCartActions } from '@/queries/cart/useCart'
+import { useRouter } from 'next/navigation'
+
+interface ProductItemProps {
+    product: ProductPLP
+    locale?: string
+    className?: string
+    direction?: 'horizontal' | 'vertical'
+}
+
+const ProductDetailsItem: FC<ProductItemProps> = ({
+    product,
+    className,
+    direction = 'horizontal',
+}) => {
+    const {
+        gallery,
+        formattedPrice,
+        slug,
+        productId,
+        productName,
+        productInstanceIds,
+        review,
+        colorOptions,
+    } = product
+    const productInstanceId = !!productInstanceIds ? productInstanceIds[0] : ''
+
+    const t = useTranslations()
+    const { user } = useUserData()
+    const { addToCart } = useCartActions()
+    const router = useRouter()
+
+    const handleAddToCart = () => {
+        if (!user) {
+            router.push('/login')
+            return
+        }
+        if (!productInstanceId) return
+        addToCart.mutate({
+            productInstanceId,
+            qty: 1,
+        })
+    }
+    return (
+        <Link
+            href={{
+                pathname: `/product/[slug]`,
+                params: { slug },
+            }}
+            className={cn(
+                'w-full gap-4 overflow-hidden',
+                className,
+                direction == 'horizontal'
+                    ? 'flex flex-col justify-between'
+                    : 'grid grid-cols-12'
+            )}
+        >
+            <div
+                className={cn(
+                    'relative rounded-2xl bg-[#F2F2F2]',
+                    direction == 'horizontal'
+                        ? 'w-full'
+                        : 'col-span-6 rounded-e-none'
+                )}
+            >
+                <div
+                    className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4"
+                    onClick={(e) => {
+                        e.preventDefault()
+                    }}
+                >
+                    <ButtonFavorite
+                        className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
+                        style={1}
+                        place="page"
+                        productId={productId}
+                        productInstanceSlug={slug}
+                        productInstanceId={productInstanceId}
+                    />
+                </div>
+
+                <div
+                    className="absolute bottom-2 left-2 z-10 md:hidden"
+                    onClick={(e) => {
+                        e.preventDefault()
+                    }}
+                >
+                    <Button
+                        variant="outline"
+                        className="h-9 w-9 rounded-lg border-gray-300 bg-base-white p-0 text-grayscale-950"
+                        onClick={(e) => {
+                            e.preventDefault()
+                            handleAddToCart()
+                        }}
+                    >
+                        <Add size="20" />
+                    </Button>
+                </div>
+
+                <Image
+                    src={
+                        gallery?.[0]?.url
+                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
+                            : '/images/placeholder.webp'
+                    }
+                    width={310}
+                    height={310}
+                    alt={productName || ''}
+                    className="aspect-square w-full overflow-hidden"
+                />
+
+                <ColorBullets colors={colorOptions ?? []} />
+            </div>
+
+            <div
+                className={cn(
+                    'flex flex-col gap-2',
+                    direction == 'horizontal' ? 'w-full' : 'col-span-6'
+                )}
+            >
+                <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
+                    {productName}
+                </span>
+
+                <div className="flex flex-row items-center gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                        <Star
+                            color="#E5C60D"
+                            stroke="#C69B08"
+                            size="1rem"
+                            type="outline-2"
+                        />
+                        {review?.avg}
+                    </div>
+
+                    <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                        ({review?.count} {t('reviews')})
+                    </span>
+                </div>
+
+                <ShowPrice
+                    price={formattedPrice}
+                    className={cn(
+                        'truncate text-base font-bold text-grayscale-950 md:text-2xl'
+                    )}
+                />
+            </div>
+        </Link>
+    )
+}
+export default ProductDetailsItem

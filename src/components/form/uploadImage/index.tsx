@@ -3,8 +3,8 @@ import Image from '@/components/image'
 import addFile from '@/queries/uploadFile/addFile'
 import deleteFile from '@/queries/uploadFile/deleteFile'
 import { useMutation } from '@tanstack/react-query'
-import { ExportCurve } from 'iconsax-react'
-import { ChangeEvent, useEffect, useRef, useState } from 'react'
+import { DocumentUpload } from 'iconsax-react'
+import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -83,13 +83,37 @@ export function UploadImage({
         }
     }
 
+    const handleDrop = (e: DragEvent<HTMLButtonElement>) => {
+        e.preventDefault()
+        const files = e.dataTransfer.files
+
+        if (files && files.length > 0) {
+            if (images.length >= maxImages) {
+                alert(`Maximum ${maxImages} images allowed`)
+                return
+            }
+
+            const formData = new FormData()
+
+            formData.append('file', files[0])
+            formData.append('description', files[0].name)
+            formData.append('isPublic', 'true')
+            formData.append('storagePath', 'markets')
+
+            addFileMutation.mutateAsync(formData)
+        }
+    }
+
     useEffect(() => {
         if (filesID) filesID(images)
     }, [images])
 
     return (
         <div className={cn('relative flex flex-col gap-1.5', className)}>
-            <label htmlFor={id} className="text-sm font-medium text-[#3E5D66]">
+            <label
+                htmlFor={id}
+                className="text-sm font-semibold text-grayscale-950"
+            >
                 {label} ({images.length}/{maxImages})
             </label>
 
@@ -98,20 +122,34 @@ export function UploadImage({
                 disabled={
                     addFileMutation.isPending || images.length >= maxImages
                 }
-                className="flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-[#ACC6CD] font-normal text-[#5F8D98] disabled:opacity-50"
+                className="flex h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border border-grayscale-200 px-6 py-4 font-normal text-grayscale-950 disabled:opacity-50"
                 onClick={uploadHandle}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={handleDrop}
             >
                 {addFileMutation.isPending ? (
                     <Loader2 className="h-8 w-8 animate-spin" />
                 ) : (
-                    <>
-                        <ExportCurve variant="Outline" size="2rem" />
-                        <p>
-                            {images.length >= maxImages
-                                ? `Maximum ${maxImages} images reached`
-                                : t('upload-title-2')}
-                        </p>
-                    </>
+                    <div className="flex flex-col items-center gap-2">
+                        <div className="flex size-10 items-center justify-center rounded-lg border border-grayscale-200 text-primary-600">
+                            <DocumentUpload size="20" />
+                        </div>
+
+                        {images.length >= maxImages ? (
+                            <p className="text-sm text-grayscale-950">
+                                {`Maximum ${maxImages} images reached`}
+                            </p>
+                        ) : (
+                            <>
+                                <p className="text-sm font-semibold text-primary-600">
+                                    {t('upload-button')}
+                                </p>
+                                <p className="text-xs text-grayscale-800">
+                                    {t('upload-limits')}
+                                </p>
+                            </>
+                        )}
+                    </div>
                 )}
             </button>
 

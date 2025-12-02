@@ -25,6 +25,7 @@ export type MenuTreeCategoriesItemType = {
     image?: {
         id: string
         link: string
+        alt?: string
     }
     children?: MenuTreeCategoriesItemType[]
 }
@@ -33,7 +34,7 @@ export default function useMegaCategories(locale?: string) {
     return useQuery({
         queryKey: ['megaCategories', locale],
         refetchOnMount: false,
-        refetchOnWindowFocus:false,
+        refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<MenuTreeCategoriesItemType[]>> => {
             return await fetchWithAuth('/v1/categories/tree', {
                 headers: locale ? { 'Accept-Language': locale } : {},

@@ -12,6 +12,9 @@ import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
+import { Messages2 } from 'iconsax-react'
+import { Separator } from '@/components/ui/separator'
+import ProductPreview from './ProductPreview'
 
 type Props = {
     slug: string
@@ -75,145 +78,129 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     }
 
     return (
-        <>
-            <form className="relative z-20 h-dvh lg:h-full">
-                <div className="border-border-primary px-4 py-4 lg:border-b lg:py-2">
-                    <p className="text-center text-2xl font-bold text-[#212121] lg:text-start">
-                        {t('writeAReview')}
-                    </p>
-                </div>
-
-                <div className="h-[80vh] overflow-y-auto lg:pb-20">
-                    <div className="flex gap-3 border-b border-[#DDDDDD] p-4">
-                        <div className="aspect-square w-40 overflow-hidden rounded-2xl">
-                            <Image
-                                alt=""
-                                width={100}
-                                priority={false}
-                                height={100}
-                                src={suggestedInstance?.gallery?.[0]?.file?.link || ''}
-                                className="w-full"
-                            />
-                        </div>
-
-                        <div className="flex flex-col">
-                            <p className="mb-3 text-xl font-semibold text-black">
-                                {suggestedInstance?.title}
-                            </p>
-
-                            <Price
-                                formattedPrice={
-                                    suggestedInstance?.formattedPrice
-                                }
-                                className="text-xl"
-                            />
+        <form className="relative flex justify-center overflow-hidden">
+            <div className="flex flex-col gap-5 overflow-y-auto">
+                <div className="flex flex-col gap-3 px-6">
+                    <div className="hidden w-fit items-center justify-center rounded-full bg-primary-50 p-2 md:flex">
+                        <div className="rounded-full bg-primary-100 p-2 text-primary-600">
+                            <Messages2 />
                         </div>
                     </div>
 
-                    <div className="px-4 py-5">
-                        <p className="font-xl text-xl font-semibold text-black">
-                            {t('review-title')}
+                    <div className="flex flex-col gap-1">
+                        <p className="text-lg font-semibold text-grayscale-950">
+                            {t('writeAReview')}
                         </p>
+                        <p className="hidden text-sm text-grayscale-700 md:block">
+                            {t('add-review-description')}
+                        </p>
+                    </div>
+                </div>
 
-                        <div className="z-10 mt-5 flex flex-col gap-4">
-                            <InputWithActionButton
-                                {...register('title')}
-                                label={t('comment-title')}
-                                error={errors?.title?.message}
-                                name="title"
-                                value={watch('title')}
-                            />
+                <Separator />
 
-                            <InputPoints
-                                label={t('positive-points')}
-                                onChange={(e) => setValue('positivePoints', e)}
-                            />
-                            <InputPoints
-                                label={t('negative-points')}
-                                onChange={(e) => setValue('negativePoints', e)}
-                            />
-                            <TextArea
-                                {...register('content', {
+                <div className="flex flex-col gap-4 px-6">
+                    {!!product && (
+                        <ProductPreview product={suggestedInstance} />
+                    )}
+
+                    <div className="flex flex-col gap-3">
+                        <span className="text-sm text-grayscale-950">
+                            {t('rate-it')}
+                        </span>
+
+                        <div className="flex items-center gap-6">
+                            <Rating
+                                {...register('rating', {
                                     required: {
-                                        message: t(
-                                            'Please write the content for your review'
-                                        ),
+                                        message: t('Please select rate'),
                                         value: true,
                                     },
                                 })}
-                                required
-                                label={t('comment-text')}
-                                placeholder={t('description-placeholder')}
-                                name="content"
-                                value={watch('content')}
-                                onChange={(e) =>
-                                    setValue('content', e.currentTarget.value)
+                                className="gap-5"
+                                setCount={(e) =>
+                                    setValue('rating', e as number)
                                 }
-                                error={errors?.content?.message}
+                                count={watch('rating')}
+                                error={errors?.rating?.message}
                             />
-                            <UploadImage
-                                label={t('upload-title-1')}
-                                filesID={(e) =>
-                                    setValue(
-                                        'gallery',
-                                        e?.map((item) => {
-                                            return { fileId: item?.id }
-                                        })
-                                    )
-                                }
-                            />
-
-                            <div className="flex items-center justify-between">
-                                <span className="text-xl font-medium">
-                                    {t('rate-it')}
-                                    <span className="text-error-600">*</span>
-                                </span>
-
-                                <Rating
-                                    {...register('rating', {
-                                        required: {
-                                            message: t('Please select rate'),
-                                            value: true,
-                                        },
-                                    })}
-                                    setCount={(e) =>
-                                        setValue('rating', e as number)
-                                    }
-                                    count={watch('rating')}
-                                    error={errors?.rating?.message}
-                                />
-                            </div>
-
-                            <CheckBox
-                                label={t('review-anonymously')}
-                                name="isAnonymous"
-                                onChange={(e) =>
-                                    setValue(
-                                        'isAnonymous',
-                                        e.currentTarget.checked
-                                    )
-                                }
-                                checked={watch('isAnonymous')}
-                                setChecked={(e) =>
-                                    setValue('isAnonymous', e as boolean)
-                                }
-                            />
+                            <span className="text-sm text-grayscale-600">
+                                {watch('rating') || 0} {t('star')}
+                            </span>
                         </div>
                     </div>
+
+                    <InputWithActionButton
+                        {...register('title')}
+                        label={t('comment-title')}
+                        placeholder={t('comment-title-placeholder')}
+                        error={errors?.title?.message}
+                        name="title"
+                        value={watch('title')}
+                    />
+
+                    <TextArea
+                        {...register('content', {
+                            required: {
+                                message: t(
+                                    'Please write the content for your review'
+                                ),
+                                value: true,
+                            },
+                        })}
+                        label={t('comment-text')}
+                        placeholder={t('comment-text-placeholder')}
+                        name="content"
+                        value={watch('content')}
+                        onChange={(e) =>
+                            setValue('content', e.currentTarget.value)
+                        }
+                        error={errors?.content?.message}
+                    />
+
+                    <UploadImage
+                        label={t('upload-title-1')}
+                        filesID={(e) =>
+                            setValue(
+                                'gallery',
+                                e?.map((item) => {
+                                    return { fileId: item?.id }
+                                })
+                            )
+                        }
+                    />
+
+                    <CheckBox
+                        label={t('review-anonymously')}
+                        name="isAnonymous"
+                        onChange={(e) =>
+                            setValue('isAnonymous', e.currentTarget.checked)
+                        }
+                        checked={watch('isAnonymous')}
+                        setChecked={(e) =>
+                            setValue('isAnonymous', e as boolean)
+                        }
+                    />
+
+                    <div className="flex gap-3 pb-6 pt-3">
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={onClose}
+                        >
+                            {t('cancel')}
+                        </Button>
+
+                        <Button
+                            loading={addReviewMutation.isPending}
+                            type="submit"
+                            onClick={handleSubmit(submitForm)}
+                        >
+                            {t('review-register')}
+                        </Button>
+                    </div>
                 </div>
-                <div className="absolute bottom-0 z-30 flex w-full items-start gap-4 bg-white p-4 shadow-lg-medium">
-                    <Button type="button" variant="outline" onClick={onClose}>
-                        {t('cancel')}
-                    </Button>
-                    <Button
-                        loading={addReviewMutation.isPending}
-                        type="button"
-                        onClick={handleSubmit(submitForm)}
-                    >
-                        {t('review-register')}
-                    </Button>
-                </div>
-            </form>
-        </>
+            </div>
+        </form>
     )
 }

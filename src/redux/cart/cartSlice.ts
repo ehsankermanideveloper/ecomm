@@ -19,7 +19,9 @@ export interface CartItem {
         uniqueSlug: string
         amount: number
         formattedPrice: FormattedPrice
-        gallery?:Galleries[]
+        gallery?: Galleries[]
+        productIdentifier: string | null
+        sku: string | null
         price: number
         currency?: {
             name: string
@@ -31,7 +33,7 @@ export interface CartItem {
             slug: string
             code: string
         }
-        fieldsValue:FieldsValueProduct[]
+        fieldsValue: FieldsValueProduct[]
         product: {
             id: string
             name: string
@@ -235,7 +237,7 @@ const cartSlice = createSlice({
                     if (action?.payload?.result) {
                         state.isLoading = false
                         state.error = null
-                        state.cart = action.payload.result
+                        state.cart = action.payload?.result
                     }
                 }
             )

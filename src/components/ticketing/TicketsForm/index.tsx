@@ -34,8 +34,7 @@ const CreateTicket: FC<indexProps> = ({
     const { setModal } = useShowModal()
     const authData = useAppSelector(selectAuth)
     const user = authData?.user
-    if (!user)
-        return <div onClick={() => setModal('auth')}>{trigger}</div>
+    if (!user) return <div onClick={() => setModal('auth')}>{trigger}</div>
 
     const Component = ({ handleClose }: { handleClose?: () => void }) => {
         return (
@@ -50,7 +49,7 @@ const CreateTicket: FC<indexProps> = ({
     }
 
     return (
-        <CustomModal
+        <Modal2
             className={cn('max-w-lg', className)}
             trigger={trigger}
             onClose={handleClose}

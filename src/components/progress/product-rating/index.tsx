@@ -17,7 +17,9 @@ export default function ProgressbarProductRating({
     const data = useReviewRating(productInstanceSlug)
 
     return (
-        <div className={cn('flex flex-col items-start gap-2', className)}>
+        <div
+            className={cn('flex w-full flex-col items-start gap-2', className)}
+        >
             {data?.success &&
                 data?.result?.ratings
                     ?.toReversed()
@@ -26,7 +28,7 @@ export default function ProgressbarProductRating({
                             key={`percent-${index}`}
                             title={`${rate} ${t('star')}`}
                             percent={percent}
-                            classNameBar="w-40"
+                            classNameBar=""
                         />
                     ))}
         </div>
