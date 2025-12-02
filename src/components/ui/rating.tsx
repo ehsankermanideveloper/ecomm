@@ -48,6 +48,7 @@ export function Rating({
     className,
     size = 20,
 }: RatingProps) {
+    const uniqueId = React.useId()
     const [hoverValue, setHoverValue] = React.useState<number | null>(null)
 
     const handleClick = (index: number) => {
@@ -94,8 +95,8 @@ export function Rating({
                         const fillPercent = getStarFill(i)
                         return (
                             <linearGradient
-                                key={`gradient-${i}`}
-                                id={`star-gradient-${i}`}
+                                key={`gradient-${uniqueId}-${i}`}
+                                id={`star-gradient-${uniqueId}-${i}`}
                                 x1="100%"
                                 y1="0%"
                                 x2="0%"
@@ -143,7 +144,7 @@ export function Rating({
                     }
 
                     const starStyle = {
-                        fill: `url(#star-gradient-${i})`,
+                        fill: `url(#star-gradient-${uniqueId}-${i})`,
                         stroke: fillPercent > 0 ? '#C69B08' : '#C9D0D8',
                     }
 
