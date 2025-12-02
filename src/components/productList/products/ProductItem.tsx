@@ -64,7 +64,9 @@ const ProductItem: FC<ProductItemProps> = ({
                     }
                     width={230}
                     height={230}
-                    alt=""
+                    alt={
+                        gallery?.[0]?.altText || productName || 'Product Image'
+                    }
                     className="aspect-square w-full overflow-hidden"
                 />
 

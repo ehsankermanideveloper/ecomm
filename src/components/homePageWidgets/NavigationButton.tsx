@@ -21,7 +21,7 @@ export default function CarouselNavigationButton({
     return (
         <div
             className={cn(
-                'hidden lg:flex absolute bottom-3   ms-10  z-50  w-full  justify-start gap-2',
+                'absolute bottom-3 z-50 ms-10 hidden w-full justify-start gap-2 lg:flex',
                 className
             )}
             dir={dir}
@@ -29,7 +29,7 @@ export default function CarouselNavigationButton({
             <button
                 type="button"
                 id={prevID}
-                className={`${classBtn}  bg-grayscale-900 text-grayscale-200`}
+                className={`${classBtn} bg-grayscale-900 text-grayscale-200`}
                 aria-label="preview slide"
             >
                 <ArrowLeft2 size="1rem" className="rtl:rotate-180" />
@@ -38,7 +38,7 @@ export default function CarouselNavigationButton({
                 type="button"
                 aria-label="next slide"
                 id={nextID}
-                className={`${classBtn}  bg-grayscale-900 text-grayscale-200`}
+                className={`${classBtn} bg-grayscale-900 text-grayscale-200`}
             >
                 <ArrowRight2 size="1rem" className="rtl:rotate-180" />
             </button>

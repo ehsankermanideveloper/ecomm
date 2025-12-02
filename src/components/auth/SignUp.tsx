@@ -5,7 +5,7 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams from './hooks/useParams'
-
+import moment from 'moment-jalaali'
 import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
@@ -37,7 +37,7 @@ interface IFormInput {
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
-
+    const { locale } = useParamsNext()
     const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
     const datePickerRef = useRef<HTMLDivElement | null>(null)
     useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))

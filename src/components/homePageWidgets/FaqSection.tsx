@@ -2,6 +2,7 @@
 import ContainerPrimary from '@/components/containers/primary'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -59,34 +60,36 @@ export default function FaqSection({
             <div className={`hero-carousel ${className}`}>
                 <Swiper
                     {...swiperProps}
-                    pagination={{
-                        type: 'progressbar',
-                    }}
+                    // pagination={{
+                    //     type: 'progressbar',
+                    // }}
+                    className="!h-[72px] !rounded-none"
                 >
                     {slides.map((s, idx) => {
                         const [pathname, query] = (s?.data?.href ?? '').split(
                             '?'
                         )
                         const image = (
-                            <img
-                                className="mx-auto my-auto flex h-full rounded-2xl"
+                            <Image
+                                className="flex h-full w-full"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
                                 width={200}
                                 height={100}
+                                unoptimized
                             />
                         )
 
                         return (
                             <SwiperSlide
                                 key={s.id ?? idx}
-                                className="flex h-full w-full flex-col items-center justify-center"
+                                className="flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl"
                                 style={{ display: 'flex' }}
                             >
                                 {s?.data?.href ? (
                                     <Link
-                                    className='pt-5 lg:pt-0'
+                                        className="w-full"
                                         href={{
                                             // @ts-expect-error
                                             pathname: '/' + pathname,

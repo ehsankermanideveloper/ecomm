@@ -1,0 +1,101 @@
+import RelatedProduct from '../../relatedProduct'
+import Breadcrumb from '@/components/breadcrumb'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import ProductReviews from '../productReviews'
+import ProductData from './components/productData'
+import {
+    FieldsValueProduct,
+    Product,
+    SuggestedInstanceProps,
+} from '@/components/product/type'
+import { TFaqItem } from '@/types/product'
+import Sellers from './components/sellers'
+import ProductInfo from './components/productInfo'
+import ProductGallery from './components/productGallery'
+import TrendingProducts from '../../trendingProducts'
+import LastViewedProducts from '../../lastViewedProducts'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import ShowPrice from '@/components/showPrice'
+import { Separator } from '@/components/ui/separator'
+import { openReviewsCount } from '@/const/product'
+
+interface IProps {
+    productSSR?: GetProductBySlugResult
+    product: Product | undefined
+    suggestedInstance: SuggestedInstanceProps
+    selectedInstance: SuggestedInstanceProps
+    sellers: SuggestedInstanceProps[]
+    highlights: Product['highlights']
+    description: Product['description']
+    fieldsValue: FieldsValueProduct[]
+    faqList: TFaqItem[]
+    videoLink?: string
+}
+
+export default function MobileScreen({
+    productSSR,
+    product,
+    suggestedInstance,
+    selectedInstance,
+    sellers,
+    highlights,
+    description,
+    fieldsValue,
+    faqList,
+    videoLink,
+}: IProps) {
+    return (
+        <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
+            <ProductGallery galleries={productSSR?.product?.galleries ?? []} />
+
+            <Breadcrumb
+                data={
+                    product?.category?.hierarchyCategories?.map((category) => ({
+                        title: category.name,
+                        url: `/search/${category.slug}`,
+                    })) ?? []
+                }
+            />
+
+            <ProductInfo productSSR={productSSR} />
+
+            <ProductData
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={faqList}
+                videoLink={videoLink}
+            />
+
+            {sellers.length > 0 && <Sellers />}
+
+            <RelatedProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
+            />
+
+            <TrendingProducts
+                categorySlug={product?.category?.slug}
+                categoryId={product?.categoryId}
+            />
+
+            <ProductReviews
+                productInstanceSlug={suggestedInstance?.slug ?? ''}
+                size={openReviewsCount}
+            />
+
+            <Separator />
+
+            <LastViewedProducts categorySlug={product?.category?.slug} />
+
+            <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm">
+                <ShowPrice
+                    price={selectedInstance?.formattedPrice}
+                    className="text-base font-bold text-grayscale-950"
+                />
+
+                <ButtonAddToCart className="w-fit" />
+            </div>
+        </section>
+    )
+}

@@ -1,3 +1,4 @@
+import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
@@ -34,7 +35,7 @@ export type BannerData = {
     categoryId: null
     brandId: null
 
-    priority: 0
+    priority: number
     data: {
         img: {
             desktop: {
@@ -81,6 +82,8 @@ export enum WidgetItemGroupEnum {
     hot_products_of_the_week = 'hot_products_of_the_week',
     hot_product_for_today = 'hot_product_for_today',
     BOLD_CATEGORY = 'BOLD_CATEGORY',
+    FIRST_FOUR_CATEGORY_BANNERS = 'FIRST_FOUR_CATEGORY_BANNERS',
+    SECOND_FOUR_CATEGORY_BANNERS = 'SECOND_FOUR_CATEGORY_BANNERS',
 }
 
 export enum WidgetItemDataImageDeviceEnum {
@@ -91,6 +94,7 @@ export enum WidgetItemDataImageDeviceEnum {
 
 export interface WidgetsType<T> {
     title?: string
+    description?: string
     typeName?: string
     data?: T[]
     viewAll?: {
@@ -163,8 +167,44 @@ export interface BoldCategory extends WidgetsType<BannerData> {
 export interface ServiceBanners extends WidgetsType<BannerData> {
     typeName?: 'service_banners'
 }
+export interface FiveBanners extends WidgetsType<BannerData> {
+    typeName?: 'five_sections_banners'
+}
+export interface SuperMarketBanners extends WidgetsType<BannerData> {
+    typeName?: 'supermarket_banners'
+}
+export interface DigitalProductBanners extends WidgetsType<BannerData> {
+    typeName?: 'digital_products_banners'
+}
+export interface FirstFourBanners extends WidgetsType<BannerData> {
+    typeName?: 'first_four_sections_banners'
+}
+export interface FirstThreeBanners extends WidgetsType<BannerData> {
+    typeName?: 'first_three_in_row_banners'
+}
+export interface NewArrivalProducts extends WidgetsType<ProductPLP> {
+    typeName?: 'new_arrival_products'
+}
+export interface WinterChoices extends WidgetsType<ProductPLP> {
+    typeName?: 'winter_choices'
+}
+export interface CustomerFavorites extends WidgetsType<ProductPLP> {
+    typeName?: 'customer_favorites'
+}
 export interface CarouselFaqSection extends WidgetsType<BannerData> {
     typeName?: 'carousel_faq_section'
+}
+export interface CarouselProductTrend extends WidgetsType<ProductPLP> {
+    typeName?: 'carousel_trend_product'
+}
+
+export interface SecondFourCategoryBanners
+    extends WidgetsType<CarouselCategoriesGroupTypeData> {
+    typeName?: 'second_four_category_banners'
+}
+export interface FirstFourCategoryBanners
+    extends WidgetsType<CarouselCategoriesGroupTypeData> {
+    typeName?: 'first_four_category_banners'
 }
 
 export type WidgetsDataType = {
@@ -184,6 +224,17 @@ export type WidgetsDataType = {
     boldCategory: BoldCategory | null
     serviceBanners: ServiceBanners | null
     carouselFaqSection: CarouselFaqSection | null
+    carouselProductTrend?: CarouselProductTrend
+    fiveBanners?: FiveBanners
+    superMarketBanners?: SuperMarketBanners
+    digitalProductBanners?: DigitalProductBanners
+    firstFourBanners?: FirstFourBanners
+    firstThreeBanners?: FirstThreeBanners
+    newArrivalProducts?: NewArrivalProducts
+    winterChoices?: WinterChoices
+    customerFavorites?: CustomerFavorites
+    secondFourCategoryBanners?: SecondFourCategoryBanners
+    firstFourCategoryBanners?: FirstFourCategoryBanners
 }
 
 export type WidgetsResultType =
@@ -203,6 +254,17 @@ export type WidgetsResultType =
     | BoldCategory
     | ServiceBanners
     | CarouselFaqSection
+    | CarouselProductTrend
+    | FiveBanners
+    | SuperMarketBanners
+    | DigitalProductBanners
+    | FirstFourBanners
+    | FirstThreeBanners
+    | NewArrivalProducts
+    | WinterChoices
+    | CustomerFavorites
+    | SecondFourCategoryBanners
+    | FirstFourCategoryBanners
 
 export default async function getWidgetsData({
     locale,
@@ -212,7 +274,7 @@ export default async function getWidgetsData({
     const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
         '/v1/market/widgets',
         {
-            // headers: locale ? { 'Accept-Language': locale } : {},
+            headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },
         }
     ).then((r) => r?.json())
@@ -291,6 +353,46 @@ export default async function getWidgetsData({
         (widget): widget is CarouselFaqSection =>
             widget?.typeName === 'carousel_faq_section'
     )
+    const firstFourBanners = widgets.find(
+        (widget): widget is FirstFourBanners =>
+            widget?.typeName === 'first_four_sections_banners'
+    )
+    const firstThreeBanners = widgets.find(
+        (widget): widget is FirstThreeBanners =>
+            widget?.typeName === 'first_three_in_row_banners'
+    )
+    const superMarketBanners = widgets.find(
+        (widget): widget is SuperMarketBanners =>
+            widget?.typeName === 'supermarket_banners'
+    )
+    const digitalProductBanners = widgets.find(
+        (widget): widget is DigitalProductBanners =>
+            widget?.typeName === 'digital_products_banners'
+    )
+    const newArrivalProducts = widgets.find(
+        (widget): widget is NewArrivalProducts =>
+            widget?.typeName === 'new_arrival_products'
+    )
+    const customerFavorites = widgets.find(
+        (widget): widget is CustomerFavorites =>
+            widget?.typeName === 'customer_favorites'
+    )
+    const winterChoices = widgets.find(
+        (widget): widget is WinterChoices =>
+            widget?.typeName === 'winter_choices'
+    )
+    const fiveBanners = widgets.find(
+        (widget): widget is FiveBanners =>
+            widget?.typeName === 'five_sections_banners'
+    )
+    const secondFourCategoryBanners = widgets.find(
+        (widget): widget is SecondFourCategoryBanners =>
+            widget?.typeName === 'second_four_category_banners'
+    )
+    const firstFourCategoryBanners = widgets.find(
+        (widget): widget is FirstFourCategoryBanners =>
+            widget?.typeName === 'second_four_category_banners'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -309,5 +411,15 @@ export default async function getWidgetsData({
         boldCategory: boldCategory ?? null,
         serviceBanners: serviceBanners ?? null,
         carouselFaqSection: carouselFaqSection ?? null,
+        firstThreeBanners,
+        newArrivalProducts,
+        winterChoices,
+        customerFavorites,
+        fiveBanners,
+        superMarketBanners,
+        digitalProductBanners,
+        firstFourBanners,
+        secondFourCategoryBanners,
+        firstFourCategoryBanners,
     }
 }

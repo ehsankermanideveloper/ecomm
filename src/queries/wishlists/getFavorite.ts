@@ -9,7 +9,7 @@ export type FavoritesResultType = {
         title: string
         slug: string
         uniqueSlug: string
-        gallery?:Galleries[]
+        gallery?: Galleries[]
         amount: number
         price: number
         formattedPrice: FormattedPrice
@@ -57,13 +57,21 @@ export type FavoritesResultType = {
     }
 }
 
-const getFavorite = async (): Promise<Response<FavoritesResultType[]>> => {
-    return await fetchWithAuth('/v1/wishlists/items', {
-        headers: {
-            'Content-Type': 'application/json',
-        },
-    }).then((r) => r.json())
+const getFavorite = async ({
+    size = 10,
+    offset = 0,
+}: {
+    size?: number
+    offset?: number
+}): Promise<Response<FavoritesResultType[]>> => {
+    return await fetchWithAuth(
+        `/v1/wishlists/items?size=${size}&offset=${offset}`,
+        {
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        }
+    ).then((r) => r.json())
 }
 
 export default getFavorite
-
