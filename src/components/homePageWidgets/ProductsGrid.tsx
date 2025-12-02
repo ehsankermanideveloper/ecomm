@@ -44,7 +44,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
         <ContainerPrimary className={cn('max-lg:px-0', props?.className)}>
             <CarouselProducts
                 title={props?.title}
-                subTitle={props?.subTitle}
+                subTitle={props?.subTitle ?? props?.description}
                 icon={
                     <HuobiToken
                         size={isDesktop ? 30 : 20}

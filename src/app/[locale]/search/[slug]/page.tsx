@@ -8,10 +8,14 @@ interface ICategoryData {
     slug: string
     description: string
     seoKeywords: string
-    metaTitle: string
-    metaDescription: string
+    metaTitle: string | null
+    metaDescription: string | null
+    seoCanonicalTag: string | null
+    seoIndex: boolean
+    seoFollow: boolean
     image: {
         link: string
+        altText: string | null
     }
 }
 
@@ -46,25 +50,32 @@ export async function generateMetadata({
 
     const t = await getTranslations({ locale })
 
-    // Canonical
     const isDefaultLocale = locale === routing.defaultLocale
-    const canonical = isDefaultLocale
-        ? `/search/${slug}`
-        : `/${locale}/search/${slug}`
-    const readableSlug = decodeURIComponent(slug)
 
     const categoryData = await getCategoryData({
         slug: params.slug,
         locale: params?.locale,
     })
     const category = categoryData?.result
-    const title = category?.metaTitle
-    const description = category?.metaDescription
-    const imageUrl = category?.image?.link
+
+    const title = category?.metaTitle || `خرید ${category?.name} - چهارسوق`
+    const description =
+        category?.metaDescription ||
+        `خرید آنلاین ${category?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${category?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+    const canonical =
+        category?.seoCanonicalTag || isDefaultLocale
+            ? `/search/${slug}`
+            : `/${locale}/search/${slug}`
+    const follow = category?.seoFollow ?? true
+    const index = category?.seoIndex ?? true
+    const imageUrl = category?.image?.link || '/logo.png'
+    const keywords = category?.seoKeywords
+        ? category.seoKeywords.split(',').map((k) => k.trim())
+        : ['چهارسوق']
 
     return {
-        title: title || readableSlug,
-        description: description || readableSlug,
+        title,
+        description,
         alternates: {
             canonical,
             languages: {
@@ -77,6 +88,7 @@ export async function generateMetadata({
                 'x-default': `${SITE_ORIGIN}/search/${slug}`,
             },
         },
+        robots: { follow, index },
         openGraph: {
             type: 'website',
             locale: locale,
@@ -106,6 +118,7 @@ export async function generateMetadata({
                 },
             ],
         },
+        keywords,
     }
 }
 

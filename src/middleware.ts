@@ -150,5 +150,5 @@ export default async function middleware(req: NextRequest) {
 
 export const config = {
     matcher:
-        '/((?!api|trpc|_next|_vercel|.*(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)).*)',
+        '/((?!api|trpc|_next|robots.txt|_vercel|.*(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)).*)',
 }
