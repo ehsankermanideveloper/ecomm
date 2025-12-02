@@ -4,11 +4,15 @@ import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { format } from 'date-fns-tz'
 
-const host = process.env.NEXT_PUBLIC_SITE_URL!
+const host = process.env.NEXT_PUBLIC_SITE_URL!.replace(/\/$/, '')
 const { locales, defaultLocale } = routing
 
+export const revalidate = 86400
+
 export async function GET() {
-    const res = await fetchWithAuth('/v1/market/cache')
+    const res = await fetchWithAuth('/v1/market/cache', {
+        next: { revalidate },
+    })
     const data = (await res.json()) as Response<
         {
             slug: string

@@ -8,9 +8,13 @@ import { getWeeklyLastMod } from '@/lib/sitemap-utils'
 const host = process.env.NEXT_PUBLIC_SITE_URL!
 const { locales, defaultLocale } = routing
 
+export const revalidate = 86400
+
 export async function GET() {
     try {
-        const res = await fetchWithAuth('/v1/categories?offset=0&size=99')
+        const res = await fetchWithAuth('/v1/categories?offset=0&size=99', {
+            next: { revalidate },
+        })
         const data = (await res.json()) as Response<
             {
                 slug: string
