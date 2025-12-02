@@ -1,19 +1,4 @@
 import { Children } from '@/_types'
-
-const CopyRight = dynamic(() => import('@/components/footer/copyRight'), {
-    ssr: false,
-})
-const SpinnerMainPage = dynamic(
-    () => import('@/components/loading/SpinnerMainPage'),
-    { ssr: false }
-)
-const ShowModalWithRedux = dynamic(
-    () => import('@/components/ShowModalWithRedux/ShowModalWithRedux'),
-    { ssr: false }
-)
-const MainLayout = dynamic(() => import('@/components/layout/mainLayout'), {
-    ssr: false,
-})
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -26,8 +11,9 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import Script from 'next/script'
-import ClientSideOnly from '@/components/ClientSideOnly'
+import ClientShell from '@/components/ClientShell'
 import NoScriptLayout from '@/components/NoScriptLayout'
+import { headers } from 'next/headers'
 
 type Props = {
     params: { locale: Locale }
@@ -144,10 +130,11 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const AppProviders = dynamic(() => import('@/appProviders'), { ssr: false })
-    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'), {
-        ssr: false,
-    })
+
+    // Check if current path is product page
+    const headersList = headers()
+    const pathname = headersList.get('x-pathname') || ''
+    const isProductPage = pathname.includes('/product/')
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
@@ -180,11 +167,13 @@ export default async function LocaleLayout({
 
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
-                    <ClientSideOnly
-                        fallback={<NoScriptLayout>{children}</NoScriptLayout>}
-                    >
-                        {children}
-                    </ClientSideOnly>
+                    <noscript>
+                        {/* این محتوا فقط وقتی JS خاموش است نمایش داده می‌شود */}
+                        <NoScriptLayout>{children}</NoScriptLayout>
+                    </noscript>
+
+                    {/* این بخش برای حالت معمولی JS فعال است */}
+                    <ClientShell fallback={null}>{children}</ClientShell>
                 </NextIntlClientProvider>
             </body>
         </html>
