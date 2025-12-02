@@ -52,8 +52,6 @@ export default async function IndexPage({
         firstFourCategoryBanners,
     } = widgets
 
-    console.log(widgets)
-
     return (
         <div id="landing-main" className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
