@@ -32,6 +32,7 @@ export type ProductPLP = {
         url: string
         fileId: string
         priority?: number
+        altText: null | string
     }[]
     viewsCount?: string
     review?: {
