@@ -22,6 +22,7 @@ import { useOnClickOutside } from 'usehooks-ts'
 import ShowDateAndTime from '../ShowDateAndTime'
 import formatDate from '@/lib/formatDate'
 import { Calendar } from 'iconsax-react'
+import { SelectedValue } from 'react-day-picker'
 
 interface SignUpProps {
     className?: string
@@ -43,7 +44,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
-    const [date, setDate] = useState<string | undefined>(String(maxAge))
+    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
         watch,
@@ -57,7 +58,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
     useEffect(() => {
         if (date) {
-            setValue('birthDate', date)
+            setValue('birthDate', formatDate(date.toISOString()))
         }
     }, [date, setValue])
 
@@ -205,15 +206,17 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     <Calendar size={20} />
                 </Button>
                 {isDatePickerOpen && (
-                    <div className="absolute bottom-full left-1/2 z-[9999] mb-1 w-full -translate-x-1/2">
+                    <div className="absolute bottom-full left-1/2 z-[999999] mb-1 w-full -translate-x-1/2">
                         <CustomCalendar
-                            date={date}
-                            setDate={setDate}
+                            mode="single"
+                            selected={date}
+                            onSelect={(d) => {
+                                setIsDatePickerOpen(false)
+                                setDate(d)
+                            }}
                             minAge={minAge}
                             maxAge={maxAge}
-                            calendarSelectedDayClassName="!bg-green-500 text-white"
-                            calendarClassName="!w-full"
-                            onDateChange={() => setIsDatePickerOpen(false)}
+                            className="mx-auto"
                         />
                     </div>
                 )}

@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useRef, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
@@ -22,6 +22,11 @@ import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useParams as useParamsNext } from 'next/navigation'
 import { InputType } from './VerifyEmailOrMobile'
+import { useOnClickOutside } from 'usehooks-ts'
+import { SelectedValue } from 'react-day-picker'
+import ShowDateAndTime from '../ShowDateAndTime'
+import { Calendar } from 'iconsax-react'
+import CustomCalendar from '../customCalendar'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -41,6 +46,14 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const { locale } = useParamsNext()
     const { param } = useParams()
     const token = param(ParamsEnum.token)
+
+    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
+    const datePickerRef = useRef<HTMLDivElement | null>(null)
+    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
+    const today = new Date()
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 13
+    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
         watch,
@@ -137,7 +150,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 error={errors?.phone?.message}
             />
 
-            <div className="mx-auto flex w-full flex-row items-center justify-center">
+            {/* <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
@@ -208,6 +221,43 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     })}
                     error={errors?.birthDate?.message}
                 />
+            </div> */}
+
+            <div
+                className="relative flex w-full flex-col gap-1"
+                ref={datePickerRef}
+            >
+                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
+                    {t('select-date-of-birth')}{' '}
+                </label>
+                <Button
+                    type="button"
+                    variant="outline"
+                    id="date"
+                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
+                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+                >
+                    {date ? (
+                        <ShowDateAndTime date={date} showDate />
+                    ) : (
+                        t('select-date-of-birth')
+                    )}
+                    <Calendar size={20} />
+                </Button>
+                {isDatePickerOpen && (
+                    <div className="absolute bottom-full left-1/2 z-[999999] mb-1 w-full -translate-x-1/2">
+                        <CustomCalendar
+                            mode="single"
+                            selected={date}
+                            onSelect={(d) => {
+                                setIsDatePickerOpen(false)
+                                setDate(d)
+                            }}
+                            minAge={minAge}
+                            maxAge={maxAge}
+                        />
+                    </div>
+                )}
             </div>
 
             <Button

@@ -35,6 +35,8 @@ export default async function IndexPage({
         carouselFaqSection,
     } = widgets
 
+    console.log(widgets)
+
     return (
         <div className="mt-8 flex flex-col justify-start gap-10">
             {carouselHeroSection?.data && (
