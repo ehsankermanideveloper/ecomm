@@ -53,7 +53,7 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
+        <div id="landing-main" className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
                     slides={carouselHeroSection?.data ?? []}
@@ -88,10 +88,10 @@ export default async function IndexPage({
                     />
                 )}
 
-            {hotProductsOfTheWeek && (
+            {hotProductTorToday && (
                 <ProductGrid
-                    {...hotProductsOfTheWeek}
-                    subTitle={hotProductsOfTheWeek?.description}
+                    {...hotProductTorToday}
+                    subTitle={hotProductTorToday?.description}
                 />
             )}
 
@@ -104,6 +104,7 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
+                    className="h-[183px]"
                 />
             )}
 
@@ -127,13 +128,12 @@ export default async function IndexPage({
                 data={fakeDataProduct}
             /> */}
 
-            {/* fake data */}
-            {/* {hotProductsOfTheWeek && (
+            {hotProductsOfTheWeek && (
                 <ProductGrid
                     {...hotProductsOfTheWeek}
-                    subTitle="محصولاتی که امروز بیشترین فروش را داشته‌اند — ببینید مردم چه چیزی را دوست دارند!"
+                    subTitle={hotProductsOfTheWeek?.description}
                 />
-            )} */}
+            )}
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
@@ -202,6 +202,7 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
+                    className="h-[222px]"
                 />
             )}
 
@@ -256,13 +257,6 @@ export default async function IndexPage({
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
             )} */}
 
-            {alwaysNeededInHome && (
-                <CarouselProducts
-                    {...alwaysNeededInHome}
-                    // discountTime="2025-12-31T23:59:59Z"
-                />
-            )}
-
             {/* Last View Products */}
             <LastViewProducts />
 
@@ -271,6 +265,13 @@ export default async function IndexPage({
 
             {/* fake data */}
             {/* <BannerGrid style="1" /> */}
+
+            {alwaysNeededInHome && (
+                <CarouselProducts
+                    {...alwaysNeededInHome}
+                    // discountTime="2025-12-31T23:59:59Z"
+                />
+            )}
 
             {/* fake data */}
             {/* <CarouselProducts
