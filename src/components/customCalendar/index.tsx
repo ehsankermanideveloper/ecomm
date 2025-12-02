@@ -2,12 +2,10 @@ import {
     Calendar,
     CalendarProps,
     DayValue,
-    Locale,
 } from '@amir04lm26/react-modern-calendar-date-picker'
 import moment from 'moment-jalaali'
 import { useParams } from 'next/navigation'
-import { Dispatch, SetStateAction, useCallback, useEffect } from 'react'
-import { calendarDari, calendarEN, calendarPS } from './calendarLocal'
+import { Dispatch, SetStateAction, useCallback } from 'react'
 
 interface CalendarLocale {
     'fa-AF': 'fa' | 'en'

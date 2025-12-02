@@ -274,7 +274,7 @@ export default async function getWidgetsData({
     const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
         '/v1/market/widgets',
         {
-            // headers: locale ? { 'Accept-Language': locale } : {},
+            headers: locale ? { 'Accept-Language': locale } : {},
             next: { revalidate: 2 * 60 },
         }
     ).then((r) => r?.json())

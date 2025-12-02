@@ -53,7 +53,7 @@ export default async function IndexPage({
     } = widgets
 
     return (
-        <div className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
+        <div id="landing-main" className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
                     slides={carouselHeroSection?.data ?? []}
