@@ -111,7 +111,7 @@ export default function MobileProductPage({ productSSR, faqList }: IProps) {
 
                     <hr className="border-gray-200" />
 
-                    <ProductFaq faqList={faqList} />
+                    <ProductFaq />
                 </div>
             </div>
 
