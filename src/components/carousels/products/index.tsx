@@ -27,6 +27,7 @@ type Props = WidgetsType<ProductPLP> & {
     countdownProps?: Partial<
         Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
     >
+    style?: '1' | '2'
 }
 
 export default function CarouselProducts({
@@ -43,6 +44,7 @@ export default function CarouselProducts({
     loading = false,
     skeletonCount = 4,
     countdownProps,
+    style = '1',
 }: Props) {
     const id = useIdGen()
 
@@ -122,7 +124,13 @@ export default function CarouselProducts({
                 {children ??
                     data?.map((product) => (
                         <SwiperSlide key={product?.productId}>
-                            <CardProduct {...product} version="v1.1" />
+                            {style === '1' && (
+                                <CardProduct {...product} version="v1.1" />
+                            )}
+
+                            {style === '2' && (
+                                <ProductDetailsItem product={product} />
+                            )}
                         </SwiperSlide>
                     ))}
             </Carousel>

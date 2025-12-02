@@ -780,5 +780,15 @@
     "add-review-description": "به ما بگویید درباره این محصول چه فکری می‌کنید — بازخورد شما به سایر خریداران کمک می‌کند تصمیم بهتری بگیرند و به ما امکان می‌دهد محصولات خود را بهبود دهیم!",
     "more-options": "گزینه‌های بیشتر",
     "see-all-reviews": "مشاهده همه نظرات",
-    "user-reviews": "نظرات کاربران"
+    "user-reviews": "نظرات کاربران",
+    "product-not-found-title": "404 - محصول یافت نشد",
+    "product-not-found-h1": "404",
+    "product-not-found-h2": "محصول مورد نظر پیدا نشد",
+    "product-not-found-p": "متاسفانه محصولی با این مشخصات در فروشگاه یافت نشد.",
+    "product-not-found-a": "بازگشت به صفحه اصلی",
+    "product-deleted-title": "410 - محصول ناموجود",
+    "product-deleted-h1": "410",
+    "product-deleted-h2": "محصول مورد نظر حذف شده است",
+    "product-deleted-p": "این محصول دیگر در دسترس نیست و به صورت دائمی حذف شده است.",
+    "product-deleted-a": "بازگشت به صفحه اصلی"
 }

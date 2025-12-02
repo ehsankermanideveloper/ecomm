@@ -2,10 +2,10 @@
 
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
-import { usePathname, useRouter } from '@/navigation'
+import {  useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { FormEvent, useCallback, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 
@@ -46,6 +46,7 @@ const Content: FC<ContentProps> = ({
     const searchParams = useSearchParams()
     const { sort } = useFilterQuery()
     const pathname = usePathname()
+
     const { push, replace } = useRouter()
     const searchRef = useRef<HTMLInputElement>(null)
     const t = useTranslations()

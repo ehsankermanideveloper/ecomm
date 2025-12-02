@@ -15,7 +15,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
     return (
         <div className="flex gap-3 rounded-2xl border border-grayscale-200 p-2">
             <Image
-                className="rounded-2xl"
+                className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.gallery?.[0]?.file?.link ?? ''}
                 alt={product?.name || ''}
                 width={120}
@@ -36,7 +36,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                     </span>
                 </div>
 
-                <ul className="flex flex-wrap gap-6">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {product?.fieldsValue
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }) => (
@@ -63,23 +63,35 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                                 {type === 'color' &&
                                     options?.map((item) => (
                                         <div
+                                            className="flex items-center gap-1"
                                             key={item?.name}
-                                            className="size-4 rounded-full"
-                                            style={{
-                                                backgroundColor: item?.value,
-                                            }}
-                                        />
+                                        >
+                                            <div
+                                                className="size-4 rounded-full"
+                                                style={{
+                                                    backgroundColor:
+                                                        item?.value,
+                                                }}
+                                            />
+                                            <span className="text-sm text-gray-950">
+                                                {item?.name}
+                                            </span>
+                                        </div>
                                     ))}
                             </li>
                         ))}
                 </ul>
 
-                <div className="flex items-center">
-                    <span className="text-sm text-grayscale-600">
-                        {t('upc-id')}:
-                    </span>
-                    <span className="text-sm font-semibold text-grayscale-950"></span>
-                </div>
+                {!!product?.productIdentifier && (
+                    <div className="flex items-center">
+                        <span className="text-sm text-grayscale-600">
+                            {t('upc-id')}:
+                        </span>
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {product?.productIdentifier}
+                        </span>
+                    </div>
+                )}
 
                 <ShowPrice
                     className="text-lg font-bold"

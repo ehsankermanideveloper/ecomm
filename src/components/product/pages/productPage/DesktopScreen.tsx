@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -15,6 +16,8 @@ import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
+import ContainerPrimary from '@/components/containers/primary'
+import ProductStickyHeader from './components/ProductStickyHeader'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -25,6 +28,7 @@ interface IProps {
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
     faqList: TFaqItem[]
+    videoLink?: string
 }
 
 export default function DesktopScreen({
@@ -36,10 +40,23 @@ export default function DesktopScreen({
     description,
     fieldsValue,
     faqList,
+    videoLink,
 }: IProps) {
+    const [isStickyVisible, setIsStickyVisible] = useState(false)
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsStickyVisible(window.scrollY > 120)
+        }
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
+
     return (
-        <section className="hidden flex-col gap-16 px-16 pb-16 lg:flex">
-            <div className="grid grid-cols-12 gap-6">
+        <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
+            <ProductStickyHeader isVisible={isStickyVisible} />
+
+            <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={
@@ -66,6 +83,7 @@ export default function DesktopScreen({
                         description={description}
                         fieldsValue={fieldsValue}
                         faqList={faqList}
+                        videoLink={videoLink}
                     />
 
                     {sellers.length > 0 && <Sellers />}
@@ -74,7 +92,7 @@ export default function DesktopScreen({
                 <div id="left-container" className="col-span-5 pe-2">
                     <ProductInfo productSSR={productSSR} />
                 </div>
-            </div>
+            </ContainerPrimary>
 
             <RelatedProduct
                 categorySlug={product?.category?.slug}
