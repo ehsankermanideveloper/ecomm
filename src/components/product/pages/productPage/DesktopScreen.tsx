@@ -53,9 +53,10 @@ export default function DesktopScreen({
     }, [])
 
     return (
-        <section className="hidden flex-col gap-16 pb-16 lg:flex">
-            <div className="grid grid-cols-12 gap-6">
-                <ProductStickyHeader isVisible={isStickyVisible} />
+        <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
+            <ProductStickyHeader isVisible={isStickyVisible} />
+
+            <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={
@@ -92,7 +93,8 @@ export default function DesktopScreen({
                 <div id="left-container" className="col-span-5 pe-2">
                     <ProductInfo productSSR={productSSR} />
                 </div>
-            </div>
+            </ContainerPrimary>
+
             <RelatedProduct
                 categorySlug={product?.category?.slug}
                 productId={product?.id}
