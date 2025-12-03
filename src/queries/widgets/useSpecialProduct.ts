@@ -6,7 +6,7 @@ import { WidgetsType } from './getWidgetsData'
 import useUserData from '../user/useUserData'
 
 export default function useSpecialProduct() {
-    const { userData } = useUserData()
+    const { accessToken } = useUserData()
     return useQuery({
         queryKey: ['trend-products'],
         queryFn: async (): Promise<Response<WidgetsType<ProductPLP>>> =>
@@ -14,6 +14,6 @@ export default function useSpecialProduct() {
                 r.json()
             ),
 
-        enabled: !!userData,
+        enabled: !!accessToken,
     })
 }

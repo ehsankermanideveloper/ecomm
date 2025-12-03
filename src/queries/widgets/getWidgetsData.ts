@@ -2,6 +2,8 @@ import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categori
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
+import { Locale } from '@/i18n/routing'
+import { defaultLocale } from '@/config'
 
 export enum Device {
     'desktop',
@@ -266,24 +268,18 @@ export type WidgetsResultType =
     | SecondFourCategoryBanners
     | FirstFourCategoryBanners
 
+export const revalidate = 2 * 60
+
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export default async function getWidgetsData({
     locale,
 }: {
-    locale?: string
+    locale?: Locale
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
-        '/v1/market/widgets',
-        {
-            headers: locale ? { 'Accept-Language': locale } : {},
-            next: { revalidate: 2 * 60 },
-        }
+    const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
+        `${apiUrl}/v1/market/widgets`,
+        { headers: { 'Accept-Language': locale ?? defaultLocale } }
     ).then((r) => r?.json())
-
-    // const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
-    //     await fetch(`${baseUrl}/market/widgets`, {
-    //         headers: { 'Accept-Language': locale || defaultLocale || 'en' },
-    //         next: { revalidate: 600 },
-    //     }).then((r) => r?.json())
 
     const widgets = widgetsResponse?.result || []
 

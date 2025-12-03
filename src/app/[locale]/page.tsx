@@ -10,7 +10,7 @@ import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
-import { Locale } from '@/i18n/routing'
+import { Locale, routing } from '@/i18n/routing'
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
@@ -34,7 +34,7 @@ const SpecialProducts = dynamic(
 export default async function IndexPage({
     params: { locale },
 }: {
-    params: { locale: string }
+    params: { locale: Locale }
 }) {
     const widgets = await getWidgetsData({ locale })
 
