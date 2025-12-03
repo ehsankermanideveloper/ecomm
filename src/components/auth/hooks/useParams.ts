@@ -1,3 +1,4 @@
+'use client'
 import { TypeOfAction } from '@/queries/auth'
 
 import { useSearchParams } from 'next/navigation'
@@ -20,7 +21,7 @@ type ParamsType = {
     birthDate?: string
     typeOfUserName?: InputType
     ttl?: number
-    message?:string
+    message?: string
 }
 
 export enum ParamsEnum {
@@ -38,7 +39,7 @@ export enum ParamsEnum {
     birthDate = 'birthDate',
     typeOfUserName = 'typeOfUserName',
     ttl = 'ttl',
-    message="message"
+    message = 'message',
 }
 
 const useParams = () => {

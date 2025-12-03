@@ -391,7 +391,7 @@ export default async function getWidgetsData({
     )
     const firstFourCategoryBanners = widgets.find(
         (widget): widget is FirstFourCategoryBanners =>
-            widget?.typeName === 'second_four_category_banners'
+            widget?.typeName === 'first_four_category_banners'
     )
 
     return {

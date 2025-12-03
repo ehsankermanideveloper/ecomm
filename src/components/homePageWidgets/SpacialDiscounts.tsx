@@ -24,18 +24,18 @@ export default function SpacialDiscounts({
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
                 <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
                     <Link href={href as any}>
-                        <Image
-                            alt="Spacial Discounts"
-                            className="w-full"
-                            width={300}
-                            height={300}
-                            src={'/widgets-SpacialDiscounts/1.png'}
-                        />
+                        <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-2xl">
+                            {title}
+                        </p>
                     </Link>
+                    <Image
+                        alt="Popular Product"
+                        className="w-full"
+                        width={300}
+                        height={300}
+                        src={'/widgets-SpacialDiscounts/2.svg'}
+                    />
 
-                    <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-3xl">
-                        {title}
-                    </p>
                     {/* <DiscountCountdown
                         endDate="2025-12-31T23:59:59Z"
                         onExpire={() => console.log('expired')}

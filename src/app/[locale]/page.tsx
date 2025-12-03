@@ -15,10 +15,21 @@ import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
 import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
-import LastViewProducts from '@/components/carousels/last-view-products'
-import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
 import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import { Suspense } from 'react'
+
+import dynamic from 'next/dynamic'
+
+const LastViewProducts = dynamic(
+    () => import('@/components/carousels/last-view-products')
+)
+const TrendingProductsV2 = dynamic(
+    () => import('@/components/carousels/trending-products-v2')
+)
+const SpecialProducts = dynamic(
+    () => import('@/components/carousels/special-products')
+)
 
 export default async function IndexPage({
     params: { locale },
@@ -61,23 +72,16 @@ export default async function IndexPage({
                 />
             )}
             <FaqSection slides={carouselFaqSection?.data ?? []} />
+
             {productCategoryWidget && (
                 <CarouselCategories
                     title={productCategoryWidget?.title}
                     data={productCategoryWidget}
                 />
             )}
-
-            {/* fake data */}
-            {/* <CarouselProducts
-                title="پیشنهادهای ویژه برای شما"
-                subTitle="پیشنهادهایی بر اساس سلیقه و عادت‌های خرید شما."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            /> */}
+            <Suspense>
+                <SpecialProducts />
+            </Suspense>
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -193,7 +197,7 @@ export default async function IndexPage({
                 />
             )}
 
-            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+            {/* {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
                     img={
@@ -204,7 +208,7 @@ export default async function IndexPage({
                     }
                     className="h-[222px]"
                 />
-            )}
+            )} */}
 
             {/* Customer Favorites */}
             <CarouselProducts
@@ -258,10 +262,14 @@ export default async function IndexPage({
             )} */}
 
             {/* Last View Products */}
-            <LastViewProducts />
+            <Suspense>
+                <LastViewProducts />
+            </Suspense>
 
             {/* Trend Products */}
-            <TrendingProductsV2 />
+            <Suspense>
+                <TrendingProductsV2 />
+            </Suspense>
 
             {/* fake data */}
             {/* <BannerGrid style="1" /> */}
