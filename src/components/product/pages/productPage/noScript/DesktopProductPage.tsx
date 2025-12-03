@@ -1,4 +1,9 @@
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import {
+    AttributesProps,
+    InstancesProps,
+    Product,
+    SuggestedInstanceProps,
+} from '@/components/product/type'
 import { Separator } from '@/components/ui/separator'
 import Attributes from './Attributes'
 import Breadcrumb from './Breadcrumb'
@@ -19,25 +24,25 @@ import Specifications from './Specifications'
 import WarrantySection from './WarrantySection'
 
 interface IProps {
-    productSSR: GetProductBySlugResult
+    p: Product
+    attributes: AttributesProps[]
+    suggestedInstances: SuggestedInstanceProps[]
+    price: number
+    currencySymbol: string
     faqList: any[]
 }
 
-export default function DesktopProductPage({ productSSR, faqList }: IProps) {
-    const p = productSSR.product
-    const instances = productSSR.instances
-    const attributes = productSSR.attributes
-    const suggestedInstances = productSSR.suggestedProductInstances
-
+export default function DesktopProductPage({
+    p,
+    attributes,
+    suggestedInstances,
+    price,
+    currencySymbol,
+    faqList,
+}: IProps) {
     if (!p) {
         return <div>محصول یافت نشد</div>
     }
-
-    const price = suggestedInstances?.[0]?.price
-    const currencySymbol =
-        suggestedInstances?.[0]?.formattedPrice?.fixed?.currency?.symbol ||
-        'AFN'
-    const imageUrl = p.galleries?.[0]?.file?.link
 
     return (
         <>
@@ -99,6 +104,8 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
                         productName={p.name}
                         price={price}
                         currencySymbol={currencySymbol}
+                        rating={0}
+                        totalReviews={0}
                     />
 
                     {/* Separator */}
