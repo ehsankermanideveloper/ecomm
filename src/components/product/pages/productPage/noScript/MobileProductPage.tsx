@@ -1,46 +1,54 @@
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import {
+    AttributesProps,
+    Product,
+    SuggestedInstanceProps,
+} from '@/components/product/type'
 import Attributes from './Attributes'
 import Breadcrumb from './Breadcrumb'
 import ButtonAddToCart from './ButtonAddToCart'
+import CustomerRatings from './CustomerRatings'
 import DeliverySection from './DeliverySection'
 import Highlights from './Highlights'
-import MobileGallery from './MobileGallery'
 import ProductDescription from './ProductDescription'
 import ProductFaq from './ProductFaq'
+import ProductGallery from './ProductGallery'
 import ProductGridSkeleton from './ProductGridSkeleton'
-import CustomerRatings from './CustomerRatings'
 import ProductTitleSection from './ProductTitleSection'
 import ReturnPolicy from './ReturnPolicy'
 import Services from './Services'
-import ShowProperties from './ShowProperties'
 import ShopSection from './ShopSection'
+import ShowProperties from './ShowProperties'
 import Specifications from './Specifications'
 import WarrantySection from './WarrantySection'
 
 interface IProps {
-    productSSR: GetProductBySlugResult
+    p: Product
+    attributes: AttributesProps[]
+    suggestedInstances: SuggestedInstanceProps[]
+    price: number
+    currencySymbol: string
     faqList: any[]
 }
 
-export default function MobileProductPage({ productSSR, faqList }: IProps) {
-    const p = productSSR.product
-    const instances = productSSR.instances
-    const attributes = productSSR.attributes
-    const suggestedInstances = productSSR.suggestedProductInstances
-
+export default function MobileProductPage({
+    p,
+    attributes,
+    suggestedInstances,
+    price,
+    currencySymbol,
+    faqList,
+}: IProps) {
     if (!p) {
         return <div>محصول یافت نشد</div>
     }
 
-    const price = suggestedInstances?.[0]?.price
-    const currencySymbol =
-        suggestedInstances?.[0]?.formattedPrice?.fixed?.currency?.symbol ||
-        'AFN'
-
     return (
         <>
             {/* Mobile Gallery */}
-            <MobileGallery galleries={p.galleries || []} productName={p.name} />
+            <ProductGallery
+                galleries={p.galleries || []}
+                productName={p.name}
+            />
 
             {/* Breadcrumb */}
             <div className="pt-10">
@@ -51,12 +59,14 @@ export default function MobileProductPage({ productSSR, faqList }: IProps) {
             </div>
 
             {/* Product Information */}
-            <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+            <div className="flex flex-col gap-4">
                 <ProductTitleSection
                     brandTitle={p.brand?.title}
                     productName={p.name}
                     price={price}
                     currencySymbol={currencySymbol}
+                    rating={0}
+                    totalReviews={0}
                 />
 
                 {/* Separator */}
@@ -78,7 +88,7 @@ export default function MobileProductPage({ productSSR, faqList }: IProps) {
             </div>
 
             {/* Product Data */}
-            <div className="mt-8 flex flex-col gap-5">
+            <div className="flex flex-col gap-5">
                 <Services />
 
                 <hr className="border-gray-200" />
