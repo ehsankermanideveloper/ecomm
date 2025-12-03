@@ -18,6 +18,8 @@ export default function WarrantySection() {
                 <ShieldTick size="24" />
                 بازگشت رایگان تا 10 روز
             </div>
+
+            <hr className="border-gray-200 md:hidden" />
         </section>
     )
 }
