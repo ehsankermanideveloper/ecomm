@@ -17,6 +17,7 @@ import { usePathname, useRouter } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Add } from 'iconsax-react'
+import useParams from '@/components/auth/hooks/useParams'
 
 type Props = {
     open?: boolean
@@ -43,7 +44,7 @@ export default function CustomModal({
     isAuth,
     onCloseUrl,
 }: Props) {
-    const pathname = usePathname()
+    const {clearParams}=useParams()
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
@@ -74,8 +75,9 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        // if (!!open && !onCloseUrl)
-        //     router.push(pathname as any, { scroll: false })
+        if (!!open && !onCloseUrl)
+            clearParams()
+        
     }
 
     if (isDesktop) {

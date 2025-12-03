@@ -1,28 +1,25 @@
+import formatDate from '@/lib/formatDate'
 import { cn } from '@/lib/utils'
-import { useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import { InputWithActionButton } from '../form/inputWithActionButton'
-import { Button } from '../ui/button'
-import useParams from './hooks/useParams'
-import moment from 'moment-jalaali'
 import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
 import { format, parse } from 'date-fns'
-import { ChevronDownIcon } from 'lucide-react'
+import { Calendar } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
+import { useEffect, useRef, useState, type FC } from 'react'
+import { SelectedValue } from 'react-day-picker'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { useOnClickOutside } from 'usehooks-ts'
 import CustomCalendar from '../customCalendar'
+import { InputWithActionButton } from '../form/inputWithActionButton'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
-import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
+import ShowDateAndTime from '../ShowDateAndTime'
+import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import { useOnClickOutside } from 'usehooks-ts'
-import ShowDateAndTime from '../ShowDateAndTime'
-import formatDate from '@/lib/formatDate'
-import { Calendar } from 'iconsax-react'
-import { SelectedValue } from 'react-day-picker'
+import useParams from './hooks/useParams'
 
 interface SignUpProps {
     className?: string
@@ -88,10 +85,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     ...result,
                     lastName: getValues('lastName'),
                     firstName: getValues('firstName'),
-                    birthDate: format(
-                        parse(getValues('birthDate'), 'yyyy-mm-dd', new Date()),
-                        'yyyy-mm-dd'
-                    ),
+                    birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
@@ -110,10 +104,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 type: TypeOfAction.SIGNUP,
                 lastName: getValues('lastName'),
                 firstName: getValues('firstName'),
-                birthDate: format(
-                    parse(getValues('birthDate'), 'yyyy-mm-dd', new Date()),
-                    'yyyy-mm-dd'
-                ),
+                birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
                 formType: FormType.getVerificationCode,
                 codeTime: sendCodeResult?.result?.ts,
