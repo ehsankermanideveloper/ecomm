@@ -62,10 +62,11 @@ export async function generateMetadata({
     const description =
         category?.metaDescription ||
         `خرید آنلاین ${category?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${category?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
-    const canonical =
-        category?.seoCanonicalTag || isDefaultLocale
-            ? `/search/${slug}`
-            : `/${locale}/search/${slug}`
+    const canonical = category?.seoCanonicalTag
+        ? category.seoCanonicalTag
+        : isDefaultLocale
+          ? `/search/${slug}`
+          : `/${locale}/search/${slug}`
     const follow = category?.seoFollow ?? true
     const index = category?.seoIndex ?? true
     const imageUrl = category?.image?.link || '/logo.png'
