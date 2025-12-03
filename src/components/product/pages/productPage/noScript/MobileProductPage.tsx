@@ -40,15 +40,10 @@ export default function MobileProductPage({ productSSR, faqList }: IProps) {
     return (
         <>
             {/* Mobile Gallery */}
-            <div className="col-span-12">
-                <MobileGallery
-                    galleries={p.galleries || []}
-                    productName={p.name}
-                />
-            </div>
+            <MobileGallery galleries={p.galleries || []} productName={p.name} />
 
             {/* Breadcrumb */}
-            <div className="col-span-12 pt-10">
+            <div className="pt-10">
                 <Breadcrumb
                     categories={p.category?.hierarchyCategories || []}
                     productName={p.name}
@@ -56,92 +51,82 @@ export default function MobileProductPage({ productSSR, faqList }: IProps) {
             </div>
 
             {/* Product Information */}
-            <div className="col-span-12">
-                <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
-                    <ProductTitleSection
-                        brandTitle={p.brand?.title}
-                        productName={p.name}
-                        price={price}
-                        currencySymbol={currencySymbol}
-                    />
+            <div className="flex flex-col gap-4 rounded-lg bg-white p-4">
+                <ProductTitleSection
+                    brandTitle={p.brand?.title}
+                    productName={p.name}
+                    price={price}
+                    currencySymbol={currencySymbol}
+                />
 
-                    {/* Separator */}
-                    <hr className="border-gray-200" />
+                {/* Separator */}
+                <hr className="border-gray-200" />
 
-                    {p && !p.isSimpleProduct && (
-                        <Attributes attributes={attributes || []} />
-                    )}
+                {p && !p.isSimpleProduct && (
+                    <Attributes attributes={attributes || []} />
+                )}
 
-                    <ShowProperties
-                        fieldsValue={suggestedInstances?.[0]?.fieldsValue || []}
-                    />
+                <ShowProperties
+                    fieldsValue={suggestedInstances?.[0]?.fieldsValue || []}
+                />
 
-                    <WarrantySection />
+                <WarrantySection />
 
-                    <DeliverySection />
+                <DeliverySection />
 
-                    <ShopSection store={suggestedInstances?.[0]?.store} />
-                </div>
+                <ShopSection store={suggestedInstances?.[0]?.store} />
+            </div>
 
-                {/* Product Data */}
-                <div className="mt-8 flex flex-col gap-5">
-                    <Services />
+            {/* Product Data */}
+            <div className="mt-8 flex flex-col gap-5">
+                <Services />
 
-                    <hr className="border-gray-200" />
+                <hr className="border-gray-200" />
 
-                    {/* About Item Title */}
-                    <span className="text-xl font-bold text-grayscale-950">
-                        درباره این محصول
-                    </span>
+                {/* About Item Title */}
+                <span className="text-xl font-bold text-grayscale-950">
+                    درباره این محصول
+                </span>
 
-                    <Highlights highlights={p.highlights || []} />
+                <Highlights highlights={p.highlights || []} />
 
-                    <hr className="border-gray-200" />
+                <hr className="border-gray-200" />
 
-                    <ProductDescription description={p.description} />
+                <ProductDescription description={p.description} />
 
-                    <hr className="border-gray-200" />
+                <hr className="border-gray-200" />
 
-                    <Specifications
-                        fieldsValue={suggestedInstances?.[0]?.fieldsValue || []}
-                    />
-                    <hr className="border-gray-200" />
+                <Specifications
+                    fieldsValue={suggestedInstances?.[0]?.fieldsValue || []}
+                />
+                <hr className="border-gray-200" />
 
-                    <ReturnPolicy />
+                <ReturnPolicy />
 
-                    <hr className="border-gray-200" />
+                <hr className="border-gray-200" />
 
-                    <ProductFaq />
-                </div>
+                <ProductFaq />
             </div>
 
             {/* محصولات مرتبط با این کالا */}
-            <div className="col-span-12">
-                <ProductGridSkeleton
-                    title="محصولات مرتبط با این کالا"
-                    itemCount={5}
-                />
-            </div>
+            <ProductGridSkeleton
+                title="محصولات مرتبط با این کالا"
+                itemCount={5}
+            />
 
             {/* ترندهای فعلی */}
-            <div className="col-span-12">
-                <ProductGridSkeleton title="ترندهای فعلی" itemCount={5} />
-            </div>
+            <ProductGridSkeleton title="ترندهای فعلی" itemCount={5} />
 
             {/* امتیاز و نظرات مشتریان */}
-            <div className="col-span-12">
-                <CustomerRatings />
-            </div>
+            <CustomerRatings />
 
             {/* Sticky Bottom Bar */}
-            <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200 bg-white p-4">
-                <div className="flex flex-col items-start gap-2">
-                    <div className="text-lg font-bold text-grayscale-950">
-                        {suggestedInstances?.[0]?.formattedPrice?.fixed?.value?.toLocaleString()}{' '}
-                        {currencySymbol}
-                    </div>
-                    <ButtonAddToCart />
+            <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm">
+                <div className="text-lg font-bold text-grayscale-950">
+                    {suggestedInstances?.[0]?.formattedPrice?.fixed?.value?.toLocaleString()}{' '}
+                    {currencySymbol}
                 </div>
+                <ButtonAddToCart />
             </div>
         </>
     )
