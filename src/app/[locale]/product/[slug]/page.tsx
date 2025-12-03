@@ -165,7 +165,7 @@ export default async function ProductPageComponent({
     const productJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: `${p?.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
+        name: `${p.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
         sku: p?.sku || undefined,
         brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
         model: model,
