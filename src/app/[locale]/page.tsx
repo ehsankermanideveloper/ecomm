@@ -19,6 +19,7 @@ import LastViewProducts from '@/components/carousels/last-view-products'
 import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
 import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
+import SpecialProducts from '@/components/carousels/special-products'
 
 export default async function IndexPage({
     params: { locale },
@@ -61,6 +62,7 @@ export default async function IndexPage({
                 />
             )}
             <FaqSection slides={carouselFaqSection?.data ?? []} />
+
             {productCategoryWidget && (
                 <CarouselCategories
                     title={productCategoryWidget?.title}
@@ -68,16 +70,7 @@ export default async function IndexPage({
                 />
             )}
 
-            {/* fake data */}
-            {/* <CarouselProducts
-                title="پیشنهادهای ویژه برای شما"
-                subTitle="پیشنهادهایی بر اساس سلیقه و عادت‌های خرید شما."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            /> */}
+            <SpecialProducts />
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
