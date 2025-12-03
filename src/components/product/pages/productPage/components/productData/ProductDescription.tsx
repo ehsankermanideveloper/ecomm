@@ -31,7 +31,7 @@ const ProductDescription: FC<IProps> = ({ description }) => {
                         className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                         aria-label="description"
                     >
-                        {t('descriptions')}
+                        <h3>{t('descriptions')}</h3>
                     </AccordionTrigger>
 
                     <AccordionContent>

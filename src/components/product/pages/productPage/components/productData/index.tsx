@@ -13,6 +13,7 @@ import ProductFaq from './productFaq'
 import { Separator } from '@/components/ui/separator'
 
 interface IProps {
+    productName: string
     highlights: Product['highlights']
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
@@ -21,6 +22,7 @@ interface IProps {
 }
 
 const ProductData: FC<IProps> = ({
+    productName,
     highlights,
     description,
     fieldsValue,
@@ -34,9 +36,9 @@ const ProductData: FC<IProps> = ({
             <Services />
             <Separator />
 
-            <span className="text-xl font-bold text-grayscale-950">
-                {t('about-item')}
-            </span>
+            <h2 className="text-xl font-bold text-grayscale-950">
+                {t('about-item')} ({productName})
+            </h2>
 
             {highlights && highlights?.length > 0 && (
                 <>

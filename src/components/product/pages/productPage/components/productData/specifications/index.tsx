@@ -32,7 +32,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                     hasIcon={fieldsValue?.length > openSpecificationsCount}
                     className="text-base font-bold text-grayscale-950 hover:no-underline lg:text-lg"
                 >
-                    {t('specification')}
+                    <h2>{t('specification')}</h2>
                 </AccordionTrigger>
 
                 {(fieldsValue ?? [])?.length > 0 ? (

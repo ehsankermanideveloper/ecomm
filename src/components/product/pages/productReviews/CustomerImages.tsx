@@ -25,9 +25,9 @@ const CustomerImages: FC<IProps> = ({ imagesList }) => {
                 onOpenChange={setIsDialogOpen}
             />
 
-            <h3 className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
+            <span className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
                 {t('customer-images')}
-            </h3>
+            </span>
 
             <div className="flex w-full items-center gap-4">
                 {imagesList?.slice(0, thumbnailLimit)?.map((file, idx) => (
