@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button'
+
 interface AttributeValue {
     optionId: string
     name: string
@@ -21,22 +23,28 @@ export default function Attributes({ attributes }: AttributesProps) {
 
     return (
         <>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col gap-6">
                 {attributes.map((item, index) => (
                     <li key={index}>
                         {item?.field.type === 'select' && (
-                            <div className="flex flex-col gap-1">
-                                <span className="text-lg font-medium text-grayscale-700">
-                                    {item.field.name}:
-                                </span>
+                            <div className="mt-0 text-base">
+                                <div className="flex items-center gap-1 text-lg text-black">
+                                    <span className="font-medium text-grayscale-700">
+                                        {item.field.name}:
+                                    </span>
+                                    <span className="inline-block min-w-10 font-bold text-grayscale-950">
+                                        {/* selected value - not needed for noScript */}
+                                    </span>
+                                </div>
                                 <div className="flex gap-3 px-1 py-5 lg:mt-3 lg:flex-wrap lg:p-0">
                                     {item.value?.map((option) => (
-                                        <button
+                                        <Button
                                             key={option.optionId}
-                                            className="relative w-min whitespace-nowrap rounded-lg border border-grayscale-300 px-3 py-2 text-lg font-medium hover:border-primary-500"
+                                            variant="outline"
+                                            className="relative w-min rounded-lg border text-lg font-medium hover:border-primary-500"
                                         >
                                             {option.name}
-                                        </button>
+                                        </Button>
                                     ))}
                                 </div>
                             </div>
