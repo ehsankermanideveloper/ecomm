@@ -5,7 +5,6 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
-import CopyRight from './copyRight'
 
 interface indexProps {}
 
@@ -24,9 +23,6 @@ const Footer: FC<indexProps> = ({}) => {
                 {/* <FeedbackSection /> */}
                 <FooterLinks />
                 {/* <DownloadSection /> */}
-            </div>
-            <div className="hidden lg:block">
-                <CopyRight />
             </div>
             {(!largeScreen && pathname.includes('/product')) ||
             isShow ? null : (
