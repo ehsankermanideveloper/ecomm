@@ -1,3 +1,5 @@
+import Image from '@/components/image'
+
 interface ProductGalleryProps {
     galleries: { file: { link: string } }[]
     productName: string
@@ -11,9 +13,9 @@ export default function ProductGallery({
     const mainImage = galleries?.[0]?.file?.link
 
     return (
-        <div className="flex gap-4">
-            {/* Thumbnails */}
-            <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:flex-row">
+            {/* Thumbnails - Hidden on mobile */}
+            <div className="hidden flex-col gap-4 md:flex">
                 {thumbnails.map((gallery, idx) => (
                     <div
                         key={idx}
@@ -24,7 +26,9 @@ export default function ProductGallery({
                         }`}
                     >
                         <img
-                            src={gallery.file?.link}
+                            src={
+                                gallery.file?.link || '/images/placeholder.webp'
+                            }
                             alt={`Thumbnail ${idx}`}
                             className="h-full w-full object-cover"
                         />
@@ -34,11 +38,17 @@ export default function ProductGallery({
 
             {/* Main Image */}
             {mainImage ? (
-                <div className="relative h-[600px] w-full rounded-[20px] bg-[#F2F2F2]">
-                    <img
+                <div className="relative box-border h-[400px] w-full rounded-[20px] p-5 md:h-[600px] md:bg-[#F2F2F2]">
+                    <Image
                         src={mainImage}
                         alt={productName}
-                        className="h-full w-full object-contain"
+                        width={600}
+                        height={600}
+                        h_={500}
+                        w_={500}
+                        placeholder="empty"
+                        unoptimized={true}
+                        className="h-full w-full rounded-lg object-contain"
                     />
                 </div>
             ) : null}
