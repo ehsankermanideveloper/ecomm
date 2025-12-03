@@ -38,7 +38,7 @@ export default function ProductGallery({
 
             {/* Main Image */}
             {mainImage ? (
-                <div className="relative box-border h-[400px] w-full rounded-[20px] p-5 md:h-[600px] md:bg-[#F2F2F2]">
+                <div className="relative h-[400px] w-full rounded-2xl md:h-[600px] md:rounded-[20px] md:bg-[#F2F2F2]">
                     <Image
                         src={mainImage}
                         alt={productName}
@@ -47,8 +47,7 @@ export default function ProductGallery({
                         h_={500}
                         w_={500}
                         placeholder="empty"
-                        unoptimized={true}
-                        className="h-full w-full rounded-lg object-contain"
+                        className="h-full w-full object-contain"
                     />
                 </div>
             ) : null}
