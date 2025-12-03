@@ -1,6 +1,8 @@
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import DesktopProductPage from './noScript/DesktopProductPage'
 import MobileProductPage from './noScript/MobileProductPage'
+import ContainerPrimary from '@/components/containers/primary'
+import ProductStickyHeader from './noScript/ProductStickyHeader'
 
 interface IProps {
     productSSR: GetProductBySlugResult
@@ -61,32 +63,43 @@ export default function ServerProductPage({ productSSR }: IProps) {
     ]
 
     return (
-        <div id="ssr-product-fallback">
-            <section className="hidden flex-col gap-16 pb-16 lg:flex">
-                {/* Desktop Layout */}
-                <div className="grid grid-cols-12 gap-6">
-                    <DesktopProductPage
-                        p={p}
-                        attributes={attributes}
-                        suggestedInstances={suggestedInstances}
-                        price={price}
-                        currencySymbol={currencySymbol}
-                        faqList={faqList}
-                    />
-                </div>
-            </section>
-
-            {/* Mobile Layout */}
-            <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
-                <MobileProductPage
-                    p={p}
-                    attributes={attributes}
-                    suggestedInstances={suggestedInstances}
-                    price={price}
-                    currencySymbol={currencySymbol}
-                    faqList={faqList}
+        <>
+            {/* Product Sticky Header */}
+            {/* <div className="col-span-12">
+                <ProductStickyHeader
+                    product={p}
+                    selectedInstance={suggestedInstances?.[0]}
                 />
-            </section>
-        </div>
+            </div> */}
+            <ContainerPrimary>
+                <div id="ssr-product-fallback">
+                    <section className="hidden flex-col gap-16 pb-16 lg:flex">
+                        {/* Desktop Layout */}
+                        <div className="grid grid-cols-12 gap-6">
+                            <DesktopProductPage
+                                p={p}
+                                attributes={attributes}
+                                suggestedInstances={suggestedInstances}
+                                price={price}
+                                currencySymbol={currencySymbol}
+                                faqList={faqList}
+                            />
+                        </div>
+                    </section>
+
+                    {/* Mobile Layout */}
+                    <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
+                        <MobileProductPage
+                            p={p}
+                            attributes={attributes}
+                            suggestedInstances={suggestedInstances}
+                            price={price}
+                            currencySymbol={currencySymbol}
+                            faqList={faqList}
+                        />
+                    </section>
+                </div>
+            </ContainerPrimary>
+        </>
     )
 }
