@@ -6,7 +6,6 @@ import NotFoundPage from '../../not-found'
 import ServerProductPage from '@/components/product/pages/productPage/ServerProductPage'
 import ProductPageClientShell from '@/components/product/pages/productPage/ProductPageClientShell'
 import { Metadata } from 'next'
-import ContainerPrimary from '@/components/containers/primary'
 import notFound from '@/app/not-found'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
@@ -183,7 +182,7 @@ export default async function ProductPageComponent({
     }
 
     return (
-        <ContainerPrimary>
+        <div>
             {/* SSR / No-JS View: همیشه رندر می‌شود تا SEO و کاربران بدون JS محتوا را ببینند */}
             <div id="ssr-product-fallback" suppressHydrationWarning>
                 <ServerProductPage productSSR={res?.result!} />
@@ -197,6 +196,6 @@ export default async function ProductPageComponent({
                     __html: JSON.stringify(productJsonLd),
                 }}
             />
-        </ContainerPrimary>
+        </div>
     )
 }
