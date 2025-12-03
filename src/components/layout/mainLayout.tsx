@@ -15,8 +15,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
-            process.env.NEXT_PUBLIC_CLARITY_CODE 
-           
+            process.env.NEXT_PUBLIC_CLARITY_CODE
         ) {
             ;(function (
                 c: any,
@@ -65,6 +64,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
             ) : null}
 
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
+
             <Footer />
         </div>
     )
