@@ -1,9 +1,10 @@
-'use client'
-import useSpecialProduct from '@/queries/widgets/useSpecialProduct'
 import CarouselProducts from '../products'
 
-export default function SpecialProducts() {
-    const { data, isFetching } = useSpecialProduct()
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
+export default async function SpecialProducts() {
+    const data = await fetch(`${apiUrl}/v1/market/special-offers`).then((r) =>
+        r.json()
+    )
 
     const carouselData = data?.result
 
@@ -11,7 +12,6 @@ export default function SpecialProducts() {
 
     return (
         <CarouselProducts
-            loading={isFetching}
             title={carouselData?.title}
             subTitle={carouselData?.description}
             viewAll={carouselData?.viewAll}
