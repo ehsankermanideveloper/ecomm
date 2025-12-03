@@ -13,9 +13,7 @@ const StaticMainLayout: FC<StaticMainLayoutProps> = ({
 }) => {
     return (
         <div className={`relative ${className || ''}`}>
-            <div className="lg:block">
-                <StaticHeader />
-            </div>
+            <StaticHeader />
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
             <StaticFooter />
         </div>
