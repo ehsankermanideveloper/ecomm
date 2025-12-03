@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { useParams } from 'next/navigation'
+import { useMediaQuery } from 'usehooks-ts'
 
 import useProductData, {
     GetProductBySlugResult,
@@ -29,6 +30,8 @@ export default function ProductPage({ productSSR }: IProps) {
         clearSelectedOptions()
     }, [slug])
 
+    const isLg = useMediaQuery('(min-width: 1024px)')
+
     const highlights: Product['highlights'] =
         product?.highlights || productSSR?.product?.highlights || []
     const description: Product['description'] = product?.description ||
@@ -41,30 +44,32 @@ export default function ProductPage({ productSSR }: IProps) {
 
     return (
         <>
-            <DesktopScreen
-                productSSR={productSSR}
-                product={product}
-                suggestedInstance={suggestedInstance}
-                sellers={sellers}
-                highlights={highlights}
-                description={description}
-                fieldsValue={fieldsValue}
-                faqList={[]}
-                videoLink={videoLink}
-            />
-
-            <MobileScreen
-                productSSR={productSSR}
-                product={product}
-                suggestedInstance={suggestedInstance}
-                selectedInstance={selectedInstance}
-                sellers={sellers}
-                highlights={highlights}
-                description={description}
-                fieldsValue={fieldsValue}
-                faqList={[]}
-                videoLink={videoLink}
-            />
+            {isLg ? (
+                <DesktopScreen
+                    productSSR={productSSR}
+                    product={product}
+                    suggestedInstance={suggestedInstance}
+                    sellers={sellers}
+                    highlights={highlights}
+                    description={description}
+                    fieldsValue={fieldsValue}
+                    faqList={[]}
+                    videoLink={videoLink}
+                />
+            ) : (
+                <MobileScreen
+                    productSSR={productSSR}
+                    product={product}
+                    suggestedInstance={suggestedInstance}
+                    selectedInstance={selectedInstance}
+                    sellers={sellers}
+                    highlights={highlights}
+                    description={description}
+                    fieldsValue={fieldsValue}
+                    faqList={[]}
+                    videoLink={videoLink}
+                />
+            )}
         </>
     )
 }
