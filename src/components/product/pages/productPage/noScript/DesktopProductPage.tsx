@@ -50,14 +50,14 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
             </div>
 
             {/* سمت چپ - Product Gallery + ProductData + Sellers */}
-            <div className="col-span-7">
+            <div className="col-span-7 flex flex-col gap-12">
                 <ProductGallery
                     galleries={p.galleries || []}
                     productName={p.name}
                 />
 
                 {/* ProductData Section - زیر عکس */}
-                <div className="mt-8 flex flex-col gap-5">
+                <div className="flex flex-col gap-5">
                     <Services />
 
                     <hr className="border-gray-200" />
@@ -91,9 +91,9 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
             </div>
 
             {/* سمت راست - ProductInfo */}
-            <div className="col-span-5 pr-2">
+            <div className="col-span-5 pe-2">
                 {/* Product Info */}
-                <div className="flex flex-col gap-4 rounded-lg bg-white p-6">
+                <section className="flex flex-col gap-6">
                     <ProductTitleSection
                         brandTitle={p.brand?.title}
                         productName={p.name}
@@ -121,7 +121,7 @@ export default function DesktopProductPage({ productSSR, faqList }: IProps) {
                     <Separator />
 
                     <ShopSection store={suggestedInstances?.[0]?.store} />
-                </div>
+                </section>
             </div>
 
             {/* محصولات مرتبط با این کالا */}
