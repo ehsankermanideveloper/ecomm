@@ -6,6 +6,7 @@ import NotFoundPage from '../../not-found'
 import ServerProductPage from '@/components/product/pages/productPage/ServerProductPage'
 import ProductPageClientShell from '@/components/product/pages/productPage/ProductPageClientShell'
 import { Metadata } from 'next'
+import ContainerPrimary from '@/components/containers/primary'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
@@ -161,7 +162,7 @@ export default async function ProductPageComponent({
     }
 
     return (
-        <div>
+        <ContainerPrimary>
             {/* SSR / No-JS View: همیشه رندر می‌شود تا SEO و کاربران بدون JS محتوا را ببینند */}
             <div id="ssr-product-fallback" suppressHydrationWarning>
                 <ServerProductPage productSSR={res.result} />
@@ -176,6 +177,6 @@ export default async function ProductPageComponent({
                     __html: JSON.stringify(productJsonLd),
                 }}
             />
-        </div>
+        </ContainerPrimary>
     )
 }
