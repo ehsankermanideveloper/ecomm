@@ -79,6 +79,7 @@ export default function DesktopScreen({
                     />
 
                     <ProductData
+                        productName={product?.name || ''}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
