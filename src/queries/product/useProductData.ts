@@ -18,7 +18,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { Response } from '../types'
 
-
 export type GetProductBySlugResult = {
     product: Product
     instances: InstancesProps[]
@@ -136,8 +135,15 @@ export default function useProductData() {
         )
     }, [data?.result, optionField, optionValue])
 
-    const selectedInstance = selectedInstances[0]
-    const sellers = selectedInstances.slice(1)
+    const instancesWithAmounts = selectedInstances.filter(
+        (instance) => instance.amount > 0
+    )
+    const selectedInstance =
+        instancesWithAmounts.length > 0
+            ? instancesWithAmounts[0]
+            : selectedInstances[0]
+
+    let sellers = instancesWithAmounts.slice(1)
 
     const setFiledValue = ({
         index,
