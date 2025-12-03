@@ -1,9 +1,7 @@
 'use client'
 import { cn } from '@/lib/utils'
-import store from '@/redux/store'
-import { selectCart } from '@/redux/cart/cartSlice'
+import { useAppSelector } from '@/redux/store'
 import { ShoppingCart } from 'iconsax-react'
-import { useEffect, useState } from 'react'
 
 interface indexProps {
     className?: string
@@ -14,37 +12,8 @@ export default function CartIcon({
     className,
     variant = 'Outline',
 }: indexProps) {
-    const [count, setCount] = useState(0)
-
-    useEffect(() => {
-        const updateCount = () => {
-            try {
-                if (store && typeof store.getState === 'function') {
-                    const state = store.getState()
-                    const cartData = selectCart(state)
-                    setCount(cartData?.cart?.cartItems?.length || 0)
-                } else {
-                    setCount(0)
-                }
-            } catch (error) {
-                setCount(0)
-            }
-        }
-
-        updateCount()
-
-        // Subscribe to store changes
-        let unsubscribe: (() => void) | undefined
-        try {
-            if (store && typeof store.subscribe === 'function') {
-                unsubscribe = store.subscribe(updateCount)
-            }
-        } catch (error) {
-            // Store not ready
-        }
-
-        return unsubscribe
-    }, [])
+    const cartData = useAppSelector((state) => state.cart)
+    const count = cartData?.cart?.cartItems?.length || 0
 
     return (
         <div className={cn('relative inline-block w-6', className)}>
