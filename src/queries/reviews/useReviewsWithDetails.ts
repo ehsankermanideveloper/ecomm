@@ -37,14 +37,18 @@ export type TReviewsWithDetailResult = {
     createdDate: string
     fieldsValue: {
         id: string
-        value: string
-        type: string
-        optionId: string
-        fieldId: string
         name: string
         fieldName: string
-        fieldType: string
+        type: 'select' | 'color' | 'multi_select' | 'text'
+        value: string
+        fieldId: string
+        fieldType: 'select' | 'color' | 'multi_select' | 'text'
         affectPrice: boolean
+        option: {
+            id: string
+            name: string
+            value: string
+        }
     }[]
     orderInfo: {
         storeId: string
@@ -66,7 +70,7 @@ export const getReviewsWithDetailApi = async ({
 export default function useReviewsWithDetails(data: TReviewsWithDetail) {
     return useQuery({
         enabled: !!data.slug,
-        queryKey: ['reviews-with-detail', data],
+        queryKey: ['reviews-with-detail', data.slug, data.sort, data.size],
         queryFn: async (): Promise<Response<TReviewsWithDetailResult[]>> =>
             await getReviewsWithDetailApi(data),
     })

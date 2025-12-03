@@ -44,17 +44,17 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                             h_={500}
                             w_={500}
                             className="mx-auto h-full w-auto"
-                            alt={''}
+                            alt={item.file?.altText || product?.name || ''}
                         />
                     </SwiperSlide>
                 ))}
-            </Swiper>
 
-            <CarouselPagination
-                paginateID="slider-product-mobile"
-                style={1}
-                className="bottom-1 start-[45%]"
-            />
+                <CarouselPagination
+                    paginateID="slider-product-mobile"
+                    style={1}
+                    className="bottom-1 start-[45%]"
+                />
+            </Swiper>
 
             {false && (
                 <>

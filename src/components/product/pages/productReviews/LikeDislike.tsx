@@ -30,10 +30,31 @@ const LikeDislike: FC<IProps> = ({
 
     const { mutate: reactionMutate, isPending: reactionPending } =
         useReviewReaction({
-            onSuccess: () => {
-                queryClient.invalidateQueries({
-                    queryKey: ['reviews-with-detail'],
-                })
+            onSuccess: (result) => {
+                if (result.result) {
+                    queryClient.setQueriesData(
+                        { queryKey: ['reviews-with-detail'] },
+                        (oldData: any) => {
+                            if (!oldData) return oldData
+                            return {
+                                ...oldData,
+                                result: oldData.result.map((review: any) =>
+                                    review.id === reviewId
+                                        ? {
+                                              ...review,
+                                              likeCount:
+                                                  result.result!.likeCount,
+                                              dislikeCount:
+                                                  result.result!.dislikeCount,
+                                              userReaction:
+                                                  result.result!.userReaction,
+                                          }
+                                        : review
+                                ),
+                            }
+                        }
+                    )
+                }
             },
         })
 

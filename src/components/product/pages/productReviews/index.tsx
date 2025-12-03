@@ -1,7 +1,7 @@
 'use client'
 
 import type { FC } from 'react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 import ContainerPrimary from '@/components/containers/primary'
@@ -48,13 +48,16 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     const { data: customersImagesData } =
         useCustomersImages(productInstanceSlug)
 
+    const imagesList = useMemo(() => {
+        return (customersImagesData?.result ?? [])
+            .map((item) => item.files.map((file) => file))
+            .flat()
+    }, [customersImagesData])
+
     if (reviewsData?.result?.length === 0)
         return (
             <ContainerPrimary className={cn('', className)}>
-                <CustomerRatings
-                    productInstanceId={productInstanceSlug}
-                    total={reviewsData?.pagination?.total || 0}
-                />
+                <CustomerRatings total={reviewsData?.pagination?.total || 0} />
             </ContainerPrimary>
         )
 
@@ -68,23 +71,14 @@ const ProductReviews: FC<ProductReviewsProps> = ({
             >
                 <ContainerProduct className="flex flex-col gap-6 px-0 lg:gap-8">
                     <CustomerRatings
-                        productInstanceId={productInstanceSlug}
                         total={reviewsData?.pagination?.total || 0}
                     />
                     <Separator />
 
-                    {(customersImagesData?.result ?? []).length > 0 && (
+                    {imagesList.length > 0 && (
                         <>
-                            <CustomerImagesMobile
-                                customerFiles={
-                                    customersImagesData?.result ?? []
-                                }
-                            />
-                            <CustomerImages
-                                customerFiles={
-                                    customersImagesData?.result ?? []
-                                }
-                            />
+                            <CustomerImagesMobile imagesList={imagesList} />
+                            <CustomerImages imagesList={imagesList} />
                             <Separator />
                         </>
                     )}
@@ -93,7 +87,10 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         <span className="text-base font-semibold text-grayscale-950 lg:text-xl lg:font-bold">
                             {t('showing-reviews', {
                                 from: 1,
-                                to: openReviewsCount,
+                                to: Math.min(
+                                    openReviewsCount,
+                                    reviewsData?.pagination?.total || 0
+                                ),
                                 total: reviewsData?.pagination?.total || 0,
                             })}
                         </span>
@@ -117,7 +114,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </Select>
                     </div>
 
-                    <ShowReviews reviews={reviewsData?.result} />
+                    <ShowReviews key={sortValue} reviews={reviewsData?.result} />
                 </ContainerProduct>
             </ContainerPrimary>
         )

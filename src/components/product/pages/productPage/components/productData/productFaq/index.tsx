@@ -38,7 +38,7 @@ const ProductFaq: FC<IProps> = ({ faqList }) => {
                     hasIcon={faqList?.length > openFaqCount}
                     className="text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                 >
-                    {t('faq-title')}
+                    <h2>{t('faq-title')}</h2>
                 </AccordionTrigger>
 
                 {(faqList ?? [])?.length > 0 ? (
@@ -67,7 +67,7 @@ const ProductFaq: FC<IProps> = ({ faqList }) => {
                             </ul>
                         </AccordionContent>
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
                             <Button
                                 variant="outline"
                                 className="border-grayscale-300 bg-base-white text-sm font-semibold text-grayscale-700"

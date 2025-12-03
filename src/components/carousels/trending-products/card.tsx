@@ -13,7 +13,7 @@ type Props = {
     video: string
     currency: string
     price: number
-    formattedPrice: FormattedPrice
+    formattedPrice?: FormattedPrice
     discount: number
     activeSlide: boolean
     locale?: string | string[]

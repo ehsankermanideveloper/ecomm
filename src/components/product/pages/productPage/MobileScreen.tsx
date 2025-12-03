@@ -29,6 +29,7 @@ interface IProps {
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
     faqList: TFaqItem[]
+    videoLink?: string
 }
 
 export default function MobileScreen({
@@ -41,6 +42,7 @@ export default function MobileScreen({
     description,
     fieldsValue,
     faqList,
+    videoLink,
 }: IProps) {
     return (
         <section className="flex flex-col gap-5 pb-16 lg:hidden">
@@ -58,10 +60,12 @@ export default function MobileScreen({
             <ProductInfo productSSR={productSSR} />
 
             <ProductData
+                productName={product?.name || ''}
                 highlights={highlights}
                 description={description}
                 fieldsValue={fieldsValue}
                 faqList={faqList}
+                videoLink={videoLink}
             />
 
             {sellers.length > 0 && <Sellers />}

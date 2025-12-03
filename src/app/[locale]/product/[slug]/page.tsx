@@ -7,11 +7,11 @@ import ServerProductPage from '@/components/product/pages/productPage/ServerProd
 import ProductPageClientShell from '@/components/product/pages/productPage/ProductPageClientShell'
 import { Metadata } from 'next'
 import ContainerPrimary from '@/components/containers/primary'
+import notFound from '@/app/not-found'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
 
-// ---------- helpers
 function stripHtml(input?: string | { html?: string } | null): string {
     if (!input) return ''
     const html = typeof input === 'string' ? input : input?.html ?? ''
@@ -65,6 +65,9 @@ async function getProductData({
                 next: { revalidate: 60 * 60, tags: ['product'] },
             }
         )
+
+        if (res.status === 404) return { success: false, result: undefined }
+
         const contentType = res.headers.get('content-type')
         if (!contentType || !contentType.includes('application/json')) {
             return { success: false, result: undefined }
@@ -82,53 +85,68 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const t = await getTranslations()
     const { slug, locale } = params
+
     const isDefaultLocale = locale === routing.defaultLocale
-    const canonical = isDefaultLocale
-        ? `/product/${slug}`
-        : `/${locale}/product/${slug}`
+
     const productRes = await getProductData({ slug, locale })
     const p = productRes?.result?.product
 
-    if (!p) {
-        return {
-            title: t('not-found-page-title'),
-            description: stripHtml(t('not-found-page-content')),
-        }
-    }
-
-    const brandName = p.brand?.name || p.brand?.title || ''
-    const model = p.modelName ? ` مدل ${p.modelName}` : ''
-    const baseTitle = ` ${p.name}${model}${brandName ? ` برند ${brandName}` : ''}`
-    const title = `${baseTitle} | خرید آنلاین 4Sough`
-    const description = truncate(
-        stripHtml(p.description as any) ||
-            (Array.isArray(p.highlights) ? p.highlights.join(' • ') : '') ||
-            'خرید آنلاین',
-        165
-    )
-    const images = p.galleries?.length
-        ? p.galleries
-              .slice(0, 4)
-              .map((g) => ({ url: g.file?.link, alt: title }))
+    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const description =
+        p?.metaDescription ||
+        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${p?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+    const canonical =
+        p?.seoCanonicalTag || isDefaultLocale
+            ? `/product/${slug}`
+            : `/${locale}/product/${slug}`
+    const follow = p?.seoFollow ?? true
+    const index = p?.seoIndex ?? true
+    const images = p?.galleries?.length
+        ? p.galleries.map((g) => ({
+              url: g.file?.link,
+              alt: g?.file?.altText || p.name,
+          }))
         : []
+    const keywords = p?.seoKeywords
+        ? p.seoKeywords.split(',').map((k) => k.trim())
+        : ['چهارسوق']
 
     return {
         metadataBase: new URL(SITE_ORIGIN),
         title,
         description,
-        alternates: { canonical, languages: {} }, // (خلاصه کردم، کد خودت اوکیه)
+        alternates: {
+            canonical,
+            languages: {
+                fa: `${SITE_ORIGIN}/product/${slug}`,
+                'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
+                ps: `${SITE_ORIGIN}/ps/product/${slug}`,
+                'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
+                en: `${SITE_ORIGIN}/en/product/${slug}`,
+                'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
+                'x-default': `${SITE_ORIGIN}/product/${slug}`,
+            },
+        },
+        robots: { follow, index },
         openGraph: {
             type: 'website',
+            siteName: '4Sough',
             locale: locale.replace('-', '_'),
             url: canonical,
             title,
             description,
             images,
         },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: images?.[0]?.url ? [images[0].url] : [],
+        },
+        keywords,
     }
 }
 
-// ---------- page component
 export default async function ProductPageComponent({
     params,
 }: {
@@ -138,11 +156,10 @@ export default async function ProductPageComponent({
     const res = await getProductData({ slug, locale })
 
     if (!res?.result) {
-        return <NotFoundPage />
+        notFound()
     }
 
-    const productSSR = res.result
-    const p = productSSR.product
+    const p = res?.result?.product
     const brandName = p?.brand?.name || p?.brand?.title || undefined
     const model = p?.modelName || undefined
 
@@ -150,12 +167,16 @@ export default async function ProductPageComponent({
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: `${p.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
+        sku: p?.sku || undefined,
+        brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
+        model: model,
+        category: p?.category?.name,
         description: stripHtml(p?.description as any),
         image: p?.galleries?.map((g) => g?.file?.link).filter(Boolean),
         offers: {
             '@type': 'Offer',
             priceCurrency: 'AFN',
-            price: toAFN(res.result.suggestedProductInstances?.[0]?.price),
+            price: toAFN(res?.result?.suggestedProductInstances?.[0]?.price),
             availability: 'https://schema.org/InStock',
             url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
         },
@@ -165,12 +186,11 @@ export default async function ProductPageComponent({
         <ContainerPrimary>
             {/* SSR / No-JS View: همیشه رندر می‌شود تا SEO و کاربران بدون JS محتوا را ببینند */}
             <div id="ssr-product-fallback" suppressHydrationWarning>
-                <ServerProductPage productSSR={res.result} />
+                <ServerProductPage productSSR={res?.result!} />
             </div>
 
             {/* Interactive View: فقط در کلاینت مانت می‌شود */}
-            <ProductPageClientShell productSSR={res.result} />
-
+            <ProductPageClientShell productSSR={res?.result!} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{

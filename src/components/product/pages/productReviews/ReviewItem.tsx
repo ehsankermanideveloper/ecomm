@@ -3,9 +3,9 @@ import { useTranslations } from 'next-intl'
 import { User } from 'iconsax-react'
 
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
-import Star from '@/components/icons/star'
 import LikeDislike from './LikeDislike'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { Rating } from '@/components/ui/rating'
 
 interface IProps {
     review: TReviewsWithDetailResult
@@ -36,20 +36,42 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                         <span className="text-sm font-semibold text-grayscale-950">
                             {t('product-detail')}
                         </span>
-                        <div className="flex flex-wrap gap-6">
-                            {review.fieldsValue.map((field) => (
-                                <div
-                                    key={field.id}
-                                    className="flex items-center gap-1"
-                                >
-                                    <span className="text-sm font-normal text-grayscale-600">
-                                        {field.name}:
-                                    </span>
-                                    <span className="text-sm font-normal text-grayscale-950">
-                                        {field.value}
-                                    </span>
-                                </div>
-                            ))}
+                        <div className="flex flex-wrap gap-x-6 gap-y-2">
+                            {review.fieldsValue
+                                .slice(0, 2)
+                                .map(({ type, name, id, option }) => (
+                                    <li
+                                        className="flex items-center gap-1"
+                                        key={`specification-item-${id}`}
+                                    >
+                                        <span className="text-sm font-normal text-grayscale-600">
+                                            {name}:
+                                        </span>
+
+                                        {(type === 'select' ||
+                                            type === 'text' ||
+                                            type === 'multi_select') && (
+                                            <span className="text-sm font-normal text-grayscale-950">
+                                                {option?.name}
+                                            </span>
+                                        )}
+
+                                        {type === 'color' && (
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-sm font-normal text-grayscale-950">
+                                                    {option?.name}
+                                                </span>
+                                                <div
+                                                    className="mb-1 size-4 rounded-full"
+                                                    style={{
+                                                        backgroundColor:
+                                                            option?.value,
+                                                    }}
+                                                />
+                                            </div>
+                                        )}
+                                    </li>
+                                ))}
                         </div>
                     </div>
                 )}
@@ -66,31 +88,11 @@ const ReviewItem: FC<IProps> = ({ review }) => {
 
             <div id="left-container" className="flex flex-1 flex-col gap-4">
                 <div className="flex items-center gap-1">
-                    {Array.from({ length: 5 }).map((_, index) => {
-                        const rating = Number(review?.rating ?? 0)
-                        const fullStars = Math.floor(rating)
-                        const decimal = rating % 1
-
-                        let color = '#fff'
-                        let stroke = '#C9D0D8'
-
-                        if (index < fullStars) {
-                            color = '#FFC700'
-                            stroke = '#C69B08'
-                        } else if (index === fullStars && decimal > 0) {
-                            color = '#FFC700'
-                            stroke = '#C69B08'
-                        }
-                        return (
-                            <Star
-                                key={index}
-                                color={color}
-                                stroke={stroke}
-                                size="1rem"
-                                type="outline-2"
-                            />
-                        )
-                    })}
+                    <Rating
+                        value={Number(review?.rating ?? 0)}
+                        max={5}
+                        readOnly
+                    />
                     <span className="pt-0.5 text-sm text-grayscale-950">
                         {review?.rating}
                     </span>

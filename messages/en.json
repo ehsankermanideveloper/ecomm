@@ -78,7 +78,7 @@
     "seller-deliver": "Send Chaharsough",
     "seller-send": "Send Qased",
     "seller-list-title": "Other Sellers of this product",
-    "about-item": "About This item",
+    "about-item": "About buy",
     "not-descriptions": "No description available.",
     "not-specification": "No specifications available.",
     "customer-review": "Customer Ratings & Reviews",
@@ -781,5 +781,15 @@
     "add-review-description": "Tell us what you think about this product — your feedback helps other buyers make better decisions and allows us to improve our products!",
     "more-options": "More options",
     "see-all-reviews": "See all reviews",
-    "user-reviews": "User Reviews"
+    "user-reviews": "User Reviews",
+    "product-not-found-title": "404 - Product Not Found",
+    "product-not-found-h1": "404",
+    "product-not-found-h2": "Product Not Found",
+    "product-not-found-p": "Unfortunately, no product with these specifications was found in the store.",
+    "product-not-found-a": "Back to Home Page",
+    "product-deleted-title": "410 - Product Unavailable",
+    "product-deleted-h1": "410",
+    "product-deleted-h2": "The product has been deleted",
+    "product-deleted-p": "This product is no longer available and has been permanently deleted.",
+    "product-deleted-a": "Back to Home Page"
 }

@@ -1,16 +1,10 @@
 'use client'
-import React from 'react'
-import ContainerPrimary from '../containers/primary'
-import ProductItem from '../productList/products/ProductItem'
 import { ProductPLP } from '@/queries/productList/getProductList'
-import { cn } from '@/lib/utils'
+import ContainerPrimary from '../containers/primary'
 
-import { Button } from '../ui/button'
-import HorizontalScroll from '../horizontalScroll/HorizontalScroll'
-import useResponsive from '@/lib/useResponsive'
-import Title from './Title'
-
-import Link from 'next/link'
+import Image from 'next/image'
+import CarouselProducts from '../carousels/products'
+import { Link } from '@/navigation'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -25,81 +19,48 @@ export default function SpacialDiscounts({
     href,
     title,
 }: SpacialDiscountsProps) {
-    const { isDesktop } = useResponsive()
-
-    if (isDesktop)
-        return (
-            <ContainerPrimary>
-                <div className="relative flex flex-row rounded-2xl bg-primary-200 p-5 ps-[230px]">
-                    <div className="absolute start-5 flex h-full w-[200px] flex-col items-start justify-center gap-10 bg-transparent">
-                        {/* <Image
-                            alt="Spacial Discounts"
-                            className="h-auto w-[270px]"
-                            width={300}
-                            height={300}
-                            src={'/widgets-SpacialDiscounts/1.png'}
-                        /> */}
-
-                        <span className="text-start text-3xl font-bold leading-10 text-grayscale-950">
-                            {title}
-                        </span>
-                        <Link href={href ?? '#'}>
-                            <Button variant={'default'} className="">
-                                مشاهده همه
-                            </Button>
-                        </Link>
-                    </div>
-                    <HorizontalScroll className="">
-                        <div
-                            className={cn(
-                                'no-scroll p-s-[200px relative flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl',
-                                className
-                            )}
-                        >
-                            {data?.map((product) => (
-                                <ProductItem
-                                    key={product?.slug}
-                                    product={product}
-                                    className="h-full w-[210px] bg-white"
-                                />
-                            ))}
-                        </div>
-                    </HorizontalScroll>
-                </div>
-            </ContainerPrimary>
-        )
     return (
         <ContainerPrimary>
-            <Title
-                title={
-                    <div className="flex w-full flex-row items-center justify-between gap-2">
-                        <span className="">{title}</span>
-                        <Link
-                            href={href ?? '#'}
-                            className="text-sm text-primary-600 underline"
-                        >
-                            مشاهده همه
-                        </Link>
-                    </div>
-                }
-            />
-            <div className="flex flex-row rounded-2xl bg-primary-200 p-5">
-                <HorizontalScroll className="">
-                    <div
-                        className={cn(
-                            'no-scroll p-s-[200px relative flex h-[25rem] w-fit flex-row justify-start gap-6 rounded-3xl',
-                            className
-                        )}
-                    >
-                        {data?.map((product) => (
-                            <ProductItem
-                                key={product?.slug}
-                                product={product}
-                                className="h-full w-[210px] bg-white"
-                            />
-                        ))}
-                    </div>
-                </HorizontalScroll>
+            <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
+                <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
+                    <Link href={href as any}>
+                        <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-2xl">
+                            {title}
+                        </p>
+                    </Link>
+                    <Image
+                        alt="Popular Product"
+                        className="w-full"
+                        width={300}
+                        height={300}
+                        src={'/widgets-SpacialDiscounts/2.svg'}
+                    />
+
+                    {/* <DiscountCountdown
+                        endDate="2025-12-31T23:59:59Z"
+                        onExpire={() => console.log('expired')}
+                        showDays={true}
+                        persianDigits={true}
+                    /> */}
+                </div>
+                <CarouselProducts
+                    data={data}
+                    responsive={{
+                        320: {
+                            slidesPerView: 1.3,
+                            spaceBetween: 8,
+                        },
+                        393: {
+                            slidesPerView: 1.5,
+                            spaceBetween: 8,
+                        },
+                        992: {
+                            slidesPerView: 3.2,
+                            spaceBetween: 24,
+                        },
+                    }}
+                    className="!mt-0 w-[calc(100%-131px)] max-w-none lg:w-[calc(100%-284px)]"
+                />
             </div>
         </ContainerPrimary>
     )

@@ -42,6 +42,7 @@ export type Galleries = {
         mimeType: 'image/jpeg' | 'image/png'
         link: string
         type: 'IMAGE' | 'VIDEO'
+        altText: null | string
     }
 }
 
@@ -95,6 +96,13 @@ export type Product = {
         title: string
         code: string
     }
+    metaTitle: null | string
+    metaDescription: null | string
+    seoKeywords: null | string
+    seoCanonicalTag: null | string
+    seoIndex: boolean
+    seoFollow: boolean
+    videoEmbedCode: null | string
 }
 
 export type SuggestedInstanceProps = {
@@ -130,6 +138,8 @@ export type SuggestedInstanceProps = {
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean
+    sku: string | null
+    productIdentifier: string | null
 }
 
 export type AttributesProps = {

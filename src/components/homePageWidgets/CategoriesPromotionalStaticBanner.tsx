@@ -30,7 +30,30 @@ export default function CategoriesPromotionalStaticBanner({
     className,
 }: CategoriesPromotionalStaticBannerProps) {
     const { isDesktop, isTablet } = useResponsive()
-
+    if (isDesktop)
+        return (
+            <ContainerPrimary
+                className={cn('grid grid-cols-12 gap-5', className)}
+            >
+                {title && <Title title={title} />}
+                {data?.map((image, index) => (
+                    <Link
+                        key={image?.id}
+                        //@ts-ignore
+                        href={image?.data?.href}
+                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
+                    >
+                        <Image
+                            className=""
+                            width={1000}
+                            height={500}
+                            alt={`Categories Promotional Banner ${index}`}
+                            src={image?.data?.img?.desktop?.file?.link}
+                        />
+                    </Link>
+                ))}
+            </ContainerPrimary>
+        )
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop: false,

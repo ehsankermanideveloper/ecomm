@@ -1,58 +1,49 @@
-'use client'
-
-import { Locale } from '@/i18n/routing'
-import { useLocale } from 'next-intl'
+import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
+import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import ContainerPrimary from '../../containers/primary'
-import Banner from '../banner'
-import bannerData from '../banner/bannerData'
 
-export default function BannersMiddle() {
-    const locale = useLocale() as Locale
-    const banner = bannerData[locale]
+interface IBannersMiddle extends WidgetsType<BannerData> {}
+export default function BannersMiddle({ data }: IBannersMiddle) {
+    const banner1 = data?.find((r) => r.priority === 0)
+    const banner2 = data?.find((r) => r.priority === 1)
+    const banner3 = data?.find((r) => r.priority === 2)
+    const banner4 = data?.find((r) => r.priority === 3)
+    const banner5 = data?.find((r) => r.priority === 4)
     return (
-        <ContainerPrimary className="mt-10 grid gap-3 lg:aspect-[16/6] lg:columns-12 lg:grid-flow-col lg:grid-rows-2 lg:gap-5">
-            <Banner
-                title-content=""
-                image={banner?.[4]?.image}
-                query={banner?.[4]?.query}
-                classTitle="text-xl"
-                className="col-span-12 lg:col-span-6 lg:row-span-2"
-                classContent="hidden"
+        <ContainerPrimary className="grid aspect-[361/254] grid-flow-col grid-rows-2 gap-3 md:aspect-[1312/556] lg:gap-5">
+            <ShowStaticBanner
+                href={banner1?.data?.href}
+                img={banner1?.data?.img?.desktop?.file?.link}
+                imgMobile={banner1?.data?.img?.mobile?.file?.link}
+                className="col-span-6 row-span-2 max-lg:px-0 max-md:hidden"
             />
 
-            <Banner
-                title-content=""
-                image={banner?.[5]?.image}
-                query={banner?.[5]?.query}
-                className="col-span-12 row-span-1 lg:col-span-4"
-                classContent="hidden"
-            />
-            <Banner
-                title-content="Buy from Chaharsough + for getting more Sale and stuff"
-                classTitle="lg:text-base"
-                image={banner?.[6]?.image}
-                classBtn="lg:text-xs hidden"
-                query={banner?.[6]?.query}
-                classContent="w-[13ch] text-white lg:inset-x-6 "
-                className="col-span-6 row-span-1 lg:col-span-2"
-            />
-            <Banner
-                title-content=""
-                classTitle="lg:text-base"
-                classBtn="lg:text-xs"
-                classContent="lg:inset-x-6 hidden"
-                image={banner?.[7]?.image}
-                query={banner?.[7]?.query}
-                className="col-span-6 row-span-1 lg:col-span-2"
+            <ShowStaticBanner
+                href={banner2?.data?.href}
+                img={banner2?.data?.img?.desktop?.file?.link!}
+                imgMobile={banner2?.data?.img?.mobile?.file?.link!}
+                className="col-span-6 row-span-1 max-lg:px-0 md:col-span-4"
             />
 
-            <Banner
-                title-content=""
-                image={banner?.[8]?.image}
-                query={banner?.[8]?.query}
-                className="col-span-12 row-span-2 overflow-hidden rounded-2xl lg:col-span-2 lg:aspect-auto"
-                classContent="text-end lg:text-start text-base-white hidden"
-                classImage="w-full  lg:aspect-auto lg:mt-0"
+            <ShowStaticBanner
+                href={banner3?.data?.href}
+                img={banner3?.data?.img?.desktop?.file?.link!}
+                imgMobile={banner3?.data?.img?.mobile?.file?.link!}
+                className="col-span-3 row-span-1 max-lg:px-0 md:col-span-2"
+            />
+
+            <ShowStaticBanner
+                href={banner4?.data?.href}
+                img={banner4?.data?.img?.desktop?.file?.link!}
+                imgMobile={banner4?.data?.img?.mobile?.file?.link!}
+                className="col-span-3 row-span-1 max-lg:px-0 md:col-span-2"
+            />
+
+            <ShowStaticBanner
+                href={banner5?.data?.href}
+                img={banner5?.data?.img?.desktop?.file?.link!}
+                imgMobile={banner5?.data?.img?.mobile?.file?.link!}
+                className="col-span-6 row-span-2 max-lg:px-0 md:col-span-2"
             />
         </ContainerPrimary>
     )

@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils'
+import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
+import { useRef, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import moment from 'moment-jalaali'
 
 import { emailRegex } from '@/lib/regex'
 import { TypeOfAction } from '@/queries/auth'
@@ -14,16 +14,20 @@ import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { format, parse } from 'date-fns'
+import { useParams as useParamsNext } from 'next/navigation'
 import { toast } from 'react-toastify'
 import { DatePickerInput } from '../form/datePicker'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
-import { AuthModal, FormType } from './AuthModal'
+import { FormType } from './AuthModal'
+import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
-import Description from './components/Description'
-import { useParams as useParamsNext } from 'next/navigation'
 import { InputType } from './VerifyEmailOrMobile'
+import { useOnClickOutside } from 'usehooks-ts'
+import { SelectedValue } from 'react-day-picker'
+import CustomCalendar from '../customCalendar'
+import { Calendar } from 'iconsax-react'
+import ShowDateAndTime from '../ShowDateAndTime'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -42,7 +46,14 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token)
-    const { locale } = useParamsNext()
+
+    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
+    const datePickerRef = useRef<HTMLDivElement | null>(null)
+    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
+    const today = new Date()
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 13
+    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
         watch,
@@ -60,7 +71,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
         onError: (err: Response<null>) => {
-            console.log({ err })
             let errorMessage = 'An unexpected error occurred'
 
             if (err.snackbar?.message) {
@@ -163,7 +173,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.email?.message}
             />
 
-            <div className="mx-auto flex w-full flex-row items-center justify-center">
+            {/* <div className="mx-auto flex w-full flex-row items-center justify-center">
                 <DatePickerInput
                     onSelectDate={(date) => {
                         setError('birthDate', { message: '' })
@@ -177,21 +187,37 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     }}
                     value={
                         watch('birthDate')
-                            ? {
-                                  year: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jYear(),
-                                  day: moment(
-                                      watch('birthDate'),
-                                      'YYYY-MM-DD'
-                                  ).jDate(),
-                                  month:
-                                      moment(
+                            ? locale == 'en'
+                                ? {
+                                      year: moment(
                                           watch('birthDate'),
                                           'YYYY-MM-DD'
-                                      ).jMonth() + 1,
-                              }
+                                      ).year(),
+                                      day: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).date(),
+                                      month:
+                                          moment(
+                                              watch('birthDate'),
+                                              'YYYY-MM-DD'
+                                          ).month() + 1,
+                                  }
+                                : {
+                                      year: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jYear(),
+                                      day: moment(
+                                          watch('birthDate'),
+                                          'YYYY-MM-DD'
+                                      ).jDate(),
+                                      month:
+                                          moment(
+                                              watch('birthDate'),
+                                              'YYYY-MM-DD'
+                                          ).jMonth() + 1,
+                                  }
                             : undefined
                     }
                     calendarPopperPosition="top"
@@ -234,6 +260,42 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     })}
                     error={errors?.birthDate?.message}
                 />
+            </div> */}
+            <div
+                className="relative flex w-full flex-col gap-1"
+                ref={datePickerRef}
+            >
+                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
+                    {t('select-date-of-birth')}{' '}
+                </label>
+                <Button
+                    type="button"
+                    variant="outline"
+                    id="date"
+                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
+                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+                >
+                    {date ? (
+                        <ShowDateAndTime date={date} showDate />
+                    ) : (
+                        t('select-date-of-birth')
+                    )}
+                    <Calendar size={20} />
+                </Button>
+                {isDatePickerOpen && (
+                    <div className="absolute bottom-full left-1/2 z-[9999] mb-1 w-full -translate-x-1/2">
+                        <CustomCalendar
+                            mode="single"
+                            selected={date}
+                            onSelect={(d) => {
+                                setIsDatePickerOpen(false)
+                                setDate(d)
+                            }}
+                            minAge={minAge}
+                            maxAge={maxAge}
+                        />
+                    </div>
+                )}
             </div>
 
             <Button

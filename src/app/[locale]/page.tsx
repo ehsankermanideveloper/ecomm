@@ -1,17 +1,35 @@
+import BannersMiddle from '@/components/banners/middle'
 import CarouselCategories from '@/components/carousels/categories'
+import CarouselProducts from '@/components/carousels/products'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
 import CategoriesPromotionalStaticBanner from '@/components/homePageWidgets/CategoriesPromotionalStaticBanner'
 import FaqSection from '@/components/homePageWidgets/FaqSection'
 import HeroCarousel from '@/components/homePageWidgets/HeroCarousel'
+import { ProductGrid } from '@/components/homePageWidgets/ProductsGrid'
 import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
-import ShowProductsByGrid from '@/components/homePageWidgets/ShowProductsByGrid'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 import { Locale } from '@/i18n/routing'
+import bannerDesktop from '@/startSellingWidget/1.webp'
+import bannerMobile from '@/startSellingWidget/1m.webp'
+
+import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
+import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import imageDesktop from '@/startSellingWidget/1.webp'
-import imageMobile from '@/startSellingWidget/1m.webp'
+import { Suspense } from 'react'
+
+import dynamic from 'next/dynamic'
+
+const LastViewProducts = dynamic(
+    () => import('@/components/carousels/last-view-products')
+)
+const TrendingProductsV2 = dynamic(
+    () => import('@/components/carousels/trending-products-v2')
+)
+const SpecialProducts = dynamic(
+    () => import('@/components/carousels/special-products')
+)
 
 export default async function IndexPage({
     params: { locale },
@@ -21,7 +39,7 @@ export default async function IndexPage({
     const widgets = await getWidgetsData({ locale })
 
     const {
-        // alwaysNeededInHome,
+        alwaysNeededInHome,
         // featuredThisWeek,
         latestInChaharSough,
         productCategoryWidget,
@@ -33,34 +51,53 @@ export default async function IndexPage({
         boldCategory,
         serviceBanners,
         carouselFaqSection,
+        firstThreeBanners,
+        newArrivalProducts,
+        winterChoices,
+        customerFavorites,
+        fiveBanners,
+        superMarketBanners,
+        digitalProductBanners,
+        firstFourBanners,
+        secondFourCategoryBanners,
+        firstFourCategoryBanners,
     } = widgets
 
     return (
-        <div className="mt-8 flex flex-col justify-start gap-10">
+        <div id="landing-main" className="mt-5 space-y-5 lg:mt-8 lg:space-y-10">
             {carouselHeroSection?.data && (
                 <HeroCarousel
-                    className=""
                     slides={carouselHeroSection?.data ?? []}
+                    showNav={false}
                 />
             )}
-            <FaqSection className="" slides={carouselFaqSection?.data ?? []} />
+            <FaqSection slides={carouselFaqSection?.data ?? []} />
+
             {productCategoryWidget && (
                 <CarouselCategories
-                    title=" خرید بر اساس دسته بندی اجناس"
+                    title={productCategoryWidget?.title}
                     data={productCategoryWidget}
-                    className=""
                 />
             )}
+            <Suspense>
+                <SpecialProducts />
+            </Suspense>
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
                     <SpacialDiscounts
                         title={latestInChaharSough?.title}
                         href={latestInChaharSough?.viewAll?.url}
-                        className=""
                         data={latestInChaharSough?.data ?? []}
                     />
                 )}
+
+            {hotProductTorToday && (
+                <ProductGrid
+                    {...hotProductTorToday}
+                    subTitle={hotProductTorToday?.description}
+                />
+            )}
 
             {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
@@ -71,47 +108,189 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
-                    className=""
+                    className="h-[183px]"
+                />
+            )}
+
+            {mostPopularCategories?.data && (
+                <CategoriesPromotionalStaticBanner
+                    data={mostPopularCategories?.data?.slice(0, 2) ?? []}
+                />
+            )}
+
+            <BannersMiddle {...fiveBanners} />
+
+            {/* fake data */}
+            {/* <CarouselProducts
+                title="پیشنهادهای محدود به زمان!"
+                discountTime="2025-12-31T23:59:59Z"
+                subTitle="فرصت را از دست ندهید — تخفیف‌های ویژه‌ای که به‌زودی پایان می‌یابند!"
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            /> */}
+
+            {hotProductsOfTheWeek && (
+                <ProductGrid
+                    {...hotProductsOfTheWeek}
+                    subTitle={hotProductsOfTheWeek?.description}
                 />
             )}
 
             {mostPopularCategories?.data && (
                 <CategoriesPromotionalStaticBanner
                     // title={mostPopularCategories?.title}
-                    className=""
-                    data={mostPopularCategories?.data?.slice(0, 2) ?? []}
-                />
-            )}
-            {hotProductsOfTheWeek && (
-                <ShowProductsByGrid className="" {...hotProductsOfTheWeek} />
-            )}
-            {shopByBrand && (
-                <ShopByBrand
-                    title={'محبوب‌ترین برندها'}
-                    data={shopByBrand?.data ?? []}
-                />
-            )}
-            {mostPopularCategories?.data && (
-                <CategoriesPromotionalStaticBanner
-                    // title={mostPopularCategories?.title}
-                    className=""
+
                     data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                 />
             )}
 
-            {hotProductTorToday && (
-                <ShowProductsByGrid className="" {...hotProductTorToday} />
+            {/* new arrive products */}
+            <CarouselProducts
+                title={newArrivalProducts?.title}
+                subTitle={newArrivalProducts?.description}
+                viewAll={newArrivalProducts?.viewAll}
+                data={newArrivalProducts?.data}
+            />
+
+            {/* Winter products */}
+            <CarouselProducts
+                title={winterChoices?.title}
+                subTitle={winterChoices?.description}
+                viewAll={winterChoices?.viewAll}
+                data={winterChoices?.data}
+            />
+
+            {/* super market banner */}
+            {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={superMarketBanners?.data?.[0]?.data?.href}
+                    img={
+                        superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
+                            ?.link
+                    }
+                    imgMobile={
+                        superMarketBanners?.data?.[0]?.data?.img?.mobile?.file
+                            ?.link
+                    }
+                    className="h-[350px]"
+                />
             )}
+
+            <CarouselCategoriesGroup data={firstFourCategoryBanners?.data} />
+
+            {digitalProductBanners?.data?.[0]?.data?.img?.desktop?.file
+                ?.link && (
+                <ShowStaticBanner
+                    href={digitalProductBanners?.data?.[0]?.data?.href}
+                    img={
+                        digitalProductBanners?.data?.[0]?.data?.img?.desktop
+                            ?.file?.link
+                    }
+                    imgMobile={
+                        digitalProductBanners?.data?.[0]?.data?.img?.mobile
+                            ?.file?.link
+                    }
+                    className="h-[350px]"
+                />
+            )}
+
+            {/* {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+                <ShowStaticBanner
+                    href={boldCategory?.data?.[0]?.data?.href}
+                    img={
+                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
+                    }
+                    imgMobile={
+                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
+                    }
+                    className="h-[222px]"
+                />
+            )} */}
+
+            {/* Customer Favorites */}
+            <CarouselProducts
+                title={customerFavorites?.title}
+                subTitle={customerFavorites?.description}
+                viewAll={customerFavorites?.viewAll}
+                banner={firstThreeBanners?.data?.[0]}
+                data={customerFavorites?.data}
+            />
+
+            {/* fake data */}
+            {/* <CarouselProducts
+                title="مجموعه های ویژه"
+                subTitle="مجموعه‌هایی منتخب و اختصاصی برای شما — خرید بر اساس موضوع، سبک یا فصل."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            /> */}
+
+            {/* Four banner */}
+            {firstFourBanners?.data?.length && (
+                <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
+                    {firstFourBanners?.data?.map((banner) => (
+                        <ShowStaticBanner
+                            key={banner?.brandId}
+                            href={banner?.data?.href}
+                            img={banner?.data?.img?.desktop?.file?.link}
+                            imgMobile={banner?.data?.img?.mobile?.file?.link}
+                            className="max-lg:px-0"
+                        />
+                    ))}
+                </ContainerPrimary>
+            )}
+
+            {shopByBrand && (
+                <ShopByBrand
+                    title={shopByBrand.title}
+                    data={shopByBrand?.data ?? []}
+                />
+            )}
+
+            <CarouselCategoriesGroup data={secondFourCategoryBanners?.data} />
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselTrendingProducts /> */}
 
-            {/* <BannersMiddle /> */}
             {/* {featuredThisWeek && (
                 <CarouselProducts {...featuredThisWeek} className="mt-6" />
             )} */}
 
-            {/* {alwaysNeededInHome && <CarouselProducts {...alwaysNeededInHome} />} */}
+            {/* Last View Products */}
+            <Suspense>
+                <LastViewProducts />
+            </Suspense>
+
+            {/* Trend Products */}
+            <Suspense>
+                <TrendingProductsV2 />
+            </Suspense>
+
+            {/* fake data */}
+            {/* <BannerGrid style="1" /> */}
+
+            {alwaysNeededInHome && (
+                <CarouselProducts
+                    {...alwaysNeededInHome}
+                    // discountTime="2025-12-31T23:59:59Z"
+                />
+            )}
+
+            {/* fake data */}
+            {/* <CarouselProducts
+                title="هرچیزی که نیاز دارید، همه در یک‌جا!"
+                subTitle="تجربه‌ای آسان و کامل از خرید با هزاران محصول تنها با یک کلیک."
+                viewAll={{
+                    url: '/search',
+                    exist: true,
+                }}
+                data={fakeDataProduct}
+            /> */}
 
             {/* <BannersBottom /> */}
             {serviceBanners?.data && (
@@ -122,11 +301,9 @@ export default async function IndexPage({
             )}
             <ShowStaticBanner
                 href="/landing/seller"
-                img={imageDesktop}
-                imgMobile={imageMobile}
-                className="lg:px-4"
+                img={bannerDesktop}
+                imgMobile={bannerMobile}
             />
-            {/* <CarouselCategoriesBottom /> */}
 
             {/* <CarouselSomeProducts /> */}
             {/* <CarouselSparingSaving /> */}

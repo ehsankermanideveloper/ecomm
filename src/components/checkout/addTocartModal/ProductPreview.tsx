@@ -15,7 +15,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
     return (
         <div className="flex gap-4">
             <Image
-                className="rounded-2xl"
+                className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
                 alt={product?.productInstance?.product?.name || ''}
                 width={120}
@@ -36,7 +36,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                     </span>
                 </div>
 
-                <ul className="flex flex-wrap gap-6">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {product.productInstance.fieldsValue
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }) => (
@@ -74,12 +74,16 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                         ))}
                 </ul>
 
-                <div className="flex items-center">
-                    <span className="text-sm text-grayscale-600">
-                        {t('upc-id')}:
-                    </span>
-                    <span className="text-sm font-semibold text-grayscale-950"></span>
-                </div>
+                {product?.productInstance?.productIdentifier && (
+                    <div className="flex items-center">
+                        <span className="text-sm text-grayscale-600">
+                            {t('upc-id')}:
+                        </span>
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {product?.productInstance?.productIdentifier}
+                        </span>
+                    </div>
+                )}
 
                 <ShowPrice
                     className="text-lg font-bold"

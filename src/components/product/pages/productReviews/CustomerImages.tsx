@@ -1,24 +1,18 @@
-import { FC, useMemo, useState } from 'react'
+import { FC, useState } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
-import { TCustomersImagesResult } from '@/queries/reviews/useCustomersImages'
 import ShowAllDialog from '../productPage/components/productGallery/ShowAllDialog'
+import { Galleries } from '../../type'
 
 interface IProps {
-    customerFiles: TCustomersImagesResult[]
+    imagesList: Galleries['file'][]
 }
 
-const CustomerImages: FC<IProps> = ({ customerFiles }) => {
+const CustomerImages: FC<IProps> = ({ imagesList }) => {
     const t = useTranslations()
 
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
-
-    const imagesList = useMemo(() => {
-        return customerFiles
-            .map((item) => item.files.map((file) => file))
-            .flat()
-    }, [customerFiles])
 
     const thumbnailLimit = 7
     const extraCount = imagesList.length - thumbnailLimit
@@ -31,9 +25,9 @@ const CustomerImages: FC<IProps> = ({ customerFiles }) => {
                 onOpenChange={setIsDialogOpen}
             />
 
-            <h3 className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
+            <span className="text-base font-semibold text-grayscale-950 md:text-xl md:font-bold">
                 {t('customer-images')}
-            </h3>
+            </span>
 
             <div className="flex w-full items-center gap-4">
                 {imagesList?.slice(0, thumbnailLimit)?.map((file, idx) => (
