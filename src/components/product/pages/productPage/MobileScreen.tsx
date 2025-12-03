@@ -43,7 +43,7 @@ export default function MobileScreen({
     faqList,
 }: IProps) {
     return (
-        <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
+        <section className="flex flex-col gap-5 pb-16 lg:hidden">
             <ProductGallery galleries={productSSR?.product?.galleries ?? []} />
 
             <Breadcrumb
