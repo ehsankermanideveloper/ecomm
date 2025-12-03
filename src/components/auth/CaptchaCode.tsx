@@ -122,7 +122,10 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             <span
                 className="mx-auto mt-14 flex cursor-pointer flex-row justify-center gap-1 text-primary-600 underline"
                 onClick={() => {
-                    setParamsFn({ formType: FormType.getUserName })
+                    setParamsFn({
+                        formType: FormType.getUserName,
+                        needCaptcha: false,
+                    })
                 }}
             >
                 <Edit size="1.5rem" variant="Outline" />

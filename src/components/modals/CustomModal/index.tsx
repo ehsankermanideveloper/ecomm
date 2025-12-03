@@ -13,10 +13,12 @@ import { AuthModal } from '@/components/auth/AuthModal'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { usePathname, useRouter } from '@/navigation'
+import { useRouter,getPathname } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Add } from 'iconsax-react'
+import { usePathname } from 'next/navigation'
+
 
 type Props = {
     open?: boolean
@@ -74,8 +76,8 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        // if (!!open && !onCloseUrl)
-        //     router.push(pathname as any, { scroll: false })
+        if (!!open && !onCloseUrl) console.log({ pathname })
+            router.push(pathname as any, { scroll: false })
     }
 
     if (isDesktop) {
