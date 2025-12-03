@@ -60,6 +60,7 @@ export default function MobileScreen({
             <ProductInfo productSSR={productSSR} />
 
             <ProductData
+                productName={product?.name || ''}
                 highlights={highlights}
                 description={description}
                 fieldsValue={fieldsValue}

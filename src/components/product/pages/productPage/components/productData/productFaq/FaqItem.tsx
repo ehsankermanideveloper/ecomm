@@ -25,21 +25,21 @@ const FaqItem: FC<IProps> = ({ faq, forceBorder }) => {
                 <span className="text-xs font-semibold text-grayscale-700">
                     {faq.questionDate}
                 </span>
-                <span className="text-sm font-semibold text-grayscale-950">
+                <h3 className="text-sm font-semibold text-grayscale-950">
                     {t('question')}: {faq.question}
-                </span>
+                </h3>
             </div>
 
             <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold text-grayscale-700">
                     {faq.answerDate}
                 </span>
-                <span className="text-sm font-normal text-grayscale-800">
+                <p className="text-sm font-normal text-grayscale-800">
                     <span className="font-semibold text-grayscale-950">
                         {t('answer')}
                     </span>
                     : {faq.answer}
-                </span>
+                </p>
             </div>
         </li>
     )

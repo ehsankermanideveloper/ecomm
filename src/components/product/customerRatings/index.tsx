@@ -39,9 +39,9 @@ export default function CustomerRatings({ total }: { total: number }) {
 
     return (
         <section className="flex flex-col gap-4 md:gap-8">
-            <h2 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
+            <h3 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
                 {translateProduct('customer-review')}
-            </h2>
+            </h3>
 
             <div className="flex items-start">
                 <div className="flex w-full flex-col items-start gap-4 lg:w-auto">
