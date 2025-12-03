@@ -1,5 +1,4 @@
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
-import Breadcrumb from './noScript/Breadcrumb'
 import DesktopProductPage from './noScript/DesktopProductPage'
 import MobileProductPage from './noScript/MobileProductPage'
 
@@ -63,7 +62,7 @@ export default function ServerProductPage({ productSSR }: IProps) {
 
     return (
         <div id="ssr-product-fallback">
-            <section className="hidden flex-col gap-16 px-16 pb-16 lg:flex">
+            <section className="hidden flex-col gap-16 pb-16 lg:flex">
                 {/* Desktop Layout */}
                 <div className="grid grid-cols-12 gap-6">
                     <DesktopProductPage
