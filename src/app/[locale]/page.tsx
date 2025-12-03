@@ -15,11 +15,20 @@ import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
 import CarouselCategoriesGroup from '@/components/carousels/categories-bottom'
-import LastViewProducts from '@/components/carousels/last-view-products'
-import TrendingProductsV2 from '@/components/carousels/trending-products-v2'
 import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
-import SpecialProducts from '@/components/carousels/special-products'
+import { Suspense } from 'react'
+
+const LastViewProducts = dynamic(
+    () => import('@/components/carousels/last-view-products')
+)
+const TrendingProductsV2 = dynamic(
+    () => import('@/components/carousels/trending-products-v2')
+)
+const SpecialProducts = dynamic(
+    () => import('@/components/carousels/special-products')
+)
+import dynamic from 'next/dynamic'
 
 export default async function IndexPage({
     params: { locale },
@@ -69,8 +78,9 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
-
-            <SpecialProducts />
+            <Suspense>
+                <SpecialProducts />
+            </Suspense>
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -186,7 +196,7 @@ export default async function IndexPage({
                 />
             )}
 
-            {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
+            {/* {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
                     href={boldCategory?.data?.[0]?.data?.href}
                     img={
@@ -197,7 +207,7 @@ export default async function IndexPage({
                     }
                     className="h-[222px]"
                 />
-            )}
+            )} */}
 
             {/* Customer Favorites */}
             <CarouselProducts
@@ -251,10 +261,14 @@ export default async function IndexPage({
             )} */}
 
             {/* Last View Products */}
-            <LastViewProducts />
+            <Suspense>
+                <LastViewProducts />
+            </Suspense>
 
             {/* Trend Products */}
-            <TrendingProductsV2 />
+            <Suspense>
+                <TrendingProductsV2 />
+            </Suspense>
 
             {/* fake data */}
             {/* <BannerGrid style="1" /> */}

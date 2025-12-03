@@ -71,7 +71,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
         onError: (err: Response<null>) => {
-            console.log({ err })
             let errorMessage = 'An unexpected error occurred'
 
             if (err.snackbar?.message) {

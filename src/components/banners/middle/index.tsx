@@ -2,15 +2,10 @@
 
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
-import { useEffect } from 'react'
 import ContainerPrimary from '../../containers/primary'
 
 interface IBannersMiddle extends WidgetsType<BannerData> {}
 export default function BannersMiddle({ data }: IBannersMiddle) {
-    useEffect(() => {
-        if (data) console.log({ data })
-    }, [data])
-
     const banner1 = data?.find((r) => r.priority === 0)
     const banner2 = data?.find((r) => r.priority === 1)
     const banner3 = data?.find((r) => r.priority === 2)

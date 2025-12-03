@@ -6,6 +6,7 @@ export default function SpecialProducts() {
     const { data, isFetching } = useSpecialProduct()
 
     const carouselData = data?.result
+
     if (!carouselData?.data?.length) return
     return (
         <CarouselProducts
