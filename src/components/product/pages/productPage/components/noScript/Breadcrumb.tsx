@@ -1,0 +1,42 @@
+interface BreadcrumbProps {
+    categories: { name: string; slug: string }[]
+    productName: string
+}
+
+export default function Breadcrumb({
+    categories,
+    productName,
+}: BreadcrumbProps) {
+    return (
+        <div className="scroll-0 flex flex-row items-center justify-start gap-2 overflow-x-auto whitespace-nowrap text-sm font-normal text-grayscale-600">
+            <a href="/" className="underline-offset-4 hover:underline">
+                چهارسوق
+            </a>
+            {categories.map((cat, index) => (
+                <div key={cat.slug} className="flex items-center gap-2">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        className="rtl:rotate-180"
+                    >
+                        <path
+                            d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"
+                            stroke="#4B737E"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                    <a
+                        href={`/search/${cat.slug}`}
+                        className="underline-offset-4 hover:underline"
+                    >
+                        {cat.name}
+                    </a>
+                </div>
+            ))}
+        </div>
+    )
+}

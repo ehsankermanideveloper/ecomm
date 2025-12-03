@@ -2,9 +2,11 @@ import { Locale, routing } from '@/i18n/routing'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
-import { notFound } from 'next/navigation'
-import ProductPage from '@/components/product/pages/productPage'
+import NotFoundPage from '../../not-found'
+import ServerProductPage from '@/components/product/pages/productPage/ServerProductPage'
+import ProductPageClientShell from '@/components/product/pages/productPage/ProductPageClientShell'
 import { Metadata } from 'next'
+import notFound from '@/app/not-found'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
@@ -27,6 +29,7 @@ function toAFN(value?: number | string | null): string | undefined {
     if (value === 0 || value) return String(value)
 }
 
+// ---------- data & metadata (بدون تغییر)
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
@@ -40,7 +43,6 @@ export async function generateStaticParams() {
             locales.map((locale: string) => ({ slug: product.slug, locale }))
         )
     } catch (error) {
-        console.error('Error generating static params:', error)
         return []
     }
 }
@@ -54,7 +56,6 @@ async function getProductData({
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
     headers.set('Accept-Language', locale)
-
     try {
         const res = await fetch(
             `${apiBase}/v1/market/product/by-slug/${slug}`,
@@ -157,37 +158,38 @@ export default async function ProductPageComponent({
         notFound()
     }
 
-    const p = res.result.product
+    const p = res?.result?.product
     const brandName = p?.brand?.name || p?.brand?.title || undefined
     const model = p?.modelName || undefined
 
     const productJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: `${p.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
+        name: `${p?.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
         sku: p?.sku || undefined,
         brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
         model: model,
         category: p?.category?.name,
         description: stripHtml(p?.description as any),
-        image:
-            p?.galleries?.map((g) => g?.file?.link).filter(Boolean) ??
-            undefined,
+        image: p?.galleries?.map((g) => g?.file?.link).filter(Boolean),
         offers: {
             '@type': 'Offer',
             priceCurrency: 'AFN',
-            price:
-                toAFN(res.result.suggestedProductInstances?.[0]?.price) ||
-                undefined,
+            price: toAFN(res?.result?.suggestedProductInstances?.[0]?.price),
             availability: 'https://schema.org/InStock',
             url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
         },
     }
 
     return (
-        <div className="">
-            <ProductPage productSSR={res.result} />
+        <div>
+            {/* SSR / No-JS View: همیشه رندر می‌شود تا SEO و کاربران بدون JS محتوا را ببینند */}
+            <div id="ssr-product-fallback" suppressHydrationWarning>
+                <ServerProductPage productSSR={res?.result!} />
+            </div>
 
+            {/* Interactive View: فقط در کلاینت مانت می‌شود */}
+            <ProductPageClientShell productSSR={res?.result!} />
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
