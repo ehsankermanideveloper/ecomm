@@ -1,5 +1,3 @@
-'use client'
-
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import ContainerPrimary from '../../containers/primary'

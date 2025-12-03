@@ -19,6 +19,8 @@ import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Suspense } from 'react'
 
+import dynamic from 'next/dynamic'
+
 const LastViewProducts = dynamic(
     () => import('@/components/carousels/last-view-products')
 )
@@ -28,7 +30,6 @@ const TrendingProductsV2 = dynamic(
 const SpecialProducts = dynamic(
     () => import('@/components/carousels/special-products')
 )
-import dynamic from 'next/dynamic'
 
 export default async function IndexPage({
     params: { locale },
