@@ -1,8 +1,8 @@
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
-import DesktopProductPage from './noScript/DesktopProductPage'
-import MobileProductPage from './noScript/MobileProductPage'
+import DesktopProductPage from './components/noScript/DesktopProductPage'
+import MobileProductPage from './components/noScript/MobileProductPage'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductStickyHeader from './noScript/ProductStickyHeader'
+// import ProductStickyHeader from './components/noScript/ProductStickyHeader'
 
 interface IProps {
     productSSR: GetProductBySlugResult

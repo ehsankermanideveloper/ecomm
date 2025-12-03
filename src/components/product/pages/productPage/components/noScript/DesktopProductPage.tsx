@@ -1,6 +1,5 @@
 import {
     AttributesProps,
-    InstancesProps,
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
@@ -8,14 +7,14 @@ import { Separator } from '@/components/ui/separator'
 import Attributes from './Attributes'
 import Breadcrumb from './Breadcrumb'
 import ButtonAddToCart from './ButtonAddToCart'
+import CustomerRatings from './CustomerRatings'
 import DeliverySection from './DeliverySection'
 import Highlights from './Highlights'
 import ProductDescription from './ProductDescription'
 import ProductFaq from './ProductFaq'
 import ProductGallery from './ProductGallery'
-import ProductTitleSection from './ProductTitleSection'
 import ProductGridSkeleton from './ProductGridSkeleton'
-import CustomerRatings from './CustomerRatings'
+import ProductTitleSection from './ProductTitleSection'
 import ReturnPolicy from './ReturnPolicy'
 import Services from './Services'
 import ShopSection from './ShopSection'
