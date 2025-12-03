@@ -1,4 +1,3 @@
-import ContainerPrimary from '@/components/containers/primary'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import Breadcrumb from './noScript/Breadcrumb'
 import DesktopProductPage from './noScript/DesktopProductPage'
@@ -64,27 +63,31 @@ export default function ServerProductPage({ productSSR }: IProps) {
 
     return (
         <div id="ssr-product-fallback">
-            <ContainerPrimary>
-                <section className="flex flex-col gap-16 px-4 pb-8 md:px-16 md:pb-16">
-                    {/* Desktop Layout */}
-                    <div className="hidden md:block">
-                        <div className="grid grid-cols-12 gap-6">
-                            <DesktopProductPage
-                                productSSR={productSSR}
-                                faqList={faqList}
-                            />
-                        </div>
-                    </div>
+            <section className="hidden flex-col gap-16 px-16 pb-16 lg:flex">
+                {/* Desktop Layout */}
+                <div className="grid grid-cols-12 gap-6">
+                    <DesktopProductPage
+                        p={p}
+                        attributes={attributes}
+                        suggestedInstances={suggestedInstances}
+                        price={price}
+                        currencySymbol={currencySymbol}
+                        faqList={faqList}
+                    />
+                </div>
+            </section>
 
-                    {/* Mobile Layout */}
-                    <div className="block md:hidden">
-                        <MobileProductPage
-                            productSSR={productSSR}
-                            faqList={faqList}
-                        />
-                    </div>
-                </section>
-            </ContainerPrimary>
+            {/* Mobile Layout */}
+            <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
+                <MobileProductPage
+                    p={p}
+                    attributes={attributes}
+                    suggestedInstances={suggestedInstances}
+                    price={price}
+                    currencySymbol={currencySymbol}
+                    faqList={faqList}
+                />
+            </section>
         </div>
     )
 }
