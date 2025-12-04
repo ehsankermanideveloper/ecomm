@@ -7,16 +7,16 @@ import useUserData from '@/queries/user/useUserData'
 export default function SpecialProducts() {
     const { accessToken } = useUserData()
     const { data, isFetching } = useSpecialProduct()
-    const carouselData = data?.result
+    const result = data?.result
 
-    if (!accessToken) return
+    if (!accessToken || result?.data?.length === 0) return
     return (
         <CarouselProducts
             loading={isFetching}
-            title={carouselData?.title}
-            subTitle={carouselData?.description}
-            viewAll={carouselData?.viewAll}
-            data={carouselData?.data}
+            title={result?.title}
+            subTitle={result?.description}
+            viewAll={result?.viewAll}
+            data={result?.data}
         />
     )
 }
