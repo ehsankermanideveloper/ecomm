@@ -101,7 +101,7 @@ export default function CategoriesPromotionalStaticBanner({
             <div
                 className={`hero-carousel ${className}`}
                 style={{
-                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '12/10',
+                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '12/8',
                 }}
             >
                 <Swiper
