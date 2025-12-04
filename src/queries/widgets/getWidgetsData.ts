@@ -273,8 +273,6 @@ export type WidgetsResultType =
     | FirstFourCategoryBanners
     | BlogPostBanner
 
-export const revalidate = 2 * 60
-
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export default async function getWidgetsData({
     locale,
@@ -283,7 +281,10 @@ export default async function getWidgetsData({
 }): Promise<WidgetsDataType> {
     const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
         `${apiUrl}/v1/market/widgets`,
-        { headers: { 'Accept-Language': locale ?? defaultLocale } }
+        {
+            headers: { 'Accept-Language': locale ?? defaultLocale },
+            next: { revalidate: 5 },
+        }
     ).then((r) => r?.json())
 
     const widgets = widgetsResponse?.result || []
