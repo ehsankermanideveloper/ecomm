@@ -178,6 +178,9 @@ export interface SuperMarketBanners extends WidgetsType<BannerData> {
 export interface DigitalProductBanners extends WidgetsType<BannerData> {
     typeName?: 'digital_products_banners'
 }
+export interface BlogPostBanner extends WidgetsType<BannerData> {
+    typeName?: 'blog_post_banner'
+}
 export interface FirstFourBanners extends WidgetsType<BannerData> {
     typeName?: 'first_four_sections_banners'
 }
@@ -237,6 +240,7 @@ export type WidgetsDataType = {
     customerFavorites?: CustomerFavorites
     secondFourCategoryBanners?: SecondFourCategoryBanners
     firstFourCategoryBanners?: FirstFourCategoryBanners
+    blogPostBanner?: BlogPostBanner
 }
 
 export type WidgetsResultType =
@@ -267,6 +271,7 @@ export type WidgetsResultType =
     | CustomerFavorites
     | SecondFourCategoryBanners
     | FirstFourCategoryBanners
+    | BlogPostBanner
 
 export const revalidate = 2 * 60
 
@@ -329,6 +334,10 @@ export default async function getWidgetsData({
     const shopByBrand = widgets.find(
         (widget): widget is ShopByBrandItem =>
             widget?.typeName === 'shop_by_brand'
+    )
+    const blogPostBanner = widgets.find(
+        (widget): widget is BlogPostBanner =>
+            widget?.typeName === 'blog_post_banner'
     )
     const carouselHeroSection = widgets.find(
         (widget): widget is CarouselHeroSection =>
@@ -417,5 +426,6 @@ export default async function getWidgetsData({
         firstFourBanners,
         secondFourCategoryBanners,
         firstFourCategoryBanners,
+        blogPostBanner,
     }
 }

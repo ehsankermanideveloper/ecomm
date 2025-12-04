@@ -1,21 +1,27 @@
+'use client'
+import useSpecialProduct from '@/queries/widgets/useSpecialProduct'
 import CarouselProducts from '../products'
+import { cn } from '@/lib/utils'
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL
-export default async function SpecialProducts() {
-    const data = await fetch(`${apiUrl}/v1/market/special-offers`).then((r) =>
-        r.json()
-    )
+export default function SpecialProducts() {
+    const { data, isFetching } = useSpecialProduct()
 
     const carouselData = data?.result
 
-    if (carouselData?.data?.length === 0) return
-
     return (
-        <CarouselProducts
-            title={carouselData?.title}
-            subTitle={carouselData?.description}
-            viewAll={carouselData?.viewAll}
-            data={carouselData?.data}
-        />
+        <div
+            className={cn(
+                'overflow-hidden',
+                carouselData?.data?.length === 0 ? 'h-0' : ''
+            )}
+        >
+            <CarouselProducts
+                loading={isFetching}
+                title={carouselData?.title}
+                subTitle={carouselData?.description}
+                viewAll={carouselData?.viewAll}
+                data={carouselData?.data}
+            />
+        </div>
     )
 }

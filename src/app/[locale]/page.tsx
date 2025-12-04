@@ -10,7 +10,7 @@ import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
-import { Locale, routing } from '@/i18n/routing'
+import { Locale } from '@/i18n/routing'
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
@@ -19,6 +19,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Suspense } from 'react'
 
+import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
 import dynamic from 'next/dynamic'
 
 const LastViewProducts = dynamic(
@@ -61,6 +62,7 @@ export default async function IndexPage({
         firstFourBanners,
         secondFourCategoryBanners,
         firstFourCategoryBanners,
+        blogPostBanner,
     } = widgets
 
     return (
@@ -271,8 +273,7 @@ export default async function IndexPage({
                 <TrendingProductsV2 />
             </Suspense>
 
-            {/* fake data */}
-            {/* <BannerGrid style="1" /> */}
+            <BannerGrid style="1" {...blogPostBanner} />
 
             {alwaysNeededInHome && (
                 <CarouselProducts
