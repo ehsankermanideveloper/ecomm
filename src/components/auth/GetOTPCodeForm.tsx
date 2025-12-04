@@ -200,7 +200,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             <div className="mx-auto justify-center w-full">
                 <OtpField
                     value={code}
-                    onChange={(e) => setValue('code', e)}
+                    onChange={(e) =>{
+                        clearErrors('code')
+                        setValue('code', e)}}
                     error={errors?.code?.message}
                 />
             </div>
