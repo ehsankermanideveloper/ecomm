@@ -7,7 +7,7 @@ export default function SpecialProducts() {
 
     const carouselData = data?.result
 
-    if (!carouselData?.data) return <></>
+    if (carouselData?.data?.length === 0) return <></>
 
     return (
         <CarouselProducts

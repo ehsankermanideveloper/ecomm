@@ -10,7 +10,7 @@ import ServicesWidget from '@/components/homePageWidgets/Services'
 import ShopByBrand from '@/components/homePageWidgets/ShopByBrand'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
-import { Locale, routing } from '@/i18n/routing'
+import { Locale } from '@/i18n/routing'
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
 
@@ -19,6 +19,8 @@ import ContainerPrimary from '@/components/containers/primary'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Suspense } from 'react'
 
+import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
+import Cookies from 'js-cookie'
 import dynamic from 'next/dynamic'
 
 const LastViewProducts = dynamic(
@@ -36,6 +38,7 @@ export default async function IndexPage({
 }: {
     params: { locale: Locale }
 }) {
+    const accessToken = Cookies.get('accessToken')
     const widgets = await getWidgetsData({ locale })
 
     const {
@@ -61,6 +64,7 @@ export default async function IndexPage({
         firstFourBanners,
         secondFourCategoryBanners,
         firstFourCategoryBanners,
+        blogPostBanner,
     } = widgets
 
     return (
@@ -79,9 +83,7 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
-            <Suspense>
-                <SpecialProducts />
-            </Suspense>
+            <Suspense>{accessToken && <SpecialProducts />}</Suspense>
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -272,7 +274,7 @@ export default async function IndexPage({
             </Suspense>
 
             {/* fake data */}
-            {/* <BannerGrid style="1" /> */}
+            <BannerGrid style="1" />
 
             {alwaysNeededInHome && (
                 <CarouselProducts
