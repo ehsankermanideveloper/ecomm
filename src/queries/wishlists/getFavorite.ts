@@ -29,7 +29,12 @@ export type FavoritesResultType = {
                 fieldName: string
                 affectPrice: false
             }
+            options?: { name: string; value: string }[]
         }[]
+        review: {
+            avg: 0
+            count: 0
+        }
     }
     product: {
         id: string
