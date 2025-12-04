@@ -46,7 +46,13 @@ export default function MobileScreen({
 }: IProps) {
     return (
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
-            <ProductGallery galleries={productSSR?.product?.galleries ?? []} />
+            <ProductGallery
+                galleries={
+                    selectedInstance?.gallery ??
+                    productSSR?.product?.galleries ??
+                    []
+                }
+            />
 
             <Breadcrumb
                 data={
