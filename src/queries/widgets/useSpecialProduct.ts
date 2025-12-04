@@ -10,9 +10,9 @@ export default function useSpecialProduct() {
     return useQuery({
         queryKey: ['trend-products'],
         queryFn: async (): Promise<Response<WidgetsType<ProductPLP>>> =>
-            await fetchWithAuth('/v1/market/special-offers').then((r) =>
-                r.json()
-            ),
+            await fetchWithAuth(
+                '/v1/market/special-offers?size=10&offset=0'
+            ).then((r) => r.json()),
 
         enabled: !!accessToken,
     })
