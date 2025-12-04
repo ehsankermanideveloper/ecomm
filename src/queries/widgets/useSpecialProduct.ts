@@ -8,7 +8,7 @@ import useUserData from '../user/useUserData'
 export default function useSpecialProduct() {
     const { accessToken } = useUserData()
     return useQuery({
-        queryKey: ['trend-products'],
+        queryKey: ['special-products'],
         queryFn: async (): Promise<Response<WidgetsType<ProductPLP>>> =>
             await fetchWithAuth(
                 '/v1/market/special-offers?size=10&offset=0'
