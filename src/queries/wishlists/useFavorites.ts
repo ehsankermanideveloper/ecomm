@@ -9,7 +9,7 @@ export default function useFavorites() {
         refetchOnMount: false,
         refetchOnWindowFocus: false,
         queryKey: ['favorites'],
-        queryFn: () => getFavorite({ size: 10, offset: 0 }),
+        queryFn: () => getFavorite({ size: 1000, offset: 0 }),
         enabled: status === 'succeeded',
     })
 }
