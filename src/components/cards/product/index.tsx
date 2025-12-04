@@ -1,14 +1,14 @@
+import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
+import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { Picture } from './Picture'
-import { Title } from './Title'
-import { RateReview } from './RateReview'
 import { Price } from './Price'
+import { RateReview } from './RateReview'
+import { Title } from './Title'
 import { VariantColor } from './VariantColor'
-import ButtonFavorite from '@/components/buttons/favorite'
-import { Link } from '@/navigation'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -25,43 +25,41 @@ export default function CardProduct({
 }: Props) {
     if (version === 'v1.1') {
         return (
-            <div className="relative">
-                <ButtonFavorite
-                    productInstanceSlug={slug || ''}
-                    productId={productId || ''}
-                    productInstanceId={productInstanceIds?.[0] || ''}
-                    place="card"
-                    style={1}
-                    className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
-                />
-                <Link
-                    href={{
-                        pathname: '/product/[slug]',
-                        params: { slug },
-                    }}
-                    className="flex h-full flex-col gap-4"
+            <Link
+                href={{
+                    pathname: '/product/[slug]',
+                    params: { slug },
+                }}
+                className="flex h-full flex-col gap-4"
+            >
+                <Picture
+                    src={gallery?.[0]?.url || ''}
+                    alt=""
+                    className="max-w-80 bg-[#F2F2F2]"
                 >
-                    <Picture
-                        src={gallery?.[0]?.url || ''}
-                        alt=""
-                        className="max-w-80 bg-[#F2F2F2]"
-                    >
-                        <VariantColor colors={colorOptions || []} />
-                    </Picture>
-                    <div className="flex flex-1 flex-col gap-2">
-                        <Title title={title} className="mb-auto h-12" />
-                        <RateReview
-                            className="max-md:hidden"
-                            rate={review?.avg}
-                            reviewCount={review?.count}
-                        />
-                        <Price
-                            symble={formattedPrice?.fixed?.currency?.symbol}
-                            price={formattedPrice?.fixed?.value as number}
-                        />
-                    </div>
-                </Link>
-            </div>
+                    <VariantColor colors={colorOptions || []} />
+                    <ButtonFavorite
+                        productInstanceSlug={slug || ''}
+                        productId={productId || ''}
+                        productInstanceId={productInstanceIds?.[0] || ''}
+                        place="card"
+                        style={1}
+                        className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
+                    />
+                </Picture>
+                <div className="flex flex-1 flex-col gap-2">
+                    <Title title={title} className="mb-auto h-12" />
+                    <RateReview
+                        className="max-md:hidden"
+                        rate={review?.avg}
+                        reviewCount={review?.count}
+                    />
+                    <Price
+                        symble={formattedPrice?.fixed?.currency?.symbol}
+                        price={formattedPrice?.fixed?.value as number}
+                    />
+                </div>
+            </Link>
         )
     }
     return (

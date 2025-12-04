@@ -283,9 +283,6 @@ devDependencies:
   autoprefixer:
     specifier: 10.4.19
     version: 10.4.19(postcss@8.4.38)
-  baseline-browser-mapping:
-    specifier: ^2.9.0
-    version: 2.9.0
   chromatic:
     specifier: 11.5.4
     version: 11.5.4

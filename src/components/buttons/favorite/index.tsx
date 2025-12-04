@@ -72,7 +72,8 @@ export default function ButtonFavorite({
         },
     })
 
-    const handleFavoriteClick = () => {
+    const handleFavoriteClick = (e: any) => {
+        e.preventDefault()
         if (authStatus === 'succeeded' && user !== null) {
             const mutationData =
                 place === 'page'
