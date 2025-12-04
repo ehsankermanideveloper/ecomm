@@ -83,7 +83,7 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
-            hjhj
+         
             <Suspense>
                 <SpecialProducts />
             </Suspense>
