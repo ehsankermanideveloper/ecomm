@@ -32,6 +32,8 @@ const SpecialProducts = dynamic(
     () => import('@/components/carousels/special-products')
 )
 
+export const revalidate = 5
+
 export default async function IndexPage({
     params: { locale },
 }: {
