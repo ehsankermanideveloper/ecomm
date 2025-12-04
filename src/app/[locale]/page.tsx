@@ -20,7 +20,6 @@ import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { Suspense } from 'react'
 
 import { BannerGrid } from '@/components/homePageWidgets/BannerGrid'
-import Cookies from 'js-cookie'
 import dynamic from 'next/dynamic'
 
 const LastViewProducts = dynamic(
@@ -38,7 +37,6 @@ export default async function IndexPage({
 }: {
     params: { locale: Locale }
 }) {
-    const accessToken = Cookies.get('accessToken')
     const widgets = await getWidgetsData({ locale })
 
     const {
@@ -83,7 +81,9 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
-            <Suspense>{accessToken && <SpecialProducts />}</Suspense>
+            <Suspense>
+                <SpecialProducts />
+            </Suspense>
 
             {latestInChaharSough?.data &&
                 latestInChaharSough?.data?.length > 0 && (
@@ -273,8 +273,7 @@ export default async function IndexPage({
                 <TrendingProductsV2 />
             </Suspense>
 
-            {/* fake data */}
-            <BannerGrid style="1" />
+            <BannerGrid style="1" {...blogPostBanner} />
 
             {alwaysNeededInHome && (
                 <CarouselProducts

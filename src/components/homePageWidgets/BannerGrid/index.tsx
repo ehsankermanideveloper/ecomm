@@ -1,9 +1,7 @@
-'use client'
 import { cn } from '@/lib/utils'
 import { FC } from 'react'
 
 import ContainerPrimary from '@/components/containers/primary'
-import useIdGen from '@/hooks/useIdGen'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import ShowStaticBanner from '../ShowStaticBanner'
 
@@ -13,7 +11,7 @@ interface IBannerGridProps extends WidgetsType<BannerData> {
 }
 
 export const BannerGrid: FC<IBannerGridProps> = (props) => {
-    const id = useIdGen()
+    if (!props?.data?.length) return <></>
     if (props?.style === '1') {
         return (
             <ContainerPrimary
@@ -22,7 +20,7 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
                     props?.className
                 )}
             >
-                {props?.data?.map((item, index) => (
+                {props?.data?.map((item) => (
                     <ShowStaticBanner
                         key={item?.brandId}
                         href={item?.data?.href}
