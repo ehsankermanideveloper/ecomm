@@ -283,7 +283,7 @@ export default async function getWidgetsData({
         `${apiUrl}/v1/market/widgets`,
         {
             headers: { 'Accept-Language': locale ?? defaultLocale },
-            next: { revalidate: 5 },
+            // next: { revalidate: 5 },
         }
     ).then((r) => r?.json())
 
