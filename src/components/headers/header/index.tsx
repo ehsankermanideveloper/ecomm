@@ -4,10 +4,19 @@ import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCate
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 import SearchInput from '@/components/SearchInput'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
+import CartIcon from '@/components/cartIcon/CartIcon'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
-import type { FC } from 'react'
+import { useRouter } from 'next/navigation'
+import { ArrowRight, More, NoteRemove } from 'iconsax-react'
+import { useState, type FC } from 'react'
 import HeadUp from './HeadUp'
+import Modal2 from '@/components/modals/modal2'
+import { useTranslations } from 'next-intl'
+import { Separator } from '@/components/ui/separator'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
 
 interface indexProps {
     mobile?: boolean
@@ -21,6 +30,10 @@ const Header: FC<indexProps> = ({
     mobileMenu = false,
 }) => {
     const pathname = usePathname()
+    const router = useRouter()
+    const t = useTranslations()
+
+    const [open, setOpen] = useState<boolean>(false)
 
     if (pathname.includes('/landing/seller')) {
         return
@@ -42,15 +55,72 @@ const Header: FC<indexProps> = ({
                 )}
             >
                 {mobileMenu && <MobileMenu />}
-                <div className="flex w-full items-stretch">
-                    <SearchInput />
-                    <Link
-                        href={'/dashboard/myList' as any}
-                        className="me-4 flex items-center justify-center rounded-lg border p-1.5"
-                    >
-                        <WishlistIcon />
-                    </Link>
-                </div>
+                {pathname.startsWith('/product/') ? (
+                    <div className="flex w-full items-center justify-between px-4 py-3">
+                        <button onClick={() => router.back()}>
+                            <ArrowRight size="24" />
+                        </button>
+                        <div className="flex items-center gap-6">
+                            <Link
+                                href={'/cart' as any}
+                                className="flex items-center justify-center"
+                            >
+                                <CartIcon />
+                            </Link>
+
+                            <Link
+                                href={'/dashboard/myList' as any}
+                                className="flex items-center justify-center"
+                            >
+                                <WishlistIcon />
+                            </Link>
+
+                            <button onClick={() => setOpen(true)}>
+                                <More size="24" className="rotate-90" />
+                            </button>
+                        </div>
+
+                        <Modal2
+                            className="p-0"
+                            direction="bottom"
+                            open={open}
+                            onClose={() => setOpen(false)}
+                            trigger={''}
+                            component={() => (
+                                <div className="flex flex-col gap-1 pb-6">
+                                    <span className="text-center text-lg font-bold text-grayscale-950">
+                                        {t('more-options')}
+                                    </span>
+
+                                    <Separator className="my-2" />
+
+                                    <ModalShareLinkSocial label={t('share')} />
+
+                                    <CreateTicket
+                                        trigger={
+                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
+                                                <NoteRemove size="20" />
+                                                <span className="text-sm font-semibold">
+                                                    {t('Report-This-item')}
+                                                </span>
+                                            </Button>
+                                        }
+                                    />
+                                </div>
+                            )}
+                        />
+                    </div>
+                ) : (
+                    <div className="flex w-full items-stretch">
+                        <SearchInput />
+                        <Link
+                            href={'/dashboard/myList' as any}
+                            className="me-4 flex items-center justify-center rounded-lg border p-1.5"
+                        >
+                            <WishlistIcon />
+                        </Link>
+                    </div>
+                )}
             </div>
 
             {mobileMenu && (

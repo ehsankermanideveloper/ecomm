@@ -4,45 +4,47 @@ import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useLocale from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
 import useProductData from '@/queries/product/useProductData'
 import { InfoCircle, ShoppingCart } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
+import { useMediaQuery } from 'usehooks-ts'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import { Link } from '@/navigation'
 
 export default function ButtonAddToCart({
     className,
     productInstanceId,
     showOutOfStuckText = true,
+    minimal = false,
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
+
     const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
+
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
-    const { suggestedInstance, canAddToCart } = useProductData()
-    const amount = suggestedInstance?.amount
+    const { suggestedInstance, canAddToCart, selectedInstances } =
+        useProductData()
     const productId = productInstanceId ?? suggestedInstance?.id
+    const amount = selectedInstances.find(
+        (item) => item.id === productId
+    )?.amount
 
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
     )?.[0]
 
+    const isMdOrLarger = useMediaQuery('(min-width: 768px)')
+
     useEffect(() => {
         if (productOnCart?.qty && productOnCart?.qty !== qty)
             setQty(productOnCart?.qty)
     }, [productOnCart?.qty])
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            if (open) setOpen(false)
-        }, 5000)
-        return clearTimeout(timer)
-    }, [open])
 
     const showWarningToast = () => {
         toast.error(
@@ -117,68 +119,71 @@ export default function ButtonAddToCart({
                 onClick={handleAddToCart}
                 data-testid="addToCart"
                 className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full',
                     className
                 )}
                 aria-label={t('addToCart')}
             >
-                <ShoppingCart /> {t('addToCart')}
+                {minimal ? (
+                    <>{t('addToCart')}</>
+                ) : (
+                    <>
+                        <ShoppingCart /> {t('addToCart')}
+                    </>
+                )}
             </ButtonModal>
         )
 
     if (amount && amount > 0 && !productInstanceId && productOnCart)
         return (
-            <div className="flex w-full flex-row items-center justify-between gap-7">
-                <div className="flex h-12 flex-row items-center justify-center">
-                    <Button
-                        disabled={qty <= 1}
-                        onClick={handleMinesQty}
-                        variant={'outline'}
-                        className="text text-xl rounded-te-none rounded-be-none"
-                    >
-                        -
-                    </Button>
-                    <Button
-                        variant={'outline'}
-                        className="w-10 cursor-default rounded-none border-l-0 border-r-0 border-grayscale-300 bg-grayscale-100 text-sm text-grayscale-950"
-                    >
-                        {qty}
-                    </Button>
+            <div className="flex w-full flex-row items-center gap-4">
+                <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300 bg-base-white">
                     <Button
                         disabled={qty >= suggestedInstance?.amount}
                         onClick={handleAddQty}
-                        variant={'outline'}
-                        className="text-xl rounded-ts-none rounded-bs-none"
+                        variant="outline"
+                        className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
                     >
                         +
+                    </Button>
+                    <span className="flex h-12 w-12 items-center justify-center border border-grayscale-300 bg-grayscale-50 p-3 text-lg font-semibold text-grayscale-950">
+                        {qty}
+                    </span>
+                    <Button
+                        disabled={qty <= 1}
+                        onClick={handleMinesQty}
+                        variant="outline"
+                        className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
+                    >
+                        -
                     </Button>
                 </div>
 
                 <Modal2
-                    className="w-full rounded-t-3xl px-0 max-md:h-[85vh] lg:max-w-[600px]"
+                    className="flex-col p-0"
+                    direction={isMdOrLarger ? 'left' : 'bottom'}
                     open={open}
                     onClose={() => setOpen(false)}
-                    // closeTime={open ? 4000 : undefined}
                     modalName=""
                     trigger={''}
                     component={() => (
                         <ModalAddToCart
                             {...cart}
                             productInstanceId={productId}
+                            setOpen={setOpen}
                         />
                     )}
                 />
-                <Link href={'/cart'} className="w-full">
-                    <Button
-                        variant={'outline'}
-                        data-testid="addToCart"
-                        className={cn(
-                            'w-full gap-2 border-primary-600 font-semibold text-primary-600',
-                            className
-                        )}
-                        aria-label={t('cart')}
-                    >
-                        <ShoppingCart /> {t('cart')}
+
+                <Link href={'/cart'} className="hidden px-5 py-3 lg:block">
+                    <span className="text-md font-semibold text-primary-600 underline">
+                        {t('cart-view')}
+                    </span>
+                </Link>
+
+                <Link href={'/cart'} className="w-full lg:hidden">
+                    <Button className="h-12 w-full border-primary-50 bg-primary-50 text-sm font-semibold text-primary-600">
+                        {t('cart-view')}
                     </Button>
                 </Link>
             </div>
@@ -189,29 +194,43 @@ export default function ButtonAddToCart({
                 onClick={handleAddToCart}
                 data-testid="addToCart"
                 className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white lg:w-full lg:text-lg',
+                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white',
                     className
                 )}
                 aria-label={t('addToCart')}
             >
-                <ShoppingCart /> {t('addToCart')}
+                {minimal ? (
+                    <>{t('addToCart')}</>
+                ) : (
+                    <>
+                        <ShoppingCart /> {t('addToCart')}
+                    </>
+                )}
             </ButtonModal>
         )
     return (
         <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
-            {showOutOfStuckText && t('out-of-stock')}
-            <Button
-                disabled
-                onClick={handleAddToCart}
-                data-testid="addToCart"
-                className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl lg:w-full lg:text-lg',
-                    className
-                )}
-                aria-label={t('addToCart')}
-            >
-                <ShoppingCart /> {t('addToCart')}
-            </Button>
+            {showOutOfStuckText ? (
+                t('out-of-stock')
+            ) : (
+                <Button
+                    onClick={handleAddToCart}
+                    data-testid="addToCart"
+                    className={cn(
+                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
+                        className
+                    )}
+                    aria-label={t('addToCart')}
+                >
+                    {minimal ? (
+                        <>{t('addToCart')}</>
+                    ) : (
+                        <>
+                            <ShoppingCart /> {t('addToCart')}
+                        </>
+                    )}
+                </Button>
+            )}
         </p>
     )
 }

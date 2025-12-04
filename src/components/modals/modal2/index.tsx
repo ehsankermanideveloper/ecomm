@@ -35,6 +35,7 @@ type Props = {
     componentProps?: any
     closeTime?: number
     isDialog?: boolean
+    direction?: 'top' | 'bottom' | 'left' | 'right' | ''
 }
 
 export default function Modal2({
@@ -47,10 +48,11 @@ export default function Modal2({
     componentProps,
     closeTime,
     isDialog,
+    direction,
 }: Props) {
+    const { isDesktop } = useResponsive()
     const dir = useDir()
     const [open, setOpen] = React.useState<boolean>(false)
-    const { isDesktop } = useResponsive()
 
     const handleClose = () => {
         setOpen(false)
@@ -85,7 +87,10 @@ export default function Modal2({
         }
     }, [closeTime, open])
 
-    return isDesktop || isDialog ? (
+    const isLeft = direction === 'left'
+    const isBottom = direction === 'bottom'
+
+    return isDesktop || isDialog || !!direction ? (
         <Dialog open={open} onOpenChange={handleDialog}>
             <DialogTrigger asChild dir={dir}>
                 {trigger}
@@ -94,7 +99,13 @@ export default function Modal2({
                 aria-describedby="show modal"
                 dir={dir}
                 className={cn(
-                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
+                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white p-6',
+                    {
+                        'bottom-0 left-0 top-0 max-h-screen w-[406px] max-w-none translate-x-0 translate-y-0 !rounded-none bg-base-white':
+                            isLeft,
+                        'bottom-0 left-0 right-0 top-auto flex h-max max-h-screen max-w-none translate-x-0 translate-y-0 flex-col justify-start !rounded-b-none bg-white':
+                            isBottom,
+                    },
                     className
                 )}
             >
@@ -133,7 +144,7 @@ export default function Modal2({
             >
                 {modalName && (
                     <DrawerHeader
-                        className="flex w-full max-w-md flex-row justify-between text-start"
+                        className="flex flex-row justify-between text-start"
                         dir={dir}
                     >
                         <Button

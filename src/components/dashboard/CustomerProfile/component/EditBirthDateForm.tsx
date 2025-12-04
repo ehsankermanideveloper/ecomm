@@ -9,6 +9,8 @@ import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
+import { format } from 'date-fns'
+import { SelectedValue } from 'react-day-picker'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -24,7 +26,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const t = useTranslations()
     const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
-    const [date, setDate] = useState<string>()
+    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
@@ -34,12 +36,12 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     })
 
     useEffect(() => {
-        if (userData?.birthDate) setDate(userData.birthDate)
+        if (userData?.birthDate) setDate(new Date(userData?.birthDate))
     }, [userData?.birthDate])
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
         updateUserData({
-            birthDate: date,
+            birthDate: date?.toISOString(),
         })
         handleClose && handleClose()
         refetchUserData && refetchUserData()
@@ -61,12 +63,11 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
 
             <div className="m-auto flex flex-row items-center justify-center">
                 <CustomCalendar
-                    date={date}
-                    setDate={setDate}
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
                     minAge={minAge}
                     maxAge={maxAge}
-                    calendarSelectedDayClassName="!bg-green-500 text-white"
-                    calendarClassName="max-lg:!shadow-none"
                 />
             </div>
 

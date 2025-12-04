@@ -4,7 +4,7 @@ import { type FC } from 'react'
 import { Locale } from '@/i18n/routing'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
-import { Android, Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
+import { Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
@@ -12,6 +12,7 @@ import useFooterData from './useFooterData'
 import useSupport from '@/queries/settings/useSupport'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import Android from '../icons/android'
 
 interface FooterLinksProps {}
 
@@ -169,10 +170,10 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                         !data?.result?.androidDownloadLink
                                     }
                                     type="button"
-                                    className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
+                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
                                 >
                                     {t('download-for-android')}
-                                    <Android size={18} variant="Bold" />
+                                    <Android />
                                 </Button>
                             </a>
                             <a
@@ -183,10 +184,10 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 <Button
                                     disabled={!data?.result?.iosDownloadLink}
                                     type="button"
-                                    className="w-full gap-3 rounded-lg bg-[#1C2A4F]"
+                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
                                 >
                                     {t('download-for-iOS')}
-                                    <Apple size={18} variant="Bold" />
+                                    <Apple size={20} variant="Bold" />
                                 </Button>
                             </a>
                         </div>

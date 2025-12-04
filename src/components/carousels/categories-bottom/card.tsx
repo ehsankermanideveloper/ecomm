@@ -1,40 +1,35 @@
-import Image from '@/components/image'
 import { Link } from '@/navigation'
-import React from 'react'
+import Image from 'next/image'
+import { CarouselCategoriesGroupTypeData } from '.'
 
-type Props = {
-    id: string
-    gallery: string[]
-    title: string
-}
-
-export default function Card({ id, gallery, title }: Props) {
+export default function Card(props: CarouselCategoriesGroupTypeData) {
     return (
-        <Link
-            // @ts-expect-error
-            href={`/category/${id}`}
-            className="flex flex-col items-center rounded-[1.25rem] bg-[#EDEDED] p-2 lg:p-4"
-        >
-            <div className="relative grid h-full w-full grid-cols-2 gap-0.5 bg-white">
-                {gallery.map((image, j) => (
-                    <div
-                        key={`cate-b--${j}`}
-                        className={`bg-[#EDEDED] ${j <= 1 ? 'pb-2 lg:pb-4' : 'pt-2 lg:pt-4'} ${(j + 1) % 2 == 0 ? 'ps-2 lg:ps-4' : 'pe-2 lg:pe-4'}`}
+        <div className="flex flex-col items-center gap-6 rounded-[1.25rem] bg-gray-50 p-2 lg:p-4">
+            <Link
+                href={props?.category?.href as any}
+                className="text-center text-sm font-semibold text-grayscale-950 lg:text-lg"
+            >
+                {props?.category?.name}
+            </Link>
+            <div className="relative grid h-full w-full grid-cols-2 gap-x-3 gap-y-6">
+                {props?.children?.map((item) => (
+                    <Link
+                        key={item.id}
+                        href={item?.href as any}
+                        className="flex flex-col items-center gap-x-2"
                     >
                         <Image
                             priority={false}
-                            src={image}
-                            alt={``}
+                            src={item?.image?.link as string}
+                            alt={item?.image?.alt || item?.name || ''}
                             width={320}
                             height={320}
-                            className="h-full w-full rounded-xl"
+                            className="aspect-[136/120] w-full rounded-xl"
                         />
-                    </div>
+                        <span className="max-md:line-clamp-1">{item.name}</span>
+                    </Link>
                 ))}
             </div>
-            <p className="mt-6 text-center text-sm font-medium text-black lg:text-2xl">
-                {title}
-            </p>
-        </Link>
+        </div>
     )
 }
