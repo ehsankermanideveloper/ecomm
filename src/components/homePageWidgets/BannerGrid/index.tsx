@@ -11,7 +11,6 @@ interface IBannerGridProps extends WidgetsType<BannerData> {
 }
 
 export const BannerGrid: FC<IBannerGridProps> = (props) => {
-    if (!props?.data?.length) return <></>
     if (props?.style === '1') {
         return (
             <ContainerPrimary
