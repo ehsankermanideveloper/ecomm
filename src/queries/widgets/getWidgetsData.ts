@@ -1,5 +1,6 @@
+export const dynamic = 'force-dynamic'
 import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 import { Locale } from '@/i18n/routing'
@@ -283,7 +284,7 @@ export default async function getWidgetsData({
         `${apiUrl}/v1/market/widgets`,
         {
             headers: { 'Accept-Language': locale ?? defaultLocale },
-            next: { revalidate: 5 },
+            cache: 'no-store',
         }
     ).then((r) => r?.json())
 

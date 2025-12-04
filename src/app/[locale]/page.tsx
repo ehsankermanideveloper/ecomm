@@ -83,6 +83,7 @@ export default async function IndexPage({
                     data={productCategoryWidget}
                 />
             )}
+         
             <Suspense>
                 <SpecialProducts />
             </Suspense>
@@ -112,7 +113,7 @@ export default async function IndexPage({
                     imgMobile={
                         boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
                     }
-                    className="h-[183px]"
+                    className=""
                 />
             )}
 
@@ -123,6 +124,7 @@ export default async function IndexPage({
             )}
 
             <BannersMiddle {...fiveBanners} />
+            
 
             {/* fake data */}
             {/* <CarouselProducts
@@ -179,7 +181,7 @@ export default async function IndexPage({
                         superMarketBanners?.data?.[0]?.data?.img?.mobile?.file
                             ?.link
                     }
-                    className="h-[350px]"
+                    className=""
                 />
             )}
 
@@ -197,7 +199,7 @@ export default async function IndexPage({
                         digitalProductBanners?.data?.[0]?.data?.img?.mobile
                             ?.file?.link
                     }
-                    className="h-[350px]"
+                    className=""
                 />
             )}
 
@@ -221,7 +223,9 @@ export default async function IndexPage({
                 viewAll={customerFavorites?.viewAll}
                 banner={firstThreeBanners?.data?.[0]}
                 data={customerFavorites?.data}
+                
             />
+           
 
             {/* fake data */}
             {/* <CarouselProducts
