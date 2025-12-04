@@ -7,7 +7,6 @@ import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Link } from '@/navigation'
-import getRatingReviews from '@/queries/useReviews/getRatingReviews'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function MyListCard({
@@ -114,6 +113,7 @@ export default function MyListCard({
             <div className="mt-2 flex items-end justify-between gap-2">
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
+                    showOutOfStuckText={productInstance?.amount === 0}
                     className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-[#3570DB] !shadow-none"
                 />
 

@@ -4,17 +4,16 @@ import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useLocale from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
 import { useCartActions } from '@/queries/cart/useCart'
 import useProductData from '@/queries/product/useProductData'
 import { InfoCircle, ShoppingCart } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
+import { useMediaQuery } from 'usehooks-ts'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import { Link } from '@/navigation'
-import useResponsive from '@/lib/useResponsive'
-import { useMediaQuery } from 'usehooks-ts'
 
 export default function ButtonAddToCart({
     className,
@@ -211,25 +210,27 @@ export default function ButtonAddToCart({
         )
     return (
         <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
-            {showOutOfStuckText && t('out-of-stock')}
-            <Button
-                disabled
-                onClick={handleAddToCart}
-                data-testid="addToCart"
-                className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
-                    className
-                )}
-                aria-label={t('addToCart')}
-            >
-                {minimal ? (
-                    <>{t('addToCart')}</>
-                ) : (
-                    <>
-                        <ShoppingCart /> {t('addToCart')}
-                    </>
-                )}
-            </Button>
+            {showOutOfStuckText ? (
+                t('out-of-stock')
+            ) : (
+                <Button
+                    onClick={handleAddToCart}
+                    data-testid="addToCart"
+                    className={cn(
+                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
+                        className
+                    )}
+                    aria-label={t('addToCart')}
+                >
+                    {minimal ? (
+                        <>{t('addToCart')}</>
+                    ) : (
+                        <>
+                            <ShoppingCart /> {t('addToCart')}
+                        </>
+                    )}
+                </Button>
+            )}
         </p>
     )
 }

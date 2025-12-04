@@ -10,9 +10,9 @@ export default function useLastViewProduct() {
     return useQuery({
         queryKey: ['last-view-products'],
         queryFn: async (): Promise<Response<WidgetsType<ProductPLP>>> =>
-            await fetchWithAuth('/v1/market/last-viewed-products').then((r) =>
-                r.json()
-            ),
+            await fetchWithAuth(
+                `/v1/market/last-viewed-products?size=10&offset=0`
+            ).then((r) => r.json()),
         enabled: !!userData,
     })
 }
