@@ -273,7 +273,7 @@ export type WidgetsResultType =
     | FirstFourCategoryBanners
     | BlogPostBanner
 
-export const revalidate = 2 * 60
+export const revalidate = 5
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export default async function getWidgetsData({
