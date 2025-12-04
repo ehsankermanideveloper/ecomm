@@ -9,7 +9,7 @@ export default function useTrendingProduct() {
         queryKey: ['trend-products'],
         queryFn: async (): Promise<Response<WidgetsType<ProductPLP>>> =>
             await fetchWithAuth(
-                '/v1/market/trending-products?size=10&offset=0'
+                '/v1/market/trending-products?size=20&offset=0'
             ).then((r) => r.json()),
     })
 }
