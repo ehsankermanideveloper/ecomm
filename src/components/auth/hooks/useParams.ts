@@ -44,16 +44,22 @@ export enum ParamsEnum {
 
 const useParams = () => {
     const setParamsFn = (params: Partial<ParamsType>) => {
-        const urlParams = new URLSearchParams(window.location.search)
-        Object.keys(params).forEach((key) => {
-            if (params[key as keyof ParamsType] !== undefined) {
-                urlParams.set(key, params[key as keyof ParamsType] as string)
-            }
-        })
-        const newUrl = `${window.location.pathname}?${urlParams.toString()}`
-        window.history.replaceState(null, '', newUrl)
+        if (typeof window !== 'undefined') {
+            const urlParams = new URLSearchParams(window?.location?.search)
+            Object.keys(params).forEach((key) => {
+                if (params[key as keyof ParamsType] !== undefined) {
+                    urlParams.set(
+                        key,
+                        params[key as keyof ParamsType] as string
+                    )
+                }
+            })
+            const newUrl = `${window.location.pathname}?${urlParams.toString()}`
+            window.history.replaceState(null, '', newUrl)
+        }
     }
-    const params = new URLSearchParams(window.location.search)
+
+    const params =typeof window !== 'undefined'? new URLSearchParams(window?.location?.search):[]
     const paramsObj: Partial<ParamsType> = {}
     params.forEach((value, key) => {
         paramsObj[key as keyof ParamsType] = value as any
@@ -66,7 +72,7 @@ const useParams = () => {
         [searchParams]
     )
     const clearParams = () => {
-        const url = window.location.href.split('?')[0]
+        const url =typeof window !== 'undefined'? window.location.href.split('?')[0]:''
         window.history.replaceState(null, '', url)
     }
 
