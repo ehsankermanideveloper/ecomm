@@ -7,27 +7,15 @@ import { useEffect, useState, type FC } from 'react'
 export type ProductDirection = 'horizontal' | 'vertical'
 
 interface ChangeProductDirectionItemProps {
-    onChange: (value: ProductDirection) => void
     className?: string
-    value?: ProductDirection
 }
 
-const ChangeProductDirectionItem: FC<ChangeProductDirectionItemProps> = ({
-    value,
-    onChange,
-    className,
-}) => {
+const ChangeProductDirectionItem: FC<
+    ChangeProductDirectionItemProps
+> = ({}) => {
     const [direction, setDirection] = useState<ProductDirection>('horizontal')
 
-    useEffect(() => {
-        if (value && value !== direction) setDirection(value)
-    }, [value])
-
     const handleSetDirection = (value: ProductDirection) => setDirection(value)
-
-    useEffect(() => {
-        onChange(direction)
-    }, [direction])
 
     return (
         <div className="flex flex-row items-center lg:gap-2">
