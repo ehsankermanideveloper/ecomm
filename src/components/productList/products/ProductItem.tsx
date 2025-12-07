@@ -77,9 +77,8 @@ const ProductItem: FC<ProductItemProps> = ({
                 />
                 <ButtonFavorite
                     place="card"
-                    className=" absolute bottom-3 start-3 bg-white p-1 rounded-full"
-                    productId={productId}
-                    productInstanceSlug={slug}
+                    className="absolute bottom-3 start-3 rounded-full bg-white p-1"
+                    slug={slug}
                 />
                 <ColorBullets colors={colorOptions ?? []} />
             </div>

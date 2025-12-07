@@ -39,9 +39,7 @@ export default function CardProduct({
                 >
                     <VariantColor colors={colorOptions || []} />
                     <ButtonFavorite
-                        productInstanceSlug={slug || ''}
-                        productId={productId || ''}
-                        productInstanceId={productInstanceIds?.[0] || ''}
+                        slug={slug}
                         place="card"
                         style={1}
                         className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"

@@ -49,7 +49,7 @@ export default function Card({
     return (
         <div className="relative block">
             {/* favorite */}
-            <ButtonFavorite place="card" {...{ favorite }} />
+            <ButtonFavorite place="card"  {...{ favorite }} />
 
             <Link
                 // @ts-expect-error
