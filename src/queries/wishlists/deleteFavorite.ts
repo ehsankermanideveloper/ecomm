@@ -1,8 +1,9 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
-const deleteFavorite = async (productInstanceId: string) => {
+const deleteFavorite = async ({slug}:{slug: string}) => {
+
     return await fetchWithAuth(
-        `/v1/wishlists/items/by-instance/${productInstanceId}`,
+        `/v1/wishlists/items/${slug}`,
         {
             method: 'DELETE',
             headers: {
