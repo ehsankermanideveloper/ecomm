@@ -69,7 +69,6 @@ export default function ShopByBrand({
                 <Title
                     title={title}
                     subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
-                    url="#"
                 />
             )}
             <div className={`hero-carousel ${className}`}>
