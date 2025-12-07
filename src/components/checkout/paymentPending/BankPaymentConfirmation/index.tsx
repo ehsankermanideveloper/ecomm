@@ -42,6 +42,7 @@ import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
 import useOrderList from '@/queries/order/useOrderCount'
+import { SelectedValue } from 'react-day-picker'
 
 type Props = {
     orderDate: string | undefined
@@ -66,7 +67,7 @@ export default function BankPaymentConfirmation({
     const [isSubmit, setIsSubmit] = useState(false)
     const [referenceCode, setReferenceCode] = useState<string | undefined>()
     const [amount, setAmount] = useState<string | undefined>()
-    const [date, setDate] = useState<string | undefined>()
+    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
     const [openCalendar, setOpenCalendar] = useState<boolean>(false)
 
     const { orderCounts } = useOrderList(type as string)
@@ -144,7 +145,7 @@ export default function BankPaymentConfirmation({
 
     useEffect(() => {
         setOpenCalendar(false)
-        if (date) setValue('date', date)
+        if (date) setValue('date', date.toISOString())
     }, [date])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
@@ -158,7 +159,7 @@ export default function BankPaymentConfirmation({
 
         mutateAsync(
             {
-                description: data?.description ,
+                description: data?.description,
                 orderCode: String(orderCode),
                 bankName: data?.bank,
                 price: Number(data?.amount),
@@ -268,9 +269,9 @@ export default function BankPaymentConfirmation({
                                     className="absolute start-4 top-full mt-2 inline-block max-w-max"
                                 >
                                     <CustomCalendar
-                                        date={date}
-                                        setDate={setDate}
-                                        calendarSelectedDayClassName="!bg-green-500 text-white"
+                                        mode="single"
+                                        selected={date}
+                                        onSelect={setDate}
                                     />
                                 </div>
                             )}

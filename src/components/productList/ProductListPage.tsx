@@ -1,19 +1,15 @@
-'use client'
-import { Suspense, type FC } from 'react'
+import ProductsList from '.'
 import ContainerPrimary from '../containers/primary'
-import dynamic from 'next/dynamic'
 
-interface ProductListPageProps {}
-
-const ProductListPage: FC<ProductListPageProps> = ({}) => {
-    const ProductsList = dynamic(() => import('.'))
-
+interface ProductListPageProps {
+    title?: string
+}
+export default function ProductListPage ({ title }:ProductListPageProps) {
+  
     return (
-        <Suspense>
-            <ContainerPrimary className="relative flex flex-col lg:gap-8">
-                <ProductsList description="" title="" />
-            </ContainerPrimary>
-        </Suspense>
+        <ContainerPrimary className="relative flex flex-col lg:gap-8">
+            <ProductsList description="" title={title} />
+        </ContainerPrimary>
     )
 }
-export default ProductListPage
+

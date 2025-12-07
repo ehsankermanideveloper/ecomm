@@ -59,9 +59,8 @@ const WishlistHeader = () => {
                                                     priority={false}
                                                     className="h-24 w-24"
                                                     src={
-                                                        productInstance
-                                                            ?.gallery?.[0]?.file
-                                                            ?.link ?? ''
+                                                        product?.galleries?.[0]
+                                                            ?.file?.link ?? ''
                                                     }
                                                     alt=""
                                                     width={94}
@@ -110,9 +109,12 @@ const WishlistHeader = () => {
                                                                     }
                                                                     :
                                                                     <span className="text-sm font-medium text-[#070707]">
-                                                                        {
-                                                                            item.value
-                                                                        }
+                                                                        {item.options?.map(
+                                                                            (
+                                                                                option
+                                                                            ) =>
+                                                                                option?.value
+                                                                        )}
                                                                     </span>
                                                                 </div>
                                                             )

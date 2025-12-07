@@ -23,6 +23,7 @@ interface IProps {
     productSSR?: GetProductBySlugResult
     product: Product | undefined
     suggestedInstance: SuggestedInstanceProps
+    selectedInstance: SuggestedInstanceProps
     sellers: SuggestedInstanceProps[]
     highlights: Product['highlights']
     description: Product['description']
@@ -35,6 +36,7 @@ export default function DesktopScreen({
     productSSR,
     product,
     suggestedInstance,
+    selectedInstance,
     sellers,
     highlights,
     description,
@@ -75,7 +77,10 @@ export default function DesktopScreen({
                     className="col-span-7 flex flex-col gap-12"
                 >
                     <ProductGallery
-                        galleries={productSSR?.product?.galleries ?? []}
+                        galleries={selectedInstance?.gallery??
+                            productSSR?.suggestedProductInstances[0].gallery ??
+                            []
+                        }
                     />
 
                     <ProductData

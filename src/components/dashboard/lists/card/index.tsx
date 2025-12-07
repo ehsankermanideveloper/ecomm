@@ -7,7 +7,6 @@ import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
 import BadgeOffer from '@/components/ui/Badge.offer'
 import { Link } from '@/navigation'
-import getRatingReviews from '@/queries/useReviews/getRatingReviews'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function MyListCard({
@@ -21,21 +20,14 @@ export default function MyListCard({
         )[0]?.value,
     ]
 
-    const reviews = async () => await getRatingReviews(productInstance?.slug)
-
-    const image = productInstance?.gallery?.[0]?.file?.link
+    const image = product?.galleries?.[0]?.file?.link
     const price = {
         min: productInstance?.price,
         max: productInstance?.price,
     }
     const title = productInstance?.title
 
-    const review = {
-        // @ts-ignore
-        count: reviews?.result?.total,
-        // @ts-ignore
-        avg: reviews?.result?.avg,
-    }
+    const review = productInstance?.review
 
     const priceOnly = price?.min === price?.max
     const discount = undefined
@@ -43,8 +35,10 @@ export default function MyListCard({
     return (
         <div>
             <Link
-                // @ts-expect-error
-                href={`/product/${productInstance?.slug}`}
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug: productInstance?.slug },
+                }}
             >
                 <div className="flex w-full flex-1 gap-3 lg:flex-col">
                     <div className="relative w-64 overflow-hidden rounded-2xl lg:w-full">
@@ -116,9 +110,10 @@ export default function MyListCard({
                 </div>
             </Link>
 
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex items-end justify-between gap-2">
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
+                    showOutOfStuckText={productInstance?.amount === 0}
                     className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-[#3570DB] !shadow-none"
                 />
 

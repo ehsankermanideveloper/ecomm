@@ -101,7 +101,7 @@ export default function CategoriesPromotionalStaticBanner({
             <div
                 className={`hero-carousel ${className}`}
                 style={{
-                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '6/5',
+                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '12/8',
                 }}
             >
                 <Swiper
@@ -113,7 +113,7 @@ export default function CategoriesPromotionalStaticBanner({
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
-                                className="mx-auto my-auto flex h-full"
+                                className="mx-1 my-auto  flex h-auto w-full rounded-2xl"
                                 src={s?.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
@@ -127,10 +127,11 @@ export default function CategoriesPromotionalStaticBanner({
                                 key={s.id ?? idx}
                                 className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
+                                
                             >
                                 {s?.data?.img?.desktop?.file?.link ? (
                                     <Link
-                                        className=""
+                                        className="mx-1"
                                         // @ts-ignore
                                         href={s?.data?.href}
                                     >

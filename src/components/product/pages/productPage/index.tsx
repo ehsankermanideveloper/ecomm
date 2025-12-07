@@ -49,6 +49,7 @@ export default function ProductPage({ productSSR }: IProps) {
                     productSSR={productSSR}
                     product={product}
                     suggestedInstance={suggestedInstance}
+                    selectedInstance={selectedInstance}
                     sellers={sellers}
                     highlights={highlights}
                     description={description}

@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 
 interface ProductListTitleProps {
-    productCount: number
+  
     title: string
     description: string
     className?: string
@@ -13,15 +13,15 @@ interface ProductListTitleProps {
 
 const ProductListTitle: FC<ProductListTitleProps> = ({
     description,
-    productCount,
+  
     title,
     productModel,
     productName,
     className,
 }) => {
-    const t = useTranslations()
+  
     return (
-        <div className={cn('flex flex-col justify-start gap-2', className)}>
+        <div className={`flex flex-col justify-start gap-2 ${className}`}>
             <h1 className="flex flex-row items-center justify-start gap-1 text-xl font-bold text-grayscale-950 lg:text-2xl">
                 {title}
                 {/* {productName} */}

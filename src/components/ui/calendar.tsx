@@ -1,7 +1,13 @@
 'use client'
 
 import * as React from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import {
+    ChevronDownIcon,
+    ChevronLeft,
+    ChevronLeftIcon,
+    ChevronRight,
+    ChevronRightIcon,
+} from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
 
 import { cn } from '@/lib/utils'
@@ -54,18 +60,38 @@ function Calendar({
                 ...classNames,
             }}
             components={{
-                IconLeft: ({ ...props }) => (
-                    <>
-                        <ChevronLeft className="h-4 w-4 rtl:hidden" />
-                        <ChevronRight className="h-4 w-4 ltr:hidden" />
-                    </>
-                ),
-                IconRight: ({ ...props }) => (
-                    <>
-                        <ChevronRight className="h-4 w-4 rtl:hidden" />
-                        <ChevronLeft className="h-4 w-4 ltr:hidden" />
-                    </>
-                ),
+                Chevron: ({ className, orientation, ...props }) => {
+                    if (orientation === 'left') {
+                        return (
+                            <ChevronLeftIcon
+                                className={cn(
+                                    'size-4 rtl:rotate-180',
+                                    className
+                                )}
+                                {...props}
+                            />
+                        )
+                    }
+
+                    if (orientation === 'right') {
+                        return (
+                            <ChevronRightIcon
+                                className={cn(
+                                    'size-4 rtl:rotate-180',
+                                    className
+                                )}
+                                {...props}
+                            />
+                        )
+                    }
+
+                    return (
+                        <ChevronDownIcon
+                            className={cn('size-4', className)}
+                            {...props}
+                        />
+                    )
+                },
             }}
             {...props}
         />
