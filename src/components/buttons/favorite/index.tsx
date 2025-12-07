@@ -19,9 +19,7 @@ import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function ButtonFavorite({
     place,
-    productInstanceId,
-    productInstanceSlug,
-    productId,
+    slug,
     className,
     iconClassName,
     style = 1,
@@ -40,12 +38,11 @@ export default function ButtonFavorite({
         if (dataFav?.result?.length) {
             const favoriteItem = dataFav?.result?.some(
                 (item: FavoritesResultType) =>
-                    item.productInstance.id === productInstanceId ||
-                    item.product.id === productId
+                    item.productInstance?.slug === slug
             )
             setStatus(favoriteItem)
         }
-    }, [dataFav, productInstanceId, productId])
+    }, [dataFav, slug])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
         refetch()
@@ -53,7 +50,7 @@ export default function ButtonFavorite({
     }
 
     const addFav = useMutation({
-        mutationKey: ['add-favorite', { productInstanceId }],
+        mutationKey: ['add-favorite', { slug }],
         mutationFn: addFavorite,
         onSuccess: (res) => {
             if (res?.success) {
@@ -63,7 +60,7 @@ export default function ButtonFavorite({
     })
 
     const deleteFav = useMutation({
-        mutationKey: ['delete-favorite', { productInstanceId }],
+        mutationKey: ['delete-favorite', { slug }],
         mutationFn: deleteFavorite,
         onSuccess: (res) => {
             if (res?.success) {
@@ -74,17 +71,10 @@ export default function ButtonFavorite({
 
     const handleFavoriteClick = (e: any) => {
         e.preventDefault()
-        if (authStatus === 'succeeded' && user !== null) {
-            const mutationData =
-                place === 'page'
-                    ? { productInstanceId }
-                    : { productId, productInstanceSlug }
-
+        if (authStatus === 'succeeded' && user !== null && slug) {
             status
-                ? deleteFav.mutateAsync(
-                      (productInstanceId || productId) as string
-                  )
-                : addFav.mutateAsync(mutationData)
+                ? deleteFav.mutateAsync({ slug })
+                : addFav.mutateAsync({ slug })
         } else {
             setModal('auth')
         }
@@ -114,8 +104,7 @@ export default function ButtonFavorite({
             </Button>
         )
 
-    if (style === 2)
-        return <FavoriteDelete productId={productInstanceId as string} />
+    if (style === 2 && slug) return <FavoriteDelete slug={slug} />
 
     return null
 }
