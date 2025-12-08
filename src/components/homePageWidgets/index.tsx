@@ -237,7 +237,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                                 imgMobile={
                                     banner?.data?.img?.mobile?.file?.link
                                 }
-                                className="max-lg:px-0"
+                                className="max-lg:!px-0"
                             />
                         ))}
                     </ContainerPrimary>
