@@ -19,12 +19,14 @@ export type ProductListDataType = {
 }
 
 export default function useProductSearch({
+    slug,
     q,
     url,
     query,
     sort,
     keyword,
 }: {
+    slug?:string,
     q: string | null
     url: string | null
     query: string
