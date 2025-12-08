@@ -8,39 +8,41 @@ import {
     DrawerFooter,
     DrawerTrigger,
 } from '@/components/ui/drawer'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
-import { Add, ArrowDown2 } from 'iconsax-react'
+import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { ReactNode } from 'react'
 
 export interface MobileFilterLayoutProps {
-    title: ReactNode
     className?: string
     children: ReactNode
-    text: string
     icon?: ReactNode
     Arrow?: boolean
-    selected?: boolean
-    clear?: () => void
 }
 
 export function MobileFilterLayout({
     className,
-    title,
+
     children,
-    text,
-    Arrow = false,
+
     icon,
-    selected,
-    clear,
 }: MobileFilterLayoutProps) {
     const t = useTranslations()
+    const title = t('filters')
+    const { filters: selectedFilters } = useFilterQuery()
+
+    const { attributes, brands } = selectedFilters
+    const selected = attributes.length + brands?.length > 0
+
+    const text = `${t('filters')} (${attributes.length + brands?.length})`
+
     return (
         <Drawer>
             <DrawerTrigger asChild className={cn(className)}>
                 <Button
                     variant="outline"
-                    className="flex w-fit flex-row items-center justify-between gap-1   bg-white px-2 py-1 font-normal"
+                    className="flex w-fit flex-row items-center justify-between gap-1 bg-white px-2 py-1 font-normal"
                     style={
                         selected
                             ? { backgroundColor: '#2f3237', color: '#fff' }
@@ -49,7 +51,6 @@ export function MobileFilterLayout({
                 >
                     {icon && icon}
                     {text}
-                   
                 </Button>
             </DrawerTrigger>
             <DrawerContent className="max-h-[90vh] rounded-t-3xl">
