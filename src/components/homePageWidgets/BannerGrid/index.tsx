@@ -25,7 +25,7 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
                         href={item?.data?.href}
                         img={item?.data?.img?.desktop?.file?.link}
                         imgMobile={item?.data?.img?.mobile?.file?.link}
-                        className="max-lg:px-0"
+                        className="max-lg:!px-0"
                     />
                 ))}
             </ContainerPrimary>

@@ -72,13 +72,13 @@ export default function ShopByBrand({
                 />
             )}
             <div className={`hero-carousel ${className}`}>
-                <Swiper {...swiperProps}>
+                <Swiper {...swiperProps} spaceBetween={50}>
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
                                 width={200}
                                 height={200}
-                                className="mx-auto my-auto flex h-28 w-28 overflow-hidden rounded-full border border-primary-600 shadow-[0_2px_8px_0_#00000014]"
+                                className="mx-auto flex overflow-hidden rounded-full border border-primary-600 shadow-[0_2px_8px_0_#00000014]"
                                 src={s?.logo?.link}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
@@ -86,10 +86,7 @@ export default function ShopByBrand({
                         )
 
                         return (
-                            <SwiperSlide
-                                key={s.id ?? idx}
-                                className="flex h-full w-full flex-col items-center justify-center"
-                            >
+                            <SwiperSlide key={s.id ?? idx} className="my-auto">
                                 {s.href ? (
                                     <a
                                         href={s.href}
