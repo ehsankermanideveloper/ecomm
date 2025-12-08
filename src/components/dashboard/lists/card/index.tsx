@@ -120,8 +120,7 @@ export default function MyListCard({
                 <ButtonFavorite
                     style={2}
                     place="card"
-                    productInstanceSlug={productInstance?.slug}
-                    productInstanceId={productInstance?.id}
+                    slug={productInstance?.slug}
                 />
             </div>
         </div>

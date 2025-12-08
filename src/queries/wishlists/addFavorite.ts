@@ -2,22 +2,14 @@ import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 type Props = {
-    productId?: string
-    productInstanceSlug?: string
-    productInstanceId?: string
+    slug?: string
 }
 
-const addFavorite = async ({
-    productInstanceId,
-    productId,
-    productInstanceSlug,
-}: Props) => {
+const addFavorite = async ({ slug }: Props) => {
     const { accessToken } = await getSession()
     const input = {
         type: 'favorite',
-        productInstanceId,
-        productId,
-        productInstanceSlug,
+        productInstanceSlug: slug,
     }
 
     return (

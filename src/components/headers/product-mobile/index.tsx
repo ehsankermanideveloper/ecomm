@@ -18,9 +18,7 @@ export default function HeaderProductMobile({
             <ButtonBack />
 
             <ButtonFavorite
-                productInstanceId={suggestedInstance?.id}
-                productInstanceSlug={suggestedInstance?.slug}
-                productId={product?.id}
+                slug={suggestedInstance?.slug}
                 place="page"
                 className="static ms-auto w-12 text-grayscale-900"
             />

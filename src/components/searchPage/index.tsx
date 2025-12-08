@@ -9,6 +9,7 @@ import useResponsive from '@/lib/useResponsive'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '../productList/products/ChangeProductDirectionItem'
 import ProductListTitle from '../productList/products/ProductListTitle'
+import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 
 export default function Search() {
     const { isDesktop } = useResponsive()
@@ -54,7 +55,7 @@ export default function Search() {
                         </div>
                     )}
 
-                    <Products
+                    <ShowProductsOnSearchPage
                         className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                         description={''}
                     />
