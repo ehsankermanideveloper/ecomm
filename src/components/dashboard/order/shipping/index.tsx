@@ -1,7 +1,7 @@
 'use client'
 import ProgressBar from '@/components/progress/bar'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
-import { ResultOrder } from '@/queries/order/type'
+import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import { TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -25,40 +25,68 @@ export default function CardOrderShipping({ status, cart }: Props) {
     // SHIPPED = 7,
     // DELIVERED = 8,
 
-    const statusMap = {
-        1: {
-            color: '#3570DB',
-            name: t('order-placed'),
-            next: t('processing'),
-            percent: 15,
-        },
-        2: {
-            color: '#3570DB',
-            name: t('processing'),
-            next: t('progress-in'),
-            percent: 35,
-        },
+    const statusMap = (type: OrderStatusTypeEnum) => {
+        switch (type) {
+            case OrderStatusTypeEnum.CANCELLED:
+                return {
+                    color: '#EF233C',
+                    name: t('canceled'),
+                    next: '',
+                    percent: 100,
+                }
 
-        3: { color: '#EF233C', name: t('canceled'), next: '', percent: 100 },
-        4: { color: '#EF233C', name: t('rejected'), next: '', percent: 100 },
+            case OrderStatusTypeEnum.PROCESSING:
+                return {
+                    color: '#3570DB',
+                    name: t('order-placed'),
+                    next: t('processing'),
+                    percent: 15,
+                }
 
-        5: {
-            color: '#3570DB',
-            name: t('shipping'),
-            next: t('delivered-customer'),
-            percent: 75,
-        },
-        6: {
-            color: '#40C792',
-            name: t('delivered-customer'),
-            next: '',
-            percent: 100,
-        },
-        7: { color: '#EF233C', name: t('returned'), next: '', percent: 100 },
+            case OrderStatusTypeEnum.REJECTED:
+                return {
+                    color: '#EF233C',
+                    name: t('rejected'),
+                    next: '',
+                    percent: 100,
+                }
+
+            case OrderStatusTypeEnum.DELIVERED:
+                return {
+                    color: '#3570DB',
+                    name: t('shipping'),
+                    next: t('delivered-customer'),
+                    percent: 75,
+                }
+
+            case OrderStatusTypeEnum.PENDING:
+                return {
+                    color: '#EF233C',
+                    name: t('canceled'),
+                    next: '',
+                    percent: 100,
+                }
+
+            case OrderStatusTypeEnum.CANCELLED:
+                return {
+                    color: '#EF233C',
+                    name: t('canceled'),
+                    next: '',
+                    percent: 100,
+                }
+
+            default:
+                return {
+                    color: '#3570DB',
+                    name: t('order-placed'),
+                    next: t('processing'),
+                    percent: 15,
+                }
+        }
     }
 
     useEffect(() => {
-        const statusInfo = statusMap[status?.type!] || {
+        const statusInfo = statusMap(status?.type!) || {
             color: '#888888',
             name: t('status-unknown'),
             next: '',

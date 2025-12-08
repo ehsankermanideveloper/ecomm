@@ -132,7 +132,9 @@ export default async function LocaleLayout({
     // side is the easiest way to get started
     const messages = await getMessages()
     const AppProviders = dynamic(() => import('@/appProviders'))
-    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'))
+    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'), {
+        ssr: false,
+    })
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
