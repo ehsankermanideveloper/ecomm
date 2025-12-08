@@ -7,8 +7,9 @@ import {
     SortOptionItem,
     useGetProductList,
 } from '@/queries/productList/getProductList'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import useProductSearch from '@/queries/search/useProductSearch'
 
 interface indexProps {
     className?: string
@@ -17,18 +18,33 @@ interface indexProps {
 
 const RowFilterSection: FC<indexProps> = ({ className }) => {
     const { slug } = useParams()
+    const searchParams = useSearchParams()
+    const q = searchParams.get('q') as string
+
+    const url = searchParams.get('url') as string
+    const keyword = searchParams.get('keyword') as string
 
     const { query, sort, setSort } = useFilterQuery()
 
-    const { data} = useGetProductList({
+    const { data: searchData } = useProductSearch({
+        q,
+        query,
+        url,
+        keyword,
+    })
+    const { data } = useGetProductList({
         query,
         slug: slug as string,
         sort,
     })
 
-    const currentSort = data?.pages?.[0]?.result?.sort?.current
+    const currentSort = !slug
+        ? searchData?.pages?.[0]?.result?.sort?.current
+        : data?.pages?.[0]?.result?.sort?.current
 
-    const sortOptions = data?.pages?.[0].result?.sortOptions
+    const sortOptions = !slug
+        ? searchData?.pages?.[0].result?.sortOptions
+        : data?.pages?.[0].result?.sortOptions
 
     return (
         <div className={cn('flex w-full flex-row justify-start', className)}>

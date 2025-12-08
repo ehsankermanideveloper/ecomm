@@ -1,16 +1,14 @@
 'use client'
 import type { FC } from 'react'
 
-import ShowPrice from '@/components/showPrice'
-import { cn } from '@/lib/utils'
-import { ProductPLP } from '@/queries/productList/getProductList'
-import { Star1, TruckFast } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
-import Image from 'next/image'
-import { Link } from '@/navigation'
-import ShowRate from '@/components/showRate'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
+import ShowPrice from '@/components/showPrice'
+import ShowRate from '@/components/showRate'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { ProductPLP } from '@/queries/productList/getProductList'
+import Image from 'next/image'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -33,13 +31,8 @@ const ProductItem: FC<ProductItemProps> = ({
         slug,
         title,
         productName,
-        productInstanceIds,
-        productId,
     } = product
 
-    {
-        console.log({ product })
-    }
     return (
         <Link
             href={{

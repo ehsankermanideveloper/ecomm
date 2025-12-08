@@ -3,20 +3,39 @@ import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useGetProductList } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import { Fragment, type FC } from 'react'
 import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
 import { SkeletonCard } from '@/components/loading/skeleton'
+import useProductSearch from '@/queries/search/useProductSearch'
 
 interface FilterSidebarProps {
     className?: string
+    
 }
 const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
+
+     const searchParams = useSearchParams()
+    const q = searchParams.get('q') as string
+
+    const url = searchParams.get('url') as string
+    const keyword = searchParams.get('keyword') as string
+
+    
+
+ 
+
+    const { data: searchData } = useProductSearch({
+        q,
+        query,
+        url,
+        keyword,
+    })
 
     const { data, isLoading } = useGetProductList({
         query,
@@ -24,7 +43,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
         sort,
     })
 
-    const filters = data?.pages?.[0]?.result?.filters
+    const filters =!slug? searchData?.pages?.[0]?.result?.filters:data?.pages?.[0]?.result?.filters
 
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
