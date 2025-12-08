@@ -89,9 +89,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                         className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
                         style={1}
                         place="page"
-                        productId={productId}
-                        productInstanceSlug={slug}
-                        productInstanceId={productInstanceId}
+                        slug={slug}
                     />
                 </div>
 

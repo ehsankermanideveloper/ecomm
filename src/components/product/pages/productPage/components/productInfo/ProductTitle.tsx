@@ -61,9 +61,7 @@ const ProductTitle: FC<IProps> = ({
                     style={1}
                     place="page"
                     className="h-11 w-11 rounded-full bg-base-white p-0 text-grayscale-700 shadow-sm hover:bg-base-white"
-                    productId={productId}
-                    productInstanceSlug={productInstanceSlug}
-                    productInstanceId={productInstanceId}
+                    slug={productInstanceSlug}
                 />
 
                 <ModalShareLinkSocial />
