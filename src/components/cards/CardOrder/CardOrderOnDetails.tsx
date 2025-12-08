@@ -25,7 +25,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white p-4 lg:px-6">
             {/* header */}
             <div className="w-full">
-                <HeaderOrderCard {...order} />
+                {/* <HeaderOrderCard {...order} /> */}
 
                 <section className="hidden w-full lg:flex">
                     {order?.status && (

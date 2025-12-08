@@ -134,8 +134,22 @@ type Cart = {
     }
 }
 
+export enum OrderStatusTypeEnum {
+    PENDING = 1,
+    PROCESSING = 2,
+    CANCELLED = 3,
+    REJECTED = 4,
+    SHIPPED = 5,
+    DELIVERED = 6,
+    RETURNED = 7,
+    DELIVERED_TO_WAREHOUSE = 9,
+    DISPATCHED = 8,
+    ON_HOLD = 10,
+    REPACKED = 11,
+}
+
 type OrderStatus = {
-    type: 1 | 2 | 3 | 4 | 5 | 6
+    type: OrderStatusTypeEnum
     title: string
     createAt: string
 }
@@ -223,16 +237,6 @@ export type Orders = {
     result?: ResultOrder[]
     pagination?: Pagination
     loading?: boolean
-}
-
-export enum OrderStatusTypeEnum {
-    PENDING = 1,
-    PROCESSING = 2,
-    CANCELLED = 3,
-    REJECTED = 4,
-    SHIPPED = 5,
-    DELIVERED = 6,
-    RETURNED = 7,
 }
 
 export type OrderCountResult = {

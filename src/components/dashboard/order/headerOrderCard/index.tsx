@@ -1,6 +1,6 @@
 'use client'
 import ShowPrice from '@/components/showPrice'
-import { ResultOrder } from '@/queries/order/type'
+import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import {
     CloseCircle,
@@ -18,6 +18,53 @@ export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
     const { slug, type } = useParams()
 
+    const createOrderStatusMaterial = (type: OrderStatusTypeEnum) => {
+        switch (type) {
+            case OrderStatusTypeEnum.CANCELLED:
+                return {
+                    icon: CloseCircle,
+                    color: '#DF5D54',
+                    label: t('order-canceled'),
+                }
+            case OrderStatusTypeEnum.RETURNED:
+                return {
+                    icon: CloseCircle,
+                    color: '#DF5D54',
+                    label: t('order-returned'),
+                }
+            case OrderStatusTypeEnum.DELIVERED:
+                return {
+                    icon: TickCircle,
+                    color: '#6DCB23',
+                    label: t('order-delivered'),
+                }
+            case OrderStatusTypeEnum.PROCESSING:
+                return {
+                    icon: MoreCircle,
+                    color: '#3570DB',
+                    label: t('order-current'),
+                }
+            case OrderStatusTypeEnum.PENDING:
+                return {
+                    icon: Timer,
+                    color: '#3570DB',
+                    label: t('payment-awaiting'),
+                }
+            case OrderStatusTypeEnum.DELIVERED_TO_WAREHOUSE:
+                return {
+                    icon: Timer,
+                    color: '#3570DB',
+                    label: t('payment-awaiting'),
+                }
+            default:
+                return {
+                    icon: MoreCircle,
+                    color: '#3570DB',
+                    label: t('order-current'),
+                }
+        }
+    }
+
     const statusIcons = {
         awaitingPayment: {
             icon: Timer,
@@ -30,10 +77,10 @@ export default function HeaderOrderCard(order: ResultOrder) {
             color: '#6DCB23',
             label: t('order-delivered'),
         },
-        canceled: {
+        CANCELLED: {
             icon: CloseCircle,
             color: '#DF5D54',
-            label: t('order-canceled'),
+            label: 'hello', // t('order-canceled'),
         },
         returned: {
             icon: InfoCircle,
@@ -52,10 +99,13 @@ export default function HeaderOrderCard(order: ResultOrder) {
         label: t('order-current'),
     }
 
+    const {} = createOrderStatusMaterial(order?.status?.type)
+
     return (
         <div className="flex flex-col gap-2 border-b border-grayscale-100 pb-4">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
+                    {order?.status?.type}
                     <StatusIcon variant="Bold" size="1.5rem" color={color} />
                     <span className="font-semibold text-[#252525] lg:text-lg">
                         {order?.status?.type === 1 &&
@@ -75,7 +125,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
                             />
                         )}
                 </div>
-
+                hjhhjh {slug}
                 {/* price */}
                 <span className="font-bold text-[#252525] lg:text-xl">
                     <ShowPrice
