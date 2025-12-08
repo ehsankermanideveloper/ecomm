@@ -212,6 +212,9 @@ export interface FirstFourCategoryBanners
     extends WidgetsType<CarouselCategoriesGroupTypeData> {
     typeName?: 'first_four_category_banners'
 }
+export interface BecomeSellerBanner extends WidgetsType<BannerData> {
+    typeName?: 'become_seller_banner'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -242,6 +245,7 @@ export type WidgetsDataType = {
     secondFourCategoryBanners?: SecondFourCategoryBanners
     firstFourCategoryBanners?: FirstFourCategoryBanners
     blogPostBanner?: BlogPostBanner
+    becomeSellerBanner?: BecomeSellerBanner
 }
 
 export type WidgetsResultType =
@@ -273,6 +277,7 @@ export type WidgetsResultType =
     | SecondFourCategoryBanners
     | FirstFourCategoryBanners
     | BlogPostBanner
+    | BecomeSellerBanner
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export default async function getWidgetsData({
@@ -400,6 +405,10 @@ export default async function getWidgetsData({
         (widget): widget is FirstFourCategoryBanners =>
             widget?.typeName === 'first_four_category_banners'
     )
+    const becomeSellerBanner = widgets.find(
+        (widget): widget is BecomeSellerBanner =>
+            widget?.typeName === 'become_seller_banner'
+    )
 
     return {
         mostPopularProductsWidget: mostPopularProductsWidget ?? null,
@@ -429,5 +438,6 @@ export default async function getWidgetsData({
         secondFourCategoryBanners,
         firstFourCategoryBanners,
         blogPostBanner,
+        becomeSellerBanner,
     }
 }
