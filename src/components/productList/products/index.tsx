@@ -1,50 +1,57 @@
 'use client'
 import { Button } from '@/components/ui/button'
+import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
-import { ResultPLP } from '@/queries/productList/getProductList'
-import { Response } from '@/queries/types'
+import { useRouter } from '@/navigation'
+import { useGetProductList } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
-import { ProductDirection } from './ChangeProductDirectionItem'
 import ProductItem from './ProductItem'
-import { useSearchParams } from 'next/navigation'
-import { useRouter } from '@/navigation'
-import useQueryParams from '@/hooks/useQueryParams'
+import SkeletonProductList from '../SkeletonProductList'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
-    items: Response<ResultPLP>[] | undefined
     description: string
-    title: string
     className?: string
-    productCount: number
-    fetchNextPage?: () => void
-    direction?: ProductDirection
 }
 
-const Products: FC<ProductsProps> = ({
-    items = [],
-    className,
-    productCount,
-    fetchNextPage,
-    direction,
-}) => {
+const Products: FC<ProductsProps> = ({ className }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
-    const query = searchParams.get('q') as string
+    const q = searchParams.get('q') as string
     const t = useTranslations()
 
     const { ref, inView } = useInView()
+    const direction = 'horizontal'
+
+    const { slug } = useParams()
+
+    const { query, sort } = useFilterQuery()
+
+    const { data, fetchNextPage, isLoading } = useGetProductList({
+        query,
+        slug: slug as string,
+        sort,
+    })
 
     useEffect(() => {
         if (inView) fetchNextPage?.()
     }, [inView])
 
+    const productCount = data?.pages[0]?.pagination?.total ?? 0
+    const items = data?.pages ?? []
+
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
+
+    if (isLoading)
+        return (
+            <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+        )
 
     return (
         <div className={cn('flex w-full flex-col gap-6', className)}>
@@ -58,7 +65,7 @@ const Products: FC<ProductsProps> = ({
                         height={280}
                     />
                     <p className="text-xl font-semibold text-grayscale-950">
-                        {t('noResultsSearch', { query })}
+                        {t('noResultsSearch', { q })}
                     </p>
                     <p className="text-sm font-medium text-grayscale-700">
                         {t('noResultsSearchDescription')}
@@ -106,7 +113,7 @@ const Products: FC<ProductsProps> = ({
                     variant="ghost"
                     className="mx-auto"
                     ref={ref}
-                    onClick={fetchNextPage}
+                    onClick={() => fetchNextPage()}
                 >
                     {`${t('Load-more')}...`}
                 </Button>

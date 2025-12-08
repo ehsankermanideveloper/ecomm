@@ -66,7 +66,7 @@ export default function AppProviders({ children }: Props) {
 
     return (
         <Provider store={store}>
-            <PersistGate persistor={persistor} loading={null}>
+            {/* <PersistGate persistor={persistor} loading={null}> */}
                 <dashboardCTX.Provider value={value}>
                     <QueryClientProvider client={queryClient}>
                         <GetInitialData />
@@ -76,7 +76,7 @@ export default function AppProviders({ children }: Props) {
                         {/* <ReactQueryDevtools initialIsOpen={false} /> */}
                     </QueryClientProvider>
                 </dashboardCTX.Provider>
-            </PersistGate>
+            {/* </PersistGate> */}
         </Provider>
     )
 }

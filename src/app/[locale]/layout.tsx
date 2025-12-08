@@ -1,5 +1,6 @@
 import { Children } from '@/_types'
 
+import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -13,8 +14,8 @@ import {
 } from 'next-intl/server'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
-import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import Script from 'next/script'
+import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 
 type Props = {
     params: { locale: Locale }
@@ -164,7 +165,7 @@ export default async function LocaleLayout({
 
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
-                    <AppProviders>
+                    <Providers>
                         <MainLayout>
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
@@ -173,7 +174,7 @@ export default async function LocaleLayout({
                         <div className="hidden lg:block">
                             <CopyRight />
                         </div>
-                    </AppProviders>
+                    </Providers>
                 </NextIntlClientProvider>
             </body>
         </html>

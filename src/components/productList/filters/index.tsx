@@ -1,27 +1,31 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
+import { useGetProductList } from '@/queries/productList/getProductList'
+import { useTranslations } from 'next-intl'
+import { useParams } from 'next/navigation'
 import { Fragment, type FC } from 'react'
 import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
-import { Brand, PriceRange } from './types'
-import { PriceRangeType, ResultPLP } from '@/queries/productList/getProductList'
-import { useTranslations } from 'next-intl'
+import { SkeletonCard } from '@/components/loading/skeleton'
 
 interface FilterSidebarProps {
-    filters?: ResultPLP['filters'] | null
-    priceRange?: PriceRangeType
-    brands?: Brand[]
     className?: string
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({
-    className,
-    filters,
-    brands,
-    priceRange,
-}) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
+    const { slug } = useParams()
+    const { query, sort } = useFilterQuery()
+
+    const { data, isLoading } = useGetProductList({
+        query,
+        slug: slug as string,
+        sort,
+    })
+
+    const filters = data?.pages?.[0]?.result?.filters
+
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
     const {
@@ -30,11 +34,13 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         clearAllFilters,
     } = useFilterQuery()
     const { price } = selectedFilters
-    const priceRangeData = priceRange || filters?.priceRange
-    const brandsData = brands || filters?.brands
+    const priceRangeData = filters?.priceRange
+    const brandsData = filters?.brands
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
+
+    if (isLoading) return <SkeletonCard className="col-span-3 my-0 h-96" />
 
     return (
         <ul
@@ -82,10 +88,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     <li key={'filter'} className="w-full">
                         <CollapsibleLayoutItem
                             name={t('brand')}
-                            open={
-                                (brands?.length && brands?.length > 0) ||
-                                selectedFilters?.brands?.length > 0
-                            }
+                            open={selectedFilters?.brands?.length > 0}
                         >
                             <BrandFilters brands={brandsData} />
                         </CollapsibleLayoutItem>

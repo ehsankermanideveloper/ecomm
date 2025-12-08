@@ -21,23 +21,19 @@ interface ICategoryData {
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
-async function getCategoryData({
-    slug,
+async function fetchCategory({
     locale,
+    slug,
 }: {
     slug: string
     locale: string
 }): Promise<Response<ICategoryData>> {
-    const headers = new Headers()
-
-    headers.set('Accept-Language', locale)
-
-    const res = await fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
-        headers,
-        next: { revalidate: 60 * 10 },
-    })
-
-    return res.json()
+    return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
+        headers: {
+            'Accept-Language': locale,
+        },
+        next: { revalidate: 600 },
+    }).then((res) => res.json())
 }
 
 export async function generateMetadata({
@@ -52,7 +48,7 @@ export async function generateMetadata({
 
     const isDefaultLocale = locale === routing.defaultLocale
 
-    const categoryData = await getCategoryData({
+    const categoryData = await fetchCategory({
         slug: params.slug,
         locale: params?.locale,
     })
@@ -123,6 +119,12 @@ export async function generateMetadata({
     }
 }
 
-export default function Page() {
-    return <ProductListPage />
+export default async function Page({
+    params,
+}: {
+    params: { slug: string; locale: string }
+}) {
+    const category = await fetchCategory(params)
+
+    return <ProductListPage title={category?.result?.name} />
 }
