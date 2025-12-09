@@ -193,22 +193,6 @@ const initialState: CartState = {
     error: null,
 }
 
-export const getCartData = createAsyncThunk(
-    'cart/getCart',
-    async (_, { rejectWithValue }) => {
-        try {
-            const response: Promise<Response<CartData>> = getCartAPI()
-            if (response) {
-                return response
-            } else {
-                return rejectWithValue('Failed to fetch cart data')
-            }
-        } catch (error) {
-            return rejectWithValue('Failed to fetch cart data')
-        }
-    }
-)
-
 const cartSlice = createSlice({
     name: 'cart',
     initialState,
@@ -224,27 +208,6 @@ const cartSlice = createSlice({
             state.error = ''
             state.isLoading = false
         },
-    },
-    extraReducers: (builder) => {
-        builder
-            .addCase(getCartData.pending, (state) => {
-                state.isLoading = true
-                state.error = null
-            })
-            .addCase(
-                getCartData.fulfilled,
-                (state, action: PayloadAction<Response<CartData>>) => {
-                    if (action?.payload?.result) {
-                        state.isLoading = false
-                        state.error = null
-                        state.cart = action.payload?.result
-                    }
-                }
-            )
-            .addCase(getCartData.rejected, (state, action) => {
-                state.isLoading = false
-                state.error = action.payload as string
-            })
     },
 })
 

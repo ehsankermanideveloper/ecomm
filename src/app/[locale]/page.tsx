@@ -15,6 +15,7 @@ export default async function IndexPage({
     params: { locale: Locale }
 }) {
     const widgets = await getWidgetsData({ locale })
+    
 
     return (
         <div className="space-y-4 lg:space-y-6">

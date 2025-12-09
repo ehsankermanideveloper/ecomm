@@ -1,4 +1,5 @@
-import type { FC } from 'react'
+'use Client'
+import { Suspense, type FC } from 'react'
 import UserInfo from './UserInfo'
 import LogoWithText from '@/components/logo/logoWithText'
 import SearchInput from '@/components/SearchInput'
@@ -12,15 +13,16 @@ interface HeadUpProps {
 const HeadUp: FC<HeadUpProps> = ({ className }) => {
     return (
         <div className={cn('bg-white', className)}>
-            <ContainerPrimary
-                className={cn('flex justify-between gap-2 ')}
-            >
+            <ContainerPrimary className={cn('flex justify-between gap-2')}>
                 <div className="flex w-full max-w-[40rem] flex-row justify-start gap-6">
                     <LogoWithText />
-                    <SearchInput />
+                    <Suspense>
+                        <SearchInput />
+                    </Suspense>
                 </div>
-
-                <UserInfo />
+                <Suspense>
+                    <UserInfo />
+                </Suspense>
             </ContainerPrimary>
         </div>
     )

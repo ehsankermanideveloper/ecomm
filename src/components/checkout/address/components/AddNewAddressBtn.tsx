@@ -6,11 +6,10 @@ import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 import useResponsive from '@/lib/useResponsive'
+import { useAddresses } from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
-import { useAppDispatch } from '@/redux/store'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAddresses } from '@/queries/addresses/addresses'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -29,8 +28,8 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const { refetch } = useAddresses()
+    const { getData } = useCartActions()
 
-    const dispatchFunc = useAppDispatch()
     const [isOpen, setIsOpen] = useState(false)
 
     const HeaderComponent = () => (
@@ -91,7 +90,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     <AddNewAddressModal
                         onClose={() => {
                             setIsOpen(false)
-                            dispatchFunc(getCartData())
+                            getData()
                             refetch()
                         }}
                         className="px-4"

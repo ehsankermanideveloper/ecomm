@@ -50,7 +50,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
         becomeSellerBanner,
     } = widgetsData
 
-    console.log(becomeSellerBanner)
+  
 
     return (
         <>

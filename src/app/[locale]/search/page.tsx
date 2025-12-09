@@ -1,8 +1,10 @@
-import dynamic from 'next/dynamic'
+import SearchPage from "@/components/searchPage";
 
-export default function Page() {
-    const SearchPage = dynamic(
-        () => import('@/components/searchPage/SearchPage')
-    )
+
+export default async function Page({
+    params,
+}: {
+    params: { slug: string; locale: string }
+}) {
     return <SearchPage />
 }
