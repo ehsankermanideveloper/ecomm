@@ -790,5 +790,14 @@
     "product-deleted-h1": "410",
     "product-deleted-h2": "محصول مورد نظر حذف شده است",
     "product-deleted-p": "این محصول دیگر در دسترس نیست و به صورت دائمی حذف شده است.",
-    "product-deleted-a": "بازگشت به صفحه اصلی"
+    "product-deleted-a": "بازگشت به صفحه اصلی",
+    "page-title-about-us": "چهارسوق - درباره ما",
+    "page-title-contact-us": "چهارسوق - تماس با ما",
+    "page-title-dashboard": "چهارسوق - داشبورد",
+    "page-title-faq": "چهارسوق - سوالات متداول",
+    "page-title-faq-account-verification": "چهارسوق - تنظیمات حساب و تایید",
+    "page-title-start-selling": "چهارسوق - فروشنده شوید",
+    "page-title-privacy-policy": "چهارسوق - سیاست حفظ حریم خصوصی",
+    "page-title-terms-&-conditions": "چهارسوق - شرایط و ضوابط",
+    "page-title-category": "چهارسوق - دسته‌بندی موبایل"
 }
