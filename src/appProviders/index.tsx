@@ -1,17 +1,16 @@
 'use client'
-import store, { persistor } from '@/redux/store'
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
     createContext,
     Dispatch,
     ReactNode,
     SetStateAction,
     useEffect,
+    useRef,
     useState,
 } from 'react'
 import { Provider } from 'react-redux'
-import { PersistGate } from 'redux-persist/integration/react'
 
 import { Locale } from '@/i18n/routing'
 import 'animate.css'
@@ -25,6 +24,7 @@ import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
 import AppDownloadBanner from './ShowSuggestInstallApp'
+import store from '@/redux/store'
 
 type HeaderType = {
     title: string
@@ -42,6 +42,7 @@ type Props = { children: ReactNode }
 
 export default function AppProviders({ children }: Props) {
     const locale = useLocale() as Locale
+     const storeRef = useRef(store)
 
     useEffect(() => {
         if (locale) Cookies.set('NEXT_LOCALE', locale)
@@ -65,18 +66,16 @@ export default function AppProviders({ children }: Props) {
     )
 
     return (
-        <Provider store={store}>
-            {/* <PersistGate persistor={persistor} loading={null}> */}
-                <dashboardCTX.Provider value={value}>
-                    <QueryClientProvider client={queryClient}>
-                        <GetInitialData />
-                        <AppDownloadBanner />
-                        {children}
-                        <ReactToastifyProvider />
-                        {/* <ReactQueryDevtools initialIsOpen={false} /> */}
-                    </QueryClientProvider>
-                </dashboardCTX.Provider>
-            {/* </PersistGate> */}
+        <Provider store={storeRef.current}>
+            <dashboardCTX.Provider value={value}>
+                <QueryClientProvider client={queryClient}>
+                    <GetInitialData />
+                    <AppDownloadBanner />
+                    {children}
+                    <ReactToastifyProvider />
+                    {/* <ReactQueryDevtools initialIsOpen={false} /> */}
+                </QueryClientProvider>
+            </dashboardCTX.Provider>
         </Provider>
     )
 }

@@ -1,18 +1,12 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
-import {
-    CartData,
-    getCartData,
-    selectCart,
-    setCart,
-} from '@/redux/cart/cartSlice'
+import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
-import { useEffect } from 'react'
 
 export interface CartItem {
     qty: number
@@ -442,10 +436,14 @@ export const getSecretKeyByCartIdAPI =
 export const useCartActions = () => {
     const { setLoading } = useLoading()
     const dispatchFunc = useAppDispatch()
+
     const cartData = useAppSelector(selectCart)
 
     const getData = async () => {
-        await dispatchFunc(getCartData())
+        const cartData = await getCartAPI()
+        if (cartData?.result) {
+            dispatchFunc(setCart(cartData?.result))
+        }
     }
 
     const setCartData = async (cart: CartData) => {

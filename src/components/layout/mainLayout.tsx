@@ -3,8 +3,6 @@ import { cn } from '@/lib/utils'
 import { useEffect, type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
-import useResponsive from '@/lib/useResponsive'
-import { usePathname } from 'next/navigation'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -12,11 +10,11 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
+    
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
-            process.env.NEXT_PUBLIC_CLARITY_CODE 
-           
+            process.env.NEXT_PUBLIC_CLARITY_CODE
         ) {
             ;(function (
                 c: any,
@@ -49,20 +47,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
         }
     }, [])
 
-    const pathName = usePathname()
-    const { isDesktop } = useResponsive()
-    const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
-    const canShowMobileMenu =
-        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
-            .length === 0
-
     return (
         <div className={cn('relative', className)}>
-            {isDesktop ? (
-                <Header lg />
-            ) : canShowMobileMenu ? (
-                <Header mobile mobileMenu />
-            ) : null}
+            <Header />
 
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
             <Footer />

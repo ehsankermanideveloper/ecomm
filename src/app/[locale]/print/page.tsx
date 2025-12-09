@@ -48,7 +48,7 @@ export default function Page() {
     useEffect(() => {
         if (!refreshToken || !code || !token) return
 
-        refreshTokenApi({ token: refreshToken }).then((res) => {
+        refreshTokenApi().then((res) => {
             if (res.success) {
                 fetch(`${baseUrl}/v1/orders/${code}`, {
                     method: 'GET',

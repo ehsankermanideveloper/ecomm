@@ -1,7 +1,8 @@
 import { Locale } from '@/i18n/routing'
-import { logout, refreshToken } from '@/redux/auth/authSlice'
-import { getSession } from '@/utils/session'
+
+import { clearSession, getSession } from '@/utils/session'
 import Cookies from 'js-cookie'
+import { refetchToken } from '../user/useUserData'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -11,8 +12,6 @@ export default async function fetchWithAuthWithoutTranslate(
 ): Promise<Response> {
     const { store } = await import('@/redux/store')
 
-    const language = Cookies.get('NEXT_LOCALE') as Locale
-
     const token = await getSession()
     const accessToken = token.accessToken
     const headers = new Headers(options.headers || {})
@@ -21,7 +20,7 @@ export default async function fetchWithAuthWithoutTranslate(
         headers.set('authorization', `Bearer ${accessToken}`)
     }
 
-     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (timezone) {
         headers.set('x-timezone', timezone)
     }
@@ -34,16 +33,16 @@ export default async function fetchWithAuthWithoutTranslate(
     let response = await fetch(apiUrl + url, optionsWithAuth)
 
     if (response.status === 401) {
-        const resultAction = await store.dispatch(refreshToken())
+        const result = await refetchToken()
 
-        if (refreshToken.fulfilled.match(resultAction)) {
-            const newAccessToken = resultAction.payload
+        if (result) {
+            const newAccessToken = result
 
             headers.set('authorization', `Bearer ${newAccessToken}`)
             optionsWithAuth.headers = headers
             response = await fetch(apiUrl + url, optionsWithAuth)
         } else {
-            await store.dispatch(logout())
+            await clearSession()
         }
     }
 

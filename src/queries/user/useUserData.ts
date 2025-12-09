@@ -1,28 +1,72 @@
-import useLoading from '@/hooks/useLoading'
-import {
-    getUser,
-    logout,
-    refreshToken,
-    selectAuth,
-} from '@/redux/auth/authSlice'
+'use client'
+import { clearAuth, selectAuth, setUser } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
-import { useMutation } from '@tanstack/react-query'
+import { clearSession, getSession, setSession } from '@/utils/session'
+import { useMutation, useQuery } from '@tanstack/react-query'
+import { useEffect } from 'react'
+
 import { useSelector } from 'react-redux'
 import { toast } from 'react-toastify'
-import { changeLanguageAPI, updateUserDataAPI } from './getUserData'
+import { logoutUser } from '../auth/logout'
+import { refreshTokenApi } from '../auth/refreshToken'
+import { clearCartIdFromCookies } from '../cart/cartId'
+
+import {
+    changeLanguageAPI,
+    getUserDataInit,
+    updateUserDataAPI,
+} from './getUserData'
+import { useCartActions } from '../cart/useCart'
+
+export const refetchToken = async (): Promise<string | boolean> => {
+    try {
+        const response = await refreshTokenApi()
+
+        if (response?.result?.accessToken) {
+            const token = response.result
+            setSession(token)
+            return token.accessToken
+        }
+
+        return false
+    } catch (error) {
+        console.error('Token refresh failed:', error)
+        return false
+    }
+}
 
 export default function useUserData() {
     const data = useSelector(selectAuth)
+    const { getData: getCartData } = useCartActions()
     const dispatch = useAppDispatch()
 
+    const userData = useQuery({
+        queryKey: ['userData'],
+        refetchInterval: false,
+        refetchOnMount: false,
+        refetchOnWindowFocus: false,
+        queryFn: getUserDataInit,
+    })
+
+    useEffect(() => {
+        if (userData?.data?.result) {
+            dispatch(setUser(userData?.data?.result))
+            getCartData()
+        }
+    }, [userData?.data?.result])
+
     const refetch = () => {
-        dispatch(getUser())
+        userData.refetch()
     }
-    const refetchToken = async () => {
-        return await dispatch(refreshToken()).then((data) => data)
-    }
-    const logoutUser = async () => {
-        await dispatch(logout())
+    const logout = async () => {
+        const { refreshToken } = await getSession()
+        if (!refreshToken) return
+        await logoutUser({ refreshToken })
+        await clearSession()
+        getCartData()
+        dispatch(clearAuth())
+
+        if (refreshToken) await clearCartIdFromCookies()
     }
 
     const { mutate: updateUserData } = useMutation({
@@ -51,7 +95,7 @@ export default function useUserData() {
         refetch,
         updateUserData,
         refetchToken,
-        logoutUser,
-        accessToken:data?.accessToken
+        logoutUser: logout,
+        accessToken: data?.accessToken,
     }
 }
