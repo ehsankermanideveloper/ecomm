@@ -60,7 +60,7 @@ export default function ShowStaticBanner({
                     src={imgSrc}
                     width={width}
                     height={height}
-                    className="h-auto w-full rounded-xl object-cover lg:rounded-2xl"
+                    className="h-full w-full rounded-xl object-cover lg:rounded-2xl"
                     unoptimized={
                         typeof imgSrc === 'string' && imgSrc.includes('.svg')
                     }

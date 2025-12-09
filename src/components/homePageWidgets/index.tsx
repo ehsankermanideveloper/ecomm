@@ -102,7 +102,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                             boldCategory?.data?.[0]?.data?.img?.mobile?.file
                                 ?.link
                         }
-                        className=""
+                        className="h-[222px]"
                     />
                 )}
 
@@ -170,6 +170,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                             superMarketBanners?.data?.[0]?.data?.img?.mobile
                                 ?.file?.link
                         }
+                        className="overflow-hidden lg:max-h-[350px]"
                     />
                 )}
 
@@ -189,7 +190,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                             digitalProductBanners?.data?.[0]?.data?.img?.mobile
                                 ?.file?.link
                         }
-                        className=""
+                        className="overflow-hidden lg:max-h-[350px]"
                     />
                 )}
 
@@ -308,6 +309,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                             becomeSellerBanner?.data?.[0]?.data?.img?.mobile
                                 ?.file?.link
                         }
+                        className="lg:max-h-[350px]"
                     />
                 )}
 
