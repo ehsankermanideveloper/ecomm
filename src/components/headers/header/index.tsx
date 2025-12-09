@@ -17,30 +17,29 @@ import { Separator } from '@/components/ui/separator'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
 
-interface indexProps {
-    mobile?: boolean
-    lg?: boolean
-    mobileMenu?: boolean
-}
-
-const Header: FC<indexProps> = ({
-    mobile = false,
-    lg = false,
-    mobileMenu = false,
-}) => {
+const Header: FC = ({}) => {
     const pathname = usePathname()
+    const { isDesktop } = useResponsive()
     const router = useRouter()
     const t = useTranslations()
 
     const [open, setOpen] = useState<boolean>(false)
 
+    const pathName = usePathname()
+    const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
+    const canShowMobileMenu =
+        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
+            .length === 0
+
     if (pathname.includes('/landing/seller')) {
         return
     }
+
     return (
         <>
-            {lg && (
+            {isDesktop && (
                 <>
                     <HeadUp className="sticky top-0 z-50 w-full border-b border-grayscale-100 bg-white py-4" />
                     <MegaMenu />
@@ -50,11 +49,11 @@ const Header: FC<indexProps> = ({
             <div
                 className={cn(
                     'sticky top-0 z-50 hidden w-full flex-col gap-2 bg-white py-2',
-                    mobile && 'flex lg:hidden'
+                    canShowMobileMenu && 'flex lg:hidden'
                     // mobileMenu && 'pt-20'
                 )}
             >
-                {mobileMenu && <MobileMenu />}
+                {canShowMobileMenu && <MobileMenu />}
                 {pathname.startsWith('/product/') ? (
                     <div className="flex w-full items-center justify-between px-4 py-3">
                         <button onClick={() => router.back()}>
@@ -123,7 +122,7 @@ const Header: FC<indexProps> = ({
                 )}
             </div>
 
-            {mobileMenu && (
+            {canShowMobileMenu && (
                 <div className="lg:hidden">
                     <MobileFeaturedCategories />
                 </div>
