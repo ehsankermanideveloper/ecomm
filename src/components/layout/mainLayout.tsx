@@ -1,5 +1,4 @@
 'use client'
-import { cn } from '@/lib/utils'
 import { useEffect, type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
@@ -10,7 +9,6 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
-    
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
@@ -48,7 +46,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
     }, [])
 
     return (
-        <div className={cn('relative', className)}>
+        <div className={`relative ${className}`}>
             <Header />
 
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
