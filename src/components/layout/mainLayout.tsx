@@ -1,7 +1,7 @@
 'use client'
+import dynamic from 'next/dynamic'
 import { useEffect, type FC, type ReactNode } from 'react'
 import Footer from '../footer'
-import Header from '../headers/header'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -9,6 +9,9 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
+    const Header = dynamic(() => import('@/components/headers/header'), {
+        ssr: false,
+    })
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
