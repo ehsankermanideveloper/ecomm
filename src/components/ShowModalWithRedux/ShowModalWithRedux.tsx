@@ -14,7 +14,6 @@ import useShowModal from './useShowModal'
 import { protectedRoutes } from '@/config'
 import useUserData from '@/queries/user/useUserData'
 import useFavorites from '@/queries/wishlists/useFavorites'
-import { useQueryClient } from '@tanstack/react-query'
 import { usePathname, useRouter } from 'next/navigation'
 
 interface ShowModalWithReduxProps {}
@@ -26,7 +25,6 @@ const ShowModalComponent = ({
 }) => {
     const { hideModal } = useShowModal()
     const pathname = usePathname()
-    const queryClient = useQueryClient()
 
     const favorite = useFavorites()
 
@@ -35,16 +33,13 @@ const ShowModalComponent = ({
 
     const needsAuth = protectedRoutes.some((item) => pathname.includes(item))
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
         hideModal()
 
         if (needsAuth) router.push('/')
-        favorite.refetch()
-        queryClient.removeQueries({
-            queryKey: ['userData'],
-        })
+        await logoutUser()
 
-        logoutUser()
+        favorite.refetch()
     }
 
     switch (component) {
