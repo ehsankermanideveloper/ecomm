@@ -59,6 +59,9 @@ export default function useUserData() {
         userData.refetch()
     }
     const logout = async () => {
+          queryClient.removeQueries({
+            queryKey: ['favorites'],
+        })
         dispatch(clearAuth())
         const { refreshToken } = await getSession()
         if (!refreshToken) return
@@ -67,6 +70,7 @@ export default function useUserData() {
         queryClient.removeQueries({
             queryKey: ['userData'],
         })
+       
 
         getCartData.mutate()
 

@@ -19,6 +19,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
     const { slug, type } = useParams()
 
     const createOrderStatusMaterial = (type: OrderStatusTypeEnum) => {
+        // if()
         switch (type) {
             case OrderStatusTypeEnum.CANCELLED:
                 return {
