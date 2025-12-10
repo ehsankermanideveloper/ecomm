@@ -1,6 +1,6 @@
 'use client'
 import { loginByPassword, TypeOfAction, useSendOTP } from '@/queries/auth'
-import { login } from '@/redux/auth/authSlice'
+
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 
@@ -19,6 +19,7 @@ import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import useUserData from '@/queries/user/useUserData'
+import { login } from '@/redux/auth/authSlice'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
@@ -90,15 +91,13 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 return
             }
             if (result?.token) {
-                setTimeout(() => {
-                    dispatch(
-                        login({ ...result?.token, userInit: result?.userInit })
-                    ).finally(() => {
-                        clearParams()
-                        setLoading(false)
-                        hideModal()
-                    })
-                }, 200)
+                dispatch(
+                    login({ ...result?.token, userInit: result?.userInit })
+                )
+                clearParams()
+                setLoading(false)
+                hideModal()
+
                 hideModal()
             }
         },
@@ -112,12 +111,6 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
     const onSubmit: SubmitHandler<IFormInput> = (data) =>
         mutate({ ...data, captchaKey: uid, emailOrPhoneNumber })
-
-    const generateCaptcha = async () => {
-        const newUid = await uuidv4()
-        setCaptcha(<Captcha uid={newUid} />)
-        setUid(newUid)
-    }
 
     return (
         <form

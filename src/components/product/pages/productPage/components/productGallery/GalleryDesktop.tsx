@@ -209,7 +209,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                         <div
                             className="absolute inset-0 bg-cover bg-center"
                             style={{
-                                backgroundImage: `url(${galleries[thumbnailLimit].file.link})`,
+                                backgroundImage: `url(${galleries?.[thumbnailLimit]?.file?.link})`,
                             }}
                         />
                         <div className="absolute inset-0 bg-black/50" />
@@ -234,10 +234,10 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseMove={handleMouseMove}
                 >
                     <Image
-                        key={selectedGallery.id}
-                        src={selectedGallery.file.link}
+                        key={selectedGallery?.id}
+                        src={selectedGallery?.file?.link}
                         alt={
-                            selectedGallery.file?.altText || product?.name || ''
+                            selectedGallery?.file?.altText || product?.name || ''
                         }
                         fill
                         className="object-contain transition-all duration-300"

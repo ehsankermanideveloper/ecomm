@@ -5,7 +5,7 @@ import { useRouter } from '@/navigation'
 
 import showUserName from '@/lib/showUserName'
 import useUserData from '@/queries/user/useUserData'
-import { logout } from '@/redux/auth/authSlice'
+
 import { useAppDispatch } from '@/redux/store'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
@@ -28,23 +28,8 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
 
     const { userData, user, status } = useUserData()
 
-    const dispatch = useAppDispatch()
-    const queryClient = useQueryClient()
-
-    // useEffect(() => {
-    //     dispatch(getUser())
-    // }, [])
-
     const t = useTranslations()
 
-    const handleLogout = async () => {
-        dispatch(logout()).then(() => {
-            queryClient.removeQueries({
-                queryKey: ['userData'],
-            })
-            router.push('/')
-        })
-    }
     if (status === 'loading')
         return (
             <Button

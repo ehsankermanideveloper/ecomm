@@ -5,10 +5,10 @@ import { MetadataRoute } from 'next/types'
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
     const locale = defaultLocale
-    const t = await getTranslations({ locale })
+    // const t = await getTranslations({ locale })
 
     return {
-        name: t('websiteName'),
+        name: 'websiteName',
         start_url: '/',
         theme_color: '#101E33',
     }

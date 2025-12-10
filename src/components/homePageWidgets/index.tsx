@@ -1,4 +1,3 @@
-
 import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
 import bannerDesktop from '@/startSellingWidget/1.webp'
 import bannerMobile from '@/startSellingWidget/1m.webp'
@@ -23,9 +22,7 @@ type HomePageWidgetsProps = {
     widgetsData: WidgetsDataType
 }
 
-export default  function HomePageWidgets({
-    widgetsData,
-}: HomePageWidgetsProps) {
+export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
     const {
         alwaysNeededInHome,
         // featuredThisWeek,
@@ -50,7 +47,10 @@ export default  function HomePageWidgets({
         secondFourCategoryBanners,
         firstFourCategoryBanners,
         blogPostBanner,
+        becomeSellerBanner,
     } = widgetsData
+
+  
 
     return (
         <>
@@ -170,7 +170,6 @@ export default  function HomePageWidgets({
                             superMarketBanners?.data?.[0]?.data?.img?.mobile
                                 ?.file?.link
                         }
-                        className=""
                     />
                 )}
 
@@ -296,11 +295,21 @@ export default  function HomePageWidgets({
                         title={serviceBanners?.title}
                     />
                 )}
-                <ShowStaticBanner
-                    href="/landing/seller"
-                    img={bannerDesktop}
-                    imgMobile={bannerMobile}
-                />
+
+                {becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file
+                    ?.link && (
+                    <ShowStaticBanner
+                        href={becomeSellerBanner?.data?.[0]?.data?.href}
+                        img={
+                            becomeSellerBanner?.data?.[0]?.data?.img?.desktop
+                                ?.file?.link
+                        }
+                        imgMobile={
+                            becomeSellerBanner?.data?.[0]?.data?.img?.mobile
+                                ?.file?.link
+                        }
+                    />
+                )}
 
                 {/* <CarouselSomeProducts /> */}
                 {/* <CarouselSparingSaving /> */}

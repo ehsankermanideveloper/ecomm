@@ -1,14 +1,13 @@
 'use client'
 
-import { useEffect } from 'react'
 import { useParams } from 'next/navigation'
+import { useEffect } from 'react'
 import { useMediaQuery } from 'usehooks-ts'
 
+import { FieldsValueProduct, Product } from '@/components/product/type'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import { FieldsValueProduct, Product } from '@/components/product/type'
-import { TFaqItem } from '@/types/product'
 import DesktopScreen from './DesktopScreen'
 import MobileScreen from './MobileScreen'
 
