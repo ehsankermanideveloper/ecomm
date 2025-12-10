@@ -1,110 +1,77 @@
 'use client'
+import {
+    hideModal,
+    ModalState,
+    selectModalState,
+} from '@/redux/modal/modalSlice'
+import type { FC } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
-import addFavorite from '@/queries/wishlists/addFavorite'
-import deleteFavorite from '@/queries/wishlists/deleteFavorite'
-import { useMutation } from '@tanstack/react-query'
-import { Heart } from 'iconsax-react'
-import { useEffect, useState } from 'react'
-
-import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
-import { Button } from '@/components/ui/button'
+import { protectedRoutes } from '@/config'
+import useUserData from '@/queries/user/useUserData'
 import useFavorites from '@/queries/wishlists/useFavorites'
-import { selectAuth } from '@/redux/auth/authSlice'
-import { Loader2 } from 'lucide-react'
-import { shallowEqual, useSelector } from 'react-redux'
-import FavoriteDelete from './FavoriteDelete'
-import { ButtonFavoriteProps } from './type'
-import { cn } from '@/lib/utils'
-import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
+import { usePathname, useRouter } from 'next/navigation'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { AuthModal } from '@/components/auth/AuthModal'
+import LogoutModal from '@/components/logout/LogoutModal'
+import CustomModal from '@/components/modals/CustomModal'
 
-export default function ButtonFavorite({
-    place,
-    slug,
-    className,
-    iconClassName,
-    style = 1,
-    ...rest
-}: ButtonFavoriteProps) {
-    const { setModal } = useShowModal()
-    const userData = useSelector(selectAuth, shallowEqual)
-    const user = userData?.user
-    const authStatus = userData?.status
+interface ShowModalWithReduxProps {}
 
-    const [status, setStatus] = useState(false)
+const ShowModalComponent = ({
+    component,
+}: {
+    component: ModalState['component']
+}) => {
+    const { hideModal } = useShowModal()
+    const pathname = usePathname()
 
-    const { data: dataFav, refetch } = useFavorites()
+    const favorite = useFavorites()
 
-    useEffect(() => {
-        if (dataFav?.result?.length) {
-            const favoriteItem = dataFav?.result?.some(
-                (item: FavoritesResultType) =>
-                    item.productInstance?.slug === slug
-            )
-            setStatus(favoriteItem)
-        }
-    }, [dataFav, slug])
+    const router = useRouter()
+    const { logoutUser } = useUserData()
 
-    const handleMutationSuccess = async (newStatus: boolean) => {
-        refetch()
-        setStatus(newStatus)
+    const needsAuth = protectedRoutes.some((item) => pathname.includes(item))
+
+    const handleLogout = async () => {
+        hideModal()
+
+        if (needsAuth) router.push('/')
+        await logoutUser()
     }
 
-    const addFav = useMutation({
-        mutationKey: ['add-favorite', { slug }],
-        mutationFn: addFavorite,
-        onSuccess: (res) => {
-            if (res?.success) {
-                handleMutationSuccess(true)
-            }
-        },
-    })
+    switch (component) {
+        case 'auth':
+            return <AuthModal onClose={hideModal} />
+        case 'logout':
+            return <LogoutModal onClose={hideModal} logout={handleLogout} />
 
-    const deleteFav = useMutation({
-        mutationKey: ['delete-favorite', { slug }],
-        mutationFn: deleteFavorite,
-        onSuccess: (res) => {
-            if (res?.success) {
-                handleMutationSuccess(false)
-            }
-        },
-    })
+        default:
+            break
+    }
+}
 
-    const handleFavoriteClick = (e: any) => {
-        e.preventDefault()
-        if (authStatus === 'succeeded' && user !== null && slug) {
-            status
-                ? deleteFav.mutateAsync({ slug })
-                : addFav.mutateAsync({ slug })
-        } else {
-            setModal('auth')
-        }
+const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
+    const { component, isVisible, onCloseRedirectUrl } =
+        useSelector(selectModalState)
+    const dispatch = useDispatch()
+
+    const handleClose = () => {
+        dispatch(hideModal())
     }
 
-    if (style === 1)
+    if (component && isVisible)
         return (
-            <Button
-                variant={'ghost'}
-                type="button"
-                aria-label="favorite"
-                title="Add this product to your wish list"
-                className={cn('p-2', className)}
-                onClick={handleFavoriteClick}
-                {...rest}
-                disabled={addFav.isPending || deleteFav?.isPending}
-            >
-                {addFav.isPending || deleteFav?.isPending ? (
-                    <Loader2 className="animate-spin text-primary-600" />
-                ) : (
-                    <Heart
-                        color={status ? '#F02D3A' : '#747b8e'}
-                        variant={status ? 'Bold' : 'Outline'}
-                        className="aspect-square w-4 lg:w-6"
-                    />
-                )}
-            </Button>
+            <CustomModal
+                className="z-[61] h-full w-full p-0 lg:h-fit lg:w-fit"
+                modalName=""
+                trigger={''}
+                onCloseUrl={onCloseRedirectUrl}
+                open={isVisible}
+                component={<ShowModalComponent component={component} />}
+                onClose={handleClose}
+            />
         )
-
-    if (style === 2 && slug) return <FavoriteDelete slug={slug} />
-
     return null
 }
+export default ShowModalWithRedux

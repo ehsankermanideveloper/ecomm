@@ -38,8 +38,6 @@ const ShowModalComponent = ({
 
         if (needsAuth) router.push('/')
         await logoutUser()
-
-        favorite.refetch()
     }
 
     switch (component) {
