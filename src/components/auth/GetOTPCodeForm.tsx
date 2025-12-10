@@ -119,6 +119,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 setParamsFn({
                     formType: FormType.AddEmailAddress,
                 })
+                 setLoading(false)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
