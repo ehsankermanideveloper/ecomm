@@ -1,6 +1,5 @@
-import { NextResponse } from 'next/server'
-import { format } from 'date-fns-tz'
 import { getWeeklyLastMod } from '@/lib/sitemap-utils'
+import { NextResponse } from 'next/server'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
 
