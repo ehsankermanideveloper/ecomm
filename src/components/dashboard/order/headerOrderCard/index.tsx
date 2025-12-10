@@ -65,47 +65,16 @@ export default function HeaderOrderCard(order: ResultOrder) {
         }
     }
 
-    const statusIcons = {
-        awaitingPayment: {
-            icon: Timer,
-            color: '#3570DB',
-            label: t('payment-awaiting'),
-        },
-        current: { icon: MoreCircle, color: '#3570DB', label: t('current') },
-        delivered: {
-            icon: TickCircle,
-            color: '#6DCB23',
-            label: t('order-delivered'),
-        },
-        CANCELLED: {
-            icon: CloseCircle,
-            color: '#DF5D54',
-            label: 'hello', // t('order-canceled'),
-        },
-        returned: {
-            icon: InfoCircle,
-            color: '#E5C60D',
-            label: t('order-returned'),
-        },
-    }
-
     const {
-        icon: StatusIcon,
         color,
+        icon: StatusIcon,
         label,
-    } = statusIcons[String(slug) as keyof typeof statusIcons] || {
-        icon: MoreCircle,
-        color: '#3570DB',
-        label: t('order-current'),
-    }
-
-    const {} = createOrderStatusMaterial(order?.status?.type)
+    } = createOrderStatusMaterial(order?.status?.type)
 
     return (
         <div className="flex flex-col gap-2 border-b border-grayscale-100 pb-4">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    {order?.status?.type}
                     <StatusIcon variant="Bold" size="1.5rem" color={color} />
                     <span className="font-semibold text-[#252525] lg:text-lg">
                         {order?.status?.type === 1 &&
@@ -125,7 +94,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
                             />
                         )}
                 </div>
-                hjhhjh {slug}
+
                 {/* price */}
                 <span className="font-bold text-[#252525] lg:text-xl">
                     <ShowPrice

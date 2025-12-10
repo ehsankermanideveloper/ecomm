@@ -59,12 +59,12 @@ export default function CardOrderShipping({ status, cart }: Props) {
                     percent: 75,
                 }
 
-            case OrderStatusTypeEnum.PENDING:
+            case OrderStatusTypeEnum.SHIPPED:
                 return {
                     color: '#EF233C',
-                    name: t('canceled'),
+                    name: t('shipping'),
                     next: '',
-                    percent: 100,
+                    percent: 0,
                 }
 
             case OrderStatusTypeEnum.CANCELLED:
