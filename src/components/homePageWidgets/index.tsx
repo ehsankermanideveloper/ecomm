@@ -50,8 +50,6 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
         becomeSellerBanner,
     } = widgetsData
 
-  
-
     return (
         <>
             <div
@@ -102,7 +100,7 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                             boldCategory?.data?.[0]?.data?.img?.mobile?.file
                                 ?.link
                         }
-                        className="h-[222px]"
+                        className="lg:max-h-[222px]"
                     />
                 )}
 
