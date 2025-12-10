@@ -13,45 +13,40 @@ import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
 
 export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
-    const { slug, type } = useParams()
+    const { type } = useParams()
 
-    const createOrderStatusMaterial = (type: OrderStatusTypeEnum) => {
-        // if()
+    const createOrderStatusMaterial = (type: OrderTabEnum) => {
         switch (type) {
-            case OrderStatusTypeEnum.CANCELLED:
+            case OrderTabEnum.CANCELLED:
                 return {
                     icon: CloseCircle,
                     color: '#DF5D54',
                     label: t('order-canceled'),
                 }
-            case OrderStatusTypeEnum.RETURNED:
+            case OrderTabEnum.RETURNED:
                 return {
                     icon: CloseCircle,
                     color: '#DF5D54',
                     label: t('order-returned'),
                 }
-            case OrderStatusTypeEnum.DELIVERED:
+            case OrderTabEnum.DELIVERED:
                 return {
                     icon: TickCircle,
                     color: '#6DCB23',
                     label: t('order-delivered'),
                 }
-            case OrderStatusTypeEnum.PROCESSING:
+            case OrderTabEnum.PENDING:
                 return {
                     icon: MoreCircle,
                     color: '#3570DB',
                     label: t('order-current'),
                 }
-            case OrderStatusTypeEnum.PENDING:
-                return {
-                    icon: Timer,
-                    color: '#3570DB',
-                    label: t('payment-awaiting'),
-                }
-            case OrderStatusTypeEnum.DELIVERED_TO_WAREHOUSE:
+
+            case OrderTabEnum.PAYMENT_PENDING:
                 return {
                     icon: Timer,
                     color: '#3570DB',
@@ -70,7 +65,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
         color,
         icon: StatusIcon,
         label,
-    } = createOrderStatusMaterial(order?.status?.type)
+    } = createOrderStatusMaterial(order?.orderTab)
 
     return (
         <div className="flex flex-col gap-2 border-b border-grayscale-100 pb-4">

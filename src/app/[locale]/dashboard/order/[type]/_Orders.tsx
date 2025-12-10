@@ -56,7 +56,7 @@ export default function Orders() {
                         type === OrderTabEnum.RETURNED ? (
                             <CardOrderReturned key={item.id} {...item} />
                         ) : (
-                            <CardOrder key={item?.id} {...item} />
+                            <CardOrder key={item?.id} {...item}  />
                         )
                     )
                 )
