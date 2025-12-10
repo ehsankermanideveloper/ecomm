@@ -135,6 +135,23 @@ export type SuggestedInstanceProps = {
             html: string
         }
         storeSalesCount: number
+        address: {
+            isActive: boolean
+            id: string
+            city: {
+                id: string
+                name: string
+            }
+            state: {
+                isActive: boolean
+                id: string
+                name: string
+            }
+            country: {
+                id: string
+                name: string
+            }
+        }
     }
     fieldsValue: FieldsValueProduct[]
     isInFavoriteWishlist: boolean

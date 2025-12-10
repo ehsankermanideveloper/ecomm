@@ -69,7 +69,9 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
 
             <ShowProperties productSSR={productSSR} />
 
-            <WarrantySection />
+            <WarrantySection
+                city={selectedInstanceP?.store?.address?.city?.name}
+            />
             <Separator />
 
             <DeliverySection />
