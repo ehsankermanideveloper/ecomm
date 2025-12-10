@@ -1,6 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
-import { useEffect, type FC, type ReactNode } from 'react'
+import { Suspense, useEffect, type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 
 interface MainLayoutProps {
@@ -9,9 +9,7 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
-    const Header = dynamic(() => import('@/components/headers/header'), {
-        ssr: false,
-    })
+    const Header = dynamic(() => import('@/components/headers/header'))
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&
@@ -50,7 +48,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
 
     return (
         <div className={`relative ${className}`}>
-            <Header />
+            <Suspense fallback={<div>loading....</div>}>
+                <Header />
+            </Suspense>
 
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
             <Footer />
