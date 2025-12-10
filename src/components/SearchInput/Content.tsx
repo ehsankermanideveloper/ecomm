@@ -2,11 +2,11 @@
 
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
-import {  useRouter } from '@/navigation'
+import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { FormEvent, useCallback, useRef, useState, type FC } from 'react'
+import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 
 const Icon = () => (
@@ -53,6 +53,12 @@ const Content: FC<ContentProps> = ({
 
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
+
+    useEffect(() => {
+        if (qParam !== searchInput) {
+            setSearchInput(qParam)
+        }
+    }, [qParam])
 
     const handleSubmit = useCallback(
         (e: FormEvent) => {
