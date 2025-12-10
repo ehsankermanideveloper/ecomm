@@ -43,9 +43,9 @@ export default function CategoryMobile() {
         })
 
     return (
-        <div className="relative top-14 flex h-[calc(100vh-136px)] w-full items-start overflow-hidden py-3">
+        <div className="relative top-0 flex h-[calc(100vh-136px)] w-full items-start overflow-hidden py-3">
             {/* Sidebar */}
-            <div className="scroll-0 ms-3 h-full w-24 overflow-y-auto rounded-b-2xl rounded-t-2xl bg-grayscale-50">
+            <div className="ms-3 h-full w-24 overflow-y-auto rounded-b-2xl rounded-t-2xl bg-grayscale-50">
                 {categories?.map((cat, index) => (
                     <button
                         key={cat?.id}
@@ -87,7 +87,7 @@ export default function CategoryMobile() {
                             className="border-none"
                         >
                             <AccordionTrigger
-                                className="text-sm text-grayscale-900 data-[state=open]:text-primary-600 data-[state=open]:no-underline"
+                                className="py-1 text-sm text-grayscale-900 data-[state=open]:text-primary-600 data-[state=open]:no-underline"
                                 onClick={() =>
                                     setParam([
                                         {
