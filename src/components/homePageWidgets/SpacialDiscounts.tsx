@@ -3,8 +3,11 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '../containers/primary'
 
 import Image from 'next/image'
-import CarouselProducts from '../carousels/products'
 import { Link } from '@/navigation'
+import dynamic from 'next/dynamic'
+const CarouselProducts = dynamic(() => import('../carousels/products'), {
+    ssr: false,
+})
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -59,7 +62,7 @@ export default function SpacialDiscounts({
                             spaceBetween: 24,
                         },
                     }}
-                    className="!mt-0 w-[calc(100%-131px)] max-w-none lg:w-[calc(100%-284px)]"
+                    className="!mt-0 !w-[calc(100%-131px)] max-w-none lg:!w-[calc(100%-284px)]"
                 />
             </div>
         </ContainerPrimary>

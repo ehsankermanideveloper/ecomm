@@ -8,7 +8,7 @@ interface GetInitialDataProps {}
 
 const GetInitialData: FC<GetInitialDataProps> = ({}) => {
     const { getData, setCartData, cart } = useCartActions()
-    const { refetch, userData, accessToken } = useUserData()
+    const { userData, accessToken } = useUserData()
 
     useEffect(() => {
         if (userData && accessToken && cart?.userId === null) {
@@ -17,15 +17,12 @@ const GetInitialData: FC<GetInitialDataProps> = ({}) => {
                     setCartData(cart?.result)
                     addCartIdToCookies({ cartId: cart.result.id })
                 } else {
-                    getData()
+                    getData.mutate()
                 }
             })
+            getData.mutate()
         }
     }, [userData, accessToken])
-
-    useEffect(() => {
-        if (!userData) refetch()
-    }, [])
 
     return null
 }
