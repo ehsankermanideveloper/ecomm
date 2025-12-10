@@ -791,5 +791,14 @@
     "product-deleted-h1": "410",
     "product-deleted-h2": "The product has been deleted",
     "product-deleted-p": "This product is no longer available and has been permanently deleted.",
-    "product-deleted-a": "Back to Home Page"
+    "product-deleted-a": "Back to Home Page",
+    "page-title-about-us": "4sough - about us",
+    "page-title-contact-us": "4sough - contact us",
+    "page-title-dashboard": "4sough - dashboard",
+    "page-title-faq": "4sough - faq",
+    "page-title-faq-account-verification": "4Sough - Account Settings & Verification",
+    "page-title-start-selling": "4sough - start selling",
+    "page-title-privacy-policy": "4sough - privacy policy",
+    "page-title-terms-&-conditions": "4sough - terms & conditions",
+    "page-title-category": "4sough - category"
 }

@@ -1,46 +1,45 @@
 'use client'
+import CartIcon from '@/components/cartIcon/CartIcon'
 import { MegaMenu } from '@/components/megaMenu'
 import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
-import SearchInput from '@/components/SearchInput'
-import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import CartIcon from '@/components/cartIcon/CartIcon'
-import { cn } from '@/lib/utils'
-import { Link, usePathname } from '@/navigation'
-import { useRouter } from 'next/navigation'
-import { ArrowRight, More, NoteRemove } from 'iconsax-react'
-import { useState, type FC } from 'react'
-import HeadUp from './HeadUp'
 import Modal2 from '@/components/modals/modal2'
-import { useTranslations } from 'next-intl'
-import { Separator } from '@/components/ui/separator'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
+import SearchInput from '@/components/SearchInput'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import { Link, usePathname } from '@/navigation'
+import { ArrowRight, More, NoteRemove } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
+import { useState, type FC } from 'react'
+import HeadUp from './HeadUp'
 
-interface indexProps {
-    mobile?: boolean
-    lg?: boolean
-    mobileMenu?: boolean
-}
-
-const Header: FC<indexProps> = ({
-    mobile = false,
-    lg = false,
-    mobileMenu = false,
-}) => {
+const Header: FC = ({}) => {
     const pathname = usePathname()
+    const { isDesktop } = useResponsive()
     const router = useRouter()
     const t = useTranslations()
 
     const [open, setOpen] = useState<boolean>(false)
 
+    const pathName = usePathname()
+    const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
+    const canShowMobileMenu =
+        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
+            .length === 0
+
     if (pathname.includes('/landing/seller')) {
         return
     }
+
     return (
         <>
-            {lg && (
+            {isDesktop && (
                 <>
                     <HeadUp className="sticky top-0 z-50 w-full border-b border-grayscale-100 bg-white py-4" />
                     <MegaMenu />
@@ -50,11 +49,11 @@ const Header: FC<indexProps> = ({
             <div
                 className={cn(
                     'sticky top-0 z-50 hidden w-full flex-col gap-2 bg-white py-2',
-                    mobile && 'flex lg:hidden'
+                    canShowMobileMenu && 'flex lg:hidden'
                     // mobileMenu && 'pt-20'
                 )}
             >
-                {mobileMenu && <MobileMenu />}
+                {canShowMobileMenu && <MobileMenu />}
                 {pathname.startsWith('/product/') ? (
                     <div className="flex w-full items-center justify-between px-4 py-3">
                         <button onClick={() => router.back()}>
@@ -123,7 +122,7 @@ const Header: FC<indexProps> = ({
                 )}
             </div>
 
-            {mobileMenu && (
+            {canShowMobileMenu && (
                 <div className="lg:hidden">
                     <MobileFeaturedCategories />
                 </div>

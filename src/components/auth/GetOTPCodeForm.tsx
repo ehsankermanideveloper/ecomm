@@ -84,11 +84,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             }
             if (result?.token?.available === true) {
                 setTimeout(() => {
-                    dispatch(login(result?.token)).finally(() => {
-                        clearParams()
-                        hideModal()
-                        setLoading(false)
-                    })
+                    dispatch(login(result?.token))
+                    clearParams()
+                    hideModal()
+                    setLoading(false)
                     hideModal()
                 }, 200)
             } else if (
@@ -116,15 +115,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                setTimeout(() => {
-                    dispatch(login(result?.token))
-                        .then(() =>
-                            setParamsFn({
-                                formType: FormType.AddEmailAddress,
-                            })
-                        )
-                        .finally(() => setLoading(false))
-                }, 200)
+                dispatch(login(result?.token))
+                setParamsFn({
+                    formType: FormType.AddEmailAddress,
+                })
+                 setLoading(false)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
@@ -197,12 +192,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 />
             </div>
 
-            <div className="mx-auto justify-center w-full">
+            <div className="mx-auto w-full justify-center">
                 <OtpField
                     value={code}
-                    onChange={(e) =>{
+                    onChange={(e) => {
                         clearErrors('code')
-                        setValue('code', e)}}
+                        setValue('code', e)
+                    }}
                     error={errors?.code?.message}
                 />
             </div>

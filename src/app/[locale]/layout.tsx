@@ -16,6 +16,8 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import MainLayout from '@/components/layout/mainLayout'
+// import MainLayout from '@/components/layout/mainLayout'
 
 type Props = {
     params: { locale: Locale }
@@ -131,8 +133,8 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const AppProviders = dynamic(() => import('@/appProviders'))
-    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'))
+
+    // const MainLayout = dynamic(() => import('@/components/layout/mainLayout'),{ssr:false})
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html

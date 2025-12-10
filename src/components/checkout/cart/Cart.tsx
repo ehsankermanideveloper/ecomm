@@ -75,6 +75,10 @@ export default function Cart() {
     }, [step])
 
     useEffect(() => {
+        refetch()
+    }, [])
+
+    useEffect(() => {
         const timer = setTimeout(() => {
             if (
                 ['address', 'delivery', 'payment'].includes(step as string) &&

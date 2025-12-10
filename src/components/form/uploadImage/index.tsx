@@ -64,7 +64,7 @@ export function UploadImage({
     }
 
     const changeHandle = (e: ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files
+        const file = e?.target?.files
 
         if (file && file.length > 0) {
             if (images.length >= maxImages) {

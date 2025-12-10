@@ -22,6 +22,7 @@ import {
     DrawerTrigger,
 } from '@/components/ui/drawer'
 import useDir from '@/hooks/useDir'
+const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
 
 type Props = {
     title?: string
@@ -31,6 +32,21 @@ export default function RegisterButton({ title, className }: Props) {
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const dir = useDir()
+
+    return (
+        <a href={sellerLink}>
+            <Button
+                type="button"
+                className={cn(
+                    'rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white',
+                    className
+                )}
+            >
+                {title ?? t('register')}
+            </Button>
+        </a>
+    )
+
     if (isDesktop)
         return (
             <Dialog>

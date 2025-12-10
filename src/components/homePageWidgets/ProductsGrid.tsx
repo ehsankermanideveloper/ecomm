@@ -41,7 +41,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
         },
     }
     return (
-        <ContainerPrimary className={cn('max-lg:px-0', props?.className)}>
+        <ContainerPrimary className={cn('max-lg:!px-0', props?.className)}>
             <CarouselProducts
                 title={props?.title}
                 subTitle={props?.subTitle ?? props?.description}

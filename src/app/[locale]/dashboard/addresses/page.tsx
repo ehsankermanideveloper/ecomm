@@ -1,5 +1,6 @@
 'use client'
 import dynamic from 'next/dynamic'
+import { Suspense } from 'react'
 
 export default function AddressesPage() {
     const Addresses = dynamic(
@@ -9,5 +10,9 @@ export default function AddressesPage() {
         }
     )
 
-    return <Addresses />
+    return (
+        <Suspense>
+            <Addresses />
+        </Suspense>
+    )
 }

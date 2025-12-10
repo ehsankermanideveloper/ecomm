@@ -3,12 +3,11 @@ import ContainerPrimary from '@/components/containers/primary'
 import Logo from '@/components/logo/logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { Link, useRouter } from '@/navigation'
+import { Link } from '@/navigation'
 import { ArrowDown, TruckFast } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import DrawerMenu from './DrawerMenu'
 import LightShape from './LightShape'
-import RegisterButton from './RegisterButton'
-import { useTranslations } from 'next-intl'
 
 const sellerLink = process.env.NEXT_PUBLIC_SELLER_URL
 
@@ -75,7 +74,7 @@ export default function HeroHeader() {
                     </ul>
                     <div className="flex justify-end">
                         <a
-                            href={sellerLink + 'auth'}
+                            href={sellerLink}
                             className="rounded-xl border border-white bg-transparent px-4 py-2 text-white"
                             target="_blank"
                         >
@@ -115,7 +114,15 @@ export default function HeroHeader() {
                     </div>
                     {/* buttons */}
                     <div className="mt-10 flex items-center justify-center gap-6">
-                        <RegisterButton title={t('free-registration')} />
+                        <a href={sellerLink}>
+                            <Button
+                                type="button"
+                                className="rounded-xl bg-[#22252B] px-4 py-2 font-medium text-white"
+                            >
+                                {t('free-registration')}
+                            </Button>
+                        </a>
+
                         <Link href="/contact-us">
                             <Button
                                 type="button"
