@@ -8,7 +8,7 @@ interface GetInitialDataProps {}
 
 const GetInitialData: FC<GetInitialDataProps> = ({}) => {
     const { getData, setCartData, cart } = useCartActions()
-    const { refetch, userData, accessToken } = useUserData()
+    const { userData, accessToken } = useUserData()
 
     useEffect(() => {
         if (userData && accessToken && cart?.userId === null) {
@@ -20,12 +20,9 @@ const GetInitialData: FC<GetInitialDataProps> = ({}) => {
                     getData()
                 }
             })
+            getData()
         }
     }, [userData, accessToken])
-
-    useEffect(() => {
-        if (!userData) refetch()
-    }, [])
 
     return null
 }

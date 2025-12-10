@@ -2,7 +2,7 @@
 import { clearAuth, selectAuth, setUser } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { clearSession, getSession, setSession } from '@/utils/session'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 
 import { useSelector } from 'react-redux'
@@ -37,21 +37,21 @@ export const refetchToken = async (): Promise<string | boolean> => {
 
 export default function useUserData() {
     const data = useSelector(selectAuth)
-    const { getData: getCartData } = useCartActions()
+    const queryClient = useQueryClient()
+    const { getData: getCartData, cart } = useCartActions()
     const dispatch = useAppDispatch()
 
     const userData = useQuery({
         queryKey: ['userData'],
+        queryFn: getUserDataInit,
         refetchInterval: false,
         refetchOnMount: false,
         refetchOnWindowFocus: false,
-        queryFn: getUserDataInit,
     })
 
     useEffect(() => {
-        if (userData?.data?.result) {
+        if (userData?.data?.result && data?.user?.user?.id !== cart?.userId) {
             dispatch(setUser(userData?.data?.result))
-            getCartData()
         }
     }, [userData?.data?.result])
 
@@ -59,12 +59,16 @@ export default function useUserData() {
         userData.refetch()
     }
     const logout = async () => {
+        dispatch(clearAuth())
         const { refreshToken } = await getSession()
         if (!refreshToken) return
         await logoutUser({ refreshToken })
         await clearSession()
+        queryClient.removeQueries({
+            queryKey: ['userData'],
+        })
+
         getCartData()
-        dispatch(clearAuth())
 
         if (refreshToken) await clearCartIdFromCookies()
     }

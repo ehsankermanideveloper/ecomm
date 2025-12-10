@@ -3,6 +3,8 @@ import { Locale } from '@/i18n/routing'
 import { clearSession, getSession } from '@/utils/session'
 import Cookies from 'js-cookie'
 import { refetchToken } from '../user/useUserData'
+import { getStore } from '@/redux/lib/store'
+import { clearAuth } from '@/redux/auth/authSlice'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
@@ -10,7 +12,6 @@ export default async function fetchWithAuth(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
-   
     const language = (Cookies.get('NEXT_LOCALE') || defaultLocale) as Locale
 
     const token = await getSession()
@@ -46,6 +47,8 @@ export default async function fetchWithAuth(
             response = await fetch(apiUrl + url, optionsWithAuth)
         } else {
             await clearSession()
+            const store = getStore()
+            store.dispatch(clearAuth())
         }
     }
 

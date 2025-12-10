@@ -2,7 +2,7 @@
 import ProgressBar from '@/components/progress/bar'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { ResultOrder } from '@/queries/order/type'
-import { format } from 'date-fns'
+
 import { TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import React, { useEffect, useState } from 'react'

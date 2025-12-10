@@ -9,7 +9,9 @@ interface MainLayoutProps {
 }
 
 const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
-    const Header = dynamic(() => import('@/components/headers/header'))
+    const Header = dynamic(() => import('@/components/headers/header'), {
+        ssr: false,
+    })
     useEffect(() => {
         if (
             typeof window !== 'undefined' &&

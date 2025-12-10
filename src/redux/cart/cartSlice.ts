@@ -1,13 +1,11 @@
 'use client'
 
-import { Response } from '@/queries/types'
-import { getCartAPI } from '@/queries/cart/useCart'
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { RootState } from '../store'
-import { FormattedPrice } from '@/queries/types'
-import { AddressType } from '@/queries/addresses/addresses'
 import { Galleries } from '@/components/modals/product-gallery/type'
 import { FieldsValueProduct } from '@/components/product/type'
+import { AddressType } from '@/queries/addresses/addresses'
+import { FormattedPrice } from '@/queries/types'
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { RootState } from '../store'
 
 export interface CartItem {
     id: string
