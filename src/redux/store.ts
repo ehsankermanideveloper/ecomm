@@ -1,10 +1,9 @@
 'use client'
-
 import { configureStore } from '@reduxjs/toolkit'
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux'
 import { combineReducers } from 'redux'
-
-
+import { persistReducer, persistStore } from 'redux-persist'
+import storage from 'redux-persist/lib/storage'
 import authReducer from './auth/authSlice'
 import cartReducer from './cart/cartSlice'
 import loadingReducer from './loading/loadingSlice'
@@ -14,24 +13,33 @@ import modalSlice from './modal/modalSlice'
 import productOption from './product/productOptionsSlice'
 
 const rootReducer = combineReducers({
-  theme: themeSlice,
-  auth: authReducer,
-  cart: cartReducer,
-  loading: loadingReducer,
-  order: orderReducer,
-  modal: modalSlice,
-  productOption,
+    theme: themeSlice,
+    auth: authReducer,
+    cart: cartReducer,
+    loading: loadingReducer,
+    order: orderReducer,
+    modal: modalSlice,
+    productOption,
 })
 
+const persistConfig = {
+    key: 'root',
+    storage,
+    blacklist: ['modal', 'loading','productOption'],
+}
+
+const persistedRootReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
-  reducer: rootReducer,
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({
-     
-      serializableCheck: true,
-      immutableCheck: true,
-    }),
+    reducer: persistedRootReducer,
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware({
+            serializableCheck: {
+                ignoredActions: ['persist/PERSIST'],
+                ignoredPaths: ['_persist.register'],
+            },
+            immutableCheck: true,
+        }),
 })
 
 export type RootState = ReturnType<typeof store.getState>
@@ -40,5 +48,6 @@ export type AppDispatch = typeof store.dispatch
 export const useAppDispatch: () => AppDispatch = useDispatch
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector
 
+export const persistor = persistStore(store)
 
 export default store
