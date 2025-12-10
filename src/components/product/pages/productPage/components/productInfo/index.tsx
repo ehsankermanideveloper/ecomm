@@ -74,7 +74,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             />
             <Separator />
 
-            <DeliverySection />
+            <DeliverySection productInstanceId={selectedInstance?.id} />
             <Separator />
 
             <ShopSection store={selectedInstanceP?.store} />
