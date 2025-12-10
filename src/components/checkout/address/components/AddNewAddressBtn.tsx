@@ -90,7 +90,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     <AddNewAddressModal
                         onClose={() => {
                             setIsOpen(false)
-                            getData()
+                            getData.mutate()
                             refetch()
                         }}
                         className="px-4"

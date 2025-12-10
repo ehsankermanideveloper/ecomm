@@ -68,7 +68,7 @@ export default function useUserData() {
             queryKey: ['userData'],
         })
 
-        getCartData()
+        getCartData.mutate()
 
         if (refreshToken) await clearCartIdFromCookies()
     }
