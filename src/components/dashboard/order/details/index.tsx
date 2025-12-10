@@ -435,26 +435,11 @@ export default function OrderDetails() {
                 </div>
                 <div>
                     <section className="lg:hidden">
-                        {status && (
-                            <CardOrderShipping status={status} cart={cart} />
-                        )}
+                        <CardOrderShipping order={result} cart={cart} />
                     </section>
 
                     {/* @ts-ignore */}
-                    <CardOrderOnDetails
-                        {...{
-                            cart,
-                            createdAt,
-                            items,
-                            transactionCode,
-                            status,
-                            trackingCode,
-                            deliveryAt,
-                            id,
-                            instanceStatusType,
-                            orderCode: result?.orderCode,
-                        }}
-                    />
+                    {result && <CardOrderOnDetails order={result} />}
                     {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                         <div className="mt-10 flex items-center gap-6">
                             {status?.type &&
