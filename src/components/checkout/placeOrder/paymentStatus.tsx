@@ -218,7 +218,7 @@ export default function PaymentStatus({
         return null
     }
     return (
-        <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
+        <ContainerPrimary className="flex flex-col gap-6 max-lg:px-0 lg:px-4 lg:py-10">
             <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
                 <ResultContent
                     handlerName={result?.paymentMethod?.handlerName}

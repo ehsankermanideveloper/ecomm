@@ -39,7 +39,7 @@ export default function PaymentPending({
             <Button
                 type="button"
                 variant={'default'}
-                className="gap-2"
+                className="gap-2 max-lg:order-3"
                 onClick={() => router.push('/')}
             >
                 <ArrowLeft
@@ -88,8 +88,8 @@ export default function PaymentPending({
         </>
     )
     return (
-        <ContainerPrimary className="flex flex-col gap-6 px-0 lg:px-4 lg:py-10">
-            <div className="grid grid-cols-1 gap-6 bg-white p-6 lg:grid-cols-2 lg:rounded-3xl">
+        <ContainerPrimary className="flex flex-col gap-6 max-lg:!px-0 lg:px-4 lg:py-10">
+            <div className="grid grid-cols-1 gap-6 bg-white px-3 py-6 lg:grid-cols-2 lg:rounded-3xl lg:px-6">
                 <div className="flex flex-col gap-4 font-medium text-grayscale-700">
                     <p className="text-2xl font-bold text-grayscale-950 lg:text-4xl">
                         {t('purchase-thank')}
@@ -159,7 +159,7 @@ export default function PaymentPending({
                             {t('important-notes-5')}
                         </p>
                     </div>
-                    <div className="flex flex-row items-center justify-start gap-4">
+                    <div className="flex flex-row flex-wrap items-center justify-start gap-4">
                         <Buttons />
                     </div>
                 </div>
