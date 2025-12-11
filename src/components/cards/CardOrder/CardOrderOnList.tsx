@@ -7,7 +7,7 @@ import { useParams } from 'next/navigation'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
 import { useTranslations } from 'next-intl'
 
-export default function CardOrder(order: ResultOrder) {
+export default function CardOrderOnList(order: ResultOrder) {
     const router = useRouter()
     const { type, code } = useParams()
     const t = useTranslations()
@@ -18,6 +18,7 @@ export default function CardOrder(order: ResultOrder) {
         // @ts-expect-error
         if (!code) router.push(`/dashboard/order/${type}/details/${id}`)
     }
+
 
     return (
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-3 py-4 lg:px-6">
@@ -30,8 +31,9 @@ export default function CardOrder(order: ResultOrder) {
                 <HeaderOrderCard {...order} />
 
                 <section className="hidden lg:flex">
+                   
                     {status && (
-                        <CardOrderShipping status={status} cart={cart} />
+                        <CardOrderShipping order={order} cart={cart} />
                     )}
                 </section>
             </button>
