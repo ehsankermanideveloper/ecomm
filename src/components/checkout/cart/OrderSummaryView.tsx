@@ -62,7 +62,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                 ))}
                             </div>
                         </div>
-                        <div className="flex flex-col gap-3 border-b border-gray-200 py-6 last:border-none">
+                        <div className="flex flex-col gap-3 border-b border-grayscale-200 py-6 last:border-none">
                             <p className="mb-3 hidden font-bold text-grayscale-950 underline underline-offset-4 print:block">
                                 {t('order-items')}
                             </p>
@@ -81,8 +81,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         alt=""
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
-                                    <div className="flex w-full flex-col items-start gap-2">
-                                        <p className="max-w-64 truncate text-sm font-semibold text-grayscale-950 print:max-w-none">
+                                    <div className="relative flex w-full flex-col items-start gap-2">
+                                        <p className="relative max-w-44 truncate text-sm font-semibold text-grayscale-950 print:max-w-none">
                                             {item?.productInstance?.title}
                                         </p>
                                         <ShowItemProperties
