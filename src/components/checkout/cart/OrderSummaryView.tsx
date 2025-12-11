@@ -67,7 +67,10 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                 {t('order-items')}
                             </p>
                             {result?.items?.map((item) => (
-                                <section key={item.id} className="flex gap-3">
+                                <section
+                                    key={item.id}
+                                    className="flex items-start gap-3"
+                                >
                                     <Image
                                         width={100}
                                         height={100}
