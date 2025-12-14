@@ -8,7 +8,8 @@ import { format } from 'date-fns-tz'
 const host = process.env.NEXT_PUBLIC_SITE_URL!
 const { locales, defaultLocale } = routing
 
-export const revalidate = 86400
+// export const revalidate = 86400
+export const revalidate = 0
 
 export async function GET(
     request: Request,
@@ -121,7 +122,7 @@ async function generatePageSitemap() {
 }
 
 async function generateProductSitemap() {
-    const res = await fetchWithAuth('/v1/market/cache', {
+    const res = await fetchWithAuth('/v1/market/indexed', {
         next: { revalidate },
     })
     const data = (await res.json()) as Response<
