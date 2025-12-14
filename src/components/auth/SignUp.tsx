@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { SelectedValue } from 'react-day-picker'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { useOnClickOutside } from 'usehooks-ts'
 import CustomCalendar from '../customCalendar'
 import { InputWithActionButton } from '../form/inputWithActionButton'
@@ -20,6 +20,7 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams from './hooks/useParams'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 
 interface SignUpProps {
     className?: string
@@ -44,7 +45,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
-        watch,
+        control,
         setValue,
         register,
         getValues,
@@ -174,8 +175,18 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
             />
+            <Controller
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <FaEnDatePicker
+                        onChange={(e) => onChange(e)}
+                        value={value}
+                    />
+                )}
+                name="birthDate"
+            />
 
-            <div
+            {/* <div
                 className="relative flex w-full flex-col gap-1"
                 ref={datePickerRef}
             >
@@ -211,7 +222,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         />
                     </div>
                 )}
-            </div>
+            </div> */}
+
             <Button
                 loading={isPending || sendingCode}
                 onClick={handleSubmit(onSubmit)}

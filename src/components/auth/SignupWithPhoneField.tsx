@@ -27,6 +27,7 @@ import { SelectedValue } from 'react-day-picker'
 import ShowDateAndTime from '../ShowDateAndTime'
 import { Calendar } from 'iconsax-react'
 import CustomCalendar from '../customCalendar'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -149,8 +150,8 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 }
                 error={errors?.phone?.message}
             />
-
-            <div
+            <FaEnDatePicker onChange={(e) => console.log({ e })} />
+            {/* <div
                 className="relative flex w-full flex-col gap-1"
                 ref={datePickerRef}
             >
@@ -185,7 +186,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                         />
                     </div>
                 )}
-            </div>
+            </div> */}
 
             <Button
                 onClick={handleSubmit(onSubmit)}
