@@ -69,7 +69,7 @@ export default function CategoryMobile() {
                                 className="aspect-square w-10"
                                 width={200}
                                 height={200}
-                                unoptimized={imgSrc.includes('.svg')}
+                                unoptimized={imgSrc?.includes('.svg')}
                             />
                             {cat?.name}
                         </button>
@@ -128,7 +128,7 @@ export default function CategoryMobile() {
                                                             item?.name as string
                                                         }
                                                         className="aspect-square w-12"
-                                                        unoptimized={imgSrc.includes(
+                                                        unoptimized={imgSrc?.includes(
                                                             '.svg'
                                                         )}
                                                     />
