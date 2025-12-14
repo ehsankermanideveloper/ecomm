@@ -46,31 +46,35 @@ export default function CategoryMobile() {
         <div className="relative top-0 flex h-[calc(100vh-136px)] w-full items-start overflow-hidden py-3">
             {/* Sidebar */}
             <div className="ms-3 h-full w-24 overflow-y-auto rounded-b-2xl rounded-t-2xl bg-grayscale-50">
-                {categories?.map((cat, index) => (
-                    <button
-                        key={cat?.id}
-                        onClick={() => {
-                            if (cat?.id)
-                                setParam([
-                                    { name: 'categoryId', value: cat?.id },
-                                ])
-                        }}
-                        className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
-                            cat?.id === categoryId
-                                ? 'rounded-2xl bg-primary-600 text-white'
-                                : ''
-                        }`}
-                    >
-                        <Image
-                            src={cat?.icon?.link as string}
-                            alt={cat?.name as string}
-                            className="aspect-square w-10"
-                            width={200}
-                            height={200}
-                        />
-                        {cat?.name}
-                    </button>
-                ))}
+                {categories?.map((cat) => {
+                    const imgSrc = cat?.icon?.link as string
+                    return (
+                        <button
+                            key={cat?.id}
+                            onClick={() => {
+                                if (cat?.id)
+                                    setParam([
+                                        { name: 'categoryId', value: cat?.id },
+                                    ])
+                            }}
+                            className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
+                                cat?.id === categoryId
+                                    ? 'rounded-2xl bg-primary-600 text-white'
+                                    : ''
+                            }`}
+                        >
+                            <Image
+                                src={imgSrc}
+                                alt={cat?.name as string}
+                                className="aspect-square w-10"
+                                width={200}
+                                height={200}
+                                unoptimized={imgSrc?.includes('.svg')}
+                            />
+                            {cat?.name}
+                        </button>
+                    )
+                })}
             </div>
 
             {/* Content */}
@@ -101,30 +105,38 @@ export default function CategoryMobile() {
                             </AccordionTrigger>
                             <AccordionContent>
                                 <div className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
-                                    {subCategory?.children?.map((item) => (
-                                        <Link
-                                            href={{
-                                                pathname: `/search/[slug]`,
-                                                params: { slug: item?.slug! },
-                                            }}
-                                            key={item?.id}
-                                            className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
-                                        >
-                                            <div className="rounded-full bg-grayscale-50 p-3">
-                                                <Image
-                                                    src={
-                                                        item?.image
-                                                            ?.link as string
-                                                    }
-                                                    height={40}
-                                                    width={40}
-                                                    alt={item?.name as string}
-                                                    className="aspect-square w-12"
-                                                />
-                                            </div>
-                                            {item?.name}
-                                        </Link>
-                                    ))}
+                                    {subCategory?.children?.map((item) => {
+                                        const imgSrc = item?.image
+                                            ?.link as string
+                                        return (
+                                            <Link
+                                                href={{
+                                                    pathname: `/search/[slug]`,
+                                                    params: {
+                                                        slug: item?.slug!,
+                                                    },
+                                                }}
+                                                key={item?.id}
+                                                className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                            >
+                                                <div className="rounded-full bg-grayscale-50 p-3">
+                                                    <Image
+                                                        src={imgSrc}
+                                                        height={40}
+                                                        width={40}
+                                                        alt={
+                                                            item?.name as string
+                                                        }
+                                                        className="aspect-square w-12"
+                                                        unoptimized={imgSrc?.includes(
+                                                            '.svg'
+                                                        )}
+                                                    />
+                                                </div>
+                                                {item?.name}
+                                            </Link>
+                                        )
+                                    })}
                                 </div>
                             </AccordionContent>
                         </AccordionItem>
