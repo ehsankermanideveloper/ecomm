@@ -22,7 +22,7 @@ const HeaderMobileMinimal: FC<HeaderMobileMinimalProps> = ({ className }) => {
                 className
             )}
         >
-            <Logo className="h-10 w-32" />
+            <Logo className="h-10 w-32" type="primary" />
             <section className="flex flex-row items-center justify-start gap-4">
                 <SearchButtonMobile
                     url="/search"
