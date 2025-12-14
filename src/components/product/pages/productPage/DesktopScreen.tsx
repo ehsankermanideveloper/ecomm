@@ -77,7 +77,8 @@ export default function DesktopScreen({
                     className="col-span-7 flex flex-col gap-12"
                 >
                     <ProductGallery
-                        galleries={selectedInstance?.gallery??
+                        galleries={
+                            selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??
                             []
                         }
