@@ -121,7 +121,7 @@ async function generatePageSitemap() {
 }
 
 async function generateProductSitemap() {
-    const res = await fetchWithAuth('/v1/market/cache', {
+    const res = await fetchWithAuth('/v1/market/indexed', {
         next: { revalidate },
     })
     const data = (await res.json()) as Response<

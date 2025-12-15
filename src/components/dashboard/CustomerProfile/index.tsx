@@ -6,7 +6,7 @@ import ShowDateAndTime from '@/components/ShowDateAndTime'
 import { Button } from '@/components/ui/button'
 import { useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
-import useUserData from '@/queries/user/useUserData'
+
 import { Edit, Lock } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
@@ -20,19 +20,18 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
+import useUserData from '@/queries/user/useUserData'
 
 interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const router = useRouter()
     const t = useTranslations()
-    const { user, refetch } = useUserData()
+    const { userData, refetch } = useUserData()
 
     useEffect(() => {
         refetch()
     }, [])
-
-    const userData = user?.user
 
     const { date, time } = useLocaleDateFNS(new Date(), {
         dateFormat: 'd MMMM, yyyy',

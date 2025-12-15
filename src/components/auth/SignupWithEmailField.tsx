@@ -1,8 +1,7 @@
 import { cn } from '@/lib/utils'
-import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
-import { useRef, useState, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { type FC } from 'react'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
@@ -16,18 +15,14 @@ import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 import { useParams as useParamsNext } from 'next/navigation'
 import { toast } from 'react-toastify'
-import { DatePickerInput } from '../form/datePicker'
+import { CalendarLocale } from '../form/datePicker/CalendarLocale'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
 import { InputType } from './VerifyEmailOrMobile'
-import { useOnClickOutside } from 'usehooks-ts'
-import { SelectedValue } from 'react-day-picker'
-import CustomCalendar from '../customCalendar'
-import { Calendar } from 'iconsax-react'
-import ShowDateAndTime from '../ShowDateAndTime'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -41,27 +36,21 @@ interface IFormInput {
 }
 
 const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
+    const { locale } = useParamsNext()
     const t = useTranslations()
     const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token)
 
-    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
-    const datePickerRef = useRef<HTMLDivElement | null>(null)
-    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
-        watch,
-        setValue,
+        control,
         register,
         getValues,
-        unregister,
-        setError,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -173,130 +162,30 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.email?.message}
             />
 
-            {/* <div className="mx-auto flex w-full flex-row items-center justify-center">
-                <DatePickerInput
-                    onSelectDate={(date) => {
-                        setError('birthDate', { message: '' })
-                        setValue(
-                            'birthDate',
-                            moment(
-                                `${date?.year}-${date?.month}-${date?.day}`,
-                                'jYYYY-jMM-jDD'
-                            ).format('YYYY-MM-DD')
-                        )
-                    }}
-                    value={
-                        watch('birthDate')
-                            ? locale == 'en'
-                                ? {
-                                      year: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).year(),
-                                      day: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).date(),
-                                      month:
-                                          moment(
-                                              watch('birthDate'),
-                                              'YYYY-MM-DD'
-                                          ).month() + 1,
-                                  }
-                                : {
-                                      year: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).jYear(),
-                                      day: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).jDate(),
-                                      month:
-                                          moment(
-                                              watch('birthDate'),
-                                              'YYYY-MM-DD'
-                                          ).jMonth() + 1,
-                                  }
-                            : undefined
-                    }
-                    calendarPopperPosition="top"
-                    placeholder={t('date-of-birth')}
-                    label={t('select-date-of-birth')}
-                    calendarTodayClassName="calendarToday"
-                    calendarSelectedDayClassName="calendarSelectedDay"
-                    inputClassName="w-full "
-                    defaultDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 20,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 20,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    maximumDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 13,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 13,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    {...register('birthDate', {
-                        required: {
-                            message: t('ThisFieldIsRequired'),
-                            value: true,
-                        },
-                    })}
-                    error={errors?.birthDate?.message}
-                />
-            </div> */}
-            <div
-                className="relative flex w-full flex-col gap-1"
-                ref={datePickerRef}
-            >
-                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
-                    {t('select-date-of-birth')}{' '}
-                </label>
-                <Button
-                    type="button"
-                    variant="outline"
-                    id="date"
-                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
-                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-                >
-                    {date ? (
-                        <ShowDateAndTime date={date} showDate />
-                    ) : (
-                        t('select-date-of-birth')
-                    )}
-                    <Calendar size={20} />
-                </Button>
-                {isDatePickerOpen && (
-                    <div className="absolute bottom-full left-1/2 z-[9999] mb-1 w-full -translate-x-1/2">
-                        <CustomCalendar
-                            mode="single"
-                            selected={date}
-                            onSelect={(d) => {
-                                setIsDatePickerOpen(false)
-                                setDate(d)
-                            }}
-                            minAge={minAge}
-                            maxAge={maxAge}
-                        />
-                    </div>
+            <Controller
+                rules={{
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                }}
+                control={control}
+                render={({
+                    field: { onChange, value },
+                    formState: { errors },
+                }) => (
+                    <FaEnDatePicker
+                        label={t('select-date-of-birth')}
+                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                        onChange={(e) => onChange(e)}
+                        value={value}
+                        maxDate={`${maxAge}-12-31`}
+                        minDate={`${minAge}-01-01`}
+                        error={errors?.birthDate?.message}
+                    />
                 )}
-            </div>
+                name="birthDate"
+            />
 
             <Button
                 onClick={handleSubmit(onSubmit)}
