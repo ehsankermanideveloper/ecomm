@@ -3,16 +3,15 @@
 import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 
-import CustomCalendar from '@/components/customCalendar'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
-import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import { format } from 'date-fns'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
-import { format } from 'date-fns'
-import { SelectedValue } from 'react-day-picker'
-import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
+
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
+import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
@@ -43,7 +42,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
 
     useEffect(() => {
         if (userData?.birthDate)
-            setDate(format(userData?.birthDate, 'yyyy-mm-dd'))
+            setDate(format(userData?.birthDate, 'yyyy-MM-dd'))
     }, [userData?.birthDate])
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
@@ -68,16 +67,21 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <input style={{ opacity: '0%', width: 'full',height:'0px' }} autoFocus />
+            <input
+                style={{ opacity: '0%', width: 'full', height: '0px' }}
+                autoFocus
+            />
             <div className="m-auto mb-[300px] flex w-full flex-row items-center justify-center">
-                <FaEnDatePicker
-                    label={t('select-date-of-birth')}
-                    lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
-                    onChange={(e) => setDate(e)}
-                    value={date}
-                    maxDate={`${maxAge}-12-31`}
-                    minDate={`${minAge}-01-01`}
-                />
+                {userData?.birthDate && (
+                    <FaEnDatePicker
+                        label={t('select-date-of-birth')}
+                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                        onChange={(e) => setDate(e)}
+                        value={date}
+                        maxDate={`${maxAge}-12-31`}
+                        minDate={`${minAge}-01-01`}
+                    />
+                )}
             </div>
 
             <div>
