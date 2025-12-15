@@ -230,12 +230,8 @@ export default function BankPaymentConfirmation({
                         style={{ maxHeight: maxHeightForm ?? 'auto' }}
                     >
                         <FormItem className="relative col-span-12 flex flex-col">
-                            <FormLabel className="text-grayscale-800">
-                                {t('payment-transfer-date')}
-                            </FormLabel>
-
                             <FaEnDatePicker
-                                label={t('select-date-of-birth')}
+                                label={t('payment-transfer-date')}
                                 lang={
                                     (locale as keyof CalendarLocale) ?? 'fa-AF'
                                 }
