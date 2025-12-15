@@ -3,24 +3,25 @@ import { cn } from '@/lib/utils'
 import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
-import { format, parse } from 'date-fns'
-import { Calendar } from 'iconsax-react'
+import { format } from 'date-fns'
+
 import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { SelectedValue } from 'react-day-picker'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { useOnClickOutside } from 'usehooks-ts'
-import CustomCalendar from '../customCalendar'
+
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
-import ShowDateAndTime from '../ShowDateAndTime'
+
+import { CalendarLocale } from '../form/datePicker/CalendarLocale'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams from './hooks/useParams'
-import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 
 interface SignUpProps {
     className?: string
@@ -36,13 +37,13 @@ interface IFormInput {
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
     const { locale } = useParamsNext()
-    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
-    const datePickerRef = useRef<HTMLDivElement | null>(null)
-    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
+  
+  
+ 
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
+   
 
     const {
         control,
@@ -54,11 +55,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
-    useEffect(() => {
-        if (date) {
-            setValue('birthDate', formatDate(date.toISOString()))
-        }
-    }, [date, setValue])
+   
 
     const { setParamsFn } = useParams()
 
@@ -176,53 +173,29 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 error={errors?.emailOrPhoneNumber?.message}
             />
             <Controller
+                rules={{
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                }}
                 control={control}
-                render={({ field: { onChange, value } }) => (
+                render={({
+                    field: { onChange, value },
+                    formState: { errors },
+                }) => (
                     <FaEnDatePicker
+                        label={t('select-date-of-birth')}
+                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
                         onChange={(e) => onChange(e)}
                         value={value}
+                        maxDate={`${maxAge}-12-31`}
+                        minDate={`${minAge}-01-01`}
+                        error={errors?.birthDate?.message}
                     />
                 )}
                 name="birthDate"
             />
-
-            {/* <div
-                className="relative flex w-full flex-col gap-1"
-                ref={datePickerRef}
-            >
-                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
-                    {t('select-date-of-birth')}{' '}
-                </label>
-                <Button
-                    type="button"
-                    variant="outline"
-                    id="date"
-                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
-                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-                >
-                    {date ? (
-                        <ShowDateAndTime date={date} showDate />
-                    ) : (
-                        t('select-date-of-birth')
-                    )}
-                    <Calendar size={20} />
-                </Button>
-                {isDatePickerOpen && (
-                    <div className="absolute bottom-full left-1/2 z-[999999] mb-1 w-full -translate-x-1/2">
-                        <CustomCalendar
-                            mode="single"
-                            selected={date}
-                            onSelect={(d) => {
-                                setIsDatePickerOpen(false)
-                                setDate(d)
-                            }}
-                            minAge={minAge}
-                            maxAge={maxAge}
-                            className="mx-auto"
-                        />
-                    </div>
-                )}
-            </div> */}
 
             <Button
                 loading={isPending || sendingCode}

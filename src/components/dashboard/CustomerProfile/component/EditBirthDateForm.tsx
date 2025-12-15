@@ -6,11 +6,14 @@ import useUserData from '@/queries/user/useUserData'
 import CustomCalendar from '@/components/customCalendar'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 import { format } from 'date-fns'
 import { SelectedValue } from 'react-day-picker'
+import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
+import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
+import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -23,10 +26,12 @@ interface IFormInput {
 }
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
+    const { locale } = useParams()
+
     const t = useTranslations()
     const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
+    const [date, setDate] = useState<string>()
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
@@ -36,12 +41,13 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     })
 
     useEffect(() => {
-        if (userData?.birthDate) setDate(new Date(userData?.birthDate))
+        if (userData?.birthDate)
+            setDate(format(userData?.birthDate, 'yyyy-mm-dd'))
     }, [userData?.birthDate])
 
     const onSubmit: SubmitHandler<IFormInput> = async () => {
         updateUserData({
-            birthDate: date?.toISOString(),
+            birthDate: date,
         })
         handleClose && handleClose()
         refetchUserData && refetchUserData()
@@ -61,13 +67,14 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <div className="m-auto flex flex-row items-center justify-center">
-                <CustomCalendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    minAge={minAge}
-                    maxAge={maxAge}
+            <div className="m-auto mb-[300px] flex w-full flex-row items-center justify-center">
+                <FaEnDatePicker
+                    label={t('select-date-of-birth')}
+                    lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                    onChange={(e) => setDate(e)}
+                    value={date}
+                    maxDate={`${maxAge}-12-31`}
+                    minDate={`${minAge}-01-01`}
                 />
             </div>
 
