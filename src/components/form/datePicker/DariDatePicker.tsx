@@ -1,18 +1,18 @@
 'use client'
+
 import gregorian from 'react-date-object/calendars/gregorian'
-import persian from 'react-date-object/calendars/persian'
 import gregorian_en from 'react-date-object/locales/gregorian_en'
 import DatePicker, { DateObject } from 'react-multi-date-picker'
 
-import { CalendarLocaleKey, getCalendarAndLocale } from './CalendarLocale'
 import { cn } from '@/lib/utils'
+import { CalendarLocaleKey, getCalendarAndLocale } from './CalendarLocale'
 
 type FaEnDatePickerProps = {
-    value?: string // "YYYY-MM-DD" میلادی
+    value?: string // "YYYY-MM-DD" (gregorian)
     onChange: (value: string) => void
     lang: CalendarLocaleKey // "fa-AF" | "ps" | "en"
-    minDate?: string // optional "YYYY-MM-DD" (gregorian)
-    maxDate?: string
+    minDate?: string // "YYYY-MM-DD" (gregorian)
+    maxDate?: string // "YYYY-MM-DD" (gregorian)
     label?: string
     className?: string
     error?: string
@@ -30,7 +30,6 @@ export default function FaEnDatePicker({
 }: FaEnDatePickerProps) {
     const { calendar, locale } = getCalendarAndLocale(lang)
 
-
     const pickerValue = value
         ? new DateObject({
               date: value,
@@ -38,6 +37,24 @@ export default function FaEnDatePicker({
               calendar: gregorian,
           }).convert(calendar)
         : null
+
+    const pickerMin = minDate
+        ? new DateObject({
+              date: minDate,
+              format: 'YYYY-MM-DD',
+              calendar: gregorian,
+          }).convert(calendar)
+        : undefined
+
+    const pickerMax = maxDate
+        ? new DateObject({
+              date: maxDate,
+              format: 'YYYY-MM-DD',
+              calendar: gregorian,
+          }).convert(calendar)
+        : undefined
+
+    const currentDate = pickerValue ?? pickerMax ?? undefined
 
     const handleChange = (date: DateObject | null) => {
         if (!date) {
@@ -49,31 +66,17 @@ export default function FaEnDatePicker({
         const formatted = g.format('YYYY-MM-DD')
         onChange(formatted)
     }
-    const pickerMin = minDate
-        ? new DateObject({
-              date: minDate,
-              format: 'YYYY-MM-DD',
-              calendar: gregorian,
-          }).convert(persian)
-        : undefined
-
-    const pickerMax = maxDate
-        ? new DateObject({
-              date: maxDate,
-              format: 'YYYY-MM-DD',
-              calendar: gregorian,
-          }).convert(persian)
-        : undefined
-
-    const currentDate = pickerMax ?? undefined
 
     return (
         <div className="flex w-full flex-col items-start justify-start gap-0">
-            <span className="text-sm font-medium text-grayscale-700">
-                {label}
-            </span>
+            {label && (
+                <span className="text-sm font-medium text-grayscale-700">
+                    {label}
+                </span>
+            )}
+
             <DatePicker
-                value={pickerValue}
+                value={pickerValue ?? undefined}
                 onChange={handleChange}
                 calendar={calendar}
                 autoFocus={false}
@@ -92,7 +95,8 @@ export default function FaEnDatePicker({
                 maxDate={pickerMax}
                 currentDate={currentDate}
             />
-            {error && <span className={cn('text-red-500')}>{error}</span>}
+
+            {error && <span className="text-red-500">{error}</span>}
         </div>
     )
 }
