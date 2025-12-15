@@ -50,7 +50,7 @@ export default function useUserData() {
     })
 
     useEffect(() => {
-        if (userData?.data?.result && data?.user?.user?.id !== cart?.userId) {
+        if (userData?.data?.result ) {
             dispatch(setUser(userData?.data?.result))
         }
     }, [userData?.data?.result])

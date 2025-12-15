@@ -37,6 +37,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const maxAge = today.getFullYear() - 13
 
     const { handleSubmit } = useForm<IFormInput>({
+        shouldFocusError: false,
         defaultValues: {},
     })
 
@@ -67,6 +68,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
+            <input style={{ opacity: '0%', width: 'full',height:'0px' }} autoFocus />
             <div className="m-auto mb-[300px] flex w-full flex-row items-center justify-center">
                 <FaEnDatePicker
                     label={t('select-date-of-birth')}

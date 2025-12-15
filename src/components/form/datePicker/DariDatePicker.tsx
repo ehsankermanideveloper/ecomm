@@ -30,6 +30,7 @@ export default function FaEnDatePicker({
 }: FaEnDatePickerProps) {
     const { calendar, locale } = getCalendarAndLocale(lang)
 
+
     const pickerValue = value
         ? new DateObject({
               date: value,
@@ -67,7 +68,7 @@ export default function FaEnDatePicker({
     const currentDate = pickerMax ?? undefined
 
     return (
-        <div className="w-full flex flex-col justify-start items-start gap-0">
+        <div className="flex w-full flex-col items-start justify-start gap-0">
             <span className="text-sm font-medium text-grayscale-700">
                 {label}
             </span>
@@ -75,6 +76,7 @@ export default function FaEnDatePicker({
                 value={pickerValue}
                 onChange={handleChange}
                 calendar={calendar}
+                autoFocus={false}
                 locale={locale}
                 format="YYYY/MM/DD"
                 style={{
@@ -82,7 +84,7 @@ export default function FaEnDatePicker({
                     width: '100%',
                 }}
                 inputClass={cn(
-                    'w-full border rounded-[8px] border-grayscale-300 h-10',
+                    'w-full border px-3 rounded-[8px] border-grayscale-300 h-10',
                     className
                 )}
                 containerStyle={{ width: '100%' }}
