@@ -43,6 +43,9 @@ import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
 import useOrderList from '@/queries/order/useOrderCount'
 import { SelectedValue } from 'react-day-picker'
+import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
+import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
+import { format } from 'date-fns'
 
 type Props = {
     orderDate: string | undefined
@@ -67,15 +70,9 @@ export default function BankPaymentConfirmation({
     const [isSubmit, setIsSubmit] = useState(false)
     const [referenceCode, setReferenceCode] = useState<string | undefined>()
     const [amount, setAmount] = useState<string | undefined>()
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
-    const [openCalendar, setOpenCalendar] = useState<boolean>(false)
+    const [date, setDate] = useState<string>()
 
     const { orderCounts } = useOrderList(type as string)
-    const refCalendar = useRef<HTMLDivElement>(null)
-
-    useOnClickOutside(refCalendar, () => {
-        setOpenCalendar(false)
-    })
 
     const { data: countryData } = useOrderCountry(orderCode)
 
@@ -142,11 +139,6 @@ export default function BankPaymentConfirmation({
             setValue('amount', String(paymentDue))
         }
     }, [paymentDue])
-
-    useEffect(() => {
-        setOpenCalendar(false)
-        if (date) setValue('date', date.toISOString())
-    }, [date])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
         if (!filesID?.[0]?.id) {
@@ -241,40 +233,16 @@ export default function BankPaymentConfirmation({
                             <FormLabel className="text-grayscale-800">
                                 {t('payment-transfer-date')}
                             </FormLabel>
-                            <FormControl>
-                                <Button
-                                    type="button"
-                                    onClick={() => setOpenCalendar(true)}
-                                    variant={'outline'}
-                                    className={cn(
-                                        'w-full pl-3 text-left font-normal',
-                                        !date && 'text-muted-foreground'
-                                    )}
-                                >
-                                    {date ? (
-                                        isJalaali ? (
-                                            moment(date).format('jYYYY/jMM/jDD')
-                                        ) : (
-                                            moment(date).format('YYYY/MM/DD')
-                                        )
-                                    ) : (
-                                        <span>{t('pick-date')}</span>
-                                    )}
-                                    <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
-                                </Button>
-                            </FormControl>
-                            {openCalendar && (
-                                <div
-                                    ref={refCalendar}
-                                    className="absolute start-4 top-full mt-2 inline-block max-w-max"
-                                >
-                                    <CustomCalendar
-                                        mode="single"
-                                        selected={date}
-                                        onSelect={setDate}
-                                    />
-                                </div>
-                            )}
+
+                            <FaEnDatePicker
+                                label={t('select-date-of-birth')}
+                                lang={
+                                    (locale as keyof CalendarLocale) ?? 'fa-AF'
+                                }
+                                onChange={(e) => setDate(e)}
+                                value={date}
+                                maxDate={format(new Date(), 'yyyy-mm-dd')}
+                            />
                             <FormMessage />
                         </FormItem>
 

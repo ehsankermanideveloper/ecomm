@@ -1,8 +1,7 @@
 import { cn } from '@/lib/utils'
-import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
-import { useRef, useState, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { type FC } from 'react'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
@@ -13,20 +12,16 @@ import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
+import { useParams as useParamsNext } from 'next/navigation'
 import { toast } from 'react-toastify'
-import { DatePickerInput } from '../form/datePicker'
+import { CalendarLocale } from '../form/datePicker/CalendarLocale'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
-import { AuthModal, FormType } from './AuthModal'
+import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
-import { useParams as useParamsNext } from 'next/navigation'
 import { InputType } from './VerifyEmailOrMobile'
-import { useOnClickOutside } from 'usehooks-ts'
-import { SelectedValue } from 'react-day-picker'
-import ShowDateAndTime from '../ShowDateAndTime'
-import { Calendar } from 'iconsax-react'
-import CustomCalendar from '../customCalendar'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -46,21 +41,15 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const { locale } = useParamsNext()
     const { param } = useParams()
     const token = param(ParamsEnum.token)
-
-    const [isDatePickerOpen, setIsDatePickerOpen] = useState<boolean>(false)
-    const datePickerRef = useRef<HTMLDivElement | null>(null)
-    useOnClickOutside(datePickerRef, () => setIsDatePickerOpen(false))
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
 
     const {
-        watch,
+        control,
         setValue,
         register,
         getValues,
-        setError,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -149,43 +138,30 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 }
                 error={errors?.phone?.message}
             />
-
-            <div
-                className="relative flex w-full flex-col gap-1"
-                ref={datePickerRef}
-            >
-                <label className={cn('text-sm font-medium text-[#3E5D66]')}>
-                    {t('select-date-of-birth')}{' '}
-                </label>
-                <Button
-                    type="button"
-                    variant="outline"
-                    id="date"
-                    className="w-full justify-between border-border-primary bg-white font-normal text-grayscale-950"
-                    onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
-                >
-                    {date ? (
-                        <ShowDateAndTime date={date} showDate />
-                    ) : (
-                        t('select-date-of-birth')
-                    )}
-                    <Calendar size={20} />
-                </Button>
-                {isDatePickerOpen && (
-                    <div className="absolute bottom-full left-1/2 z-[999999] mb-1 w-full -translate-x-1/2">
-                        <CustomCalendar
-                            mode="single"
-                            selected={date}
-                            onSelect={(d) => {
-                                setIsDatePickerOpen(false)
-                                setDate(d)
-                            }}
-                            minAge={minAge}
-                            maxAge={maxAge}
-                        />
-                    </div>
+            <Controller
+                rules={{
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                }}
+                control={control}
+                render={({
+                    field: { onChange, value },
+                    formState: { errors },
+                }) => (
+                    <FaEnDatePicker
+                        label={t('select-date-of-birth')}
+                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                        onChange={(e) => onChange(e)}
+                        value={value}
+                        maxDate={`${maxAge}-12-31`}
+                        minDate={`${minAge}-01-01`}
+                        error={errors?.birthDate?.message}
+                    />
                 )}
-            </div>
+                name="birthDate"
+            />
 
             <Button
                 onClick={handleSubmit(onSubmit)}

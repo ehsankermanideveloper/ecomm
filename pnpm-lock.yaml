@@ -152,6 +152,9 @@ dependencies:
   react:
     specifier: 18.3.1
     version: 18.3.1
+  react-date-object:
+    specifier: ^2.1.9
+    version: 2.1.9
   react-day-picker:
     specifier: 9.11.3
     version: 9.11.3(react@18.3.1)
@@ -176,6 +179,9 @@ dependencies:
   react-modern-calendar-datepicker:
     specifier: ^3.1.6
     version: 3.1.6(react-dom@18.3.1)(react@18.3.1)
+  react-multi-date-picker:
+    specifier: ^4.5.2
+    version: 4.5.2(react-dom@18.3.1)(react@18.3.1)
   react-otp-input:
     specifier: 3.1.1
     version: 3.1.1(react-dom@18.3.1)(react@18.3.1)
@@ -13047,6 +13053,10 @@ packages:
       whatwg-fetch: 3.6.20
     dev: false
 
+  /react-date-object@2.1.9:
+    resolution: {integrity: sha512-BHxD/quWOTo9fLKV/cfL/M31ePoj4a1JaJ/CnOf8Ndg3mrkh4x9wEMMkCfTrzduxDOgU8ZgR8uarhqI5G71sTg==}
+    dev: false
+
   /react-day-picker@9.11.3(react@18.3.1):
     resolution: {integrity: sha512-7lD12UvGbkyXqgzbYIGQTbl+x29B9bAf+k0pP5Dcs1evfpKk6zv4EdH/edNc8NxcmCiTNXr2HIYPrSZ3XvmVBg==}
     engines: {node: '>=18'}
@@ -13109,6 +13119,16 @@ packages:
       loose-envify: 1.4.0
       react: 18.3.1
       scheduler: 0.23.2
+
+  /react-element-popper@2.1.7(react-dom@18.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-tuM2OxKlW32h+6uFSK6EENHPeZ2OGgOipHfOAl+VLWEv9/j3QkSGbD+ADX3A9uJlmq24i37n28RjJmAbGTfpEg==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+    dependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+    dev: false
 
   /react-error-overlay@6.1.0:
     resolution: {integrity: sha512-SN/U6Ytxf1QGkw/9ve5Y+NxBbZM6Ht95tuXNMKs8EJyFa/Vy/+Co3stop3KBHARfn/giv+Lj1uUnTfOJ3moFEQ==}
@@ -13206,6 +13226,18 @@ packages:
       jalaali-js: 1.2.8
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
+    dev: false
+
+  /react-multi-date-picker@4.5.2(react-dom@18.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-FgWjZB3Z6IA6XpcWiLPk85PwcRUhOiYhKK42o5k672gD/n2I6rzPfQ8bUrldOIiF/Z7FfOCdH7a6FeubzqteLg==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
+    dependencies:
+      react: 18.3.1
+      react-date-object: 2.1.9
+      react-dom: 18.3.1(react@18.3.1)
+      react-element-popper: 2.1.7(react-dom@18.3.1)(react@18.3.1)
     dev: false
 
   /react-otp-input@3.1.1(react-dom@18.3.1)(react@18.3.1):
