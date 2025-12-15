@@ -45,7 +45,7 @@ import useOrderList from '@/queries/order/useOrderCount'
 import { SelectedValue } from 'react-day-picker'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
-import { format } from 'date-fns'
+import { addDays, format } from 'date-fns'
 
 type Props = {
     orderDate: string | undefined
@@ -130,9 +130,10 @@ export default function BankPaymentConfirmation({
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
+        shouldFocusError: false,
     })
 
-    const { setValue } = form
+    const { setValue, handleSubmit,formState:{errors} } = form
 
     useEffect(() => {
         if (paymentDue) {
@@ -140,7 +141,12 @@ export default function BankPaymentConfirmation({
         }
     }, [paymentDue])
 
+    useEffect(()=>{
+        console.log({errors})
+    },[errors])
+
     function onSubmit(data: z.infer<typeof FormSchema>) {
+        console.log({ data })
         if (!filesID?.[0]?.id) {
             setErrorFile(t('receipt-image-placeholder'))
             return
@@ -200,7 +206,7 @@ export default function BankPaymentConfirmation({
         }
     }, [filesID])
 
-    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+ 
 
     return (
         <div
@@ -216,12 +222,12 @@ export default function BankPaymentConfirmation({
             <p className="text-lg font-semibold text-base-black">
                 {t('bank-payment-confirmation')}
             </p>
-
+            <input
+                style={{ opacity: '0%', width: 'full', height: '0px' }}
+                autoFocus
+            />
             <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className="relative w-full"
-                >
+                <form className="relative w-full">
                     <div
                         className={cn(
                             'relative w-full space-y-6 overflow-y-auto',
@@ -235,9 +241,14 @@ export default function BankPaymentConfirmation({
                                 lang={
                                     (locale as keyof CalendarLocale) ?? 'fa-AF'
                                 }
-                                onChange={(e) => setDate(e)}
+                                onChange={(e) =>{
+                                    setValue('date',e)
+                                    setDate(e)}}
                                 value={date}
-                                maxDate={format(new Date(), 'yyyy-mm-dd')}
+                                maxDate={format(
+                                    addDays(new Date(), 1),
+                                    'yyyy-MM-dd'
+                                )}
                             />
                             <FormMessage />
                         </FormItem>
@@ -363,7 +374,8 @@ export default function BankPaymentConfirmation({
 
                     <div className="sticky bottom-0 z-10 bg-white pt-6">
                         <Button
-                            type="submit"
+                            type="button"
+                            onClick={handleSubmit(onSubmit)}
                             className="w-full rounded-xl"
                             disabled={!isSubmit}
                         >
