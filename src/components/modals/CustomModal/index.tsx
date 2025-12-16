@@ -123,7 +123,11 @@ export default function CustomModal({
                     className
                 )}
             >
-                <div className="flex flex-row justify-end">
+                <div className="flex flex-row justify-between my-2">
+                    <span className='text-2xl font-bold'>
+
+                    {modalName}
+                    </span>
                     <Button variant="ghost" onClick={handleClose}>
                         <Add className="rotate-45 text-black" size={'2rem'} />
                     </Button>
