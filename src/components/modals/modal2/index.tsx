@@ -109,20 +109,22 @@ export default function Modal2({
                     className
                 )}
             >
-                <DialogHeader dir={dir}>
-                    {modalName ? (
-                        <DialogTitle
-                            className="w-full text-start text-2xl font-bold text-black"
-                            dir={dir}
-                        >
-                            {modalName}
-                        </DialogTitle>
-                    ) : (
-                        <VisuallyHidden>
-                            <DialogTitle>Dialog</DialogTitle>
-                        </VisuallyHidden>
-                    )}
-                </DialogHeader>
+                {modalName && (
+                    <DialogHeader dir={dir}>
+                        {modalName ? (
+                            <DialogTitle
+                                className="w-full text-start text-2xl font-bold text-black"
+                                dir={dir}
+                            >
+                                {modalName}
+                            </DialogTitle>
+                        ) : (
+                            <VisuallyHidden>
+                                <DialogTitle>Dialog</DialogTitle>
+                            </VisuallyHidden>
+                        )}
+                    </DialogHeader>
+                )}
 
                 <ComponentWithClose
                     handleClose={handleClose}

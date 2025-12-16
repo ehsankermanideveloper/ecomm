@@ -18,9 +18,12 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState, type FC } from 'react'
 import HeadUp from './HeadUp'
+import { useDispatch } from 'react-redux'
+import { showTicket } from '@/redux/ticket/ticketSlice'
 
 const Header: FC = ({}) => {
     const pathname = usePathname()
+    const dispatch = useDispatch()
     const { isDesktop } = useResponsive()
     const router = useRouter()
     const t = useTranslations()
@@ -95,16 +98,19 @@ const Header: FC = ({}) => {
 
                                     <ModalShareLinkSocial label={t('share')} />
 
-                                    <CreateTicket
-                                        trigger={
-                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
-                                                <NoteRemove size="20" />
-                                                <span className="text-sm font-semibold">
-                                                    {t('Report-This-item')}
-                                                </span>
-                                            </Button>
-                                        }
-                                    />
+                                    <Button
+                                        onClick={() => {
+                                            dispatch(
+                                                showTicket({ isVisible: true })
+                                            )
+                                        }}
+                                        className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950"
+                                    >
+                                        <NoteRemove size="20" />
+                                        <span className="text-sm font-semibold">
+                                            {t('Report-This-item')}
+                                        </span>
+                                    </Button>
                                 </div>
                             )}
                         />

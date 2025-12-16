@@ -17,6 +17,7 @@ import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
+import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
 // import MainLayout from '@/components/layout/mainLayout'
 
 type Props = {
@@ -169,6 +170,8 @@ export default async function LocaleLayout({
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout>
+                            
+                            <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             {children}
