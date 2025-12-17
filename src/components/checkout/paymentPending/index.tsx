@@ -19,6 +19,7 @@ import BankPaymentConfirmation from './BankPaymentConfirmation'
 import Modal2 from '@/components/modals/modal2'
 import useSupport from '@/queries/settings/useSupport'
 import OrderSummaryView from '../cart/OrderSummaryView'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({
@@ -51,6 +52,9 @@ export default function PaymentPending({
             </Button>
 
             <CreateTicket
+                refType={TicketTypeEnum.ORDER}
+                refSubject={`${t('order-ticket')}: ${orderCode}`}
+                refId={orderCode}
                 trigger={
                     <Button
                         type="button"

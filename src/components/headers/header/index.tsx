@@ -15,11 +15,12 @@ import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/navigation'
 import { ArrowRight, More, NoteRemove } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { useState, type FC } from 'react'
 import HeadUp from './HeadUp'
 import { useDispatch } from 'react-redux'
 import { showTicket } from '@/redux/ticket/ticketSlice'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
 const Header: FC = ({}) => {
     const pathname = usePathname()
@@ -27,6 +28,7 @@ const Header: FC = ({}) => {
     const { isDesktop } = useResponsive()
     const router = useRouter()
     const t = useTranslations()
+    const { slug } = useParams()
 
     const [open, setOpen] = useState<boolean>(false)
 
@@ -99,9 +101,20 @@ const Header: FC = ({}) => {
                                     <ModalShareLinkSocial label={t('share')} />
 
                                     <Button
-                                        onClick={() => {
+                                        onClick={(e) => {
                                             dispatch(
-                                                showTicket({ isVisible: true })
+                                                showTicket({
+                                                    isVisible: true,
+                                                    refId: decodeURIComponent(
+                                                        slug as string
+                                                    ),
+                                                    refSubject:
+                                                        decodeURIComponent(
+                                                            slug as string
+                                                        ),
+                                                    refType:
+                                                        TicketTypeEnum.PRODUCT,
+                                                })
                                             )
                                         }}
                                         className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950"
