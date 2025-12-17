@@ -23,7 +23,10 @@ const ticketSlice = createSlice({
     reducers: {
         showTicket: (state, action: PayloadAction<Partial<TicketState>>) => {
             state.isVisible = true
-            state = { ...state, ...action.payload }
+            state.refId = action.payload?.refId
+            state.refSubject = action.payload?.refSubject
+            state.refType = action.payload?.refType ?? TicketTypeEnum.OTHER
+            state.title = action.payload?.title
         },
         hideTicket: (state) => {
             state.isVisible = false

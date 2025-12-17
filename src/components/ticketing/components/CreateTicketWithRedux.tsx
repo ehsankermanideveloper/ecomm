@@ -1,5 +1,5 @@
 'use client'
-import { hideTicket, selectTicketState } from '@/redux/ticket/ticketSlice'
+import { hideTicket, selectTicketState,showTicket } from '@/redux/ticket/ticketSlice'
 import type { FC } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
