@@ -9,6 +9,7 @@ import { ArrowLeft, Danger, Messages3, Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
 export default function PaymentStatus({
     orderCode,
@@ -26,9 +27,10 @@ export default function PaymentStatus({
     const Buttons = () => (
         <>
             <Button
+                size={'sm'}
                 type="button"
                 variant={'default'}
-                className="gap-2"
+                className="gap-2 w-full lg:w-auto"
                 onClick={() => router.push('/')}
             >
                 <ArrowLeft
@@ -40,11 +42,15 @@ export default function PaymentStatus({
             </Button>
 
             <CreateTicket
+                refSubject={`${t('order-ticket')}: ${orderCode}`}
+                refId={result?.id}
+                refType={TicketTypeEnum.ORDER}
                 trigger={
                     <Button
+                        size={'sm'}
                         type="button"
-                        variant={'default'}
-                        className="gap-2 bg-primary-100 text-primary-600"
+                        variant={'ghost'}
+                        className="gap-2 bg-primary-100 text-primary-600  w-full lg:w-auto"
                     >
                         <Messages3 variant="Outline" size={16} />{' '}
                         {t('contact-support')}
@@ -224,13 +230,13 @@ export default function PaymentStatus({
                     handlerName={result?.paymentMethod?.handlerName}
                 />
                 <OrderSummaryView orderCode={orderCode as string} />
-                <div className="flex items-center justify-center gap-6 lg:hidden">
+                <div className="flex flex-row flex-wrap items-center justify-center gap-1 lg:hidden ">
                     {result?.paymentMethod?.handlerName === 'STRIPE' &&
                     result?.paymentStatus !== 'PAID' ? (
                         <div className="flex flex-row items-center justify-end gap-6">
                             <Button
                                 variant="ghost"
-                                className="flex w-48 flex-row justify-center gap-3 bg-primary-100 text-primary-600 hover:bg-primary-100 hover:text-primary-600"
+                                className="flex w-full flex-row justify-center gap-3 bg-primary-100 text-primary-600 hover:bg-primary-100 hover:text-primary-600"
                             >
                                 <Messages3 size={'1.2rem'} />{' '}
                                 {t('contact-support')}
@@ -238,7 +244,7 @@ export default function PaymentStatus({
                             <CreateStripePaymentLink
                                 refetch={refetch}
                                 variant={'default'}
-                                className="flex w-48 flex-row justify-center gap-3"
+                                className="flex w-full flex-row justify-center gap-3"
                                 orderCode={orderCode}
                             >
                                 <Refresh size={'1.2rem'} /> {t('retry-payment')}

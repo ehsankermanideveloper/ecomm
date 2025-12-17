@@ -2,6 +2,7 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { UploadImage } from '@/components/form/uploadImage'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import useResponsive from '@/lib/useResponsive'
 import {
     TicketTypeEnum,
     useTicketingData,
@@ -38,7 +39,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-
+const {isDesktop}=useResponsive()
     const { createTicket } = useTicketingData()
     const [fileIds, setFileIds] = useState<{ id: string; link: string }[]>([])
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
@@ -58,11 +59,15 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
         }
     }, [createTicket?.isSuccess])
 
+
+
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex h-full w-full flex-col items-start justify-center gap-4"
+            className="flex h-full w-full flex-col items-start justify-center gap-4 overflow-y-auto pb-10"
         >
+           
+
             <InputWithActionButton
                 autoFocus
                 placeholder={t('title-placeholder')}
@@ -76,14 +81,14 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
             />
             {refType !== TicketTypeEnum.OTHER ? (
                 <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
-                    {t('about')}{' '}
+                    {t('subject')}{' '}
                     <span className="text-black">{refSubject}</span>
                 </span>
             ) : (
                 <InputWithActionButton
                     placeholder={t('about-placeholder')}
                     type="text"
-                    label={t('about')}
+                    label={t('subject')}
                     readOnly={refType !== TicketTypeEnum.OTHER}
                     {...register('about', {
                         required: 'About is required',
@@ -100,7 +105,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
                     {...register('message', {
                         required: t('Message-is-required'),
                     })}
-                    rows={10}
+                    rows={isDesktop?10:5}
                     placeholder={t('message-placeholder')}
                     className="resize-none"
                 />
