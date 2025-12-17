@@ -144,7 +144,7 @@ export default function CustomModal({
         )
     else
         return (
-            <Button variant={'ghost'} onClick={() => setOpen(!open)}>
+            <Button className='w-full p-0' variant={'ghost'} onClick={() => setOpen(!open)}>
                 {trigger}
             </Button>
         )

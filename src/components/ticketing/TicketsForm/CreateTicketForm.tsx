@@ -81,14 +81,14 @@ const {isDesktop}=useResponsive()
             />
             {refType !== TicketTypeEnum.OTHER ? (
                 <span className="flex flex-row justify-start gap-2 text-sm font-medium text-[#3E5D66]">
-                    {t('about')}{' '}
+                    {t('subject')}{' '}
                     <span className="text-black">{refSubject}</span>
                 </span>
             ) : (
                 <InputWithActionButton
                     placeholder={t('about-placeholder')}
                     type="text"
-                    label={t('about')}
+                    label={t('subject')}
                     readOnly={refType !== TicketTypeEnum.OTHER}
                     {...register('about', {
                         required: 'About is required',
