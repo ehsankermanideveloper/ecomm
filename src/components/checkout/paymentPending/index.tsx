@@ -55,7 +55,7 @@ export default function PaymentPending({
             <CreateTicket
                 refType={TicketTypeEnum.ORDER}
                 refSubject={`${t('order-ticket')}: ${orderCode}`}
-                refId={orderCode}
+                refId={result?.id}
                 trigger={
                     <Button
                         size={'sm'}
