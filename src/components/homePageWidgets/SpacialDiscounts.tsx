@@ -36,7 +36,7 @@ export default function SpacialDiscounts({
                         className="w-full"
                         width={300}
                         height={300}
-                        src={'/widgets-SpacialDiscounts/2.svg'}
+                        src={'/widgets-SpacialDiscounts/2.png'}
                     />
 
                     {/* <DiscountCountdown
