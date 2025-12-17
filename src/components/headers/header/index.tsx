@@ -21,6 +21,7 @@ import HeadUp from './HeadUp'
 import { useDispatch } from 'react-redux'
 import { showTicket } from '@/redux/ticket/ticketSlice'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import useProductData from '@/queries/product/useProductData'
 
 const Header: FC = ({}) => {
     const pathname = usePathname()
@@ -28,7 +29,7 @@ const Header: FC = ({}) => {
     const { isDesktop } = useResponsive()
     const router = useRouter()
     const t = useTranslations()
-    const { slug } = useParams()
+    const { product ,suggestedInstance} = useProductData()
 
     const [open, setOpen] = useState<boolean>(false)
 
@@ -105,13 +106,8 @@ const Header: FC = ({}) => {
                                             dispatch(
                                                 showTicket({
                                                     isVisible: true,
-                                                    refId: decodeURIComponent(
-                                                        slug as string
-                                                    ),
-                                                    refSubject:
-                                                        decodeURIComponent(
-                                                            slug as string
-                                                        ),
+                                                    refId: suggestedInstance?.id,
+                                                    refSubject: product?.name,
                                                     refType:
                                                         TicketTypeEnum.PRODUCT,
                                                 })
