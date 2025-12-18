@@ -10,7 +10,7 @@ export default function BannersMiddle({ data }: IBannersMiddle) {
     const banner4 = data?.find((r) => r.priority === 3)
     const banner5 = data?.find((r) => r.priority === 4)
     return (
-        <ContainerPrimary className="grid aspect-[361/254] grid-flow-col grid-rows-2 gap-3 md:aspect-[1312/556] lg:gap-5">
+        <ContainerPrimary className="hidden aspect-[361/254] grid-flow-col grid-rows-2 gap-3 md:aspect-[1312/556] lg:grid lg:gap-5">
             <ShowStaticBanner
                 href={banner1?.data?.href}
                 img={banner1?.data?.img?.desktop?.file?.link}
