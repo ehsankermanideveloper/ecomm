@@ -33,10 +33,11 @@ export default function SpacialDiscounts({
                     </Link>
                     <Image
                         alt="Popular Product"
-                        className="w-full"
-                        width={300}
-                        height={300}
-                        src={'/widgets-SpacialDiscounts/2.svg'}
+                        className=""
+                        width={260}
+                        height={320}
+                        src={'/widgets-SpacialDiscounts/2.png'}
+                        unoptimized
                     />
 
                     {/* <DiscountCountdown
