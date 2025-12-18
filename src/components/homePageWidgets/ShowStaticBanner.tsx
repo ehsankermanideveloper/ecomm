@@ -52,22 +52,21 @@ export default function ShowStaticBanner({
             </ContainerPrimary>
         )
 
-         return null
-    // return (
-    //     <ContainerPrimary className={cn(className)}>
-    //         <Link href={(href ?? '') as any} className="h-full w-full">
-    //             {title && <Title title={title} />}
-    //             <Image
-    //                 alt={`${alt ?? title}`}
-    //                 src={imgSrc}
-    //                 width={width}
-    //                 height={height}
-    //                 className="h-full w-full rounded-xl object-cover lg:rounded-2xl"
-    //                 unoptimized={
-    //                     typeof imgSrc === 'string' && imgSrc.includes('.svg')
-    //                 }
-    //             />
-    //         </Link>
-    //     </ContainerPrimary>
-    // )
+    return (
+        <ContainerPrimary className={cn(className)}>
+            <Link href={(href ?? '') as any} className="h-full w-full">
+                {title && <Title title={title} />}
+                <Image
+                    alt={`${alt ?? title}`}
+                    src={imgSrc}
+                    width={width}
+                    height={height}
+                    className="h-full w-full rounded-xl object-cover lg:rounded-2xl"
+                    unoptimized={
+                        typeof imgSrc === 'string' && imgSrc.includes('.svg')
+                    }
+                />
+            </Link>
+        </ContainerPrimary>
+    )
 }
