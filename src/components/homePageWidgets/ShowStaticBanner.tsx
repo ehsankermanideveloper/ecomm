@@ -51,6 +51,7 @@ export default function ShowStaticBanner({
                 </Link>
             </ContainerPrimary>
         )
+
     return (
         <ContainerPrimary className={cn(className)}>
             <Link href={(href ?? '') as any} className="h-full w-full">
