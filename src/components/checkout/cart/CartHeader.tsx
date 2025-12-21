@@ -9,17 +9,28 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { Fragment, type FC } from 'react'
+import { Fragment, useEffect, type FC } from 'react'
 import ShowItemQuantity from './components/ShowItemQuantity'
 import PaymentNotice from './components/PaymentNotice'
 import ShowItemProperties from './components/ShowItemProperties'
+import { CartData, setCart } from '@/redux/cart/cartSlice'
+import { useDispatch } from 'react-redux'
 
-interface CartHeaderProps {}
+interface CartHeaderProps {
+    initialCart?: CartData | null
+}
 
-const CartHeader: FC<CartHeaderProps> = ({}) => {
+const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
     const t = useTranslations()
+    const dispatch = useDispatch()
 
     const { cart, deleteItemFromCart } = useCartActions()
+
+    useEffect(() => {
+        if (initialCart) {
+            dispatch(setCart(initialCart))
+        }
+    }, [initialCart, dispatch])
 
     const handleDeleteItem = ({ itemId }: { itemId: string }) => {
         deleteItemFromCart?.mutateAsync(itemId)

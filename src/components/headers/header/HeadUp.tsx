@@ -18,9 +18,8 @@ const HeadUp: FC<HeadUpProps> = ({ className }) => {
                         <SearchInput />
                     </Suspense>
                 </div>
-                <Suspense>
-                    <UserInfo />
-                </Suspense>
+
+                <UserInfo />
             </ContainerPrimary>
         </div>
     )
