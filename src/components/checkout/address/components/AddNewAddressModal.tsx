@@ -117,11 +117,11 @@ const AddNewAddressModal = ({
     )
 
     const onSubmit: SubmitHandler<CardAddress> = (data) => {
-        if (!pinAddress?.address) {
-            setPinAddressError(t('address-pin-required'))
-            toast.error(t('address-pin-required'))
-            return
-        }
+        // if (!pinAddress?.address) {
+        //     setPinAddressError(t('address-pin-required'))
+        //     toast.error(t('address-pin-required'))
+        //     return
+        // }
 
         const {
             countryId,
@@ -142,11 +142,13 @@ const AddNewAddressModal = ({
             stateId,
             cityId,
             additionalForAddress,
-            postalAddress: pinAddress.address,
-            location: {
-                latitude: pinAddress?.location?.lat,
-                longitude: pinAddress?.location?.lng,
-            },
+            postalAddress: pinAddress?.address,
+            location: pinAddress?.location?.lat
+                ? {
+                      latitude: pinAddress?.location?.lat,
+                      longitude: pinAddress?.location?.lng,
+                  }
+                : undefined,
             postalCode,
             phone,
             name: name?.trim(),
