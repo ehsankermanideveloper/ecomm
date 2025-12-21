@@ -130,6 +130,7 @@ export type StatesType = {
 
 export type CityType = {
     id: string
+    googleLocale:string
     createdAt: string
     updatedAt: string
     deletedAt: null
