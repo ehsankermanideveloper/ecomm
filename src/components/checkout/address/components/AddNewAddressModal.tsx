@@ -1,6 +1,5 @@
 'use client'
 import MapWithMarker from '@/components/map/MapWithMarker'
-import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
@@ -25,11 +24,10 @@ import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
-import { Map } from 'iconsax-react'
+import { LocationAdd, Map } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { toast } from 'react-toastify'
 import GPSbutton from './GPSbutton'
 
 export type CardAddress = {
@@ -227,167 +225,331 @@ const AddNewAddressModal = ({
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
+    const HeaderComponent = () => (
+        <div className="relative flex flex-col px-4 py-3">
+            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                    <LocationAdd size={20} />
+                </div>
+            </div>
+            <div>
+                <p className="text-lg font-semibold">{t('address-add-new')}</p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    {t('address-add-new-here')}
+                </p>
+            </div>
+        </div>
+    )
+
+    const UpdateModalHeader = () => (
+        <div className="relative flex flex-col px-4 py-3">
+            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
+                    <LocationAdd size={20} />
+                </div>
+            </div>
+            <div>
+                <p className="text-lg font-semibold">{t('address-update')}</p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    {t('address-add-new-here')}
+                </p>
+            </div>
+        </div>
+    )
+
+    if (isPin)
+        return (
+            <div className="z-50 h-full overflow-y-auto px-4">
+                <MapWithMarker
+                    city={
+                        cities?.result?.filter(
+                            (city) => city?.id === form.watch('cityId')
+                        )?.[0]?.googleLocale ?? 'Herat, Afghanistan'
+                    }
+                    defaultAddress={
+                        pinAddress?.address ??
+                        `${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`
+                    }
+                    defaultLocation={pinAddress?.location}
+                    onChangeValue={handlePinAddressChange}
+                    backHandle={() => setIsPin(false)}
+                />
+            </div>
+        )
     return (
-        <>
-            <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className={cn('space-y-6', className)}
-                >
-                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                        <FormField
-                            control={form.control}
-                            name="countryId"
-                            rules={{ required: t('country-require') as any }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('country')}</FormLabel>
-                                    <FormControl>
-                                        <Select
-                                            value={field.value}
-                                            onValueChange={(value) => {
-                                                field.onChange(value)
-                                                getStates(value)
-                                                setDetailAddress((prev) => ({
-                                                    ...prev,
-                                                    country:
-                                                        countries?.result?.find(
-                                                            (f) =>
-                                                                f.id === value
-                                                        )?.name,
-                                                }))
-                                            }}
-                                            dir={dir}
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue
-                                                    placeholder={t(
-                                                        'country-select'
-                                                    )}
-                                                />
-                                            </SelectTrigger>
-                                            <SelectContent className="z-[52]">
-                                                {countries?.result?.map(
-                                                    (country) => (
-                                                        <SelectItem
-                                                            key={country.id}
-                                                            value={country.id}
-                                                        >
-                                                            {country.name}
-                                                        </SelectItem>
-                                                    )
-                                                )}
-                                            </SelectContent>
-                                        </Select>
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <FormField
-                            control={form.control}
-                            name="stateId"
-                            rules={{ required: t('province-require') as any }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('province')}</FormLabel>
-                                    <FormControl>
-                                        <Select
-                                            value={field.value}
-                                            onValueChange={(value) => {
-                                                field.onChange(value)
-                                                getCities(value)
-                                                setDetailAddress((prev) => ({
-                                                    ...prev,
-                                                    state: states?.result?.find(
+        <Form {...form}>
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className={cn('space-y-6', className)}
+            >
+                {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                    <FormField
+                        control={form.control}
+                        name="countryId"
+                        rules={{ required: t('country-require') as any }}
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t('country')}</FormLabel>
+                                <FormControl>
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={(value) => {
+                                            field.onChange(value)
+                                            getStates(value)
+                                            setDetailAddress((prev) => ({
+                                                ...prev,
+                                                country:
+                                                    countries?.result?.find(
                                                         (f) => f.id === value
                                                     )?.name,
-                                                }))
-                                            }}
-                                            dir={dir}
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue
-                                                    placeholder={t(
-                                                        'province-select'
-                                                    )}
-                                                />
-                                            </SelectTrigger>
-                                            <SelectContent className="z-[52]">
-                                                {states?.result?.map(
-                                                    (state) => (
-                                                        <SelectItem
-                                                            key={state.id}
-                                                            value={state.id}
-                                                        >
-                                                            {state.name}
-                                                        </SelectItem>
-                                                    )
+                                            }))
+                                        }}
+                                        dir={dir}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue
+                                                placeholder={t(
+                                                    'country-select'
                                                 )}
-                                            </SelectContent>
-                                        </Select>
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <FormField
-                            control={form.control}
-                            name="cityId"
-                            rules={{ required: t('city-require') as any }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('city')}</FormLabel>
-                                    <FormControl>
-                                        <Select
-                                            value={field.value}
-                                            onValueChange={(value) => {
-                                                field.onChange(value)
-                                                setDetailAddress((prev) => ({
-                                                    ...prev,
-                                                    city: cities?.result?.find(
-                                                        (f) => f.id === value
-                                                    )?.name,
-                                                }))
-                                            }}
-                                            dir={dir}
-                                        >
-                                            <SelectTrigger>
-                                                <SelectValue
-                                                    placeholder={t(
-                                                        'city-select'
-                                                    )}
-                                                />
-                                            </SelectTrigger>
-                                            <SelectContent className="z-[52]">
-                                                {cities?.result?.map((city) => (
+                                            />
+                                        </SelectTrigger>
+                                        <SelectContent className="z-[52]">
+                                            {countries?.result?.map(
+                                                (country) => (
                                                     <SelectItem
-                                                        key={city.id}
-                                                        value={city.id}
+                                                        key={country.id}
+                                                        value={country.id}
                                                     >
-                                                        {city.name}
+                                                        {country.name}
                                                     </SelectItem>
-                                                ))}
-                                            </SelectContent>
-                                        </Select>
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
+                                                )
+                                            )}
+                                        </SelectContent>
+                                    </Select>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
 
+                    <FormField
+                        control={form.control}
+                        name="stateId"
+                        rules={{ required: t('province-require') as any }}
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t('province')}</FormLabel>
+                                <FormControl>
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={(value) => {
+                                            field.onChange(value)
+                                            getCities(value)
+                                            setDetailAddress((prev) => ({
+                                                ...prev,
+                                                state: states?.result?.find(
+                                                    (f) => f.id === value
+                                                )?.name,
+                                            }))
+                                        }}
+                                        dir={dir}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue
+                                                placeholder={t(
+                                                    'province-select'
+                                                )}
+                                            />
+                                        </SelectTrigger>
+                                        <SelectContent className="z-[52]">
+                                            {states?.result?.map((state) => (
+                                                <SelectItem
+                                                    key={state.id}
+                                                    value={state.id}
+                                                >
+                                                    {state.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="cityId"
+                        rules={{ required: t('city-require') as any }}
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t('city')}</FormLabel>
+                                <FormControl>
+                                    <Select
+                                        value={field.value}
+                                        onValueChange={(value) => {
+                                            field.onChange(value)
+                                            setDetailAddress((prev) => ({
+                                                ...prev,
+                                                city: cities?.result?.find(
+                                                    (f) => f.id === value
+                                                )?.name,
+                                            }))
+                                        }}
+                                        dir={dir}
+                                    >
+                                        <SelectTrigger>
+                                            <SelectValue
+                                                placeholder={t('city-select')}
+                                            />
+                                        </SelectTrigger>
+                                        <SelectContent className="z-[52]">
+                                            {cities?.result?.map((city) => (
+                                                <SelectItem
+                                                    key={city.id}
+                                                    value={city.id}
+                                                >
+                                                    {city.name}
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+
+                    <FormField
+                        control={form.control}
+                        name="postalCode"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t('postal-code')}</FormLabel>
+                                <FormControl>
+                                    <Input
+                                        placeholder={t(
+                                            'postal-code-placeholder'
+                                        )}
+                                        onFocus={onFocusScroll}
+                                        {...field}
+                                        onBlur={() => {
+                                            field.onBlur()
+                                            setOnFocus(false)
+                                        }}
+                                    />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </div>
+
+                <FormField
+                    control={form.control}
+                    name="additionalForAddress"
+                    rules={{
+                        required: t('address-require-message') as any,
+                    }}
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>{t('address-details')}</FormLabel>
+                            <FormControl>
+                                <div className="relative flex items-center">
+                                    <Input
+                                        placeholder={t(
+                                            'address-pin-placeholder'
+                                        )}
+                                        value={
+                                            field.value ??
+                                            detailAddress?.address ??
+                                            ''
+                                        }
+                                        onChange={(e) => {
+                                            field.onChange(e.target.value)
+                                            setDetailAddress((prev) => ({
+                                                ...prev,
+                                                address: e.target.value,
+                                            }))
+                                            setPinAddressError(null)
+                                        }}
+                                        onBlur={() => setOnFocus(false)}
+                                        onFocus={onFocusScroll}
+                                    />
+                                    <GPSbutton
+                                        className="absolute end-2 hover:scale-105 hover:bg-transparent"
+                                        onChangeValue={(value) => {
+                                            setDetailAddress((prev) => ({
+                                                ...prev,
+                                                address: value,
+                                            }))
+                                            form?.setValue(
+                                                'additionalForAddress',
+                                                value
+                                            )
+                                            setPinAddressError(null)
+                                        }}
+                                    />
+                                </div>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                {(detailAddress?.address || address?.postalAddress) && (
+                    <div className="flex flex-col gap-1">
+                        <button
+                            type="button"
+                            className="flex items-start gap-2 text-start text-sm text-primary-600 hover:underline"
+                            onClick={() => setIsPin(true)}
+                        >
+                            <Map size={16} />
+                            <span>
+                                {pinAddress?.address || t('address-pin')}
+                            </span>
+                        </button>
+                        {pinAddressError && (
+                            <p className="text-sm text-red-500">
+                                {pinAddressError}
+                            </p>
+                        )}
+                    </div>
+                )}
+
+                <div className="space-y-4">
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t('recipient-details')}
+                    </p>
+                    <label className="flex items-center gap-2">
+                        <Checkbox
+                            checked={isRecipient}
+                            onCheckedChange={(checked) =>
+                                setIsRecipient(!!checked)
+                            }
+                        />
+                        <span className="text-grayscale-950">
+                            {t('recipient-myself')}
+                        </span>
+                    </label>
+
+                    <div className="grid gap-4 lg:grid-cols-2">
                         <FormField
                             control={form.control}
-                            name="postalCode"
+                            name="name"
+                            rules={{ required: t('name-required') as any }}
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>{t('postal-code')}</FormLabel>
+                                    <FormLabel>{t('name')}</FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder={t(
-                                                'postal-code-placeholder'
+                                            placeholder={t('name-placeholder')}
+                                            disabled={isRecipient}
+                                            className={cn(
+                                                isRecipient &&
+                                                    'bg-grayscale-50 text-grayscale-600'
                                             )}
                                             onFocus={onFocusScroll}
                                             {...field}
@@ -395,6 +557,36 @@ const AddNewAddressModal = ({
                                                 field.onBlur()
                                                 setOnFocus(false)
                                             }}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
+                            name="phone"
+                            rules={{ required: t('phone-require') as any }}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>{t('phone-number')}</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            placeholder="+93 xxx-xxx-xxx"
+                                            disabled={isRecipient}
+                                            className={cn(
+                                                'rtl:text-right',
+                                                isRecipient &&
+                                                    'bg-grayscale-50 text-grayscale-600'
+                                            )}
+                                            dir="ltr"
+                                            {...field}
+                                            onBlur={() => {
+                                                field.onBlur()
+                                                setOnFocus(false)
+                                            }}
+                                            onFocus={onFocusScroll}
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -405,280 +597,101 @@ const AddNewAddressModal = ({
 
                     <FormField
                         control={form.control}
-                        name="additionalForAddress"
-                        rules={{
-                            required: t('address-require-message') as any,
-                        }}
+                        name="deliveryDescription"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>{t('address-details')}</FormLabel>
+                                <FormLabel>
+                                    {t('delivery-instructions')}
+                                </FormLabel>
                                 <FormControl>
-                                    <div className="relative flex items-center">
-                                        <Input
-                                            placeholder={t(
-                                                'address-pin-placeholder'
-                                            )}
-                                            value={
-                                                field.value ??
-                                                detailAddress?.address ??
-                                                ''
-                                            }
-                                            onChange={(e) => {
-                                                field.onChange(e.target.value)
-                                                setDetailAddress((prev) => ({
-                                                    ...prev,
-                                                    address: e.target.value,
-                                                }))
-                                                setPinAddressError(null)
-                                            }}
-                                            onBlur={() => setOnFocus(false)}
-                                            onFocus={onFocusScroll}
-                                        />
-                                        <GPSbutton
-                                            className="absolute end-2 hover:scale-105 hover:bg-transparent"
-                                            onChangeValue={(value) => {
-                                                setDetailAddress((prev) => ({
-                                                    ...prev,
-                                                    address: value,
-                                                }))
-                                                form?.setValue(
-                                                    'additionalForAddress',
-                                                    value
-                                                )
-                                                setPinAddressError(null)
-                                            }}
-                                        />
-                                    </div>
+                                    <Textarea
+                                        placeholder={t(
+                                            'delivery-instructions-placeholder'
+                                        )}
+                                        onFocus={onFocusScroll}
+                                        {...field}
+                                        onBlur={() => {
+                                            field.onBlur()
+                                            setOnFocus(false)
+                                        }}
+                                    />
                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}
                     />
 
-                    {(detailAddress?.address || address?.postalAddress) && (
-                        <div className="flex flex-col gap-1">
-                            <button
-                                type="button"
-                                className="flex items-start gap-2 text-start text-sm text-primary-600 hover:underline"
-                                onClick={() => setIsPin(true)}
-                            >
-                                <Map size={16} />
-                                <span>
-                                    {pinAddress?.address || t('address-pin')}
-                                </span>
-                            </button>
-                            {pinAddressError && (
-                                <p className="text-sm text-red-500">
-                                    {pinAddressError}
-                                </p>
-                            )}
-                        </div>
-                    )}
-
-                    <div className="space-y-4">
-                        <p className="text-lg font-semibold text-grayscale-950">
-                            {t('recipient-details')}
-                        </p>
-                        <label className="flex items-center gap-2">
-                            <Checkbox
-                                checked={isRecipient}
-                                onCheckedChange={(checked) =>
-                                    setIsRecipient(!!checked)
-                                }
-                            />
-                            <span className="text-grayscale-950">
-                                {t('recipient-myself')}
-                            </span>
-                        </label>
-
-                        <div className="grid gap-4 lg:grid-cols-2">
-                            <FormField
-                                control={form.control}
-                                name="name"
-                                rules={{ required: t('name-required') as any }}
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>{t('name')}</FormLabel>
-                                        <FormControl>
-                                            <Input
-                                                placeholder={t(
-                                                    'name-placeholder'
-                                                )}
-                                                disabled={isRecipient}
-                                                className={cn(
-                                                    isRecipient &&
-                                                        'bg-grayscale-50 text-grayscale-600'
-                                                )}
-                                                onFocus={onFocusScroll}
-                                                {...field}
-                                                onBlur={() => {
-                                                    field.onBlur()
-                                                    setOnFocus(false)
-                                                }}
-                                            />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-
-                            <FormField
-                                control={form.control}
-                                name="phone"
-                                rules={{ required: t('phone-require') as any }}
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>
-                                            {t('phone-number')}
-                                        </FormLabel>
-                                        <FormControl>
-                                            <Input
-                                                placeholder="+93 xxx-xxx-xxx"
-                                                disabled={isRecipient}
-                                                className={cn(
-                                                    'rtl:text-right',
-                                                    isRecipient &&
-                                                        'bg-grayscale-50 text-grayscale-600'
-                                                )}
-                                                dir="ltr"
-                                                {...field}
-                                                onBlur={() => {
-                                                    field.onBlur()
-                                                    setOnFocus(false)
-                                                }}
-                                                onFocus={onFocusScroll}
-                                            />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-
-                        <FormField
-                            control={form.control}
-                            name="deliveryDescription"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>
-                                        {t('delivery-instructions')}
-                                    </FormLabel>
-                                    <FormControl>
-                                        <Textarea
-                                            placeholder={t(
-                                                'delivery-instructions-placeholder'
-                                            )}
-                                            onFocus={onFocusScroll}
-                                            {...field}
-                                            onBlur={() => {
-                                                field.onBlur()
-                                                setOnFocus(false)
-                                            }}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <FormField
-                            control={form.control}
-                            name="label"
-                            rules={{
-                                required: t('address-label-require') as any,
-                            }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('address-label')}</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            {...field}
-                                            placeholder={t(
-                                                'address-label-placeholder'
-                                            )}
-                                            onFocus={onFocusScroll}
-                                            onBlur={() => {
-                                                field.onBlur()
-                                                setOnFocus(false)
-                                            }}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <FormField
-                            control={form.control}
-                            name="isDefault"
-                            render={({ field }) => (
-                                <FormItem className="flex items-center gap-2 text-sm text-grayscale-950">
-                                    <FormControl>
-                                        <Checkbox
-                                            checked={!!field.value}
-                                            onCheckedChange={field.onChange}
-                                        />
-                                    </FormControl>
-                                    <FormLabel className="m-0">
-                                        {t('address-default')}
-                                    </FormLabel>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
-
-                    <div
-                        className={cn(
-                            '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
-                            onFocus ? '' : 'sticky'
+                    <FormField
+                        control={form.control}
+                        name="label"
+                        rules={{
+                            required: t('address-label-require') as any,
+                        }}
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>{t('address-label')}</FormLabel>
+                                <FormControl>
+                                    <Input
+                                        {...field}
+                                        placeholder={t(
+                                            'address-label-placeholder'
+                                        )}
+                                        onFocus={onFocusScroll}
+                                        onBlur={() => {
+                                            field.onBlur()
+                                            setOnFocus(false)
+                                        }}
+                                    />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
                         )}
-                    >
-                        <Button
-                            variant="outline"
-                            type="button"
-                            onClick={onClose}
-                        >
-                            {t('cancel')}
-                        </Button>
-                        <Button
-                            type="submit"
-                            disabled={
-                                updateAddress?.isPending ||
-                                partialAddInfoPending
-                            }
-                        >
-                            {updateAddress?.isPending || partialAddInfoPending
-                                ? t('saving')
-                                : address
-                                  ? t('address-update')
-                                  : t('address-add')}
-                        </Button>
-                    </div>
-                </form>
-            </Form>
+                    />
 
-            <Modal2
-                onClose={() => setIsPin(false)}
-                component={
-                    <div className="z-20 h-full overflow-y-auto px-4">
-                        <MapWithMarker
-                            defaultAddress={
-                                pinAddress?.address ??
-                                `${detailAddress?.address || ''}, ${detailAddress?.city || ''}, ${detailAddress?.state || ''}, ${detailAddress?.country || ''}`
-                            }
-                            defaultLocation={pinAddress?.location}
-                            onChangeValue={handlePinAddressChange}
-                            backHandle={() => setIsPin(false)}
-                        />
-                    </div>
-                }
-                trigger=""
-                modalName=""
-                open={isPin}
-                className="z-[52] h-[92vh] w-full max-w-[40rem] px-0"
-            />
-        </>
+                    <FormField
+                        control={form.control}
+                        name="isDefault"
+                        render={({ field }) => (
+                            <FormItem className="flex items-center gap-2 text-sm text-grayscale-950">
+                                <FormControl>
+                                    <Checkbox
+                                        checked={!!field.value}
+                                        onCheckedChange={field.onChange}
+                                    />
+                                </FormControl>
+                                <FormLabel className="m-0">
+                                    {t('address-default')}
+                                </FormLabel>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </div>
+
+                <div
+                    className={cn(
+                        '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
+                        onFocus ? '' : 'sticky'
+                    )}
+                >
+                    <Button variant="outline" type="button" onClick={onClose}>
+                        {t('cancel')}
+                    </Button>
+                    <Button
+                        type="submit"
+                        disabled={
+                            updateAddress?.isPending || partialAddInfoPending
+                        }
+                    >
+                        {updateAddress?.isPending || partialAddInfoPending
+                            ? t('saving')
+                            : address
+                              ? t('address-update')
+                              : t('address-add')}
+                    </Button>
+                </div>
+            </form>
+        </Form>
     )
 }
 
