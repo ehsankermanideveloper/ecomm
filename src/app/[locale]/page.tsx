@@ -1,4 +1,3 @@
-import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import HomePageWidgets from '@/components/homePageWidgets'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
 import { Locale, routing } from '@/i18n/routing'

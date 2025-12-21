@@ -18,11 +18,18 @@ import ServicesWidget from './Services'
 import ShopByBrand from './ShopByBrand'
 import ShowStaticBanner from './ShowStaticBanner'
 import SpacialDiscounts from './SpacialDiscounts'
+import { isMobileFromRequest } from '@/lib/isMobileFromRequest'
 type HomePageWidgetsProps = {
     widgetsData: WidgetsDataType
 }
 
+import { headers } from 'next/headers'
+import { userAgent } from 'next/server'
+
 export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
+    const ua = userAgent({ headers: headers() })
+    const isMobile = ua.device.type === 'mobile'
+
     const {
         alwaysNeededInHome,
         // featuredThisWeek,
@@ -58,20 +65,24 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
             >
                 {carouselHeroSection?.data && (
                     <HeroCarousel
+                        isMobile={isMobile}
                         slides={carouselHeroSection?.data ?? []}
                         showNav={false}
                     />
                 )}
-                <FaqSection slides={carouselFaqSection?.data ?? []} />
-
+                <FaqSection
+                    isMobile={isMobile}
+                    slides={carouselFaqSection?.data ?? []}
+                />
                 {productCategoryWidget && (
                     <CarouselCategories
+                        isMobile={isMobile}
                         title={productCategoryWidget?.title}
                         data={productCategoryWidget}
                     />
                 )}
 
-                <SpecialProducts />
+                <SpecialProducts isMobile={isMobile} />
 
                 {latestInChaharSough?.data &&
                     latestInChaharSough?.data?.length > 0 && (
@@ -105,23 +116,12 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
 
                 {mostPopularCategories?.data && (
                     <CategoriesPromotionalStaticBanner
+                        isMobile={isMobile}
                         data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                     />
                 )}
 
                 <BannersMiddle {...fiveBanners} />
-
-                {/* fake data */}
-                {/* <CarouselProducts
-                title="پیشنهادهای محدود به زمان!"
-                discountTime="2025-12-31T23:59:59Z"
-                subTitle="فرصت را از دست ندهید — تخفیف‌های ویژه‌ای که به‌زودی پایان می‌یابند!"
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            /> */}
 
                 {hotProductsOfTheWeek && (
                     <ProductGrid
@@ -132,29 +132,27 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
 
                 {mostPopularCategories?.data && (
                     <CategoriesPromotionalStaticBanner
-                        // title={mostPopularCategories?.title}
-
+                        isMobile={isMobile}
                         data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                     />
                 )}
 
-                {/* new arrive products */}
-                <CarouselProducts
+                {/* <CarouselProducts
+                    isMobile={isMobile}
                     title={newArrivalProducts?.title}
                     subTitle={newArrivalProducts?.description}
                     viewAll={newArrivalProducts?.viewAll}
                     data={newArrivalProducts?.data}
-                />
+                    /> */}
 
-                {/* Winter products */}
-                <CarouselProducts
+                {/* <CarouselProducts
+                    isMobile={isMobile}
                     title={winterChoices?.title}
                     subTitle={winterChoices?.description}
                     viewAll={winterChoices?.viewAll}
                     data={winterChoices?.data}
-                />
+                    /> */}
 
-                {/* super market banner */}
                 {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
                     ?.link && (
                     <ShowStaticBanner
@@ -189,40 +187,15 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                     />
                 )}
 
-                {/* {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
-                <ShowStaticBanner
-                    href={boldCategory?.data?.[0]?.data?.href}
-                    img={
-                        boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link
-                    }
-                    imgMobile={
-                        boldCategory?.data?.[0]?.data?.img?.mobile?.file?.link
-                    }
-                    className="h-[222px]"
-                />
-            )} */}
-
-                {/* Customer Favorites */}
-                <CarouselProducts
+                {/* <CarouselProducts
+                    isMobile={isMobile}
                     title={customerFavorites?.title}
                     subTitle={customerFavorites?.description}
                     viewAll={customerFavorites?.viewAll}
                     banner={firstThreeBanners?.data?.[0]}
                     data={customerFavorites?.data}
-                />
+                    /> */}
 
-                {/* fake data */}
-                {/* <CarouselProducts
-                title="مجموعه های ویژه"
-                subTitle="مجموعه‌هایی منتخب و اختصاصی برای شما — خرید بر اساس موضوع، سبک یا فصل."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            /> */}
-
-                {/* Four banner */}
                 {firstFourBanners?.data?.length && (
                     <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
                         {firstFourBanners?.data?.map((banner) => (
@@ -250,48 +223,26 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                     data={secondFourCategoryBanners?.data}
                 />
 
-                {/* <CarouselSomeProducts /> */}
-                {/* <CarouselTrendingProducts /> */}
+                <LastViewProducts isMobile={isMobile} />
 
-                {/* {featuredThisWeek && (
-                <CarouselProducts {...featuredThisWeek} className="mt-6" />
-            )} */}
-
-                {/* Last View Products */}
-
-                <LastViewProducts />
-
-                {/* Trend Products */}
-                <TrendingProductsV2 />
+                <TrendingProductsV2 isMobile={isMobile} />
 
                 <BannerGrid style="1" {...blogPostBanner} />
 
-                {alwaysNeededInHome && (
+                {/* {alwaysNeededInHome && (
                     <CarouselProducts
-                        {...alwaysNeededInHome}
-                        // discountTime="2025-12-31T23:59:59Z"
+                    isMobile={isMobile}
+                    {...alwaysNeededInHome}
+                    
                     />
-                )}
+                    )} */}
 
-                {/* fake data */}
-                {/* <CarouselProducts
-                title="هرچیزی که نیاز دارید، همه در یک‌جا!"
-                subTitle="تجربه‌ای آسان و کامل از خرید با هزاران محصول تنها با یک کلیک."
-                viewAll={{
-                    url: '/search',
-                    exist: true,
-                }}
-                data={fakeDataProduct}
-            /> */}
-
-                {/* <BannersBottom /> */}
                 {serviceBanners?.data && (
                     <ServicesWidget
                         data={serviceBanners?.data}
                         title={serviceBanners?.title}
                     />
                 )}
-
                 {becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file
                     ?.link && (
                     <ShowStaticBanner
@@ -306,9 +257,6 @@ export default function HomePageWidgets({ widgetsData }: HomePageWidgetsProps) {
                         }
                     />
                 )}
-
-                {/* <CarouselSomeProducts /> */}
-                {/* <CarouselSparingSaving /> */}
             </div>
         </>
     )

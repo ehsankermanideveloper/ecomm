@@ -19,6 +19,7 @@ import { Link } from '@/navigation'
 type SlideItem = BannerData
 
 type CategoriesPromotionalStaticBannerProps = {
+    isMobile: boolean
     data: SlideItem[]
     className?: string
     title?: string
@@ -26,11 +27,11 @@ type CategoriesPromotionalStaticBannerProps = {
 
 export default function CategoriesPromotionalStaticBanner({
     data,
+    isMobile,
     title,
     className,
 }: CategoriesPromotionalStaticBannerProps) {
-    const { isDesktop, isTablet } = useResponsive()
-    if (isDesktop)
+    if (!isMobile)
         return (
             <ContainerPrimary
                 className={cn('grid grid-cols-12 gap-5', className)}
@@ -70,38 +71,13 @@ export default function CategoriesPromotionalStaticBanner({
         },
     }
 
-    if (isDesktop)
-        return (
-            <ContainerPrimary
-                className={cn('grid grid-cols-12 gap-5', className)}
-            >
-                {title && <Title title={title} />}
-                {data?.map((image, index) => (
-                    <Link
-                        key={image?.id}
-                        //@ts-ignore
-                        href={image?.data?.href}
-                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
-                    >
-                        <Image
-                            className=""
-                            width={1000}
-                            height={500}
-                            alt={`Categories Promotional Banner ${index}`}
-                            src={image?.data?.img?.desktop?.file?.link}
-                        />
-                    </Link>
-                ))}
-            </ContainerPrimary>
-        )
-
     return (
         <ContainerPrimary className="">
             {title && <Title title={title} className="-mb-6 mt-8" />}
             <div
                 className={`hero-carousel ${className}`}
                 style={{
-                    aspectRatio: isDesktop ? '24/5' : isTablet ? '7/5' : '12/8',
+                    aspectRatio: !isMobile ? '24/5' : '12/8',
                 }}
             >
                 <Swiper
@@ -113,7 +89,7 @@ export default function CategoriesPromotionalStaticBanner({
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
-                                className="mx-1 my-auto  flex h-auto w-full rounded-2xl"
+                                className="mx-1 my-auto flex h-auto w-full rounded-2xl"
                                 src={s?.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
@@ -127,7 +103,6 @@ export default function CategoriesPromotionalStaticBanner({
                                 key={s.id ?? idx}
                                 className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
-                                
                             >
                                 {s?.data?.img?.desktop?.file?.link ? (
                                     <Link

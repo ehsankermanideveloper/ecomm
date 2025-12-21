@@ -1,18 +1,20 @@
+import HeadUp from './HeadUp'
 
-import HeadUp from "./HeadUp";
-import { MegaMenu } from "@/components/megaMenu";
-import useResponsive from "@/lib/useResponsive";
+import { Skeleton } from '@/components/ui/skeleton'
+import dynamic from 'next/dynamic'
 
 export default function DesktopHeader() {
-//   const { isDesktop } = useResponsive();
+    const MegaMenu = dynamic(() => import('@/components/megaMenu/index'), {
+        ssr: false,
+        loading: () => (
+            <Skeleton className="h-10 w-full rounded-xl " />
+        ),
+    })
 
-//   if (!isDesktop) return null;
-
-  return (
-    <div className="hidden lg:flex flex-col">
-        
-      <HeadUp className="sticky  top-0 z-50 w-full border-b bg-white py-4" />
-      <MegaMenu />
-    </div>
-  );
+    return (
+        <div className="hidden flex-col lg:flex">
+            <HeadUp className="sticky top-0 z-50 w-full border-b bg-white py-4" />
+            <MegaMenu />
+        </div>
+    )
 }

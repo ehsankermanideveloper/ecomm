@@ -13,10 +13,12 @@ export default function CarouselCategories({
     data,
     className,
     title,
+    isMobile
 }: {
     data: WidgetsDataType['productCategoryWidget']
     className?: string
     title?: string
+    isMobile:boolean
 }) {
     const id = useIdGen()
 
