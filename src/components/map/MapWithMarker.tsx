@@ -1,269 +1,385 @@
 'use client'
 
-import { GoogleMap, Marker } from '@react-google-maps/api'
 import { useLocale, useTranslations } from 'next-intl'
-import { CSSProperties, useEffect, useRef, useState } from 'react'
+import { CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
+import CityBoundMap from '../form/selectLocationByCity'
 
-type LocationType = {
-    lat: number
-    lng: number
-}
+const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
+
+type LocationType = { lat: number; lng: number }
+
 interface MapWithMarkerProps {
-    defaultAddress?: string
-    defaultLocation?: LocationType
-    onChangeValue?: (data: {
-        location?: LocationType
-        address?: string
-    }) => void
-    containerStyle?: CSSProperties
-    backHandle?: () => void
+  city: string
+  defaultAddress?: string
+  defaultLocation?: LocationType
+  onChangeValue?: (data: { location?: LocationType; address?: string }) => void
+  containerStyle?: CSSProperties // kept for backwards compatibility (not used by CityBoundMap)
+  backHandle?: () => void
+}
+
+function isRtlLocale(locale: string) {
+  return locale === 'fa-AF' || locale === 'ps' || locale.startsWith('fa')
+}
+
+function safeGetGoogle() {
+  if (typeof window === 'undefined') return null
+  return (window as any).google as typeof google | undefined
 }
 
 export default function MapWithMarker({
-    defaultAddress,
-    defaultLocation,
-    onChangeValue,
-    containerStyle = {
-        width: '100%',
-        height: '500px',
-    },
-    backHandle,
+  city,
+  defaultAddress,
+  defaultLocation,
+  onChangeValue,
+  containerStyle, // unused with CityBoundMap
+  backHandle,
 }: MapWithMarkerProps) {
-    const language = useLocale()
-    const t = useTranslations()
-    const [markerPosition, setMarkerPosition] = useState<LocationType>()
-    const [address, setAddress] = useState('')
-    const [suggestions, setSuggestions] = useState<
-        google.maps.places.AutocompletePrediction[]
-    >([])
-    const [map, setMap] = useState<google.maps.Map | null>(null)
-    const inputRef = useRef<HTMLInputElement>(null)
-    const autocompleteService =
-        useRef<google.maps.places.AutocompleteService | null>(null)
+  const locale = useLocale()
+  const t = useTranslations()
+  const rtl = useMemo(() => isRtlLocale(locale), [locale])
 
-    // Format address for readability
-    const formatAddress = (
-        components: google.maps.GeocoderAddressComponent[],
-        placeName?: string
-    ): string => {
-        // Define address component types and their priorities
-        const addressComponents = [
-            { type: 'subpremise', label: 'unit' },
-            { type: 'premise', label: 'building' },
-            { type: 'point_of_interest', label: 'placeName' },
-            { type: 'street_number', label: 'streetNumber' },
-            { type: 'route', label: 'street' },
-            { type: 'sublocality', label: 'neighborhood' },
-            { type: 'locality', label: 'city' },
-            { type: 'administrative_area_level_1', label: 'state' },
-            { type: 'administrative_area_level_2', label: 'state' },
-            { type: 'country', label: 'country' },
-            { type: 'postal_code', label: 'postalCode' },
-        ] as const
+  const [markerPosition, setMarkerPosition] = useState<LocationType | undefined>(defaultLocation)
+  const [address, setAddress] = useState(defaultAddress ?? '')
+  const [suggestions, setSuggestions] = useState<google.maps.places.AutocompletePrediction[]>([])
+  const [isLoading, setIsLoading] = useState(false)
+  const [hasGoogleReady, setHasGoogleReady] = useState(false)
 
-        // Extract and format address parts with error handling
-        const formattedParts = addressComponents.reduce<Record<string, string>>(
-            (acc, { type, label }) => {
-                try {
-                    const component = components.find((comp) =>
-                        comp.types.includes(type)
-                    )
+  const inputRef = useRef<HTMLInputElement>(null)
+  const autocompleteServiceRef = useRef<google.maps.places.AutocompleteService | null>(null)
+  const geocoderRef = useRef<google.maps.Geocoder | null>(null)
+  const placesServiceRef = useRef<google.maps.places.PlacesService | null>(null)
+  const reqSeq = useRef(0)
+  const debounceTimer = useRef<number | null>(null)
 
-                    if (component) {
-                        acc[label] = component.long_name
-                    }
-                } catch (error) {
-                    console.error(
-                        `Error processing address component ${type}:`,
-                        error
-                    )
-                }
-                return acc
-            },
-            {}
-        )
+  // Initialize google services once available
+  useEffect(() => {
+    const g = safeGetGoogle()
+    if (!g?.maps) return
 
-        if (placeName) {
-            formattedParts.placeName = placeName
-        }
+    setHasGoogleReady(true)
 
-        // Build address string with proper formatting
-        const addressParts = [
-            formattedParts.placeName,
-            [formattedParts.unit, formattedParts.building]
-                .filter(Boolean)
-                .join('/'),
-            [formattedParts.streetNumber, formattedParts.street]
-                .filter(Boolean)
-                .join(' '),
-            formattedParts.neighborhood,
-            formattedParts.city,
-            formattedParts.state,
-            formattedParts.country,
-            // formattedParts.postalCode,
-        ]
+    if (!geocoderRef.current) geocoderRef.current = new g.maps.Geocoder()
+    if (!autocompleteServiceRef.current)
+      autocompleteServiceRef.current = new g.maps.places.AutocompleteService()
 
-        const formattedAddress =
-            language === 'fa-AF' || language === 'ps'
-                ? addressParts.filter(Boolean).reverse().join(', ').trim()
-                : addressParts.filter(Boolean).join(', ').trim()
-
-        return formattedAddress
+    // PlacesService requires an HTMLElement (we use a detached div)
+    if (!placesServiceRef.current) {
+      const el = document.createElement('div')
+      placesServiceRef.current = new g.maps.places.PlacesService(el)
     }
+  }, [])
 
-    // Convert Address to Lat/Lng
-    const getCoordinatesFromAddress = async (address: string) => {
-        const geocoder = new google.maps.Geocoder()
-        geocoder.geocode({ address, language }, (results, status) => {
-            if (status === 'OK' && results && results[0].geometry) {
-                const { lat, lng } = results[0].geometry.location
-                const newLocation = { lat: lat(), lng: lng() }
-                setMarkerPosition(newLocation)
-                setAddress(formatAddress(results[0].address_components))
-                map?.panTo(newLocation)
-            }
+  // Format address for readability (stable + safer)
+  const formatAddress = useCallback(
+    (components: google.maps.GeocoderAddressComponent[], placeName?: string): string => {
+      const types = [
+        { type: 'subpremise', key: 'unit' },
+        { type: 'premise', key: 'building' },
+        { type: 'street_number', key: 'streetNumber' },
+        { type: 'route', key: 'street' },
+        { type: 'sublocality', key: 'neighborhood' },
+        { type: 'locality', key: 'city' },
+        { type: 'administrative_area_level_1', key: 'state' },
+        { type: 'country', key: 'country' },
+        { type: 'postal_code', key: 'postalCode' },
+      ] as const
+
+      const parts: Record<string, string> = {}
+
+      for (const { type, key } of types) {
+        const comp = components?.find((c) => c.types?.includes(type))
+        if (comp?.long_name) parts[key] = comp.long_name
+      }
+
+      if (placeName) parts.placeName = placeName
+
+      const addressParts = [
+        parts.placeName,
+        [parts.unit, parts.building].filter(Boolean).join('/'),
+        [parts.streetNumber, parts.street].filter(Boolean).join(' '),
+        parts.neighborhood,
+        parts.city,
+        parts.state,
+        parts.country,
+        // parts.postalCode,
+      ].filter(Boolean)
+
+      return rtl ? addressParts.reverse().join(', ').trim() : addressParts.join(', ').trim()
+    },
+    [rtl]
+  )
+
+  const geocodeByAddress = useCallback(
+    async (addr: string) => {
+      if (!geocoderRef.current) return
+      const seq = ++reqSeq.current
+      setIsLoading(true)
+
+      try {
+        geocoderRef.current.geocode({ address: addr, language: locale }, (results, status) => {
+          if (seq !== reqSeq.current) return // ignore stale
+          setIsLoading(false)
+
+          if (status !== 'OK' || !results?.[0]?.geometry) return
+
+          const loc = results[0].geometry.location
+          const newLocation = { lat: loc.lat(), lng: loc.lng() }
+
+          setMarkerPosition(newLocation)
+          setAddress(formatAddress(results[0].address_components))
         })
-    }
+      } catch {
+        if (seq === reqSeq.current) setIsLoading(false)
+      }
+    },
+    [formatAddress, locale]
+  )
 
-    // Fetch suggestions for search input
-    const handleSearchChange = async (value: string) => {
-        setAddress(value)
-        if (value.length < 2 || !autocompleteService.current) {
-            setSuggestions([])
+  const reverseGeocode = useCallback(
+    async (lat: number, lng: number) => {
+      if (!geocoderRef.current) return
+      const seq = ++reqSeq.current
+      setIsLoading(true)
+
+      try {
+        geocoderRef.current.geocode({ location: { lat, lng }, language: locale }, (results, status) => {
+          if (seq !== reqSeq.current) return // ignore stale
+          setIsLoading(false)
+
+          if (status === 'OK' && results?.[0]) {
+            setAddress(formatAddress(results[0].address_components))
             return
-        }
-
-        autocompleteService.current.getPlacePredictions(
-            { input: value },
-            (predictions) => {
-                if (predictions) {
-                    setSuggestions(predictions)
-                } else {
-                    setSuggestions([])
-                }
-            }
-        )
-    }
-
-    // Select suggestion from list
-    const handleSuggestionClick = async (placeId: string) => {
-        const geocoder = new google.maps.Geocoder()
-        geocoder.geocode({ placeId, language }, (results, status) => {
-            if (status === 'OK' && results && results[0].geometry) {
-                const { lat, lng } = results[0].geometry.location
-                const newLocation = { lat: lat(), lng: lng() }
-                setMarkerPosition(newLocation)
-                setAddress(formatAddress(results[0].address_components))
-                map?.panTo(newLocation)
-                setSuggestions([])
-            }
+          }
+          setAddress(t('address-not-found'))
         })
-    }
+      } catch (e) {
+        if (seq === reqSeq.current) {
+          setIsLoading(false)
+          setAddress(t('address-error'))
+        }
+      }
+    },
+    [formatAddress, locale, t]
+  )
 
-    // Reverse Geocode to get address from Lat/Lng
-    const getAddressFromLatLng = async (lat: number, lng: number) => {
-        try {
-            const geocoder = new google.maps.Geocoder()
-            const location = { lat, lng }
+  const fetchPredictions = useCallback(
+    (value: string) => {
+      if (!autocompleteServiceRef.current) return
 
-            geocoder.geocode({ location, language }, (results, status) => {
-                if (status === 'OK' && results && results[0]) {
-                    setAddress(formatAddress(results[0].address_components))
-                } else {
-                    setAddress(t('address-not-found'))
-                }
+      autocompleteServiceRef.current.getPlacePredictions(
+        {
+          input: value,
+          // Optional: bias to the selected city/country if you have it.
+          // componentRestrictions: { country: 'af' },
+        },
+        (predictions) => setSuggestions(predictions ?? [])
+      )
+    },
+    []
+  )
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setAddress(value)
+
+      if (!hasGoogleReady || !autocompleteServiceRef.current) {
+        setSuggestions([])
+        return
+      }
+
+      if (debounceTimer.current) window.clearTimeout(debounceTimer.current)
+
+      if (value.trim().length < 2) {
+        setSuggestions([])
+        return
+      }
+
+      // Debounce to reduce API calls
+      debounceTimer.current = window.setTimeout(() => {
+        fetchPredictions(value.trim())
+      }, 220)
+    },
+    [fetchPredictions, hasGoogleReady]
+  )
+
+  const handleSuggestionClick = useCallback(
+    (prediction: google.maps.places.AutocompletePrediction) => {
+      const placeId = prediction?.place_id
+      if (!placeId) return
+
+      setSuggestions([])
+
+      // Prefer Places details for a better formatted name, fall back to Geocoder
+      const ps = placesServiceRef.current
+      if (ps) {
+        const seq = ++reqSeq.current
+        setIsLoading(true)
+
+        ps.getDetails(
+          { placeId, fields: ['geometry', 'address_components', 'name'], language: locale } as any,
+          (place, status) => {
+            if (seq !== reqSeq.current) return
+            setIsLoading(false)
+
+            if (status === google.maps.places.PlacesServiceStatus.OK && place?.geometry?.location) {
+              const loc = place.geometry.location
+              const newLocation = { lat: loc.lat(), lng: loc.lng() }
+              setMarkerPosition(newLocation)
+              setAddress(formatAddress(place.address_components ?? [], place.name ?? prediction.description))
+              return
+            }
+
+            // fallback to geocode by placeId
+            geocoderRef.current?.geocode({ placeId, language: locale }, (results, st) => {
+              if (seq !== reqSeq.current) return
+              if (st === 'OK' && results?.[0]?.geometry) {
+                const loc = results[0].geometry.location
+                const newLocation = { lat: loc.lat(), lng: loc.lng() }
+                setMarkerPosition(newLocation)
+                setAddress(formatAddress(results[0].address_components, prediction.description))
+              }
             })
-        } catch (error) {
-            console.error('Error fetching address:', error)
-            setAddress(t('address-error'))
+          }
+        )
+
+        return
+      }
+
+      geocoderRef.current?.geocode({ placeId, language: locale }, (results, status) => {
+        if (status === 'OK' && results?.[0]?.geometry) {
+          const loc = results[0].geometry.location
+          const newLocation = { lat: loc.lat(), lng: loc.lng() }
+          setMarkerPosition(newLocation)
+          setAddress(formatAddress(results[0].address_components, prediction.description))
         }
+      })
+    },
+    [formatAddress, locale]
+  )
+
+  const handleSave = useCallback(() => {
+    onChangeValue?.({ location: markerPosition, address })
+  }, [address, markerPosition, onChangeValue])
+
+  // Sync defaults (when they change)
+  useEffect(() => {
+    if (defaultLocation) setMarkerPosition(defaultLocation)
+    if (defaultAddress !== undefined) setAddress(defaultAddress)
+  }, [defaultAddress, defaultLocation])
+
+  // If only defaultAddress is provided, geocode it once google is ready
+  useEffect(() => {
+    if (!hasGoogleReady) return
+    if (defaultLocation) return
+    if (!defaultAddress?.trim()) return
+
+    geocodeByAddress(defaultAddress.trim())
+  }, [defaultAddress, defaultLocation, geocodeByAddress, hasGoogleReady])
+
+  // Cleanup debounce timer
+  useEffect(() => {
+    return () => {
+      if (debounceTimer.current) window.clearTimeout(debounceTimer.current)
     }
+  }, [])
 
-    // Handle map click to set marker dynamically
-    const handleMapClick = (event: google.maps.MapMouseEvent) => {
-        if (event.latLng) {
-            const lat = event.latLng.lat()
-            const lng = event.latLng.lng()
+  return (
+    <div className="space-y-5 bg-white text-grayscale-950">
+      <div>
+        <p className="text-lg font-semibold">{t('map-pin-message')}</p>
+        <p className="text-sm font-medium text-grayscale-700">{t('map-pin-message2')}</p>
+      </div>
 
-            setMarkerPosition({ lat, lng })
-            getAddressFromLatLng(lat, lng)
+      <div className="relative mb-2">
+        <Input
+          ref={inputRef}
+          type="text"
+          placeholder={t('map-pin-placeholder')}
+          // was pointer-events-none (which prevents typing). make it usable.
+          className="w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
+          onChange={(e) => handleSearchChange(e.currentTarget.value)}
+          value={address}
+          dir={rtl ? 'rtl' : 'ltr'}
+          aria-label={t('map-pin-placeholder')}
+          autoComplete="off"
+          inputMode="text"
+        />
+
+        {isLoading && (
+          <div className="pointer-events-none absolute end-2 top-1/2 -translate-y-1/2 text-xs text-grayscale-600">
+            {t('loading') /* add this key or replace with a static string */}
+          </div>
+        )}
+
+        {suggestions.length > 0 && (
+          <ul
+            className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-md border bg-white shadow-lg"
+            role="listbox"
+            aria-label="address suggestions"
+          >
+            {suggestions.map((s) => (
+              <li
+                key={s.place_id}
+                className="cursor-pointer p-2 text-sm hover:bg-gray-100"
+                onMouseDown={(e) => {
+                  // prevent input blur before click registers
+                  e.preventDefault()
+                  handleSuggestionClick(s)
+                }}
+                role="option"
+              >
+                {s.description}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {!hasGoogleReady && (
+          <p className="mt-2 text-xs text-grayscale-600">
+            {t('map-loading') /* add this key or replace */}
+          </p>
+        )}
+      </div>
+
+      <div className="h-full min-h-64 w-full">
+        <CityBoundMap
+          city={city}
+          apiKey={GOOGLE_MAPS_API_KEY}
+          className="h-[100%] w-[100%]"
+          initialPosition={markerPosition}
+          onLocationSelect={(location) => {
+            // guard against partial
+            const lat = location?.lat
+            const lng = location?.lng
+            if (typeof lat === 'number' && typeof lng === 'number') {
+              setMarkerPosition({ lat, lng })
+              // if CityBoundMap doesn't provide a good address, reverse geocode
+              if (location?.address?.trim()) {
+                setAddress(location.address)
+              } else {
+                reverseGeocode(lat, lng)
+              }
+            } else {
+              setMarkerPosition(undefined)
+            }
             setSuggestions([])
-        }
-    }
+          }}
+        />
+      </div>
 
-    const handleSave = () => {
-        onChangeValue?.({ location: markerPosition, address })
-    }
+      <p className="text-sm font-semibold text-grayscale-700">{t('address-shipment')}</p>
 
-    useEffect(() => {
-        if (defaultLocation && defaultAddress) {
-            setMarkerPosition(defaultLocation)
-            setAddress(defaultAddress)
-            return
-        }
-        if (defaultAddress && window?.google) {
-            autocompleteService.current =
-                new google.maps.places.AutocompleteService()
-            getCoordinatesFromAddress(defaultAddress)
-        }
-    }, [defaultAddress, defaultLocation])
+      <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
+        <Button type="button" variant="outline" onClick={backHandle}>
+          {t('back')}
+        </Button>
 
-    return (
-        <div className="space-y-5 bg-white text-grayscale-950">
-            <div>
-                <p className="text-lg font-semibold">{t('map-pin-message')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('map-pin-message2')}
-                </p>
-            </div>
-            <div className="relative mb-2">
-                <Input
-                    ref={inputRef}
-                    type="text"
-                    placeholder={t('map-pin-placeholder')}
-                    className="pointer-events-none w-full border-0 p-0 text-base duration-200 focus:border-2 focus:p-2"
-                    onChange={(e) => handleSearchChange(e.currentTarget.value)}
-                    value={address}
-                />
-                {suggestions?.length > 0 && (
-                    <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-y-auto border bg-white shadow-lg">
-                        {suggestions?.map((suggestion) => (
-                            <li
-                                key={suggestion?.place_id}
-                                className="cursor-pointer p-2 hover:bg-gray-100"
-                                onClick={() =>
-                                    handleSuggestionClick(suggestion?.place_id)
-                                }
-                            >
-                                {suggestion.description}
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </div>
-            <GoogleMap
-                mapContainerStyle={containerStyle}
-                center={markerPosition}
-                zoom={14}
-                onLoad={setMap}
-                onClick={handleMapClick} // Enable dynamic marker placement
-            >
-                <Marker position={markerPosition as LocationType} />
-            </GoogleMap>
-            <p className="text-sm font-semibold text-grayscale-700">
-                {t('address-shipment')}
-            </p>
-
-            <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
-                <Button type="button" variant="outline" onClick={backHandle}>
-                    {t('back')}
-                </Button>
-                <Button type="button" variant="default" onClick={handleSave}>
-                    {t('save-information')}
-                </Button>
-            </div>
-        </div>
-    )
+        <Button type="button" variant="default" onClick={handleSave} disabled={!markerPosition}>
+          {t('save-information')}
+        </Button>
+      </div>
+    </div>
+  )
 }

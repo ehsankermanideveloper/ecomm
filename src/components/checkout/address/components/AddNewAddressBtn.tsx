@@ -32,22 +32,6 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
 
     const [isOpen, setIsOpen] = useState(false)
 
-    const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
-            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                    <LocationAdd size={20} />
-                </div>
-            </div>
-            <div>
-                <p className="text-lg font-semibold">{t('address-add-new')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('address-add-new-here')}
-                </p>
-            </div>
-        </div>
-    )
-
     const ButtonDesktop = () => (
         <Button
             className={cn(
@@ -81,11 +65,10 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
         <Modal2
             open={isOpen}
             trigger={triggerComponent ?? <Trigger />}
-            modalName=""
+            modalName={''}
             onClose={() => setIsOpen(false)}
             component={
                 <div className="z-20 h-full overflow-y-auto">
-                    <HeaderComponent />
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal
                         onClose={() => {
