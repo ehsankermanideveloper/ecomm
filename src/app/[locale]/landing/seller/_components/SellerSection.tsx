@@ -1,14 +1,22 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import { useTranslations } from 'next-intl'
+import useMarketOverview from '../_api/useMarketOverview'
 
 export default function SellerSection() {
+    const { marketOverview } = useMarketOverview()
+    const totalProducts = marketOverview?.data?.result?.totalProducts
+    const totalCategories = marketOverview?.data?.result?.totalCategories
+
     const t = useTranslations()
     const cardItems = [
         {
             icon: '/icons/cart-3.svg',
             title: t('seller-onboarding-biggest-online-store'),
-            description: t('seller-onboarding-product-stats'),
+            description: t('seller-onboarding-product-stats', {
+                products: totalProducts,
+                categories: totalCategories,
+            }),
         },
         {
             icon: '/icons/clock-circle.svg',

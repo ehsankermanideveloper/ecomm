@@ -716,7 +716,7 @@
     "seller-onboarding-registration-steps": "د ثبت ګامونه",
     "seller-onboarding-start-registration": "ثبت پیل کړئ",
     "seller-onboarding-biggest-online-store": "تر ټولو لوی آنلاین پلورنځی",
-    "seller-onboarding-product-stats": "۱۴۹ محصولات په ۱۷ توپیري کټګوریو کې پر ۴سوق",
+    "seller-onboarding-product-stats": "{products} محصولات په {categories} توپیري کټګوریو کې پر ۴سوق",
     "seller-onboarding-easy-fast-registration": "اسانه او چټک ثبت",
     "seller-onboarding-store-registration-time": "د پلورنځي ثبت له یوه ورځې کم وخت نیسي!",
     "seller-onboarding-fast-refund": "چټک بیرته ورکول",
