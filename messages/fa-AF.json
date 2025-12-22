@@ -717,7 +717,7 @@
     "seller-onboarding-registration-steps": "مراحل ثبت نام",
     "seller-onboarding-start-registration": "شروع ثبت نام",
     "seller-onboarding-biggest-online-store": "بزرگ‌ترین فروشگاه اینترنتی",
-    "seller-onboarding-product-stats": "۱۴۹ کالا در ۱۷ دسته‌بندی مختلف در چهارسوق",
+    "seller-onboarding-product-stats": "{products} کالا در {categories} دسته‌بندی مختلف در چهارسوق",
     "seller-onboarding-easy-fast-registration": "ثبت نام آسان و سریع",
     "seller-onboarding-store-registration-time": "ثبت فروشگاه در کمتر از  یک روز!",
     "seller-onboarding-fast-refund": "بازپرداخت سریع",

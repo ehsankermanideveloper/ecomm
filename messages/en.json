@@ -719,7 +719,7 @@
     "seller-onboarding-registration-steps": "Registration Steps",
     "seller-onboarding-start-registration": "Start Registration",
     "seller-onboarding-biggest-online-store": "The Largest Online Store",
-    "seller-onboarding-product-stats": "149 products in 17 different categories on 4Sough",
+    "seller-onboarding-product-stats": "{products} products in {categories} different categories on 4Sough",
     "seller-onboarding-easy-fast-registration": "Easy & Fast Registration",
     "seller-onboarding-store-registration-time": "Store registration in less than one day!",
     "seller-onboarding-fast-refund": "Fast Refund",
