@@ -46,9 +46,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
 
     return (
         <div className={`relative ${className}`}>
-            <Header />
+            {/* <Header /> */}
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
-            <Footer />
+            {/* <Footer /> */}
         </div>
     )
 }

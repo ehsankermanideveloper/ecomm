@@ -16,8 +16,9 @@ export default async function IndexPage({
 
     return (
         <div className="space-y-4 lg:space-y-6">
-            <HomePageWidgets widgetsData={widgets} />
+            {/* <HomePageWidgets widgetsData={widgets} /> */}
             <AboutHome params={Promise.resolve({ locale })} />
+            hello
         </div>
     )
 }
