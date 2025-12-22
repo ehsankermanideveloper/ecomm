@@ -1,5 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
 import Image from 'next/image'
@@ -12,7 +13,7 @@ import {
     Pagination,
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import CarouselNavigationButton from './NavigationButton'
+import CarouselNavigationButton from '../NavigationButton'
 
 type SlideItem = BannerData
 
@@ -39,6 +40,7 @@ export default function HeroCarousel({
     breakpoints,
     showNav,
 }: HeroCarouselProps) {
+    // const { isDesktop } = useResponsive()
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,

@@ -1,15 +1,17 @@
 import ContainerPrimary from '@/components/containers/primary'
 import LogoWithText from '@/components/logo/logoWithText'
 import { SearchIcon } from '@/components/SearchInput/Content'
-import { Skeleton } from '@/components/ui/skeleton'
 import dynamic from 'next/dynamic'
 import { type FC } from 'react'
+import UserInfo from './UserInfo'
+import { Locale } from '@/i18n/routing'
 
 interface HeadUpProps {
     className?: string
+    locale: Locale
 }
 
-const HeadUp: FC<HeadUpProps> = ({ className }) => {
+const HeadUp: FC<HeadUpProps> = ({ className, locale }) => {
     const SearchInput = dynamic(() => import('@/components/SearchInput'), {
         ssr: false,
         loading: () => (
@@ -17,12 +19,6 @@ const HeadUp: FC<HeadUpProps> = ({ className }) => {
                 <SearchIcon />
                 <input className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base" />
             </div>
-        ),
-    })
-    const UserInfo = dynamic(() => import('./UserInfo'), {
-        ssr: false,
-        loading: () => (
-            <Skeleton className="h-12 w-96 " />
         ),
     })
 
@@ -35,7 +31,7 @@ const HeadUp: FC<HeadUpProps> = ({ className }) => {
                     <SearchInput />
                 </div>
 
-                <UserInfo />
+                <UserInfo locale={locale} />
             </ContainerPrimary>
         </div>
     )

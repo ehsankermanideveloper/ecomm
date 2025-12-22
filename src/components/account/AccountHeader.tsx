@@ -151,7 +151,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({
     ) : (
         <Button
             variant={'ghost'}
-            className="flex flex-row items-center gap-2 bg-primary-50 font-medium text-primary-600"
+            className="flex flex-row  items-center gap-2 bg-primary-50 font-medium text-primary-600"
             onClick={() => setModal('auth')}
         >
             {/* <ProfileCircle size="1.5rem" /> */}

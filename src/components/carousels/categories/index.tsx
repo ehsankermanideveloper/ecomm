@@ -13,12 +13,12 @@ export default function CarouselCategories({
     data,
     className,
     title,
-    isMobile
+  
 }: {
     data: WidgetsDataType['productCategoryWidget']
     className?: string
     title?: string
-    isMobile:boolean
+   
 }) {
     const id = useIdGen()
 
@@ -28,6 +28,7 @@ export default function CarouselCategories({
         <ContainerPrimary className={cn('relative', className)}>
             {title && <Title title={title} />}
             <Carousel
+               
                 nextID={'next-' + id}
                 prevID={'prev-' + id}
                 responsive={{

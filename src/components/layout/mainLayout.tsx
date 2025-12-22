@@ -1,13 +1,15 @@
 import { type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
+import { Locale } from '@/i18n/routing'
 
 interface MainLayoutProps {
     children: ReactNode
     className?: string
+    locale: Locale
 }
 
-const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
+const MainLayout: FC<MainLayoutProps> = ({ children, locale, className }) => {
     // useEffect(() => {
     //     if (
     //         typeof window !== 'undefined' &&
@@ -46,9 +48,9 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
 
     return (
         <div className={`relative ${className}`}>
-            {/* <Header /> */}
+            <Header locale={locale} />
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
-            {/* <Footer /> */}
+            <Footer />
         </div>
     )
 }

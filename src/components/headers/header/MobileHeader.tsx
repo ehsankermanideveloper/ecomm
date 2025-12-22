@@ -49,12 +49,12 @@ export default function MobileHeader({ pathname }: { pathname: string }) {
                         </div>
                     </div>
                 ) : (
-                    <div className="flex">
+                    <div className="my-1 flex flex-row items-center justify-center">
                         <SearchInput />
                         <Link
                             //@ts-ignore
                             href="/dashboard/myList"
-                            className="me-4 border p-1.5"
+                            className="me-4 p-1.5"
                         >
                             <WishlistIcon />
                         </Link>
