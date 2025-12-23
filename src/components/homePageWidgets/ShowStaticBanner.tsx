@@ -76,7 +76,7 @@ export function ShowStaticBannerLoading({ isMobile }: ShowStaticBannerProps) {
     const height = !isMobile ? 230 : '230px'
 
     return (
-        <ContainerPrimary className='max-w-[1400px] mx-auto'>
+        <ContainerPrimary className='max-w-[1400px] mx-auto '>
             <Skeleton style={{ width, height }} />
         </ContainerPrimary>
     )
