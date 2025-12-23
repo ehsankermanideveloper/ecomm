@@ -27,7 +27,7 @@ export async function getTrendingProduct({
     locale?: Locale
 }): Promise<Response<WidgetsType<ProductPLP>>> {
     const widgetsResponse: Response<WidgetsType<ProductPLP>> = await fetch(
-        `${apiUrl}/v1/market/widgets`,
+        `${apiUrl}/v1/market/trending-products?size=20&offset=0`,
         {
             headers: { 'Accept-Language': locale ?? defaultLocale },
             cache: 'force-cache',

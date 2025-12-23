@@ -122,6 +122,8 @@ export default function HomePageWidgets({
                         subTitle={hotProductTorToday?.description}
                     />
                 )}
+              
+
                 {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                     <ShowStaticBanner
                         isMobile={isMobile}
@@ -199,6 +201,7 @@ export default function HomePageWidgets({
                             ?.file?.link
                     }
                 />
+                
                 <CarouselProducts
                     isMobile={isMobile}
                     title={customerFavorites?.title}
@@ -233,6 +236,7 @@ export default function HomePageWidgets({
                     data={secondFourCategoryBanners?.data}
                 />
                 <LastViewProducts isMobile={isMobile} />
+                
                 <CarouselProducts
                     isMobile={isMobile}
                     title={trendingData?.title}

@@ -40,6 +40,9 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
             spaceBetween: 48,
         },
     }
+
+
+   
     return (
         <ContainerPrimary className={cn('max-lg:!px-0', props?.className)}>
             <CarouselProducts

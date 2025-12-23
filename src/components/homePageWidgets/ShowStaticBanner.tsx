@@ -27,6 +27,8 @@ export default function ShowStaticBanner({
     const imgSrc = (!isMobile ? img : imgMobile ?? img) as string | StaticImport
     const width = !isMobile ? 1400 : 1200
     const height = !isMobile ? 230 : 900
+
+    
     if (!isMobile)
         return (
             <ContainerPrimary className={className}>

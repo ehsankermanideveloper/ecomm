@@ -11,9 +11,7 @@ import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
-import CarouselLoading from './CarouselLoading'
 import DiscountCountdown from './DiscountCountdown'
-import useResponsive from '@/lib/useResponsive'
 
 type Props = WidgetsType<ProductPLP> & {
     isMobile: boolean
@@ -108,9 +106,6 @@ export default function CarouselProducts({
                   spaceBetween: 30,
               },
           }
-
-    // return null
-    //   if (loading) <CarouselLoading skeletonCount={skeletonCount} />
 
     return (
         <ContainerPrimary className={cn('', className)}>
