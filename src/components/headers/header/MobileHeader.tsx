@@ -1,15 +1,14 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Link, usePathname } from '@/navigation'
+import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
+import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
+import SearchInput from '@/components/SearchInput'
 import CartIcon from '@/components/cartIcon/CartIcon'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
-import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
-import SearchInput from '@/components/SearchInput'
-import Modal2 from '@/components/modals/modal2'
+import { Link } from '@/navigation'
 import { ArrowRight, More } from 'iconsax-react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function MobileHeader({ pathname }: { pathname: string }) {
     const router = useRouter()
@@ -23,7 +22,7 @@ export default function MobileHeader({ pathname }: { pathname: string }) {
     if (!canShowMobileMenu) return null
 
     return (
-        <div className="lg:hidden">
+        <div className="lg:hidden sticky top-0 z-50 ">
             <div className="sticky top-0 z-50 flex flex-col bg-white py-2 lg:hidden">
                 <MobileMenu />
 
