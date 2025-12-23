@@ -64,7 +64,9 @@ export default function CarouselProducts({
                 <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
                     {title}
                 </h2>
-                {/* <DiscountCountdown endDate={discountTime} {...dc} /> */}
+                {discountTime && (
+                    <DiscountCountdown endDate={discountTime} {...dc} />
+                )}
             </div>
         )
     }, [discountTime, title, countdownProps])
@@ -120,17 +122,18 @@ export default function CarouselProducts({
                 className={cn('items-stretch')}
                 banner={isMobile ? undefined : banner}
             >
-                {data?.map((product) => (
-                    <SwiperSlide key={product?.productId}>
-                        {style === '1' && (
-                            <CardProduct {...product} version="v1.1" />
-                        )}
+                {children ??
+                    data?.map((product) => (
+                        <SwiperSlide key={product?.productId}>
+                            {style === '1' && (
+                                <CardProduct {...product} version="v1.1" />
+                            )}
 
-                        {style === '2' && (
-                            <ProductDetailsItem product={product} />
-                        )}
-                    </SwiperSlide>
-                ))}
+                            {style === '2' && (
+                                <ProductDetailsItem product={product} />
+                            )}
+                        </SwiperSlide>
+                    ))}
             </Carousel>
         </ContainerPrimary>
     )
