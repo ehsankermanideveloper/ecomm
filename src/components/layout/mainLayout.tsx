@@ -11,7 +11,7 @@ interface MainLayoutProps {
 
 const MainLayout: FC<MainLayoutProps> = ({ children, locale, className }) => {
     return (
-        <div className={`relative overflow-y-auto h-full` } >
+        <div className={`` } >
             <Header locale={locale} />
             <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
             <footer>

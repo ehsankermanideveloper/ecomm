@@ -164,10 +164,7 @@ export default async function LocaleLayout({
                 </>
             )}
 
-            <body
-                style={{ position: 'relative' }}
-                className={'overflow-hidden'}
-            >
+            <body style={{ position: 'relative',  }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout locale={locale}>
