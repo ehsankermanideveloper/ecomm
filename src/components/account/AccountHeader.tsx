@@ -1,32 +1,39 @@
 'use client'
-import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
-
-import { useRouter } from '@/navigation'
-
+import { InitUserDataType } from '@/_types/user'
 import showUserName from '@/lib/showUserName'
 import useUserData from '@/queries/user/useUserData'
-
-import { useAppDispatch } from '@/redux/store'
-import { useQueryClient } from '@tanstack/react-query'
+import { setUser } from '@/redux/auth/authSlice'
+import { Bag2, Notification, ProfileCircle, TaskSquare } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useParams as nextUseParams } from 'next/navigation'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
+import { useDispatch } from 'react-redux'
 import Logout from '../logout/Logout'
 import PopoverCustom from '../popover'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { PopoverContent, PopoverTrigger } from '../ui/popover'
 
-interface AccountHeaderProps {}
+interface AccountHeaderProps {
+    initialUser?: InitUserDataType | null
+}
 
-const AccountHeader: FC<AccountHeaderProps> = ({}) => {
+const AccountHeader: FC<AccountHeaderProps> = ({
+    initialUser,
+}: AccountHeaderProps) => {
+    const dispatch = useDispatch()
     const { locale } = nextUseParams()
 
-    const router = useRouter()
     const { setModal } = useShowModal()
 
     const { userData, user, status } = useUserData()
+
+    useEffect(() => {
+        if (initialUser) {
+            dispatch(setUser(initialUser))
+        }
+    }, [initialUser, dispatch])
 
     const t = useTranslations()
 
@@ -144,7 +151,7 @@ const AccountHeader: FC<AccountHeaderProps> = ({}) => {
     ) : (
         <Button
             variant={'ghost'}
-            className="flex flex-row items-center gap-2 bg-primary-50 font-medium text-primary-600"
+            className="flex flex-row  items-center gap-2 bg-primary-50 font-medium text-primary-600"
             onClick={() => setModal('auth')}
         >
             {/* <ProfileCircle size="1.5rem" /> */}

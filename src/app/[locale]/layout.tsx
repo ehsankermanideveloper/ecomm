@@ -169,8 +169,7 @@ export default async function LocaleLayout({
             <body className={'flex h-full flex-col'}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout>
-                            
+                        <MainLayout locale={locale}>
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />

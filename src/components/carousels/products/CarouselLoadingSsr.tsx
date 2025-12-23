@@ -1,0 +1,36 @@
+import ContainerPrimary from '@/components/containers/primary'
+import { Skeleton } from '@/components/ui/skeleton'
+
+type Props = {
+    className?: string
+    skeletonCount?: number
+}
+
+export default function CarouselLoadingSsr({
+    className,
+    skeletonCount = 4,
+}: Props) {
+    return (
+        <ContainerPrimary>
+            <div className={`items-stretch flex flex-row justify-center gap-4 ${className}`}>
+                {Array.from({ length: skeletonCount }).map((_, i) => (
+                    <div key={i} className={`relative h-auto p-2 ${className}`}>
+                        <Skeleton className="relative aspect-square flex-1 rounded-2xl" />
+
+                        <div className="flex flex-col gap-2.5 py-4">
+                            <Skeleton className="mb-auto" />
+
+                            <Skeleton className="mt-auto h-6" />
+
+                            <div className="flex items-center gap-5">
+                                <Skeleton className="h-4 w-20" />
+                                <Skeleton className="h-4 w-10" />
+                                <Skeleton className="ms-auto h-4 w-10" />
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </ContainerPrimary>
+    )
+}

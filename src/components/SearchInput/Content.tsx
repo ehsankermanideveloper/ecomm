@@ -9,7 +9,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
 import Suggestions from './Suggestions'
 
-const Icon = () => (
+export const SearchIcon = () => (
     <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -87,7 +87,7 @@ const Content: FC<ContentProps> = ({
                 onSubmit={handleSubmit}
                 className="my-auto flex h-10 w-full max-w-[33.3125rem] flex-row items-center justify-start gap-2 rounded-[0.5rem] bg-primary-50 px-3 py-2"
             >
-                <Icon />
+                <SearchIcon />
                 <input
                     ref={searchRef}
                     className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base"

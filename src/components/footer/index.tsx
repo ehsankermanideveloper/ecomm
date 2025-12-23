@@ -6,16 +6,19 @@ import { usePathname } from '@/navigation'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
 
+
 interface indexProps {}
 
 const Footer: FC<indexProps> = ({}) => {
     const pathname = usePathname()
     const largeScreen = useLargeScreen()
+    
 
     const isShow = useMemo(
         () => pathname === '/reviews' || pathname === '/landing/seller',
         [pathname]
     )
+  
 
     return (
         <footer>

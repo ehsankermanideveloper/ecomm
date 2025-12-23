@@ -1,11 +1,10 @@
-'use client'
 import Logo from '@/components/logo/logo'
 import SearchButtonMobile from '@/components/mobileLayout/SearchButtonMobile'
-import HamburgerMenu from '@/components/MobileMenu/HamburgerMenu'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
+import { HambergerMenu } from 'iconsax-react'
+import dynamic from 'next/dynamic'
 import type { FC } from 'react'
 
 interface HeaderMobileMinimalProps {
@@ -13,12 +12,27 @@ interface HeaderMobileMinimalProps {
 }
 
 const HeaderMobileMinimal: FC<HeaderMobileMinimalProps> = ({ className }) => {
-    const { isDesktop } = useResponsive()
-    if (isDesktop) return null
+    const HamburgerMenu = dynamic(
+        () => import('@/components/MobileMenu/HamburgerMenu'),
+        {
+            ssr: false,
+            loading: () => (
+                <button
+                    className={cn(
+                        'flex h-10 w-10 flex-row items-center justify-center rounded-full bg-white shadow-sm'
+                    )}
+                    title="Toggle menu"
+                >
+                    <HambergerMenu className="h-6 w-6 text-gray-950" />
+                </button>
+            ),
+        }
+    )
+
     return (
         <div
             className={cn(
-                'fixed left-0 right-0 top-0 z-50 mx-auto flex flex-row items-center justify-between bg-white px-4 py-2 shadow-xs',
+                'fixed left-0 right-0 top-0 z-50 mx-auto flex flex-row items-center justify-between bg-white px-4 py-2 shadow-xs lg:hidden',
                 className
             )}
         >

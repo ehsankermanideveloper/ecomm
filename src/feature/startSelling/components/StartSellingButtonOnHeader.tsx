@@ -1,10 +1,16 @@
 import { Button } from '@/components/ui/button'
+import { Locale } from '@/i18n/routing'
 import { Link } from '@/navigation'
-import { useTranslations } from 'next-intl'
+import {} from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
-export default function StartSellingButtonOnHeader() {
-    const t = useTranslations()
+export default async function StartSellingButtonOnHeader({
+    locale,
+}: {
+    locale: Locale
+}) {
+    const t = await getTranslations({ locale })
 
     return (
         <Link

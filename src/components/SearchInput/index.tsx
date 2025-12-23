@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import Content from './Content'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import useMounted from '@/hooks/useMounted'
 
 interface indexProps {
     className?: string
@@ -17,6 +18,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const t = useTranslations()
     const { locale } = useParams()
     const containerRef = useRef(null)
+    const mounted= useMounted()
     const { isDesktop } = useResponsive()
 
     const { sort } = useFilterQuery()
@@ -57,6 +59,8 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     }
 
     useOnClickOutside(containerRef, () => setOpenSuggestions(false))
+if(!mounted)
+    return null
 
     return (
         <div
