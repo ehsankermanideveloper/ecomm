@@ -8,10 +8,11 @@ import ChangeProductDirectionItem from '../productList/products/ChangeProductDir
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import ShowTitle from './ShowTitle'
 import { Suspense } from 'react'
+import ContainerPrimary from '../containers/primary'
 
 export default function Search() {
     return (
-     
+        <ContainerPrimary>
             <div className="grid w-full grid-cols-12 gap-6">
                 <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                     <div className="flex w-full flex-row items-center justify-between lg:hidden">
@@ -48,6 +49,6 @@ export default function Search() {
                     />
                 </div>
             </div>
-      
+        </ContainerPrimary>
     )
 }

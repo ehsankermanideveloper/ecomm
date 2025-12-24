@@ -15,6 +15,7 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 type SlideItem = BannerData
 
 type FaqSectionProps = {
+    isMobile: boolean
     slides: SlideItem[]
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     loop?: boolean
@@ -29,9 +30,20 @@ export default function FaqSection({
     autoplay = false,
     loop = false,
     effect = 'slide',
+    isMobile,
     className = '',
-    breakpoints,
 }: FaqSectionProps) {
+    const mobileBreakPoints = {
+        0: { slidesPerView: 1.5, spaceBetween: 20 },
+        420: { slidesPerView: 2, spaceBetween: 20 },
+        500: { slidesPerView: 2.5, spaceBetween: 20 },
+        768: { slidesPerView: 4, spaceBetween: 20 },
+        1024: { slidesPerView: 5, spaceBetween: 20 },
+    }
+    const desktopBreakPoints = {
+        1024: { slidesPerView: 5, spaceBetween: 20 },
+    }
+
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
         loop,
@@ -46,24 +58,17 @@ export default function FaqSection({
                   ...(typeof autoplay === 'object' ? autoplay : {}),
               }
             : false,
-        breakpoints: breakpoints || {
-            0: { slidesPerView: 1.5, spaceBetween: 20 },
-            420: { slidesPerView: 2, spaceBetween: 20 },
-            500: { slidesPerView: 2.5, spaceBetween: 20 },
-            768: { slidesPerView: 4, spaceBetween: 20 },
-            1024: { slidesPerView: 5, spaceBetween: 20 },
-        },
+        breakpoints: isMobile ? mobileBreakPoints : desktopBreakPoints,
     }
 
     return (
         <ContainerPrimary>
-            <div className={`hero-carousel ${className}`}>
+            <div className={` ${className}`}>
                 <Swiper
                     {...swiperProps}
                     // pagination={{
                     //     type: 'progressbar',
                     // }}
-                    className="!h-[72px] !rounded-none"
                 >
                     {slides.map((s, idx) => {
                         const [pathname, query] = (s?.data?.href ?? '').split(
@@ -71,7 +76,7 @@ export default function FaqSection({
                         )
                         const image = (
                             <Image
-                                className="flex h-full w-full"
+                                className="rounded-xl"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
@@ -82,11 +87,7 @@ export default function FaqSection({
                         )
 
                         return (
-                            <SwiperSlide
-                                key={s.id ?? idx}
-                                className="flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl"
-                                style={{ display: 'flex' }}
-                            >
+                            <SwiperSlide key={s.id ?? idx} className=" ">
                                 {s?.data?.href ? (
                                     <Link
                                         className="w-full"

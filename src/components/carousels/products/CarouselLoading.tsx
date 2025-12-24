@@ -1,9 +1,7 @@
-'use  client'
 import ContainerPrimary from '@/components/containers/primary'
 import { Skeleton } from '@/components/ui/skeleton'
-import { cn } from '@/lib/utils'
-import Carousel from '../carousel'
 import { SwiperSlide } from 'swiper/react'
+import Carousel from '../carousel'
 
 type Props = {
     className?: string
@@ -19,11 +17,11 @@ export default function CarouselLoading({
             <Carousel
                 nextID=""
                 prevID=""
-                className={cn('items-stretch', className)}
+                className={`items-stretch ${className}`}
             >
                 {Array.from({ length: skeletonCount }).map((_, i) => (
                     <SwiperSlide key={`card-loading-${i}`}>
-                        <div className={cn('relative h-full p-2', className)}>
+                        <div className={`relative h-full p-2 ${className}`}>
                             <Skeleton className="relative aspect-square flex-1 rounded-2xl" />
 
                             <div className="flex flex-col gap-2.5 py-4">

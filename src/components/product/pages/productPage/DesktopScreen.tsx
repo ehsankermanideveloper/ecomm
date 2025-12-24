@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -18,6 +18,7 @@ import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductStickyHeader from './components/ProductStickyHeader'
+import SimilarProduct from '../../similarProduct'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -53,6 +54,11 @@ export default function DesktopScreen({
         window.addEventListener('scroll', handleScroll)
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
+
+    const relatedSlug = useMemo(() => {
+        let allSlugs = product?.category?.hierarchyCategories ?? []
+        return allSlugs.length > 1 ? allSlugs.slice(-2, -1)[0]?.slug : ''
+    }, [product])
 
     return (
         <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
@@ -102,7 +108,7 @@ export default function DesktopScreen({
             </ContainerPrimary>
 
             <RelatedProduct
-                categorySlug={product?.category?.slug}
+                categorySlug={relatedSlug}
                 productId={product?.id}
             />
 
@@ -114,6 +120,11 @@ export default function DesktopScreen({
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
+            />
+
+            <SimilarProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
             />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />

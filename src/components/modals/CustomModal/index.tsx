@@ -18,6 +18,7 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { Add } from 'iconsax-react'
 import useParams from '@/components/auth/hooks/useParams'
+import useMounted from '@/hooks/useMounted'
 
 type Props = {
     open?: boolean
@@ -44,7 +45,9 @@ export default function CustomModal({
     isAuth,
     onCloseUrl,
 }: Props) {
-    const {clearParams}=useParams()
+    const mounted = useMounted()
+
+    const { clearParams } = useParams()
     const router = useRouter()
     const dir = useDir()
     const [open, setOpen] = React.useState(false)
@@ -75,10 +78,9 @@ export default function CustomModal({
 
         if (e === false) handleClose()
 
-        if (!!open && !onCloseUrl)
-            clearParams()
-        
+        if (!!open && !onCloseUrl) clearParams()
     }
+    if (!mounted) return <p className="w-full p-0">{trigger}</p>
 
     if (isDesktop) {
         return (
@@ -123,11 +125,8 @@ export default function CustomModal({
                     className
                 )}
             >
-                <div className="flex flex-row justify-between my-2">
-                    <span className='text-2xl font-bold'>
-
-                    {modalName}
-                    </span>
+                <div className="my-2 flex flex-row justify-between">
+                    <span className="text-2xl font-bold">{modalName}</span>
                     <Button variant="ghost" onClick={handleClose}>
                         <Add className="rotate-45 text-black" size={'2rem'} />
                     </Button>
@@ -144,8 +143,8 @@ export default function CustomModal({
         )
     else
         return (
-            <Button className='w-full p-0' variant={'ghost'} onClick={() => setOpen(!open)}>
+            <p className="w-full p-0" onClick={() => setOpen(!open)}>
                 {trigger}
-            </Button>
+            </p>
         )
 }

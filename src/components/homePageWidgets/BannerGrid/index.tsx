@@ -6,11 +6,12 @@ import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import ShowStaticBanner from '../ShowStaticBanner'
 
 interface IBannerGridProps extends WidgetsType<BannerData> {
+    isMobile: boolean
     className?: string
     style: '1' | '2' | '3' | '4'
 }
 
-export const BannerGrid: FC<IBannerGridProps> = (props) => {
+const BannerGrid: FC<IBannerGridProps> = (props) => {
     if (props?.style === '1') {
         return (
             <ContainerPrimary
@@ -21,6 +22,7 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
             >
                 {props?.data?.map((item) => (
                     <ShowStaticBanner
+                        isMobile={props?.isMobile}
                         key={item?.brandId}
                         href={item?.data?.href}
                         img={item?.data?.img?.desktop?.file?.link}
@@ -34,3 +36,5 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
 
     return null
 }
+
+export default BannerGrid

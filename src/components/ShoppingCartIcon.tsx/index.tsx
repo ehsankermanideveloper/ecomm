@@ -1,9 +1,9 @@
-import { ShoppingCart } from 'iconsax-react'
-import type { FC } from 'react'
-import { Badge } from '../ui/badge'
 import { cn } from '@/lib/utils'
 import { selectCart } from '@/redux/cart/cartSlice'
+import { ShoppingCart } from 'iconsax-react'
+import type { FC } from 'react'
 import { useSelector } from 'react-redux'
+import { Badge } from '../ui/badge'
 
 interface indexProps {
     className?: string

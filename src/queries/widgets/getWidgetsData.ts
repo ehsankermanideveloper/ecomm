@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+
 import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
 
 import { ProductPLP } from '../productList/getProductList'

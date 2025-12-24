@@ -16,7 +16,7 @@ import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
 import ShowLocation from './ShowLocation'
 
-export function MegaMenu() {
+export default function MegaMenu() {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const { data: menuData } = useFeaturedCategories()

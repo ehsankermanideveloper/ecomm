@@ -18,7 +18,7 @@ const Footer: FC<indexProps> = ({}) => {
     )
 
     return (
-        <footer>
+        <>
             <div className="mt-auto hidden lg:block">
                 {/* <FeedbackSection /> */}
                 <FooterLinks />
@@ -30,7 +30,7 @@ const Footer: FC<indexProps> = ({}) => {
                     <MobileNavigation />
                 </div>
             )}
-        </footer>
+        </>
     )
 }
 export default Footer

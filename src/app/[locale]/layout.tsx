@@ -12,13 +12,12 @@ import {
     getTranslations,
     setRequestLocale,
 } from 'next-intl/server'
-import dynamic from 'next/dynamic'
+
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
-// import MainLayout from '@/components/layout/mainLayout'
 
 type Props = {
     params: { locale: Locale }
@@ -135,7 +134,6 @@ export default async function LocaleLayout({
     // side is the easiest way to get started
     const messages = await getMessages()
 
-    // const MainLayout = dynamic(() => import('@/components/layout/mainLayout'),{ssr:false})
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
@@ -166,11 +164,10 @@ export default async function LocaleLayout({
                 </>
             )}
 
-            <body className={'flex h-full flex-col'}>
+            <body style={{ position: 'relative',  }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout>
-                            
+                        <MainLayout locale={locale}>
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
