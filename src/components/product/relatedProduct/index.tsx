@@ -40,7 +40,7 @@ const RelatedProduct: FC<RelatedProductProps> = ({
         [translateProduct]
     )
 
-    if ((data?.result?.data?.length ?? 0) === 0) {
+    if ((data?.result?.data?.length ?? 0) < 2) {
         return null
     }
 
