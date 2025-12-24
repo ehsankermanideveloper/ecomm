@@ -54,7 +54,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
                 <Header />
             </Suspense>
 
-            <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
+             <div className="lg:min-h-screen pb-20 lg:pb-0">{children}</div>
             <Footer />
         </div>
     )

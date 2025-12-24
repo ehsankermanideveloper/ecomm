@@ -289,3 +289,21 @@ a[href^='tel:*'] {
     outline: none !important;
     box-shadow: none !important;
 }
+
+.scrollbar-floating {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+.scrollbar-floating::-webkit-scrollbar {
+    width: 6px;
+}
+.scrollbar-floating::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scrollbar-floating::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+.scrollbar-floating::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
