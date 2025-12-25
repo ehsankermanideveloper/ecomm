@@ -1,5 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
 import Image from 'next/image'
@@ -15,7 +16,6 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 type SlideItem = BannerData
 
 type FaqSectionProps = {
-    isMobile: boolean
     slides: SlideItem[]
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     loop?: boolean
@@ -30,9 +30,10 @@ export default function FaqSection({
     autoplay = false,
     loop = false,
     effect = 'slide',
-    isMobile,
+
     className = '',
 }: FaqSectionProps) {
+    const { isDesktop } = useResponsive()
     const mobileBreakPoints = {
         0: { slidesPerView: 1.5, spaceBetween: 20 },
         420: { slidesPerView: 2, spaceBetween: 20 },
@@ -58,7 +59,7 @@ export default function FaqSection({
                   ...(typeof autoplay === 'object' ? autoplay : {}),
               }
             : false,
-        breakpoints: isMobile ? mobileBreakPoints : desktopBreakPoints,
+        breakpoints: !isDesktop ? mobileBreakPoints : desktopBreakPoints,
     }
 
     return (

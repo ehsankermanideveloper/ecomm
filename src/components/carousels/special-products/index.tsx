@@ -4,7 +4,7 @@ import useSpecialProduct from '@/queries/widgets/useSpecialProduct'
 import CarouselProducts from '../products'
 import useUserData from '@/queries/user/useUserData'
 
-export default function SpecialProducts({ isMobile }: { isMobile: boolean }) {
+export default function SpecialProducts() {
     const { accessToken } = useUserData()
     const { data, isFetching } = useSpecialProduct()
     const result = data?.result
@@ -12,7 +12,6 @@ export default function SpecialProducts({ isMobile }: { isMobile: boolean }) {
     if (!accessToken || result?.data?.length === 0) return
     return (
         <CarouselProducts
-            isMobile={isMobile}
             loading={isFetching}
             title={result?.title}
             subTitle={result?.description}

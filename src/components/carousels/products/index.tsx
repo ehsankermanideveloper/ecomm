@@ -12,9 +12,9 @@ import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
 import DiscountCountdown from './DiscountCountdown'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = WidgetsType<ProductPLP> & {
-    isMobile: boolean
     className?: string
     subTitle?: string
     discountTime?: string
@@ -38,7 +38,7 @@ export default function CarouselProducts({
     className,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
-    isMobile,
+
     children,
     icon,
     banner,
@@ -48,6 +48,7 @@ export default function CarouselProducts({
     style = '1',
 }: Props) {
     const id = useIdGen()
+    const { isDesktop } = useResponsive()
 
     const titleNode = useMemo(() => {
         // if (!discountTime) return title
@@ -120,7 +121,7 @@ export default function CarouselProducts({
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
                 className={cn('items-stretch')}
-                banner={isMobile ? undefined : banner}
+                banner={isDesktop ? banner : undefined}
             >
                 {children ??
                     data?.map((product) => (
