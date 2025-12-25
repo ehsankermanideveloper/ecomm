@@ -1,5 +1,6 @@
 import { FieldsValueProduct, Galleries } from '@/components/product/type'
 import { FormattedPrice } from '../types'
+import { OrderTabEnum } from './useOrderCount'
 
 export type Pagination = {
     total?: number
@@ -134,8 +135,22 @@ type Cart = {
     }
 }
 
+export enum OrderStatusTypeEnum {
+    PENDING = 1,
+    PROCESSING = 2,
+    CANCELLED = 3,
+    REJECTED = 4,
+    SHIPPED = 5,
+    DELIVERED = 6,
+    RETURNED = 7,
+    DELIVERED_TO_WAREHOUSE = 9,
+    DISPATCHED = 8,
+    ON_HOLD = 10,
+    REPACKED = 11,
+}
+
 type OrderStatus = {
-    type: 1 | 2 | 3 | 4 | 5 | 6
+    type: OrderStatusTypeEnum
     title: string
     createAt: string
 }
@@ -199,6 +214,7 @@ type OnlinePaymentDetails = {
 
 export type ResultOrder = {
     sentAt?: null
+    orderTab: OrderTabEnum
     trackingCode?: null
     id: string
     createdAt: string
@@ -225,16 +241,6 @@ export type Orders = {
     loading?: boolean
 }
 
-export enum OrderStatusTypeEnum {
-    PENDING = 1,
-    PROCESSING = 2,
-    CANCELLED = 3,
-    REJECTED = 4,
-    SHIPPED = 5,
-    DELIVERED = 6,
-    RETURNED = 7,
-}
-
 export type OrderCountResult = {
     count: string
     type: 1 | 2 | 3 | 4 | 5 | 7 | 8
@@ -247,6 +253,8 @@ export type OrderCount = {
 
 export type ResultOrderDetails = {
     id: string
+    orderCode: string
+    orderTab: OrderTabEnum
     createdAt: string
     shippedAt: null | string
     deliveredAt: null | string
@@ -264,44 +272,5 @@ export type ResultOrderDetails = {
             totalPrice: number
         }
     }
-    items: {
-        id: string
-        qty: number
-        status: 1
-        productInstance: {
-            id: string
-            title: string
-            slug: string
-            uniqueSlug: string
-            price: number
-            formattedPrice: FormattedPrice
-            fieldsValue: {
-                id: string
-                fieldId: string
-                optionId: string
-                value: string
-                type: 'select'
-                field: {
-                    name: string
-                    fieldName: string
-                    affectPrice: true
-                }
-            }[]
-        }
-        product: {
-            id: string
-            modelName: string
-            galleries: {
-                id: string
-                file: {
-                    mimeType: 'image/jpeg'
-                    link: string
-                }
-            }[]
-        }
-        store: {
-            name: string
-            code: string
-        }
-    }[]
+    items:OrderItems[]
 }

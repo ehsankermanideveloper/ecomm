@@ -1,6 +1,6 @@
 'use client'
 import ShowPrice from '@/components/showPrice'
-import { ResultOrder } from '@/queries/order/type'
+import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
 import { format } from 'date-fns'
 import {
     CloseCircle,
@@ -13,44 +13,59 @@ import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
 
 export default function HeaderOrderCard(order: ResultOrder) {
     const t = useTranslations()
-    const { slug, type } = useParams()
+    const { type } = useParams()
 
-    const statusIcons = {
-        awaitingPayment: {
-            icon: Timer,
-            color: '#3570DB',
-            label: t('payment-awaiting'),
-        },
-        current: { icon: MoreCircle, color: '#3570DB', label: t('current') },
-        delivered: {
-            icon: TickCircle,
-            color: '#6DCB23',
-            label: t('order-delivered'),
-        },
-        canceled: {
-            icon: CloseCircle,
-            color: '#DF5D54',
-            label: t('order-canceled'),
-        },
-        returned: {
-            icon: InfoCircle,
-            color: '#E5C60D',
-            label: t('order-returned'),
-        },
+    const createOrderStatusMaterial = (type: OrderTabEnum) => {
+        switch (type) {
+            case OrderTabEnum.CANCELLED:
+                return {
+                    icon: CloseCircle,
+                    color: '#DF5D54',
+                    label: t('order-canceled'),
+                }
+            case OrderTabEnum.RETURNED:
+                return {
+                    icon: CloseCircle,
+                    color: '#DF5D54',
+                    label: t('order-returned'),
+                }
+            case OrderTabEnum.DELIVERED:
+                return {
+                    icon: TickCircle,
+                    color: '#6DCB23',
+                    label: t('order-delivered'),
+                }
+            case OrderTabEnum.PENDING:
+                return {
+                    icon: MoreCircle,
+                    color: '#3570DB',
+                    label: t('order-current'),
+                }
+
+            case OrderTabEnum.PAYMENT_PENDING:
+                return {
+                    icon: Timer,
+                    color: '#3570DB',
+                    label: t('payment-awaiting'),
+                }
+            default:
+                return {
+                    icon: MoreCircle,
+                    color: '#3570DB',
+                    label: t('order-current'),
+                }
+        }
     }
 
     const {
-        icon: StatusIcon,
         color,
+        icon: StatusIcon,
         label,
-    } = statusIcons[String(slug) as keyof typeof statusIcons] || {
-        icon: MoreCircle,
-        color: '#3570DB',
-        label: t('order-current'),
-    }
+    } = createOrderStatusMaterial(order?.orderTab)
 
     return (
         <div className="flex flex-col gap-2 border-b border-grayscale-100 pb-4">
@@ -58,14 +73,7 @@ export default function HeaderOrderCard(order: ResultOrder) {
                 <div className="flex items-center gap-2">
                     <StatusIcon variant="Bold" size="1.5rem" color={color} />
                     <span className="font-semibold text-[#252525] lg:text-lg">
-                        {order?.status?.type === 1 &&
-                        order?.paymentMethod?.handlerName === 'BANK_TRANSFER' &&
-                        order?.paymentStatus === 'PENDING_VERIFICATION'
-                            ? t('pending-verification')
-                            : order?.paymentMethod?.handlerName ===
-                                'BANK_TRANSFER'
-                              ? t('payment-awaiting')
-                              : label}
+                        {label}
                     </span>
                     {type !== 'CANCELLED' &&
                         order?.paymentMethod?.handlerName === 'STRIPE' &&

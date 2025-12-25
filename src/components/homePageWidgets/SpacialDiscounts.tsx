@@ -2,12 +2,10 @@
 import { ProductPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '../containers/primary'
 
-import Image from 'next/image'
 import { Link } from '@/navigation'
-import dynamic from 'next/dynamic'
-const CarouselProducts = dynamic(() => import('../carousels/products'), {
-    ssr: false,
-})
+import Image from 'next/image'
+import useResponsive from '@/lib/useResponsive'
+import CarouselProducts from '../carousels/products'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -22,6 +20,7 @@ export default function SpacialDiscounts({
     href,
     title,
 }: SpacialDiscountsProps) {
+    const { isDesktop } = useResponsive()
     return (
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
@@ -33,10 +32,11 @@ export default function SpacialDiscounts({
                     </Link>
                     <Image
                         alt="Popular Product"
-                        className="w-full"
-                        width={300}
-                        height={300}
-                        src={'/widgets-SpacialDiscounts/2.svg'}
+                        className=""
+                        width={260}
+                        height={320}
+                        src={'/widgets-SpacialDiscounts/2.png'}
+                        unoptimized
                     />
 
                     {/* <DiscountCountdown
@@ -47,6 +47,7 @@ export default function SpacialDiscounts({
                     /> */}
                 </div>
                 <CarouselProducts
+                   
                     data={data}
                     responsive={{
                         320: {

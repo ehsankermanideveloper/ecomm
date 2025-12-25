@@ -1,13 +1,9 @@
 'use client'
 
 import { InitUserDataType } from '@/_types/user'
-import { logoutUser } from '@/queries/auth/logout'
-import { refreshTokenApi } from '@/queries/auth/refreshToken'
-import { clearCartIdFromCookies } from '@/queries/cart/cartId'
-import { getUserDataInit } from '@/queries/user/getUserData'
-import { clearSession, getSession, setSession } from '@/utils/session'
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { getCartData } from '../cart/cartSlice'
+import { setSession } from '@/utils/session'
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+
 import { RootState } from '../store'
 
 interface AuthState {
@@ -26,70 +22,6 @@ const initialState: AuthState = {
     error: null,
 }
 
-export const login = createAsyncThunk(
-    'auth/login',
-    ({
-        accessToken,
-        refreshToken,
-        userInit,
-    }: {
-        accessToken: string
-        refreshToken: string
-        userInit: InitUserDataType
-    }) => {
-        return { accessToken, refreshToken, userInit }
-    }
-)
-
-export const getUser = createAsyncThunk(
-    'auth/getUser',
-    async (_, { dispatch }) => {
-        const response = await getUserDataInit()
-        if (response && response?.success && response?.result) {
-            dispatch(setUser(response?.result))
-        }
-        return true
-    }
-)
-
-export const logout = createAsyncThunk(
-    'auth/logout',
-    async (_, { dispatch }) => {
-        const { refreshToken } = await getSession()
-        if (!refreshToken) return
-        await logoutUser({ refreshToken })
-        await clearSession()
-        dispatch(clearAuth())
-        if (refreshToken) await clearCartIdFromCookies()
-        await dispatch(getCartData()).unwrap()
-    }
-)
-
-export const refreshToken = createAsyncThunk(
-    'auth/refreshToken',
-    async (_, { dispatch }) => {
-        const { refreshToken } = await getSession()
-        if (!refreshToken) {
-            dispatch(logout())
-            throw new Error('No refresh token available')
-        }
-
-        const response = await refreshTokenApi({ token: refreshToken })
-        if (response?.result.accessToken) {
-            const token = response?.result
-            setSession(token)
-            return token.accessToken
-        } else {
-            throw new Error('Failed to refresh token')
-        }
-    }
-)
-
-export const setToken = createAsyncThunk('', async (_, { dispatch }) => {
-    const token = await getSession()
-    return token
-})
-
 const authSlice = createSlice({
     name: 'auth',
     initialState,
@@ -107,94 +39,29 @@ const authSlice = createSlice({
             state.accessToken = null
             state.refreshToken = null
         },
-    },
-    extraReducers: (builder) => {
-        builder
-            .addCase(login.pending, (state) => {
-                state.status = 'loading'
-                state.error = null
-            })
+        login(
+            state,
+            action: PayloadAction<{
+                accessToken: string
+                refreshToken: string
+                userInit: InitUserDataType
+            }>
+        ) {
+            state.status = 'succeeded'
+            state.user = action?.payload?.userInit
+            state.accessToken = action?.payload?.accessToken
+            state.refreshToken = action?.payload?.refreshToken
+            state.error = null
 
-            .addCase(
-                login.fulfilled,
-                (
-                    state,
-                    action: PayloadAction<{
-                        accessToken: string
-                        refreshToken: string
-                        userInit: InitUserDataType
-                    }>
-                ) => {
-                    state.status = 'succeeded'
-                    state.user = action?.payload?.userInit
-                    state.accessToken = action?.payload?.accessToken
-                    state.refreshToken = action?.payload?.refreshToken
-                    state.error = null
-
-                    setSession({
-                        accessToken: action?.payload?.accessToken,
-                        refreshToken: action?.payload?.refreshToken,
-                    })
-                }
-            )
-            .addCase(login.rejected, (state, action) => {
-                state.status = 'failed'
-                state.error = action.error.message || 'Failed to login'
+            setSession({
+                accessToken: action?.payload?.accessToken,
+                refreshToken: action?.payload?.refreshToken,
             })
-            .addCase(logout.pending, (state) => {
-                state.status = 'loading'
-                state.error = null
-            })
-            .addCase(logout.fulfilled, (state) => {
-                state.status = 'idle'
-                state.user = null
-                state.accessToken = null
-                state.refreshToken = null
-                state.error = null
-            })
-            .addCase(logout.rejected, (state, action) => {
-                state.status = 'failed'
-                state.error = action.error.message || 'Failed to logout'
-            })
-            .addCase(refreshToken.pending, (state) => {
-                state.status = 'succeeded'
-                state.error = null
-            })
-            .addCase(
-                refreshToken.fulfilled,
-                (state, action: PayloadAction<string>) => {
-                    state.accessToken = action.payload
-                    state.error = null
-                }
-            )
-            .addCase(refreshToken.rejected, (state, action) => {
-                state.status = 'failed'
-                state.user = null
-                state.accessToken = null
-                state.refreshToken = null
-                state.error = action.error.message || 'Failed to refresh token'
-            })
-            .addCase(
-                setToken.fulfilled,
-                (
-                    state,
-                    action: PayloadAction<{
-                        accessToken?: string
-                        refreshToken?: string
-                    }>
-                ) => {
-                    if (action.payload.accessToken) {
-                        state.accessToken = action.payload.accessToken
-                    }
-                    if (action.payload.refreshToken) {
-                        state.refreshToken = action.payload.refreshToken
-                    }
-                }
-            )
+        },
     },
 })
 
-export const { setUser, clearAuth } = authSlice.actions
+export const { setUser, clearAuth, login } = authSlice.actions
 
 export const selectAuth = (state: RootState) => state.auth
 

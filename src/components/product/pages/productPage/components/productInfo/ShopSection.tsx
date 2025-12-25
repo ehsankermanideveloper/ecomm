@@ -2,6 +2,7 @@ import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { SuggestedInstanceProps } from '@/components/product/type'
+import { Separator } from '@/components/ui/separator'
 
 interface IProps {
     store: SuggestedInstanceProps['store']
@@ -25,16 +26,25 @@ const ShopSection: FC<IProps> = ({ store }) => {
                     height={72}
                 />
 
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-1 flex-col gap-3">
                     <span className="text-md font-semibold md:text-xl">
                         {store.name}
                     </span>
-                    <span className="text-xs font-normal text-grayscale-700 md:text-base">
-                        <span className="font-semibold text-grayscale-950">
-                            {store?.storeSalesCount}{' '}
+
+                    <div className="flex items-center gap-2">
+                        <span className="text-xs font-normal text-grayscale-700 md:text-base">
+                            {store.address?.city?.name}
                         </span>
-                        {t('sold-products')}
-                    </span>
+
+                        <Separator orientation="vertical" className="h-5" />
+
+                        <span className="text-xs font-normal text-grayscale-700 md:text-base">
+                            <span className="font-semibold text-grayscale-950">
+                                {store?.storeSalesCount}{' '}
+                            </span>
+                            {t('sold-products')}
+                        </span>
+                    </div>
                 </div>
             </div>
         </section>

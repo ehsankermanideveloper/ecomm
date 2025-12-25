@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic'
+
 import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
 
 import { ProductPLP } from '../productList/getProductList'
@@ -289,7 +289,8 @@ export default async function getWidgetsData({
         `${apiUrl}/v1/market/widgets`,
         {
             headers: { 'Accept-Language': locale ?? defaultLocale },
-            cache: 'no-store',
+            cache: 'force-cache',
+            next: { revalidate: 5 * 60 },
         }
     ).then((r) => r?.json())
 

@@ -16,6 +16,7 @@ import FavoriteDelete from './FavoriteDelete'
 import { ButtonFavoriteProps } from './type'
 import { cn } from '@/lib/utils'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
+import useUserData from '@/queries/user/useUserData'
 
 export default function ButtonFavorite({
     place,
@@ -26,7 +27,7 @@ export default function ButtonFavorite({
     ...rest
 }: ButtonFavoriteProps) {
     const { setModal } = useShowModal()
-    const userData = useSelector(selectAuth, shallowEqual)
+    const userData = useUserData()
     const user = userData?.user
     const authStatus = userData?.status
 
@@ -41,8 +42,10 @@ export default function ButtonFavorite({
                     item.productInstance?.slug === slug
             )
             setStatus(favoriteItem)
+        } else {
+            setStatus(false)
         }
-    }, [dataFav, slug])
+    }, [dataFav, slug, user])
 
     const handleMutationSuccess = async (newStatus: boolean) => {
         refetch()

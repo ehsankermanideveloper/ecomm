@@ -1,3 +1,4 @@
+'use client'
 import { useMediaQuery } from 'usehooks-ts'
 
 export default function useResponsive() {

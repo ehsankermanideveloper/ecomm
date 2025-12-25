@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, userAgent } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 import type { Locale } from './i18n/routing'
@@ -23,6 +23,12 @@ function stripLocalePrefix(pathname: string) {
 }
 
 export default async function middleware(req: NextRequest) {
+    const ua = userAgent(req)
+  const deviceType = ua.device.type // 'mobile' | 'tablet' | undefined
+  const isMobile = deviceType === 'mobile' || deviceType === 'tablet'
+  const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
+
+
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
     const needsAuth = protectedRoutes.some(
         (r) => nakedPath === r || nakedPath.startsWith(r + '/')
@@ -145,7 +151,9 @@ export default async function middleware(req: NextRequest) {
         }
     }
 
-    return intlMiddleware(req)
+     const intlRes = intlMiddleware(req)
+  intlRes.headers.set('x-device', deviceHeaderValue)
+  return intlRes
 }
 
 export const config = {
