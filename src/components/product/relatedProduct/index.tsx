@@ -48,8 +48,7 @@ const RelatedProduct: FC<RelatedProductProps> = ({
 
     return (
         <ContainerPrimary className="px-0">
-            <CarouselProducts
-              
+            <CarouselProducts              
                 title={data?.result?.title}
                 subTitle={data?.result?.description}
                 data={data?.result?.data}
