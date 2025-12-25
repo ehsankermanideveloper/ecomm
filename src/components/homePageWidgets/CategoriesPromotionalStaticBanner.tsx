@@ -1,10 +1,9 @@
 'use client'
-import { cn } from '@/lib/utils'
-import Image from 'next/image'
-import React from 'react'
-import ContainerPrimary from '../containers/primary'
-import Title from './Title'
 import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import {
     A11y,
     Autoplay,
@@ -13,13 +12,12 @@ import {
     Pagination,
 } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { BannerData } from '@/queries/widgets/getWidgetsData'
-import { Link } from '@/navigation'
+import ContainerPrimary from '../containers/primary'
+import Title from './Title'
 
 type SlideItem = BannerData
 
 type CategoriesPromotionalStaticBannerProps = {
-    isMobile: boolean
     data: SlideItem[]
     className?: string
     title?: string
@@ -27,11 +25,13 @@ type CategoriesPromotionalStaticBannerProps = {
 
 export default function CategoriesPromotionalStaticBanner({
     data,
-    isMobile,
+
     title,
     className,
 }: CategoriesPromotionalStaticBannerProps) {
-    if (!isMobile)
+    const { isDesktop } = useResponsive()
+
+    if (isDesktop)
         return (
             <ContainerPrimary
                 className={cn('grid grid-cols-12 gap-5', className)}
@@ -77,7 +77,7 @@ export default function CategoriesPromotionalStaticBanner({
             <div
                 className={`hero-carousel ${className}`}
                 style={{
-                    aspectRatio: !isMobile ? '24/5' : '12/8',
+                    aspectRatio: isDesktop ? '24/5' : '12/8',
                 }}
             >
                 <Swiper

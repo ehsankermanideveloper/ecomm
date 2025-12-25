@@ -1,12 +1,13 @@
+'use client'
 import { cn } from '@/lib/utils'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
 import Image from 'next/image'
 import Title from '../carousels/carousel/Title'
 import ContainerPrimary from '../containers/primary'
 import { Skeleton } from '../ui/skeleton'
+import useResponsive from '@/lib/useResponsive'
 
 type ServicesWidgetProps = {
-    isMobile: boolean
     data: BannerData[]
     className?: string
     title?: string
@@ -14,22 +15,20 @@ type ServicesWidgetProps = {
 }
 
 export default function ServicesWidget({
-    isMobile,
     data,
     className,
     title,
     subTitle,
 }: ServicesWidgetProps) {
-    const gridTemplateColumns = !isMobile
-        ? `repeat(${data?.length}, minmax(0, 1fr))`
-        : 'repeat(2, minmax(0, 1fr))'
-
+    const { isDesktop } = useResponsive()
     return (
         <ContainerPrimary>
             {title && <Title title={title} subTitle={subTitle} />}
             <div
-                className={cn('grid gap-6 max-lg:mt-4', className)}
-                style={{ gridTemplateColumns }}
+                className={cn(
+                    'grid grid-cols-2 gap-6 max-lg:mt-4 lg:grid-cols-[repeat(auto-fill,_minmax(0,_1fr))]',
+                    className
+                )}
             >
                 {data?.map((item) => (
                     <div
@@ -37,8 +36,8 @@ export default function ServicesWidget({
                         className="flex flex-col items-center gap-3"
                     >
                         <Image
-                            width={!isMobile ? 72 : 60}
-                            height={!isMobile ? 72 : 60}
+                            width={isDesktop ? 72 : 60}
+                            height={isDesktop ? 72 : 60}
                             src={item?.data?.img?.desktop?.file?.link}
                             alt={item.data?.img?.desktop?.caption as string}
                             unoptimized
@@ -54,23 +53,23 @@ export default function ServicesWidget({
 }
 
 export function ServicesWidgetSkeleton({
-    isMobile,
     itemsCount = 4,
     className,
     title,
     subTitle,
 }: {
-    isMobile: boolean
     itemsCount?: number
     className?: string
     title?: string
     subTitle?: string
 }) {
-    const gridTemplateColumns = !isMobile
+    const { isDesktop } = useResponsive()
+  
+    const gridTemplateColumns = isDesktop
         ? `repeat(${itemsCount}, minmax(0, 1fr))`
         : 'repeat(2, minmax(0, 1fr))'
-    const width = !isMobile ? 72 : 60
-    const height = !isMobile ? 72 : 60
+    const width = isDesktop ? 72 : 60
+    const height = isDesktop ? 72 : 60
     return (
         <ContainerPrimary>
             {title && (

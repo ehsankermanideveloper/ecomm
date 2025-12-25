@@ -1,18 +1,20 @@
+'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import { Skeleton } from '@/components/ui/skeleton'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = {
     className?: string
-    skeletonCount?: number
 }
 
-export default function CarouselLoadingSsr({
-    className,
-    skeletonCount = 4,
-}: Props) {
+export default function CarouselLoadingSsr({ className }: Props) {
+    const { isDesktop } = useResponsive()
+    const skeletonCount = isDesktop ? 6 : 2
     return (
         <ContainerPrimary>
-            <div className={`items-stretch flex flex-row justify-center gap-4 ${className}`}>
+            <div
+                className={`flex flex-row items-stretch justify-center gap-4 ${className}`}
+            >
                 {Array.from({ length: skeletonCount }).map((_, i) => (
                     <div key={i} className={`relative h-auto p-2 ${className}`}>
                         <Skeleton className="relative aspect-square flex-1 rounded-2xl" />

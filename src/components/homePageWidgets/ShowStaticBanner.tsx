@@ -1,3 +1,4 @@
+'use client'
 import Image from 'next/image'
 import ContainerPrimary from '../containers/primary'
 
@@ -5,9 +6,9 @@ import { Link } from '@/navigation'
 import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import { Skeleton } from '../ui/skeleton'
 import Title from './Title'
+import useResponsive from '@/lib/useResponsive'
 
 type ShowStaticBannerProps = {
-    isMobile: boolean
     className?: string
     img?: string | StaticImport
     imgMobile?: string | StaticImport
@@ -17,18 +18,19 @@ type ShowStaticBannerProps = {
 }
 export default function ShowStaticBanner({
     img,
-    isMobile,
+
     imgMobile,
     className,
     title,
     href,
     alt,
 }: ShowStaticBannerProps) {
+    const { isDesktop } = useResponsive()
+    const isMobile = !isDesktop
     const imgSrc = (!isMobile ? img : imgMobile ?? img) as string | StaticImport
     const width = !isMobile ? 1400 : 1200
     const height = !isMobile ? 230 : 900
 
-    
     if (!isMobile)
         return (
             <ContainerPrimary className={className}>
@@ -71,12 +73,14 @@ export default function ShowStaticBanner({
     )
 }
 
-export function ShowStaticBannerLoading({ isMobile }: ShowStaticBannerProps) {
+export function ShowStaticBannerLoading() {
+    const { isDesktop } = useResponsive()
+    const isMobile = !isDesktop
     const width = !isMobile ? 1400 : '100%'
     const height = !isMobile ? 230 : '230px'
 
     return (
-        <ContainerPrimary className='max-w-[1400px] mx-auto '>
+        <ContainerPrimary className="mx-auto max-w-[1400px]">
             <Skeleton style={{ width, height }} />
         </ContainerPrimary>
     )
