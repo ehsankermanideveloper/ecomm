@@ -43,6 +43,9 @@ import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
 import useOrderList from '@/queries/order/useOrderCount'
 import { SelectedValue } from 'react-day-picker'
+import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
+import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
+import { addDays, format } from 'date-fns'
 
 type Props = {
     orderDate: string | undefined
@@ -67,15 +70,9 @@ export default function BankPaymentConfirmation({
     const [isSubmit, setIsSubmit] = useState(false)
     const [referenceCode, setReferenceCode] = useState<string | undefined>()
     const [amount, setAmount] = useState<string | undefined>()
-    const [date, setDate] = useState<SelectedValue<{ mode: 'single' }>>()
-    const [openCalendar, setOpenCalendar] = useState<boolean>(false)
+    const [date, setDate] = useState<string>()
 
     const { orderCounts } = useOrderList(type as string)
-    const refCalendar = useRef<HTMLDivElement>(null)
-
-    useOnClickOutside(refCalendar, () => {
-        setOpenCalendar(false)
-    })
 
     const { data: countryData } = useOrderCountry(orderCode)
 
@@ -133,9 +130,10 @@ export default function BankPaymentConfirmation({
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
+        shouldFocusError: false,
     })
 
-    const { setValue } = form
+    const { setValue, handleSubmit,formState:{errors} } = form
 
     useEffect(() => {
         if (paymentDue) {
@@ -143,12 +141,12 @@ export default function BankPaymentConfirmation({
         }
     }, [paymentDue])
 
-    useEffect(() => {
-        setOpenCalendar(false)
-        if (date) setValue('date', date.toISOString())
-    }, [date])
+    useEffect(()=>{
+        console.log({errors})
+    },[errors])
 
     function onSubmit(data: z.infer<typeof FormSchema>) {
+        console.log({ data })
         if (!filesID?.[0]?.id) {
             setErrorFile(t('receipt-image-placeholder'))
             return
@@ -208,7 +206,7 @@ export default function BankPaymentConfirmation({
         }
     }, [filesID])
 
-    const isJalaali = locale === 'fa-AF' || locale === 'ps'
+ 
 
     return (
         <div
@@ -224,12 +222,12 @@ export default function BankPaymentConfirmation({
             <p className="text-lg font-semibold text-base-black">
                 {t('bank-payment-confirmation')}
             </p>
-
+            <input
+                style={{ opacity: '0%', width: 'full', height: '0px' }}
+                autoFocus
+            />
             <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className="relative w-full"
-                >
+                <form className="relative w-full">
                     <div
                         className={cn(
                             'relative w-full space-y-6 overflow-y-auto',
@@ -238,43 +236,20 @@ export default function BankPaymentConfirmation({
                         style={{ maxHeight: maxHeightForm ?? 'auto' }}
                     >
                         <FormItem className="relative col-span-12 flex flex-col">
-                            <FormLabel className="text-grayscale-800">
-                                {t('payment-transfer-date')}
-                            </FormLabel>
-                            <FormControl>
-                                <Button
-                                    type="button"
-                                    onClick={() => setOpenCalendar(true)}
-                                    variant={'outline'}
-                                    className={cn(
-                                        'w-full pl-3 text-left font-normal',
-                                        !date && 'text-muted-foreground'
-                                    )}
-                                >
-                                    {date ? (
-                                        isJalaali ? (
-                                            moment(date).format('jYYYY/jMM/jDD')
-                                        ) : (
-                                            moment(date).format('YYYY/MM/DD')
-                                        )
-                                    ) : (
-                                        <span>{t('pick-date')}</span>
-                                    )}
-                                    <CalendarIcon className="ms-auto h-4 w-4 opacity-50" />
-                                </Button>
-                            </FormControl>
-                            {openCalendar && (
-                                <div
-                                    ref={refCalendar}
-                                    className="absolute start-4 top-full mt-2 inline-block max-w-max"
-                                >
-                                    <CustomCalendar
-                                        mode="single"
-                                        selected={date}
-                                        onSelect={setDate}
-                                    />
-                                </div>
-                            )}
+                            <FaEnDatePicker
+                                label={t('payment-transfer-date')}
+                                lang={
+                                    (locale as keyof CalendarLocale) ?? 'fa-AF'
+                                }
+                                onChange={(e) =>{
+                                    setValue('date',e)
+                                    setDate(e)}}
+                                value={date}
+                                maxDate={format(
+                                    addDays(new Date(), 1),
+                                    'yyyy-MM-dd'
+                                )}
+                            />
                             <FormMessage />
                         </FormItem>
 
@@ -399,7 +374,8 @@ export default function BankPaymentConfirmation({
 
                     <div className="sticky bottom-0 z-10 bg-white pt-6">
                         <Button
-                            type="submit"
+                            type="button"
+                            onClick={handleSubmit(onSubmit)}
                             className="w-full rounded-xl"
                             disabled={!isSubmit}
                         >

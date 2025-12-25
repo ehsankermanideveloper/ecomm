@@ -1,134 +1,19 @@
-'use client'
-import { MegaMenu } from '@/components/megaMenu'
-import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCategories'
-import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
-import SearchInput from '@/components/SearchInput'
-import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import CartIcon from '@/components/cartIcon/CartIcon'
-import { cn } from '@/lib/utils'
-import { Link, usePathname } from '@/navigation'
-import { useRouter } from 'next/navigation'
-import { ArrowRight, More, NoteRemove } from 'iconsax-react'
-import { useState, type FC } from 'react'
-import HeadUp from './HeadUp'
-import Modal2 from '@/components/modals/modal2'
-import { useTranslations } from 'next-intl'
-import { Separator } from '@/components/ui/separator'
-import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
-import { CreateTicket } from '@/components/ticketing'
-import { Button } from '@/components/ui/button'
+import { headers } from 'next/headers'
+import DesktopHeader from './DesktopHeader'
+import MobileHeader from './MobileHeader'
+import { Locale } from '@/i18n/routing'
 
-interface indexProps {
-    mobile?: boolean
-    lg?: boolean
-    mobileMenu?: boolean
-}
-
-const Header: FC<indexProps> = ({
-    mobile = false,
-    lg = false,
-    mobileMenu = false,
-}) => {
-    const pathname = usePathname()
-    const router = useRouter()
-    const t = useTranslations()
-
-    const [open, setOpen] = useState<boolean>(false)
+export default function Header({ locale }: { locale: Locale }) {
+    const pathname = headers().get('x-pathname') || '' 
 
     if (pathname.includes('/landing/seller')) {
-        return
+        return null
     }
+
     return (
         <>
-            {lg && (
-                <>
-                    <HeadUp className="sticky top-0 z-50 w-full border-b border-grayscale-100 bg-white py-4" />
-                    <MegaMenu />
-                </>
-            )}
-
-            <div
-                className={cn(
-                    'sticky top-0 z-50 hidden w-full flex-col gap-2 bg-white py-2',
-                    mobile && 'flex lg:hidden'
-                    // mobileMenu && 'pt-20'
-                )}
-            >
-                {mobileMenu && <MobileMenu />}
-                {pathname.startsWith('/product/') ? (
-                    <div className="flex w-full items-center justify-between px-4 py-3">
-                        <button onClick={() => router.back()}>
-                            <ArrowRight size="24" />
-                        </button>
-                        <div className="flex items-center gap-6">
-                            <Link
-                                href={'/cart' as any}
-                                className="flex items-center justify-center"
-                            >
-                                <CartIcon />
-                            </Link>
-
-                            <Link
-                                href={'/dashboard/myList' as any}
-                                className="flex items-center justify-center"
-                            >
-                                <WishlistIcon />
-                            </Link>
-
-                            <button onClick={() => setOpen(true)}>
-                                <More size="24" className="rotate-90" />
-                            </button>
-                        </div>
-
-                        <Modal2
-                            className="p-0"
-                            direction="bottom"
-                            open={open}
-                            onClose={() => setOpen(false)}
-                            trigger={''}
-                            component={() => (
-                                <div className="flex flex-col gap-1 pb-6">
-                                    <span className="text-center text-lg font-bold text-grayscale-950">
-                                        {t('more-options')}
-                                    </span>
-
-                                    <Separator className="my-2" />
-
-                                    <ModalShareLinkSocial label={t('share')} />
-
-                                    <CreateTicket
-                                        trigger={
-                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
-                                                <NoteRemove size="20" />
-                                                <span className="text-sm font-semibold">
-                                                    {t('Report-This-item')}
-                                                </span>
-                                            </Button>
-                                        }
-                                    />
-                                </div>
-                            )}
-                        />
-                    </div>
-                ) : (
-                    <div className="flex w-full items-stretch">
-                        <SearchInput />
-                        <Link
-                            href={'/dashboard/myList' as any}
-                            className="me-4 flex items-center justify-center rounded-lg border p-1.5"
-                        >
-                            <WishlistIcon />
-                        </Link>
-                    </div>
-                )}
-            </div>
-
-            {mobileMenu && (
-                <div className="lg:hidden">
-                    <MobileFeaturedCategories />
-                </div>
-            )}
+            <DesktopHeader locale={locale} />
+            <MobileHeader pathname={pathname} />
         </>
     )
 }
-export default Header

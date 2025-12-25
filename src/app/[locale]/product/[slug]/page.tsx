@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import ProductPage from '@/components/product/pages/productPage'
 import { Metadata } from 'next'
+import { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
@@ -101,8 +102,8 @@ export async function generateMetadata({
     const index = p?.seoIndex ?? true
     const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
-              url: g.file?.link,
-              alt: g?.file?.altText || p.name,
+              url: g?.file?.link,
+              alt: g?.file?.altText || p?.name,
           }))
         : []
     const keywords = p?.seoKeywords

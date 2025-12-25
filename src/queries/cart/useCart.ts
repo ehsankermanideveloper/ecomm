@@ -1,13 +1,8 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
-import {
-    CartData,
-    getCartData,
-    selectCart,
-    setCart,
-} from '@/redux/cart/cartSlice'
+import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -444,18 +439,23 @@ export const useCartActions = () => {
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
-    const getData = async () => {
-        await dispatchFunc(getCartData())
-    }
+    const getData = useMutation({
+        mutationFn: getCartAPI,
+    })
+
+    useEffect(() => {
+        if (getData?.data?.success && getData?.data?.result) {
+            dispatchFunc(setCart(getData?.data?.result))
+        }
+    }, [getData?.data?.result])
 
     const setCartData = async (cart: CartData) => {
-        dispatchFunc(setCart(cart))
+        getData?.mutate()
+        // dispatchFunc(setCart(cart))
     }
 
-    const refetch = async () => {
-        setLoading(true)
-        await getData()
-        setLoading(false)
+    const refetch = () => {
+        getData.mutate()
     }
 
     const addToCart = useMutation({
@@ -465,12 +465,12 @@ export const useCartActions = () => {
         },
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else toast.error(data?.snackbar?.message)
             setLoading(false)
         },
         onError: (error: any) => {
-            getData()
+            refetch()
             toast.error('Something went wrong!')
         },
     })
@@ -482,9 +482,9 @@ export const useCartActions = () => {
         },
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else {
-                getData()
+                refetch()
                 toast.error(data?.snackbar?.message)
             }
             setLoading(false)
@@ -497,10 +497,10 @@ export const useCartActions = () => {
         mutationFn: updateCartItemQuantityAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else {
                 toast.error(data?.snackbar?.message)
-                getData()
+                refetch()
             }
             setLoading(false)
         },
@@ -516,7 +516,7 @@ export const useCartActions = () => {
         },
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else toast.error(data?.snackbar?.message)
             setLoading(false)
         },
@@ -529,10 +529,10 @@ export const useCartActions = () => {
         mutationFn: mergeCartAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else {
                 toast.error(data?.snackbar?.message)
-                getData()
+                refetch()
             }
             setLoading(false)
         },
@@ -547,7 +547,7 @@ export const useCartActions = () => {
 
             onSuccess: async (data) => {
                 if (data?.success && data?.result) {
-                    dispatchFunc(setCart(data.result))
+                    setCartData(data.result)
                 } else {
                     toast.error(data?.snackbar?.message)
                     // getData()
@@ -555,7 +555,7 @@ export const useCartActions = () => {
                 setLoading(false)
             },
             onError: (error: any) => {
-                getData()
+                refetch()
                 toast.error(error.message)
             },
         })
@@ -583,7 +583,7 @@ export const useCartActions = () => {
         },
         onError: (error: any) => {
             setLoading(false)
-            getData()
+            refetch()
         },
     })
 
@@ -604,7 +604,7 @@ export const useCartActions = () => {
 
         onError: (error: any) => {
             setLoading(false)
-            getData()
+            refetch()
         },
     })
 
@@ -612,10 +612,10 @@ export const useCartActions = () => {
         mutationFn: addDiscountCartApi,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else {
                 toast.error(data?.snackbar?.message)
-                getData()
+                refetch()
             }
             setLoading(false)
         },
@@ -624,10 +624,10 @@ export const useCartActions = () => {
         mutationFn: deleteDiscountCartApi,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
-                dispatchFunc(setCart(data.result))
+                setCartData(data.result)
             } else {
                 toast.error(data?.snackbar?.message)
-                getData()
+                refetch()
             }
             setLoading(false)
         },

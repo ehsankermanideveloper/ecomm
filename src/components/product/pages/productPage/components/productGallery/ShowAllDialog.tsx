@@ -88,10 +88,10 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
                         <div className="flex flex-col items-center gap-6">
                             <div className="relative aspect-square w-full max-w-[600px] rounded-[20px] bg-[#F2F2F2]">
                                 <Image
-                                    key={selectedGallery.id}
-                                    src={selectedGallery.link}
+                                    key={selectedGallery?.id}
+                                    src={selectedGallery?.link}
                                     alt={
-                                        selectedGallery.altText ||
+                                        selectedGallery?.altText ||
                                         product?.name ||
                                         ''
                                     }

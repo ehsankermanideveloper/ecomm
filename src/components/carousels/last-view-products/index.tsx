@@ -9,6 +9,7 @@ export default function LastViewProducts() {
 
     return (
         <CarouselProducts
+           
             loading={isFetching}
             title={carouselData?.title}
             subTitle={carouselData?.description}

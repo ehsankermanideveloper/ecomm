@@ -25,12 +25,12 @@ const ReturnPolicy: FC = () => {
                 </AccordionTrigger>
 
                 <AccordionContent>
-                    <span className="block text-sm text-grayscale-800">
+                    {/* <span className="block text-sm text-grayscale-800">
                         {t('return-policy-1')}
                     </span>
                     <span className="block text-sm text-grayscale-800">
                         {t('return-policy-2')}
-                    </span>
+                    </span> */}
                     <span className="block text-sm text-grayscale-800">
                         {t.rich('return-policy-3', {
                             link: (chunks) => (

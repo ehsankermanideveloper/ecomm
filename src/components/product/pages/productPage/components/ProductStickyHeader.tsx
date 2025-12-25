@@ -24,10 +24,10 @@ const ProductStickyHeader: FC<IProps> = ({ isVisible }) => {
                 <div className="flex items-center gap-4">
                     <Image
                         className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                        src={product?.galleries?.[0]?.file?.link || ''}
+                        src={selectedInstance?.gallery?.[0]?.file?.link || ''}
                         alt={
-                            product?.galleries?.[0]?.file?.altText ||
-                            product?.name ||
+                            selectedInstance?.gallery?.[0]?.file?.altText ||
+                            selectedInstance?.name ||
                             ''
                         }
                         width={64}

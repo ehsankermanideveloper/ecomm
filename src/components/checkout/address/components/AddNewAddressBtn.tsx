@@ -6,11 +6,10 @@ import { Add, LocationAdd } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 
 import useResponsive from '@/lib/useResponsive'
+import { useAddresses } from '@/queries/addresses/addresses'
+import { useCartActions } from '@/queries/cart/useCart'
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
-import { useAppDispatch } from '@/redux/store'
-import { getCartData } from '@/redux/cart/cartSlice'
-import { useAddresses } from '@/queries/addresses/addresses'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -29,25 +28,9 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const { refetch } = useAddresses()
+    const { getData } = useCartActions()
 
-    const dispatchFunc = useAppDispatch()
     const [isOpen, setIsOpen] = useState(false)
-
-    const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
-            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                    <LocationAdd size={20} />
-                </div>
-            </div>
-            <div>
-                <p className="text-lg font-semibold">{t('address-add-new')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('address-add-new-here')}
-                </p>
-            </div>
-        </div>
-    )
 
     const ButtonDesktop = () => (
         <Button
@@ -82,16 +65,15 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
         <Modal2
             open={isOpen}
             trigger={triggerComponent ?? <Trigger />}
-            modalName=""
+            modalName={''}
             onClose={() => setIsOpen(false)}
             component={
                 <div className="z-20 h-full overflow-y-auto">
-                    <HeaderComponent />
                     {/* <NewAddress addToCart={addToCart} /> */}
                     <AddNewAddressModal
                         onClose={() => {
                             setIsOpen(false)
-                            dispatchFunc(getCartData())
+                            getData.mutate()
                             refetch()
                         }}
                         className="px-4"
