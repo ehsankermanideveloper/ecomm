@@ -82,7 +82,7 @@ export default function Carousel(props: Props) {
 
                 {banner && (
                     <ShowStaticBanner
-                        isMobile={!isDesktop}
+                     
                         href={banner?.data?.href}
                         img={banner?.data?.img?.desktop?.file?.link}
                         imgMobile={banner?.data?.img?.mobile?.file?.link}

@@ -47,7 +47,7 @@ export default function SpacialDiscounts({
                     /> */}
                 </div>
                 <CarouselProducts
-                    isMobile={!isDesktop}
+                   
                     data={data}
                     responsive={{
                         320: {
