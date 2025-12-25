@@ -26,14 +26,14 @@ export default function ServicesWidget({
             {title && <Title title={title} subTitle={subTitle} />}
             <div
                 className={cn(
-                    'grid grid-cols-2 gap-6 max-lg:mt-4 lg:grid-cols-[repeat(auto-fill,_minmax(0,_1fr))]',
+                    'grid grid-cols-2 gap-6 max-lg:mt-4 lg:grid-cols-4',
                     className
                 )}
             >
                 {data?.map((item) => (
                     <div
                         key={item?.id}
-                        className="flex flex-col items-center gap-3"
+                        className="col-span-1 flex flex-col items-center gap-3"
                     >
                         <Image
                             width={isDesktop ? 72 : 60}
@@ -64,7 +64,7 @@ export function ServicesWidgetSkeleton({
     subTitle?: string
 }) {
     const { isDesktop } = useResponsive()
-  
+
     const gridTemplateColumns = isDesktop
         ? `repeat(${itemsCount}, minmax(0, 1fr))`
         : 'repeat(2, minmax(0, 1fr))'
