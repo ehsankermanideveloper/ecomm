@@ -1,14 +1,13 @@
+import ProductPage from '@/components/product/pages/productPage'
 import { Locale, routing } from '@/i18n/routing'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
+import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import ProductPage from '@/components/product/pages/productPage'
-import { Metadata } from 'next'
-import { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 function stripHtml(input?: string | { html?: string } | null): string {
     if (!input) return ''
@@ -17,11 +16,6 @@ function stripHtml(input?: string | { html?: string } | null): string {
         .replace(/<[^>]*>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
-}
-
-function truncate(input: string, max = 160): string {
-    if (input.length <= max) return input
-    return input.slice(0, max - 1).trimEnd() + '…'
 }
 
 function toAFN(value?: number | string | null): string | undefined {
@@ -98,8 +92,8 @@ export async function generateMetadata({
         p?.seoCanonicalTag || isDefaultLocale
             ? `/product/${slug}`
             : `/${locale}/product/${slug}`
-    const follow = p?.seoFollow ?? true
-    const index = p?.seoIndex ?? true
+    const follow = p?.seoFollow ?? process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN
+    const index = p?.seoIndex ?? process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN
     const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
               url: g?.file?.link,
