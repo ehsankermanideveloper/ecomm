@@ -18,7 +18,6 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import dynamic from 'next/dynamic'
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
 import SpecialProducts from '../carousels/special-products'
-import HeroCarousel from './heroCarousel/HeroCarousel'
 import HeroCarouselLoading from './heroCarousel/HeroCarouselLoading'
 
 type HomePageWidgetsProps = {
