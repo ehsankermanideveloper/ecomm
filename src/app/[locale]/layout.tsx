@@ -73,13 +73,13 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
+                fa: `${SITE_ORIGIN}`,
+                'fa-AF': `${SITE_ORIGIN}`,
+                ps: `${SITE_ORIGIN}/ps`,
+                'ps-AF': `${SITE_ORIGIN}/ps`,
+                en: `${SITE_ORIGIN}/en`,
+                'en-AF': `${SITE_ORIGIN}/en`,
+                'x-default': `${SITE_ORIGIN}`,
             },
         },
         robots: {
