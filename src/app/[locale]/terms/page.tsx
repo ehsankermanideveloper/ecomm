@@ -3,7 +3,7 @@ import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
