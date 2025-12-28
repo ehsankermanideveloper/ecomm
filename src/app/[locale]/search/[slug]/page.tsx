@@ -41,7 +41,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const { slug, locale } = params
 
     const t = await getTranslations({ locale })
@@ -58,13 +58,15 @@ export async function generateMetadata({
     const description =
         category?.metaDescription ||
         `خرید آنلاین ${category?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${category?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+
     const canonical = category?.seoCanonicalTag
         ? category.seoCanonicalTag
         : isDefaultLocale
           ? `/search/${slug}`
           : `/${locale}/search/${slug}`
-    const follow = category?.seoFollow ?? true
-    const index = category?.seoIndex ?? true
+
+    const follow = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? category?.seoFollow : false
+    const index = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? category?.seoIndex : false
     const imageUrl = category?.image?.link || '/logo.png'
     const keywords = category?.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())

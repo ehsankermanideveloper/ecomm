@@ -1,9 +1,10 @@
 import AboutUs from '@/components/aboutUs'
 import { LocaleCode } from '@/hooks/useLocale'
 import { routing } from '@/i18n/routing'
+import { ro } from 'date-fns/locale'
 import { getTranslations } from 'next-intl/server'
 
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
@@ -27,6 +28,10 @@ export async function generateMetadata({
                 'en-AF': `${SITE_ORIGIN}/en/about-us`,
                 'x-default': `${SITE_ORIGIN}/about-us`,
             },
+        },
+        robots: {
+            index: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
+            follow: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
         },
     }
 }
