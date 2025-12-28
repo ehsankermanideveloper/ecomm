@@ -131,9 +131,9 @@ export default function HeroCarousel({
                                     className="slide-img"
                                     src={!isDesktop ? mobileSrc : desktopSrc}
                                     alt={`slide-${idx + 1}`}
-                                    width={isDesktop?1400:400}
-                                    height={isDesktop?300:100}
-                                    
+                                    // width={isDesktop?1400:400}
+                                    // height={isDesktop?300:100}
+                                    fill
                                     // reserve correct responsive behavior
                                     // sizes="(min-width: 1024px) 1312px, 100vw"
                                     // reduce “first slide” late paint
