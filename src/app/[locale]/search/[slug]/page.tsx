@@ -41,7 +41,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const { slug, locale } = params
 
     const t = await getTranslations({ locale })
@@ -63,8 +63,8 @@ export async function generateMetadata({
         : isDefaultLocale
           ? `/search/${slug}`
           : `/${locale}/search/${slug}`
-    const follow = category?.seoFollow ?? true
-    const index = category?.seoIndex ?? true
+    const follow = category?.seoFollow ?? process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN
+    const index = category?.seoIndex ?? process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN
     const imageUrl = category?.image?.link || '/logo.png'
     const keywords = category?.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())
