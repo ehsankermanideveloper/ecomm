@@ -39,7 +39,7 @@ export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -73,18 +73,18 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
+                fa: `${SITE_ORIGIN}`,
+                'fa-AF': `${SITE_ORIGIN}`,
+                ps: `${SITE_ORIGIN}/ps`,
+                'ps-AF': `${SITE_ORIGIN}/ps`,
+                en: `${SITE_ORIGIN}/en`,
+                'en-AF': `${SITE_ORIGIN}/en`,
+                'x-default': `${SITE_ORIGIN}`,
             },
         },
         robots: {
-            index: true,
-            follow: true,
+            index: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
+            follow: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
         },
         openGraph: {
             type: 'website',
