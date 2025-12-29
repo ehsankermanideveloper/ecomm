@@ -2,8 +2,10 @@ import { Children } from '@/_types'
 
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
+import MainLayout from '@/components/layout/mainLayout'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -38,8 +40,9 @@ export const viewport: Viewport = {
 export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN =  'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -73,18 +76,18 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
+                fa: `${SITE_ORIGIN}`,
+                'fa-AF': `${SITE_ORIGIN}`,
+                ps: `${SITE_ORIGIN}/ps`,
+                'ps-AF': `${SITE_ORIGIN}/ps`,
+                en: `${SITE_ORIGIN}/en`,
+                'en-AF': `${SITE_ORIGIN}/en`,
+                'x-default': `${SITE_ORIGIN}`,
             },
         },
         robots: {
-            index: true,
-            follow: true,
+            index: isProduction,
+            follow: isProduction,
         },
         openGraph: {
             type: 'website',

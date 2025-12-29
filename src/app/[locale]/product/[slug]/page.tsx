@@ -8,7 +8,7 @@ import { Metadata } from 'next'
 import { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 function stripHtml(input?: string | { html?: string } | null): string {
     if (!input) return ''
@@ -82,6 +82,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: Locale }
 }): Promise<Metadata> {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations()
     const { slug, locale } = params
 
@@ -98,8 +99,8 @@ export async function generateMetadata({
         p?.seoCanonicalTag || isDefaultLocale
             ? `/product/${slug}`
             : `/${locale}/product/${slug}`
-    const follow = p?.seoFollow ?? true
-    const index = p?.seoIndex ?? true
+    const follow = isProduction ? p?.seoFollow : false
+    const index = isProduction ? p?.seoIndex : false
     const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
               url: g?.file?.link,
