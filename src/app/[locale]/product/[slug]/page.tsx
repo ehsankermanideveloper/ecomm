@@ -82,6 +82,7 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: Locale }
 }): Promise<Metadata> {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations()
     const { slug, locale } = params
 
@@ -98,8 +99,8 @@ export async function generateMetadata({
         p?.seoCanonicalTag || isDefaultLocale
             ? `/product/${slug}`
             : `/${locale}/product/${slug}`
-    const follow = p?.seoFollow ?? true
-    const index = p?.seoIndex ?? true
+    const follow = isProduction ? p?.seoFollow : false
+    const index = isProduction ? p?.seoIndex : false
     const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
               url: g?.file?.link,
