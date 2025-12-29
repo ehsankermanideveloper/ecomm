@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -18,6 +19,7 @@ import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
 import { Separator } from '@/components/ui/separator'
 import { openReviewsCount } from '@/const/product'
+import SimilarProduct from '../../similarProduct'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -44,6 +46,11 @@ export default function MobileScreen({
     faqList,
     videoLink,
 }: IProps) {
+    const relatedSlug = useMemo(() => {
+        let allSlugs = product?.category?.hierarchyCategories ?? []
+        return allSlugs.length > 1 ? allSlugs.slice(-2, -1)[0]?.slug : ''
+    }, [product])
+
     return (
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
             <ProductGallery
@@ -77,7 +84,7 @@ export default function MobileScreen({
             {sellers.length > 0 && <Sellers />}
 
             <RelatedProduct
-                categorySlug={product?.category?.slug}
+                categorySlug={relatedSlug}
                 productId={product?.id}
             />
 
@@ -92,6 +99,11 @@ export default function MobileScreen({
             />
 
             <Separator />
+
+            <SimilarProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
+            />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
