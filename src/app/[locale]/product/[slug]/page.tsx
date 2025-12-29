@@ -92,8 +92,8 @@ export async function generateMetadata({
         p?.seoCanonicalTag || isDefaultLocale
             ? `/product/${slug}`
             : `/${locale}/product/${slug}`
-    const follow = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? p?.seoFollow : false
-    const index = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? p?.seoIndex : false
+    const follow = process.env.NEXT_PUBLIC_ENV==="production" ? p?.seoFollow : false
+    const index = process.env.NEXT_PUBLIC_ENV==="production" ? p?.seoIndex : false
     const images = p?.galleries?.length
         ? p.galleries.map((g) => ({
               url: g?.file?.link,

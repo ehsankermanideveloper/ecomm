@@ -9,8 +9,8 @@ export async function generateMetadata({
 }) {
     return {
         robots: {
-            follow: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
-            index: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
+            follow: process.env.NEXT_PUBLIC_ENV==="production",
+            index: process.env.NEXT_PUBLIC_ENV==="production",
         },
     }
 }

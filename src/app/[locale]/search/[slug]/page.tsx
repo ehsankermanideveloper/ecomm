@@ -65,8 +65,8 @@ export async function generateMetadata({
           ? `/search/${slug}`
           : `/${locale}/search/${slug}`
 
-    const follow = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? category?.seoFollow : false
-    const index = process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN ? category?.seoIndex : false
+    const follow = process.env.NEXT_PUBLIC_ENV==="production" ? category?.seoFollow : false
+    const index = process.env.NEXT_PUBLIC_ENV==="production" ? category?.seoIndex : false
     const imageUrl = category?.image?.link || '/logo.png'
     const keywords = category?.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())
