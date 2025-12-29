@@ -83,8 +83,8 @@ export async function generateMetadata({
             },
         },
         robots: {
-            index: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
-            follow: process.env.NEXT_PUBLIC_SITE_URL === SITE_ORIGIN,
+            index: process.env.NEXT_PUBLIC_ENV==="production",
+            follow: process.env.NEXT_PUBLIC_ENV==="production",
         },
         openGraph: {
             type: 'website',
