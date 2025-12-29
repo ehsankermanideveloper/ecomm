@@ -8,7 +8,7 @@ import { Metadata } from 'next'
 import { Suspense } from 'react'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 function stripHtml(input?: string | { html?: string } | null): string {
     if (!input) return ''
