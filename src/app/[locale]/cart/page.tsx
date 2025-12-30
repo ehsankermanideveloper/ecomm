@@ -7,8 +7,8 @@ const Cart = dynamic(() => import('@/components/checkout/cart/Cart'), {
 export async function generateMetadata() {
     return {
         robots: {
-            index: process.env.NEXT_PUBLIC_SITE_URL === 'https://4sough.com',
-            follow: process.env.NEXT_PUBLIC_SITE_URL === 'https://4sough.com',
+            index: false,
+            follow: false,
         },
     }
 }
