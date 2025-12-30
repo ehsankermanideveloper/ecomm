@@ -2,10 +2,10 @@ import { Children } from '@/_types'
 
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
-import MainLayout from '@/components/layout/mainLayout'
+
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
-import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -42,7 +42,7 @@ export async function generateMetadata({
 }: Omit<Props, 'children'>) {
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN =  'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -167,7 +167,7 @@ export default async function LocaleLayout({
                 </>
             )}
 
-            <body style={{ position: 'relative',  }}>
+            <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout locale={locale}>
