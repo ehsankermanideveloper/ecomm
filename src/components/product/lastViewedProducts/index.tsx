@@ -1,6 +1,7 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
+import useResponsive from '@/lib/useResponsive'
 import useProductLastViewed from '@/queries/product/useProductLastViewed'
 import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
@@ -17,6 +18,8 @@ const CarouselProducts = dynamic(
 )
 
 const LastViewedProducts: FC<ILastViewedProductProps> = ({ categorySlug }) => {
+    const { isDesktop } = useResponsive()
+
     const { locale } = useParams()
     const translateProduct = useTranslations()
 
@@ -40,7 +43,7 @@ const LastViewedProducts: FC<ILastViewedProductProps> = ({ categorySlug }) => {
 
     return (
         <ContainerPrimary className="px-0">
-            <CarouselProducts
+            <CarouselProducts              
                 title={data?.result?.title}
                 subTitle={data?.result?.description}
                 data={data?.result?.data}

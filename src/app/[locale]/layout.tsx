@@ -2,8 +2,10 @@ import { Children } from '@/_types'
 
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
+
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -12,13 +14,12 @@ import {
     getTranslations,
     setRequestLocale,
 } from 'next-intl/server'
-import dynamic from 'next/dynamic'
+
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
-// import MainLayout from '@/components/layout/mainLayout'
 
 type Props = {
     params: { locale: Locale }
@@ -39,8 +40,9 @@ export const viewport: Viewport = {
 export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -74,18 +76,18 @@ export async function generateMetadata({
         alternates: {
             canonical: canonicalUrl,
             languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
+                fa: `${SITE_ORIGIN}`,
+                'fa-AF': `${SITE_ORIGIN}`,
+                ps: `${SITE_ORIGIN}/ps`,
+                'ps-AF': `${SITE_ORIGIN}/ps`,
+                en: `${SITE_ORIGIN}/en`,
+                'en-AF': `${SITE_ORIGIN}/en`,
+                'x-default': `${SITE_ORIGIN}`,
             },
         },
         robots: {
-            index: true,
-            follow: true,
+            index: isProduction,
+            follow: isProduction,
         },
         openGraph: {
             type: 'website',
@@ -135,7 +137,6 @@ export default async function LocaleLayout({
     // side is the easiest way to get started
     const messages = await getMessages()
 
-    // const MainLayout = dynamic(() => import('@/components/layout/mainLayout'),{ssr:false})
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
@@ -166,11 +167,10 @@ export default async function LocaleLayout({
                 </>
             )}
 
-            <body className={'flex h-full flex-col'}>
+            <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout>
-                            
+                        <MainLayout locale={locale}>
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />

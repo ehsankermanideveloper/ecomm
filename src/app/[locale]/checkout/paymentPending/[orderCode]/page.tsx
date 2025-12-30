@@ -1,3 +1,4 @@
+import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal';
 import { LocaleCode } from '@/hooks/useLocale'
 import { redirect } from '@/navigation'
 import dynamic from 'next/dynamic'
@@ -7,12 +8,7 @@ export default function page({
 }: {
     params: { locale: LocaleCode; orderCode: string }
 }) {
-    const HeaderMobileMinimal = dynamic(
-        () =>
-            import(
-                '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
-            )
-    )
+
     const AuthLayout = dynamic(() => import('@/layout/AuthLayout'))
     const PaymentPending = dynamic(
         () => import('@/components/checkout/paymentPending')
