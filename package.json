@@ -3,7 +3,6 @@
     "version": "0.0.1",
     "private": true,
     "scripts": {
-        "postbuild": "next-sitemap",
         "dev": "next dev",
         "lint": "next lint",
         "format": "prettier src --write",
