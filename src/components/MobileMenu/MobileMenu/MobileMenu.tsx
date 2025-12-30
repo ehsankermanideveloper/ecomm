@@ -11,6 +11,7 @@ import { useState, type FC } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
 import LogoWithText from '../../logo/logoWithText'
 import MenuList from './MenuList'
+import useMounted from '@/hooks/useMounted'
 
 interface MobileMenuProps {
     className?: string
@@ -26,36 +27,8 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
     const toggleMenu = () => {
         setIsOpen(!isOpen)
     }
-
-    const userInfo = () => {
-        return (
-            <>
-                <MenuList open={isOpen} onClose={toggleMenu} />
-                <span className="max-w-[9ch] truncate">
-                    {userData ? (
-                        userData?.firstName || ''
-                    ) : (
-                        <CustomModal
-                            trigger={
-                                <Button className="text-grayscale-9500 flex flex-row items-center gap-2 bg-transparent ps-0 font-medium">
-                                    <ProfileCircle size="1.5rem" />
-                                    <span className="underline underline-offset-4">
-                                        {t('sign-in')}
-                                    </span>
-                                </Button>
-                            }
-                            component={(props) => (
-                                <AuthModal onClose={props.handleClose} />
-                            )}
-                            onClose={clearParams}
-                            modalName=""
-                            className="h-full w-full p-0 lg:h-fit lg:w-fit"
-                        />
-                    )}
-                </span>
-            </>
-        )
-    }
+    const mounted = useMounted()
+   
 
     return (
         <div
@@ -75,7 +48,39 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                 >
                     <HambergerMenu className="h-6 w-6 text-gray-950" />
                 </button>
-                {userInfo()}
+                <MenuList open={isOpen} onClose={toggleMenu} />
+
+                {!mounted?<span className="text-grayscale-9500 flex max-w-[9ch] flex-row items-center gap-2 truncate bg-transparent ps-0 font-medium">
+                        <ProfileCircle size="1.5rem" />
+                        <span className="underline underline-offset-4">
+                            {t('sign-in')}
+                        </span>
+                    </span>:userData?.firstName ? (
+                    <span className="text-grayscale-9500 flex max-w-[9ch] flex-row items-center gap-2 truncate bg-transparent ps-0 font-medium">
+                        <ProfileCircle size="1.5rem" />
+                        <span className="underline underline-offset-4">
+                            {userData.firstName}
+                        </span>
+                    </span>
+                ) : (
+                    <CustomModal
+                        trigger={
+                            <span className="text-grayscale-9500 flex max-w-[9ch] flex-row items-center gap-2 truncate bg-transparent ps-0 font-medium">
+                                <ProfileCircle size="1.5rem" />
+                                <span className="underline underline-offset-4">
+                                     {t('sign-in')}
+                                
+                                </span>
+                            </span>
+                        }
+                        component={(props) => (
+                            <AuthModal onClose={props.handleClose} />
+                        )}
+                        onClose={clearParams}
+                        modalName=""
+                        className="h-full w-full p-0 lg:h-fit lg:w-fit"
+                    />
+                )}
             </div>
         </div>
     )

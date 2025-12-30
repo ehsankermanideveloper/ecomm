@@ -71,7 +71,7 @@ export default function ShopByBrand({
                     subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
                 />
             )}
-            <div className={`hero-carousel ${className}`}>
+            <div className={`my-4 mb-8 ${className}`}>
                 <Swiper {...swiperProps} spaceBetween={50}>
                     {data?.map((s, idx) => {
                         const image = (

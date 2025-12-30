@@ -10,7 +10,7 @@ interface IBannerGridProps extends WidgetsType<BannerData> {
     style: '1' | '2' | '3' | '4'
 }
 
-export const BannerGrid: FC<IBannerGridProps> = (props) => {
+const BannerGrid: FC<IBannerGridProps> = (props) => {
     if (props?.style === '1') {
         return (
             <ContainerPrimary
@@ -34,3 +34,5 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
 
     return null
 }
+
+export default BannerGrid

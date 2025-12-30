@@ -1,12 +1,12 @@
 'use client'
-import useResponsive from '@/lib/useResponsive'
 import Image from 'next/image'
-import React from 'react'
 import ContainerPrimary from '../containers/primary'
-import { cn } from '@/lib/utils'
-import Title from './Title'
+
 import { Link } from '@/navigation'
 import { StaticImport } from 'next/dist/shared/lib/get-img-props'
+import { Skeleton } from '../ui/skeleton'
+import Title from './Title'
+import useResponsive from '@/lib/useResponsive'
 
 type ShowStaticBannerProps = {
     className?: string
@@ -18,6 +18,7 @@ type ShowStaticBannerProps = {
 }
 export default function ShowStaticBanner({
     img,
+
     imgMobile,
     className,
     title,
@@ -25,13 +26,14 @@ export default function ShowStaticBanner({
     alt,
 }: ShowStaticBannerProps) {
     const { isDesktop } = useResponsive()
+    const isMobile = !isDesktop
+    const imgSrc = (!isMobile ? img : imgMobile ?? img) as string | StaticImport
+    const width = !isMobile ? 1400 : 1200
+    const height = !isMobile ? 230 : 900
 
-    const imgSrc = (isDesktop ? img : imgMobile ?? img) as string | StaticImport
-    const width = isDesktop ? 1400 : 1200
-    const height = isDesktop ? 230 : 900
-    if (isDesktop)
+    if (!isMobile)
         return (
-            <ContainerPrimary className={cn(className)}>
+            <ContainerPrimary className={className}>
                 <Link
                     href={(href ?? '') as any}
                     className="relative inline-block h-full w-full"
@@ -53,7 +55,7 @@ export default function ShowStaticBanner({
         )
 
     return (
-        <ContainerPrimary className={cn(className)}>
+        <ContainerPrimary className={className}>
             <Link href={(href ?? '') as any} className="h-full w-full">
                 {title && <Title title={title} />}
                 <Image
@@ -67,6 +69,19 @@ export default function ShowStaticBanner({
                     }
                 />
             </Link>
+        </ContainerPrimary>
+    )
+}
+
+export function ShowStaticBannerLoading() {
+    const { isDesktop } = useResponsive()
+    const isMobile = !isDesktop
+    const width = !isMobile ? 1400 : '100%'
+    const height = !isMobile ? 230 : '230px'
+
+    return (
+        <ContainerPrimary className="mx-auto max-w-[1400px]">
+            <Skeleton style={{ width, height }} />
         </ContainerPrimary>
     )
 }

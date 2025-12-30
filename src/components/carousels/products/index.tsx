@@ -11,7 +11,6 @@ import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
-import CarouselLoading from './CarouselLoading'
 import DiscountCountdown from './DiscountCountdown'
 import useResponsive from '@/lib/useResponsive'
 
@@ -39,6 +38,7 @@ export default function CarouselProducts({
     className,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
+
     children,
     icon,
     banner,
@@ -51,7 +51,7 @@ export default function CarouselProducts({
     const { isDesktop } = useResponsive()
 
     const titleNode = useMemo(() => {
-        if (!discountTime) return title
+        // if (!discountTime) return title
         const dcDefaults: Partial<
             Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
         > = {
@@ -65,7 +65,9 @@ export default function CarouselProducts({
                 <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
                     {title}
                 </h2>
-                <DiscountCountdown endDate={discountTime} {...dc} />
+                {discountTime && (
+                    <DiscountCountdown endDate={discountTime} {...dc} />
+                )}
             </div>
         )
     }, [discountTime, title, countdownProps])
@@ -107,8 +109,6 @@ export default function CarouselProducts({
                   spaceBetween: 30,
               },
           }
-
-    if (loading) <CarouselLoading skeletonCount={skeletonCount} />
 
     return (
         <ContainerPrimary className={cn('', className)}>
