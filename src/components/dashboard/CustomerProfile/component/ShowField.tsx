@@ -16,6 +16,7 @@ interface ShowFieldProps {
     value?: string | ReactNode
     className?: string
     modalName?: ReactNode
+    valueStyle?: React.CSSProperties
 }
 
 const ShowField: FC<ShowFieldProps> = ({
@@ -25,6 +26,7 @@ const ShowField: FC<ShowFieldProps> = ({
     value,
     className,
     modalName,
+    valueStyle,
 }) => {
     const t = useTranslations()
     const statusText = {
@@ -81,7 +83,10 @@ const ShowField: FC<ShowFieldProps> = ({
                         }
                     />
                 </div>
-                <span className={cn('font-semibold text-[#252525] lg:text-xl')}>
+                <span
+                    style={valueStyle}
+                    className={cn('font-semibold w-fit text-[#252525] lg:text-xl')}
+                >
                     {value}
                 </span>
             </div>

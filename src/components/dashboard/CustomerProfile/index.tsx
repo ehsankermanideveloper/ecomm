@@ -58,7 +58,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
             <LayoutMobile title={t('profile')} backUrl="/dashboard">
                 <div className="grid w-full grid-cols-12 gap-2 divide-y-2 py-8 lg:gap-6 lg:divide-y-0">
                     <ShowField
-                        className="col-span-12 lg:col-span-6"
+                        className="col-span-12 lg:col-span-6 "
                         label={t('firstName-lastName')}
                         value={userData?.firstName + ' ' + userData?.lastName}
                         editForm={EditFirstLastName}
@@ -76,7 +76,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     editForm={EditIdNumber}
                 /> */}
                     <ShowField
-                        className="col-span-12 lg:col-span-6"
+                        className=" col-span-12 lg:col-span-6 "
+                        valueStyle={{ direction: 'ltr' }}
                         label={t('phone-number')}
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
