@@ -164,6 +164,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                     }}
                                                 >
                                                     <Image
+                                                        unoptimized
                                                         src={
                                                             item.icon
                                                                 ?.link as string
@@ -274,6 +275,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                             }
                                                         >
                                                             <Image
+                                                            unoptimized
                                                                 src={
                                                                     item?.image
                                                                         ?.link as string
