@@ -11,9 +11,9 @@ interface MainLayoutProps {
 
 const MainLayout: FC<MainLayoutProps> = ({ children, locale, className }) => {
     return (
-        <div className={`` } >
+        <div>
             <Header locale={locale} />
-            <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
+            <div className="lg:min-h-screen pb-20 lg:pb-0">{children}</div>
             <footer>
                 <Footer />
             </footer>
