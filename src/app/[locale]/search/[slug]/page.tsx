@@ -41,8 +41,10 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
+
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const SITE_ORIGIN =  'https://4sough.com'
+
     const { slug, locale } = params
 
     const t = await getTranslations({ locale })
@@ -59,6 +61,7 @@ export async function generateMetadata({
     const description =
         category?.metaDescription ||
         `خرید آنلاین ${category?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${category?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+
     const canonical = category?.seoCanonicalTag
         ? category.seoCanonicalTag
         : isDefaultLocale
