@@ -2,7 +2,7 @@ import ContactUs from '@/components/contactUs'
 import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 
-const SITE_ORIGIN =  'https://4sough.com'
+const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },

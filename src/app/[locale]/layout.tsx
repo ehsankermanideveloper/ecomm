@@ -2,8 +2,10 @@ import { Children } from '@/_types'
 
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
+
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -38,6 +40,7 @@ export const viewport: Viewport = {
 export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
     const SITE_ORIGIN = 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
@@ -83,8 +86,8 @@ export async function generateMetadata({
             },
         },
         robots: {
-            index: process.env.NEXT_PUBLIC_ENV==="production",
-            follow: process.env.NEXT_PUBLIC_ENV==="production",
+            index: isProduction,
+            follow: isProduction,
         },
         openGraph: {
             type: 'website',
@@ -164,7 +167,7 @@ export default async function LocaleLayout({
                 </>
             )}
 
-            <body style={{ position: 'relative',  }}>
+            <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout locale={locale}>
