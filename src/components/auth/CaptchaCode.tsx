@@ -1,11 +1,11 @@
-import { useSendOTP } from '@/queries/auth'
-import { Edit } from 'iconsax-react'
+import { TypeOfAction, useSendOTP } from '@/queries/auth'
+import { Edit, Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { ReactNode, useEffect, useState, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import Captcha from '../captcha'
 import { InputWithActionButton } from '../form/inputWithActionButton'
+import ShowCaptcha from '../ShowCaptcha/ShowCaptcha'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import TitlePage from './components/TitlePage'
@@ -28,24 +28,25 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
     const sendOtp = useSendOTP()
     const translateAuth = useTranslations()
     const [uid, setUid] = useState<string>()
-    const [captcha, setCaptcha] = useState<ReactNode>()
+
     const { param, setParamsFn } = useParams()
     const emailOrPhoneNumber =
         userName || param(ParamsEnum.emailOrPhoneNumber) || ''
     const {
+        watch,
         register,
         handleSubmit,
         setError,
         formState: { errors },
     } = useForm<IFormInput>()
 
+    const getUid = () => {
+        const newUid = uuidv4()
+        setUid(newUid)
+    }
+
     useEffect(() => {
-        const captcha = async () => {
-            const newUid = await uuidv4()
-            setCaptcha(<Captcha uid={newUid} />)
-            setUid(newUid)
-        }
-        captcha()
+        getUid()
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
@@ -56,6 +57,8 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             otpRequired: true,
         })
     }
+
+    const code = watch('captchaCode')
 
     useEffect(() => {
         if (!sendOtp.data?.success)
@@ -77,7 +80,10 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
                 ttl: sendOtp?.data?.result?.ttl ?? 120,
-                formType: FormType.getVerificationCode,
+                formType:
+                    param(ParamsEnum.type) === TypeOfAction.FORGOTPASSWORD
+                        ? FormType.verifyUserForChangePassword
+                        : FormType.getVerificationCode,
                 emailOrPhoneNumber,
                 needCaptcha: false,
                 message: sendOtp?.data?.result?.message,
@@ -92,9 +98,16 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
         >
             <TitlePage title={translateAuth('captcha-title')} />
 
-            <div className="m-auto flex h-20 w-full flex-row justify-center text-center">
-                {captcha}
-            </div>
+            <section className="flex w-full flex-row items-center justify-center gap-5">
+                <ShowCaptcha uid={uid} />
+                <Button
+                    variant={'outline'}
+                    onClick={getUid}
+                    className="h-10 w-10 p-1 text-primary-600"
+                >
+                    <Refresh size={20} />
+                </Button>
+            </section>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="text-2xl"
@@ -102,7 +115,13 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
                     autoFocus
                     placeholder="----"
                     label={translateAuth('captcha-title')}
-                    {...register('captchaCode')}
+                    {...register('captchaCode', {
+                        maxLength: 4,
+                        required: {
+                            message: t('ThisFieldIsRequired'),
+                            value: true,
+                        },
+                    })}
                     // icon={captcha}
                 />
                 {errors.captchaCode && (
@@ -112,7 +131,7 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
                 )}
             </div>
             <Button
-                disabled={sendOtp.isPending}
+                disabled={sendOtp.isPending || code?.length !== 4}
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >

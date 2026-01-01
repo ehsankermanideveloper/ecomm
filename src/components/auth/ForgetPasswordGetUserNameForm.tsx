@@ -15,6 +15,7 @@ import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { forgotPassword } from '@/queries/auth/forgotPassword'
 import { InputType } from './VerifyEmailOrMobile'
 import useUserData from '@/queries/user/useUserData'
+import { toast } from 'react-toastify'
 
 interface ForgetPasswordGetUserNameFormProps {
     className?: string
@@ -33,15 +34,9 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         register,
         handleSubmit,
         setValue,
-        getValues,
-        setError,
+
         formState: { errors },
     } = useForm<IFormInput>()
-    const {
-        data: sendCodeResult,
-        isPending: sendingCode,
-        mutate: sendCode,
-    } = useSendOTP()
 
     const { param, setParamsFn } = useParams()
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
@@ -52,38 +47,37 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
         if (emailOrPhoneNumber)
             setValue('emailOrPhoneNumber', emailOrPhoneNumber)
     }, [])
-    const { data, error, isSuccess, isPending, mutate } = useMutation({
+    const { isPending, mutate } = useMutation({
         mutationFn: forgotPassword,
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+        mutate(
+            { emailOrPhoneNumber: data.emailOrPhoneNumber },
+            {
+                onSuccess: (res) => {
+                    if (res?.success) {
+                        setParamsFn({
+                            formType: FormType.verifyUserForChangePassword,
+                            type: TypeOfAction.FORGOTPASSWORD,
+                            emailOrPhoneNumber: data?.emailOrPhoneNumber,
+                            codeTime: res?.result?.ts,
+                            ttl: res?.result?.ttl,
+                        })
+                    } else if (res?.error?.code === 9014) {
+                        setParamsFn({
+                            needCaptcha: true,
+                            emailOrPhoneNumber: data?.emailOrPhoneNumber,
+                            type: TypeOfAction.FORGOTPASSWORD,
+                            formType: FormType.verifyUserForChangePassword,
+                        })
+                    } else {
+                        toast.error(res?.snackbar?.message)
+                    }
+                },
+            }
+        )
     }
-
-    useEffect(() => {
-        if (isSuccess && data?.success === true) {
-            sendCode({ emailOrPhoneNumber })
-        } else if (!data?.success)
-            setError('emailOrPhoneNumber', {
-                message: data?.snackbar?.message,
-            })
-    }, [isSuccess, data, error, isPending])
-
-    useEffect(() => {
-        if (!sendCodeResult?.success)
-            setError('emailOrPhoneNumber', {
-                message: sendCodeResult?.snackbar?.message,
-            })
-        if (sendCodeResult?.success === true) {
-            setParamsFn({
-                formType: FormType.verifyUserForChangePassword,
-                type: TypeOfAction.FORGOTPASSWORD,
-                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                codeTime: sendCodeResult?.result?.ts,
-                ttl: sendCodeResult?.result?.ttl,
-            })
-        }
-    }, [sendCodeResult])
 
     const validateInput = (value: string) => {
         if (!value) return t('message-email-required')
@@ -141,16 +135,15 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 /> */}
             </div>
             <Button
-                disabled={isPending || sendingCode}
-                loading={sendingCode || isPending}
+                disabled={isPending}
+                loading={isPending}
                 type="submit"
-                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
+                variant={'default'}
+                className="float-right h-10 w-full rounded-[0.75rem] capitalize lg:h-fit lg:px-7 lg:text-lg"
             >
-                {typeOfUserName === InputType.VerifyEmail ? (
-                    <TitlePage title={t('Verify-Email-Address')} />
-                ) : (
-                    <TitlePage title={t('verify-mobile-number')} />
-                )}
+                {typeOfUserName === InputType.VerifyEmail
+                    ? t('Verify-Email-Address')
+                    : t('verify-mobile-number')}
             </Button>
             {!(userData?.phone || userData?.email) && (
                 <Description

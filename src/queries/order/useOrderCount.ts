@@ -32,33 +32,30 @@ export const getOrdersCountApi = async (): Promise<Response<OrderCount[]>> => {
 export const getOrdersApi = async (
     status?: number[]
 ): Promise<Response<OrderCount[]>> => {
-    const res = await fetchWithAuth(`/v1/orders/status?${status && arrayToQueryString({ name: 'status', value: status })}`
+    const res = await fetchWithAuth(
+        `/v1/orders/status?${status && arrayToQueryString({ name: 'status', value: status })}`
     )
     return res.json()
 }
 
 export default function useOrderList(type?: string | null) {
- 
-
     const orderCounts = useQuery({
-        refetchOnMount:false,
         queryKey: ['orders-Status'],
         queryFn: getOrdersCountApi,
     })
 
-   
-
     const orders = useInfiniteQuery({
         queryKey: ['Orders', type],
         enabled: !!type,
-        refetchOnMount:false,
+
         queryFn: async ({ pageParam }): Promise<Response<ResultOrder[]>> => {
             const params = new URLSearchParams({
                 size: '50',
                 offset: pageParam?.toString() || '0',
             })
 
-            const response = await fetchWithAuth(`/v1/orders/tabs/${type}?${params.toString()}`
+            const response = await fetchWithAuth(
+                `/v1/orders/tabs/${type}?${params.toString()}`
             )
             return await response.json()
         },

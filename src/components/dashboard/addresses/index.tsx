@@ -21,7 +21,7 @@ export default function Addresses({ className }: Props) {
     return (
         <LayoutMobile
             title={t('locations')}
-            backUrl="/dashboard"
+            backUrl="/dashboard/overview"
             className={cn('', className)}
         >
             <GoogleProvider>

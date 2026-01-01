@@ -4,15 +4,23 @@ import MobileFeaturedCategories from '@/components/MobileMenu/MobileFeaturedCate
 import MobileMenu from '@/components/MobileMenu/MobileMenu/MobileMenu'
 import SearchInput from '@/components/SearchInput'
 import CartIcon from '@/components/cartIcon/CartIcon'
+import Modal2 from '@/components/modals/modal2'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
+import { CreateTicket } from '@/components/ticketing'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
-import { Link } from '@/navigation'
-import { ArrowRight, More } from 'iconsax-react'
+import { Link, usePathname } from '@/navigation'
+import { ArrowRight, More, NoteRemove } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
-export default function MobileHeader({ pathname }: { pathname: string }) {
+export default function MobileHeader({  }: { pathname: string }) {
     const router = useRouter()
+    const pathname=usePathname()
     const [open, setOpen] = useState(false)
+    const t=useTranslations()
 
     const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
     const canShowMobileMenu = !mobileMenuNotShowPages.some((item) =>
@@ -25,27 +33,60 @@ export default function MobileHeader({ pathname }: { pathname: string }) {
         <div className="lg:hidden sticky top-0 z-50 ">
             <div className="sticky top-0 z-50 flex flex-col bg-white py-2 lg:hidden">
                 <MobileMenu />
-
-                {pathname.startsWith('/product/') ? (
-                    <div className="flex items-center justify-between px-4 py-3">
+                {pathname.includes('product/') ? (
+                    <div className="flex w-full items-center justify-between px-4 py-3">
                         <button onClick={() => router.back()}>
                             <ArrowRight size="24" />
                         </button>
-
-                        <div className="flex gap-6">
-                            <Link href="/cart">
+                        <div className="flex items-center gap-6">
+                            <Link
+                                href={'/cart' as any}
+                                className="flex items-center justify-center"
+                            >
                                 <CartIcon />
                             </Link>
+
                             <Link
-                                //@ts-ignore
-                                href="/dashboard/myList"
+                                href={'/dashboard/myList' as any}
+                                className="flex items-center justify-center"
                             >
                                 <WishlistIcon />
                             </Link>
+
                             <button onClick={() => setOpen(true)}>
                                 <More size="24" className="rotate-90" />
                             </button>
                         </div>
+
+                        <Modal2
+                            className="p-0"
+                            direction="bottom"
+                            open={open}
+                            onClose={() => setOpen(false)}
+                            trigger={''}
+                            component={() => (
+                                <div className="flex flex-col gap-1 pb-6">
+                                    <span className="text-center text-lg font-bold text-grayscale-950">
+                                        {t('more-options')}
+                                    </span>
+
+                                    <Separator className="my-2" />
+
+                                    <ModalShareLinkSocial label={t('share')} />
+
+                                    <CreateTicket
+                                        trigger={
+                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
+                                                <NoteRemove size="20" />
+                                                <span className="text-sm font-semibold">
+                                                    {t('Report-This-item')}
+                                                </span>
+                                            </Button>
+                                        }
+                                    />
+                                </div>
+                            )}
+                        />
                     </div>
                 ) : (
                     <div className="my-1 flex flex-row items-center justify-center">
