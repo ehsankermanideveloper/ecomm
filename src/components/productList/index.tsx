@@ -6,6 +6,7 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import ChangeProductDirectionItem from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
+import ProductGrid from './products/ProductGrid'
 import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
 
@@ -50,6 +51,10 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                         <ChangeProductDirectionItem />
                     </div>
                 </div>
+
+                {initialData?.result?.products?.length ? (
+                    <ProductGrid items={initialData.result.products} />
+                ) : null}
 
                 <Products
                     className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"

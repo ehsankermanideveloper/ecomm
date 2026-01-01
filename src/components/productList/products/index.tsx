@@ -10,6 +10,7 @@ import { useParams, useSearchParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 import ProductItem from './ProductItem'
+import ProductGrid from './ProductGrid'
 import SkeletonProductList from '../SkeletonProductList'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { useSelector } from 'react-redux'
@@ -56,6 +57,8 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
+    const currentItems = items?.flatMap(page => page?.result?.products ?? []) ?? []
+
     if (isLoading && !initialData)
         return (
             <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
@@ -97,23 +100,7 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
                     </Button> */}
                 </div>
             ) : (
-                <div className={cn('grid w-full grid-cols-12 gap-6')}>
-                    {items?.map((page) =>
-                        page?.result?.products?.map((item) => (
-                            <ProductItem
-                                key={item.slug}
-                                className={cn(
-                                    direction == 'horizontal'
-                                        ? 'col-span-12 sm:col-span-6 lg:col-span-4'
-                                        : 'col-span-12 lg:col-span-6'
-                                )}
-                                product={item}
-                                locale="en"
-                                direction={direction}
-                            />
-                        ))
-                    )}
-                </div>
+                <ProductGrid items={currentItems} direction={direction} />
             )}
 
             {isButton && (
