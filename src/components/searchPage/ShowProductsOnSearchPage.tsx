@@ -15,11 +15,16 @@ import ProductItem from '../productList/products/ProductItem'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
-    description: string
+    description?: string
+    title?: string
     className?: string
 }
 
-const ShowProductsOnSearchPage: FC<ProductsProps> = ({ className }) => {
+const ShowProductsOnSearchPage: FC<ProductsProps> = ({
+    className,
+    description,
+    title,
+}) => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
@@ -69,10 +74,10 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({ className }) => {
                         height={280}
                     />
                     <p className="text-xl font-semibold text-grayscale-950">
-                        {t('noResultsSearch', { q })}
+                        {title || t('noResultsSearch', { q })}
                     </p>
                     <p className="text-sm font-medium text-grayscale-700">
-                        {t('noResultsSearchDescription')}
+                        {description || t('noResultsSearchDescription')}
                     </p>
 
                     <Button

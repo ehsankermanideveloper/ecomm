@@ -97,7 +97,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
                     <div className="my-4 h-px max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
                 </>
             )}
-            {brandsData && (
+            {brandsData && brandsData.length > 0 && (
                 <>
                     <li key={'filter'} className="w-full">
                         <CollapsibleLayoutItem
