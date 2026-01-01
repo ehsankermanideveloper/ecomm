@@ -10,6 +10,7 @@ interface ProductListPageProps {
     breadcrumbData?: { title: string; url: string }[]
 }
 export default function ProductListPage ({ title, initialData, breadcrumbData }:ProductListPageProps) {
+    const initialFilters = initialData?.result?.filters
 
     return (
         <ContainerPrimary className="relative flex flex-col lg:gap-8">
@@ -17,7 +18,7 @@ export default function ProductListPage ({ title, initialData, breadcrumbData }:
                 className="col-span-12 px-4 lg:my-4"
                 data={breadcrumbData ?? []}
             />
-            <ProductsList description="" title={title} initialData={initialData} />
+            <ProductsList description="" title={title} initialData={initialData} initialFilters={initialFilters} />
         </ContainerPrimary>
     )
 }

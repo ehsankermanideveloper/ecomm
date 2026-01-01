@@ -15,9 +15,10 @@ export interface ProductsListProps {
     description: string
     search?: string
     initialData?: Response<ResultPLP>
+    initialFilters?: any
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData }) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData, initialFilters }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
@@ -36,7 +37,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                 </div>
             </div>
 
-            <FilterSidebar className="col-span-3 hidden lg:flex" />
+            <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialFilters} />
 
             <div className="col-span-12 lg:col-span-9">
                 <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">

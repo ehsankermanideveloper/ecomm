@@ -57,7 +57,7 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                             </div>
                         </div>
 
-                        <FilterSidebar className="col-span-3 hidden lg:flex" />
+                        <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialData?.result?.filters} />
                     </>
                 )}
 
