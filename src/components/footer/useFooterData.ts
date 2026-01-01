@@ -44,7 +44,7 @@ const useFooterData = () => {
     const account = {
         title: t('account'),
         items: [
-            { name: t('your-account'), link: '/dashboard' },
+            { name: t('your-account'), link: '/dashboard/overview' },
             { name: t('your-orders'), link: '/dashboard/order' },
             {
                 name: t('return-&-replacements'),

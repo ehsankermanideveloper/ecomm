@@ -144,13 +144,12 @@ const ForgetPasswordGetUserNameForm: FC<ForgetPasswordGetUserNameFormProps> = ({
                 disabled={isPending || sendingCode}
                 loading={sendingCode || isPending}
                 type="submit"
-                className="float-right h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold capitalize text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
+                variant={'default'}
+                className="float-right h-10 w-full rounded-[0.75rem] capitalize lg:h-fit lg:px-7 lg:text-lg"
             >
-                {typeOfUserName === InputType.VerifyEmail ? (
-                    <TitlePage title={t('Verify-Email-Address')} />
-                ) : (
-                    <TitlePage title={t('verify-mobile-number')} />
-                )}
+                {typeOfUserName === InputType.VerifyEmail
+                    ? t('Verify-Email-Address')
+                    : t('verify-mobile-number')}
             </Button>
             {!(userData?.phone || userData?.email) && (
                 <Description
