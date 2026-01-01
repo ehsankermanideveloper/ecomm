@@ -16,6 +16,7 @@ import {
     createContext,
     Dispatch,
     SetStateAction,
+    useCallback,
     useRef,
     useState,
 } from 'react'
@@ -94,7 +95,7 @@ export default function OrderDetails() {
         )
 
     const cart = result?.cart
-    const createdAt = result?.createdAt
+    const createdAt = result?.createdAt??""
     const transactionCode = result?.orderCode
     const items = result?.items
     const status = result?.status
@@ -143,9 +144,18 @@ export default function OrderDetails() {
         }
     }
 
-    const bankTransferHandleOnClose = () => {
+    const bankTransferHandleOnClose = useCallback(() => {
         bankTransferRefetch()
-    }
+    }, [bankTransferRefetch])
+
+    const BankPaymentComponent = useCallback((props: { handleClose: () => void }) => (
+        <BankPaymentConfirmation
+            handleClose={props.handleClose}
+            orderDate={createdAt}
+            orderCode={code as string}
+            className="z-20 -mt-6 h-full w-full px-4"
+        />
+    ), [createdAt, code])
 
     const CancelModal = () => (
         <div className="relative w-full p-6">
@@ -196,7 +206,7 @@ export default function OrderDetails() {
                 refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                 refId={result?.id}
                 refType={TicketTypeEnum.ORDER}
-                className="h-[85vh]"
+                className="lg:h-[85vh] max-w:bottom-0!"
             />
             <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
                 <BackButtonMobile
@@ -239,14 +249,7 @@ export default function OrderDetails() {
                                 </button>
                             }
                             modalName=""
-                            component={(props) => (
-                                <BankPaymentConfirmation
-                                    handleClose={props.handleClose}
-                                    orderDate={createdAt}
-                                    orderCode={code as string}
-                                    className="z-20 -mt-6 h-full w-full px-4"
-                                />
-                            )}
+                            component={BankPaymentComponent}
                             className="h-auto w-full px-0 lg:max-h-[90%] lg:max-w-md"
                             componentProps={{
                                 className: 'h-[100vh] max-w-lg border-none',

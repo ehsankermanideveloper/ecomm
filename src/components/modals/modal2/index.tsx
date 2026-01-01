@@ -99,7 +99,7 @@ export default function Modal2({
                 aria-describedby="show modal"
                 dir={dir}
                 className={cn(
-                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white p-6',
+                    'flex max-h-[90vh] w-full max-w-[70vw] flex-col justify-start !rounded-2xl bg-white p-6',
                     {
                         'bottom-0 left-0 top-0 max-h-screen w-[406px] max-w-none translate-x-0 translate-y-0 !rounded-none bg-base-white':
                             isLeft,
