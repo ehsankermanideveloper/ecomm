@@ -1,8 +1,13 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import {
+    selectProductListCartDirection,
+    setProductListCartDirection,
+} from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { RowHorizontal, RowVertical } from 'iconsax-react'
-import { useEffect, useState, type FC } from 'react'
+import { type FC } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
 export type ProductDirection = 'horizontal' | 'vertical'
 
@@ -13,9 +18,11 @@ interface ChangeProductDirectionItemProps {
 const ChangeProductDirectionItem: FC<
     ChangeProductDirectionItemProps
 > = ({}) => {
-    const [direction, setDirection] = useState<ProductDirection>('horizontal')
+    const dispatch = useDispatch()
+    const direction = useSelector(selectProductListCartDirection)
 
-    const handleSetDirection = (value: ProductDirection) => setDirection(value)
+    const handleSetDirection = (value: ProductDirection) =>
+        dispatch(setProductListCartDirection(value))
 
     return (
         <div className="flex flex-row items-center lg:gap-2">
