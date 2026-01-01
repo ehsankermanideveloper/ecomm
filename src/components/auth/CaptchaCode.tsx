@@ -1,4 +1,4 @@
-import { useSendOTP } from '@/queries/auth'
+import { TypeOfAction, useSendOTP } from '@/queries/auth'
 import { Edit, Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
@@ -80,7 +80,10 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
             setParamsFn({
                 codeTime: sendOtp?.data?.result?.ts,
                 ttl: sendOtp?.data?.result?.ttl ?? 120,
-                formType: FormType.getVerificationCode,
+                formType:
+                    param(ParamsEnum.type) === TypeOfAction.FORGOTPASSWORD
+                        ? FormType.verifyUserForChangePassword
+                        : FormType.getVerificationCode,
                 emailOrPhoneNumber,
                 needCaptcha: false,
                 message: sendOtp?.data?.result?.message,
