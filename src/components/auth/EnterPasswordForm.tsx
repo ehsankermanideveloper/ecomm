@@ -7,19 +7,17 @@ import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { ReactNode, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { v4 as uuidv4 } from 'uuid'
 
 import useLoading from '@/hooks/useLoading'
-import Captcha from '../captcha'
+import useUserData from '@/queries/user/useUserData'
+import { login } from '@/redux/auth/authSlice'
 import { InputPassword } from '../form/InputPassword'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
-import useUserData from '@/queries/user/useUserData'
-import { login } from '@/redux/auth/authSlice'
 
 interface EnterPasswordFormProps {
     redirect?: boolean
