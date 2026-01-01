@@ -1,22 +1,21 @@
 'use client'
 import { useMutation } from '@tanstack/react-query'
 
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import { cn } from '@/lib/utils'
 import { TypeOfAction, verifyOTP } from '@/queries/auth'
+import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
-import useParams, { ParamsEnum } from './hooks/useParams'
 import TitlePage from './components/TitlePage'
+import useParams, { ParamsEnum } from './hooks/useParams'
 import { useCountdown } from './hooks/useTimeLeft'
-import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
-import useUserData from '@/queries/user/useUserData'
 
 interface VerifyCodeForgotPasswordProps {}
 
@@ -31,7 +30,7 @@ const VerifyCodeForgotPassword: FC<VerifyCodeForgotPasswordProps> = ({}) => {
     const { param, setParamsFn } = useParams()
     const { userData } = useUserData()
 
-    const codeTime = param(ParamsEnum.codeTime)
+  
     const ttl = param(ParamsEnum.ttl)
 
     const emailOrPhoneNumber = param(ParamsEnum.emailOrPhoneNumber)

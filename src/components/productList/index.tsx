@@ -16,9 +16,9 @@ export interface ProductsListProps {
 
 const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
     return (
-        <div className="grid w-full grid-cols-12 gap-6">
+        <div className="grid w-full grid-cols-12 gap-3">
             <ShowBreadCrump />
-            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
                     <div className="flex flex-row items-center justify-start gap-4">
                         <MobileFilterLayout
@@ -28,7 +28,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
                         >
                             <FilterSidebar />
                         </MobileFilterLayout>
-                        <RowFilterSection className="my-5 lg:flex" />
+                        <RowFilterSection className="my-0 lg:flex" />
                     </div>
                     <ChangeProductDirectionItem />
                 </div>
@@ -37,14 +37,14 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
             <FilterSidebar className="col-span-3 hidden lg:flex" />
 
             <div className="col-span-12 lg:col-span-9">
-                <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
+                <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">
                     <ProductListTitle
                         productModel={''}
                         productName={''}
                         description={''}
                         title={title}
                     />
-                    <div className="flex flex-row justify-start gap-4">
+                    <div className="hidden lg:flex flex-row justify-start gap-4">
                         <RowFilterSection className="w-min lg:flex" />
                         <ChangeProductDirectionItem />
                     </div>

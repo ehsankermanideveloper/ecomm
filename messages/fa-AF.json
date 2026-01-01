@@ -797,5 +797,7 @@
     "page-title-start-selling": "چهارسوق - فروشنده شوید",
     "page-title-privacy-policy": "چهارسوق - سیاست حفظ حریم خصوصی",
     "page-title-terms-&-conditions": "چهارسوق - شرایط و ضوابط",
-    "page-title-category": "چهارسوق - دسته‌بندی موبایل"
+    "page-title-category": "چهارسوق - دسته‌بندی موبایل",
+    "no-results-found": "هیچ نتیجه‌ای یافت نشد",
+    "no-results-found-description":"برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید."
 }

@@ -11,6 +11,8 @@ import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 import ProductItem from './ProductItem'
 import SkeletonProductList from '../SkeletonProductList'
+import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
+import { useSelector } from 'react-redux'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -25,7 +27,7 @@ const Products: FC<ProductsProps> = ({ className }) => {
     const t = useTranslations()
 
     const { ref, inView } = useInView()
-    const direction = 'horizontal'
+    const direction = useSelector(selectProductListCartDirection)
 
     const { slug } = useParams()
 
