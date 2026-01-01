@@ -30,8 +30,9 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     return (
         <div className="bg-grayscale-100 py-10">
             <ContainerPrimary>
-                <div className="flex w-full flex-row justify-between">
-                    <div>
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
+                    {/* Useful Links Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={useful.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {useful.items?.map(
@@ -49,7 +50,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Account Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={account.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {account.items?.map(
@@ -79,7 +81,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Company Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {company.items?.map(
@@ -105,7 +108,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Contact Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={socialNetworks.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-grayscale-950">
                             <li className="flex items-center gap-2">
@@ -152,25 +156,21 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div className="flex flex-col items-start justify-start gap-4">
+                    {/* Download Apps Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={t('download-applications')} />
-                        <div className="grid grid-cols-1 gap-2">
+                        <div className="mt-4 grid grid-cols-1 gap-2">
                             <a
                                 href={data?.result?.androidDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                // className={cn({
-                                //     'pointer-events-none select-none':
-                                //         process.env.NODE_ENV === 'production' ||
-                                //         !data?.result?.androidDownloadLink,
-                                // })}
                             >
                                 <Button
                                     disabled={
                                         !data?.result?.androidDownloadLink
                                     }
                                     type="button"
-                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
+                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-android')}
                                     <Android />
@@ -184,7 +184,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                 <Button
                                     disabled={!data?.result?.iosDownloadLink}
                                     type="button"
-                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
+                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-iOS')}
                                     <Apple size={20} variant="Bold" />
