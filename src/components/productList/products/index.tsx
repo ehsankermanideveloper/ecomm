@@ -13,14 +13,17 @@ import ProductItem from './ProductItem'
 import SkeletonProductList from '../SkeletonProductList'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { useSelector } from 'react-redux'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
     description: string
     className?: string
+    initialData?: Response<ResultPLP>
 }
 
-const Products: FC<ProductsProps> = ({ className }) => {
+const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
@@ -43,14 +46,17 @@ const Products: FC<ProductsProps> = ({ className }) => {
         if (inView) fetchNextPage?.()
     }, [inView])
 
-    const productCount = data?.pages[0]?.pagination?.total ?? 0
-    const items = data?.pages ?? []
+    // Use initialData if available and no client data yet
+    const currentData = data?.pages?.length ? data : initialData ? { pages: [initialData] } : data
+
+    const productCount = currentData?.pages[0]?.pagination?.total ?? 0
+    const items = currentData?.pages ?? []
 
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    if (isLoading)
+    if (isLoading && !initialData)
         return (
             <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
         )

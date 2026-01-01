@@ -6,18 +6,19 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import ChangeProductDirectionItem from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
-import ShowBreadCrump from './ShowBreadCrump'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 
 export interface ProductsListProps {
     title?: string
     description: string
     search?: string
+    initialData?: Response<ResultPLP>
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
-            <ShowBreadCrump />
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
                     <div className="flex flex-row items-center justify-start gap-4">
@@ -53,6 +54,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
                 <Products
                     className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                     description={description}
+                    initialData={initialData}
                 />
             </div>
         </div>

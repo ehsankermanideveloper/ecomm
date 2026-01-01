@@ -1,4 +1,5 @@
 import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
@@ -20,6 +21,7 @@ interface ICategoryData {
 }
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
+const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || '20'
 
 async function fetchCategory({
     locale,
@@ -29,6 +31,21 @@ async function fetchCategory({
     locale: string
 }): Promise<Response<ICategoryData>> {
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
+        headers: {
+            'Accept-Language': locale,
+        },
+        next: { revalidate: 600 },
+    }).then((res) => res.json())
+}
+
+async function fetchInitialProducts({
+    locale,
+    slug,
+}: {
+    slug: string
+    locale: string
+}): Promise<Response<ResultPLP>> {
+    return fetch(`${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`, {
         headers: {
             'Accept-Language': locale,
         },
@@ -129,6 +146,14 @@ export default async function Page({
     params: { slug: string; locale: string }
 }) {
     const category = await fetchCategory(params)
+    const initialProducts = await fetchInitialProducts(params)
 
-    return <ProductListPage title={category?.result?.name} />
+    const breadcrumbData = initialProducts?.result?.category?.hierarchyCategories?.map(
+        (category) => ({
+            title: category.name,
+            url: `/search/${category.slug}`,
+        })
+    ) ?? []
+
+    return <ProductListPage title={category?.result?.name} initialData={initialProducts} breadcrumbData={breadcrumbData} />
 }
