@@ -440,7 +440,7 @@ export default function OrderDetails() {
 
                     {/* @ts-ignore */}
                     {result && <CardOrderOnDetails order={result} />}
-                    {status?.type !== OrderStatusTypeEnum.CANCELLED && (
+                    {/* {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                         <div className="mt-10 flex items-center gap-6">
                             {status?.type &&
                                 status.type === OrderStatusTypeEnum.DELIVERED &&
@@ -475,7 +475,7 @@ export default function OrderDetails() {
                                 </ButtonModal>
                             )}
                         </div>
-                    )}
+                    )} */}
                 </div>
             </div>
 

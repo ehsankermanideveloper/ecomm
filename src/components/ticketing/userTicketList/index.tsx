@@ -35,7 +35,7 @@ const AdminTicketsList: FC<AdminTicketsListProps> = ({}) => {
             </span>
         )
     return (
-        <LayoutMobile title={t('tickets')} backUrl="/dashboard">
+        <LayoutMobile title={t('tickets')} backUrl="/dashboard/overview">
             <div className="lg:hidden">
                 <TicketsList />
             </div>

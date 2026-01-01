@@ -14,21 +14,16 @@ import useProductSearch from '@/queries/search/useProductSearch'
 
 interface FilterSidebarProps {
     className?: string
-    
 }
 const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
 
-     const searchParams = useSearchParams()
+    const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
 
     const url = searchParams.get('url') as string
     const keyword = searchParams.get('keyword') as string
-
-    
-
- 
 
     const { data: searchData } = useProductSearch({
         q,
@@ -43,7 +38,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
         sort,
     })
 
-    const filters =!slug? searchData?.pages?.[0]?.result?.filters:data?.pages?.[0]?.result?.filters
+    const filters = !slug
+        ? searchData?.pages?.[0]?.result?.filters
+        : data?.pages?.[0]?.result?.filters
 
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
@@ -58,8 +55,6 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
-
-    if (isLoading) return <SkeletonCard className="col-span-3 my-0 h-96" />
 
     return (
         <ul
