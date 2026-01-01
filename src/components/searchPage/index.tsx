@@ -13,8 +13,16 @@ import { useSearchParams } from 'next/navigation'
 import useProductSearch from '@/queries/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { useTranslations } from 'next-intl'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import ProductGrid from '../productList/products/ProductGrid'
 
-export default function Search() {
+interface SearchPageProps {
+    initialData?: Response<ResultPLP> | null
+    hasInitialProducts?: boolean
+}
+
+export default function Search({ initialData, hasInitialProducts }: SearchPageProps) {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
     const { query, sort } = useFilterQuery()
@@ -26,7 +34,7 @@ export default function Search() {
         keyword: undefined,
         sort,
     })
-    const hasProducts = (data?.pages?.[0]?.result?.products?.length ?? 0) > 0
+    const hasProducts = (data?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
 
     return (
         <ContainerPrimary>
@@ -49,7 +57,7 @@ export default function Search() {
                             </div>
                         </div>
 
-                        <FilterSidebar className="col-span-3 hidden lg:flex" />
+                        <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialData?.result?.filters} />
                     </>
                 )}
 
@@ -74,6 +82,8 @@ export default function Search() {
                         className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                         title={t('no-results-found') + (q ? `: ${q}` : '')}
                         description={t('no-results-found-description')}
+                        initialData={initialData}
+                        hasInitialProducts={hasInitialProducts}
                     />
                 </div>
             </div>

@@ -6,18 +6,21 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import ChangeProductDirectionItem from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
-import ShowBreadCrump from './ShowBreadCrump'
+import ProductGrid from './products/ProductGrid'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 
 export interface ProductsListProps {
     title?: string
     description: string
     search?: string
+    initialData?: Response<ResultPLP>
+    initialFilters?: any
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData, initialFilters }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
-            <ShowBreadCrump />
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
                     <div className="flex flex-row items-center justify-start gap-4">
@@ -34,7 +37,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
                 </div>
             </div>
 
-            <FilterSidebar className="col-span-3 hidden lg:flex" />
+            <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialFilters} />
 
             <div className="col-span-12 lg:col-span-9">
                 <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">
@@ -50,9 +53,14 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
                     </div>
                 </div>
 
+                {initialData?.result?.products?.length ? (
+                    <ProductGrid items={initialData.result.products} />
+                ) : null}
+
                 <Products
                     className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
                     description={description}
+                    initialData={initialData}
                 />
             </div>
         </div>
