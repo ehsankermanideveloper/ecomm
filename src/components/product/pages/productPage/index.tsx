@@ -1,13 +1,6 @@
-'use client'
-
-import { useParams } from 'next/navigation'
-import { useEffect } from 'react'
-import { useMediaQuery } from 'usehooks-ts'
-
 import { FieldsValueProduct, Product } from '@/components/product/type'
-import useProductData, {
-    GetProductBySlugResult,
-} from '@/queries/product/useProductData'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import { SuggestedInstanceProps } from '@/components/product/type'
 import DesktopScreen from './DesktopScreen'
 import MobileScreen from './MobileScreen'
 
@@ -16,60 +9,44 @@ interface IProps {
 }
 
 export default function ProductPage({ productSSR }: IProps) {
-    const { slug } = useParams()
-    const {
-        product,
-        suggestedInstance,
-        sellers,
-        selectedInstance,
-        clearSelectedOptions,
-    } = useProductData()
-
-    useEffect(() => {
-        clearSelectedOptions()
-    }, [slug])
-
-    const isLg = useMediaQuery('(min-width: 1024px)')
-
+    const product = productSSR?.product
+    const suggestedInstance = productSSR?.suggestedProductInstances?.[0] || { fieldsValue: [] }
+    const selectedInstance = suggestedInstance
+    const sellers = productSSR?.suggestedProductInstances?.slice(1) || []
+    
     const highlights: Product['highlights'] =
-        product?.highlights || productSSR?.product?.highlights || []
-    const description: Product['description'] = product?.description ||
-        productSSR?.product?.description || { html: '' }
+        product?.highlights || []
+    const description: Product['description'] = product?.description || { html: '' }
     const fieldsValue: FieldsValueProduct[] =
-        suggestedInstance?.fieldsValue ??
-        productSSR?.suggestedProductInstances?.[0]?.fieldsValue
-    const videoLink =
-        product?.videoEmbedCode || productSSR?.product?.videoEmbedCode || ''
+        suggestedInstance?.fieldsValue || []
+    const videoLink = product?.videoEmbedCode || ''
 
     return (
         <>
-            {isLg ? (
-                <DesktopScreen
-                    productSSR={productSSR}
-                    product={product}
-                    suggestedInstance={suggestedInstance}
-                    selectedInstance={selectedInstance}
-                    sellers={sellers}
-                    highlights={highlights}
-                    description={description}
-                    fieldsValue={fieldsValue}
-                    faqList={[]}
-                    videoLink={videoLink}
-                />
-            ) : (
-                <MobileScreen
-                    productSSR={productSSR}
-                    product={product}
-                    suggestedInstance={suggestedInstance}
-                    selectedInstance={selectedInstance}
-                    sellers={sellers}
-                    highlights={highlights}
-                    description={description}
-                    fieldsValue={fieldsValue}
-                    faqList={[]}
-                    videoLink={videoLink}
-                />
-            )}
+            <DesktopScreen
+                productSSR={productSSR}
+                product={product}
+                suggestedInstance={suggestedInstance as SuggestedInstanceProps}
+                selectedInstance={selectedInstance as SuggestedInstanceProps}
+                sellers={sellers}
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={[]}
+                videoLink={videoLink}
+            />
+            <MobileScreen
+                productSSR={productSSR}
+                product={product}
+                suggestedInstance={suggestedInstance as SuggestedInstanceProps}
+                selectedInstance={selectedInstance as SuggestedInstanceProps}
+                sellers={sellers}
+                highlights={highlights}
+                description={description}
+                fieldsValue={fieldsValue}
+                faqList={[]}
+                videoLink={videoLink}
+            />
         </>
     )
 }
