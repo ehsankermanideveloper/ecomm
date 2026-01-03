@@ -37,13 +37,13 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
     const hasProducts = (data?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
 
     return (
-        <ContainerPrimary>
-            <div className="grid w-full grid-cols-12 gap-6">
+      
+            <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
                 {hasProducts && (
                     <>
                         <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                             <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                                <div className="flex flex-row items-center justify-start gap-4">
+                                <div className="flex flex-row items-center justify-start gap-2">
                                     <MobileFilterLayout
                                         className="flex flex-row justify-start lg:hidden"
                                         Arrow={true}
@@ -78,8 +78,10 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                         )}
                     </div>
 
+
+
                     <ShowProductsOnSearchPage
-                        className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                        className="col-span-12  pb-20 lg:col-span-9 "
                         title={t('no-results-found') + (q ? `: ${q}` : '')}
                         description={t('no-results-found-description')}
                         initialData={initialData}
@@ -87,6 +89,6 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                     />
                 </div>
             </div>
-        </ContainerPrimary>
+       
     )
 }

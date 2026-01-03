@@ -23,7 +23,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
         <div className="grid w-full grid-cols-12 gap-3">
             <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                    <div className="flex flex-row items-center justify-start gap-4">
+                    <div className="flex flex-row items-center justify-start  gap-2">
                         <MobileFilterLayout
                             className="flex flex-row justify-start lg:hidden"
                             Arrow={true}
@@ -53,12 +53,12 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                     </div>
                 </div>
 
-                {initialData?.result?.products?.length ? (
+                {/* {initialData?.result?.products?.length ? (
                     <ProductGrid items={initialData.result.products} />
-                ) : null}
+                ) : null} */}
 
                 <Products
-                    className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                    className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0"
                     description={description}
                     initialData={initialData}
                 />

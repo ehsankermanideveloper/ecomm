@@ -15,7 +15,7 @@ export default function ProductListPage ({ title, initialData, breadcrumbData }:
     return (
         <ContainerPrimary className="relative flex flex-col lg:gap-8">
             <Breadcrumb
-                className="col-span-12 px-4 lg:my-4"
+                className="col-span-12 my-2 lg:my-4"
                 data={breadcrumbData ?? []}
             />
             <ProductsList description="" title={title} initialData={initialData} initialFilters={initialFilters} />

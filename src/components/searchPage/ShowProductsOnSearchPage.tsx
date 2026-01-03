@@ -15,6 +15,8 @@ import ProductItem from '../productList/products/ProductItem'
 import ProductGrid from '../productList/products/ProductGrid'
 import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
+import { useSelector } from 'react-redux'
+import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -41,7 +43,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const t = useTranslations()
 
     const { ref, inView } = useInView()
-    const direction = 'horizontal'
+    const direction = useSelector(selectProductListCartDirection)
 
     const { query, sort } = useFilterQuery()
 
@@ -58,7 +60,11 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     }, [inView])
 
     // Use initialData if available and no client data yet
-    const currentData = data?.pages?.length ? data : initialData ? { pages: [initialData] } : data
+    const currentData = data?.pages?.length
+        ? data
+        : initialData
+          ? { pages: [initialData] }
+          : data
 
     const productCount = currentData?.pages[0]?.pagination?.total ?? 0
     const items = currentData?.pages ?? []
@@ -67,15 +73,16 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    const currentItems = items?.flatMap(page => page?.result?.products ?? []) ?? []
+    const currentItems =
+        items?.flatMap((page) => page?.result?.products ?? []) ?? []
 
     if (isLoading && !initialData)
         return (
-            <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+            <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
         )
 
     return (
-        <div className={cn('flex w-full flex-col gap-6', className)}>
+        <div className={cn('flex w-full flex-col gap-2', className)}>
             {!isProduct ? (
                 <div className="flex flex-col items-center justify-center gap-4">
                     <Image
@@ -110,7 +117,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                     </Button> */}
                 </div>
             ) : (
-                <ProductGrid items={currentItems} direction="horizontal" />
+                <ProductGrid items={currentItems} direction={direction} />
             )}
 
             {isButton && (
