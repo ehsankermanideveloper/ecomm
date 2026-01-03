@@ -61,7 +61,7 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
 
     if (isLoading && !initialData)
         return (
-            <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+            <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
         )
 
     return (
