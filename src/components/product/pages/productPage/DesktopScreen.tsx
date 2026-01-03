@@ -1,4 +1,3 @@
-import { useState, useEffect, useMemo } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -11,13 +10,13 @@ import {
 } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
-import ProductInfo from './components/productInfo'
+import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductStickyHeader from './components/ProductStickyHeader'
+import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import SimilarProduct from '../../similarProduct'
 
 interface IProps {
@@ -45,24 +44,13 @@ export default function DesktopScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const [isStickyVisible, setIsStickyVisible] = useState(false)
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsStickyVisible(window.scrollY > 120)
-        }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
-
-    const relatedSlug = useMemo(() => {
-        let allSlugs = product?.category?.hierarchyCategories ?? []
-        return allSlugs.length > 1 ? allSlugs.slice(-2, -1)[0]?.slug : ''
-    }, [product])
+    const relatedSlug = product?.category?.hierarchyCategories && product.category.hierarchyCategories.length > 1
+        ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
+        : ''
 
     return (
         <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
-            <ProductStickyHeader isVisible={isStickyVisible} />
+            <ProductStickyHeaderClient isVisible={false} />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
@@ -103,7 +91,7 @@ export default function DesktopScreen({
                 </div>
 
                 <div id="left-container" className="col-span-5 pe-2">
-                    <ProductInfo productSSR={productSSR} />
+                    <ProductInfoClient productSSR={productSSR} />
                 </div>
             </ContainerPrimary>
 
