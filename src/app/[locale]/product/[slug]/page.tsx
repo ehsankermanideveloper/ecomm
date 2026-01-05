@@ -178,123 +178,128 @@ function buildProductJsonLd(params: {
     }
 }
 
-// ---------- generateMetadata (شامل JSON-LD برای هد) ----------
+// ---------- generateMetadata (فقط متا، بدون JSON-LD) ----------
 
 export async function generateMetadata({
-    params,
+  params,
 }: {
-    params: { slug: string; locale: Locale }
+  params: { slug: string; locale: Locale }
 }): Promise<Metadata> {
-    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-    const t = await getTranslations()
-    const { slug, locale } = params
-    const isDefaultLocale = locale === routing.defaultLocale
+  const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
+  const t = await getTranslations()
+  const { slug, locale } = params
+  const isDefaultLocale = locale === routing.defaultLocale
 
-    const productRes = await getProductData({ slug, locale })
-    const p = productRes?.result?.product
-    const suggestedInstance = productRes?.result?.suggestedProductInstances?.[0]
-    const sellers = productRes?.result?.instances || []
+  const productRes = await getProductData({ slug, locale })
+  const p = productRes?.result?.product
 
-    if (!p) {
-        return {
-            title: t('not-found-page-title'),
-            description: t('not-found-page-content'),
-        }
-    }
-
-    // Build JSON-LD for head section
-    const productJsonLd = buildProductJsonLd({
-        p,
-        suggestedInstance,
-        sellers,
-        locale,
-        slug,
-    })
-
-    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
-    const description =
-        p?.metaDescription ||
-        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
-
-    const canonical =
-        p?.seoCanonicalTag ||
-        (isDefaultLocale ? `/product/${slug}` : `/${locale}/product/${slug}`)
-
-    const follow = isProduction ? p?.seoFollow : false
-    const index = isProduction ? p?.seoIndex : false
-
-    const ogImages = p?.galleries?.length
-        ? p.galleries.map((g: any) => ({
-              url: g?.file?.link,
-              alt: g?.file?.altText || p?.name,
-          }))
-        : []
-
-    const keywords = p?.seoKeywords
-        ? p.seoKeywords.split(',').map((k: string) => k.trim())
-        : ['چهارسوق']
-
+  if (!p) {
     return {
-        metadataBase: new URL(SITE_ORIGIN),
-        title,
-        description,
-        alternates: {
-            canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/product/${slug}`,
-                'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
-                ps: `${SITE_ORIGIN}/ps/product/${slug}`,
-                'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
-                en: `${SITE_ORIGIN}/en/product/${slug}`,
-                'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
-                'x-default': `${SITE_ORIGIN}/product/${slug}`,
-            },
-        },
-        robots: { follow, index },
-        openGraph: {
-            type: 'website',
-            siteName: '4Sough',
-            locale: locale.replace('-', '_'),
-            url: canonical,
-            title,
-            description,
-            images: ogImages,
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title,
-            description,
-            images: ogImages?.[0]?.url ? [ogImages[0].url] : [],
-        },
-        keywords,
-        other: productJsonLd
-            ? {
-                  'application/ld+json': JSON.stringify(productJsonLd).replace(
-                      /</g,
-                      '\u003c'
-                  ),
-              }
-            : {},
+      title: t('not-found-page-title'),
+      description: t('not-found-page-content'),
     }
+  }
+
+  const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+  const description =
+    p?.metaDescription ||
+    `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
+
+  const canonical =
+    p?.seoCanonicalTag ||
+    (isDefaultLocale ? `/product/${slug}` : `/${locale}/product/${slug}`)
+
+  const follow = isProduction ? p?.seoFollow : false
+  const index = isProduction ? p?.seoIndex : false
+
+  const ogImages = p?.galleries?.length
+    ? p.galleries.map((g: any) => ({
+        url: g?.file?.link,
+        alt: g?.file?.altText || p?.name,
+      }))
+    : []
+
+  const keywords = p?.seoKeywords
+    ? p.seoKeywords.split(',').map((k: string) => k.trim())
+    : ['چهارسوق']
+
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    title,
+    description,
+    alternates: {
+      canonical,
+      languages: {
+        fa: `${SITE_ORIGIN}/product/${slug}`,
+        'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
+        ps: `${SITE_ORIGIN}/ps/product/${slug}`,
+        'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
+        en: `${SITE_ORIGIN}/en/product/${slug}`,
+        'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
+        'x-default': `${SITE_ORIGIN}/product/${slug}`,
+      },
+    },
+    robots: { follow, index },
+    openGraph: {
+      type: 'website',
+      siteName: '4Sough',
+      locale: locale.replace('-', '_'),
+      url: canonical,
+      title,
+      description,
+      images: ogImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ogImages?.[0]?.url ? [ogImages[0].url] : [],
+    },
+    keywords,
+  }
 }
 
 // ---------- صفحه اصلی ----------
 
 export default async function ProductPageComponent({
-    params,
+  params,
 }: {
-    params: { slug: string; locale: Locale }
+  params: { slug: string; locale: Locale }
 }) {
-    const { slug, locale } = params
-    const res = await getProductData({ slug, locale })
+  const { slug, locale } = params
+  const res = await getProductData({ slug, locale })
 
-    if (!res?.result) {
-        notFound()
-    }
+  if (!res?.result) {
+    notFound()
+  }
 
-    return (
-        <div>
-            <ProductPage productSSR={res.result} />
-        </div>
-    )
+  const p = res.result.product
+  const suggestedInstance = res.result.suggestedProductInstances?.[0]
+  const sellers = res.result.instances || []
+
+  const productJsonLd = buildProductJsonLd({
+    p,
+    suggestedInstance,
+    sellers,
+    locale,
+    slug,
+  })
+
+  return (
+    <>
+      {productJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
+
+      <div>
+        <ProductPage productSSR={res.result} />
+      </div>
+    </>
+  )
 }
+
