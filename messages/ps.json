@@ -554,7 +554,7 @@
     "print-receipt": "رسید چاپ کړئ",
     "get-order-receipt": "د فرمایش رسید ترلاسه کړئ",
     "order-items": "د فرمایش توکي",
-    "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي.  نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
+    "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي. نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
     "Credit-Card-Payment-Confirmation": "د کریډیټ کارت د پیسو تایید",
     "payment-issue–action-needed": "د تادیې ستونزه – اقدام ته اړتیا ده!",
     "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "مننه {name} د 4Sough د انتخاب لپاره. له بده مرغه، ستاسو فرمایش بریالی نه و.",
@@ -797,6 +797,9 @@
     "page-title-privacy-policy": "چهارسوق - پټتیا تګلاره",
     "page-title-terms-&-conditions": "چهارسوق - شرایط او شرایط",
     "page-title-category": "چهارسوق - کټګوري",
+    "seller-portal-popup-title": "تاسې د پلورونکي په توګه ثبت شوي یاست.",
+    "seller-portal-popup-description": "ځکه چې تاسو د دې تليفون شمیرې سره د پلورونکي په توګه ثبت شوي یاست، مهرباني وکړئ د خپل پلورونکي پینل څخه د حساب معلوماتو د نوي کولو لپاره استفاده وکړئ.",
+    "seller-portal-popup-go-to-seller-panel": "د پلورونکي پینل ته لاړ شه",
     "no-results-found": "هیڅ پایله ونه موندل شوه",
     "no-results-found-description": "د هغه څه د موندلو لپاره چې تاسو یې لټوئ، هڅه وکړئ د خپل لټون یا فلټر غوراوي تنظیم کړئ."
 }

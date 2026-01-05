@@ -554,7 +554,7 @@
     "print-receipt": "چاپ رسید",
     "get-order-receipt": "دریافت رسید سفارش",
     "order-items": "اقلام سفارش",
-    "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود.  نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
+    "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود. نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
     "Credit-Card-Payment-Confirmation": "تأیید پرداخت با کارت اعتباری",
     "payment-issue–action-needed": "مشکل پرداخت – اقدام ضروری!",
     "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "تشکر {name} از انتخاب چهارسوق. متأسفانه ثبت سفارش شما موفق نبود.",
@@ -798,6 +798,9 @@
     "page-title-privacy-policy": "چهارسوق - سیاست حفظ حریم خصوصی",
     "page-title-terms-&-conditions": "چهارسوق - شرایط و ضوابط",
     "page-title-category": "چهارسوق - دسته‌بندی موبایل",
+    "seller-portal-popup-title":"شما به حیث فروشنده راجستر شده‌اید.",
+    "seller-portal-popup-description": "چون شما با این شماره تلفن به حیث فروشنده راجستر شده‌اید، لطفاً از پنل فروشنده خود برای به‌روزرسانی معلومات حساب‌تان استفاده کنید.",
+    "seller-portal-popup-go-to-seller-panel": "برو به پنل فروشنده",
     "no-results-found": "هیچ نتیجه‌ای یافت نشد",
     "no-results-found-description":"برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید."
 }
