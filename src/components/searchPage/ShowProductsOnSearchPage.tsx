@@ -12,18 +12,27 @@ import { useInView } from 'react-intersection-observer'
 import useProductSearch from '@/queries/search/useProductSearch'
 import SkeletonProductList from '../productList/SkeletonProductList'
 import ProductItem from '../productList/products/ProductItem'
+import ProductGrid from '../productList/products/ProductGrid'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { useSelector } from 'react-redux'
+import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
     description?: string
     title?: string
     className?: string
+    initialData?: Response<ResultPLP> | null
+    hasInitialProducts?: boolean
 }
 
 const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     className,
     description,
     title,
+    initialData,
+    hasInitialProducts,
 }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -34,7 +43,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const t = useTranslations()
 
     const { ref, inView } = useInView()
-    const direction = 'horizontal'
+    const direction = useSelector(selectProductListCartDirection)
 
     const { query, sort } = useFilterQuery()
 
@@ -50,20 +59,30 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
         if (inView) fetchNextPage?.()
     }, [inView])
 
-    const productCount = data?.pages[0]?.pagination?.total ?? 0
-    const items = data?.pages ?? []
+    // Use initialData if available and no client data yet
+    const currentData = data?.pages?.length
+        ? data
+        : initialData
+          ? { pages: [initialData] }
+          : data
+
+    const productCount = currentData?.pages[0]?.pagination?.total ?? 0
+    const items = currentData?.pages ?? []
 
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    if (isLoading)
+    const currentItems =
+        items?.flatMap((page) => page?.result?.products ?? []) ?? []
+
+    if (isLoading && !initialData)
         return (
-            <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
+            <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
         )
 
     return (
-        <div className={cn('flex w-full flex-col gap-6', className)}>
+        <div className={cn('flex w-full flex-col gap-2', className)}>
             {!isProduct ? (
                 <div className="flex flex-col items-center justify-center gap-4">
                     <Image
@@ -98,23 +117,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                     </Button> */}
                 </div>
             ) : (
-                <div className={cn('grid w-full grid-cols-12 gap-6')}>
-                    {items?.map((page) =>
-                        page?.result?.products?.map((item) => (
-                            <ProductItem
-                                key={item.slug}
-                                className={cn(
-                                    direction == 'horizontal'
-                                        ? 'col-span-12 sm:col-span-6 lg:col-span-4'
-                                        : 'col-span-12 lg:col-span-6'
-                                )}
-                                product={item}
-                                locale="en"
-                                direction={direction}
-                            />
-                        ))
-                    )}
-                </div>
+                <ProductGrid items={currentItems} direction={direction} />
             )}
 
             {isButton && (
