@@ -72,7 +72,8 @@ export default function ShopByBrand({
                 />
             )}
             <div className={`my-4 mb-8 ${className}`}>
-                <Swiper {...swiperProps} spaceBetween={50}>
+                <Swiper {...swiperProps} spaceBetween={50} 
+                    className='[&_.swiper-slide]:w-[120px] rtl:[&_.swiper-slide]:ml-[50px] ltr:[&_.swiper-slide]:mr-[50px]'>
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
