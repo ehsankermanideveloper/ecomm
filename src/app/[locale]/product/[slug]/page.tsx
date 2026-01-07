@@ -212,8 +212,8 @@ export default async function ProductPageComponent({
     offers = {
       '@type': 'AggregateOffer',
       priceCurrency: 'AFN',
-      lowPrice: suggestedInstance.price,
-      highPrice: suggestedInstance.price,
+      lowPrice: product?.formattedPrice?.min?.value,
+      highPrice: product?.formattedPrice?.max?.value,
       offerCount: 1,
       availability: 'https://schema.org/InStock',
     }
