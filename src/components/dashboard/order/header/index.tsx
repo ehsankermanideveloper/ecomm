@@ -12,7 +12,7 @@ export default function OrderHeader() {
 
     return (
         <>
-            <nav className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7]">
+            <nav className="mt-6 flex w-full gap-8 overflow-x-auto overflow-y-hidden border-b border-[#E7E7E7] scroll-0">
                 {orderCounts?.data?.result?.map((tab) => (
                     <Link
                         key={`tab-${tab?.type}`}

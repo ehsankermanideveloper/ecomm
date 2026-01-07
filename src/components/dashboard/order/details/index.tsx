@@ -208,13 +208,13 @@ export default function OrderDetails() {
                 refType={TicketTypeEnum.ORDER}
                 className="lg:h-[85vh] max-w:bottom-0!"
             />
-            <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
+            <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white py-2">
                 <BackButtonMobile
                     className="lg:hidden"
                     // url={`/dashboard/order/${slug}`}
                 />
 
-                <span className="flex flex-row items-center gap-2 text-2xl font-bold">
+                <span className="flex flex-row items-center gap-2 lg:text-2xl font-bold max-lg:me-auto max-lg:ms-4 ">
                     {slug && !code
                         ? ` ${toCamelCaseCase(slug as string)} ${t('order')}`
                         : t('order-details')}
@@ -231,7 +231,7 @@ export default function OrderDetails() {
                                             ?.paymentDue?.fixed?.value === 0
                                     }
                                     className={cn(
-                                        'absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
+                                        'absolute end-16 top-8 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
                                         {
                                             'cursor-not-allowed opacity-50':
                                                 remainingData?.result?.remaining
@@ -436,7 +436,7 @@ export default function OrderDetails() {
                         />
                     </div>
                 </div>
-                <div>
+                <div className='space-y-2'>
                     <section className="lg:hidden">
                         <CardOrderShipping order={result} cart={cart} />
                     </section>
