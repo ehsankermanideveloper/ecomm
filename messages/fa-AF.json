@@ -584,7 +584,7 @@
     "add-email-address": "اضافه کردن ایمیل",
     "Do-not-have-email-address": "ایمیل ندارید؟",
     "skip": "رد کردن",
-    "noResultsSearch": "نتیجه‌ای یافت نشد{query, select, undefined {} other { برای “{query}”}}",
+    "noResultsSearch": "نتیجه‌ای یافت نشد برای “{q}”",
     "noResultsSearchDescription": "لطفاً جستجو را مجدداً انجام دهید یا گزینه‌های دیگر را انتخاب کنید.",
     "go-to-home": "رفتن به صفحه اصلی",
     "see-all-departments": "مشاهده همه بخش‌ها",
