@@ -151,29 +151,9 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                     {supportEmail}
                                 </a>
                             </li>
-                            <li className="flex items-start gap-2">
-                                <Clock
-                                    variant="Bold"
-                                    size={18}
-                                    className="mt-1"
-                                />
-                                <div className="flex flex-col md:flex-row md:items-center md:gap-1">
-                                    {data?.result?.workTime
-                                        ?.split('،')
-                                        ?.map((part, index) => (
-                                            <span
-                                                key={index}
-                                                className="text-sm"
-                                            >
-                                                {part}
-                                                {index === 0 && (
-                                                    <span className="hidden md:inline">
-                                                        ،
-                                                    </span>
-                                                )}
-                                            </span>
-                                        ))}
-                                </div>
+                            <li className="flex items-center gap-2">
+                                <Clock variant="Bold" size={18} />
+                                <span>{supportData?.workTime}</span>
                             </li>
                         </ul>
                     </div>
