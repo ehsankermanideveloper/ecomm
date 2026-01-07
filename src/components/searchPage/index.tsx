@@ -82,7 +82,7 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
 
                     <ShowProductsOnSearchPage
                         className="col-span-12  pb-20 lg:col-span-9 "
-                        title={t('no-results-found') + (q ? `: ${q}` : '')}
+                        title={t('noResultsSearch',{q})}
                         description={t('no-results-found-description')}
                         initialData={initialData}
                         hasInitialProducts={hasInitialProducts}

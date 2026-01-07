@@ -586,7 +586,7 @@
     "add-email-address": "Add Email Address",
     "Do-not-have-email-address": "Don’t have an email address",
     "skip": "Skip",
-    "noResultsSearch": "No Results Found{query, select, undefined {} other { for “{query}”}}",
+    "noResultsSearch": "No Results Found for “{q}”",
     "noResultsSearchDescription": "Try adjusting your search or filter options to find what you’re looking for.",
     "go-to-home": "Go to Home",
     "see-all-departments": "See All Departments",
@@ -800,6 +800,6 @@
     "page-title-privacy-policy": "4sough - privacy policy",
     "page-title-terms-&-conditions": "4sough - terms & conditions",
     "page-title-category": "4sough - category",
-    "no-results-found": "No Results Found",
+    "no-results-found": "No Results Found for",
     "no-results-found-description": "Try adjusting your search or filter options to find what you’re looking for."
 }
