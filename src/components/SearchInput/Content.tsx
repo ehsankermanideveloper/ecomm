@@ -7,6 +7,7 @@ import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
+import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'
 
 export const SearchIcon = () => (
@@ -53,6 +54,8 @@ const Content: FC<ContentProps> = ({
 
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
+    const [error, setError] = useState<string>('')
+    const [debouncedSearchKey] = useDebounceValue(searchInput, 300)
 
     useEffect(() => {
         if (qParam !== searchInput) {
@@ -78,6 +81,7 @@ const Content: FC<ContentProps> = ({
 
     const handleRemove = useCallback(() => {
         setSearchInput('')
+        setError('')
         replace(pathname as any, { scroll: false })
     }, [searchParams, pathname, replace])
 
@@ -95,18 +99,28 @@ const Content: FC<ContentProps> = ({
                         'Search-Any-things-at-Chaharsough-online-Store'
                     )}
                     onFocus={() => setOpenSuggestions?.(true)}
-                    onChange={(e) => setSearchInput(e.target.value)}
+                    onChange={(e) => {
+                        const value = e.target.value
+                        if (value.length > 50) {
+                            setError('حداکثر تعداد کاراکتر ۵۰ است')
+                            setSearchInput(value.slice(0, 50))
+                        } else {
+                            setError('')
+                            setSearchInput(value)
+                        }
+                    }}
                     value={searchInput}
                 />
                 {searchInput && (
                     <button
-                        type="button"
-                        onClick={handleRemove}
-                        className="absolute end-3 top-5 z-10 -translate-y-1/2"
+                    type="button"
+                    onClick={handleRemove}
+                    className="absolute end-3 top-5 z-10 -translate-y-1/2"
                     >
                         <Add size={24} className="rotate-45" />
                     </button>
                 )}
+                {error && <p className="text-error-500 text-[10px] bottom-0 absolute z-10 translate-y-1">{error}</p>}
             </form>
 
             {openSuggestions && (
@@ -114,7 +128,7 @@ const Content: FC<ContentProps> = ({
                     setOpenSuggestions={setOpenSuggestions}
                     setSelectRecentSearch={setSelectRecentSearch}
                     setSelectTrendingSearch={setSelectTrendingSearch}
-                    searchKey={searchInput}
+                    searchKey={debouncedSearchKey}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
             )}

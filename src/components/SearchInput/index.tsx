@@ -18,7 +18,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const t = useTranslations()
     const { locale } = useParams()
     const containerRef = useRef(null)
-    const mounted= useMounted()
+    const mounted = useMounted()
     const { isDesktop } = useResponsive()
 
     const { sort } = useFilterQuery()
@@ -59,8 +59,7 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     }
 
     useOnClickOutside(containerRef, () => setOpenSuggestions(false))
-if(!mounted)
-    return null
+    if (!mounted) return null
 
     return (
         <div
