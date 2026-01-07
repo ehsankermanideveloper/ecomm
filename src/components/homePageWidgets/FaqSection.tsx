@@ -1,5 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
+import useMounted from '@/hooks/useMounted'
 import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
@@ -34,6 +35,7 @@ export default function FaqSection({
     className = '',
 }: FaqSectionProps) {
     const { isDesktop } = useResponsive()
+    const mounted = useMounted()
     const mobileBreakPoints = {
         0: { slidesPerView: 1.5, spaceBetween: 20 },
         420: { slidesPerView: 2, spaceBetween: 20 },
@@ -70,6 +72,7 @@ export default function FaqSection({
                     // pagination={{
                     //     type: 'progressbar',
                     // }}
+                    className="[&_.swiper-slide]:w-[246.4px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
                 >
                     {slides.map((s, idx) => {
                         const [pathname, query] = (s?.data?.href ?? '').split(
