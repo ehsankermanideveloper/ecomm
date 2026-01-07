@@ -14,13 +14,14 @@ import { Link, usePathname } from '@/navigation'
 import { ArrowRight, More, NoteRemove } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
-export default function MobileHeader({  }: { pathname: string }) {
+export default function MobileHeader({}: { pathname: string }) {
     const router = useRouter()
-    const pathname=usePathname()
+    const pathname = usePathname()
     const [open, setOpen] = useState(false)
-    const t=useTranslations()
+    const t = useTranslations()
+    const refTicket = useRef<HTMLButtonElement>(null)
 
     const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
     const canShowMobileMenu = !mobileMenuNotShowPages.some((item) =>
@@ -30,7 +31,7 @@ export default function MobileHeader({  }: { pathname: string }) {
     if (!canShowMobileMenu) return null
 
     return (
-        <div className="lg:hidden sticky top-0 z-50 ">
+        <div className="sticky top-0 z-50 lg:hidden">
             <div className="sticky top-0 z-50 flex flex-col bg-white py-2 lg:hidden">
                 <MobileMenu />
                 {pathname.includes('product/') ? (
@@ -74,16 +75,15 @@ export default function MobileHeader({  }: { pathname: string }) {
 
                                     <ModalShareLinkSocial label={t('share')} />
 
-                                    <CreateTicket
-                                        trigger={
-                                            <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950">
-                                                <NoteRemove size="20" />
-                                                <span className="text-sm font-semibold">
-                                                    {t('Report-This-item')}
-                                                </span>
-                                            </Button>
-                                        }
-                                    />
+                                    <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950" onClick={()=>{
+                                        refTicket.current?.click()
+                                        setOpen(false)
+                                    }}>
+                                        <NoteRemove size="20" />
+                                        <span className="text-sm font-semibold">
+                                            {t('Report-This-item')}
+                                        </span>
+                                    </Button>
                                 </div>
                             )}
                         />
@@ -102,6 +102,7 @@ export default function MobileHeader({  }: { pathname: string }) {
                 )}
             </div>
 
+            <CreateTicket trigger={<button ref={refTicket}></button>} />
             <MobileFeaturedCategories />
         </div>
     )
