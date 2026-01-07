@@ -10,5 +10,6 @@ export default function useSearchGlobal({ q, offset, size }: Props) {
     return useQuery({
         queryKey: ['search-global', { q, offset, size }],
         queryFn: async () => await searchGlobal({ q, offset, size }),
+        enabled: !!(q && q.length > 3),
     })
 }
