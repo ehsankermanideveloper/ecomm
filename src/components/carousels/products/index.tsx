@@ -16,6 +16,7 @@ import useResponsive from '@/lib/useResponsive'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
+    unmountClassName?: string
     subTitle?: string
     discountTime?: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
@@ -36,14 +37,13 @@ export default function CarouselProducts({
     data,
     viewAll,
     className,
+    unmountClassName,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
 
     children,
     icon,
     banner,
-    loading = false,
-    skeletonCount = 4,
     countdownProps,
     style = '1',
 }: Props) {
@@ -120,12 +120,13 @@ export default function CarouselProducts({
                 prevID={`prevId-${id}`}
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
-                className={cn('items-stretch')}
                 banner={isDesktop ? banner : undefined}
+                unmountClassName={unmountClassName}
+
             >
                 {children ??
                     data?.map((product) => (
-                        <SwiperSlide key={product?.productId}>
+                        <SwiperSlide key={product?.productId} className='h-auto! space-y-4'>
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />
                             )}

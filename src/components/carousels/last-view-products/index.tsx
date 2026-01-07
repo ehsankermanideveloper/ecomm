@@ -15,6 +15,7 @@ export default function LastViewProducts() {
             subTitle={carouselData?.description}
             viewAll={carouselData?.viewAll}
             data={carouselData?.data}
+                    unmountClassName='[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]'
         />
     )
 }
