@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -11,7 +10,7 @@ import {
 } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
-import ProductInfo from './components/productInfo'
+import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
@@ -46,10 +45,9 @@ export default function MobileScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const relatedSlug = useMemo(() => {
-        let allSlugs = product?.category?.hierarchyCategories ?? []
-        return allSlugs.length > 1 ? allSlugs.slice(-2, -1)[0]?.slug : ''
-    }, [product])
+    const relatedSlug = product?.category?.hierarchyCategories && product.category.hierarchyCategories.length > 1
+        ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
+        : ''
 
     return (
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
@@ -70,7 +68,7 @@ export default function MobileScreen({
                 }
             />
 
-            <ProductInfo productSSR={productSSR} />
+            <ProductInfoClient productSSR={productSSR} />
 
             <ProductData
                 productName={product?.name || ''}
