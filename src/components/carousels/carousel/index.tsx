@@ -2,17 +2,16 @@
 import { Children } from '@/_types'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import useDir from '@/hooks/useDir'
+import useMounted from '@/hooks/useMounted'
 import { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import { ReactNode, useMemo } from 'react'
+import { ReactNode } from 'react'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { Swiper } from 'swiper/react'
 import type { SwiperOptions, Swiper as SwiperType } from 'swiper/types'
 import CarouselNavigationButton from './NavigationButton'
 import Title from './Title'
-import useMounted from '@/hooks/useMounted'
-import useResponsive from '@/lib/useResponsive'
 
 type Props = Children & {
     title?: ReactNode
@@ -24,11 +23,11 @@ type Props = Children & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
     className?: string
+unmountClassName?: string
     banner?: BannerData
 }
 
 export default function Carousel(props: Props) {
-    const { isDesktop } = useResponsive()
     const mounted = useMounted()
     const dir = useDir() as Locale
 
@@ -41,6 +40,7 @@ export default function Carousel(props: Props) {
         responsive,
         onSlideChange,
         className,
+        unmountClassName,
         icon,
         banner,
         children,
@@ -57,32 +57,26 @@ export default function Carousel(props: Props) {
                 )}
             >
                 <div className="relative">
-                    {!mounted ? (
-                        <div className="flex gap-2 overflow-hidden">
-                            {children}
-                        </div>
-                    ) : (
-                        <Swiper
-                            modules={[Navigation, Autoplay]}
-                            breakpoints={responsive}
-                            navigation={{
-                                nextEl: `#${nextID}`,
-                                prevEl: `#${prevID}`,
-                            }}
-                            loop={false}
-                            onSlideChange={onSlideChange}
-                            dir={dir}
-                        >
+                    <Swiper
+                        modules={[Navigation, Autoplay]}
+                        breakpoints={responsive}
+                        navigation={{
+                            nextEl: `#${nextID}`,
+                            prevEl: `#${prevID}`,
+                        }}
+                        loop={false}
+                        onSlideChange={onSlideChange}
+                        dir={dir}
+                        className={cn(unmountClassName)}
+                    >
                             {children}
                         </Swiper>
-                    )}
 
                     <CarouselNavigationButton {...{ nextID, prevID }} />
                 </div>
 
                 {banner && (
                     <ShowStaticBanner
-                     
                         href={banner?.data?.href}
                         img={banner?.data?.img?.desktop?.file?.link}
                         imgMobile={banner?.data?.img?.mobile?.file?.link}

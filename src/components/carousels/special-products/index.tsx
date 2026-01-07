@@ -17,6 +17,7 @@ export default function SpecialProducts() {
             subTitle={result?.description}
             viewAll={result?.viewAll}
             data={result?.data}
+            unmountClassName='[&_.swiper-slide]:w-[268.22px] ltr:[&_.swiper-slide]:mr-[30px] rtl:[&_.swiper-slide]:ml-[30px]'
         />
     )
 }

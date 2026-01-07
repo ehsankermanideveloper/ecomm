@@ -1,3 +1,4 @@
+'use client'
 import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 
@@ -23,8 +24,8 @@ const Sellers: FC = () => {
                 </span>
 
                 <ul className="flex w-full flex-col gap-4">
-                    {sellers.slice(0, openSellersCount).map((seller) => (
-                        <SellerItem key={seller.id} seller={seller} />
+                    {sellers?.slice(0, openSellersCount)?.map((seller) => (
+                        <SellerItem key={seller?.id} seller={seller} />
                     ))}
                 </ul>
 

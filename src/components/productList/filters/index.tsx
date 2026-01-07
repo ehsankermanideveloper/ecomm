@@ -14,8 +14,9 @@ import useProductSearch from '@/queries/search/useProductSearch'
 
 interface FilterSidebarProps {
     className?: string
+    initialFilters?: any
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
 
@@ -38,9 +39,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
         sort,
     })
 
-    const filters = !slug
+    const filters = initialFilters || (!slug
         ? searchData?.pages?.[0]?.result?.filters
-        : data?.pages?.[0]?.result?.filters
+        : data?.pages?.[0]?.result?.filters)
 
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
@@ -112,7 +113,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
             )}
 
             {filters?.attributes &&
-                filters?.attributes?.map((attribute, index) => (
+                filters?.attributes?.map((attribute: any, index: number) => (
                     <Fragment key={attribute?.id}>
                         {!isFirst(index) && (
                             <div className="my-4 h-px w-full bg-[#E0E0E0]" />
