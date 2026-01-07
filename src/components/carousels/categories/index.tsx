@@ -47,6 +47,7 @@ export default function CarouselCategories({
                         spaceBetween: 20,
                     },
                 }}
+                 unmountClassName='[&_.swiper-slide]:w-[157.6px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5'
             >
                 {data?.data?.map((category: any) => {
                     const slug = category?.slug

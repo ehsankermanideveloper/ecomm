@@ -64,6 +64,7 @@ export default function SpacialDiscounts({
                         },
                     }}
                     className="!mt-0 !w-[calc(100%-131px)] max-w-none lg:!w-[calc(100%-284px)]"
+                    unmountClassName='[&_.swiper-slide]:w-[294.75px] ltr:[&_.swiper-slide]:mr-[24px] rtl:[&_.swiper-slide]:ml-[24px]'
                 />
             </div>
         </ContainerPrimary>
