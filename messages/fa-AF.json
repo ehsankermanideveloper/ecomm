@@ -584,7 +584,7 @@
     "add-email-address": "اضافه کردن ایمیل",
     "Do-not-have-email-address": "ایمیل ندارید؟",
     "skip": "رد کردن",
-    "noResultsSearch": "نتیجه‌ای یافت نشد{query, select, undefined {} other { برای “{query}”}}",
+    "noResultsSearch": "نتیجه‌ای یافت نشد برای “{q}”",
     "noResultsSearchDescription": "لطفاً جستجو را مجدداً انجام دهید یا گزینه‌های دیگر را انتخاب کنید.",
     "go-to-home": "رفتن به صفحه اصلی",
     "see-all-departments": "مشاهده همه بخش‌ها",
@@ -802,5 +802,6 @@
     "seller-portal-popup-description": "چون شما با این شماره تلفن به حیث فروشنده راجستر شده‌اید، لطفاً از پنل فروشنده خود برای به‌روزرسانی معلومات حساب‌تان استفاده کنید.",
     "seller-portal-popup-go-to-seller-panel": "برو به پنل فروشنده",
     "no-results-found": "هیچ نتیجه‌ای یافت نشد",
-    "no-results-found-description":"برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید."
+    "no-results-found-description":"برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید.",
+    "magazine":"مجله چهارسوق "
 }
