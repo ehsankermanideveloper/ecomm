@@ -48,7 +48,7 @@ deploy_stage:
   script:
     - set -e
     - echo "Deploying to staging environment..."
-    - coolify deploy --app Client-NextJs --branch stage --env staging
+    - coolify deploy --app Stage-Client-Next --branch stage --env staging
     - echo "Staging deployment finished"
 
 # ------------------------
