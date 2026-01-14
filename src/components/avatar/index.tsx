@@ -1,7 +1,7 @@
 import {
-    Avatar as AvatarShadcn,
     AvatarFallback,
     AvatarImage,
+    Avatar as AvatarShadcn,
 } from '@/components/ui/avatar'
 import { cn } from '@/lib/utils'
 import { ReactNode } from 'react'
@@ -9,7 +9,7 @@ import { ReactNode } from 'react'
 type AvatarProps = {
     src: string
     alt: string
-    fallback?: string
+    fallback?: ReactNode
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
     status?: 'online' | 'offline'
     className?: string

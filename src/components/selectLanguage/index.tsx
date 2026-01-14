@@ -20,9 +20,15 @@ import useDir from '@/hooks/useDir'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary'
+    className?: string
+    isFlag?: boolean
 }
 
-const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
+const SelectLanguage: FC<SelectLanguageProps> = ({
+    variant = 'primary',
+    className,
+    isFlag = true,
+}) => {
     const { locales, locale } = useLocale()
     const dir = useDir()
     const { replace } = useRouter()
@@ -73,10 +79,11 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                 <SelectTrigger
                     className={cn(
                         'flex w-max items-center gap-2 bg-transparent focus:border-none focus:outline-none',
-                        variant === 'secondary' && 'border-none'
+                        variant === 'secondary' && 'border-none',
+                        className
                     )}
                 >
-                    {variant === 'primary' && (
+                    {isFlag && variant === 'primary' && (
                         <Image
                             width={20}
                             height={20}
