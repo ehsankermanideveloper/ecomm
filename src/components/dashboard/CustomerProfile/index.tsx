@@ -18,6 +18,7 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import SellerPortalShowField from './component/SellerPortalShowField'
+import { Privacy } from '@/app/[locale]/dashboard/profile/_components/privacy'
 
 interface CustomerProfileProps {}
 
@@ -148,6 +149,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
             </div>
 
             <AccountDelete userData={userData} />
+
+            <Privacy />
 
         </LayoutMobile>
     )
