@@ -803,5 +803,22 @@
     "seller-portal-popup-go-to-seller-panel": "برو به پنل فروشنده",
     "no-results-found": "هیچ نتیجه‌ای یافت نشد",
     "no-results-found-description":"برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید.",
-    "magazine":"مجله چهارسوق "
+    "magazine":"مجله چهارسوق ",
+    "profileManagement-description":"اطلاعات و فعالیت های ملک شما در لحظه",
+    "person-info":"اطلاعات شخصی",
+    "phone":"تلفن",
+    "birthday":"تاریخ تولد",
+    "profile-edit":"ویرایش پروفایل",
+    "security":"امنیت",
+    "security-description":"هنوز رمز عبوری برای حساب کاربری شما تعیین نشده است.",
+    "login-otp":"فقط با OTP وارد شوید",
+    "login-2FA":"ورود به سیستم دو مرحله‌ای (2FA)",
+    "kyc-2FC":"احراز هویت دو مرحله‌ای (2FA)",
+    "kyc-2FA-description":"با اضافه کردن یک لایه امنیتی اضافی هنگام ورود به سیستم، از حساب خود محافظت کنید.",
+    "active-2FA":"فعال سازی 2FA",
+    "select-language":"انتخاب زبان",
+    "show-default":"نمایش پیش‌فرض",
+    "dark":"تیره",
+    "light":"روشن",
+    "system":"سیستم"
 }

@@ -804,5 +804,22 @@
     "seller-portal-popup-title": "You are registered as a seller",
     "seller-portal-popup-description": "Because you are registered as a seller with this phone number, please use your seller panel to update your account information.",
     "seller-portal-popup-go-to-seller-panel": "Go to Seller Panel",
-    "magazine":"4Sough Magazine"
+    "magazine":"4Sough Magazine",
+      "profileManagement-description": "Your property's information and activities in real-time",
+  "person-info": "Personal Information",
+  "phone": "Phone",
+  "birthday": "Date of Birth",
+  "profile-edit": "Edit Profile",
+  "security": "Security",
+  "security-description": "No password has been set for your account yet.",
+  "login-otp": "Login with OTP only",
+  "login-2FA": "Two-Factor Authentication (2FA) login",
+  "kyc-2FC": "Two-Factor Authentication (2FA) verification",
+  "kyc-2FA-description": "Add an extra security layer when signing in to protect your account.",
+  "active-2FA": "Enable 2FA",
+  "select-language": "Select Language",
+  "show-default": "Show Default",
+  "dark": "Dark",
+  "light": "Light",
+  "system": "System"
 }

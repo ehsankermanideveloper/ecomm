@@ -63,8 +63,10 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     return (
         <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
             <div className='space-y-1 mb-5'>
-                <strong className='text-grayscale-950 text-xl'>مدیریت پروفایل</strong>
-                <p className='text-grayscale-700'>اطلاعات و فعالیت های ملک شما در لحظه</p>
+                <strong className='text-grayscale-950 text-xl'>{t('profileManagement')}</strong>
+                <p className='text-grayscale-700'>
+                   {t('profileManagement-description')}
+                    </p>
             </div>
             <Information userData={userData}/>
             <Security />

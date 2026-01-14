@@ -802,5 +802,22 @@
     "seller-portal-popup-go-to-seller-panel": "د پلورونکي پینل ته لاړ شه",
     "no-results-found": "هیڅ پایله ونه موندل شوه",
     "no-results-found-description": "د هغه څه د موندلو لپاره چې تاسو یې لټوئ، هڅه وکړئ د خپل لټون یا فلټر غوراوي تنظیم کړئ.",
-    "magazine":"مجله چهارسوق "
+    "magazine":"مجله چهارسوق ",  
+    "profileManagement-description": "ستاسو د ملکیت معلومات او فعالیتونه په ریښتیني وخت کې",
+  "person-info": "شخصي معلومات",
+  "phone": "تیلیفون",
+  "birthday": "د زېږیدو نېټه",
+  "profile-edit": "پروفایل سمونه",
+  "security": "امنیت",
+  "security-description": "ستاسو د حساب لپاره لا تر اوسه پاسورډ نه دی ټاکل شوی.",
+  "login-otp": "یوازې د OTP سره ننوځئ",
+  "login-2FA": "دوه‌پړاویز ننوتل (2FA)",
+  "kyc-2FC": "دوه‌پړاویز پیژندنه (2FA)",
+  "kyc-2FA-description": "د ننوتلو پر وخت د امنیت یوې اضافې پوړې اضافه کول، خپل حساب محفوظ کړئ.",
+  "active-2FA": "۲FA فعالول",
+  "select-language": "ژبه وټاکئ",
+  "show-default": "پخوانی حالت وښایاست",
+  "dark": "تیاره",
+  "light": "روښانه",
+  "system": "سیسټم"
 }

@@ -1,5 +1,7 @@
+'use client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 interface IKYC2FA {
@@ -7,16 +9,17 @@ interface IKYC2FA {
 }
 
 export const KYC2FA: FC<IKYC2FA> = ({ className }) => {
+    const t = useTranslations()
     return (
         <div className={cn('flex items-end justify-between', className)}>
             <div className="text-grayscale-700">
-                <strong className="text-grayscale-900 font-semibold">احراز هویت دو مرحله‌ای (2FA)</strong>
-                <p>
-                   با اضافه کردن یک لایه امنیتی اضافی هنگام ورود به سیستم، از حساب خود محافظت کنید.
-                    </p>
+                <strong className="font-semibold text-grayscale-900">
+                    {t('kyc-2FC')}
+                </strong>
+                <p>{t('kyc-2FA-description')}</p>
             </div>
             <Button type="button" size={'sm'} variant={'secondary'}>
-               فعال سازی 2FA
+                {t('active-2FA')}
             </Button>
         </div>
     )
