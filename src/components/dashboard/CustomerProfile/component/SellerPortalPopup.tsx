@@ -1,8 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
+import Link from 'next/link'
 
 type SellerPortalPopupProps = {
     onClose: () => void
@@ -10,11 +10,7 @@ type SellerPortalPopupProps = {
 
 export default function SellerPortalPopup({ onClose }: SellerPortalPopupProps) {
     const t = useTranslations()
-    const router = useRouter()
 
-    const handleGoToSellerPanel = () => {
-        router.push('/dashboard')
-    }
 
     return (
         <div className="">
@@ -36,13 +32,14 @@ export default function SellerPortalPopup({ onClose }: SellerPortalPopupProps) {
 
                 {/* Fourth row: Primary block button */}
                 <div className="pt-2">
-                    <Button
-                        onClick={handleGoToSellerPanel}
-                        className="w-full"
-                        size="lg"
+                    <Link
+                        href='https://seller.4sough.com/'
+                        className="w-full rounded-lg bg-primary-700 flex items-center justify-center text-white h-10 hover:bg-primary-700/80 duration-200"
+                        target='_blank'
+                        onClick={onClose}
                     >
-                        Go to Seller Panel
-                    </Button>
+                       {t('go-seller-panel')}
+                    </Link>
                 </div>
             </div>
         </div>

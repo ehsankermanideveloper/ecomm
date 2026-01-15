@@ -821,5 +821,12 @@
   "show-default": "Show Default",
   "dark": "Dark",
   "light": "Light",
-  "system": "System"
+  "system": "System",
+
+    "save-changes":"ذخیره تغییرات",
+    "placeholder-first-name":"نام خود را وارد کنید",
+    "placeholder-last-name":"نام خانوادگی خود را وارد کنید",
+    "placeholder-email":"ایمیل خود را وارد کنید",
+    "placeholder-phone-number":"شماره تلفن خود را وارد کنید",
+    "go-seller-panel":"Go to Seller Panel"
 }

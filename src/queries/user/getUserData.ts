@@ -22,6 +22,7 @@ export type UpdateUserDataProps = {
     avatarUrl?: string
     birthDate?: string
     idNumber?: string
+    email?: string
 }
 export type UpdateUserDataResultProps = {
     success: boolean

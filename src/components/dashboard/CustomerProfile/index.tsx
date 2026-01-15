@@ -68,7 +68,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                    {t('profileManagement-description')}
                     </p>
             </div>
-            <Information userData={userData}/>
+            <Information userData={userData} />
             <Security />
             <Setting />
             <div className="grid w-full grid-cols-12 gap-2 divide-y-2 py-8 lg:gap-6 lg:divide-y-0 hidden">
