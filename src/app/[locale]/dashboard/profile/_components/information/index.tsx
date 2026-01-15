@@ -32,7 +32,7 @@ export const Information: FC<IInformation> = ({ userData, className }) => {
                 {status? (
                     <UserEdit userData={userData} />
                 ) : (
-                    <UserDetails />
+                    <UserDetails userData={userData} />
                 )}
             </SectionDivider>
         </div>
