@@ -1,22 +1,52 @@
 'use client'
+import { InitUserDataType, VerifyStatus } from '@/_types/user'
 import SellerPortalPopup from '@/components/dashboard/CustomerProfile/component/SellerPortalPopup'
 import Modal2 from '@/components/modals/modal2'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import useQueryParamsNoReload from '@/hooks/useQueryParams'
+import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
 import { Calendar, Call, Danger, Message, User } from 'iconsax-react'
+import { Verified } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { FC, useCallback, useState } from 'react'
 import { Field } from './Field'
-import { InitUserDataType } from '@/_types/user'
 
+const StatusVerify = ({ status }: { status?: VerifyStatus }) => {
+    const t = useTranslations()
+    const statusText = {
+        3: <Verified className="text-success-500" size={20} />,
+        2: t('pending'),
+        1: t('rejected'),
+    }
+
+    return (
+        <Badge
+            className={cn(
+                'ms-2',
+                status === VerifyStatus.VERIFIED
+                    ? 'border-none bg-none p-0'
+                    : '',
+                status === VerifyStatus.REJECTED
+                    ? 'border-error-500 bg-error-50 text-error-500'
+                    : '',
+                status === VerifyStatus.PENDING
+                    ? 'border-yellow-500 bg-yellow-50 text-yellow-500'
+                    : ''
+            )}
+        >
+            {statusText[status as VerifyStatus]}
+        </Badge>
+    )
+}
 interface IUserDetails {
     className?: string
     userData?: InitUserDataType['user']
 }
 
-export const UserDetails: FC<IUserDetails> = ({ className ,userData}) => {
+export const UserDetails: FC<IUserDetails> = ({ className, userData }) => {
     const { setParam } = useQueryParamsNoReload()
     const t = useTranslations()
 
@@ -26,7 +56,7 @@ export const UserDetails: FC<IUserDetails> = ({ className ,userData}) => {
 
     const sellerPortal = user?.sellerPortal
 
-    const onCloseModal = ()=>setIsSeller(false)
+    const onCloseModal = () => setIsSeller(false)
 
     const handleEdit = useCallback(() => {
         if (sellerPortal) {
@@ -34,7 +64,7 @@ export const UserDetails: FC<IUserDetails> = ({ className ,userData}) => {
         } else {
             setParam([{ name: 'status', value: 'edit' }])
         }
-    }, [setParam,setIsSeller,sellerPortal])
+    }, [setParam, setIsSeller, sellerPortal])
 
     return (
         <>
@@ -50,14 +80,28 @@ export const UserDetails: FC<IUserDetails> = ({ className ,userData}) => {
                     <Field
                         Icon={Message}
                         name={t('email')}
-                        value={userData?.email}
+                        value={
+                            <div className="relative flex items-center">
+                                <span dir="ltr">{userData?.email}</span>
+                                <StatusVerify
+                                    status={userData?.verifiedEmail}
+                                />
+                            </div>
+                        }
                     />
                 </li>
                 <li>
                     <Field
                         Icon={Call}
                         name={t('phone')}
-                        value={userData?.phone}
+                        value={
+                            <div className="relative flex items-center">
+                                <span dir="ltr">{userData?.phone}</span>
+                                <StatusVerify
+                                    status={userData?.verifiedPhone}
+                                />
+                            </div>
+                        }
                     />
                 </li>
                 <li>
@@ -90,11 +134,7 @@ export const UserDetails: FC<IUserDetails> = ({ className ,userData}) => {
                 open={isSeller}
                 onClose={onCloseModal}
                 trigger
-                component={
-                    <SellerPortalPopup
-                        onClose={onCloseModal}
-                    />
-                }
+                component={<SellerPortalPopup onClose={onCloseModal} />}
                 className="max-w-sm"
                 modalName={
                     <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">

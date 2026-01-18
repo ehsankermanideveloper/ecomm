@@ -21,7 +21,7 @@ export const Field: FC<IField> = ({ className, Icon, name, value }) => {
                 {name}
             </span>
 
-            {typeof value === 'string' ? <span className='col-span-6'>{value}</span> : value}
+            <span className='col-span-6'>{value}</span>
         </div>
     )
 }
