@@ -20,6 +20,7 @@ import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+import { altLang } from '@/lib/altLang'
 
 type Props = {
     params: { locale: Locale }
@@ -75,15 +76,7 @@ export async function generateMetadata({
         ],
         alternates: {
             canonical: canonicalUrl,
-            languages: {
-                fa: `${SITE_ORIGIN}`,
-                'fa-AF': `${SITE_ORIGIN}`,
-                ps: `${SITE_ORIGIN}/ps`,
-                'ps-AF': `${SITE_ORIGIN}/ps`,
-                en: `${SITE_ORIGIN}/en`,
-                'en-AF': `${SITE_ORIGIN}/en`,
-                'x-default': `${SITE_ORIGIN}`,
-            },
+            languages: altLang(),
         },
         robots: {
             index: isProduction,

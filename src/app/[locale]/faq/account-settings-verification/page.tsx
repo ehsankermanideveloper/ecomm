@@ -9,8 +9,7 @@ import SearchInput from '@/components/form/SearchInput/SearchInput'
 import { getTranslations } from 'next-intl/server'
 import Divider from './_component/Divider'
 import { routing } from '@/i18n/routing'
-
-const SITE_ORIGIN = 'https://4sough.com'
+import { altLang } from '@/lib/altLang'
 
 export async function generateMetadata({
     params: { locale },
@@ -27,15 +26,7 @@ export async function generateMetadata({
         title: t('page-title-faq-account-verification'),
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/faq/account-settings-verification`,
-                'fa-AF': `${SITE_ORIGIN}/faq/account-settings-verification`,
-                ps: `${SITE_ORIGIN}/ps/faq/account-settings-verification`,
-                'ps-AF': `${SITE_ORIGIN}/ps/faq/account-settings-verification`,
-                en: `${SITE_ORIGIN}/en/faq/account-settings-verification`,
-                'en-AF': `${SITE_ORIGIN}/en/faq/account-settings-verification`,
-                'x-default': `${SITE_ORIGIN}/faq/account-settings-verification`,
-            },
+            languages:altLang('/faq/account-settings-verification')
         },
     }
 }

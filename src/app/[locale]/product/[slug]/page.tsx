@@ -2,6 +2,7 @@
 
 import ProductPage from '@/components/product/pages/productPage'
 import { Locale, routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { Metadata } from 'next'
@@ -229,15 +230,7 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical,
-      languages: {
-        fa: `${SITE_ORIGIN}/product/${slug}`,
-        'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
-        ps: `${SITE_ORIGIN}/ps/product/${slug}`,
-        'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
-        en: `${SITE_ORIGIN}/en/product/${slug}`,
-        'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
-        'x-default': `${SITE_ORIGIN}/product/${slug}`,
-      },
+      languages: altLang(`/product/${slug}`)
     },
     robots: { follow, index },
     openGraph: {
