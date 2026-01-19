@@ -15,9 +15,16 @@ import { toast } from 'react-toastify'
 type Props = {
     onClose?: () => void
     responseOTP?: ResultRequestCode
+    onSuccessVerify?: () => void
+    isNotification?: boolean
 }
 
-export default function OTPCode({ onClose, responseOTP }: Props) {
+export default function OTPCode({
+    onClose,
+    responseOTP,
+    onSuccessVerify,
+    isNotification = true,
+}: Props) {
     const t = useTranslations()
 
     const [isError, setIsError] = useState(false)
@@ -35,17 +42,19 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
             verifyCode.mutateAsync(
                 { code: otp },
                 {
-                    onSuccess: (res) => {
-                        if (res.success) {
+                    onSuccess: ({ success, snackbar }) => {
+                        if (success) {
                             refetch()
                             onClose?.()
+                            onSuccessVerify?.()
                         } else {
                             setIsError(true)
                         }
 
-                        toast[res.success ? 'success' : 'warn'](
-                            res?.snackbar?.message
-                        )
+                        isNotification &&
+                            toast[success ? 'success' : 'warn'](
+                                snackbar?.message
+                            )
                     },
                 }
             )
@@ -55,14 +64,19 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
     const { secondsLeft } = useCountdown({ seconds: Number(ttl) })
 
     const handleResend = () => {
-        if (secondsLeft === 0) requestCode.mutateAsync()
+        if (secondsLeft === 0) {
+            setTtl(0)
+            requestCode.mutateAsync(undefined, {
+                onSuccess: ({ success, result }) => {
+                    if (success && result) setTtl(result.ttl)
+                },
+            })
+        }
     }
 
     useEffect(() => {
         if (responseOTP?.ttl) setTtl(responseOTP?.ttl)
-        if (requestCode?.data?.result?.ttl)
-            setTtl(requestCode?.data?.result?.ttl)
-    }, [requestCode?.data?.success, responseOTP?.ttl])
+    }, [responseOTP?.ttl])
 
     return (
         <form
@@ -158,7 +172,7 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                 <button
                     type="button"
                     onClick={handleResend}
-                    disabled={requestCode?.isPending}
+                    disabled={requestCode?.isPending || secondsLeft > 0}
                 >
                     <strong
                         className={cn('font-medium text-[#6D6D6D]', {
@@ -171,20 +185,22 @@ export default function OTPCode({ onClose, responseOTP }: Props) {
                 </button>
             </div>
 
-            <div className="mt-3 flex items-center gap-4">
-                <Button
-                    type="button"
-                    variant={'outline'}
-                    className="text-grayscale-900"
-                    onClick={onClose}
-                >
-                    {t('cancel')}
-                </Button>
+            <div className="mt-3 flex flex-col items-center gap-4">
                 <Button
                     type={isConfirmed ? 'submit' : 'button'}
                     disabled={!isConfirmed || verifyCode?.isPending}
+                    className="w-full"
                 >
-                    {t('confirm')} {verifyCode?.isPending ? '...' : ''}
+                    {t('verify')} {verifyCode?.isPending ? '...' : ''}
+                </Button>
+
+                <Button
+                    type="button"
+                    variant={'link'}
+                    className="font-semibold text-primary-600 underline"
+                    onClick={onClose}
+                >
+                    {t('skip')}
                 </Button>
             </div>
         </form>

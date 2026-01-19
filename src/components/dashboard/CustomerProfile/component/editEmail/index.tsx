@@ -1,11 +1,10 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParams'
-import { useState, type FC } from 'react'
+import { FormType } from '@/components/auth/AuthModal'
+import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
+import { type FC } from 'react'
 import CaptchaForm from './captchaForm'
 import GetEmailForm from './GetEmailForm'
 import GetVerificationCodeForm from './GetVerificationCodeForm'
-import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import { FormType } from '@/components/auth/AuthModal'
 
 interface EditEmailProps {
     handleClose?: () => void

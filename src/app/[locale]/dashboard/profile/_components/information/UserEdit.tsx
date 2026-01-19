@@ -1,6 +1,8 @@
+'use client'
 import { InitUserDataType } from '@/_types/user'
-import GetVerificationCodeForm from '@/components/auth/GetOTPCodeForm'
-import { DatePickerInput } from '@/components/form/datePicker'
+import OTPCode from '@/components/dashboard/CustomerProfile/component/deleteAccount/OTPCode'
+import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
+import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,14 +14,16 @@ import {
     FormMessage,
 } from '@/components/ui/form'
 import useQueryParamsNoReload from '@/hooks/useQueryParams'
+import { useRouter } from '@/navigation'
+import { ResultSendOTP, useSendOTP } from '@/queries/auth'
 import useUserData from '@/queries/user/useUserData'
-import { Call, Edit, Message, User } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
-import { FC, useCallback, useEffect, useRef } from 'react'
+import { format } from 'date-fns'
+import { Calendar, Call, Message, User } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { FC, useCallback, useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { IUserInfo } from '../../_types'
 import { InputField } from './InputField'
-import { usePathname, useRouter } from '@/navigation'
 
 const BadgeRequire = () => (
     <span className="absolute top-0 text-destructive">*</span>
@@ -32,18 +36,19 @@ interface IUserEdit {
 export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
     const { clear, setParam } = useQueryParamsNoReload()
     const t = useTranslations()
-    const pathname = usePathname()
+    const locale = useLocale()
     const router = useRouter()
 
     const today = new Date()
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
-    const maxMonth = 12
-    const maxDay = 29
 
     const refPhoneEdit = useRef<HTMLButtonElement>(null)
+    const [responseOTP, setResponseOTP] = useState<ResultSendOTP>()
+    const [isOTP, setIsOTP] = useState<boolean>(false)
 
-    const { updateUserData, updateUserPending, refetch } = useUserData()
+    const { updateUserData, updateUserPending } = useUserData()
+    const requestCode = useSendOTP()
 
     const form = useForm<IUserInfo>({
         mode: 'onChange',
@@ -66,12 +71,7 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
             form.setValue('phone', userData.phone)
         }
         if (userData?.birthDate) {
-            const birthday = new Date(userData?.birthDate)
-            form.setValue('birthday', {
-                year: birthday.getFullYear(),
-                month: birthday.getMonth() + 1,
-                day: birthday.getDate(),
-            })
+            form.setValue('birthday', format(userData?.birthDate, 'yyyy-MM-dd'))
         }
     }, [userData, form])
 
@@ -82,58 +82,42 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
     const updateUser = () => {
         const { birthday, firstName, lastName, email } = form.getValues()
 
-        updateUserData({
-            birthDate: birthday
-                ? `${birthday?.year}-${birthday?.month}-${birthday?.day}`
-                : undefined,
-            firstName,
-            lastName,
-            email,
-        })
+        updateUserData(
+            {
+                birthDate: birthday,
+                firstName,
+                lastName,
+                email,
+            },
+            {
+                onSuccess: ({ success }) => {
+                    if (success) clear('status')
+                },
+            }
+        )
     }
 
-    const verifyPhone = (phone: string) => {
-        const { birthday, firstName, lastName, email } = form.getValues()
+    const onSubmit = useCallback(
+        (data: IUserInfo) => {
+            if (!data.phone) return
+            setParam([{ name: 'emailOrPhoneNumber', value: data.phone },{name:"isOtp",value:"true"}])
 
-        if (phone)
-            setParam([
-                {
-                    name: 'emailOrPhoneNumber',
-                    value: phone,
-                },
-                {
-                    name: 'birthDate',
-                    value: birthday
-                        ? `${birthday?.year}-${birthday?.month}-${birthday?.day}`
-                        : '',
-                },
-                {
-                    name: 'firstName',
-                    value: firstName,
-                },
-                {
-                    name: 'lastName',
-                    value: lastName,
-                },
-                {
-                    name: 'email',
-                    value: email ?? '',
-                },
-            ])
-
-        if (refPhoneEdit.current) refPhoneEdit.current.click()
-    }
-
-    const onSubmit = (data: IUserInfo) => {
-        const { phone } = data
-
-        if (phone !== userData?.phone) {
-            verifyPhone(phone)
-            return
-        }
-
-        updateUser()
-    }
+            // requestCode.mutateAsync(
+            //     {
+            //         emailOrPhoneNumber: data.phone,
+            //     },
+            //     {
+            //         onSuccess: ({ success, result }) => {
+            //             if (success && result) {
+            //                 setResponseOTP(result)
+            //                 setIsOTP(true)
+            //             }
+            //         },
+            //     }
+            // )
+        },
+        [setParam]
+    )
 
     const onCloseModal = () => {
         router.push(
@@ -223,10 +207,12 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
                                     <FormControl>
                                         <InputField
                                             Icon={<Call size={18} />}
+                                            className="rtl:[&_input]:text-right"
                                             {...field}
                                             placeholder={t(
                                                 'placeholder-phone-number'
                                             )}
+                                            dir="ltr"
                                         />
                                     </FormControl>
                                     <FormMessage />
@@ -238,23 +224,33 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
                         />
                         <FormField
                             name="birthday"
-                            render={({ field }) => (
+                            render={({ field, fieldState }) => (
                                 <FormItem>
                                     <FormLabel>{t('birthday')}</FormLabel>
                                     <FormControl>
-                                        <DatePickerInput
-                                            onSelectDate={field.onChange}
-                                            value={field.value}
-                                            className="text-grayscale-70 [&_.DatePicker+svg]:ms-2.5 [&_.DatePicker+svg]:!h-6 [&_.DatePicker+svg]:!w-6 [&_.DatePicker+svg]:!text-grayscale-700 [&_.DatePicker]:order-1 [&_.DatePicker__input]:z-0 [&_.DatePicker__input]:!px-0 [&_.DatePicker__input]:!text-sm [&_.DatePicker__input]:!text-grayscale-950 [&_>div]:!rounded-lg [&_>div]:!border-input"
-                                            placeholder={t(
-                                                'select-date-of-birth'
-                                            )}
-                                            maximumDate={{
-                                                year: maxAge,
-                                                month: maxMonth,
-                                                day: maxDay,
-                                            }}
-                                        />
+                                        <div className="flex items-center rounded-lg border border-input">
+                                            <Calendar
+                                                variant="Linear"
+                                                size={22}
+                                                className="ms-2 text-grayscale-700"
+                                            />
+                                            <FaEnDatePicker
+                                                lang={
+                                                    (locale as keyof CalendarLocale) ??
+                                                    'fa-AF'
+                                                }
+                                                onChange={(e) =>
+                                                    field.onChange(e)
+                                                }
+                                                value={field.value}
+                                                maxDate={`${maxAge}-12-31`}
+                                                minDate={`${minAge}-01-01`}
+                                                error={
+                                                    fieldState?.error?.message
+                                                }
+                                                className="border-none"
+                                            />
+                                        </div>
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
@@ -283,15 +279,18 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
                 </form>
             </Form>
             <Modal2
+                open={isOTP}
                 onClose={onCloseModal}
                 className="z-[999] h-auto w-full max-lg:items-center lg:max-w-md"
-                modalName={
-                    <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                        <Edit size={20} className="text-warning-600" />
-                    </div>
+                component={
+                    <OTPCode
+                        responseOTP={responseOTP}
+                        onSuccessVerify={updateUser}
+                        onClose={() => setIsOTP(false)}
+                        isNotification={false}
+                    />
                 }
-                component={<GetVerificationCodeForm />}
-                trigger={<button ref={refPhoneEdit}></button>}
+                trigger=""
             />
         </>
     )

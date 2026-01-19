@@ -14,7 +14,33 @@ import { useTranslations } from 'next-intl'
 import { FC, useCallback, useState } from 'react'
 import { Field } from './Field'
 
-const StatusVerify = ({ status }: { status?: VerifyStatus }) => {
+
+interface IUserDetails {
+    className?: string
+    userData?: InitUserDataType['user']
+}
+
+export const UserDetails: FC<IUserDetails> = ({ className, userData }) => {
+    const { setParam } = useQueryParamsNoReload()
+    const t = useTranslations()
+
+    const [isSeller, setIsSeller] = useState<boolean>(false)
+
+    const { user } = useUserData()
+
+    const sellerPortal = user?.sellerPortal
+
+    const onCloseModal = () => setIsSeller(false)
+
+    const handleEdit = useCallback(() => {
+        if (sellerPortal) {
+            setIsSeller(true)
+        } else {
+            setParam([{ name: 'status', value: 'edit' }])
+        }
+    }, [setParam, setIsSeller, sellerPortal])
+
+    const StatusVerify = ({ status }: { status?: VerifyStatus }) => {
     const t = useTranslations()
     const statusText = {
         3: <Verified className="text-success-500" size={20} />,
@@ -41,31 +67,6 @@ const StatusVerify = ({ status }: { status?: VerifyStatus }) => {
         </Badge>
     )
 }
-interface IUserDetails {
-    className?: string
-    userData?: InitUserDataType['user']
-}
-
-export const UserDetails: FC<IUserDetails> = ({ className, userData }) => {
-    const { setParam } = useQueryParamsNoReload()
-    const t = useTranslations()
-
-    const [isSeller, setIsSeller] = useState<boolean>(false)
-
-    const { user } = useUserData()
-
-    const sellerPortal = user?.sellerPortal
-
-    const onCloseModal = () => setIsSeller(false)
-
-    const handleEdit = useCallback(() => {
-        if (sellerPortal) {
-            setIsSeller(true)
-        } else {
-            setParam([{ name: 'status', value: 'edit' }])
-        }
-    }, [setParam, setIsSeller, sellerPortal])
-
     return (
         <>
             <ul className="space-y-2">
@@ -83,9 +84,11 @@ export const UserDetails: FC<IUserDetails> = ({ className, userData }) => {
                         value={
                             <div className="relative flex items-center">
                                 <span dir="ltr">{userData?.email}</span>
-                                <StatusVerify
-                                    status={userData?.verifiedEmail}
-                                />
+                                {userData?.email && (
+                                    <StatusVerify
+                                        status={userData?.verifiedEmail}
+                                    />
+                                )}
                             </div>
                         }
                     />

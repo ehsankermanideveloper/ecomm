@@ -3,5 +3,5 @@ export interface IUserInfo {
     lastName: string
     email?: string
     phone: string
-    birthday?: { day: number; month: number; year: number }
+    birthday?:string
 }
