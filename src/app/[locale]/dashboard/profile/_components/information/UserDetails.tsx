@@ -13,7 +13,7 @@ import { Verified } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { FC, useCallback, useState } from 'react'
 import { Field } from './Field'
-
+import { VerifyEmailProfile } from '../VerifyEmailProfile'
 
 interface IUserDetails {
     className?: string
@@ -41,32 +41,31 @@ export const UserDetails: FC<IUserDetails> = ({ className, userData }) => {
     }, [setParam, setIsSeller, sellerPortal])
 
     const StatusVerify = ({ status }: { status?: VerifyStatus }) => {
-    const t = useTranslations()
-    const statusText = {
-        3: <Verified className="text-success-500" size={20} />,
-        2: t('pending'),
-        1: t('rejected'),
-    }
+        const t = useTranslations()
+        const statusText = {
+            3: <Verified className="text-success-500" size={20} />,
+            2: t('pending'),
+            1: t('rejected'),
+        }
 
-    return (
-        <Badge
-            className={cn(
-                'ms-2',
-                status === VerifyStatus.VERIFIED
-                    ? 'border-none bg-none p-0'
-                    : '',
-                status === VerifyStatus.REJECTED
-                    ? 'border-error-500 bg-error-50 text-error-500'
-                    : '',
-                status === VerifyStatus.PENDING
-                    ? 'border-yellow-500 bg-yellow-50 text-yellow-500'
-                    : ''
-            )}
-        >
-            {statusText[status as VerifyStatus]}
-        </Badge>
-    )
-}
+        if (status === VerifyStatus.PENDING) return <VerifyEmailProfile />
+
+        return (
+            <Badge
+                className={cn(
+                    'ms-2',
+                    status === VerifyStatus.VERIFIED
+                        ? 'border-none bg-none p-0'
+                        : '',
+                    status === VerifyStatus.REJECTED
+                        ? 'border-error-500 bg-error-50 text-error-500'
+                        : ''
+                )}
+            >
+                {statusText[status as VerifyStatus]}
+            </Badge>
+        )
+    }
     return (
         <>
             <ul className="space-y-2">

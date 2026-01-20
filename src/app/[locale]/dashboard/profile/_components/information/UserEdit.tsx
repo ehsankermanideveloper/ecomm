@@ -1,6 +1,6 @@
 'use client'
 import { InitUserDataType } from '@/_types/user'
-import OTPCode from '@/components/dashboard/CustomerProfile/component/deleteAccount/OTPCode'
+import GetVerificationCodeForm from '@/components/dashboard/CustomerProfile/component/editPhoneNumber/GetVerificationCodeForm'
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import Modal2 from '@/components/modals/modal2'
@@ -15,12 +15,12 @@ import {
 } from '@/components/ui/form'
 import useQueryParamsNoReload from '@/hooks/useQueryParams'
 import { useRouter } from '@/navigation'
-import { ResultSendOTP, useSendOTP } from '@/queries/auth'
+import { useSendOTP } from '@/queries/auth'
 import useUserData from '@/queries/user/useUserData'
 import { format } from 'date-fns'
-import { Calendar, Call, Message, User } from 'iconsax-react'
+import { Calendar, Call, Edit2, Message, User } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { FC, useCallback, useEffect, useRef, useState } from 'react'
+import { FC, useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { IUserInfo } from '../../_types'
 import { InputField } from './InputField'
@@ -43,9 +43,8 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
     const minAge = today.getFullYear() - 100
     const maxAge = today.getFullYear() - 13
 
-    const refPhoneEdit = useRef<HTMLButtonElement>(null)
-    const [responseOTP, setResponseOTP] = useState<ResultSendOTP>()
     const [isOTP, setIsOTP] = useState<boolean>(false)
+    const [ttl, setTtl] = useState<number>(0)
 
     const { updateUserData, updateUserPending } = useUserData()
     const requestCode = useSendOTP()
@@ -99,22 +98,31 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
 
     const onSubmit = useCallback(
         (data: IUserInfo) => {
-            if (!data.phone) return
-            setParam([{ name: 'emailOrPhoneNumber', value: data.phone },{name:"isOtp",value:"true"}])
+            const { phone } = data
+            if (userData?.phone === phone) {
+                updateUser()
+                return
+            }
 
-            // requestCode.mutateAsync(
-            //     {
-            //         emailOrPhoneNumber: data.phone,
-            //     },
-            //     {
-            //         onSuccess: ({ success, result }) => {
-            //             if (success && result) {
-            //                 setResponseOTP(result)
-            //                 setIsOTP(true)
-            //             }
-            //         },
-            //     }
-            // )
+            requestCode.mutateAsync(
+                {
+                    emailOrPhoneNumber: phone,
+                },
+                {
+                    onSuccess: ({ success, result }) => {
+                        if (success && result) {
+                            const PhoneNumber = {
+                                name: 'PhoneNumber',
+                                value: phone,
+                            }
+                            setTtl(result.ttl)
+                            setParam([PhoneNumber])
+
+                            setIsOTP(true)
+                        }
+                    },
+                }
+            )
         },
         [setParam]
     )
@@ -278,19 +286,23 @@ export const UserEdit: FC<IUserEdit> = ({ className, userData }) => {
                     </div>
                 </form>
             </Form>
+
             <Modal2
                 open={isOTP}
                 onClose={onCloseModal}
-                className="z-[999] h-auto w-full max-lg:items-center lg:max-w-md"
+                className="z-[999] h-auto w-full max-lg:items-center lg:max-w-sm"
                 component={
-                    <OTPCode
-                        responseOTP={responseOTP}
-                        onSuccessVerify={updateUser}
-                        onClose={() => setIsOTP(false)}
-                        isNotification={false}
+                    <GetVerificationCodeForm
+                        ttl={ttl}
+                        onSuccessFn={updateUser}
                     />
                 }
-                trigger=""
+                trigger
+                modalName={
+                    <div className="-mt-4 flex h-12 w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100">
+                        <Edit2 size="20" className="text-primary-500" />
+                    </div>
+                }
             />
         </>
     )

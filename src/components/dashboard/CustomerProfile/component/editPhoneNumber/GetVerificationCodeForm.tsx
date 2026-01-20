@@ -3,19 +3,23 @@ import useQueryParams from '@/hooks/useQueryParams'
 
 import { Button } from '@/components/ui/button'
 import { verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
+import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
-import { FormType } from '.'
-import { useMutation } from '@tanstack/react-query'
 
-import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
+import CircularTimer from '@/app/[locale]/dashboard/profile/_components/CircularTimer'
+import { cn } from '@/lib/utils'
+import { useRouter } from '@/navigation'
+import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 import { toast } from 'react-toastify'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
+    onSuccessFn?: () => void
+    ttl: number
 }
 
 interface IFormInput {
@@ -25,14 +29,19 @@ interface IFormInput {
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
+    onSuccessFn,
+    ttl,
 }) => {
     const t = useTranslations()
-    const { locale } = useParams()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
-    const { param, setParam, clear } = useQueryParams()
+    const { param, setParam } = useQueryParams()
     const { refetch: refetchUserData } = useUserData()
-    const [timeLeft, setTimeLeft] = useState<number>(120)
+    const [timeLeft, setTimeLeft] = useState<number>(0)
+
+    const emailOrPhoneNumber = param('PhoneNumber') as string
+
+    const { requestCode } = useProfile()
 
     const {
         handleSubmit,
@@ -42,18 +51,20 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         formState: { errors },
     } = useForm<IFormInput>()
 
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0))
-        }, 1000)
-        return () => clearInterval(timerId)
-    }, [])
+    // useEffect(() => {
+    //     const timerId = setInterval(() => {
+    //         setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0))
+    //     }, 1000)
+    //     return () => clearInterval(timerId)
+    // }, [])
 
     const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
+            if (data?.success) {
+                onSuccessFn?.()
+                toast.success(data?.snackbar?.message)
+            } else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {
             toast.error('Something went wrong!')
@@ -63,9 +74,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
         mutate({
             code: data.code,
-            emailOrPhoneNumber: param('PhoneNumber') || '',
+            emailOrPhoneNumber,
         })
     }
+
+    useEffect(() => {
+        if (ttl > 0) setTimeLeft(ttl)
+    }, [ttl])
     useEffect(() => {
         if (otp) {
             setValue('code', otp)
@@ -77,7 +92,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         if (isSuccess && data?.success) {
             refetchUserData()
             handleClose?.()
-            push(`/${locale}/dashboard/profile`)
+            push(`/dashboard/profile`)
         } else if (isError && error.message)
             setError('code', { message: error.message, type: 'manual' })
 
@@ -91,18 +106,40 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
     }
 
+    const handleResend = () => {
+        if (timeLeft === 0) {
+            // setParam([{ name: 'ttl', value: '0' }])
+            requestCode.mutateAsync(undefined, {
+                onSuccess: ({ success, result }) => {
+                    if (success && result)
+                        setParam([{ name: 'ttl', value: String(result.ttl) }])
+                },
+            })
+        }
+    }
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col items-start justify-center gap-4"
         >
+            <div>
+                <p className="text-lg font-bold text-grayscale-950">
+                    {t('verification-code-title')}
+                </p>
+                <p className="text-grayscale-700">
+                    {t.rich('verification-code-message', {
+                        phone: () => (
+                            <span className="text-primary-500" dir="ltr">
+                                {emailOrPhoneNumber}
+                            </span>
+                        ),
+                    })}
+                </p>
+            </div>
             <div
-                className="mx-auto w-fit justify-center"
+                className="mx-auto justify-center"
                 style={{ direction: 'ltr' }}
             >
-                <label className="text-sm font-medium text-[#3E5D66]">
-                    Type your 6 digit security code
-                </label>
                 <OtpInput
                     value={otp || ''}
                     onChange={setOtp}
@@ -139,16 +176,53 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     <span className="text-red-500">{errors.code.message}</span>
                 )}
             </div>
+
+            <div className="mx-auto py-2">
+                <CircularTimer
+                    size={80}
+                    initialSeconds={timeLeft}
+                    strokeWidth={2}
+                    onChange={(count) => {
+                        setTimeLeft(count)
+                    }}
+                />
+            </div>
+
+            <div className="mx-auto text-[#6D6D6D]">
+                {t('Didn’t-get-the-code')}
+                <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={requestCode?.isPending || timeLeft > 0}
+                >
+                    <strong
+                        className={cn('font-medium text-[#6D6D6D]', {
+                            'cursor-pointer text-primary-600': timeLeft === 0,
+                        })}
+                    >
+                        {t('resend')} {requestCode?.isPending ? '...' : ''}
+                    </strong>
+                </button>
+            </div>
             <Button
                 type="submit"
                 variant="default"
                 className="w-full rounded-xl"
                 disabled={otp?.length !== 6 || isPending}
             >
-                Verify
+                {t('verify')}
             </Button>
 
-            {timeLeft === 0 ? (
+            <Button
+                type="button"
+                variant={'link'}
+                className="mx-auto font-semibold text-primary-600 underline"
+                onClick={handleClose}
+            >
+                {t('skip')}
+            </Button>
+
+            {/* {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
                     {t('Didn’t-get-the-code')}
 
@@ -171,7 +245,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         {formatTime(timeLeft)}
                     </strong>
                 </span>
-            )}
+            )} */}
         </form>
     )
 }

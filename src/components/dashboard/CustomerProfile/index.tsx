@@ -5,6 +5,7 @@ import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 import { AccountDelete } from '@/app/[locale]/dashboard/profile/_components/account-delete'
 import { Information } from '@/app/[locale]/dashboard/profile/_components/information'
+import { Privacy } from '@/app/[locale]/dashboard/profile/_components/privacy'
 import { Security } from '@/app/[locale]/dashboard/profile/_components/Security'
 import { Setting } from '@/app/[locale]/dashboard/profile/_components/Setting'
 import useUserData from '@/queries/user/useUserData'
@@ -18,8 +19,6 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import SellerPortalShowField from './component/SellerPortalShowField'
-import { Privacy } from '@/app/[locale]/dashboard/profile/_components/privacy'
-import { OtpCode } from '@/app/[locale]/dashboard/profile/_components/OtpCode'
 
 interface CustomerProfileProps {}
 
@@ -162,7 +161,6 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
 
             <Privacy />
 
-            <OtpCode />
         </LayoutMobile>
     )
 }
