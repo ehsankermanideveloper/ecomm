@@ -1,4 +1,4 @@
-// 'use client'
+
 import Providers from '@/appProviders/Providers'
 import Page404 from '@/components/errorPages/404'
 import MainLayout from '@/components/layout/mainLayout'
@@ -15,7 +15,7 @@ export default async function NotFound() {
     const locale = cookies().get('NEXT_LOCALE')?.value ?? 'fa-AF'
     const messages = await getMessages()
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
-    const categoryTree = await getCategoryTree()
+    const categoryTree = await getCategoryTree(locale)
 
     return (
         <html
