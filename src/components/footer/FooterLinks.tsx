@@ -15,10 +15,10 @@ import useShowModal from '../ShowModalWithRedux/useShowModal'
 import Android from '../icons/android'
 
 interface FooterLinksProps {
-    supportData?:SupportResult
+    supportData?: SupportResult
 }
 
-const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
+const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
     const { data } = useSupport()
     const supportPhone = supportData?.phone
@@ -93,15 +93,7 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                     index: number
                                 ) => (
                                     <li key={`company-item-${index}`}>
-                                        <Link
-                                            href={item.link as any}
-                                            target={
-                                                item.link ===
-                                                'https://ecomm-dev-seller.liara.run'
-                                                    ? '_blank'
-                                                    : '_self'
-                                            }
-                                        >
+                                        <Link href={item.link as any}>
                                             {item.name}
                                         </Link>
                                     </li>
@@ -168,9 +160,7 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                 rel="noopener noreferrer"
                             >
                                 <Button
-                                    disabled={
-                                        !supportData?.androidDownloadLink
-                                    }
+                                    disabled={!supportData?.androidDownloadLink}
                                     type="button"
                                     className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >

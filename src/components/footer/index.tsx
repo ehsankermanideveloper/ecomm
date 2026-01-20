@@ -8,10 +8,10 @@ import MobileNavigation from './MobileNavigation'
 import { SupportResult } from '@/queries/settings/useSupport'
 
 interface indexProps {
-    supportData?:SupportResult
+    supportData?: SupportResult
 }
 
-const Footer: FC<indexProps> = ({supportData}) => {
+const Footer: FC<indexProps> = ({ supportData }) => {
     const pathname = usePathname()
     const largeScreen = useLargeScreen()
 
@@ -23,9 +23,7 @@ const Footer: FC<indexProps> = ({supportData}) => {
     return (
         <>
             <div className="mt-auto max-lg:pb-20">
-                {/* <FeedbackSection /> */}
                 <FooterLinks supportData={supportData} />
-                {/* <DownloadSection /> */}
             </div>
             {(!largeScreen && pathname.includes('/product')) ||
             isShow ? null : (
