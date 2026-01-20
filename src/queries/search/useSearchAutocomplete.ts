@@ -7,6 +7,6 @@ export default function useSearchAutocomplete({ q }: Props = {}) {
     return useQuery({
         queryKey: ['search-autocomplete', { q }],
         queryFn: async () => await searchAutocomplete({ q }),
-        enabled: !!q,
+        enabled: !!(q && q.length > 3),
     })
 }

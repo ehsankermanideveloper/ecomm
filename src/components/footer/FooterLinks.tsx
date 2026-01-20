@@ -9,18 +9,20 @@ import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
-import useSupport from '@/queries/settings/useSupport'
+import useSupport, { SupportResult } from '@/queries/settings/useSupport'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import Android from '../icons/android'
 
-interface FooterLinksProps {}
+interface FooterLinksProps {
+    supportData?:SupportResult
+}
 
-const FooterLinks: FC<FooterLinksProps> = ({}) => {
+const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
     const t = useTranslations()
     const { data } = useSupport()
-    const supportPhone = data?.result?.phone
-    const supportEmail = data?.result?.email
+    const supportPhone = supportData?.phone
+    const supportEmail = supportData?.email
 
     const locale = useLocale() as Locale
     const { account, company, socialNetworks, useful } = useFooterData()
@@ -28,7 +30,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { setModal } = useShowModal()
 
     return (
-        <div className="bg-grayscale-100 py-10">
+        <div className="bg-grayscale-100 py-20">
             <ContainerPrimary>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
                     {/* Useful Links Section */}
@@ -151,7 +153,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             </li>
                             <li className="flex items-center gap-2">
                                 <Clock variant="Bold" size={18} />
-                                <span>{data?.result?.workTime}</span>
+                                <span>{supportData?.workTime}</span>
                             </li>
                         </ul>
                     </div>
@@ -161,34 +163,57 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         <TitleList title={t('download-applications')} />
                         <div className="mt-4 grid grid-cols-1 gap-2">
                             <a
-                                href={data?.result?.androidDownloadLink || '#'}
+                                href={supportData?.androidDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
                                 <Button
                                     disabled={
-                                        !data?.result?.androidDownloadLink
+                                        !supportData?.androidDownloadLink
                                     }
                                     type="button"
-                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-android')}
                                     <Android />
                                 </Button>
                             </a>
                             <a
-                                href={data?.result?.iosDownloadLink || '#'}
+                                href={supportData?.iosDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
                                 <Button
-                                    disabled={!data?.result?.iosDownloadLink}
+                                    disabled={!supportData?.iosDownloadLink}
                                     type="button"
-                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-iOS')}
                                     <Apple size={20} variant="Bold" />
                                 </Button>
+                            </a>
+                            {/* Magazine Section */}
+                            <a
+                                href="https://4sough.com/mag/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
+                                    <img
+                                        src="/images/magazine.png"
+                                        alt="4Sough Magazine"
+                                        className="h-8 w-8 rounded object-cover"
+                                    />
+                                    <span
+                                        className="text-sm font-semibold text-primary-600"
+                                        style={{
+                                            fontWeight: 600,
+                                            fontSize: '14px',
+                                        }}
+                                    >
+                                        {t('magazine')}
+                                    </span>
+                                </div>
                             </a>
                         </div>
                     </div>

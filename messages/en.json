@@ -193,7 +193,7 @@
     "order-progress": "Progress",
     "order": "Order",
     "orders": "Orders",
-    "subject":"Subject",
+    "subject": "Subject",
     "favorite-my-list": "My Favorite List",
     "show-all": "Show all",
     "firstName-lastName": "FirstName & LastName",
@@ -556,7 +556,7 @@
     "print-receipt": "Print receipt",
     "get-order-receipt": "Get Order Receipt",
     "order-items": "Order Items",
-    "your-payment-has-been-successfully-processed-using-credit-card": "Your payment has been successfully processed using credit card ending {cart} .  No further action is needed — we’re preparing your order!",
+    "your-payment-has-been-successfully-processed-using-credit-card": "Your payment has been successfully processed using credit card ending {cart} . No further action is needed — we’re preparing your order!",
     "Credit-Card-Payment-Confirmation": "Credit Card Payment Confirmation",
     "payment-issue–action-needed": "Payment Issue – Action Needed!",
     "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "Thank you, {name}, for choosing 4Sough. Unfortunately, your order was not successful.",
@@ -586,7 +586,7 @@
     "add-email-address": "Add Email Address",
     "Do-not-have-email-address": "Don’t have an email address",
     "skip": "Skip",
-    "noResultsSearch": "No Results Found{query, select, undefined {} other { for “{query}”}}",
+    "noResultsSearch": "No Results Found for “{q}”",
     "noResultsSearchDescription": "Try adjusting your search or filter options to find what you’re looking for.",
     "go-to-home": "Go to Home",
     "see-all-departments": "See All Departments",
@@ -666,7 +666,6 @@
     "Get-the-4Sough-app-for-a-better-experience": "Get the 4Sough app for a better experience!",
     "download-application": "Download Application",
     "start-selling": "Start Selling",
-
     "learn": "Learn",
     "seller-onboarding-login-panel": "Login to Panel",
     "seller-onboarding-start-selling-more": "Start selling more!",
@@ -801,6 +800,10 @@
     "page-title-privacy-policy": "4sough - privacy policy",
     "page-title-terms-&-conditions": "4sough - terms & conditions",
     "page-title-category": "4sough - category",
-    "no-results-found": "No Results Found",
-    "no-results-found-description": "Try adjusting your search or filter options to find what you’re looking for."
+    "no-results-found": "No Results Found for",
+    "no-results-found-description": "Try adjusting your search or filter options to find what you’re looking for.",
+    "seller-portal-popup-title": "You are registered as a seller",
+    "seller-portal-popup-description": "Because you are registered as a seller with this phone number, please use your seller panel to update your account information.",
+    "seller-portal-popup-go-to-seller-panel": "Go to Seller Panel",
+    "magazine":"4Sough Magazine"
 }

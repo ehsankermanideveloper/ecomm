@@ -1,5 +1,8 @@
+// app/[locale]/product/[slug]/page.tsx
+
 import ProductPage from '@/components/product/pages/productPage'
 import { Locale, routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
 import { Metadata } from 'next'
@@ -22,6 +25,8 @@ function toAFN(value?: number | string | null): string | undefined {
     if (value === 0 || value) return String(value)
 }
 
+// ---------- data fetching ----------
+
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
@@ -31,6 +36,7 @@ export async function generateStaticParams() {
         if (!res.ok) return []
         const data = await res.json()
         const locales = routing?.locales ?? []
+
         return (data?.result ?? []).flatMap((product: { slug: string }) =>
             locales.map((locale: string) => ({ slug: product.slug, locale }))
         )
@@ -65,131 +71,228 @@ async function getProductData({
         if (!contentType || !contentType.includes('application/json')) {
             return { success: false, result: undefined }
         }
+
         return res.json()
-    } catch (error) {
+    } catch {
         return { success: false, result: undefined }
     }
 }
 
-export async function generateMetadata({
-    params,
-}: {
-    params: { slug: string; locale: Locale }
-}): Promise<Metadata> {
-    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-    const t = await getTranslations()
-    const { slug, locale } = params
+// ---------- JSON-LD builder ----------
 
-    const isDefaultLocale = locale === routing.defaultLocale
-
-    const productRes = await getProductData({ slug, locale })
-    const p = productRes?.result?.product
-
-    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
-    const description =
-        p?.metaDescription ||
-        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${p?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
-    const canonical =
-        p?.seoCanonicalTag || isDefaultLocale
-            ? `/product/${slug}`
-            : `/${locale}/product/${slug}`
-    const follow = isProduction ? p?.seoFollow : false
-    const index = isProduction ? p?.seoIndex : false
-    const images = p?.galleries?.length
-        ? p.galleries.map((g) => ({
-              url: g?.file?.link,
-              alt: g?.file?.altText || p?.name,
-          }))
-        : []
-    const keywords = p?.seoKeywords
-        ? p.seoKeywords.split(',').map((k) => k.trim())
-        : ['چهارسوق']
-
-    return {
-        metadataBase: new URL(SITE_ORIGIN),
-        title,
-        description,
-        alternates: {
-            canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/product/${slug}`,
-                'fa-AF': `${SITE_ORIGIN}/product/${slug}`,
-                ps: `${SITE_ORIGIN}/ps/product/${slug}`,
-                'ps-AF': `${SITE_ORIGIN}/ps/product/${slug}`,
-                en: `${SITE_ORIGIN}/en/product/${slug}`,
-                'en-AF': `${SITE_ORIGIN}/en/product/${slug}`,
-                'x-default': `${SITE_ORIGIN}/product/${slug}`,
-            },
-        },
-        robots: { follow, index },
-        openGraph: {
-            type: 'website',
-            siteName: '4Sough',
-            locale: locale.replace('-', '_'),
-            url: canonical,
-            title,
-            description,
-            images,
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title,
-            description,
-            images: images?.[0]?.url ? [images[0].url] : [],
-        },
-        keywords,
-    }
-}
-
-export default async function ProductPageComponent({
-    params,
-}: {
-    params: { slug: string; locale: Locale }
+function buildProductJsonLd(params: {
+    p: any
+    suggestedInstance: any
+    sellers: any[]
+    locale: Locale
+    slug: string
 }) {
-    const { slug, locale } = params
-    const res = await getProductData({ slug, locale })
+    const { p, suggestedInstance, sellers, locale, slug } = params
 
-    if (!res?.result) {
-        notFound()
-    }
+    if (!p) return null
 
-    const p = res.result.product
-    const brandName = p?.brand?.name || p?.brand?.title || undefined
+    const brandName = p?.brand?.name || p?.brand?.title
     const model = p?.modelName || undefined
 
-    const productJsonLd = {
+    const galleryFromInstance =
+        suggestedInstance?.gallery
+            ?.map((g: { file: { link: string } }) => g?.file?.link)
+            ?.filter(Boolean) || []
+
+    const galleryFromProduct =
+        p?.galleries
+            ?.map((g: { file: { link: string } }) => g?.file?.link)
+            ?.filter(Boolean) || []
+
+    const images = (
+        galleryFromInstance.length ? galleryFromInstance : galleryFromProduct
+    ).slice(0, 5)
+
+    // rating واقعی یا حذف کل aggregateRating
+    const ratingValue = typeof p?.rating === 'number' ? p.rating : undefined
+    const reviewCount =
+        typeof p?.reviewCount === 'number' ? p.reviewCount : undefined
+
+    const aggregateRating =
+        ratingValue && reviewCount
+            ? {
+                  '@type': 'AggregateRating',
+                  ratingValue: ratingValue.toFixed(1),
+                  reviewCount,
+              }
+            : undefined
+
+    let offers: any
+
+    if (sellers.length > 0) {
+        const prices = sellers
+            .map((s: { price: number }) => s.price)
+            .filter((n) => typeof n === 'number')
+
+        if (prices.length > 0) {
+            offers = {
+                '@type': 'AggregateOffer',
+                priceCurrency: 'AFN',
+                lowPrice: Math.min(...prices),
+                highPrice: Math.max(...prices),
+                offerCount: sellers.length,
+                availability: 'https://schema.org/InStock',
+                offers: sellers.map(
+                    (seller: { price: number; store: { name: string } }) => ({
+                        '@type': 'Offer',
+                        price: toAFN(seller.price),
+                        priceCurrency: 'AFN',
+                        availability: 'https://schema.org/InStock',
+                        seller: {
+                            '@type': 'Organization',
+                            name: seller.store?.name || 'فروشنده ناشناس',
+                        },
+                        url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+                    })
+                ),
+            }
+        }
+    } else if (suggestedInstance?.price) {
+        offers = {
+            '@type': 'Offer',
+            priceCurrency: 'AFN',
+            price: toAFN(suggestedInstance.price),
+            availability: 'https://schema.org/InStock',
+            url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+        }
+    }
+
+    return {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: `${p.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
-        sku: p?.sku || undefined,
-        brand: brandName ? { '@type': 'Brand', name: brandName } : undefined,
-        model: model,
+        sku: p?.sku || suggestedInstance?.sku || undefined,
+        mpn: p?.modelName || undefined,
+        ...(brandName && { brand: { '@type': 'Brand', name: brandName } }),
+        ...(model && { model }),
         category: p?.category?.name,
-        description: stripHtml(p?.description as any),
-        image:
-            p?.galleries?.map((g) => g?.file?.link).filter(Boolean) ??
-            undefined,
-        offers: {
-            '@type': 'Offer',
-            priceCurrency: 'AFN',
-            price:
-                toAFN(res.result.suggestedProductInstances?.[0]?.price) ||
-                undefined,
-            availability: 'https://schema.org/InStock',
-            url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
-        },
+        description: stripHtml(p?.description as any).slice(0, 300),
+        image: images,
+        url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
+        ...(aggregateRating && { aggregateRating }),
+        ...(offers && { offers }),
     }
-
-    return (
-        <div className="">
-            <ProductPage productSSR={res.result} />
-
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify(productJsonLd),
-                }}
-            />
-        </div>
-    )
 }
+
+// ---------- generateMetadata (فقط متا، بدون JSON-LD) ----------
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string; locale: Locale }
+}): Promise<Metadata> {
+  const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
+  const t = await getTranslations()
+  const { slug, locale } = params
+  const isDefaultLocale = locale === routing.defaultLocale
+
+  const productRes = await getProductData({ slug, locale })
+  const p = productRes?.result?.product
+
+  if (!p) {
+    return {
+      title: t('not-found-page-title'),
+      description: t('not-found-page-content'),
+    }
+  }
+
+  const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+  const description =
+    p?.metaDescription ||
+    `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
+
+  const canonical =
+    p?.seoCanonicalTag ||
+    (isDefaultLocale ? `/product/${slug}` : `/${locale}/product/${slug}`)
+
+  const follow = isProduction ? p?.seoFollow : false
+  const index = isProduction ? p?.seoIndex : false
+
+  const ogImages = p?.galleries?.length
+    ? p.galleries.map((g: any) => ({
+        url: g?.file?.link,
+        alt: g?.file?.altText || p?.name,
+      }))
+    : []
+
+  const keywords = p?.seoKeywords
+    ? p.seoKeywords.split(',').map((k: string) => k.trim())
+    : ['چهارسوق']
+
+  return {
+    metadataBase: new URL(SITE_ORIGIN),
+    title,
+    description,
+    alternates: {
+      canonical,
+      languages: altLang(`/product/${slug}`)
+    },
+    robots: { follow, index },
+    openGraph: {
+      type: 'website',
+      siteName: '4Sough',
+      locale: locale.replace('-', '_'),
+      url: canonical,
+      title,
+      description,
+      images: ogImages,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ogImages?.[0]?.url ? [ogImages[0].url] : [],
+    },
+    keywords,
+  }
+}
+
+// ---------- صفحه اصلی ----------
+
+export default async function ProductPageComponent({
+  params,
+}: {
+  params: { slug: string; locale: Locale }
+}) {
+  const { slug, locale } = params
+  const res = await getProductData({ slug, locale })
+
+  if (!res?.result) {
+    notFound()
+  }
+
+  const p = res.result.product
+  const suggestedInstance = res.result.suggestedProductInstances?.[0]
+  const sellers = res.result.instances || []
+
+  const productJsonLd = buildProductJsonLd({
+    p,
+    suggestedInstance,
+    sellers,
+    locale,
+    slug,
+  })
+
+  return (
+    <>
+      {productJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
+
+      <div>
+        <ProductPage productSSR={res.result} />
+      </div>
+    </>
+  )
+}
+

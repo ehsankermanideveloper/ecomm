@@ -3,6 +3,9 @@ import Footer from '../footer'
 import Header from '../headers/header'
 import { Locale } from '@/i18n/routing'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { Response } from '@/queries/types'
+import { SupportResult } from '@/queries/settings/useSupport'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -11,12 +14,16 @@ interface MainLayoutProps {
     categoryTree: MenuTreeCategoriesItemType[]
 }
 
-const MainLayout: FC<MainLayoutProps> = ({
+const MainLayout: FC<MainLayoutProps> = async ({
     children,
-    categoryTree,
     locale,
     className,
+    categoryTree,
 }) => {
+    const supportData: Response<SupportResult> = await fetchWithAuth(
+        '/v1/settings/support'
+    ).then((r) => r.json())
+
     return (
         <div className={className}>
             <Header categoryTree={categoryTree} locale={locale} />
@@ -24,7 +31,7 @@ const MainLayout: FC<MainLayoutProps> = ({
                 {children}
             </div>
             <footer>
-                <Footer />
+                <Footer supportData={supportData?.result} />
             </footer>
         </div>
     )

@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
 import { notFound } from 'next/navigation'
+import { altLang } from '@/lib/altLang'
 
 interface ICategoryData {
     name: string
@@ -100,15 +101,7 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/search/${slug}`,
-                'fa-AF': `${SITE_ORIGIN}/search/${slug}`,
-                ps: `${SITE_ORIGIN}/ps/search/${slug}`,
-                'ps-AF': `${SITE_ORIGIN}/ps/search/${slug}`,
-                en: `${SITE_ORIGIN}/en/search/${slug}`,
-                'en-AF': `${SITE_ORIGIN}/en/search/${slug}`,
-                'x-default': `${SITE_ORIGIN}/search/${slug}`,
-            },
+            languages:altLang(`/search/${slug}`)
         },
         robots: { follow, index },
         openGraph: {
