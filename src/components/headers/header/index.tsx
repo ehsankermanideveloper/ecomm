@@ -6,9 +6,10 @@ import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategori
 
 export default function Header({ locale,categoryTree }: { locale: Locale, categoryTree:MenuTreeCategoriesItemType[]
 } ) {
+    
     const pathname = headers().get('x-pathname') || '' 
 
-    if (pathname.includes('/landing/seller')) {
+      if (pathname.includes('landing/seller')) {
         return null
     }
 

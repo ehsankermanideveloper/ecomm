@@ -7,6 +7,9 @@ import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { cookies } from 'next/headers'
+import './markdown.css'
+import './styles.css'
+import { DM_Sans, Vazirmatn, Yekan } from './fonts'
 
 export default async function NotFound() {
     const locale = cookies().get('NEXT_LOCALE')?.value ?? 'fa-AF'
@@ -15,7 +18,11 @@ export default async function NotFound() {
     const categoryTree = await getCategoryTree()
 
     return (
-        <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'}>
+        <html
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+            lang={locale}
+            dir={isRTL ? 'rtl' : 'ltr'}
+        >
             <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
