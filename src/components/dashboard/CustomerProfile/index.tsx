@@ -55,7 +55,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
 
     return (
         userData && (
-            <LayoutMobile title={t('profile')} backUrl="/dashboard">
+            <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
                 <div className="grid w-full grid-cols-12 gap-2 divide-y-2 py-8 lg:gap-6 lg:divide-y-0">
                     <ShowField
                         className="col-span-12 lg:col-span-6 "
