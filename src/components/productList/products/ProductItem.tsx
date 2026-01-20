@@ -1,7 +1,7 @@
-'use client'
 import type { FC } from 'react'
+import dynamic from 'next/dynamic'
 
-import ButtonFavorite from '@/components/buttons/favorite'
+const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), { ssr: false })
 import ColorBullets from '@/components/color__bullets'
 import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
