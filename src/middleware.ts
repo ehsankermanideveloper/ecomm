@@ -153,6 +153,7 @@ export default async function middleware(req: NextRequest) {
 
      const intlRes = intlMiddleware(req)
   intlRes.headers.set('x-device', deviceHeaderValue)
+  intlRes.headers.set('x-pathname', req?.nextUrl?.pathname)
   return intlRes
 }
 
