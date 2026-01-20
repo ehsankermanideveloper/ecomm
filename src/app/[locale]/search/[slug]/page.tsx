@@ -3,6 +3,7 @@ import { ResultPLP } from '@/queries/productList/getProductList'
 import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
+import { notFound } from 'next/navigation'
 
 interface ICategoryData {
     name: string
@@ -45,12 +46,15 @@ async function fetchInitialProducts({
     slug: string
     locale: string
 }): Promise<Response<ResultPLP>> {
-    return fetch(`${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`, {
-        headers: {
-            'Accept-Language': locale,
-        },
-        next: { revalidate: 600 },
-    }).then((res) => res.json())
+    return fetch(
+        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
+        {
+            headers: {
+                'Accept-Language': locale,
+            },
+            next: { revalidate: 600 },
+        }
+    ).then((res) => res.json())
 }
 
 export async function generateMetadata({
@@ -58,9 +62,8 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
-
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-    const SITE_ORIGIN =  'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
 
     const { slug, locale } = params
 
@@ -73,6 +76,7 @@ export async function generateMetadata({
         locale: params?.locale,
     })
     const category = categoryData?.result
+    if (!category) return notFound()
 
     const title = category?.metaTitle || `خرید ${category?.name} - چهارسوق`
     const description =
@@ -84,7 +88,7 @@ export async function generateMetadata({
         : isDefaultLocale
           ? `/search/${slug}`
           : `/${locale}/search/${slug}`
-    const follow = isProduction ? category?.seoFollow  : false
+    const follow = isProduction ? category?.seoFollow : false
     const index = isProduction ? category?.seoIndex : false
     const imageUrl = category?.image?.link || '/logo.png'
     const keywords = category?.seoKeywords
@@ -148,12 +152,23 @@ export default async function Page({
     const category = await fetchCategory(params)
     const initialProducts = await fetchInitialProducts(params)
 
-    const breadcrumbData = initialProducts?.result?.category?.hierarchyCategories?.map(
-        (category) => ({
-            title: category.name,
-            url: `/search/${category.slug}`,
-        })
-    ) ?? []
+    if (!category?.result || !initialProducts?.result) {
+        notFound()
+    }
 
-    return <ProductListPage title={category?.result?.name} initialData={initialProducts} breadcrumbData={breadcrumbData} />
+    const breadcrumbData =
+        initialProducts?.result?.category?.hierarchyCategories?.map(
+            (category) => ({
+                title: category?.name,
+                url: `/search/${category?.slug}`,
+            })
+        ) ?? []
+
+    return (
+        <ProductListPage
+            title={category?.result?.name}
+            initialData={initialProducts}
+            breadcrumbData={breadcrumbData}
+        />
+    )
 }
