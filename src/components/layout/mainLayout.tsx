@@ -13,7 +13,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children, locale, className }) => {
     return (
         <div className={className} >
             <Header locale={locale} />
-            <div className="lg:min-h-screen pb-20 lg:pb-0">{children}</div>
+            <div className="lg:min-h-[calc(100vh-400px)] pb-20 lg:pb-0">{children}</div>
             <footer>
                 <Footer />
             </footer>
