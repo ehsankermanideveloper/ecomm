@@ -9,6 +9,7 @@ import psMessages from '../messages/ps.json'
 
 const intlMiddleware = createMiddleware(routing)
 const apiBase = process.env.NEXT_PUBLIC_API_URL
+const site = 'https://4sough.com'
 
 function stripLocalePrefix(pathname: string) {
     const parts = pathname.split('/').filter(Boolean)
@@ -23,8 +24,9 @@ function stripLocalePrefix(pathname: string) {
 }
 
 export default async function middleware(req: NextRequest) {
+    const { search } = req.nextUrl
     const ua = userAgent(req)
-    const deviceType = ua.device.type
+    const deviceType = ua.device.type // 'mobile' | 'tablet' | undefined
     const isMobile = deviceType === 'mobile' || deviceType === 'tablet'
     const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
 
@@ -125,15 +127,14 @@ export default async function middleware(req: NextRequest) {
     const intlRes = intlMiddleware(req)
 
     const alternateLinks = [
-        `<${origin}${nakedPath}${search}>; rel="alternate"; hreflang="fa-AF"`,
-        `<${origin}/ps${nakedPath}${search}>; rel="alternate"; hreflang="ps-AF"`,
-        `<${origin}/en${nakedPath}${search}>; rel="alternate"; hreflang="en-AF"`,
-        `<${origin}${nakedPath}${search}>; rel="alternate"; hreflang="x-default"`,
+        `<${site}${nakedPath}${search}>; rel="alternate"; hreflang="fa-AF"`,
+        `<${site}/ps${nakedPath}${search}>; rel="alternate"; hreflang="ps-AF"`,
+        `<${site}/en${nakedPath}${search}>; rel="alternate"; hreflang="en-AF"`,
+        `<${site}${nakedPath}${search}>; rel="alternate"; hreflang="x-default"`,
     ]
 
     intlRes.headers.set('Link', alternateLinks.join(', '))
     intlRes.headers.set('x-device', deviceHeaderValue)
-    intlRes.headers.set('x-pathname', req?.nextUrl?.pathname)
     return intlRes
 }
 
