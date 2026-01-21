@@ -9,7 +9,7 @@ import psMessages from '../messages/ps.json'
 
 const intlMiddleware = createMiddleware(routing)
 const apiBase = process.env.NEXT_PUBLIC_API_URL
-const site = process.env.NEXT_PUBLIC_CLIENT_URL
+const site = 'https://4sough.com'
 
 function stripLocalePrefix(pathname: string) {
     const parts = pathname.split('/').filter(Boolean)
