@@ -135,6 +135,7 @@ export default async function middleware(req: NextRequest) {
 
     intlRes.headers.set('Link', alternateLinks.join(', '))
     intlRes.headers.set('x-device', deviceHeaderValue)
+    intlRes.headers.set('x-pathname', req?.nextUrl?.pathname)
     return intlRes
 }
 
