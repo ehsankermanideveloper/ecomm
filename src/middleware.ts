@@ -31,6 +31,8 @@ export default async function middleware(req: NextRequest) {
     const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
 
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
+    const { search, origin, href, hostname } = req.nextUrl // استخراج اطلاعات لازم برای هدر Link
+
     const needsAuth = protectedRoutes.some(
         (r) => nakedPath === r || nakedPath.startsWith(r + '/')
     )
@@ -45,6 +47,7 @@ export default async function middleware(req: NextRequest) {
 
     const lang = (req.cookies.get('NEXT_LOCALE')?.value ||
         defaultLocale) as Locale
+
     let messages
     switch (lang) {
         case 'en':
@@ -57,8 +60,9 @@ export default async function middleware(req: NextRequest) {
             messages = psMessages
             break
         default:
-            messages = enMessages // fallback
+            messages = enMessages
     }
+
     const isRTL = lang !== 'en'
     const htmlLang = lang === 'en' ? 'en' : lang === 'ps' ? 'ps' : 'fa'
     const dir = isRTL ? 'rtl' : 'ltr'
@@ -68,7 +72,6 @@ export default async function middleware(req: NextRequest) {
 
     if (productMatch) {
         const slug = productMatch[1]
-
         try {
             const res = await fetch(
                 `${apiBase}/v1/market/product/by-slug/${slug}`,
@@ -82,50 +85,21 @@ export default async function middleware(req: NextRequest) {
                 }
             )
 
-            if (res.status === 410) {
-                return new NextResponse(
-                    `<!DOCTYPE html>
-                    <html lang="${htmlLang}" dir="${dir}">
-                    <head>
-                        <meta charset="UTF-8">
-                        <title>${(messages as any)['product-deleted-title']}</title>
-                        <meta name="robots" content="noindex">
-                        <style>
-                            body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
-                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: #DF5D54; }
-                            h2 { font-size: 1.5rem; margin: 1rem 0; }
-                            p { color: #2F3237; margin-bottom: 2rem; }
-                            a { background: #3570DB; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
-                            a:hover { background: #2563eb; }
-                        </style>
-                    </head>
-                    <body>
-                        <h1>${(messages as any)['product-deleted-h1']}</h1>
-                        <h2>${(messages as any)['product-deleted-h2']}</h2>
-                        <p>${(messages as any)['product-deleted-p']}</p>
-                        <a href="${homeHref}">${(messages as any)['product-deleted-a']}</a>
-                    </body>
-                    </html>`,
-                    {
-                        status: 410,
-                        headers: {
-                            'Content-Type': 'text/html; charset=utf-8',
-                        },
-                    }
-                )
-            }
+            if (res.status === 410 || res.status === 404) {
+                const is410 = res.status === 410
+                const prefix = is410 ? 'product-deleted' : 'product-not-found'
+                const color = is410 ? '#DF5D54' : '#3570DB'
 
-            if (res.status === 404) {
                 return new NextResponse(
                     `<!DOCTYPE html>
                     <html lang="${htmlLang}" dir="${dir}">
                     <head>
                         <meta charset="UTF-8">
-                        <title>${(messages as any)['product-not-found-title']}</title>
+                        <title>${(messages as any)[`${prefix}-title`]}</title>
                         <meta name="robots" content="noindex">
                         <style>
                             body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
-                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: #3570DB; }
+                            h1 { font-size: 4rem; margin: 0; font-weight: 800; color: ${color}; }
                             h2 { font-size: 1.5rem; margin: 1rem 0; }
                             p { color: #2F3237; margin-bottom: 2rem; }
                             a { background: #3570DB; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
@@ -133,17 +107,15 @@ export default async function middleware(req: NextRequest) {
                         </style>
                     </head>
                     <body>
-                        <h1>${(messages as any)['product-not-found-h1']}</h1>
-                        <h2>${(messages as any)['product-not-found-h2']}</h2>
-                        <p>${(messages as any)['product-not-found-p']}</p>
-                        <a href="${homeHref}">${(messages as any)['product-not-found-a']}</a>
+                        <h1>${(messages as any)[`${prefix}-h1`]}</h1>
+                        <h2>${(messages as any)[`${prefix}-h2`]}</h2>
+                        <p>${(messages as any)[`${prefix}-p`]}</p>
+                        <a href="${homeHref}">${(messages as any)[`${prefix}-a`]}</a>
                     </body>
                     </html>`,
                     {
-                        status: 404,
-                        headers: {
-                            'Content-Type': 'text/html; charset=utf-8',
-                        },
+                        status: res.status,
+                        headers: { 'Content-Type': 'text/html; charset=utf-8' },
                     }
                 )
             }

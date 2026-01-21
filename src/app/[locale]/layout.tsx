@@ -20,6 +20,7 @@ import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { altLang } from '@/lib/altLang'
 
 type Props = {
@@ -129,6 +130,7 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
+    const categoryTree = await getCategoryTree()
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
@@ -163,7 +165,10 @@ export default async function LocaleLayout({
             <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout locale={locale}>
+                        <MainLayout
+                            categoryTree={categoryTree?.result ?? []}
+                            locale={locale}
+                        >
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
