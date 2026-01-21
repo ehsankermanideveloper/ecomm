@@ -15,10 +15,10 @@ import useShowModal from '../ShowModalWithRedux/useShowModal'
 import Android from '../icons/android'
 
 interface FooterLinksProps {
-    supportData?:SupportResult
+    supportData?: SupportResult
 }
 
-const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
+const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
     const { data } = useSupport()
     const supportPhone = supportData?.phone
@@ -30,7 +30,7 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
     const { setModal } = useShowModal()
 
     return (
-        <div className="bg-grayscale-100 py-10">
+        <div className="bg-grayscale-100 py-20">
             <ContainerPrimary>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
                     {/* Useful Links Section */}
@@ -93,15 +93,7 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                     index: number
                                 ) => (
                                     <li key={`company-item-${index}`}>
-                                        <Link
-                                            href={item.link as any}
-                                            target={
-                                                item.link ===
-                                                'https://ecomm-dev-seller.liara.run'
-                                                    ? '_blank'
-                                                    : '_self'
-                                            }
-                                        >
+                                        <Link href={item.link as any}>
                                             {item.name}
                                         </Link>
                                     </li>
@@ -168,11 +160,9 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                 rel="noopener noreferrer"
                             >
                                 <Button
-                                    disabled={
-                                        !supportData?.androidDownloadLink
-                                    }
+                                    disabled={!supportData?.androidDownloadLink}
                                     type="button"
-                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-android')}
                                     <Android />
@@ -186,11 +176,34 @@ const FooterLinks: FC<FooterLinksProps> = ({supportData}) => {
                                 <Button
                                     disabled={!supportData?.iosDownloadLink}
                                     type="button"
-                                    className="w-full justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-iOS')}
                                     <Apple size={20} variant="Bold" />
                                 </Button>
+                            </a>
+                            {/* Magazine Section */}
+                            <a
+                                href="https://4sough.com/mag/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
+                                    <img
+                                        src="/images/magazine.png"
+                                        alt="4Sough Magazine"
+                                        className="h-8 w-8 rounded object-cover"
+                                    />
+                                    <span
+                                        className="text-sm font-semibold text-primary-600"
+                                        style={{
+                                            fontWeight: 600,
+                                            fontSize: '14px',
+                                        }}
+                                    >
+                                        {t('magazine')}
+                                    </span>
+                                </div>
                             </a>
                         </div>
                     </div>
