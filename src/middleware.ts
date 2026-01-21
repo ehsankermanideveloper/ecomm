@@ -31,7 +31,6 @@ export default async function middleware(req: NextRequest) {
     const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
 
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
-    const { search, origin, href, hostname } = req.nextUrl // استخراج اطلاعات لازم برای هدر Link
 
     const needsAuth = protectedRoutes.some(
         (r) => nakedPath === r || nakedPath.startsWith(r + '/')
