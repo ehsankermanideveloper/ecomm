@@ -6,6 +6,7 @@ import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategori
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { SupportResult } from '@/queries/settings/useSupport'
+import { OrganizationJsonLd } from '../seo/OrganizationJsonLd'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -25,15 +26,19 @@ const MainLayout: FC<MainLayoutProps> = async ({
     ).then((r) => r.json())
 
     return (
-        <div className={className}>
-            <Header categoryTree={categoryTree} locale={locale} />
-            <div className="pb-20 lg:min-h-[calc(100vh-400px)] lg:pb-0">
-                {children}
+        <>
+            <div className={className}>
+                <Header categoryTree={categoryTree} locale={locale} />
+                <div className="pb-20 lg:min-h-[calc(100vh-400px)] lg:pb-0">
+                    {children}
+                </div>
+                <footer>
+                    <Footer supportData={supportData?.result} />
+                </footer>
             </div>
-            <footer>
-                <Footer supportData={supportData?.result} />
-            </footer>
-        </div>
+
+            <OrganizationJsonLd />
+        </>
     )
 }
 export default MainLayout

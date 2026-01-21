@@ -1,30 +1,39 @@
-import { useLocale } from "next-intl";
+import { getLocale } from 'next-intl/server'
+import type { WithContext, BreadcrumbList } from 'schema-dts'
 
-interface IBreadcrumbJsonLd{
-    items?:any
+const baseUrl = 'https://4sough.com/'
+
+interface BreadcrumbItem {
+    name: string
+    path: string
 }
 
-export function BreadcrumbJsonLd({ items }:IBreadcrumbJsonLd) {
-  const locale = useLocale();
-  const baseUrl = "https://example.com";
+interface IBreadcrumbJsonLd {
+    items?: BreadcrumbItem[]
+}
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": items?.map((item, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "name": item.name,
-      "item": `${baseUrl}/${locale}${item.path}`
-    }))
-  };
+export async function BreadcrumbJsonLd({ items }: IBreadcrumbJsonLd) {
+    const locale = await getLocale()
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd),
-      }}
-    />
-  );
+    const jsonLd: WithContext<BreadcrumbList> = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items?.map((item: any, index: number) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+                '@id': `${baseUrl}${locale}${item.path}`,
+                name: item.name,
+            },
+        })),
+    }
+
+    return (
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(jsonLd),
+            }}
+        />
+    )
 }

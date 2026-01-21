@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
 import { notFound } from 'next/navigation'
 import { altLang } from '@/lib/altLang'
+import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
 
 interface ICategoryData {
     name: string
@@ -142,12 +143,16 @@ export default async function Page({
 }: {
     params: { slug: string; locale: string }
 }) {
+    const { slug, locale } = params
     const category = await fetchCategory(params)
     const initialProducts = await fetchInitialProducts(params)
 
     if (!category?.result || !initialProducts?.result) {
         notFound()
     }
+
+    const isDefaultLocale = locale === routing.defaultLocale
+    const canonical = isDefaultLocale ? `/search/${slug}` : `/${locale}/search/${slug}`
 
     const breadcrumbData =
         initialProducts?.result?.category?.hierarchyCategories?.map(
@@ -157,11 +162,25 @@ export default async function Page({
             })
         ) ?? []
 
+    const baseUrl = 'https://4sough.com'
+    const breadcrumb = breadcrumbData.map(b => ({
+        name: b.title,
+        item: `${baseUrl}${b.url}`
+    }))
+
     return (
-        <ProductListPage
-            title={category?.result?.name}
-            initialData={initialProducts}
-            breadcrumbData={breadcrumbData}
-        />
+        <>
+            <CategoryJsonLd
+                title={category.result.name}
+                description={category.result.description || ''}
+                url={canonical}
+                breadcrumb={breadcrumb}
+            />
+            <ProductListPage
+                title={category?.result?.name}
+                initialData={initialProducts}
+                breadcrumbData={breadcrumbData}
+            />
+        </>
     )
 }

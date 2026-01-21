@@ -1,24 +1,22 @@
-import { useLocale, useTranslations } from 'next-intl'
+import { getLocale } from 'next-intl/server'
+import type { WithContext, Product } from 'schema-dts'
 
-    const baseUrl = 'https://example.com'
+const baseUrl = 'https://4sough.com'
 
 interface IProductJsonLd {
     product: any
 }
 
-export function ProductJsonLd({ product }: IProductJsonLd) {
-    const locale = useLocale()
-    const t = useTranslations()
+export async function ProductJsonLd({ product }: IProductJsonLd) {
+    const locale =await getLocale()
 
-
-
-    const jsonLd = {
+    const jsonLd: WithContext<Product> = {
         '@context': 'https://schema.org',
         '@type': 'Product',
         '@id': `${baseUrl}/${locale}/product/${product.slug}`,
         name: product.title[locale],
         description: product.description[locale],
-        image: product.images.map((img) => img.url),
+        image: product.images.map((img: any) => img.url),
         sku: product.sku,
         brand: {
             '@type': 'Brand',
