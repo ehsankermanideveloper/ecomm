@@ -1,10 +1,9 @@
 import AboutUs from '@/components/aboutUs'
 import { LocaleCode } from '@/hooks/useLocale'
 import { routing } from '@/i18n/routing'
-import { ro } from 'date-fns/locale'
+import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
 
-const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
@@ -19,15 +18,7 @@ export async function generateMetadata({
         title: t('page-title-about-us'),
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/about-us`,
-                'fa-AF': `${SITE_ORIGIN}/about-us`,
-                ps: `${SITE_ORIGIN}/ps/about-us`,
-                'ps-AF': `${SITE_ORIGIN}/ps/about-us`,
-                en: `${SITE_ORIGIN}/en/about-us`,
-                'en-AF': `${SITE_ORIGIN}/en/about-us`,
-                'x-default': `${SITE_ORIGIN}/about-us`,
-            },
+            languages:altLang('/about-us') ,
         },
         robots: {
             index: process.env.NEXT_PUBLIC_ENV==="production",
