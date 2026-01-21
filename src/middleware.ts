@@ -23,11 +23,11 @@ function stripLocalePrefix(pathname: string) {
 }
 
 export default async function middleware(req: NextRequest) {
+    const { search } = req.nextUrl
     const ua = userAgent(req)
-  const deviceType = ua.device.type // 'mobile' | 'tablet' | undefined
-  const isMobile = deviceType === 'mobile' || deviceType === 'tablet'
-  const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
-
+    const deviceType = ua.device.type // 'mobile' | 'tablet' | undefined
+    const isMobile = deviceType === 'mobile' || deviceType === 'tablet'
+    const deviceHeaderValue = isMobile ? 'mobile' : 'desktop'
 
     const nakedPath = stripLocalePrefix(req.nextUrl.pathname)
     const needsAuth = protectedRoutes.some(
@@ -151,9 +151,18 @@ export default async function middleware(req: NextRequest) {
         }
     }
 
-     const intlRes = intlMiddleware(req)
-  intlRes.headers.set('x-device', deviceHeaderValue)
-  return intlRes
+    const intlRes = intlMiddleware(req)
+
+    const alternateLinks = [
+        `<${origin}${nakedPath}${search}>; rel="alternate"; hreflang="fa-AF"`,
+        `<${origin}/ps${nakedPath}${search}>; rel="alternate"; hreflang="ps-AF"`,
+        `<${origin}/en${nakedPath}${search}>; rel="alternate"; hreflang="en-AF"`,
+        `<${origin}${nakedPath}${search}>; rel="alternate"; hreflang="x-default"`,
+    ]
+
+    intlRes.headers.set('Link', alternateLinks.join(', '))
+    intlRes.headers.set('x-device', deviceHeaderValue)
+    return intlRes
 }
 
 export const config = {
