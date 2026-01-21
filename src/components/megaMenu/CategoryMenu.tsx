@@ -3,12 +3,9 @@ import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import useMegaCategories, {
-    MenuTreeCategoriesItemType,
-} from '@/queries/categories/useMegaCategories'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import { ArrowLeft2, ArrowRight2, HambergerMenu } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import ContainerPrimary from '../containers/primary'
@@ -16,19 +13,20 @@ import Image from '../image'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
 
-interface CategoryMenuProps {}
+interface CategoryMenuProps {
+    categoryTree: MenuTreeCategoriesItemType[]
+}
 
-const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
+const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
     const router = useRouter()
-    const { locale } = useParams()
+
     const t = useTranslations()
     const dir = useDir()
     const { isDesktop } = useResponsive()
     const [isOpen, setIsOpen] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
 
-    const { data } = useMegaCategories(locale as string)
-    const categories = data?.result || []
+    const categories = categoryTree
     const [activeCategory, setActiveCategory] = useState<{
         category: string
         subcategory: { name: string; id: string } | undefined
@@ -275,7 +273,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                             }
                                                         >
                                                             <Image
-                                                            unoptimized
+                                                                unoptimized
                                                                 src={
                                                                     item?.image
                                                                         ?.link as string
