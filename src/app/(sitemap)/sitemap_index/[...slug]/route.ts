@@ -6,7 +6,9 @@ import { Response } from '@/queries/types'
 import { format } from 'date-fns-tz'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
-const { locales, defaultLocale } = routing
+const { defaultLocale } = routing
+
+const locales = ['fa-AF', 'ps-AF', 'en-AF']
 
 export const revalidate = 86400
 
@@ -45,6 +47,10 @@ export async function GET(
     }
 }
 
+function prefix(locale: string) {
+    return locale === 'fa-AF' ? locale : locale.replace('-AF', '')
+}
+
 function generateSitemapIndex(locale: string) {
     const sitemapTypes = ['page', 'product', 'search']
     const sitemapEntries = sitemapTypes
@@ -80,27 +86,21 @@ async function generatePageSitemap() {
         '/policy',
     ]
     const urls = pages
-        .map((href) => {
+        .map((page) => {
             const defaultPath = getPathname({
                 locale: defaultLocale,
-                href: { pathname: href } as any,
+                href: { pathname: page } as any,
             })
             const defaultLoc = `${host}${defaultPath}`
 
-            const alternates = [...locales, 'fa', 'ps-AF', 'en-AF']
+            const alternates = locales
                 .map((loc) => {
-                    const prefix =
-                        loc === defaultLocale || loc === 'fa'
-                            ? defaultLocale
-                            : loc === 'ps-AF' || loc === 'en-AF'
-                              ? `${loc.replace('-AF', '')}`
-                              : `${loc}`
                     const altPath = getPathname({
-                        locale: prefix,
-                        href: { pathname: href } as any,
+                        locale: prefix(loc),
+                        href: { pathname: page } as any,
                     })
-                    const altUrl = `${host}${altPath}`
-                    return `<xhtml:link rel="alternate" hreflang="${loc}" href="${altUrl}" />`
+                    const href = `${host}${altPath}`
+                    return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}" />`
                 })
                 .join('\n')
 
@@ -146,16 +146,10 @@ async function generateProductSitemap() {
             })
             const defaultLoc = `${host}${defaultPath}`
 
-            const alternates = [...locales, 'fa', 'ps-AF', 'en-AF']
+            const alternates = locales
                 .map((loc) => {
-                    const prefix =
-                        loc === defaultLocale || loc === 'fa'
-                            ? defaultLocale
-                            : loc === 'ps-AF' || loc === 'en-AF'
-                              ? `${loc.replace('-AF', '')}`
-                              : `${loc}`
                     const altPath = getPathname({
-                        locale: prefix,
+                        locale: prefix(loc),
                         href: {
                             pathname: `/product/[slug]`,
                             params: { slug: product.slug },
@@ -163,24 +157,13 @@ async function generateProductSitemap() {
                     })
                     const href = `${host}${altPath}`
 
-                    return `
-        <xhtml:link
-          rel="alternate"
-          hreflang="${loc}"
-          href="${href}"
-        />`
+                    return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}" />`
                 })
                 .join('\n')
 
-            const xDefault = `
-        <xhtml:link
-          rel="alternate"
-          hreflang="x-default"
-          href="${defaultLoc}"
-        />`
+            const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}" />`
 
-            return `
-  <url>
+            return `<url>
     <loc>${defaultLoc}</loc>
     <lastmod>${format((product.updatedAt ?? product.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' })}</lastmod>
     ${alternates}
@@ -221,25 +204,34 @@ async function generateSearchSitemap() {
 
         const urls = categories
             .map((category) => {
-                const defaultUrl = `/search/${category.slug}`
+                const defaultPath = getPathname({
+                    locale: defaultLocale,
+                    href: {
+                        pathname: `/search/[slug]`,
+                        params: { slug: category.slug },
+                    },
+                })
+                const defaultLoc = `${host}${defaultPath}`
 
-                const alternates = [...locales, 'fa', 'ps-AF', 'en-AF']
+                const alternates = locales
                     .map((loc) => {
-                        const prefix =
-                            loc === defaultLocale || loc === 'fa'
-                                ? ''
-                                : loc === 'ps-AF' || loc === 'en-AF'
-                                  ? `/${loc.replace('-AF', '')}`
-                                  : `/${loc}`
-                        return `<xhtml:link rel="alternate" hreflang="${loc}" href="${host}${prefix}${defaultUrl}"/>`
+                        const altPath = getPathname({
+                            locale: prefix(loc),
+                            href: {
+                                pathname: '/search/[slug]',
+                                params: { slug: category.slug },
+                            },
+                        })
+                        const href = `${host}${altPath}`
+                        return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}"/>`
                     })
                     .join('\n')
 
-                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${host}${defaultUrl}"/>`
+                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}"/>`
 
                 return `
   <url>
-    <loc>${host}${defaultUrl}</loc>
+    <loc>${defaultLoc}</loc>
     <lastmod>${category.updatedAt ?? category.createdAt ? format((category.updatedAt ?? category.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' }) : getWeeklyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}

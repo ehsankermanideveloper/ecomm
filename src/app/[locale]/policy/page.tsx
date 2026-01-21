@@ -1,8 +1,7 @@
 import Policy from '@/components/policy'
 import { routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
-
-const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
@@ -17,15 +16,7 @@ export async function generateMetadata({
         title: t('page-title-privacy-policy'),
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/policy`,
-                'fa-AF': `${SITE_ORIGIN}/policy`,
-                ps: `${SITE_ORIGIN}/ps/policy`,
-                'ps-AF': `${SITE_ORIGIN}/ps/policy`,
-                en: `${SITE_ORIGIN}/en/policy`,
-                'en-AF': `${SITE_ORIGIN}/en/policy`,
-                'x-default': `${SITE_ORIGIN}/policy`,
-            },
+            languages:altLang('/policy') 
         },
     }
 }

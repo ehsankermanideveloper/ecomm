@@ -20,6 +20,8 @@ import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+import { getCategoryTree } from '@/queries/categories/useMegaCategories'
+import { altLang } from '@/lib/altLang'
 
 type Props = {
     params: { locale: Locale }
@@ -75,15 +77,7 @@ export async function generateMetadata({
         ],
         alternates: {
             canonical: canonicalUrl,
-            languages: {
-                fa: `${SITE_ORIGIN}`,
-                'fa-AF': `${SITE_ORIGIN}`,
-                ps: `${SITE_ORIGIN}/ps`,
-                'ps-AF': `${SITE_ORIGIN}/ps`,
-                en: `${SITE_ORIGIN}/en`,
-                'en-AF': `${SITE_ORIGIN}/en`,
-                'x-default': `${SITE_ORIGIN}`,
-            },
+            languages: altLang(),
         },
         robots: {
             index: isProduction,
@@ -136,6 +130,7 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
+    const categoryTree = await getCategoryTree()
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
@@ -170,7 +165,10 @@ export default async function LocaleLayout({
             <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout locale={locale}>
+                        <MainLayout
+                            categoryTree={categoryTree?.result ?? []}
+                            locale={locale}
+                        >
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
