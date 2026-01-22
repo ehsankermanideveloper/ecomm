@@ -1,8 +1,7 @@
 import SellerLanginPage from './_components/SellerLanginPage'
 import { routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
-
-const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
@@ -19,15 +18,7 @@ export async function generateMetadata({
         title: t('page-title-start-selling'),
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/landing/seller`,
-                'fa-AF': `${SITE_ORIGIN}/landing/seller`,
-                ps: `${SITE_ORIGIN}/ps/landing/seller`,
-                'ps-AF': `${SITE_ORIGIN}/ps/landing/seller`,
-                en: `${SITE_ORIGIN}/en/landing/seller`,
-                'en-AF': `${SITE_ORIGIN}/en/landing/seller`,
-                'x-default': `${SITE_ORIGIN}/landing/seller`,
-            },
+            languages:altLang('/landing/seller') 
         },
     }
 }

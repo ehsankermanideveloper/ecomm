@@ -59,6 +59,7 @@ export default function CarouselCategoriesGroup({
                 title={title}
                 subTitle={description}
                 url={viewAll?.url}
+                unmountClassName='[&_.swiper-slide]:w-[310px] rtl:[&_.swiper-slide]:ml-6 ltr:[&_.swiper-slide]:mr-6'
             >
                 {data?.map((item) => (
                     <SwiperSlide key={item?.category?.id}>

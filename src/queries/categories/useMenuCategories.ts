@@ -19,6 +19,8 @@ export type MenuCategoriesResultType = {
     maxPrice: number
 }
 
+
+
 export default function useFeaturedCategories() {
     return useQuery({
         queryKey: ['Menu Categories'],

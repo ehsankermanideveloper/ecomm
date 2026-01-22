@@ -60,33 +60,33 @@ export default function HomePageWidgets({
     } = widgetsData
 
     const CarouselProducts = dynamic(() => import('../carousels/products'), {
-        ssr: false,
+        ssr: true,
         loading: () => <CarouselLoadingSsr />,
     })
 
     const ShowStaticBanner = dynamic(() => import('./ShowStaticBanner'), {
-        ssr: false,
+        ssr: true,
         loading: () => <ShowStaticBannerLoading />,
     })
     const ServicesWidget = dynamic(() => import('./Services'), {
-        ssr: false,
+        ssr: true,
         loading: () => <ServicesWidgetSkeleton />,
     })
     const HeroCarousel = dynamic(() => import('./heroCarousel/HeroCarousel'), {
-        ssr: false,
+        ssr: true,
         loading: () => (
             <HeroCarouselLoading slides={carouselHeroSection?.data ?? []} />
         ),
     })
     const BannersMiddle = dynamic(() => import('../banners/middle'), {
-        ssr: false,
+        ssr: true,
     })
     const LastViewProducts = dynamic(
         () => import('../carousels/last-view-products'),
         { ssr: false }
     )
     const BannerGrid = dynamic(() => import('./BannerGrid'), {
-        ssr: false,
+        ssr: true,
     })
 
     return (
@@ -101,7 +101,9 @@ export default function HomePageWidgets({
                         showNav={false}
                     />
                 )}
+
                 <FaqSection slides={carouselFaqSection?.data ?? []} />
+
                 {productCategoryWidget && (
                     <CarouselCategories
                         title={productCategoryWidget?.title}
@@ -145,6 +147,8 @@ export default function HomePageWidgets({
                     />
                 )}
                 <BannersMiddle {...fiveBanners} />
+
+                {/* پرفروش‌ترین‌های هفته */}
                 {hotProductsOfTheWeek && (
                     <ProductGrid
                         {...hotProductsOfTheWeek}
@@ -156,18 +160,26 @@ export default function HomePageWidgets({
                         data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                     />
                 )}
+
+                {/* جدیدترین محصولات چهارسوق */}
                 <CarouselProducts
                     title={newArrivalProducts?.title}
                     subTitle={newArrivalProducts?.description}
                     viewAll={newArrivalProducts?.viewAll}
                     data={newArrivalProducts?.data}
+                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                 />
-                <CarouselProducts
-                    title={winterChoices?.title}
-                    subTitle={winterChoices?.description}
-                    viewAll={winterChoices?.viewAll}
-                    data={winterChoices?.data}
-                />
+
+                {/* انتخاب‌های گرم زمستانه */}
+                {winterChoices?.data && (
+                    <CarouselProducts
+                        title={winterChoices?.title}
+                        subTitle={winterChoices?.description}
+                        viewAll={winterChoices?.viewAll}
+                        data={winterChoices?.data}
+                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
+                    />
+                )}
                 {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
                     ?.link && (
                     <ShowStaticBanner
@@ -203,6 +215,7 @@ export default function HomePageWidgets({
                     viewAll={customerFavorites?.viewAll}
                     banner={firstThreeBanners?.data?.[0]}
                     data={customerFavorites?.data}
+                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                 />
                 {firstFourBanners?.data?.length && (
                     <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
@@ -228,6 +241,8 @@ export default function HomePageWidgets({
                 <CarouselCategoriesGroup
                     data={secondFourCategoryBanners?.data}
                 />
+
+                {/* آیتم‌های اخیراً دیده‌شده */}
                 <LastViewProducts />
 
                 <CarouselProducts
@@ -235,10 +250,14 @@ export default function HomePageWidgets({
                     subTitle={trendingData?.description}
                     viewAll={trendingData?.viewAll}
                     data={trendingData?.data}
+                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                 />
                 <BannerGrid style="1" {...blogPostBanner} />
                 {alwaysNeededInHome && (
-                    <CarouselProducts {...alwaysNeededInHome} />
+                    <CarouselProducts
+                        {...alwaysNeededInHome}
+                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
+                    />
                 )}
                 {serviceBanners?.data && (
                     <ServicesWidget

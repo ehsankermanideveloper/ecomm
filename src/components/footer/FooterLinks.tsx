@@ -9,18 +9,20 @@ import { useLocale, useTranslations } from 'next-intl'
 import ContainerPrimary from '../containers/primary'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
-import useSupport from '@/queries/settings/useSupport'
+import useSupport, { SupportResult } from '@/queries/settings/useSupport'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import Android from '../icons/android'
 
-interface FooterLinksProps {}
+interface FooterLinksProps {
+    supportData?: SupportResult
+}
 
-const FooterLinks: FC<FooterLinksProps> = ({}) => {
+const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
     const { data } = useSupport()
-    const supportPhone = data?.result?.phone
-    const supportEmail = data?.result?.email
+    const supportPhone = supportData?.phone
+    const supportEmail = supportData?.email
 
     const locale = useLocale() as Locale
     const { account, company, socialNetworks, useful } = useFooterData()
@@ -28,10 +30,11 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
     const { setModal } = useShowModal()
 
     return (
-        <div className="bg-grayscale-100 py-10">
+        <div className="bg-grayscale-100 py-20">
             <ContainerPrimary>
-                <div className="flex w-full flex-row justify-between">
-                    <div>
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
+                    {/* Useful Links Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={useful.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {useful.items?.map(
@@ -49,7 +52,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Account Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={account.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {account.items?.map(
@@ -79,7 +83,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Company Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {company.items?.map(
@@ -88,15 +93,7 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                                     index: number
                                 ) => (
                                     <li key={`company-item-${index}`}>
-                                        <Link
-                                            href={item.link as any}
-                                            target={
-                                                item.link ===
-                                                'https://ecomm-dev-seller.liara.run'
-                                                    ? '_blank'
-                                                    : '_self'
-                                            }
-                                        >
+                                        <Link href={item.link as any}>
                                             {item.name}
                                         </Link>
                                     </li>
@@ -105,7 +102,8 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                         </ul>
                     </div>
 
-                    <div>
+                    {/* Contact Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={socialNetworks.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-grayscale-950">
                             <li className="flex items-center gap-2">
@@ -147,48 +145,65 @@ const FooterLinks: FC<FooterLinksProps> = ({}) => {
                             </li>
                             <li className="flex items-center gap-2">
                                 <Clock variant="Bold" size={18} />
-                                <span>{data?.result?.workTime}</span>
+                                <span>{supportData?.workTime}</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div className="flex flex-col items-start justify-start gap-4">
+                    {/* Download Apps Section */}
+                    <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={t('download-applications')} />
-                        <div className="grid grid-cols-1 gap-2">
+                        <div className="mt-4 grid grid-cols-1 gap-2">
                             <a
-                                href={data?.result?.androidDownloadLink || '#'}
+                                href={supportData?.androidDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                // className={cn({
-                                //     'pointer-events-none select-none':
-                                //         process.env.NODE_ENV === 'production' ||
-                                //         !data?.result?.androidDownloadLink,
-                                // })}
                             >
                                 <Button
-                                    disabled={
-                                        !data?.result?.androidDownloadLink
-                                    }
+                                    disabled={!supportData?.androidDownloadLink}
                                     type="button"
-                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-android')}
                                     <Android />
                                 </Button>
                             </a>
                             <a
-                                href={data?.result?.iosDownloadLink || '#'}
+                                href={supportData?.iosDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
                                 <Button
-                                    disabled={!data?.result?.iosDownloadLink}
+                                    disabled={!supportData?.iosDownloadLink}
                                     type="button"
-                                    className="w-[207px] justify-between rounded-lg bg-[#1C2A4F]"
+                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
                                 >
                                     {t('download-for-iOS')}
                                     <Apple size={20} variant="Bold" />
                                 </Button>
+                            </a>
+                            {/* Magazine Section */}
+                            <a
+                                href="https://4sough.com/mag/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
+                                    <img
+                                        src="/images/magazine.png"
+                                        alt="4Sough Magazine"
+                                        className="h-8 w-8 rounded object-cover"
+                                    />
+                                    <span
+                                        className="text-sm font-semibold text-primary-600"
+                                        style={{
+                                            fontWeight: 600,
+                                            fontSize: '14px',
+                                        }}
+                                    >
+                                        {t('magazine')}
+                                    </span>
+                                </div>
                             </a>
                         </div>
                     </div>

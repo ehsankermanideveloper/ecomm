@@ -33,18 +33,13 @@ const useFooterData = () => {
         items: [
             { name: t('about-us'), link: '/about-us' },
             { name: t('contact-us'), link: '/contact-us' },
-            // { name: t('help-&-support'), link: '/tutorial' },
-            // {
-            //     name: t('seller-center'),
-            //     link: 'https://ecomm-dev-seller.liara.run',
-            // },
         ],
     }
 
     const account = {
         title: t('account'),
         items: [
-            { name: t('your-account'), link: '/dashboard' },
+            { name: t('your-account'), link: '/dashboard/overview' },
             { name: t('your-orders'), link: '/dashboard/order' },
             {
                 name: t('return-&-replacements'),

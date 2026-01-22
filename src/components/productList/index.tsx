@@ -6,21 +6,24 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import ChangeProductDirectionItem from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
-import ShowBreadCrump from './ShowBreadCrump'
+import ProductGrid from './products/ProductGrid'
+import { Response } from '@/queries/types'
+import { ResultPLP } from '@/queries/productList/getProductList'
 
 export interface ProductsListProps {
     title?: string
     description: string
     search?: string
+    initialData?: Response<ResultPLP>
+    initialFilters?: any
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
+const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData, initialFilters }) => {
     return (
-        <div className="grid w-full grid-cols-12 gap-6">
-            <ShowBreadCrump />
-            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+        <div className="grid w-full grid-cols-12 gap-3">
+            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                    <div className="flex flex-row items-center justify-start gap-4">
+                    <div className="flex flex-row items-center justify-start  gap-2">
                         <MobileFilterLayout
                             className="flex flex-row justify-start lg:hidden"
                             Arrow={true}
@@ -28,31 +31,36 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '' }) => {
                         >
                             <FilterSidebar />
                         </MobileFilterLayout>
-                        <RowFilterSection className="my-5 lg:flex" />
+                        <RowFilterSection className="my-0 lg:flex" />
                     </div>
                     <ChangeProductDirectionItem />
                 </div>
             </div>
 
-            <FilterSidebar className="col-span-3 hidden lg:flex" />
+            <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialFilters} />
 
             <div className="col-span-12 lg:col-span-9">
-                <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
+                <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">
                     <ProductListTitle
                         productModel={''}
                         productName={''}
                         description={''}
                         title={title}
                     />
-                    <div className="flex flex-row justify-start gap-4">
+                    <div className="hidden lg:flex flex-row justify-start gap-4">
                         <RowFilterSection className="w-min lg:flex" />
                         <ChangeProductDirectionItem />
                     </div>
                 </div>
 
+                {/* {initialData?.result?.products?.length ? (
+                    <ProductGrid items={initialData.result.products} />
+                ) : null} */}
+
                 <Products
-                    className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
+                    className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0"
                     description={description}
+                    initialData={initialData}
                 />
             </div>
         </div>

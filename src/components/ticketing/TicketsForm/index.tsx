@@ -52,7 +52,7 @@ const CreateTicket: FC<indexProps> = ({
         <CustomModal
             modalName={t('createTicket')}
             className={cn(
-                'h-[100%] lg:h-fit w-full overflow-y-auto lg:max-w-lg',
+                'lg:h-fit w-full overflow-y-auto lg:max-w-lg',
                 className
             )}
             trigger={trigger}

@@ -1,14 +1,15 @@
-import Captcha from '@/components/captcha'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import ShowCaptcha from '@/components/ShowCaptcha/ShowCaptcha'
 import { Button } from '@/components/ui/button'
 import useQueryParams from '@/hooks/useQueryParams'
 import { sendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
-import { ReactNode, useEffect, useState, type FC } from 'react'
+import { Refresh } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 import { FormType } from '.'
-import { useTranslations } from 'next-intl'
 
 interface CaptchaFormProps {}
 
@@ -20,7 +21,7 @@ interface IFormInput {
 const CaptchaForm: FC<CaptchaFormProps> = () => {
     const t = useTranslations()
     const [uid, setUid] = useState<string>()
-    const [captcha, setCaptcha] = useState<ReactNode>()
+
     const { param, setParam } = useQueryParams()
 
     const {
@@ -50,13 +51,13 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
                 }),
     })
 
+    const getUid = () => {
+        const newUid = uuidv4()
+        setUid(newUid)
+    }
+
     useEffect(() => {
-        const captcha = async () => {
-            const newUid = await uuidv4()
-            setCaptcha(<Captcha uid={newUid} />)
-            setUid(newUid)
-        }
-        captcha()
+        getUid()
     }, [])
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
@@ -72,7 +73,17 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
             onSubmit={handleSubmit(onSubmit)}
             className="flex w-full flex-col gap-6"
         >
-            {captcha}
+            <section className="flex w-full flex-row items-center justify-center gap-5">
+                <ShowCaptcha uid={uid} />
+                <Button
+                    variant={'outline'}
+                    onClick={getUid}
+                    className="h-10 w-10 p-1 text-primary-600"
+                >
+                    <Refresh size={20} />
+                </Button>
+            </section>
+
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     style={{ direction: 'ltr' }}
