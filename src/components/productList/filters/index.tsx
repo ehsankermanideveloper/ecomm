@@ -14,21 +14,17 @@ import useProductSearch from '@/queries/search/useProductSearch'
 
 interface FilterSidebarProps {
     className?: string
-    
+    initialFilters?: any
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
 
-     const searchParams = useSearchParams()
+    const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
 
     const url = searchParams.get('url') as string
     const keyword = searchParams.get('keyword') as string
-
-    
-
- 
 
     const { data: searchData } = useProductSearch({
         q,
@@ -43,7 +39,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
         sort,
     })
 
-    const filters =!slug? searchData?.pages?.[0]?.result?.filters:data?.pages?.[0]?.result?.filters
+    const filters = initialFilters || (!slug
+        ? searchData?.pages?.[0]?.result?.filters
+        : data?.pages?.[0]?.result?.filters)
 
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
@@ -58,8 +56,6 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
-
-    if (isLoading) return <SkeletonCard className="col-span-3 my-0 h-96" />
 
     return (
         <ul
@@ -102,7 +98,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
                     <div className="my-4 h-px max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
                 </>
             )}
-            {brandsData && (
+            {brandsData && brandsData.length > 0 && (
                 <>
                     <li key={'filter'} className="w-full">
                         <CollapsibleLayoutItem
@@ -117,7 +113,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className }) => {
             )}
 
             {filters?.attributes &&
-                filters?.attributes?.map((attribute, index) => (
+                filters?.attributes?.map((attribute: any, index: number) => (
                     <Fragment key={attribute?.id}>
                         {!isFirst(index) && (
                             <div className="my-4 h-px w-full bg-[#E0E0E0]" />

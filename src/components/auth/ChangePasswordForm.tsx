@@ -1,4 +1,4 @@
-import { changePassword } from '@/queries/auth'
+import { changePassword, TypeOfAction } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { jwtDecode } from 'jwt-decode'
@@ -41,7 +41,10 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({}) => {
         mutationFn: changePassword,
         onSuccess: ({ success, snackbar }) => {
             if (success) {
-                setParamsFn({ formType: FormType.getUserName })
+                clearParams()
+                setParamsFn({
+                    formType: FormType.getUserName,
+                })
                 hideModal()
             }
 

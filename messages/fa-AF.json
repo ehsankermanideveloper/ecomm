@@ -423,7 +423,7 @@
     "payment-gateway": "درگاه پرداخت",
     "order-pending-payment": "سفارش در انتظار پرداخت",
     "payment-confirmation": "دریافت شد و در انتظار تأیید پرداخت است. اطلاعات بانکی ما به شرح زیر است.",
-    "go-home": "بازگشت به صفحه اصلی",
+    "go-home": "صفحه اصلی",
     "contact-support": "تماس با پشتیبانی",
     "upload-receipt": "بارگذاری رسید",
     "purchase-thank": "از خرید شما سپاسگزاریم!",
@@ -554,7 +554,7 @@
     "print-receipt": "چاپ رسید",
     "get-order-receipt": "دریافت رسید سفارش",
     "order-items": "اقلام سفارش",
-    "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود.  نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
+    "your-payment-has-been-successfully-processed-using-credit-card": "پرداخت شما با موفقیت از طریق کارت اعتباری به پایان رسید که با {cart} ختم می‌شود. نیازی به اقدام دیگر نیست — ما در حال آماده‌سازی سفارش شما هستیم!",
     "Credit-Card-Payment-Confirmation": "تأیید پرداخت با کارت اعتباری",
     "payment-issue–action-needed": "مشکل پرداخت – اقدام ضروری!",
     "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "تشکر {name} از انتخاب چهارسوق. متأسفانه ثبت سفارش شما موفق نبود.",
@@ -584,7 +584,7 @@
     "add-email-address": "اضافه کردن ایمیل",
     "Do-not-have-email-address": "ایمیل ندارید؟",
     "skip": "رد کردن",
-    "noResultsSearch": "نتیجه‌ای یافت نشد{query, select, undefined {} other { برای “{query}”}}",
+    "noResultsSearch": "نتیجه‌ای یافت نشد برای “{q}”",
     "noResultsSearchDescription": "لطفاً جستجو را مجدداً انجام دهید یا گزینه‌های دیگر را انتخاب کنید.",
     "go-to-home": "رفتن به صفحه اصلی",
     "see-all-departments": "مشاهده همه بخش‌ها",
@@ -729,6 +729,7 @@
     "register-success": "درخواست شما با موفقیت ثبت شد.",
     "register-success-desc": "تیم پشتیبانی به زودی برای تکمیل فرایند با شما تماس خواهد گرفت",
     "back-to-home": "بازگشت به صفحه اصلی",
+    "back-to-dashboard": "بازگشت به داشبورد",
     "sell-24h": "فروش ۲۴ساعته، بدون زحمت اضافه!",
     "sell-with-chaharsough": "با «چهارسوق» بدون نیاز به حضور دائمی در دکان، شبانه‌روزی بفروشید.",
     "chaharsough-market": "چهارسوق (بازار اینترنتی)",
@@ -797,5 +798,11 @@
     "page-title-start-selling": "چهارسوق - فروشنده شوید",
     "page-title-privacy-policy": "چهارسوق - سیاست حفظ حریم خصوصی",
     "page-title-terms-&-conditions": "چهارسوق - شرایط و ضوابط",
-    "page-title-category": "چهارسوق - دسته‌بندی موبایل"
+    "page-title-category": "چهارسوق - دسته‌بندی موبایل",
+    "seller-portal-popup-title": "شما به حیث فروشنده راجستر شده‌اید.",
+    "seller-portal-popup-description": "چون شما با این شماره تلفن به حیث فروشنده راجستر شده‌اید، لطفاً از پنل فروشنده خود برای به‌روزرسانی معلومات حساب‌تان استفاده کنید.",
+    "seller-portal-popup-go-to-seller-panel": "برو به پنل فروشنده",
+    "no-results-found": "هیچ نتیجه‌ای یافت نشد",
+    "no-results-found-description": "برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید.",
+    "magazine": "مجله چهارسوق "
 }

@@ -37,7 +37,7 @@ import { CalendarIcon } from 'lucide-react'
 import moment from 'moment-jalaali'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useOnClickOutside } from 'usehooks-ts'
 import BankPaymentModal from '../modal'
@@ -48,13 +48,13 @@ import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import { addDays, format } from 'date-fns'
 
 type Props = {
-    orderDate: string | undefined
+    orderDate?: string | undefined
     orderCode: string | undefined
     className?: string
     maxHeightForm?: string
     handleClose?: () => void
 }
-export default function BankPaymentConfirmation({
+const BankPaymentConfirmation = memo(function BankPaymentConfirmation({
     orderDate,
     className,
     orderCode,
@@ -84,7 +84,7 @@ export default function BankPaymentConfirmation({
 
     const [isModal, setIsModal] = useState<boolean>(false)
 
-    const FormSchema = z.object({
+    const FormSchema = useMemo(() => z.object({
         date: z.string({
             required_error: t('date-payment-required'),
         }),
@@ -126,14 +126,19 @@ export default function BankPaymentConfirmation({
             )
             .default(String(paymentDue ?? '')),
         description: z.string().optional(),
-    })
+    }), [t, orderCode, paymentDue])
 
     const form = useForm<z.infer<typeof FormSchema>>({
         resolver: zodResolver(FormSchema),
         shouldFocusError: false,
     })
 
-    const { setValue, handleSubmit,formState:{errors} } = form
+    const { setValue, handleSubmit } = form
+
+    const handleDateChange = useCallback((e: string) => {
+        setValue('date', e)
+        setDate(e)
+    }, [setValue])
 
     useEffect(() => {
         if (paymentDue) {
@@ -141,12 +146,8 @@ export default function BankPaymentConfirmation({
         }
     }, [paymentDue])
 
-    useEffect(()=>{
-        console.log({errors})
-    },[errors])
 
-    function onSubmit(data: z.infer<typeof FormSchema>) {
-        console.log({ data })
+    const onSubmit = useCallback((data: z.infer<typeof FormSchema>) => {
         if (!filesID?.[0]?.id) {
             setErrorFile(t('receipt-image-placeholder'))
             return
@@ -197,7 +198,7 @@ export default function BankPaymentConfirmation({
                 },
             }
         )
-    }
+    }, [filesID, orderCode, t, mutateAsync, orderCounts, form, setFilesID, toast, handleClose, queryClient, setReferenceCode, setAmount, setIsModal, setErrorFile])
 
     useEffect(() => {
         if (filesID?.[0]?.id) {
@@ -206,7 +207,7 @@ export default function BankPaymentConfirmation({
         }
     }, [filesID])
 
- 
+    const modalComponentProps = useMemo(() => ({ amount, referenceCode }), [amount, referenceCode])
 
     return (
         <div
@@ -241,9 +242,7 @@ export default function BankPaymentConfirmation({
                                 lang={
                                     (locale as keyof CalendarLocale) ?? 'fa-AF'
                                 }
-                                onChange={(e) =>{
-                                    setValue('date',e)
-                                    setDate(e)}}
+                                onChange={handleDateChange}
                                 value={date}
                                 maxDate={format(
                                     addDays(new Date(), 1),
@@ -392,11 +391,20 @@ export default function BankPaymentConfirmation({
             <Modal2
                 modalName=""
                 component={BankPaymentModal}
-                componentProps={{ amount, referenceCode }}
+                componentProps={modalComponentProps}
                 trigger={''}
                 className="h-full max-h-[80vh] max-w-md"
                 open={isModal}
             />
         </div>
     )
-}
+}, (prevProps, nextProps) => {
+    return (
+        prevProps.orderDate === nextProps.orderDate &&
+        prevProps.orderCode === nextProps.orderCode &&
+        prevProps.className === nextProps.className &&
+        prevProps.maxHeightForm === nextProps.maxHeightForm
+    )
+})
+
+export default BankPaymentConfirmation

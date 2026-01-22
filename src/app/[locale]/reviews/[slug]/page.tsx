@@ -2,8 +2,7 @@ import dynamic from 'next/dynamic'
 import { LocaleCode } from '@/hooks/useLocale'
 import { routing } from '@/i18n/routing'
 import { getTranslations } from 'next-intl/server'
-
-const SITE_ORIGIN = 'https://4sough.com'
+import { altLang } from '@/lib/altLang'
 
 export async function generateMetadata({
     params: { locale, slug },
@@ -19,15 +18,7 @@ export async function generateMetadata({
     return {
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/reviews/${slug}`,
-                'fa-AF': `${SITE_ORIGIN}/reviews/${slug}`,
-                ps: `${SITE_ORIGIN}/ps/reviews/${slug}`,
-                'ps-AF': `${SITE_ORIGIN}/ps/reviews/${slug}`,
-                en: `${SITE_ORIGIN}/en/reviews/${slug}`,
-                'en-AF': `${SITE_ORIGIN}/en/reviews/${slug}`,
-                'x-default': `${SITE_ORIGIN}/reviews/${slug}`,
-            },
+            languages:altLang(`/reviews/${slug}`)
         },
     }
 }

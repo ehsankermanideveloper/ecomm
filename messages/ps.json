@@ -554,7 +554,7 @@
     "print-receipt": "رسید چاپ کړئ",
     "get-order-receipt": "د فرمایش رسید ترلاسه کړئ",
     "order-items": "د فرمایش توکي",
-    "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي.  نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
+    "your-payment-has-been-successfully-processed-using-credit-card": "ستاسې پیسې د کریډیټ کارت له لارې چې پای یې {cart} دی، په بریالیتوب سره پروسس شوې دي. نور اقدام ته اړتیا نشته — موږ ستاسو فرمایش چمتو کوو!",
     "Credit-Card-Payment-Confirmation": "د کریډیټ کارت د پیسو تایید",
     "payment-issue–action-needed": "د تادیې ستونزه – اقدام ته اړتیا ده!",
     "Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful": "مننه {name} د 4Sough د انتخاب لپاره. له بده مرغه، ستاسو فرمایش بریالی نه و.",
@@ -584,7 +584,7 @@
     "add-email-address": "ایمیل اضافه کړئ",
     "Do-not-have-email-address": "ایمیل نه لرئ؟",
     "skip": "تېرېدل",
-    "noResultsSearch": "هیڅ پایله ونه موندل شوه{query, select, undefined {} other { د «{query}» لپاره}}",
+    "noResultsSearch": "هیڅ پایله ونه موندل شوه د «{query}»",
     "noResultsSearchDescription": "کوشش وکړئ خپل لټون یا د فلټر اختیارونه تنظیم کړئ ترڅو هغه څه ومومئ چې لټوئ.",
     "go-to-home": "کور ته لاړ شئ",
     "see-all-departments": "ټول څانګې وګورئ",
@@ -728,6 +728,7 @@
     "register-success": "ستاسو غوښتنه بریالۍ ثبت شوه.",
     "register-success-desc": "د ملاتړ ټیم به ژر د پروسې د بشپړولو لپاره تاسو سره اړیکه ونیسي",
     "back-to-home": "بېرته کور پاڼې ته",
+    "back-to-dashboard":"بېرته ډشبورډ ته",
     "sell-24h": "۲۴ ساعته پلور، پرته له اضافه زحمت!",
     "sell-with-chaharsough": "د چهارسوق سره، پرته له دې چې تل دوکان کې حاضر اوسئ، شپه او ورځ پلورنه وکړئ.",
     "chaharsough-market": "چهارسوق (آنلاین بازار)",
@@ -796,5 +797,11 @@
     "page-title-start-selling": "چهارسوق - پلورنکی شئ",
     "page-title-privacy-policy": "چهارسوق - پټتیا تګلاره",
     "page-title-terms-&-conditions": "چهارسوق - شرایط او شرایط",
-    "page-title-category": "چهارسوق - کټګوري"
+    "page-title-category": "چهارسوق - کټګوري",
+    "seller-portal-popup-title": "تاسې د پلورونکي په توګه ثبت شوي یاست.",
+    "seller-portal-popup-description": "ځکه چې تاسو د دې تليفون شمیرې سره د پلورونکي په توګه ثبت شوي یاست، مهرباني وکړئ د خپل پلورونکي پینل څخه د حساب معلوماتو د نوي کولو لپاره استفاده وکړئ.",
+    "seller-portal-popup-go-to-seller-panel": "د پلورونکي پینل ته لاړ شه",
+    "no-results-found": "هیڅ پایله ونه موندل شوه",
+    "no-results-found-description": "د هغه څه د موندلو لپاره چې تاسو یې لټوئ، هڅه وکړئ د خپل لټون یا فلټر غوراوي تنظیم کړئ.",
+    "magazine":"مجله چهارسوق "
 }

@@ -5,10 +5,13 @@ import useLargeScreen from '@/hooks/useLargeScreen'
 import { usePathname } from '@/navigation'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
+import { SupportResult } from '@/queries/settings/useSupport'
 
-interface indexProps {}
+interface indexProps {
+    supportData?: SupportResult
+}
 
-const Footer: FC<indexProps> = ({}) => {
+const Footer: FC<indexProps> = ({ supportData }) => {
     const pathname = usePathname()
     const largeScreen = useLargeScreen()
 
@@ -19,10 +22,8 @@ const Footer: FC<indexProps> = ({}) => {
 
     return (
         <>
-            <div className="mt-auto hidden lg:block">
-                {/* <FeedbackSection /> */}
-                <FooterLinks />
-                {/* <DownloadSection /> */}
+            <div className="mt-auto max-lg:pb-20">
+                <FooterLinks supportData={supportData} />
             </div>
             {(!largeScreen && pathname.includes('/product')) ||
             isShow ? null : (

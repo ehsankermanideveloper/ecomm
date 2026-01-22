@@ -1,18 +1,15 @@
 'use client'
-import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
 import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
 import { useRouter } from '@/navigation'
 import {
-    OrderStatusTypeEnum,
-    ResultOrder,
-    ResultOrderDetails,
+    ResultOrderDetails
 } from '@/queries/order/type'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
+import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
-import { useTranslations } from 'next-intl'
-import { OrderTabEnum } from '@/queries/order/useOrderCount'
 
 export default function CardOrderOnDetails({
     order,

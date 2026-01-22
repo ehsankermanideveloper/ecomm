@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 
-import { Edit, Lock } from 'iconsax-react'
+import { Edit, Lock, Danger } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { toast } from 'react-toastify'
@@ -20,6 +20,7 @@ import EditEmail from './component/editEmail'
 import EditFirstLastName from './component/EditFirstLastName'
 import EditPhoneNumber from './component/editPhoneNumber'
 import ShowField from './component/ShowField'
+import SellerPortalShowField from './component/SellerPortalShowField'
 import useUserData from '@/queries/user/useUserData'
 
 interface CustomerProfileProps {}
@@ -27,7 +28,35 @@ interface CustomerProfileProps {}
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const router = useRouter()
     const t = useTranslations()
-    const { userData, refetch } = useUserData()
+    const { userData, user, refetch } = useUserData()
+
+    // Get sellerPortal status from user data
+    const sellerPortal = user?.sellerPortal
+
+    /**
+     * Generates the modal icon based on whether it's a seller portal field
+     * @param {boolean} isSellerPortal - Whether the field is for seller portal
+     * @param {React.ReactNode} [fallbackIcon] - Optional fallback icon for special cases like password
+     * @returns {React.ReactNode} The appropriate icon component
+     */
+    const getModalIcon = (
+        isSellerPortal: boolean,
+        fallbackIcon?: React.ReactNode
+    ): React.ReactNode => {
+        if (fallbackIcon) {
+            return fallbackIcon
+        }
+
+        return isSellerPortal ? (
+            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                <Danger size={20} className="text-warning-600" />
+            </div>
+        ) : (
+            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
+                <Edit size={20} className="text-warning-600" />
+            </div>
+        )
+    }
 
     useEffect(() => {
         refetch()
@@ -55,18 +84,15 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
 
     return (
         userData && (
-            <LayoutMobile title={t('profile')} backUrl="/dashboard">
+            <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
                 <div className="grid w-full grid-cols-12 gap-2 divide-y-2 py-8 lg:gap-6 lg:divide-y-0">
-                    <ShowField
-                        className="col-span-12 lg:col-span-6 "
+                    <SellerPortalShowField
+                        className="col-span-12 lg:col-span-6"
                         label={t('firstName-lastName')}
                         value={userData?.firstName + ' ' + userData?.lastName}
                         editForm={EditFirstLastName}
-                        modalName={
-                            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                                <Edit size={20} className="text-warning-600" />
-                            </div>
-                        }
+                        sellerPortal={sellerPortal}
+                        modalName={getModalIcon(!!sellerPortal)}
                     />
                     {/* <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -75,32 +101,26 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     status={userData?.verifiedIdNumber}
                     editForm={EditIdNumber}
                 /> */}
-                    <ShowField
-                        className=" col-span-12 lg:col-span-6 "
+                    <SellerPortalShowField
+                        className="col-span-12 lg:col-span-6"
                         valueStyle={{ direction: 'ltr' }}
                         label={t('phone-number')}
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
                         editForm={EditPhoneNumber}
-                        modalName={
-                            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                                <Edit size={20} className="text-warning-600" />
-                            </div>
-                        }
+                        sellerPortal={sellerPortal}
+                        modalName={getModalIcon(!!sellerPortal)}
                     />
-                    <ShowField
+                    <SellerPortalShowField
                         className="col-span-12 lg:col-span-6"
                         label={t('email')}
                         value={userData?.email ?? ''}
                         status={userData?.verifiedEmail}
                         editForm={EditEmail}
-                        modalName={
-                            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                                <Edit size={20} className="text-warning-600" />
-                            </div>
-                        }
+                        sellerPortal={sellerPortal}
+                        modalName={getModalIcon(!!sellerPortal)}
                     />
-                    <ShowField
+                    <SellerPortalShowField
                         className="col-span-12 lg:col-span-6"
                         label={
                             userData?.hasPassword
@@ -113,6 +133,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                                 ? ChangePasswordForm
                                 : CreatePasswordForm
                         }
+                        sellerPortal={sellerPortal}
                         modalName={
                             <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
                                 <Lock size={20} className="text-warning-600" />
@@ -125,7 +146,7 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     value={'AE03 0671 2345 6789 0123 456'}
                     status={VerifyStatus.REJECTED}
                 /> */}
-                    <ShowField
+                    <SellerPortalShowField
                         className="col-span-12 lg:col-span-6"
                         label={t('birthday-your')}
                         value={
@@ -135,11 +156,8 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                             />
                         }
                         editForm={EditBirthDateForm}
-                        modalName={
-                            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                                <Edit size={20} className="text-warning-600" />
-                            </div>
-                        }
+                        sellerPortal={sellerPortal}
+                        modalName={getModalIcon(!!sellerPortal)}
                     />
                     {/* <ShowField
                     className="col-span-12 lg:col-span-6 "
