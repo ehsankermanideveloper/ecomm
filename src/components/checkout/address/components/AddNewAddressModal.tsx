@@ -280,7 +280,7 @@ const AddNewAddressModal = ({
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className={cn('space-y-6', className)}
+                className={cn('lg:space-y-6', className)}
             >
                 {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -671,7 +671,7 @@ const AddNewAddressModal = ({
                 <div
                     className={cn(
                         '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
-                        onFocus ? '' : 'sticky'
+                    
                     )}
                 >
                     <Button variant="outline" type="button" onClick={onClose}>
