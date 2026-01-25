@@ -1,4 +1,4 @@
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import type { BreadcrumbList, CollectionPage, ItemList } from 'schema-dts'
 
 const baseUrl = 'https://4sough.com'
@@ -13,7 +13,7 @@ interface ItemListItem {
     url: string
 }
 
-interface ICategoryJsonLd  {
+interface ICategoryJsonLd {
     title: string
     description: string
     url: string
@@ -22,15 +22,16 @@ interface ICategoryJsonLd  {
     numberOfItems?: number
 }
 
-export async function CategoryJsonLd ({
+export async function CategoryJsonLd({
     title,
     description,
     url,
     breadcrumb,
     itemList,
     numberOfItems,
-}: ICategoryJsonLd ) {
+}: ICategoryJsonLd) {
     const locale = await getLocale()
+    const t = await getTranslations()
 
     const fullUrl = `${baseUrl}${url}`
     const breadcrumbId = `${fullUrl}#breadcrumb`
@@ -42,7 +43,10 @@ export async function CategoryJsonLd ({
         graph.push({
             '@type': 'BreadcrumbList',
             '@id': breadcrumbId,
-            itemListElement: breadcrumb.map((item, index) => ({
+            itemListElement: [
+                { name: t('home-title'), item: '/' },
+                ...breadcrumb,
+            ].map((item, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
                 name: item.name,
