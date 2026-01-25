@@ -30,7 +30,7 @@ export default async function page() {
         <>
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '/' },
+                    { name: t('home-title'), path: '' },
                     { name: t('page-title-terms-&-conditions'), path: '/terms' },
                 ]}
             />

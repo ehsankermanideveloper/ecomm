@@ -1,7 +1,8 @@
+import { getPathname } from '@/navigation'
 import { getLocale } from 'next-intl/server'
 import type { WithContext, BreadcrumbList } from 'schema-dts'
 
-const baseUrl = 'https://4sough.com/'
+const baseUrl = 'https://4sough.com'
 
 interface BreadcrumbItem {
     name: string
@@ -22,7 +23,7 @@ export async function BreadcrumbJsonLd({ items }: IBreadcrumbJsonLd) {
             '@type': 'ListItem',
             position: index + 1,
             item: {
-                '@id': `${baseUrl}${locale}${item.path}`,
+                '@id': baseUrl + getPathname({ locale, href: item.path }),
                 name: item.name,
             },
         })),
