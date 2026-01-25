@@ -2,10 +2,7 @@ import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { SupportResult } from '@/queries/settings/useSupport'
 import { Response } from '@/queries/types'
 import { getLocale, getTranslations } from 'next-intl/server'
-import type {
-    Organization,
-    WithContext
-} from 'schema-dts'
+import type { Organization, WithContext } from 'schema-dts'
 
 const baseUrl = 'https://4sough.com'
 
@@ -17,21 +14,28 @@ export async function OrganizationJsonLd() {
         '/v1/settings/support'
     ).then((r) => r.json())
 
+    const description = {
+        'fa-AF':
+            'خرید آنلاین در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا کالای مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.',
+        ps: 'په افغانستان کې له څلور سوق څخه په غوره بیو آنلاین پېرود وکړئ. همدا اوس خپل خوښ محصول د کور تر دروازې د تادیې او سپارلو سره فرمایش کړئ.',
+        en: 'Online shopping in Afghanistan at the best prices from Chaharsouq. Order your desired products now with doorstep payment and delivery.',
+    }[locale]
+
     const jsonLd: WithContext<Organization> = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: (supportData.result?.name?.[
+        name: supportData.result?.name?.[
             locale as keyof typeof supportData.result.name
-        ] || t('websiteName')) as string,
+        ] as string,
         alternateName: '4sough',
         url: baseUrl,
         logo: `${baseUrl}/_next/static/media/logo.dcc81f2a.svg`,
-        description: t('home-title') + '. ' + t('welcome-description'),
+        description,
         address: {
             '@type': 'PostalAddress',
-            streetAddress: supportData?.result?.address ?? t('address'),
-            addressLocality: t('city'),
-            addressRegion: t('province'),
+            streetAddress: supportData?.result?.address,
+            addressLocality: 'هرات',
+            addressRegion: 'هرات',
             postalCode: '1455743586',
             addressCountry: 'AF',
         },
@@ -42,7 +46,7 @@ export async function OrganizationJsonLd() {
             areaServed: 'AF',
             availableLanguage: locale,
         },
-        sameAs: supportData.result?.social?.map((s) => s.link) || [
+        sameAs: [
             'https://www.instagram.com/4soughmarketplace/',
             'https://www.facebook.com/4SoughMarketplace/',
             'https://www.aparat.com/4SoughMarketplace',
@@ -50,6 +54,7 @@ export async function OrganizationJsonLd() {
             'https://t.me/charsough4',
             'https://whatsapp.com/channel/0029VbBYDYnIiRopizcq011n',
         ],
+        // sameAs: supportData.result?.social?.map((s) => s.link) ,
     }
 
     return (
