@@ -1,12 +1,11 @@
-import { type FC, type ReactNode } from 'react'
-import Footer from '../footer'
-import Header from '../headers/header'
 import { Locale } from '@/i18n/routing'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
-import { Response } from '@/queries/types'
 import { SupportResult } from '@/queries/settings/useSupport'
-import { OrganizationJsonLd } from '../seo/OrganizationJsonLd'
+import { Response } from '@/queries/types'
+import { type FC, type ReactNode } from 'react'
+import Footer from '../footer'
+import Header from '../headers/header'
 
 interface MainLayoutProps {
     children: ReactNode
@@ -37,7 +36,6 @@ const MainLayout: FC<MainLayoutProps> = async ({
                 </footer>
             </div>
 
-            <OrganizationJsonLd />
         </>
     )
 }
