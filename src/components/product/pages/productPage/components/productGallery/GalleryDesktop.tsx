@@ -1,10 +1,10 @@
 import { FC, useRef, useState, MouseEvent, useEffect } from 'react'
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 import ShowAllDialog from './ShowAllDialog'
 import useProductData from '@/queries/product/useProductData'
-import Image from '@/components/image'
 
 interface IProps {
     galleries: Galleries[]
@@ -234,7 +234,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseMove={handleMouseMove}
                 >
                     <Image
-                        key={selectedGallery?.id}
                         src={selectedGallery?.file?.link}
                         alt={
                             selectedGallery?.file?.altText || product?.name || ''
