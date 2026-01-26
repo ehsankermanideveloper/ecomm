@@ -1,5 +1,5 @@
 import { FC, useRef, useState, MouseEvent, useEffect } from 'react'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
