@@ -1,10 +1,12 @@
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
-import { routing } from '@/i18n/routing'
-import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
-import { notFound } from 'next/navigation'
+import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
+import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
+import { getPathname } from '@/navigation'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 
 interface ICategoryData {
     name: string
@@ -101,7 +103,7 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages:altLang(`/search/${slug}`)
+            languages: altLang(`/search/${slug}`),
         },
         robots: { follow, index },
         openGraph: {
@@ -142,6 +144,9 @@ export default async function Page({
 }: {
     params: { slug: string; locale: string }
 }) {
+    const t = await getTranslations()
+    const { slug, locale } = params
+
     const category = await fetchCategory(params)
     const initialProducts = await fetchInitialProducts(params)
 
@@ -149,19 +154,58 @@ export default async function Page({
         notFound()
     }
 
+    const canonical = getPathname({
+        locale,
+        href: {
+            pathname: `/search/[slug]`,
+            params: { slug },
+        },
+    })
+
     const breadcrumbData =
         initialProducts?.result?.category?.hierarchyCategories?.map(
             (category) => ({
                 title: category?.name,
-                url: `/search/${category?.slug}`,
+                url: getPathname({
+                    locale,
+                    href:{
+                        pathname:`/search/[slug]`,
+                        params:{slug:category?.slug}
+                    }
+                }),
             })
-        ) ?? []
+        ) || []
+
+    const baseUrl = 'https://4sough.com'
+
+    const breadcrumb = breadcrumbData.map((b) => ({
+        name: b.title,
+        item: `${baseUrl}${b.url}`,
+    }))
 
     return (
-        <ProductListPage
-            title={category?.result?.name}
-            initialData={initialProducts}
-            breadcrumbData={breadcrumbData}
-        />
+        <>
+            <CategoryJsonLd
+                title={category.result.name}
+                description={category.result.metaDescription || ''}
+                url={canonical}
+                breadcrumb={breadcrumb}
+                itemList={initialProducts?.result?.products?.map((product, index) => ({
+                    position: index + 1,
+                    url:baseUrl+ getPathname({
+                        locale,href:{
+                            pathname: `/product/[slug]`,
+                            params:{slug:product.slug}
+                        }
+                    }),
+                }))}
+                numberOfItems={initialProducts?.result?.products?.length || 0}
+            />
+            <ProductListPage
+                title={category?.result?.name}
+                initialData={initialProducts}
+                breadcrumbData={breadcrumbData}
+            />
+        </>
     )
 }

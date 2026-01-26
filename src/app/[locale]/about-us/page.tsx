@@ -1,4 +1,6 @@
 import AboutUs from '@/components/aboutUs'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { LocaleCode } from '@/hooks/useLocale'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
@@ -32,8 +34,14 @@ export default async function Page({
 }: {
     params: { locale: LocaleCode }
 }) {
+    const t = await getTranslations()
     return (
         <div>
+            <BreadcrumbJsonLd items={[
+                { name: t('home-title'), path: '' },
+                { name: t("about-us"), path: '/about-us' }
+            ]} />
+            <OrganizationJsonLd />
             <AboutUs locale={locale} />
         </div>
     )

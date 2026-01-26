@@ -1,4 +1,6 @@
 import FAQ from '@/components/faq'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { LocaleCode } from '@/hooks/useLocale'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
@@ -17,15 +19,27 @@ export async function generateMetadata({
         title: t('page-title-faq'),
         alternates: {
             canonical,
-            languages:altLang('/faq'),
+            languages: altLang('/faq'),
         },
     }
 }
 
-export default function page({
+export default async function page({
     params: { locale },
 }: {
     params: { locale: LocaleCode }
 }) {
-    return <FAQ locale={locale} />
+    const t = await getTranslations()
+    return (
+        <>
+            <BreadcrumbJsonLd
+                items={[
+                    { name: t('home-title'), path: '' },
+                    { name: t('FAQ'), path: '/faq' },
+                ]}
+            />
+            <OrganizationJsonLd />
+            <FAQ locale={locale} />
+        </>
+    )
 }
