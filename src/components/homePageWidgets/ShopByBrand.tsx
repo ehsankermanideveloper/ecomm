@@ -79,7 +79,7 @@ export default function ShopByBrand({
                             <Image
                                 width={200}
                                 height={200}
-                                className="mx-auto flex overflow-hidden rounded-full border border-primary-600 shadow-[0_2px_8px_0_#00000014]"
+                                className='my-auto'
                                 src={s?.logo?.link}
                                 alt={s?.title || `slide-${idx + 1}`}
                                 loading="lazy"
@@ -87,7 +87,7 @@ export default function ShopByBrand({
                         )
 
                         return (
-                            <SwiperSlide key={s.id ?? idx} className="my-auto">
+                            <SwiperSlide key={s.id ?? idx} className="!flex aspect-square overflow-hidden rounded-full bg-grayscale-100 my-2">
                                 {s.href ? (
                                     <a
                                         href={s.href}
