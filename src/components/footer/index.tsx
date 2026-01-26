@@ -3,7 +3,6 @@ import { useMemo, type FC } from 'react'
 
 import useResponsive from '@/lib/useResponsive'
 import { usePathname } from '@/navigation'
-import { SupportResult } from '@/queries/settings/useSupport'
 import FooterLinks from './FooterLinks'
 import MobileNavigation from './MobileNavigation'
 import { SupportResult } from '@/queries/settings/useSupport'
