@@ -3,7 +3,7 @@
 import {
     NavigationMenu,
     NavigationMenuItem,
-    NavigationMenuList,
+    NavigationMenuList
 } from '@/components/ui/navigation-menu'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'

@@ -4,9 +4,10 @@ import ExpandableContentClient from './ExpandableContentClient'
 
 type Props = {
     html: string
+    className?: string
 }
 
-export default async function ExpandableContent({ html }: Props) {
+export default async function ExpandableContent({ html,className }: Props) {
     if (!html) return null
 
     const t = await getTranslations()
@@ -16,6 +17,7 @@ export default async function ExpandableContent({ html }: Props) {
             html={html}
             showMoreLabel={t('showMore')}
             showLessLabel={t('showLess')}
+            className={className}
         />
     )
 }
