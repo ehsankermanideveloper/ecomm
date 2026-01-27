@@ -1,12 +1,11 @@
 'use client'
 
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
+import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'
 
@@ -45,7 +44,6 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const searchParams = useSearchParams()
-    const { sort } = useFilterQuery()
     const pathname = usePathname()
 
     const { push, replace } = useRouter()
@@ -55,7 +53,7 @@ const Content: FC<ContentProps> = ({
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
     const [error, setError] = useState<string>('')
-    const [debouncedSearchKey] = useDebounceValue(searchInput, 300)
+    const [debouncedSearchKey] = useDebounceValue(searchInput, 200)
 
     useEffect(() => {
         if (qParam !== searchInput) {
@@ -63,27 +61,22 @@ const Content: FC<ContentProps> = ({
         }
     }, [qParam])
 
-    const handleSubmit = useCallback(
-        (e: FormEvent) => {
-            e.preventDefault()
-            if (searchInput !== qParam) {
-                setOpenSuggestions?.(false)
-                push({
-                    pathname: `/search`,
-                    query: {
-                        q: searchInput,
-                    },
-                })
-            }
-        },
-        [push, searchInput, setOpenSuggestions, sort]
-    )
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault()
+        setOpenSuggestions?.(false)
+        push({
+            pathname: `/search`,
+            query: {
+                q: searchInput,
+            },
+        })
+    }
 
-    const handleRemove = useCallback(() => {
+    const handleRemove = () => {
         setSearchInput('')
         setError('')
         replace(pathname as any, { scroll: false })
-    }, [searchParams, pathname, replace])
+    }
 
     return (
         <div className={cn('relative', className)}>
@@ -113,14 +106,18 @@ const Content: FC<ContentProps> = ({
                 />
                 {searchInput && (
                     <button
-                    type="button"
-                    onClick={handleRemove}
-                    className="absolute end-3 top-5 z-10 -translate-y-1/2"
+                        type="button"
+                        onClick={handleRemove}
+                        className="absolute end-3 top-5 z-10 -translate-y-1/2"
                     >
                         <Add size={24} className="rotate-45" />
                     </button>
                 )}
-                {error && <p className="text-error-500 text-[10px] bottom-0 absolute z-10 translate-y-1">{error}</p>}
+                {error && (
+                    <p className="absolute bottom-0 z-10 translate-y-1 text-[10px] text-error-500">
+                        {error}
+                    </p>
+                )}
             </form>
 
             {openSuggestions && (
