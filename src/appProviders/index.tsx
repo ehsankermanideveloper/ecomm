@@ -1,6 +1,7 @@
 'use client'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
     createContext,
     Dispatch,
@@ -109,7 +110,7 @@ export default function AppProviders({ children }: Props) {
                     <AppDownloadBanner />
                     {children}
                     <ReactToastifyProvider />
-                    {/* <ReactQueryDevtools initialIsOpen={false} /> */}
+                    <ReactQueryDevtools initialIsOpen={false} />
                 </QueryClientProvider>
             </dashboardCTX.Provider>
         </Provider>
