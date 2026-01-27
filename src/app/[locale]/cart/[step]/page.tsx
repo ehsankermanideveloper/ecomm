@@ -1,7 +1,6 @@
-import dynamic from 'next/dynamic'
+import Cart from '@/components/checkout/cart/Cart'
 import type { FC } from 'react'
 
-const Cart = dynamic(() => import('@/components/checkout/cart/Cart'))
 interface pageProps {}
 
 const page: FC<pageProps> = ({}) => {
