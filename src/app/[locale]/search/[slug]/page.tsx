@@ -1,10 +1,10 @@
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
-import { routing } from '@/i18n/routing'
-import { getTranslations } from 'next-intl/server'
 import ProductListPage from '@/components/productList/ProductListPage'
-import { notFound } from 'next/navigation'
+import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 
 interface ICategoryData {
     name: string
@@ -31,7 +31,8 @@ async function fetchCategory({
 }: {
     slug: string
     locale: string
-}): Promise<Response<ICategoryData>> {
+}): Promise<Response<ICategoryData> | undefined> {
+    if (!slug) return
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
         headers: {
             'Accept-Language': locale,
@@ -46,7 +47,8 @@ async function fetchInitialProducts({
 }: {
     slug: string
     locale: string
-}): Promise<Response<ResultPLP>> {
+}): Promise<Response<ResultPLP> | undefined> {
+    if (!slug) return
     return fetch(
         `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
         {
@@ -64,7 +66,6 @@ export async function generateMetadata({
     params: { slug: string; locale: string }
 }) {
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-    const SITE_ORIGIN = 'https://4sough.com'
 
     const { slug, locale } = params
 
@@ -101,7 +102,7 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages:altLang(`/search/${slug}`)
+            languages: altLang(`/search/${slug}`),
         },
         robots: { follow, index },
         openGraph: {

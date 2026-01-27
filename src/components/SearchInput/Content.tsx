@@ -1,19 +1,11 @@
 'use client'
 
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
-import {
-    FormEvent,
-    useCallback,
-    useEffect,
-    useRef,
-    useState,
-    type FC,
-} from 'react'
+import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'
 
@@ -52,7 +44,6 @@ const Content: FC<ContentProps> = ({
     className,
 }) => {
     const searchParams = useSearchParams()
-    const { sort } = useFilterQuery()
     const pathname = usePathname()
 
     const { push, replace } = useRouter()
@@ -62,7 +53,7 @@ const Content: FC<ContentProps> = ({
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
     const [error, setError] = useState<string>('')
-    const [debouncedSearchKey] = useDebounceValue(searchInput, 300)
+    const [debouncedSearchKey] = useDebounceValue(searchInput, 200)
 
     useEffect(() => {
         if (qParam !== searchInput) {
