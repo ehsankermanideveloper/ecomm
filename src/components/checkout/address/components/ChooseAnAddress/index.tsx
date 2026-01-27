@@ -73,10 +73,12 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     <p className="text-center text-sm font-medium text-grayscale-700">
                         {t('address-empty-message')}
                     </p>
-                    <AddNewAddressBtn
-                        addToCart
-                        className="bg-primary-700 px-4 text-white"
-                    />
+                    {isDesktop && (
+                        <AddNewAddressBtn
+                            addToCart
+                            className="bg-primary-700 px-4 text-white"
+                        />
+                    )}
                 </div>
             )}
 
