@@ -6,7 +6,14 @@ import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
+import {
+    FormEvent,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    type FC,
+} from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'
 
@@ -66,15 +73,13 @@ const Content: FC<ContentProps> = ({
     const handleSubmit = useCallback(
         (e: FormEvent) => {
             e.preventDefault()
-            if (searchInput !== qParam) {
-                setOpenSuggestions?.(false)
-                push({
-                    pathname: `/search`,
-                    query: {
-                        q: searchInput,
-                    },
-                })
-            }
+            setOpenSuggestions?.(false)
+            push({
+                pathname: `/search`,
+                query: {
+                    q: searchInput,
+                },
+            })
         },
         [push, searchInput, setOpenSuggestions, sort]
     )
@@ -113,14 +118,18 @@ const Content: FC<ContentProps> = ({
                 />
                 {searchInput && (
                     <button
-                    type="button"
-                    onClick={handleRemove}
-                    className="absolute end-3 top-5 z-10 -translate-y-1/2"
+                        type="button"
+                        onClick={handleRemove}
+                        className="absolute end-3 top-5 z-10 -translate-y-1/2"
                     >
                         <Add size={24} className="rotate-45" />
                     </button>
                 )}
-                {error && <p className="text-error-500 text-[10px] bottom-0 absolute z-10 translate-y-1">{error}</p>}
+                {error && (
+                    <p className="absolute bottom-0 z-10 translate-y-1 text-[10px] text-error-500">
+                        {error}
+                    </p>
+                )}
             </form>
 
             {openSuggestions && (
