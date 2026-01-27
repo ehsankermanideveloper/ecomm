@@ -10,6 +10,7 @@ import { useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
+import CustomModal from '@/components/modals/CustomModal'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -62,26 +63,23 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
         )
 
     return (
-        <Modal2
+        <CustomModal
             open={isOpen}
             trigger={triggerComponent ?? <Trigger />}
             modalName={''}
             onClose={() => setIsOpen(false)}
             component={
-                <div className="z-20 h-full overflow-y-auto">
-                    {/* <NewAddress addToCart={addToCart} /> */}
-                    <AddNewAddressModal
-                        onClose={() => {
-                            setIsOpen(false)
-                            getData.mutate()
-                            refetch()
-                        }}
-                        className="px-4"
-                        addToCart={addToCart}
-                    />
-                </div>
+                <AddNewAddressModal
+                    onClose={() => {
+                        setIsOpen(false)
+                        getData.mutate()
+                        refetch()
+                    }}
+                    className="px-4"
+                    addToCart={addToCart}
+                />
             }
-            className="z-[51] h-full max-h-[92vh] max-w-[40rem] px-0"
+            className="z-[100] h-full max-h-[100vh] lg:max-h-[92vh]  max-w-[40rem] px-0 overflow-y-auto"
         />
     )
 }
