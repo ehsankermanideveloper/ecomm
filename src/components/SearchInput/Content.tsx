@@ -70,25 +70,22 @@ const Content: FC<ContentProps> = ({
         }
     }, [qParam])
 
-    const handleSubmit = useCallback(
-        (e: FormEvent) => {
-            e.preventDefault()
-            setOpenSuggestions?.(false)
-            push({
-                pathname: `/search`,
-                query: {
-                    q: searchInput,
-                },
-            })
-        },
-        [push, searchInput, setOpenSuggestions, sort]
-    )
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault()
+        setOpenSuggestions?.(false)
+        push({
+            pathname: `/search`,
+            query: {
+                q: searchInput,
+            },
+        })
+    }
 
-    const handleRemove = useCallback(() => {
+    const handleRemove = () => {
         setSearchInput('')
         setError('')
         replace(pathname as any, { scroll: false })
-    }, [searchParams, pathname, replace])
+    }
 
     return (
         <div className={cn('relative', className)}>
