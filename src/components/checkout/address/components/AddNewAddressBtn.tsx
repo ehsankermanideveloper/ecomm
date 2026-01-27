@@ -72,6 +72,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                 <AddNewAddressModal
                     onClose={() => {
                         props.handleClose()
+                        setIsOpen(false)
                         getData.mutate()
                         refetch()
                     }}
