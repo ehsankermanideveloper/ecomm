@@ -121,7 +121,7 @@ export default function CustomModal({
         return (
             <div
                 className={cn(
-                    'fixed inset-0 z-[100] w-full max-w-full bg-white p-4 pb-10',
+                    'fixed bottom-4 left-0 right-0 top-0  z-[100] w-full max-w-full bg-white p-4 pb-10',
                     className
                 )}
             >
