@@ -1,3 +1,4 @@
+'use client'
 import React, { useState } from 'react'
 import dynamic from 'next/dynamic'
 import 'react-quill/dist/quill.snow.css' // Load Quill's snow theme CSS for editor
@@ -8,11 +9,14 @@ const ReactQuill = dynamic(() => import('react-quill'), { ssr: false })
 interface TextEditorProps {
     initialValue?: string
     className?: string
+    readonly?:boolean
 }
 
 const TextEditor: React.FC<TextEditorProps> = ({
     initialValue = '',
     className,
+    readonly
+    
 }) => {
     const [editorContent, setEditorContent] = useState<string>(initialValue)
 
@@ -35,6 +39,10 @@ const TextEditor: React.FC<TextEditorProps> = ({
         ],
     }
 
+    if(readonly) return  <div className="editor-output ql-editor">
+                <div dangerouslySetInnerHTML={{ __html: editorContent }}/>
+            </div>
+
     return (
         <div className={className}>
             <ReactQuill
@@ -43,11 +51,7 @@ const TextEditor: React.FC<TextEditorProps> = ({
                 theme="snow"
                 modules={modules}
             />
-            <div className="editor-output ql-editor">
-                <h3>Editor Output:</h3>
-                {/* Render the output with the correct Quill styles */}
-                <div dangerouslySetInnerHTML={{ __html: editorContent }} />
-            </div>
+           
         </div>
     )
 }

@@ -1,7 +1,9 @@
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import SellerLanginPage from './_components/SellerLanginPage'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export async function generateMetadata({
     params: { locale },
@@ -18,11 +20,23 @@ export async function generateMetadata({
         title: t('page-title-start-selling'),
         alternates: {
             canonical,
-            languages:altLang('/landing/seller') 
+            languages: altLang('/landing/seller'),
         },
     }
 }
 
-export default function LandingPage() {
-    return <SellerLanginPage />
+export default async function LandingPage() {
+    const t = await getTranslations()
+    return (
+        <>
+            <BreadcrumbJsonLd
+                items={[
+                    { name: t('home-title'), path: '' },
+                    { name: t('start-selling'), path: '/landing/seller' },
+                ]}
+            />
+            <OrganizationJsonLd />
+            <SellerLanginPage />
+        </>
+    )
 }
