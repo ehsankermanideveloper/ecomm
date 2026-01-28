@@ -259,7 +259,7 @@ const AddNewAddressModal = ({
 
     if (isPin)
         return (
-            <div className="z-50  overflow-y-auto h-full px-4">
+            <div className="z-[100]  overflow-y-auto h-full px-4">
                 <MapWithMarker
                     city={
                         cities?.result?.filter(
@@ -314,7 +314,7 @@ const AddNewAddressModal = ({
                                                 )}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {countries?.result?.map(
                                                 (country) => (
                                                     <SelectItem
@@ -362,7 +362,7 @@ const AddNewAddressModal = ({
                                                 )}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {states?.result?.map((state) => (
                                                 <SelectItem
                                                     key={state.id}
@@ -405,7 +405,7 @@ const AddNewAddressModal = ({
                                                 placeholder={t('city-select')}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {cities?.result?.map((city) => (
                                                 <SelectItem
                                                     key={city.id}
@@ -670,7 +670,7 @@ const AddNewAddressModal = ({
 
                 <div
                     className={cn(
-                        '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
+                        '-bottom-1 z-[101] flex justify-start gap-3 bg-white pb-2 pt-4',
                     
                     )}
                 >

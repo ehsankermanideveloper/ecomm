@@ -82,7 +82,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                 </div>
             )}
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 ">
                 {sortedAddresses.map((address) => {
                     const { id } = address
 
@@ -90,7 +90,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                         <label
                             htmlFor={id}
                             key={id}
-                            className="flex cursor-pointer flex-row items-start gap-3"
+                            className="flex cursor-pointer flex-row items-start gap-3 "
                         >
                             {isDesktop && (
                                 <input
