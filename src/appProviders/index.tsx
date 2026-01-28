@@ -59,8 +59,8 @@ export default function AppProviders({ children }: Props) {
                     queries: {
                         refetchOnReconnect: true,
                         refetchOnWindowFocus: true,
-                        // staleTime: 1000 * 60 * 10,
-                        refetchOnMount: true,
+                        staleTime: 1000 * 60 * 10,
+                        refetchOnMount: false,
                     },
                 },
             })
