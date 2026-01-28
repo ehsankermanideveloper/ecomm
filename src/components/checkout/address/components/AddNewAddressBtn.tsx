@@ -69,18 +69,20 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             modalName={''}
             onClose={() => setIsOpen(false)}
             component={(props) => (
-                <AddNewAddressModal
-                    onClose={() => {
-                        props.handleClose()
-                        setIsOpen(false)
-                        getData.mutate()
-                        refetch()
-                    }}
-                    className="px-4"
-                    addToCart={addToCart}
-                />
+                <div className="w-full pb-56 lg:pb-0">
+                    <AddNewAddressModal
+                        onClose={() => {
+                            props.handleClose()
+                            setIsOpen(false)
+                            getData.mutate()
+                            refetch()
+                        }}
+                        className="px-4"
+                        addToCart={addToCart}
+                    />
+                </div>
             )}
-            className="z-[100] h-full max-h-[100vh] max-w-[40rem] overflow-y-auto px-0 lg:max-h-[92vh]"
+            className="z-[99] h-full max-h-[100vh] max-w-[40rem] overflow-y-auto px-0 lg:max-h-[92vh]"
         />
     )
 }
