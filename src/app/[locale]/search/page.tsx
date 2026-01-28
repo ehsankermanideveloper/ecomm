@@ -1,10 +1,8 @@
-import SearchPage from '@/components/searchPage'
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductGrid from '@/components/productList/products/ProductGrid'
+import SearchPage from '@/components/searchPage'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
 
-const SITE_ORIGIN = 'https://4sough.com'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || '20'
 
@@ -14,9 +12,11 @@ async function fetchInitialSearch({
 }: {
     q: string
     locale: string
-}): Promise<Response<ResultPLP>> {
+}): Promise<Response<ResultPLP> | undefined> {
     const search = q ? '&q=' + q : ''
     const searchUrl = `/v1/search/global?offset=0&size=${size}${search}`
+
+    if (!search) return
 
     return fetch(`${apiBase}${searchUrl}`, {
         headers: {
@@ -34,6 +34,7 @@ export async function generateMetadata({
     searchParams: { q?: string }
 }) {
     const q = searchParams.q
+
     return {
         title: q ? `Search results for ${q}` : 'Search',
         description: q ? `Find products matching ${q}` : 'Search for products',
@@ -63,7 +64,7 @@ export default async function Page({
             <SearchPage
                 initialData={initialData}
                 hasInitialProducts={hasInitialProducts}
-            />{' '}
+            />
         </ContainerPrimary>
     )
 }

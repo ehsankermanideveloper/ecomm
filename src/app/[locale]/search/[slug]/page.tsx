@@ -33,7 +33,8 @@ async function fetchCategory({
 }: {
     slug: string
     locale: string
-}): Promise<Response<ICategoryData>> {
+}): Promise<Response<ICategoryData> | undefined> {
+    if (!slug) return
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
         headers: {
             'Accept-Language': locale,
@@ -48,7 +49,8 @@ async function fetchInitialProducts({
 }: {
     slug: string
     locale: string
-}): Promise<Response<ResultPLP>> {
+}): Promise<Response<ResultPLP> | undefined> {
+    if (!slug) return
     return fetch(
         `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
         {
@@ -66,7 +68,6 @@ export async function generateMetadata({
     params: { slug: string; locale: string }
 }) {
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-    const SITE_ORIGIN = 'https://4sough.com'
 
     const { slug, locale } = params
 
