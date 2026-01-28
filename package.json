@@ -82,6 +82,7 @@
         "redux-persist": "6.0.0",
         "remark-gfm": "^4.0.1",
         "sanitize-html": "^2.17.0",
+        "schema-dts": "^1.1.5",
         "sharp": "^0.33.5",
         "stripe": "^18.0.0",
         "swiper": "11.1.4",

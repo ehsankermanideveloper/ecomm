@@ -114,12 +114,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                     <DialogContent
                         aria-describedby={t('category')}
                         dir={dir}
-                        className="top-[7rem] w-screen max-w-full translate-y-0 rounded-none border-none bg-transparent shadow-none"
+                        className="top-[7rem] w-screen max-w-none m-0 translate-y-0 rounded-none border-none bg-transparent shadow-none [&_button.absolute]:hidden"
                     >
                         <ContainerPrimary className="flex">
                             <div
-                                className="flex h-[38rem] max-w-[80rem] items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
-                                ref={containerRef}
+                                className="flex h-[38rem] max-w-full items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
+                                ref={containerRef} 
                             >
                                 <ul
                                     className={cn(
@@ -299,7 +299,6 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                 overflow:scroll;
                                     top: 8rem !important;
                                     background-color: rgb(47 50 55 / 0.74);
-
                                 }
                             `}</style>
                         </ContainerPrimary>
