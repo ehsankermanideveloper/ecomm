@@ -35,10 +35,9 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
                 ref={combinedRef}
                 onInput={handleResize}
                 className={cn(
-                    'w-full resize-none rounded-lg border border-grayscale-200 p-3 font-normal placeholder:text-sm text-grayscale-700 placeholder:text-grayscale-500 focus-within:outline-none',
+                    'w-full resize-none rounded-lg border border-grayscale-200 p-3 font-normal text-grayscale-700 placeholder:text-sm placeholder:text-grayscale-500 focus-within:outline-none',
                     className
                 )}
-                rows={1}
                 {...props}
             />
         )
