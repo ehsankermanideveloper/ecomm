@@ -6,8 +6,14 @@ import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { FormEvent, useCallback, useEffect, useRef, useState, type FC } from 'react'
-import { useDebounceValue } from 'usehooks-ts'
+import {
+    FormEvent,
+    useCallback,
+    useEffect,
+    useRef,
+    useState,
+    type FC,
+} from 'react'
 import Suggestions from './Suggestions'
 
 export const SearchIcon = () => (
@@ -63,27 +69,22 @@ const Content: FC<ContentProps> = ({
         }
     }, [qParam])
 
-    const handleSubmit = useCallback(
-        (e: FormEvent) => {
-            e.preventDefault()
-            if (searchInput !== qParam) {
-                setOpenSuggestions?.(false)
-                push({
-                    pathname: `/search`,
-                    query: {
-                        q: searchInput,
-                    },
-                })
-            }
-        },
-        [push, searchInput, setOpenSuggestions, sort]
-    )
+    const handleSubmit = (e: FormEvent) => {
+        e.preventDefault()
+        setOpenSuggestions?.(false)
+        push({
+            pathname: `/search`,
+            query: {
+                q: searchInput,
+            },
+        })
+    }
 
-    const handleRemove = useCallback(() => {
+    const handleRemove = () => {
         setSearchInput('')
         setError('')
         replace(pathname as any, { scroll: false })
-    }, [searchParams, pathname, replace])
+    }
 
     return (
         <div className={cn('relative', className)}>
