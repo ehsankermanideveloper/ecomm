@@ -6,7 +6,6 @@ import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
 
-
 export async function generateMetadata({
     params: { locale },
 }: {
@@ -20,11 +19,11 @@ export async function generateMetadata({
         title: t('page-title-about-us'),
         alternates: {
             canonical,
-            languages:altLang('/about-us') ,
+            languages: altLang('/about-us'),
         },
         robots: {
-            index: process.env.NEXT_PUBLIC_ENV==="production",
-            follow: process.env.NEXT_PUBLIC_ENV==="production",
+            index: process.env.NEXT_PUBLIC_ENV === 'production',
+            follow: process.env.NEXT_PUBLIC_ENV === 'production',
         },
     }
 }
@@ -37,10 +36,12 @@ export default async function Page({
     const t = await getTranslations()
     return (
         <div>
-            <BreadcrumbJsonLd items={[
-                { name: t('home-title'), path: '' },
-                { name: t("about-us"), path: '/about-us' }
-            ]} />
+            <BreadcrumbJsonLd
+                items={[
+                    { name: t('home-title'), path: '/' },
+                    { name: t('about-us'), path: '/about-us' },
+                ]}
+            />
             <OrganizationJsonLd />
             <AboutUs locale={locale} />
         </div>

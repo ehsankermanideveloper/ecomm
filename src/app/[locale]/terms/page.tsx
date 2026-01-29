@@ -19,7 +19,7 @@ export async function generateMetadata({
         title: t('page-title-terms-&-conditions'),
         alternates: {
             canonical,
-            languages: altLang(`/terms`)
+            languages: altLang(`/terms`),
         },
     }
 }
@@ -30,8 +30,11 @@ export default async function page() {
         <>
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '' },
-                    { name: t('page-title-terms-&-conditions'), path: '/terms' },
+                    { name: t('home-title'), path: '/' },
+                    {
+                        name: t('page-title-terms-&-conditions'),
+                        path: '/terms',
+                    },
                 ]}
             />
             <OrganizationJsonLd />
