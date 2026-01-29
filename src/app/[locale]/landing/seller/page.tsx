@@ -31,7 +31,7 @@ export default async function LandingPage() {
         <>
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '' },
+                    { name: t('home-title'), path: '/' },
                     { name: t('start-selling'), path: '/landing/seller' },
                 ]}
             />

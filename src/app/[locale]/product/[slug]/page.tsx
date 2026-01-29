@@ -293,14 +293,17 @@ export default async function ProductPageComponent({
       )} */}
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '' },
+                    { name: t('home-title'), path: '/' },
                     ...(res?.result?.product?.category?.hierarchyCategories?.map(
                         (category: any) => ({
                             name: category.name,
                             path: `/search/${category.slug}`,
                         })
                     ) || []),
-                    { name: res?.result?.product?.name, path: `/product/${slug}` },
+                    {
+                        name: res?.result?.product?.name,
+                        path: `/product/${slug}`,
+                    },
                 ]}
             />
             <ProductJsonLd product={res?.result?.product} />
