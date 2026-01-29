@@ -66,13 +66,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    },
-    eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
+    }
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))
