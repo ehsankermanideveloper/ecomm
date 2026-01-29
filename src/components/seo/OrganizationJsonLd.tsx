@@ -1,14 +1,23 @@
+import { getPathname } from '@/navigation'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { SupportResult } from '@/queries/settings/useSupport'
 import { Response } from '@/queries/types'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { Organization, WithContext } from 'schema-dts'
 
-const baseUrl = 'https://4sough.com'
-
 export async function OrganizationJsonLd() {
     const locale = await getLocale()
     const t = await getTranslations({ locale })
+
+    const root = getPathname({ locale, href: '/' }).replace(/\/+$/, '')
+
+    const baseUrl = 'https://4sough.com' + root
+
+    const name = { 'fa-AF': 'چهارسوق', ps: 'چهارسوق', en: '4sough' }[locale]
+
+    const availableLanguage = { 'fa-AF': 'fa-AF', ps: 'ps-AF', en: 'en-AF' }[
+        locale
+    ]
 
     const supportData: Response<SupportResult> = await fetchWithAuth(
         '/v1/settings/support'
@@ -24,9 +33,7 @@ export async function OrganizationJsonLd() {
     const jsonLd: WithContext<Organization> = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: supportData.result?.name?.[
-            locale as keyof typeof supportData.result.name
-        ] as string,
+        name,
         alternateName: '4sough',
         url: baseUrl,
         logo: `${baseUrl}/_next/static/media/logo.dcc81f2a.svg`,
@@ -44,7 +51,7 @@ export async function OrganizationJsonLd() {
             telephone: supportData?.result?.phone,
             contactType: 'customer service',
             areaServed: 'AF',
-            availableLanguage: locale,
+            availableLanguage,
         },
         sameAs: [
             'https://www.instagram.com/4soughmarketplace/',
