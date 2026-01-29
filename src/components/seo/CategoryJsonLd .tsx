@@ -1,3 +1,4 @@
+import { getPathname } from '@/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { BreadcrumbList, CollectionPage, ItemList } from 'schema-dts'
 
@@ -33,6 +34,8 @@ export async function CategoryJsonLd({
     const locale = await getLocale()
     const t = await getTranslations()
 
+    const inLanguage = { 'fa-AF': 'fa-AF', ps: 'ps-AF', en: 'en-AF' }[locale]
+
     const fullUrl = `${baseUrl}${url}`
     const breadcrumbId = `${fullUrl}#breadcrumb`
     const itemListId = `${fullUrl}#itemlist`
@@ -44,7 +47,10 @@ export async function CategoryJsonLd({
             '@type': 'BreadcrumbList',
             '@id': breadcrumbId,
             itemListElement: [
-                { name: t('home-title'), item: '/' },
+                {
+                    name: t('home-title'),
+                    item: baseUrl + getPathname({ locale, href: '/' }),
+                },
                 ...breadcrumb,
             ].map((item, index) => ({
                 '@type': 'ListItem',
@@ -61,7 +67,7 @@ export async function CategoryJsonLd({
         url: fullUrl,
         name: title,
         description: description,
-        inLanguage: locale,
+        inLanguage,
         isPartOf: {
             '@type': 'WebSite',
             '@id': `${baseUrl}/#website`,
