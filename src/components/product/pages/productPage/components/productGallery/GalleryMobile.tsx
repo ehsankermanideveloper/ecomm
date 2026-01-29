@@ -6,12 +6,17 @@ import { Galleries } from '@/components/product/type'
 import CarouselPagination from '@/components/carousels/carousel/Pagination'
 import ButtonChangeModel from '@/components/buttons/change-model'
 import Button3dImage from '@/components/buttons/3d-image'
+import { getLocale } from 'next-intl/server'
 
 type SliderProductMobileProps = {
     galleries: Galleries[]
 }
 
-export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
+export default async function GalleryMobile({
+    galleries,
+}: SliderProductMobileProps) {
+    const locale = await getLocale()
+    const dir = locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'
     const { product, suggestedInstance } = useProductData()
     const galleriesNew =
         suggestedInstance?.gallery ??
@@ -30,6 +35,7 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                 style={{
                     aspectRatio: 1.24375 / 1,
                 }}
+                dir={dir}
             >
                 {galleriesNew?.map((item, index) => (
                     <SwiperSlide

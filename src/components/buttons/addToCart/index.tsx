@@ -41,12 +41,6 @@ export default function ButtonAddToCart({
 
     const isMdOrLarger = useMediaQuery('(min-width: 768px)')
 
-    const [isMounted, setIsMounted] = useState(false)
-
-    useEffect(() => {
-        setIsMounted(true)
-    }, [])
-
     useEffect(() => {
         if (productOnCart?.qty && productOnCart?.qty !== qty)
             setQty(productOnCart?.qty)
@@ -118,7 +112,6 @@ export default function ButtonAddToCart({
         if (qty > 1) setQty((oldQty) => oldQty - 1)
     }
 
-    if (!isMounted) return
     if (!productId && cart)
         return (
             <ButtonModal
