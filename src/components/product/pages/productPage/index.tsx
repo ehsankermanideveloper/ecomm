@@ -1,5 +1,4 @@
 import Breadcrumb from '@/components/breadcrumb'
-import ButtonAddToCart from '@/components/buttons/addToCart'
 import ContainerPrimary from '@/components/containers/primary'
 import {
     FieldsValueProduct,
@@ -7,8 +6,10 @@ import {
     SuggestedInstanceProps,
 } from '@/components/product/type'
 import ShowPrice from '@/components/showPrice'
+import { Skeleton } from '@/components/ui/skeleton'
 import { openReviewsCount } from '@/const/product'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import dynamic from 'next/dynamic'
 import LastViewedProducts from '../../lastViewedProducts'
 import RelatedProduct from '../../relatedProduct'
 import SimilarProduct from '../../similarProduct'
@@ -19,6 +20,13 @@ import ProductGallery from './components/productGallery'
 import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
+const ButtonAddToCart = dynamic(
+    () => import('@/components/buttons/addToCart'),
+    {
+        ssr: false,
+        loading: () => <Skeleton className="h-12 w-[151px] rounded-xl" />,
+    }
+)
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -154,7 +162,7 @@ export default function ProductPage({ productSSR }: IProps) {
                         className="text-base font-bold text-grayscale-950"
                     />
 
-                    <ButtonAddToCart className="w-fit" />
+                    <ButtonAddToCart className="w-fit px-4" />
                 </div>
             </section>
         </section>
