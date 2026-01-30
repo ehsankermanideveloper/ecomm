@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react'
 
 import Slider from 'react-range-slider-input'
 import 'react-range-slider-input/dist/style.css'
-import { InputWithActionButton } from '../form/inputWithActionButton'
 
 export type Range = {
     from: number
@@ -70,17 +69,13 @@ const RangeSlider: FC<RangeSliderProps> = ({
     }, [value, min, max])
 
     const showButtonMinValue = (): boolean => {
-        
         const range = max - min
-        
 
         if (value[1] - value[0] < range * 0.3) return true
-        
-        return false
 
+        return false
     }
 
-  
     return (
         <div
             className={cn(
