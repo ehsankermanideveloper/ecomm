@@ -73,14 +73,16 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                     <p className="text-center text-sm font-medium text-grayscale-700">
                         {t('address-empty-message')}
                     </p>
-                    <AddNewAddressBtn
-                        addToCart
-                        className="bg-primary-700 px-4 text-white"
-                    />
+                    {isDesktop && (
+                        <AddNewAddressBtn
+                            addToCart
+                            className="bg-primary-700 px-4 text-white"
+                        />
+                    )}
                 </div>
             )}
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 ">
                 {sortedAddresses.map((address) => {
                     const { id } = address
 
@@ -88,7 +90,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
                         <label
                             htmlFor={id}
                             key={id}
-                            className="flex cursor-pointer flex-row items-start gap-3"
+                            className="flex cursor-pointer flex-row items-start gap-3 "
                         >
                             {isDesktop && (
                                 <input

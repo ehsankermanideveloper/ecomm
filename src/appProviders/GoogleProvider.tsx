@@ -13,17 +13,12 @@ export default function GoogleProvider({ children }: Children) {
 
     if (loadError) {
         return (
-            <div className="text-center text-red-500">
-                Error loading Google Maps.
-            </div>
-        )
-    }
-
-    if (!isLoaded) {
-        return (
-            <div className="flex w-full items-center justify-center">
-                <div className="aspect-square w-10 animate-spin rounded-full border-t-4 border-primary-500"></div>
-            </div>
+            <>
+                <div className="text-center text-[10px] text-red-500">
+                    Error loading Google Maps.
+                </div>
+                {children}
+            </>
         )
     }
 

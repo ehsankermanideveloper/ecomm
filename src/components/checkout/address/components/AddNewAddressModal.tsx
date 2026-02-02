@@ -226,7 +226,7 @@ const AddNewAddressModal = ({
     }
 
     const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
+        <div className="relative flex flex-col px-4 py-3 ">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
@@ -259,7 +259,7 @@ const AddNewAddressModal = ({
 
     if (isPin)
         return (
-            <div className="z-50 h-full overflow-y-auto px-4">
+            <div className="z-[100]  overflow-y-auto h-full px-4">
                 <MapWithMarker
                     city={
                         cities?.result?.filter(
@@ -280,10 +280,10 @@ const AddNewAddressModal = ({
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className={cn('space-y-6', className)}
+                className={cn('lg:space-y-2 text-xs -mt-4 ', className)}
             >
                 {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="countryId"
@@ -314,7 +314,7 @@ const AddNewAddressModal = ({
                                                 )}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {countries?.result?.map(
                                                 (country) => (
                                                     <SelectItem
@@ -362,7 +362,7 @@ const AddNewAddressModal = ({
                                                 )}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {states?.result?.map((state) => (
                                                 <SelectItem
                                                     key={state.id}
@@ -405,7 +405,7 @@ const AddNewAddressModal = ({
                                                 placeholder={t('city-select')}
                                             />
                                         </SelectTrigger>
-                                        <SelectContent className="z-[52]">
+                                        <SelectContent className="z-[101]">
                                             {cities?.result?.map((city) => (
                                                 <SelectItem
                                                     key={city.id}
@@ -605,6 +605,7 @@ const AddNewAddressModal = ({
                                 </FormLabel>
                                 <FormControl>
                                     <Textarea
+                                    className='overflow-hidden'
                                         placeholder={t(
                                             'delivery-instructions-placeholder'
                                         )}
@@ -670,8 +671,8 @@ const AddNewAddressModal = ({
 
                 <div
                     className={cn(
-                        '-bottom-1 z-30 flex justify-start gap-3 bg-white pb-2 pt-4',
-                        onFocus ? '' : 'sticky'
+                        '-bottom-1 z-[101] flex justify-start gap-3 bg-white pb-2 pt-4',
+                    
                     )}
                 >
                     <Button variant="outline" type="button" onClick={onClose}>

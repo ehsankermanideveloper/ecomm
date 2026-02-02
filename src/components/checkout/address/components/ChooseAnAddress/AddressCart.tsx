@@ -17,9 +17,10 @@ import {
 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+import CustomModal from '@/components/modals/CustomModal'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
@@ -102,54 +103,60 @@ export default function AddressCart({
         [partialAddInfo, handleClose]
     )
 
-  
-    const DeleteModalContent = () => (
-        <div className="relative w-full p-6">
-            <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
-                <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                    <Trash className="h-5 w-5 text-error-600" />
+    const DeleteModalContent = ({ onClose }: { onClose: () => void }) => {
+        useEffect(() => {
+            if (deleteAddress?.data?.success) onClose()
+        }, [deleteAddress?.data?.success])
+        return (
+            <div className="relative w-full p-6">
+                <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
+                    <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
+                        <Trash className="h-5 w-5 text-error-600" />
+                    </div>
+                </div>
+                <div className="flex flex-col gap-4 pt-10">
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t('address-delete')}
+                    </p>
+                    <p className="text-sm text-grayscale-700">
+                        {t('address-delete-massage')}
+                    </p>
+                    <div className="flex justify-end gap-2">
+                        <Button
+                            variant="outline"
+                            onClick={() => setActionType(undefined)}
+                        >
+                            {t('cancel')}
+                        </Button>
+                        <Button
+                            variant="destructive"
+                            onClick={handleDelete}
+                            disabled={deleteAddress.isPending}
+                        >
+                            {deleteAddress.isPending
+                                ? t('deleting')
+                                : t('address-delete')}
+                        </Button>
+                    </div>
                 </div>
             </div>
-            <div className="flex flex-col gap-4 pt-10">
-                <p className="text-lg font-semibold text-grayscale-950">
-                    {t('address-delete')}
-                </p>
-                <p className="text-sm text-grayscale-700">
-                    {t('address-delete-massage')}
-                </p>
-                <div className="flex justify-end gap-2">
-                    <Button
-                        variant="outline"
-                        onClick={() => setActionType(undefined)}
-                    >
-                        {t('cancel')}
-                    </Button>
-                    <Button
-                        variant="destructive"
-                        onClick={handleDelete}
-                        disabled={deleteAddress.isPending}
-                    >
-                        {deleteAddress.isPending
-                            ? t('deleting')
-                            : t('address-delete')}
-                    </Button>
-                </div>
+        )
+    }
+    const EditAddressModal = ({ onClose }: { onClose: () => void }) => {
+        return (
+            <div className="h-full overflow-y-auto pb-60 lg:pb-0">
+                <AddNewAddressModal
+                    address={selectedAddress}
+                    onClose={async () => {
+                        onClose()
+                        setActionType(undefined)
+                        await refetchCart()
+                    }}
+                    className="px-4"
+                />
             </div>
-        </div>
-    )
-    const EditAddressModal = () => (
-        <div className="h-full overflow-y-auto">
-            
-            <AddNewAddressModal
-                address={selectedAddress}
-                onClose={async () => {
-                    setActionType(undefined)
-                    await refetchCart()
-                }}
-                className="px-4"
-            />
-        </div>
-    )
+        )
+    }
 
     const DeliveryDescription = () => (
         <div className="mt-auto min-h-16 space-y-2 border-t pt-4 text-sm">
@@ -221,16 +228,26 @@ export default function AddressCart({
                 onClose={async () => {
                     setActionType(undefined)
                 }}
-                component={
+                component={(props) => (
                     <>
-                        {activeType === 'edit' && <EditAddressModal />}
-                        {activeType === 'delete' && <DeleteModalContent />}
+                        {activeType === 'edit' && (
+                            <EditAddressModal
+                                onClose={() => props.handleClose()}
+                            />
+                        )}
+                        {activeType === 'delete' && (
+                            <DeleteModalContent
+                                onClose={() => props.handleClose()}
+                            />
+                        )}
                     </>
-                }
+                )}
                 className={cn(
-                    'w-white z-[999] px-0',
+                    'w-white z-[99] px-0',
                     activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
-                    activeType === 'edit' ? 'h-[92vh] max-w-[40rem]' : ''
+                    activeType === 'edit'
+                        ? 'h-[100vh] lg:h-fit max-w-[40rem]  lg:max-h-[92vh]'
+                        : ''
                 )}
             />
 
@@ -263,10 +280,10 @@ export default function AddressCart({
                         )}
                     </div>
                     {isSelect && (
-                        <OptionButton options={options} className="z-[999]" />
+                        <OptionButton options={options} className="z-[90]" />
                     )}
                     {isPreview && (
-                        <OptionButton options={options} className="z-[999]" />
+                        <OptionButton options={options} className="z-[90]" />
                     )}
                 </div>
 

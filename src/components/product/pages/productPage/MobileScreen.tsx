@@ -14,11 +14,21 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
-import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
 import { Separator } from '@/components/ui/separator'
 import { openReviewsCount } from '@/const/product'
 import SimilarProduct from '../../similarProduct'
+import dynamic from 'next/dynamic'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Suspense } from 'react'
+
+const ButtonAddToCart = dynamic(
+    () => import('@/components/buttons/addToCart'),
+    {
+        ssr: false,
+        loading: () => <Skeleton className="h-12 w-[151px] rounded-xl" />,
+    }
+)
 
 interface IProps {
     productSSR?: GetProductBySlugResult
@@ -45,9 +55,11 @@ export default function MobileScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const relatedSlug = product?.category?.hierarchyCategories && product.category.hierarchyCategories.length > 1
-        ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
-        : ''
+    const relatedSlug =
+        product?.category?.hierarchyCategories &&
+        product.category.hierarchyCategories.length > 1
+            ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
+            : ''
 
     return (
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
@@ -111,7 +123,7 @@ export default function MobileScreen({
                     className="text-base font-bold text-grayscale-950"
                 />
 
-                <ButtonAddToCart className="w-fit" />
+                <ButtonAddToCart className="w-fit px-4" />
             </div>
         </section>
     )

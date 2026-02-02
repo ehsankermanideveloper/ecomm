@@ -35,10 +35,9 @@ export default function ShowStaticBanner({
                     src={img as string | StaticImport}
                     width={1400}
                     height={230}
-                    className="hidden lg:block h-full w-full rounded-xl object-cover lg:rounded-2xl"
+                    className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
                     unoptimized={
-                        typeof img === 'string' &&
-                        img.includes('.svg')
+                        typeof img === 'string' && img.includes('.svg')
                     }
                 />
                 <Image
@@ -46,7 +45,7 @@ export default function ShowStaticBanner({
                     src={(imgMobile ?? img) as string | StaticImport}
                     width={1200}
                     height={900}
-                    className="block lg:hidden h-full w-full rounded-xl object-cover lg:rounded-2xl"
+                    className="block h-full w-full rounded-xl object-cover lg:hidden lg:rounded-2xl"
                     unoptimized={
                         typeof (imgMobile ?? img) === 'string' &&
                         ((imgMobile ?? img) as string).includes('.svg')
@@ -60,8 +59,14 @@ export default function ShowStaticBanner({
 export function ShowStaticBannerLoading() {
     return (
         <ContainerPrimary className="mx-auto max-w-[1400px]">
-            <Skeleton className="hidden lg:block" style={{ width: 1400, height: 230 }} />
-            <Skeleton className="block lg:hidden" style={{ width: '100%', height: '230px' }} />
+            <Skeleton
+                className="hidden lg:block"
+                style={{ width: 1400, height: 230 }}
+            />
+            <Skeleton
+                className="block lg:hidden"
+                style={{ width: '100%', height: '230px' }}
+            />
         </ContainerPrimary>
     )
 }
