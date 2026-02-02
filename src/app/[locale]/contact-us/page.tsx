@@ -1,8 +1,9 @@
 import ContactUs from '@/components/contactUs'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
-
-const SITE_ORIGIN = 'https://4sough.com'
 
 export async function generateMetadata({
     params: { locale },
@@ -17,19 +18,23 @@ export async function generateMetadata({
         title: t('page-title-contact-us'),
         alternates: {
             canonical,
-            languages: {
-                fa: `${SITE_ORIGIN}/contact-us`,
-                'fa-AF': `${SITE_ORIGIN}/contact-us`,
-                ps: `${SITE_ORIGIN}/ps/contact-us`,
-                'ps-AF': `${SITE_ORIGIN}/ps/contact-us`,
-                en: `${SITE_ORIGIN}/en/contact-us`,
-                'en-AF': `${SITE_ORIGIN}/en/contact-us`,
-                'x-default': `${SITE_ORIGIN}/contact-us`,
-            },
+            languages: altLang('/contact-us'),
         },
     }
 }
 
-export default function page() {
-    return <ContactUs />
+export default async function page() {
+    const t = await getTranslations()
+    return (
+        <>
+            <BreadcrumbJsonLd
+                items={[
+                    { name: t('home-title'), path: '/' },
+                    { name: t('contact-us'), path: '/contact-us' },
+                ]}
+            />
+            <OrganizationJsonLd />
+            <ContactUs />
+        </>
+    )
 }

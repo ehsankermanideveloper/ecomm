@@ -1,7 +1,7 @@
 'use client'
+import { useState, useEffect, type FC } from 'react'
 import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
 import RecentSearch from './RecentSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 
@@ -13,6 +13,12 @@ export type SuggestionsProps = {
     handelRedirectToUrl?: (url: string) => void
 }
 
+interface SuggestionState {
+    categories: any[]
+    trends: any[]
+    histories: any[]
+}
+
 const Suggestions: FC<SuggestionsProps> = ({
     searchKey,
     setSelectRecentSearch,
@@ -20,109 +26,135 @@ const Suggestions: FC<SuggestionsProps> = ({
     setOpenSuggestions,
     handelRedirectToUrl = () => {},
 }) => {
-    const { data } = useSearchAutocomplete({ q: searchKey })
-
     const t = useTranslations()
-    const categoryWords = useTranslations()
-
-    // useEffect(() => {
-    //     if (data?.result) setOpenSuggestions(true)
-    // }, [data])
     const { sort } = useFilterQuery()
 
-    return searchKey ||
-        data?.result?.categories?.length ||
-        data?.result?.trends?.length ||
-        data?.result?.histories?.length ? (
-        <div className="absolute left-0 top-12 z-[99] flex w-full flex-col gap-5 rounded-xl bg-white px-0 py-4 lg:p-4">
+    const [suggestions, setSuggestions] = useState<SuggestionState>({
+        categories: [],
+        trends: [],
+        histories: [],
+    })
+
+    const { data, isLoading } = useSearchAutocomplete({ q: searchKey })
+
+    useEffect(() => {
+        if (data?.result) {
+            setSuggestions({
+                categories: data.result.categories || [],
+                trends: data.result.trends || [],
+                histories: data.result.histories || [],
+            })
+        }
+    }, [data])
+
+    const hasAnyData =
+        suggestions.categories.length > 0 ||
+        suggestions.trends.length > 0 ||
+        suggestions.histories.length > 0
+
+    if (isLoading && !hasAnyData) return null
+    if (!searchKey && !hasAnyData) return null
+
+    return (
+        <div className="absolute left-0 top-12 z-[99] flex w-full flex-col gap-5 rounded-xl border border-gray-100 bg-white px-0 py-4 shadow-2xl lg:p-4">
             {searchKey && (
-                <p
-                    onClick={() =>
+                <div
+                    onClick={() => {
                         handelRedirectToUrl(
-                            `search?q=${searchKey}${!!sort ? '&sort=' + sort : ''}`
+                            `search?q=${searchKey}${sort ? '&sort=' + sort : ''}`
                         )
-                    }
-                    className="cursor-pointer py-2"
+                        setOpenSuggestions?.(false)
+                    }}
+                    className="cursor-pointer rounded-lg px-3 py-2 transition-all hover:bg-gray-50"
                 >
-                    {`${t('search-for')} «${searchKey}»`}
-                </p>
+                    <p className="text-sm">
+                        {t('search-for')}{' '}
+                        <span className="font-bold text-primary-600">
+                            «{searchKey}»
+                        </span>
+                    </p>
+                </div>
             )}
-            {(data?.result?.categories?.length ?? 0) > 0 && (
-                <section className="flex flex-col gap-3 ps-2">
-                    <span className="text-base font-bold text-black">
+
+            <hr className="border-gray-50" />
+
+            {/* بخش دسته‌بندی‌ها با استفاده از State */}
+            {suggestions.categories.length > 0 && (
+                <section className="flex flex-col gap-3 px-2">
+                    <span className="text-sm font-bold uppercase tracking-wider text-gray-400">
                         {t('categories')}
                     </span>
-                    <ul className="flex max-h-60 flex-col gap-1 overflow-x-auto">
-                        {data?.result?.categories?.map((item) => (
+                    <ul className="custom-scrollbar flex max-h-52 flex-col gap-1 overflow-y-auto">
+                        {suggestions.categories.map((item, idx) => (
                             <li
-                                onClick={() =>
+                                key={`cat-${idx}`}
+                                onClick={() => {
                                     handelRedirectToUrl(
                                         `search/${item.category.url}`
                                     )
-                                }
-                                key={item.keyword}
-                                className="flex min-w-fit cursor-pointer flex-col items-start rounded-xl px-2 py-1 text-sm"
+                                    setOpenSuggestions?.(false)
+                                }}
+                                className="group flex cursor-pointer flex-col rounded-lg p-2 transition-colors hover:bg-primary-50"
                             >
-                                <span className="font-semibold text-grayscale-950">
+                                <span className="text-sm font-medium text-gray-900 group-hover:text-primary-700">
                                     {item.keyword}
                                 </span>
-                                <section className="flex flex-row items-center justify-start gap-2">
-                                    <span className="font-semibold text-grayscale-700">
-                                        {t('in-category')}
-                                    </span>
+                                <div className="flex items-center gap-1 text-[11px] text-gray-500">
+                                    <span>{t('in-category')}</span>
                                     <span className="font-bold text-primary-500">
                                         {item.category.name}
                                     </span>
-                                </section>
+                                </div>
                             </li>
                         ))}
                     </ul>
                 </section>
             )}
 
-            {(data?.result?.trends?.length ?? 0) > 0 && (
-                <section className="flex flex-col gap-3 ps-2">
-                    <span className="text-base font-bold text-black">
-                        {categoryWords('trending-search')}
+            {/* بخش ترندها با استفاده از State */}
+            {suggestions.trends.length > 0 && (
+                <section className="flex flex-col gap-3 px-2">
+                    <span className="text-sm font-bold uppercase text-gray-400">
+                        {t('trending-search')}
                     </span>
-                    <ul className="flex flex-row gap-2 overflow-x-auto lg:flex-wrap">
-                        {data?.result?.trends?.map((item) => (
-                            <li
-                                onClick={() =>
+                    <div className="flex flex-wrap gap-2">
+                        {suggestions.trends.map((item, idx) => (
+                            <button
+                                key={`trend-${idx}`}
+                                onClick={() => {
                                     setSelectTrendingSearch(item.keyword)
-                                }
-                                key={item.keyword}
-                                className="min-w-fit cursor-pointer rounded-xl bg-[#DEEBFB] p-2 lg:bg-[#F6F6F6]"
+                                    setOpenSuggestions?.(false)
+                                }}
+                                className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-semibold text-gray-700 transition-all hover:bg-primary-100 hover:text-primary-700"
                             >
                                 {item.keyword}
-                            </li>
+                            </button>
                         ))}
-                    </ul>
+                    </div>
                 </section>
             )}
 
-            {(data?.result?.histories?.length ?? 0) > 0 && (
+            {/* بخش تاریخچه با استفاده از State */}
+            {suggestions.histories.length > 0 && (
                 <section className="flex flex-col gap-3">
-                    <span className="ps-2 text-base font-bold text-black">
-                        {categoryWords('recent-searches')}
+                    <span className="px-2 text-sm font-bold uppercase text-gray-400">
+                        {t('recent-searches')}
                     </span>
-                    <ul className="flex flex-col gap-2">
-                        {data?.result?.histories?.map((item, index) => (
-                            <li key={`recent-item-${index}`}>
-                                <RecentSearch
-                                    keyword={item.keyword}
-                                    selectRecentSearch={() =>
-                                        setSelectRecentSearch(item.keyword)
-                                    }
-                                />
-                            </li>
+                    <div className="flex flex-col">
+                        {suggestions.histories.map((item, index) => (
+                            <RecentSearch
+                                key={`history-${index}`}
+                                keyword={item.keyword}
+                                selectRecentSearch={() => {
+                                    setSelectRecentSearch(item.keyword)
+                                    setOpenSuggestions?.(false)
+                                }}
+                            />
                         ))}
-                    </ul>
+                    </div>
                 </section>
             )}
         </div>
-    ) : (
-        <></>
     )
 }
 

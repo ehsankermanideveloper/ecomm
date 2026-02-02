@@ -144,6 +144,7 @@ export const useGetProductList = ({
             )
             return await response.json()
         },
+        enabled:!!slug,
         refetchOnWindowFocus: false,
         staleTime: 1000 * 60 * 10,
         placeholderData: keepPreviousData,

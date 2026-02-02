@@ -40,7 +40,6 @@ export default function CarouselProducts({
     unmountClassName,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
-
     children,
     icon,
     banner,
@@ -122,11 +121,13 @@ export default function CarouselProducts({
                 url={viewAll?.exist ? viewAll?.url : ''}
                 banner={isDesktop ? banner : undefined}
                 unmountClassName={unmountClassName}
-
             >
                 {children ??
                     data?.map((product) => (
-                        <SwiperSlide key={product?.productId} className='h-auto! space-y-4'>
+                        <SwiperSlide
+                            key={product?.productId}
+                            className="h-auto! space-y-4"
+                        >
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />
                             )}

@@ -63,6 +63,7 @@ export type Product = {
     status: number
     countInstances: number
     categoryId: string
+    formattedPrice:FormattedPrice,
     brandId: string
     authorId: string
     galleries: Galleries[]

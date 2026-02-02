@@ -75,10 +75,13 @@ export default function MobileHeader({}: { pathname: string }) {
 
                                     <ModalShareLinkSocial label={t('share')} />
 
-                                    <Button className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950" onClick={()=>{
-                                        refTicket.current?.click()
-                                        setOpen(false)
-                                    }}>
+                                    <Button
+                                        className="w-full justify-start gap-2 bg-base-white p-3 text-grayscale-950"
+                                        onClick={() => {
+                                            refTicket.current?.click()
+                                            setOpen(false)
+                                        }}
+                                    >
                                         <NoteRemove size="20" />
                                         <span className="text-sm font-semibold">
                                             {t('Report-This-item')}
@@ -102,7 +105,7 @@ export default function MobileHeader({}: { pathname: string }) {
                 )}
             </div>
 
-            <CreateTicket trigger={<button ref={refTicket}></button>} />
+            <CreateTicket trigger={<button ref={refTicket} hidden></button>} />
             <MobileFeaturedCategories />
         </div>
     )
