@@ -1,6 +1,14 @@
 'use client'
 
+import 'animate.css'
+import 'react-toastify/dist/ReactToastify.css'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
+import 'swiper/css/scrollbar'
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import {
     createContext,
     Dispatch,
@@ -11,16 +19,9 @@ import {
     useState,
 } from 'react'
 import { Provider } from 'react-redux'
-
 import { Locale } from '@/i18n/routing'
-import 'animate.css'
 import Cookies from 'js-cookie'
 import { useLocale } from 'next-intl'
-import 'react-toastify/dist/ReactToastify.css'
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
-import 'swiper/css/scrollbar'
 import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
 import AppDownloadBanner from './ShowSuggestInstallApp'
@@ -58,8 +59,8 @@ export default function AppProviders({ children }: Props) {
                     queries: {
                         refetchOnReconnect: true,
                         refetchOnWindowFocus: true,
-                        // staleTime: 1000 * 60 * 10,
-                        refetchOnMount: true,
+                        staleTime: 1000 * 60 * 10,
+                        refetchOnMount: false,
                     },
                 },
             })
@@ -109,7 +110,7 @@ export default function AppProviders({ children }: Props) {
                     <AppDownloadBanner />
                     {children}
                     <ReactToastifyProvider />
-                    {/* <ReactQueryDevtools initialIsOpen={false} /> */}
+                    <ReactQueryDevtools initialIsOpen={false} />
                 </QueryClientProvider>
             </dashboardCTX.Provider>
         </Provider>

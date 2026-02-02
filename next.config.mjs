@@ -19,19 +19,7 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'lian.storage.c2.liara.space',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
                 hostname: 'api.4sough.shop',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
-                hostname: 'stage-4sough-core.liara.run',
                 port: '',
                 pathname: '/**',
             },
@@ -78,7 +66,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    },
+    }
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))

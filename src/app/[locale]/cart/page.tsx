@@ -1,8 +1,4 @@
-import dynamic from 'next/dynamic'
-
-const Cart = dynamic(() => import('@/components/checkout/cart/Cart'), {
-    ssr: false,
-})
+import Cart from '@/components/checkout/cart/Cart'
 
 export async function generateMetadata() {
     return {
