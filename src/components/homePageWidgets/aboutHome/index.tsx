@@ -55,35 +55,6 @@ export default async function AboutHome({ params }: Props) {
 
     if (!data?.result?.value?.html) return null
 
-    const jsonLd = {
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name:
-            data?.result?.value?.title ?? 'خرید آنلاین در افغانستان با چهارسوق',
-        url: data?.result?.value?.canonical ?? 'https://4sough.com',
-        breadcrumb: {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-                {
-                    '@type': 'ListItem',
-                    position: 1,
-                    name: 'خانه',
-                    item: 'https://4sough.com',
-                },
-                {
-                    '@type': 'ListItem',
-                    position: 2,
-                    name:
-                        data?.result?.value?.title ??
-                        'خرید آنلاین در افغانستان با چهارسوق',
-                    item:
-                        data?.result?.value?.canonical ??
-                        'https://4sough.com/#features',
-                },
-            ],
-        },
-    }
-
     const html = sanitizeHtml(data?.result?.value?.html, {
         allowedTags: [
             'p',
@@ -116,14 +87,5 @@ export default async function AboutHome({ params }: Props) {
         },
     })
 
-    return (
-        <>
-            <ExpandableContent html={html} />
-
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
-        </>
-    )
+    return <ExpandableContent html={html} />
 }

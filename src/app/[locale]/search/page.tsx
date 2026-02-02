@@ -1,30 +1,8 @@
-import SearchPage from '@/components/searchPage'
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductGrid from '@/components/productList/products/ProductGrid'
-
-const SITE_ORIGIN = 'https://4sough.com'
-const apiBase = process.env.NEXT_PUBLIC_API_URL
-const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || '20'
-
-async function fetchInitialSearch({
-    q,
-    locale,
-}: {
-    q: string
-    locale: string
-}): Promise<Response<ResultPLP>> {
-    const search = q ? '&q=' + q : ''
-    const searchUrl = `/v1/search/global?offset=0&size=${size}${search}`
-
-    return fetch(`${apiBase}${searchUrl}`, {
-        headers: {
-            'Accept-Language': locale,
-        },
-        next: { revalidate: 600 },
-    }).then((res) => res.json())
-}
+import SearchClientWrapper from './_components/SearchClientWrapper'
+import { fetchInitialSearch, searchQueryKey } from './_queries/search'
+import { QueryClient } from '@tanstack/react-query'
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 
 export async function generateMetadata({
     params,
@@ -34,6 +12,7 @@ export async function generateMetadata({
     searchParams: { q?: string }
 }) {
     const q = searchParams.q
+
     return {
         title: q ? `Search results for ${q}` : 'Search',
         description: q ? `Find products matching ${q}` : 'Search for products',
@@ -52,18 +31,20 @@ export default async function Page({
     searchParams: { q?: string }
 }) {
     const q = searchParams.q
-    const initialData = q
-        ? await fetchInitialSearch({ q, locale: params.locale })
-        : null
-    const products = initialData?.result?.products
-    const hasInitialProducts = !!products?.length
+    const queryClient = new QueryClient()
+
+    if (q) {
+        await queryClient.prefetchQuery({
+            queryKey: searchQueryKey(q, params.locale),
+            queryFn: () => fetchInitialSearch({ q, locale: params.locale }),
+        })
+    }
 
     return (
         <ContainerPrimary>
-            <SearchPage
-                initialData={initialData}
-                hasInitialProducts={hasInitialProducts}
-            />{' '}
+            <HydrationBoundary state={dehydrate(queryClient)}>
+                <SearchClientWrapper q={q || ''} locale={params.locale} />
+            </HydrationBoundary>
         </ContainerPrimary>
     )
 }
