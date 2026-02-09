@@ -17,11 +17,9 @@ export default function CardProduct({
     colorOptions,
     formattedPrice,
     review,
-    title,
     version,
     slug,
-    productId,
-    productInstanceIds,
+    productName,
 }: Props) {
     if (version === 'v1.1') {
         return (
@@ -46,7 +44,7 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={title} className="mb-auto h-12" />
+                    <Title title={productName} className="mb-auto h-12" />
                     <RateReview
                         className="max-md:hidden"
                         rate={review?.avg}
@@ -81,7 +79,7 @@ export default function CardProduct({
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
-                title={title}
+                title={productName}
             />
         </Link>
     )

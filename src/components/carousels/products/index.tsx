@@ -40,7 +40,6 @@ export default function CarouselProducts({
     unmountClassName,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
-
     children,
     icon,
     banner,

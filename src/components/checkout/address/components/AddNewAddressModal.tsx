@@ -280,10 +280,10 @@ const AddNewAddressModal = ({
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className={cn('lg:space-y-6', className)}
+                className={cn('lg:space-y-2 text-xs -mt-4 ', className)}
             >
                 {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
-                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="countryId"
@@ -605,6 +605,7 @@ const AddNewAddressModal = ({
                                 </FormLabel>
                                 <FormControl>
                                     <Textarea
+                                    className='overflow-hidden'
                                         placeholder={t(
                                             'delivery-instructions-placeholder'
                                         )}

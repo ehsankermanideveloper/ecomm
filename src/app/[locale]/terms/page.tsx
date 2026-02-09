@@ -1,3 +1,5 @@
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import TermsAndConditions from '@/components/termsAndConditions'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
@@ -17,11 +19,26 @@ export async function generateMetadata({
         title: t('page-title-terms-&-conditions'),
         alternates: {
             canonical,
-            languages: altLang(`/terms`)
+            languages: altLang(`/terms`),
         },
     }
 }
 
-export default function page() {
-    return <TermsAndConditions />
+export default async function page() {
+    const t = await getTranslations()
+    return (
+        <>
+            <BreadcrumbJsonLd
+                items={[
+                    { name: t('home-title'), path: '/' },
+                    {
+                        name: t('page-title-terms-&-conditions'),
+                        path: '/terms',
+                    },
+                ]}
+            />
+            <OrganizationJsonLd />
+            <TermsAndConditions />
+        </>
+    )
 }
