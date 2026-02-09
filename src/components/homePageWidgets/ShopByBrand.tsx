@@ -1,16 +1,7 @@
 'use client'
-import { cn } from '@/lib/utils'
 import Image from 'next/image'
-import {
-    A11y,
-    Autoplay,
-    EffectFade,
-    Keyboard,
-    Pagination,
-} from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import ContainerPrimary from '../containers/primary'
-import Title from '../carousels/carousel/Title'
+import { SwiperSlide } from 'swiper/react'
+import CarouselProducts from '../carousels/products'
 
 export type Brand = {
     id?: string
@@ -33,78 +24,50 @@ export type ShopByBrandProps = {
     title?: string
 }
 
-export default function ShopByBrand({
-    data,
-    className,
-    effect = 'slide',
-    autoplay = false,
-    breakpoints,
-    title,
-}: ShopByBrandProps) {
-    const swiperProps = {
-        modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
-        loop: false,
-        speed: 700,
-        effect,
-        keyboard: { enabled: true },
-        a11y: { enabled: true },
-        autoplay: autoplay
-            ? {
-                  delay: 5000,
-                  pauseOnMouseEnter: true,
-                  ...(typeof autoplay === 'object' ? autoplay : {}),
-              }
-            : false,
-        breakpoints: breakpoints || {
-            0: { slidesPerView: 2.5 },
-            500: { slidesPerView: 3.5 },
-            768: { slidesPerView: 5.5 },
-            1024: { slidesPerView: 8 },
-        },
-    }
-
+export default function ShopByBrand({ data, title }: ShopByBrandProps) {
     return (
-        <ContainerPrimary className={cn('', className)}>
-            {title && (
-                <Title
-                    title={title}
-                    subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
-                />
-            )}
-            <div className={`my-4 mb-8 ${className}`}>
-                <Swiper {...swiperProps} spaceBetween={50} 
-                    className='[&_.swiper-slide]:w-[120px] rtl:[&_.swiper-slide]:ml-[50px] ltr:[&_.swiper-slide]:mr-[50px]'>
-                    {data?.map((s, idx) => {
-                        const image = (
-                            <Image
-                                width={200}
-                                height={200}
-                                className='my-auto'
-                                src={s?.logo?.link}
-                                alt={s?.title || `slide-${idx + 1}`}
-                                loading="lazy"
-                            />
-                        )
+        <div className="pb-8 pt-4">
+            <CarouselProducts
+                title={title}
+                subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
+                responsive={{
+                    0: { slidesPerView: 2.5, spaceBetween: 16 },
+                    500: { slidesPerView: 3.5, spaceBetween: 16 },
+                    768: { slidesPerView: 5.5, spaceBetween: 16 },
+                    1024: { slidesPerView: 8, spaceBetween: 50 },
+                }}
+                className="[&_.swiper-slide]:w-[120px] ltr:[&_.swiper-slide]:mr-[50px] rtl:[&_.swiper-slide]:ml-[50px]"
+            >
+                {data?.map((s, idx) => {
+                    const image = (
+                        <Image
+                            width={200}
+                            height={200}
+                            src={s?.logo?.link}
+                            alt={s?.title || `slide-${idx + 1}`}
+                            loading="lazy"
+                        />
+                    )
 
-                        return (
-                            <SwiperSlide key={s.id ?? idx} className="!flex aspect-square overflow-hidden rounded-full bg-grayscale-100 my-2">
-                                {s.href ? (
-                                    <a
-                                        href={s.href}
-                                        aria-label={
-                                            s.title || `Slide ${idx + 1}`
-                                        }
-                                    >
-                                        {image}
-                                    </a>
-                                ) : (
-                                    image
-                                )}
-                            </SwiperSlide>
-                        )
-                    })}
-                </Swiper>
-            </div>
-        </ContainerPrimary>
+                    return (
+                        <SwiperSlide
+                            key={s.id ?? idx}
+                            className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
+                        >
+                            {s.href ? (
+                                <a
+                                    href={s.href}
+                                    aria-label={s.title || `Slide ${idx + 1}`}
+                                >
+                                    {image}
+                                </a>
+                            ) : (
+                                image
+                            )}
+                        </SwiperSlide>
+                    )
+                })}
+            </CarouselProducts>
+        </div>
     )
 }
