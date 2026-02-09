@@ -2,10 +2,10 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
+import ShowPrice from '@/components/showPrice'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { Picture } from './Picture'
-import { Price } from './Price'
 import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
@@ -50,10 +50,7 @@ export default function CardProduct({
                         rate={review?.avg}
                         reviewCount={review?.count}
                     />
-                    <Price
-                        symble={formattedPrice?.fixed?.currency?.symbol}
-                        price={formattedPrice?.fixed?.value as number}
-                    />
+                    <ShowPrice price={formattedPrice} />
                 </div>
             </Link>
         )

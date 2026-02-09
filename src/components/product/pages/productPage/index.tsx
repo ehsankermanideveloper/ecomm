@@ -6,8 +6,10 @@ import {
     SuggestedInstanceProps,
 } from '@/components/product/type'
 import ShowPrice from '@/components/showPrice'
+import { Skeleton } from '@/components/ui/skeleton'
 import { openReviewsCount } from '@/const/product'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import dynamic from 'next/dynamic'
 import LastViewedProducts from '../../lastViewedProducts'
 import RelatedProduct from '../../relatedProduct'
 import SimilarProduct from '../../similarProduct'
@@ -18,9 +20,6 @@ import ProductGallery from './components/productGallery'
 import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
-import dynamic from 'next/dynamic'
-import { Skeleton } from '@/components/ui/skeleton'
-
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
