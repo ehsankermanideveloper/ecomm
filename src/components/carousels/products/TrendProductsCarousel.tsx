@@ -38,7 +38,7 @@ export default function TrendProductsCarousel({
                 prevID={prevID}
                 responsive={{
                     320: {
-                        slidesPerView: 2.3,
+                        slidesPerView: 1.5,
                         spaceBetween: 8,
                     },
                     420: {

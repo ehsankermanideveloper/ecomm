@@ -4,7 +4,6 @@ import ContainerPrimary from '../containers/primary'
 
 import { Link } from '@/navigation'
 import Image from 'next/image'
-import useResponsive from '@/lib/useResponsive'
 import CarouselProducts from '../carousels/products'
 
 export type SpacialDiscountsProps = {
@@ -20,7 +19,6 @@ export default function SpacialDiscounts({
     href,
     title,
 }: SpacialDiscountsProps) {
-    const { isDesktop } = useResponsive()
     return (
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
@@ -47,7 +45,6 @@ export default function SpacialDiscounts({
                     /> */}
                 </div>
                 <CarouselProducts
-                   
                     data={data}
                     responsive={{
                         320: {
@@ -64,7 +61,7 @@ export default function SpacialDiscounts({
                         },
                     }}
                     className="!mt-0 !w-[calc(100%-131px)] max-w-none lg:!w-[calc(100%-284px)]"
-                    unmountClassName='[&_.swiper-slide]:w-[294.75px] ltr:[&_.swiper-slide]:mr-[24px] rtl:[&_.swiper-slide]:ml-[24px]'
+                    unmountClassName="[&_.swiper-slide]:w-[294.75px] ltr:[&_.swiper-slide]:mr-[24px] rtl:[&_.swiper-slide]:ml-[24px]"
                 />
             </div>
         </ContainerPrimary>
