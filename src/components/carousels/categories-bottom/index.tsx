@@ -60,7 +60,7 @@ export default function CarouselCategoriesGroup({
                 unmountClassName="[&_.swiper-slide]:w-[310px] rtl:[&_.swiper-slide]:ml-6 ltr:[&_.swiper-slide]:mr-6"
             >
                 {data?.map((item) => (
-                    <SwiperSlide key={item?.category?.id}>
+                    <SwiperSlide key={item?.category?.id} className="!h-auto">
                         <Card {...item} />
                     </SwiperSlide>
                 ))}

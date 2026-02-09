@@ -4,7 +4,7 @@ import { CarouselCategoriesGroupTypeData } from '.'
 
 export default function Card(props: CarouselCategoriesGroupTypeData) {
     return (
-        <div className="flex min-h-[337px] flex-col items-center gap-6 rounded-[1.25rem] bg-gray-50 p-2 lg:min-h-[390px] lg:p-4">
+        <div className="flex h-full flex-col items-center gap-6 rounded-[1.25rem] bg-gray-50 p-2 lg:p-4">
             <Link
                 href={props?.category?.href as any}
                 className="text-center text-sm font-semibold text-grayscale-950 lg:text-lg"
