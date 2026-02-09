@@ -42,7 +42,7 @@ export default function TrendProductsCarousel({
                         spaceBetween: 8,
                     },
                     420: {
-                        slidesPerView: 2.5,
+                        slidesPerView: 2,
                         spaceBetween: 8,
                     },
                     768: {
