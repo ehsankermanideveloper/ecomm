@@ -65,7 +65,7 @@ const CartPage: FC<CartPageProps> = ({
                                     }
                                 />
                             </section>
-                            <div className="flex w-full flex-col justify-between lg:flex-row">
+                            <div className="flex w-full flex-col justify-between max-lg:mt-2 max-lg:gap-2 lg:flex-row">
                                 <div className="flex flex-row items-center justify-start gap-1 rounded-lg text-sm text-grayscale-950">
                                     {t('store') + ': '}
                                     <span className="font-semibold text-warning-600">
