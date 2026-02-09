@@ -17,7 +17,7 @@ export default function ShowPrice(props: ShowPriceType) {
             <div className="flex flex-wrap items-center gap-x-3 lg:gap-4">
                 <div
                     className={cn(
-                        'flex items-center justify-start gap-1 text-grayscale-950',
+                        'flex items-center justify-start gap-1 text-lg font-bold text-grayscale-950 lg:text-2xl',
                         className
                     )}
                 >
@@ -27,7 +27,7 @@ export default function ShowPrice(props: ShowPriceType) {
 
                 <div
                     className={cn(
-                        'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:text-xl'
+                        'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:text-lg lg:font-semibold'
                     )}
                 >
                     <span>{price?.fixed?.value}</span>
