@@ -2,7 +2,6 @@
 import { Children } from '@/_types'
 import ShowStaticBanner from '@/components/homePageWidgets/ShowStaticBanner'
 import useDir from '@/hooks/useDir'
-import useMounted from '@/hooks/useMounted'
 import { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
@@ -23,12 +22,11 @@ type Props = Children & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
     className?: string
-unmountClassName?: string
+    unmountClassName?: string
     banner?: BannerData
 }
 
 export default function Carousel(props: Props) {
-    const mounted = useMounted()
     const dir = useDir() as Locale
 
     const {
@@ -69,8 +67,8 @@ export default function Carousel(props: Props) {
                         dir={dir}
                         className={cn(unmountClassName)}
                     >
-                            {children}
-                        </Swiper>
+                        {children}
+                    </Swiper>
 
                     <CarouselNavigationButton {...{ nextID, prevID }} />
                 </div>

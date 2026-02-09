@@ -74,7 +74,7 @@ export default function CarouselProducts({
     const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
         ? {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 16,
               },
               992: {
@@ -84,11 +84,11 @@ export default function CarouselProducts({
           }
         : {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 8,
               },
               420: {
-                  slidesPerView: 2.5,
+                  slidesPerView: 2,
                   spaceBetween: 8,
               },
               768: {
