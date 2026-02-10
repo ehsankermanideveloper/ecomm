@@ -34,8 +34,6 @@ type Props = WidgetsType<CarouselCategoriesGroupTypeData> & {
 }
 
 export default function CarouselCategoriesGroup({
-    subTitle,
-    typeName,
     viewAll,
     description,
     title,
@@ -59,10 +57,10 @@ export default function CarouselCategoriesGroup({
                 title={title}
                 subTitle={description}
                 url={viewAll?.url}
-                unmountClassName='[&_.swiper-slide]:w-[310px] rtl:[&_.swiper-slide]:ml-6 ltr:[&_.swiper-slide]:mr-6'
+                unmountClassName="[&_.swiper-slide]:w-[310px] rtl:[&_.swiper-slide]:ml-6 ltr:[&_.swiper-slide]:mr-6"
             >
                 {data?.map((item) => (
-                    <SwiperSlide key={item?.category?.id}>
+                    <SwiperSlide key={item?.category?.id} className="!h-auto">
                         <Card {...item} />
                     </SwiperSlide>
                 ))}

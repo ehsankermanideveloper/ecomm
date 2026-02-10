@@ -246,7 +246,7 @@ export default function AddressCart({
                     'w-white z-[99] px-0',
                     activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
                     activeType === 'edit'
-                        ? 'h-[100vh] max-w-[40rem] lg:h-[92vh]'
+                        ? 'h-[100vh] lg:h-fit max-w-[40rem]  lg:max-h-[92vh]'
                         : ''
                 )}
             />

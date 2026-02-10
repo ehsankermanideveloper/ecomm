@@ -28,4 +28,11 @@ export type FormattedPrice = {
     fixed?: Price | null
     min?: Price | null
     max?: Price | null
+    afterDiscount?: Price
+    discount?: {
+        amount: string
+        id: string
+        precent: number
+        maxUsagePerUser: number
+    }
 }
