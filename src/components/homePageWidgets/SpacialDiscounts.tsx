@@ -21,9 +21,8 @@ export default function SpacialDiscounts({
     href,
     title,
 }: SpacialDiscountsProps) {
-    const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const query = href?.split('?')?.[1]
+    const query = href?.split('?')?.[1] ?? ''
     return (
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
