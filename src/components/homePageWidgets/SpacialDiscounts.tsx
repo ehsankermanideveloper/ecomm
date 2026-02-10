@@ -3,10 +3,10 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '../containers/primary'
 
 import { Link } from '@/navigation'
+import { ArrowLeft2 } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
-import { useTranslations } from 'next-intl'
-import { ArrowLeft2 } from 'iconsax-react'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -21,9 +21,8 @@ export default function SpacialDiscounts({
     href,
     title,
 }: SpacialDiscountsProps) {
-    const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const query = href?.split('?')?.[1]
+    const query = href?.split('?')?.[1] ?? ''
     return (
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
