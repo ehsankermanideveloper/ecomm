@@ -1,8 +1,8 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
-import Loading from '../loading/Loading'
 import { useTranslations } from 'next-intl'
+import { Badge } from '../ui/badge'
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
@@ -12,12 +12,43 @@ export default function ShowPrice(props: ShowPriceType) {
     const { price, className } = props
     const t = useTranslations()
 
-    // const text=t('from')
+    if (price?.afterDiscount?.value) {
+        return (
+            <div className="flex flex-wrap items-center gap-x-3 lg:gap-4">
+                <div
+                    className={cn(
+                        'flex items-center justify-start gap-1 text-lg font-bold text-grayscale-950 lg:text-2xl',
+                        className
+                    )}
+                >
+                    <span>{price?.afterDiscount?.value}</span>
+                    <span>{price?.afterDiscount?.currency?.symbol}</span>
+                </div>
+
+                <div
+                    className={cn(
+                        'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:text-lg lg:font-semibold'
+                    )}
+                >
+                    <span>{price?.fixed?.value}</span>
+                    <span>{price?.fixed?.currency?.symbol}</span>
+                </div>
+
+                {price?.discount?.precent && (
+                    <Badge className="inline-flex h-5 items-center gap-1 rounded-lg bg-error-600 px-1 text-[10px] font-normal text-white lg:h-7 lg:px-2 lg:text-xs">
+                        <span>{price?.discount?.precent}%</span>
+                        <span>{t('off')}</span>
+                    </Badge>
+                )}
+            </div>
+        )
+    }
+
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
             <div
                 className={cn(
-                    'flex flex-row items-center justify-start gap-1',
+                    'flex items-center justify-start gap-1 text-grayscale-950',
                     className
                 )}
             >
@@ -34,9 +65,4 @@ export default function ShowPrice(props: ShowPriceType) {
                 ${price?.max?.value}`}
             </div>
         )
-    // return (
-    //     <p className="text-xs">
-    //         <Loading />
-    //     </p>
-    // )
 }

@@ -1,5 +1,3 @@
-// app/[locale]/product/[slug]/page.tsx
-
 import ProductPage from '@/components/product/pages/productPage'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { ProductJsonLd } from '@/components/seo/ProductJsonLd'
@@ -13,19 +11,6 @@ import { notFound } from 'next/navigation'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
-
-function stripHtml(input?: string | { html?: string } | null): string {
-    if (!input) return ''
-    const html = typeof input === 'string' ? input : input?.html ?? ''
-    return html
-        .replace(/<[^>]*>/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-}
-
-function toAFN(value?: number | string | null): string | undefined {
-    if (value === 0 || value) return String(value)
-}
 
 // ---------- data fetching ----------
 
@@ -79,109 +64,6 @@ async function getProductData({
         return { success: false, result: undefined }
     }
 }
-
-// ---------- JSON-LD builder ----------
-
-// function buildProductJsonLd(params: {
-//     p: any
-//     suggestedInstance: any
-//     sellers: any[]
-//     locale: Locale
-//     slug: string
-// }) {
-//     const { p, suggestedInstance, sellers, locale, slug } = params
-
-//     if (!p) return null
-
-//     const brandName = p?.brand?.name || p?.brand?.title
-//     const model = p?.modelName || undefined
-
-//     const galleryFromInstance =
-//         suggestedInstance?.gallery
-//             ?.map((g: { file: { link: string } }) => g?.file?.link)
-//             ?.filter(Boolean) || []
-
-//     const galleryFromProduct =
-//         p?.galleries
-//             ?.map((g: { file: { link: string } }) => g?.file?.link)
-//             ?.filter(Boolean) || []
-
-//     const images = (
-//         galleryFromInstance.length ? galleryFromInstance : galleryFromProduct
-//     ).slice(0, 5)
-
-//     // rating واقعی یا حذف کل aggregateRating
-//     const ratingValue = typeof p?.rating === 'number' ? p.rating : undefined
-//     const reviewCount =
-//         typeof p?.reviewCount === 'number' ? p.reviewCount : undefined
-
-//     const aggregateRating =
-//         ratingValue && reviewCount
-//             ? {
-//                   '@type': 'AggregateRating',
-//                   ratingValue: ratingValue.toFixed(1),
-//                   reviewCount,
-//               }
-//             : undefined
-
-//     let offers: any
-
-//     if (sellers.length > 0) {
-//         const prices = sellers
-//             .map((s: { price: number }) => s.price)
-//             .filter((n) => typeof n === 'number')
-
-//         if (prices.length > 0) {
-//             offers = {
-//                 '@type': 'AggregateOffer',
-//                 priceCurrency: 'AFN',
-//                 lowPrice: Math.min(...prices),
-//                 highPrice: Math.max(...prices),
-//                 offerCount: sellers.length,
-//                 availability: 'https://schema.org/InStock',
-//                 offers: sellers.map(
-//                     (seller: { price: number; store: { name: string } }) => ({
-//                         '@type': 'Offer',
-//                         price: toAFN(seller.price),
-//                         priceCurrency: 'AFN',
-//                         availability: 'https://schema.org/InStock',
-//                         seller: {
-//                             '@type': 'Organization',
-//                             name: seller.store?.name || 'فروشنده ناشناس',
-//                         },
-//                         url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
-//                     })
-//                 ),
-//             }
-//         }
-//     } else if (suggestedInstance?.price) {
-//         offers = {
-//             '@type': 'Offer',
-//             priceCurrency: 'AFN',
-//             price: toAFN(suggestedInstance.price),
-//             availability: 'https://schema.org/InStock',
-//             url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
-//         }
-//     }
-
-//     return {
-//         '@context': 'https://schema.org',
-//         '@type': 'Product',
-//         name: `${p.name}${model ? ` مدل ${model}` : ''}${brandName ? ` برند ${brandName}` : ''}`,
-//         sku: p?.sku || suggestedInstance?.sku || undefined,
-//         mpn: p?.modelName || undefined,
-//         ...(brandName && { brand: { '@type': 'Brand', name: brandName } }),
-//         ...(model && { model }),
-//         category: p?.category?.name,
-//         description: stripHtml(p?.description as any).slice(0, 300),
-//         image: images,
-//         url: `${SITE_ORIGIN}/${locale}/product/${slug}`,
-//         ...(aggregateRating && { aggregateRating }),
-//         ...(offers && { offers }),
-//     }
-// }
-
-// ---------- generateMetadata (فقط متا، بدون JSON-LD) ----------
 
 export async function generateMetadata({
     params,
@@ -269,28 +151,8 @@ export default async function ProductPageComponent({
         notFound()
     }
 
-    // const p = res.result.product
-    // const suggestedInstance = res.result.suggestedProductInstances?.[0]
-    // const sellers = res.result.instances || []
-
-    // const productJsonLd = buildProductJsonLd({
-    //   p,
-    //   suggestedInstance,
-    //   sellers,
-    //   locale,
-    //   slug,
-    // })
-
     return (
         <>
-            {/* {productJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c'),
-          }}
-        />
-      )} */}
             <BreadcrumbJsonLd
                 items={[
                     { name: t('home-title'), path: '/' },
@@ -308,9 +170,7 @@ export default async function ProductPageComponent({
             />
             <ProductJsonLd product={res?.result?.product} />
 
-            <div>
-                <ProductPage productSSR={res.result} />
-            </div>
+            <ProductPage productSSR={res.result} />
         </>
     )
 }

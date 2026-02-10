@@ -13,9 +13,7 @@ type SliderProductMobileProps = {
     galleries: Galleries[]
 }
 
-export default function GalleryMobile({
-    galleries,
-}: SliderProductMobileProps) {
+export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
     const locale = useLocale()
     const dir = locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'
     const { product, suggestedInstance } = useProductData()
