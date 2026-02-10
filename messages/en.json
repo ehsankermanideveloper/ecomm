@@ -730,7 +730,7 @@
     "register-success": "Your request has been successfully submitted.",
     "register-success-desc": "The support team will contact you shortly to complete the process.",
     "back-to-home": "Back to Home",
-    "back-to-dashboard":"Back to Dashboard",
+    "back-to-dashboard": "Back to Dashboard",
     "sell-24h": "24-hour sales, no extra hassle!",
     "sell-with-chaharsough": "Sell 24/7 with Chaharsough without needing to be constantly present in your shop.",
     "chaharsough-market": "Chaharsough (Online Marketplace)",
@@ -765,6 +765,7 @@
     "sell-city": "This product is available in “{city}”, and there is an additional delivery cost for shipping to other provinces.",
     "warranty-quality": "Warranty of authenticity and product quality",
     "delivery-types": "Delivery methods",
+    "active-products": "Active products",
     "sold-products": "Sold products",
     "related-product-subtitle": "Other items you might find interesting.",
     "last-viewed-product-subtitle": "Based on your most recent browsing history.",
@@ -805,5 +806,6 @@
     "seller-portal-popup-title": "You are registered as a seller",
     "seller-portal-popup-description": "Because you are registered as a seller with this phone number, please use your seller panel to update your account information.",
     "seller-portal-popup-go-to-seller-panel": "Go to Seller Panel",
-    "magazine":"4Sough Magazine"
+    "magazine":"4Sough Magazine",
+    "off":"Off"
 }

@@ -36,14 +36,37 @@ const ShopSection: FC<IProps> = ({ store }) => {
                             {store.address?.city?.name}
                         </span>
 
-                        <Separator orientation="vertical" className="h-5" />
+                        {store?.storeActiveProducts > 0 && (
+                            <>
+                                <Separator
+                                    orientation="vertical"
+                                    className="h-5"
+                                />
 
-                        <span className="text-xs font-normal text-grayscale-700 md:text-base">
-                            <span className="font-semibold text-grayscale-950">
-                                {store?.storeSalesCount}{' '}
-                            </span>
-                            {t('sold-products')}
-                        </span>
+                                <span className="text-xs font-normal text-grayscale-700 md:text-base">
+                                    <span className="font-semibold text-grayscale-950">
+                                        {store?.storeActiveProducts}{' '}
+                                    </span>
+                                    {t('active-products')}
+                                </span>
+                            </>
+                        )}
+
+                        {store?.storeSalesCount > 0 && (
+                            <>
+                                <Separator
+                                    orientation="vertical"
+                                    className="h-5"
+                                />
+
+                                <span className="text-xs font-normal text-grayscale-700 md:text-base">
+                                    <span className="font-semibold text-grayscale-950">
+                                        {store?.storeSalesCount}{' '}
+                                    </span>
+                                    {t('sold-products')}
+                                </span>
+                            </>
+                        )}
                     </div>
                 </div>
             </div>

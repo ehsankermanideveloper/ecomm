@@ -57,6 +57,7 @@ export default function ProductPage({ productSSR }: IProps) {
             slug: '',
             description: { html: '' },
             storeSalesCount: 0,
+            storeActiveProducts: 0,
             address: {
                 isActive: false,
                 id: '',

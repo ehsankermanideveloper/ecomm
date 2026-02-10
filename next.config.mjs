@@ -66,7 +66,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    },
+    }
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))

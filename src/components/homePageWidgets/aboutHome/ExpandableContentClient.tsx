@@ -10,23 +10,25 @@ type Props = {
   html: string;
   showMoreLabel: string;
   showLessLabel: string;
+  className?: string;
 };
 
 export default function ExpandableContentClient({
   html,
   showMoreLabel,
   showLessLabel,
+  className
 }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   if (!html) return null;
 
   return (
-    <div className="bg-grayscale-200 py-4">
+    <div className={cn("bg-grayscale-200 py-4", className)}>
       <ContainerPrimary className="relative">
         <div
           id="footer-content"
-          className={`overflow-hidden text-base font-medium text-grayscale-700 transition-all duration-200 ${
+          className={`overflow-hidden text-base font-medium text-grayscale-700 transition-all duration-200 px-1 ${
             expanded ? '' : 'line-clamp-3'
           }`}
           dangerouslySetInnerHTML={{ __html: html }}

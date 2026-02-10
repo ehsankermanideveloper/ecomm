@@ -4,7 +4,6 @@ import ContainerPrimary from '../containers/primary'
 
 import { Link } from '@/navigation'
 import Image from 'next/image'
-import useResponsive from '@/lib/useResponsive'
 import CarouselProducts from '../carousels/products'
 import { useTranslations } from 'next-intl'
 import { ArrowLeft2 } from 'iconsax-react'
