@@ -7,6 +7,8 @@ import { ArrowLeft2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
+import { useTranslations } from 'next-intl'
+import { ArrowLeft2 } from 'iconsax-react'
 
 export type SpacialDiscountsProps = {
     className?: string
