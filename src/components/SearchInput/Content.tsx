@@ -1,6 +1,5 @@
 'use client'
 
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
@@ -54,7 +53,7 @@ const Content: FC<ContentProps> = ({
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
     const [error, setError] = useState<string>('')
-    const [debouncedSearchKey] = useDebounceValue(searchInput, 300)
+    const [debouncedSearchKey] = useDebounceValue(searchInput, 200)
 
     useEffect(() => {
         if (qParam !== searchInput) {

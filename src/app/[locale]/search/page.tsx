@@ -12,6 +12,7 @@ export async function generateMetadata({
     searchParams: { q?: string }
 }) {
     const q = searchParams.q
+
     return {
         title: q ? `Search results for ${q}` : 'Search',
         description: q ? `Find products matching ${q}` : 'Search for products',

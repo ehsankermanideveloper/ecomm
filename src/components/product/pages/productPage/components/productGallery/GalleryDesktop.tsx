@@ -234,7 +234,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseMove={handleMouseMove}
                 >
                     <Image
-                       
                         src={selectedGallery?.file?.link}
                         alt={
                             selectedGallery?.file?.altText || product?.name || ''

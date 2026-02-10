@@ -44,7 +44,6 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
     return (
         <ContainerPrimary className={cn('max-lg:!px-0', props?.className)}>
             <CarouselProducts
-               
                 title={props?.title}
                 subTitle={props?.subTitle ?? props?.description}
                 icon={
@@ -59,7 +58,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                 }}
                 responsive={responsive}
                 className="lg:!px-0"
-                unmountClassName='[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]'
+                unmountClassName="[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]"
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>
@@ -85,8 +84,8 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         height={72}
                                         alt=""
                                     />
-                                    <h3 className="text-sm text-grayscale-950 max-lg:line-clamp-1">
-                                        {product?.title}
+                                    <h3 className="line-clamp-1 block text-nowrap text-sm text-grayscale-950">
+                                        {product?.productName}
                                     </h3>
                                 </div>
                             </Link>

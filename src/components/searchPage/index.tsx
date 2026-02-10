@@ -3,17 +3,17 @@ import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import { FilterSearch } from 'iconsax-react'
 
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import useProductSearch from '@/queries/search/useProductSearch'
+import { Response } from '@/queries/types'
+import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '../productList/products/ChangeProductDirectionItem'
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import ShowTitle from './ShowTitle'
-import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
-import useProductSearch from '@/queries/search/useProductSearch'
-import useFilterQuery from '@/hooks/useFilterQuery'
-import { useTranslations } from 'next-intl'
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
 
 interface SearchPageProps {
     initialData?: Response<ResultPLP> | null
@@ -59,7 +59,10 @@ export default function Search({
                         </div>
                     </div>
 
-                    <FilterSidebar className="col-span-3 hidden lg:flex" />
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
+                        initialFilters={initialData?.result?.filters}
+                    />
                 </>
             )}
 
@@ -82,7 +85,10 @@ export default function Search({
 
                 <ShowProductsOnSearchPage
                     className="col-span-12 pb-20 lg:col-span-9"
-                    description={''}
+                    title={t('no-results-found') + (q ? `: ${q}` : '')}
+                    description={t('no-results-found-description')}
+                    initialData={initialData}
+                    hasInitialProducts={hasInitialProducts}
                 />
             </div>
         </div>
