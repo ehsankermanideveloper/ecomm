@@ -40,7 +40,6 @@ export default function CarouselProducts({
     unmountClassName,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
-
     children,
     icon,
     banner,
@@ -75,7 +74,7 @@ export default function CarouselProducts({
     const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
         ? {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 16,
               },
               992: {
@@ -85,11 +84,11 @@ export default function CarouselProducts({
           }
         : {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 8,
               },
               420: {
-                  slidesPerView: 2.5,
+                  slidesPerView: 2,
                   spaceBetween: 8,
               },
               768: {
@@ -122,11 +121,13 @@ export default function CarouselProducts({
                 url={viewAll?.exist ? viewAll?.url : ''}
                 banner={isDesktop ? banner : undefined}
                 unmountClassName={unmountClassName}
-
             >
                 {children ??
                     data?.map((product) => (
-                        <SwiperSlide key={product?.productId} className='h-auto! space-y-4'>
+                        <SwiperSlide
+                            key={product?.productId}
+                            className="h-auto! space-y-4"
+                        >
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />
                             )}

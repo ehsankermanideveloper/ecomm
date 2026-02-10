@@ -82,7 +82,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     />
                 </div>
             )}
-            className="z-[99] h-full max-h-[100vh] max-w-[40rem] overflow-y-auto px-0 lg:max-h-[92vh]"
+            className="z-[99] h-full lg:h-fit max-h-[100vh] max-w-[40rem] overflow-y-auto px-0 lg:max-h-[92vh]"
         />
     )
 }

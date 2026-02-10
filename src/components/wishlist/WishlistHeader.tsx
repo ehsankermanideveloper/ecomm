@@ -67,14 +67,9 @@ const WishlistHeader = () => {
                                                     height={94}
                                                 />
                                                 <section className="mt-4 flex w-full flex-col gap-2">
-                                                    <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
-                                                        <span>
+                                                    <div className="flex flex-wrap justify-between text-base font-bold text-grayscale-950">
+                                                        <span className="line-clamp-1">
                                                             {product?.name}
-                                                            <span className="ms-2 text-base font-light text-[#101622]">
-                                                                {
-                                                                    product?.modelName
-                                                                }
-                                                            </span>
                                                         </span>
                                                         <span>
                                                             <ShowPrice

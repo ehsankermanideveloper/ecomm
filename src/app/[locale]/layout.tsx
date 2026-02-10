@@ -15,13 +15,13 @@ import {
     setRequestLocale,
 } from 'next-intl/server'
 
+import MainLayout from '@/components/layout/mainLayout'
+import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+import { altLang } from '@/lib/altLang'
+import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
-import MainLayout from '@/components/layout/mainLayout'
-import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
-import { getCategoryTree } from '@/queries/categories/useMegaCategories'
-import { altLang } from '@/lib/altLang'
 
 type Props = {
     params: { locale: Locale }
