@@ -70,10 +70,11 @@ export default async function middleware(req: NextRequest) {
     const productMatch = nakedPath.match(/^\/product\/([^/]+)$/)
 
     if (productMatch) {
-        const slug = productMatch[1]
+        const rawSlug = productMatch[1]
         try {
+            const slug = decodeURIComponent(rawSlug)
             const res = await fetch(
-                `${apiBase}/v1/market/product/by-slug/${slug}`,
+                `${apiBase}/v1/market/product/by-slug/${encodeURIComponent(slug)}`,
                 {
                     method: 'GET',
                     headers: {
@@ -141,6 +142,7 @@ export default async function middleware(req: NextRequest) {
 export const config = {
     matcher: [
         // '/((?!api|trpc|_next|robots.txt|_vercel|.*(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)).*)',
-        '/((?!api|_next|.*\\..*).*)',
+        // '/((?!api|_next|.*\\..*).*)',
+        '/((?!api|_next|static|favicon.ico|robots.txt|.*\\.(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)$).*)',
     ],
 }
