@@ -16,7 +16,6 @@ export type SpacialDiscountsProps = {
 }
 
 export default function SpacialDiscounts({
-    className,
     data,
     href,
     title,
