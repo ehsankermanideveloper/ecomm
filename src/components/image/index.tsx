@@ -7,24 +7,17 @@ type ImagePropsType = ImageProps & {
 
 export default function CustomImage({
     src,
-    alt,
-    width,
-    height,
     h_ = 200,
     w_ = 200,
     ...props
 }: ImagePropsType) {
+    const q = props.unoptimized
+        ? ''
+        : `&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
     return (
         <Image
-            src={
-                src
-                    ? `${src}&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
-                    : '/images/placeholder.webp'
-            }
+            src={src ? `${src}` : '/images/placeholder.webp'}
             priority={false}
-            alt={alt}
-            width={width}
-            height={height}
             {...props}
         />
     )
