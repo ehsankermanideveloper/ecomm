@@ -811,5 +811,6 @@
     "discount-in-price":"تخفیف در قیمت",
     "total-sum":"جمع کل",
     "total-payable":"جمع قابل پرداخت",
-    "discount-profit":"سود شما از خرید: {price}"
+    "discount-profit":"سود شما از خرید: {price}",
+    "apply-discount-code":"اعمال کد تخفیف"
 }

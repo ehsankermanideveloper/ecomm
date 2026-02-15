@@ -812,5 +812,6 @@
     "discount-in-price":"Discount in price",
     "total-sum":"Total sum",
     "total-payable":"Total payable",
-    "discount-profit":"Your profit from the purchase: {price}"
+    "discount-profit":"Your profit from the purchase: {price}",
+    "apply-discount-code":"Apply discount code"
 }
