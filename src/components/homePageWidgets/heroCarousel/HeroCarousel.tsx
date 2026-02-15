@@ -3,7 +3,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import {
     A11y,
     Autoplay,
@@ -18,7 +18,6 @@ import CarouselNavigationButton from '../NavigationButton'
 type SlideItem = BannerData
 
 type HeroCarouselProps = {
-   
     slides: SlideItem[]
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     loop?: boolean
@@ -39,7 +38,7 @@ export default function HeroCarousel({
     breakpoints,
     showNav,
 }: HeroCarouselProps) {
-   const{isDesktop}= useResponsive()
+    const { isDesktop } = useResponsive()
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,
@@ -137,7 +136,7 @@ export default function HeroCarousel({
                                     // reserve correct responsive behavior
                                     // sizes="(min-width: 1024px) 1312px, 100vw"
                                     // reduce “first slide” late paint
-                                  
+                                    unoptimized
                                 />
                                 <div className="overlay-gradient" />
                             </div>

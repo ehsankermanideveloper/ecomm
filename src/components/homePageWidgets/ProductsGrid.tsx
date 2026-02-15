@@ -5,7 +5,7 @@ import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { HuobiToken } from 'iconsax-react'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { FC, useId } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import CarouselProducts from '../carousels/products'
@@ -78,10 +78,14 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                             >
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
                                     <Image
-                                        src={product?.gallery?.[0]?.url ?? ''}
+                                        src={
+                                            product?.gallery?.[0]?.url as string
+                                        }
                                         className="inline-block h-[72px] w-[72px] rounded-xl"
                                         width={72}
                                         height={72}
+                                        h_={72}
+                                        w_={72}
                                         alt=""
                                     />
                                     <h3 className="line-clamp-1 block text-nowrap text-sm text-grayscale-950">

@@ -4,7 +4,7 @@ import HeadUp from './HeadUp'
 import { Locale } from '@/i18n/routing'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import { ArrowLeft2 } from 'iconsax-react'
-import Image from 'next/image'
+import Image from '@/components/image'
 import Link from 'next/link'
 export default function DesktopHeader({
     locale,

@@ -70,6 +70,8 @@ export default function CardProduct({
                     priority={false}
                     width={360}
                     height={360}
+                    h_={360}
+                    w_={360}
                     className="w-ful aspect-square object-cover"
                 />
                 <ColorBullets colors={colorOptions || []} />

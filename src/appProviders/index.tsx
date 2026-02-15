@@ -15,6 +15,7 @@ import {
     ReactNode,
     SetStateAction,
     useEffect,
+    useMemo,
     useRef,
     useState,
 } from 'react'
@@ -26,6 +27,7 @@ import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
 import AppDownloadBanner from './ShowSuggestInstallApp'
 import store from '@/redux/store'
+import Script from 'next/script'
 
 type HeaderType = {
     title: string
@@ -50,7 +52,7 @@ export default function AppProviders({ children }: Props) {
     }, [locale])
 
     const [header, setHeader] = useState<HeaderType | undefined>()
-    const value: ValueType = { header, setHeader }
+    const value: ValueType = useMemo(() => ({ header, setHeader }), [header])
 
     const [queryClient] = useState(
         () =>
@@ -66,44 +68,19 @@ export default function AppProviders({ children }: Props) {
             })
     )
 
-    useEffect(() => {
-        if (
-            typeof window !== 'undefined' &&
-            process.env.NEXT_PUBLIC_CLARITY_CODE
-        ) {
-            ;(function (
-                c: any,
-                l: any,
-                a: any,
-                r: any,
-                i: any,
-                t: any,
-                y: any
-            ) {
-                c[a] =
-                    c[a] ||
-                    function () {
-                        ;(c[a].q = c[a].q || []).push(arguments)
-                    }
-                t = l.createElement(r)
-                t.async = true
-                t.src = `https://www.clarity.ms/tag/${i}`
-                y = l.getElementsByTagName(r)[0]
-                y.parentNode?.insertBefore(t, y)
-            })(
-                window,
-                document,
-                'clarity',
-                'script',
-                process.env.NEXT_PUBLIC_CLARITY_CODE,
-                undefined,
-                undefined
-            )
-        }
-    }, [])
-
     return (
         <Provider store={storeRef.current}>
+            {process.env.NEXT_PUBLIC_CLARITY_CODE && (
+                <Script id="microsoft-clarity" strategy="afterInteractive">
+                    {`
+                (function(c,l,a,r,i,t,y){
+                    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+                })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_CODE}");
+                `}
+                </Script>
+            )}
             <dashboardCTX.Provider value={value}>
                 <QueryClientProvider client={queryClient}>
                     <GetInitialData />

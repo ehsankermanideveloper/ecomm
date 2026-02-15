@@ -22,3 +22,6 @@ out
 # **/public/robots.txt
 **/public/sitemap-*.xml
 **/public/sitemap.xml
+
+
+.env.local
