@@ -15,6 +15,7 @@
         "@cucumber/pretty-formatter": "1.0.1",
         "@googlemaps/js-api-loader": "2.0.2",
         "@hookform/resolvers": "3.9.0",
+        "@next/third-parties": "^16.1.6",
         "@radix-ui/react-accordion": "1.2.0",
         "@radix-ui/react-avatar": "1.1.0",
         "@radix-ui/react-checkbox": "1.1.0",

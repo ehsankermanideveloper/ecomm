@@ -6,7 +6,7 @@ import useDir from '@/hooks/useDir'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import { useCartActions } from '@/queries/cart/useCart'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { useParams } from 'next/navigation'
 import { useEffect, useState, type FC } from 'react'
 
@@ -114,6 +114,7 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                                         src={payment?.iconLink}
                                         width={20}
                                         height={20}
+                                        unoptimized
                                         alt={payment?.name}
                                     />
                                 )}

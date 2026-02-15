@@ -7,7 +7,7 @@ import { usePathname, useRouter } from '@/navigation'
 import { Global } from 'iconsax-react'
 import { startTransition, useEffect, type FC } from 'react'
 
-import Image from 'next/image'
+import Image from '@/components/image'
 import {
     Select,
     SelectContent,
@@ -80,7 +80,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                         <Image
                             width={20}
                             height={20}
-                            src={locale?.flagUrl ?? ''}
+                            unoptimized
+                            src={locale?.flagUrl as string}
                             alt=""
                         />
                     )}
@@ -103,7 +104,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({ variant = 'primary' }) => {
                                     <Image
                                         height={20}
                                         width={20}
-                                        src={language?.flagUrl ?? ''}
+                                        unoptimized
+                                        src={language?.flagUrl as string}
                                         alt=""
                                     />
                                     <span id="language-text">

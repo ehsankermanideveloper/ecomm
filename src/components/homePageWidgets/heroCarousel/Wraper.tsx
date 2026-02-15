@@ -1,7 +1,6 @@
 'use client'
-import ContainerPrimary from '@/components/containers/primary'
-import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
+import { ReactNode } from 'react'
 import {
     A11y,
     Autoplay,
@@ -10,10 +9,8 @@ import {
     Navigation,
     Pagination,
 } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { Swiper } from 'swiper/react'
 import CarouselNavigationButton from '../NavigationButton'
-import { SlideContent } from './SlidContent'
-import { ReactNode } from 'react'
 
 type SlideItem = BannerData
 
