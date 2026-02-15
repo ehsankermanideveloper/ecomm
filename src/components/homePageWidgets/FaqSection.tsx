@@ -1,10 +1,9 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import useMounted from '@/hooks/useMounted'
 import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import {
     A11y,
     Autoplay,
@@ -35,9 +34,8 @@ export default function FaqSection({
     className = '',
 }: FaqSectionProps) {
     const { isDesktop } = useResponsive()
-    const mounted = useMounted()
     const mobileBreakPoints = {
-        0: { slidesPerView: 1.5, spaceBetween: 20 },
+        320: { slidesPerView: 1.5, spaceBetween: 20 },
         420: { slidesPerView: 2, spaceBetween: 20 },
         500: { slidesPerView: 2.5, spaceBetween: 20 },
         768: { slidesPerView: 4, spaceBetween: 20 },
@@ -80,7 +78,7 @@ export default function FaqSection({
                         )
                         const image = (
                             <Image
-                                className="rounded-xl"
+                                className="w-full rounded-xl"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 loading="lazy"
