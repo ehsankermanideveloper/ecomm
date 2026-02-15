@@ -1,7 +1,7 @@
 import { Children } from '@/_types'
-
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -20,7 +20,6 @@ import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicke
 import { altLang } from '@/lib/altLang'
 import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 
 type Props = {
@@ -139,27 +138,14 @@ export default async function LocaleLayout({
             dir={isRTL ? 'rtl' : 'ltr'}
             className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
         >
-            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
-                <>
-                    <Script
-                        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_ANALYTICS_ID}`}
-                        strategy="afterInteractive"
-                    />
+            {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
+                <GoogleTagManager
+                    gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
+                />
+            )}
 
-                    <Script id="gtag-init" strategy="afterInteractive">
-                        {`
-                            window.dataLayer = window.dataLayer || [];
-                            function gtag(){dataLayer.push(arguments);}
-                            gtag('js', new Date());
-                            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ''}';
-                            if (GA_ID) {
-                            gtag('config', GA_ID, { page_path: window.location.pathname });
-                            } else {
-                            console.warn('NEXT_PUBLIC_ANALYTICS_ID is missing');
-                            }
-                        `}
-                    </Script>
-                </>
+            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
+                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID} />
             )}
 
             <body style={{ position: 'relative' }}>

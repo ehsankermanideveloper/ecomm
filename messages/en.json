@@ -808,5 +808,9 @@
     "seller-portal-popup-go-to-seller-panel": "Go to Seller Panel",
     "magazine":"4Sough Magazine",
     "off":"Off",
-    "cart-price":"To use this code, your shopping cart amount must be at least 300 Afghanis"
+    "cart-price":"To use this code, your shopping cart amount must be at least 300 Afghanis",
+    "discount-in-price":"Discount in price",
+    "total-sum":"Total sum",
+    "total-payable":"Total payable",
+    "discount-profit":"Your profit from the purchase: {price}"
 }

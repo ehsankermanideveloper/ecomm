@@ -18,10 +18,12 @@ export const Picture: FC<IPictureProps> = (props) => {
             )}
         >
             <Image
-                src={props?.src || ''}
-                alt={props?.alt || ''}
+                src={props?.src as string}
+                alt={props?.alt as string}
                 width={360}
                 height={360}
+                h_={360}
+                w_={360}
                 className="h-full w-full object-cover"
             />
             {props?.children}
