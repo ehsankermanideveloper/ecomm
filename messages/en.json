@@ -403,7 +403,7 @@
     "delivery-instructions": "Delivery Instructions (Optional)",
     "delivery-instructions-title": "Delivery Instructions:",
     "delivery-instructions-placeholder": "Provide detailed instructions for the delivery agent",
-    "address-label": "Label This Address",
+    "address-label": "Label This Address (optional)",
     "address-label-require": "Label address is required",
     "address-label-placeholder": "Enter a label for this address",
     "address-default": "Set this as my default address",

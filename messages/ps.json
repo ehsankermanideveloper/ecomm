@@ -403,7 +403,7 @@
     "delivery-instructions": "د تحویلۍ لارښوونې (اختیاري)",
     "delivery-instructions-title": "د تحویلۍ لارښوونې:",
     "delivery-instructions-placeholder": "د تحویلۍ استازي لپاره مفصلې لارښوونې ورکړئ.",
-    "address-label": "دې ادرس ته یو لیبل ورکړئ.",
+    "address-label": "دې ادرس ته یو لیبل ورکړئ. (اختیاري)",
     "address-label-require": "د ادرس لیبل لازمي دی.",
     "address-label-placeholder": "د دې ادرس لپاره یو لیبل دننه کړئ.",
     "address-default": "دا ادرس زما د پخپله ټاکل شوي ادرس په توګه وټاکئ.",
