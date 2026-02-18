@@ -3,15 +3,17 @@
 import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 
+import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { format } from 'date-fns'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 
+import { Input } from '@/components/form'
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
+import { formatDate } from '@/lib/formateDate'
 import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
@@ -67,11 +69,12 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <input
-                style={{ opacity: '0%', width: 'full', height: '0px' }}
-                autoFocus
+            <Input
+                label={t('select-date-of-birth')}
+                value={date ? formatDate(date) : ''}
+                disabled
             />
-            <div className="m-auto mb-[300px] flex w-full flex-row items-center justify-center">
+            <div className="relative flex w-full justify-center">
                 {userData?.birthDate && (
                     <FaEnDatePicker
                         label={t('select-date-of-birth')}
@@ -80,20 +83,19 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                         value={date}
                         maxDate={`${maxAge}-12-31`}
                         minDate={`${minAge}-01-01`}
+                        isCalendar
                     />
                 )}
             </div>
 
-            <div>
-                <Button
-                    disabled={!date}
-                    type="submit"
-                    variant="default"
-                    className="rounded-xl"
-                >
-                    {t('save-information')}
-                </Button>
-            </div>
+            <Button
+                disabled={!date}
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl"
+            >
+                {t('save-information')}
+            </Button>
         </form>
     )
 }

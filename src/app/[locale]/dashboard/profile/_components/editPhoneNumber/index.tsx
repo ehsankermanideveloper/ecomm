@@ -3,7 +3,7 @@ import useQueryParams from '@/hooks/useQueryParams'
 import type { FC } from 'react'
 import CaptchaForm from './captchaForm'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
-import GetVerificationCodeForm from './GetVerificationCodeForm'
+import GetVerificationCodeForm from '../editEmail/GetVerificationCodeForm'
 
 interface EditPhoneNumberProps {
     handleClose?: () => void

@@ -32,6 +32,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
         setValue,
         formState: { errors },
         setError,
+        watch,
     } = useForm<IFormInput>()
     const { setParam } = useQueryParams()
 
@@ -110,16 +111,14 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     </span>
                 )}
             </div>
-            <div>
-                <Button
-                    disabled={isPending}
-                    type="submit"
-                    variant="default"
-                    className="rounded-xl"
-                >
-                    {t('get-code')}
-                </Button>
-            </div>
+            <Button
+                disabled={isPending || !watch('PhoneNumber')}
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl"
+            >
+                {t('get-code')}
+            </Button>
         </form>
     )
 }

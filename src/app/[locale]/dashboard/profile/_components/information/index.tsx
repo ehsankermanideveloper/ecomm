@@ -36,12 +36,12 @@ export const Information: FC<IInformation> = ({ user, className }) => {
         }
 
         return isSellerPortal ? (
-            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                <Danger size={20} className="text-warning-600" />
+            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-warning-50 bg-warning-100 text-warning-600">
+                <Danger size={20} />
             </div>
         ) : (
-            <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                <Edit size={20} className="text-warning-600" />
+            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                <Edit size={20} />
             </div>
         )
     }
