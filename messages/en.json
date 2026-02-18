@@ -806,12 +806,13 @@
     "seller-portal-popup-title": "You are registered as a seller",
     "seller-portal-popup-description": "Because you are registered as a seller with this phone number, please use your seller panel to update your account information.",
     "seller-portal-popup-go-to-seller-panel": "Go to Seller Panel",
-    "magazine":"4Sough Magazine",
-    "off":"Off",
-    "cart-price":"To use this code, your shopping cart amount must be at least 300 Afghanis",
-    "discount-in-price":"Discount in price",
-    "total-sum":"Total sum",
-    "total-payable":"Total payable",
-    "discount-profit":"Your profit from the purchase: {price}",
-    "apply-discount-code":"Apply discount code"
+    "magazine": "4Sough Magazine",
+    "off": "Off",
+    "cart-price": "To use this code, your shopping cart amount must be at least 300 Afghanis",
+    "discount-in-price": "Discount in price",
+    "total-sum": "Total sum",
+    "total-payable": "Total payable",
+    "discount-profit": "Your profit from the purchase: {price}",
+    "apply-discount-code": "Apply discount code",
+    "products": "products"
 }

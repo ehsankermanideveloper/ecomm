@@ -806,11 +806,12 @@
     "no-results-found": "هیچ نتیجه‌ای یافت نشد",
     "no-results-found-description": "برای یافتن آنچه به دنبال آن هستید، سعی کنید گزینه‌های جستجو یا فیلترهای خود را تغییر دهید.",
     "magazine": "مجله چهارسوق ",
-    "off":"تخفیف",
-    "cart-price":"برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
-    "discount-in-price":"تخفیف در قیمت",
-    "total-sum":"جمع کل",
-    "total-payable":"جمع قابل پرداخت",
-    "discount-profit":"سود شما از خرید: {price}",
-    "apply-discount-code":"اعمال کد تخفیف"
+    "off": "تخفیف",
+    "cart-price": "برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
+    "discount-in-price": "تخفیف در قیمت",
+    "total-sum": "جمع کل",
+    "total-payable": "جمع قابل پرداخت",
+    "discount-profit": "سود شما از خرید: {price}",
+    "apply-discount-code": "اعمال کد تخفیف",
+    "products": "محصولات"
 }
