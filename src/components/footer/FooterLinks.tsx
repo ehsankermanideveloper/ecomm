@@ -93,7 +93,13 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                     index: number
                                 ) => (
                                     <li key={`company-item-${index}`}>
-                                        <Link href={item.link as any}>
+                                        <Link
+                                            style={{
+                                                fontFamily:
+                                                    'DM Sans, sans-serif',
+                                            }}
+                                            href={item.link as any}
+                                        >
                                             {item.name}
                                         </Link>
                                     </li>
