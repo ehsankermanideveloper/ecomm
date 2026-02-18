@@ -1,4 +1,4 @@
-import GetVerificationCodeForm from '@/components/dashboard/CustomerProfile/component/editPhoneNumber/GetVerificationCodeForm'
+import GetVerificationCodeForm from '@/app/[locale]/dashboard/profile/_components/editPhoneNumber/GetVerificationCodeForm'
 import Modal2 from '@/components/modals/modal2'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -64,10 +64,11 @@ export const VerifyEmailProfile: FC<IVerifyEmail> = ({ className }) => {
                 className="z-[999] h-auto w-full max-lg:items-center lg:max-w-sm"
                 component={<GetVerificationCodeForm ttl={ttl} />}
                 trigger={
-                    <Button type='button'
+                    <Button
+                        type="button"
                         className={cn(
                             'ms-2',
-                            ' border border-yellow-500 bg-yellow-50 text-yellow-500 rounded-full h-auto py-1 px-2 text-xs'
+                            'h-auto rounded-full border border-yellow-500 bg-yellow-50 px-2 py-1 text-xs text-yellow-500'
                         )}
                         onClick={handleVerify}
                     >

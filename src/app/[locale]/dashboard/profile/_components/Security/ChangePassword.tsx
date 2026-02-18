@@ -1,6 +1,6 @@
 'use client'
-import ChangePasswordForm from '@/components/dashboard/CustomerProfile/component/ChangePasswordForm'
-import CreatePasswordForm from '@/components/dashboard/CustomerProfile/component/CreatePasswordForm'
+import ChangePasswordForm from '@/app/[locale]/dashboard/profile/_components/ChangePasswordForm'
+import CreatePasswordForm from '@/app/[locale]/dashboard/profile/_components/CreatePasswordForm'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -43,7 +43,7 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                         <Lock size={20} className="text-warning-600" />
                     </div>
                 }
-                className='max-w-md'
+                className="max-w-md"
             />
         </div>
     )

@@ -13,7 +13,7 @@ import { ArrowLeft, Danger } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
+import ModalConfirmDeleteAccount from '../../../app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
@@ -29,8 +29,8 @@ export default function DeleteAccountPage() {
 
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
-        ? new Date(userData.deletionRequestCreatedAt)
-        : new Date(),
+            ? new Date(userData.deletionRequestCreatedAt)
+            : new Date(),
         {
             dateFormat: isJalali ? 'MMMM d, yyyy' : 'MMM d, yyyy',
             timeFormat: 'HH:mm',

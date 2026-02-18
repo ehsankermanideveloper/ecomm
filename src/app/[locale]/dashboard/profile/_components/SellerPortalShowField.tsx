@@ -2,7 +2,7 @@
 
 import { useState, type FC } from 'react'
 import { VerifyStatus } from '@/_types/user'
-import ShowField from './ShowField'
+import ShowField from './information/ShowField'
 import SellerPortalPopup from './SellerPortalPopup'
 import type { ReactNode } from 'react'
 
@@ -15,6 +15,7 @@ interface SellerPortalShowFieldProps {
     value?: string | ReactNode
     className?: string
     modalName?: ReactNode
+    Icon?: ReactNode
     valueStyle?: React.CSSProperties
     sellerPortal?: boolean
 }
@@ -28,6 +29,7 @@ const SellerPortalShowField: FC<SellerPortalShowFieldProps> = ({
     modalName,
     valueStyle,
     sellerPortal = false,
+    Icon,
 }) => {
     const isSellerPortal = sellerPortal === true
 
@@ -48,6 +50,7 @@ const SellerPortalShowField: FC<SellerPortalShowFieldProps> = ({
             className={className}
             modalName={modalName}
             valueStyle={valueStyle}
+            Icon={Icon}
         />
     )
 }
