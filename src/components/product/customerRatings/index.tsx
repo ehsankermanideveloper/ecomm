@@ -70,7 +70,7 @@ export default function CustomerRatings({ total }: { total: number }) {
 
                             <ReviewCount
                                 rate={Number(data?.result?.avg)}
-                                number={data?.result?.total ?? 0}
+                                number={data?.result?.total}
                                 sizeStar={20}
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
@@ -106,20 +106,19 @@ export default function CustomerRatings({ total }: { total: number }) {
                         </>
                     )}
 
-                    {!!data?.result?.avg && (
-                        <div className="hidden gap-5 text-sm font-semibold md:flex">
-                            <Button
-                                type="button"
-                                onClick={() => {
-                                    if (user) setOpen(true)
-                                    else {
-                                        setModal('auth')
-                                    }
-                                }}
-                            >
-                                {t('writeAReview')}
-                            </Button>
-
+                    <div className="hidden gap-5 text-sm font-semibold md:flex">
+                        <Button
+                            type="button"
+                            onClick={() => {
+                                if (user) setOpen(true)
+                                else {
+                                    setModal('auth')
+                                }
+                            }}
+                        >
+                            {t('writeAReview')}
+                        </Button>
+                        {!!data?.result?.avg && (
                             <Button
                                 type="button"
                                 variant="outline"
@@ -128,8 +127,8 @@ export default function CustomerRatings({ total }: { total: number }) {
                             >
                                 {t('see-all-reviews')} ({total})
                             </Button>
-                        </div>
-                    )}
+                        )}
+                    </div>
                 </div>
 
                 {open && (
