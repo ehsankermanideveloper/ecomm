@@ -96,7 +96,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             </div>
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    className="w-full"
+                    className="w-full [&_input]:text-start"
                     placeholder={t('phone-number')}
                     label={t('phone-number')}
                     autoFocus
@@ -104,6 +104,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                         validate: validateInput,
                     })}
                     icon={<CallCalling size={20} variant="Outline" />}
+                    dir="ltr"
                 />
                 {errors.PhoneNumber && (
                     <span className="text-red-500">

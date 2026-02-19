@@ -1,13 +1,14 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
-import useUserData from '@/queries/user/useUserData'
-import useUser from '@/queries/user/useUserData'
+import {
+    default as useUser,
+    default as useUserData,
+} from '@/queries/user/useUserData'
 
 import { useTranslations } from 'next-intl'
 import { useEffect, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import { toast } from 'react-toastify'
 
 interface EditFirstLastNameProps {
     handleClose?: () => void
@@ -78,11 +79,13 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 label={t('last-name')}
                 error={errors?.lastName?.message}
             />
-            <div className="w-full">
-                <Button type="submit" variant="default" className="rounded-xl">
-                    {t('save')}
-                </Button>
-            </div>
+            <Button
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl"
+            >
+                {t('save')}
+            </Button>
         </form>
     )
 }

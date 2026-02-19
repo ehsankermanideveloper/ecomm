@@ -14,13 +14,12 @@ import { toast } from 'react-toastify'
 
 interface IAccountDelete {
     className?: string
-    userData?: InitUserDataType['user']
 }
 
-export const AccountDelete: FC<IAccountDelete> = ({ className, userData }) => {
+export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     const router = useRouter()
     const t = useTranslations()
-    const { refetch } = useUserData()
+    const { refetch, userData } = useUserData()
     const { date, time } = useLocaleDateFNS(new Date(), {
         dateFormat: 'd MMMM, yyyy',
         timeFormat: 'HH:mm',

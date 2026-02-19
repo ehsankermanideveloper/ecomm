@@ -3,6 +3,7 @@ import ChangePasswordForm from '@/app/[locale]/dashboard/profile/_components/Cha
 import CreatePasswordForm from '@/app/[locale]/dashboard/profile/_components/CreatePasswordForm'
 import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
+import { formatDate } from '@/lib/formateDate'
 import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
 import { Lock } from 'iconsax-react'
@@ -23,7 +24,17 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                 <strong className="font-semibold text-grayscale-900">
                     {t('password')}
                 </strong>
-                <p>{t('security-description')}</p>
+                <p>
+                    {userData === undefined
+                        ? ''
+                        : !userData?.hasPassword
+                          ? t('security-description')
+                          : userData?.passwordUpdatedAt
+                            ? t('last-password-change', {
+                                  time: formatDate(userData?.passwordUpdatedAt),
+                              })
+                            : t('security-description')}
+                </p>
             </div>
             <Modal2
                 trigger={

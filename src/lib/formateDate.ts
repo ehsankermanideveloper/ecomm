@@ -1,3 +1,4 @@
+import { Locale } from '@/i18n/routing'
 import { format, getMonth } from 'date-fns-jalali'
 
 // Afghan (Dari/Persian Afghanistan) month names
@@ -48,8 +49,6 @@ const latinMonths = [
     'December',
 ]
 
-export type LocaleType = 'fa-AF' | 'ps' | 'en'
-
 /**
  * Format date using Afghan month names
  * @param date - The date to format (string, Date, or number)
@@ -60,7 +59,7 @@ export type LocaleType = 'fa-AF' | 'ps' | 'en'
 export function formatDate(
     date: string | Date | number,
     formatStr: string = 'dd MMMM yyyy',
-    locale: LocaleType = 'fa-AF'
+    locale: Locale = 'fa-AF'
 ): string {
     const parsedDate = new Date(date)
 

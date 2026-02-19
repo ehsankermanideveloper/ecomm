@@ -14,14 +14,22 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
     const t = useTranslations()
     return (
         <SectionDivider
-            title={t("terms-&-conditions")}
+            title={t('terms-&-conditions')}
             className={cn('grid gap-2 text-primary-600', className)}
         >
-            <Link href={'/policy'} className="flex items-center gap-1">
+            <Link
+                href={'/policy'}
+                className="flex items-center gap-1"
+                target="_blank"
+            >
                 <span>{t('privacy-policy')}</span>
                 <Send2 />
             </Link>
-            <Link href={'/policy'} className="flex items-center gap-1">
+            <Link
+                href={'/policy'}
+                className="flex items-center gap-1"
+                target="_blank"
+            >
                 <span>{t('Terms-of-Use')}</span>
                 <Send2 />
             </Link>

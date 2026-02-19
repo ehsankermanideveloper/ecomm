@@ -7,25 +7,39 @@ import EditFirstLastName from '@/app/[locale]/dashboard/profile/_components/Edit
 import EditPhoneNumber from '@/app/[locale]/dashboard/profile/_components/editPhoneNumber'
 import SellerPortalShowField from '@/app/[locale]/dashboard/profile/_components/SellerPortalShowField'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
-import { Calendar, Danger, Edit, IconProps, Sms, User } from 'iconsax-react'
+import { Calendar1, Danger, Edit, IconProps, Sms, User } from 'iconsax-react'
 import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
+import useUserData from '@/queries/user/useUserData'
+import AvatarUpload from '@/components/avatarUpload'
 
 interface IInformation {
     className?: string
-    user?: InitUserDataType | null
 }
 
-export const Information: FC<IInformation> = ({ user, className }) => {
+export const Information: FC<IInformation> = ({ className }) => {
     const query = useSearchParams()
     const status = query.get('status') === 'edit'
     const t = useTranslations()
-    const sellerPortal = user?.sellerPortal
+    const { updateUserData, refetch, user } = useUserData()
 
+    const sellerPortal = user?.sellerPortal
     const userData = user?.user
+
+    const handleUserAvatar = (avatarUrl: string) => {
+        if (!avatarUrl) return
+        updateUserData(
+            { avatarUrl },
+            {
+                onSuccess(data, variables, context) {
+                    if (data.success) refetch()
+                },
+            }
+        )
+    }
 
     const getModalIcon = (
         isSellerPortal: boolean,
@@ -49,17 +63,23 @@ export const Information: FC<IInformation> = ({ user, className }) => {
     const iconProps: IconProps = {
         variant: 'Outline',
         size: 20,
-        className: 'text-grayscale-950',
     }
 
     return (
         <>
             <div className="space-y-5">
-                <Avatar
+                {/* <Avatar
                     src={userData?.avatarUrl as string}
                     alt=""
                     className="h-24 w-24"
                     fallback={<User size={44} className="text-grayscale-700" />}
+                /> */}
+
+                <AvatarUpload
+                    onFileSelect={(e) => {
+                        if (e.link) handleUserAvatar(e.link)
+                    }}
+                    url={userData?.avatarUrl ?? ''}
                 />
 
                 <SectionDivider title={t('person-info')}>
@@ -101,7 +121,7 @@ export const Information: FC<IInformation> = ({ user, className }) => {
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <SellerPortalShowField
-                    Icon={<Calendar {...iconProps} />}
+                    Icon={<Calendar1 {...iconProps} />}
                     label={
                         userData?.hasPassword
                             ? t('password-change')
@@ -128,7 +148,7 @@ export const Information: FC<IInformation> = ({ user, className }) => {
                     status={VerifyStatus.REJECTED}
                 /> */}
                     <SellerPortalShowField
-                        Icon={<Calendar {...iconProps} />}
+                        Icon={<Calendar1 {...iconProps} />}
                         label={t('birthday-your')}
                         value={
                             <ShowDateAndTime

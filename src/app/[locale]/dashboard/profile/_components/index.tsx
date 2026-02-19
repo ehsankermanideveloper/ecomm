@@ -14,11 +14,7 @@ interface CustomerProfileProps {}
 
 const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
     const t = useTranslations()
-    const { userData, user } = useUserData()
-
-    // useEffect(() => {
-    //     refetch()
-    // }, [])
+    const { userData } = useUserData()
 
     if (!userData) return
 
@@ -32,11 +28,11 @@ const CustomerProfile: FC<CustomerProfileProps> = ({}) => {
                     {t('profileManagement-description')}
                 </p>
             </div>
-            <Information user={user} />
+            <Information />
             <Security />
             <Setting />
 
-            <AccountDelete userData={userData} />
+            <AccountDelete />
 
             <Privacy />
         </LayoutMobile>

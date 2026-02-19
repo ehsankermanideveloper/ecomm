@@ -832,5 +832,6 @@
     "add-email": "Add Email",
     "change-email": "Change Email",
     "verify-new-email": "Verify New Email",
-    "enter-6-digit": "Enter the {count}-digit code sent to"
+    "enter-6-digit": "Enter the {count}-digit code sent to",
+    "last-password-change": "Last password change {time}."
 }

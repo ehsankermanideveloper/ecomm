@@ -830,5 +830,6 @@
     "add-email": "ایمیل اضافه کړئ",
     "change-email": "ایمیل بدل کړئ",
     "verify-new-email": "نوی برېښنالیک تایید کړئ",
-    "enter-6-digit": "هغه {count} عددي کوډ دننه کړئ چې لیږل شوی دی"
+    "enter-6-digit": "هغه {count} عددي کوډ دننه کړئ چې لیږل شوی دی",
+    "last-password-change": "د پټنوم وروستی بدلون {time}."
 }
