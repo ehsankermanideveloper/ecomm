@@ -5,27 +5,22 @@ import ModalWriteReview from '@/components/modals/writeReview'
 import ProgressbarProductRating from '@/components/progress/product-rating'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
-import { useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ReviewCount from '../reviewCount'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from 'usehooks-ts'
 
-export default function CustomerRatings({
-    total,
-    showAllButton = true,
-}: {
-    total: number
-    showAllButton?: boolean
-}) {
+export default function CustomerRatings({ total }: { total: number }) {
     const t = useTranslations()
-    const translateProduct = useTranslations()
     const router = useRouter()
     const { slug } = useParams()
+    const pathname = usePathname()
+    const isReviewPage = pathname.includes('reviews/')
     const [open, setOpen] = useState(false)
 
     const productInstanceSlug = slug as string
@@ -39,14 +34,16 @@ export default function CustomerRatings({
     const isLowerMd = useMediaQuery('(max-width: 768px)')
 
     const handleViewAll = () => {
-        // @ts-expect-error
-        router.push(`/reviews/${productInstanceSlug}`)
+        router.push({
+            pathname: `/reviews/[slug]`,
+            params: { slug: productInstanceSlug },
+        })
     }
 
     return (
         <section className="flex flex-col gap-4 md:gap-8">
             <h3 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
-                {translateProduct('customer-review')}
+                {t('customer-review')}
             </h3>
 
             <div className="flex items-start">
@@ -124,7 +121,7 @@ export default function CustomerRatings({
                         >
                             {t('writeAReview')}
                         </Button>
-                        {!!data?.result?.avg && showAllButton && (
+                        {!isReviewPage && data?.result?.avg && (
                             <Button
                                 type="button"
                                 variant="outline"
