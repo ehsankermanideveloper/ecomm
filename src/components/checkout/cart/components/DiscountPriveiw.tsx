@@ -13,7 +13,7 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
     const discountPrice = discountCode?.discount?.value
         ? Number(summary?.discount?.fixed?.value) -
           Number(discountCode?.discount?.value)
-        : summary?.discount?.fixed?.value
+        : (summary?.discount?.fixed?.value as number)
     const symbol = total?.fixed?.currency?.symbol
     return (
         <div className="w-full space-y-2 text-sm">
@@ -22,21 +22,26 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
             </p>
 
             <div className="space-y-2 ps-4 text-sm font-normal text-grayscale-950">
-                <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1">
-                        <ShoppingBag size={20} /> {t('discount-in-price')}
-                    </span>
-                    <span className="font-semibold">
-                        {!discountPrice ? (
-                            t('discount-no')
-                        ) : (
-                            <span className="flex items-center gap-1" dir="ltr">
-                                - <span>{symbol}</span>{' '}
-                                <span>{discountPrice}</span>
-                            </span>
-                        )}
-                    </span>
-                </div>
+                {(discountPrice as number) > 0 && (
+                    <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1">
+                            <ShoppingBag size={20} /> {t('discount-in-price')}
+                        </span>
+                        <span className="font-semibold">
+                            {!discountPrice ? (
+                                t('discount-no')
+                            ) : (
+                                <span
+                                    className="flex items-center gap-1"
+                                    dir="ltr"
+                                >
+                                    - <span>{symbol}</span>{' '}
+                                    <span>{discountPrice}</span>
+                                </span>
+                            )}
+                        </span>
+                    </div>
+                )}
 
                 {discountCode && (
                     <div className="flex items-center justify-between">

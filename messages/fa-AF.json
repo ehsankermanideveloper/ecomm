@@ -404,7 +404,7 @@
     "delivery-instructions": "دستورالعمل‌های تحویل (اختیاری)",
     "delivery-instructions-title": "دستورالعمل‌های تحویل:",
     "delivery-instructions-placeholder": "دستورالعمل‌های دقیق برای مأمور تحویل ارائه دهید.",
-    "address-label": "برای این آدرس یک برچسب تعیین کنید.",
+    "address-label": " برای این آدرس یک برچسب تعیین کنید.(اختیاری)",
     "address-label-require": "تعیین برچسب برای آدرس الزامی است.",
     "address-label-placeholder": "یک برچسب برای این آدرس وارد کنید.",
     "address-default": "این آدرس را به عنوان پیش‌فرض تنظیم کنید.",
@@ -840,5 +840,7 @@
     "discount-in-price": "تخفیف در قیمت",
     "total-sum": "جمع کل",
     "total-payable": "جمع قابل پرداخت",
-    "discount-profit": "سود شما از خرید: {price}"
+    "discount-profit": "سود شما از خرید: {price}",
+    "apply-discount-code": "اعمال کد تخفیف",
+    "products": "محصولات"
 }
