@@ -829,5 +829,8 @@
     "placeholder-phone-number": "Enter your phone number",
     "go-seller-panel": "Go to Seller Panel",
     "enter-new-email": "Enter New Email",
-    "add-email": "Add Email"
+    "add-email": "Add Email",
+    "change-email": "Change Email",
+    "verify-new-email": "Verify New Email",
+    "enter-6-digit": "Enter the {count}-digit code sent to"
 }

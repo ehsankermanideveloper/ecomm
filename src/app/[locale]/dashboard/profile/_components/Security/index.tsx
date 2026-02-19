@@ -14,12 +14,15 @@ interface ISecurity {
 export const Security: FC<ISecurity> = ({ className }) => {
     const t = useTranslations()
     return (
-        <SectionDivider title={t('security')} className={cn('grid gap-5', className)}>
+        <SectionDivider
+            title={t('security')}
+            className={cn('grid gap-5', className)}
+        >
             <ChangePassword />
 
-            <Login2FA />
+            {/* <Login2FA /> */}
 
-            <KYC2FA />
+            {/* <KYC2FA /> */}
         </SectionDivider>
     )
 }

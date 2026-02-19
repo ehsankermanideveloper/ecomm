@@ -4,6 +4,12 @@ import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
+export enum ThemeEnum {
+    SYSTEM = 'system',
+    DARK = 'dark',
+    LIGHT = 'light',
+}
+
 export const getUserDataInit =
     async (): Promise<Response<InitUserDataType> | null> => {
         const token = await getSession()
@@ -23,6 +29,8 @@ export type UpdateUserDataProps = {
     birthDate?: string
     idNumber?: string
     email?: string
+    signInPreference?: 'otp'
+    theme?: ThemeEnum
 }
 export type UpdateUserDataResultProps = {
     success: boolean
@@ -93,10 +101,13 @@ export const changePasswordAPI = async (
 export const changeLanguageAPI = async (
     language: LocaleCode
 ): Promise<null> => {
-    const response = await fetchWithAuth(`/v1/user/change-language/${language}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-    })
+    const response = await fetchWithAuth(
+        `/v1/user/change-language/${language}`,
+        {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+        }
+    )
     return await response.json()
 }
 

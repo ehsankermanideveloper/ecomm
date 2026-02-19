@@ -10,10 +10,8 @@ import { SubmitHandler, useForm } from 'react-hook-form'
 // @ts-ignore
 import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 
-import { Input } from '@/components/form'
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
-import { formatDate } from '@/lib/formateDate'
 import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
@@ -69,11 +67,11 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <Input
+            {/* <Input
                 label={t('select-date-of-birth')}
                 value={date ? formatDate(date) : ''}
                 disabled
-            />
+            /> */}
             <div className="relative flex w-full justify-center">
                 {userData?.birthDate && (
                     <FaEnDatePicker
@@ -83,7 +81,6 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                         value={date}
                         maxDate={`${maxAge}-12-31`}
                         minDate={`${minAge}-01-01`}
-                        isCalendar
                     />
                 )}
             </div>

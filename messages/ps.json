@@ -827,5 +827,8 @@
     "placeholder-phone-number": "شماره تلفن خود را وارد کنید",
     "go-seller-panel": "د پلورونکي پینل ته لاړ شئ",
     "enter-new-email": "نوی ایمیل ولیکئ",
-    "add-email": "ایمیل اضافه کړئ"
+    "add-email": "ایمیل اضافه کړئ",
+    "change-email": "ایمیل بدل کړئ",
+    "verify-new-email": "نوی برېښنالیک تایید کړئ",
+    "enter-6-digit": "هغه {count} عددي کوډ دننه کړئ چې لیږل شوی دی"
 }

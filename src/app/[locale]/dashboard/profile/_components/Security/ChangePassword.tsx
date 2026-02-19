@@ -39,8 +39,8 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                         : CreatePasswordForm
                 }
                 modalName={
-                    <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                        <Lock size={20} className="text-warning-600" />
+                    <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                        <Lock size={20} />
                     </div>
                 }
                 className="max-w-md"

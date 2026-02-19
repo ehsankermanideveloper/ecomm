@@ -828,5 +828,8 @@
     "placeholder-phone-number": "شماره تلفن خود را وارد کنید",
     "go-seller-panel": "برو به پنل فروشنده",
     "enter-new-email": "ایمیل جدید را وارد کنید",
-    "add-email": "اضافه کردن ایمیل"
+    "add-email": "اضافه کردن ایمیل",
+    "change-email": "تغییر ایمیل",
+    "verify-new-email": "ایمیل جدید را تأیید کنید",
+    "enter-6-digit": "کد رقمی {count} ارسال شده را وارد کنید"
 }

@@ -1,20 +1,21 @@
 'use client'
-import useQueryParams from '@/hooks/useQueryParams'
 
 import { Button } from '@/components/ui/button'
 import { verifyEmailOrPhoneAPI } from '@/queries/user/getUserData'
+import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import OtpInput from 'react-otp-input'
-import { useMutation } from '@tanstack/react-query'
 
+import { FormType } from '@/components/auth/AuthModal'
+import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import useUserData from '@/queries/user/useUserData'
 import { toast } from 'react-toastify'
-import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import { FormType } from '@/components/auth/AuthModal'
+import CircularTimer from '../CircularTimer'
+import { cn } from '@/lib/utils'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -30,12 +31,13 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
 }) => {
     const { locale } = useParams()
     const t = useTranslations()
-    const translateAuth = useTranslations()
     const { refetch: refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
     const { push } = useRouter()
-    const { param, setParamsFn } = useParamsData()
+    const { param, setParamsFn, clearParams } = useParamsData()
     const [timeLeft, setTimeLeft] = useState<number>(120)
+
+    const [isResend, setIsResend] = useState<boolean>(false)
 
     const {
         handleSubmit,
@@ -96,65 +98,107 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }
 
     return (
-        <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col items-start justify-center gap-4"
-        >
-            <div
-                className="mx-auto w-fit justify-center"
-                style={{ direction: 'ltr' }}
-            >
-                <label className="text-sm font-medium text-[#3E5D66]">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+            <div>
+                <strong className="text-lg font-semibold text-grayscale-950">
+                    {t('verify-new-email')}
+                </strong>
+                <p className="text-sm text-grayscale-700">
+                    {t('enter-6-digit', { count: 6 })}
+                </p>
+                <p className="text-sm text-primary-500">
+                    {param(ParamsEnum.emailOrPhoneNumber)}
+                </p>
+            </div>
+            <div className="justify-center">
+                {/* <label className="text-sm font-medium text-[#3E5D66]">
                     {t('verify-code-number')}
-                </label>
-                <OtpInput
-                    value={otp || ''}
-                    onChange={setOtp}
-                    shouldAutoFocus
-                    numInputs={6}
-                    renderSeparator={<span className="w-2"></span>}
-                    inputType="tel"
-                    renderInput={(props, index) => (
-                        <input
-                            {...props}
-                            className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
-                                otp?.length === 6
-                                    ? isError
-                                        ? '!border-error !text-error'
+                </label> */}
+                <div dir="ltr" className="mx-auto w-fit">
+                    <OtpInput
+                        value={otp || ''}
+                        onChange={setOtp}
+                        shouldAutoFocus
+                        numInputs={6}
+                        renderSeparator={<span className="w-2"></span>}
+                        inputType="tel"
+                        renderInput={(props, index) => (
+                            <input
+                                {...props}
+                                className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                                    otp?.length === 6
+                                        ? isError
+                                            ? '!border-error !text-error'
+                                            : ''
                                         : ''
-                                    : ''
-                            }`}
-                            placeholder="-"
-                            onInput={(e) => {
-                                e.currentTarget.style.borderColor = '#3570DB'
-                                e.currentTarget.style.color = '#3570DB'
-                            }}
-                            onChange={(e) => {
-                                const value = convertToEnglishDigits(
-                                    e.target.value
-                                )
-                                e.target.value = value
-                                props.onChange?.({
-                                    ...e,
-                                    target: {
-                                        ...e.target,
-                                        value,
-                                    },
-                                })
-                            }}
-                        />
-                    )}
-                    inputStyle={{
-                        direction: 'ltr',
-                        width: 48,
-                        height: 48,
-                        borderRadius: 12,
-                        fontSize: 20,
-                    }}
-                />
+                                }`}
+                                placeholder="-"
+                                onInput={(e) => {
+                                    e.currentTarget.style.borderColor =
+                                        '#3570DB'
+                                    e.currentTarget.style.color = '#3570DB'
+                                }}
+                                onChange={(e) => {
+                                    const value = convertToEnglishDigits(
+                                        e.target.value
+                                    )
+                                    e.target.value = value
+                                    props.onChange?.({
+                                        ...e,
+                                        target: {
+                                            ...e.target,
+                                            value,
+                                        },
+                                    })
+                                }}
+                            />
+                        )}
+                        inputStyle={{
+                            direction: 'ltr',
+                            width: 48,
+                            height: 48,
+                            borderRadius: 12,
+                            fontSize: 20,
+                        }}
+                    />
+                </div>
                 {errors.code && (
                     <span className="text-red-500">{errors.code.message}</span>
                 )}
+            </div>
+            <div className="flex justify-center py-4">
+                <CircularTimer
+                    size={70}
+                    strokeWidth={2}
+                    initialSeconds={120}
+                    onChange={(remainingSeconds) => {
+                        if (remainingSeconds === 0) setIsResend(true)
+                    }}
+                />
+            </div>
+            <div className="flex justify-center">
+                <span className="text-grayscale-700" dir="rtl">
+                    {t.rich('otp-resend', {
+                        time: formatTime(timeLeft),
+                        button: (chunks) => (
+                            <button
+                                type="button"
+                                className={cn(
+                                    isResend ? 'text-primary-600' : ''
+                                )}
+                                onClick={() => {
+                                    setParamsFn({
+                                        formType: FormType.captchaCode,
+                                    })
+                                    setIsResend(false)
+                                }}
+                                disabled={!isResend}
+                            >
+                                {chunks}
+                            </button>
+                        ),
+                    })}
+                </span>
             </div>
             <Button
                 type="submit"
@@ -164,10 +208,20 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             >
                 {t('verify')}
             </Button>
+            <Button
+                type="button"
+                variant="secondary"
+                className="w-full rounded-xl"
+                onClick={() => {
+                    clearParams()
+                }}
+            >
+                {t('change-email')}
+            </Button>
 
-            {timeLeft === 0 ? (
+            {/* {timeLeft === 0 ? (
                 <span className="mx-auto text-[#6D6D6D]">
-                    {translateAuth.rich('otp-resend', {
+                    {t.rich('otp-resend', {
                         button: (chunks) => (
                             <button
                                 type="button"
@@ -186,14 +240,14 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 </span>
             ) : (
                 <span className="mx-auto text-[#6D6D6D]">
-                    {translateAuth.rich('otp-time', {
+                    {t.rich('otp-time', {
                         bold: (chunks) => (
                             <strong className="text-black">{chunks}</strong>
                         ),
                         time: formatTime(timeLeft),
                     })}
                 </span>
-            )}
+            )} */}
         </form>
     )
 }
