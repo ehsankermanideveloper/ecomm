@@ -15,7 +15,13 @@ import ReviewCount from '../reviewCount'
 import { Button } from '@/components/ui/button'
 import { useMediaQuery } from 'usehooks-ts'
 
-export default function CustomerRatings({ total }: { total: number }) {
+export default function CustomerRatings({
+    total,
+    showAllButton = true,
+}: {
+    total: number
+    showAllButton?: boolean
+}) {
     const t = useTranslations()
     const translateProduct = useTranslations()
     const router = useRouter()
@@ -118,7 +124,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         >
                             {t('writeAReview')}
                         </Button>
-                        {!!data?.result?.avg && (
+                        {!!data?.result?.avg && showAllButton && (
                             <Button
                                 type="button"
                                 variant="outline"
