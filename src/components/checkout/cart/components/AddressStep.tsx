@@ -13,11 +13,11 @@ export default function AddressStep() {
     const { addresses } = useAddresses()
     return (
         <GoogleProvider>
-            <div className="relative mb-5 flex w-full flex-col lg:max-h-[60vh] lg:gap-5">
+            <div className="relative mb-5 flex w-full flex-col lg:max-h-[60vh] lg:gap-5 ">
                 {!isDesktop && (
                     <AddNewAddressBtn addToCart className=" w-full my-4" />
                 )}
-                <div className="overflow-y-auto lg:pe-5">
+                <div className="overflow-y-auto lg:pe-5 ">
                     <ChooseAnAddress
                         addresses={addresses?.result as AddressType[]}
                         addressId={cart?.address?.id}

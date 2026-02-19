@@ -5,7 +5,7 @@ import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { HuobiToken } from 'iconsax-react'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { FC, useId } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import CarouselProducts from '../carousels/products'
@@ -44,7 +44,6 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
     return (
         <ContainerPrimary className={cn('max-lg:!px-0', props?.className)}>
             <CarouselProducts
-               
                 title={props?.title}
                 subTitle={props?.subTitle ?? props?.description}
                 icon={
@@ -59,7 +58,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                 }}
                 responsive={responsive}
                 className="lg:!px-0"
-                unmountClassName='[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]'
+                unmountClassName="[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]"
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>
@@ -79,14 +78,18 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                             >
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
                                     <Image
-                                        src={product?.gallery?.[0]?.url ?? ''}
+                                        src={
+                                            product?.gallery?.[0]?.url as string
+                                        }
                                         className="inline-block h-[72px] w-[72px] rounded-xl"
                                         width={72}
                                         height={72}
+                                        h_={72}
+                                        w_={72}
                                         alt=""
                                     />
-                                    <h3 className="text-sm text-grayscale-950 max-lg:line-clamp-1">
-                                        {product?.title}
+                                    <h3 className="line-clamp-1 block text-nowrap text-sm text-grayscale-950">
+                                        {product?.productName}
                                     </h3>
                                 </div>
                             </Link>

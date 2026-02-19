@@ -1,19 +1,54 @@
+import MegaMenu from '@/components/megaMenu'
 import HeadUp from './HeadUp'
 
-import { Skeleton } from '@/components/ui/skeleton'
 import { Locale } from '@/i18n/routing'
-import dynamic from 'next/dynamic'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import { ArrowLeft2 } from 'iconsax-react'
+import Image from '@/components/image'
+import Link from 'next/link'
+export default function DesktopHeader({
+    locale,
+    categoryTree,
+}: {
+    locale: Locale
+    categoryTree: MenuTreeCategoriesItemType[]
+}) {
+    const MenuItem = ({
+        categoryTree,
+    }: {
+        categoryTree: MenuTreeCategoriesItemType[]
+    }) => {
+        return categoryTree?.map((item) => {
+            const name = item?.name ?? ''
 
-export default function DesktopHeader({ locale }: { locale: Locale }) {
-    const MegaMenu = dynamic(() => import('@/components/megaMenu/index'), {
-        ssr: false,
-        loading: () => (
-            <section className="w-full overflow-hidden">
-                {' '}
-                <Skeleton className="h-10 w-full rounded-xl" />
-            </section>
-        ),
-    })
+            return (
+                <>
+                    <li key={item?.id} className="w-full pe-6">
+                        <Link href={`/search/${item?.slug}`}>
+                            <Image
+                                unoptimized
+                                src={item.icon?.link as string}
+                                alt=""
+                                width={20}
+                                height={20}
+                            />
+                            <p>{name}</p>
+                            {item?.children?.length ? <ArrowLeft2 /> : ''}
+                        </Link>
+                    </li>
+                    {item?.children && (
+                        <MenuItem categoryTree={item?.children} />
+                    )}
+                </>
+            )
+        })
+    }
+
+    const categories = (
+        <ul className={'hidden'}>
+            <MenuItem categoryTree={categoryTree} />
+        </ul>
+    )
 
     return (
         <>
@@ -21,7 +56,8 @@ export default function DesktopHeader({ locale }: { locale: Locale }) {
                 <HeadUp locale={locale} />
             </div>
             <section className="z-10 hidden flex-col lg:flex">
-                <MegaMenu />
+                {categories}
+                <MegaMenu categoryTree={categoryTree} />
             </section>
         </>
     )

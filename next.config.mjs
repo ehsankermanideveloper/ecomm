@@ -2,12 +2,12 @@ import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
 
 const withNextIntl = createNextIntlPlugin()
-const withPWAConfig = withPWA({
-    dest: 'public',
-    disable: false,
-    register: true,
-    skipWaiting: true,
-})
+// const withPWAConfig = withPWA({
+//     dest: 'public',
+//     disable: false,
+//     register: true,
+//     skipWaiting: true,
+// })
 
 const sites = process.env.NEXT_PUBLIC_CONFIG_IMAGE_URL
 const domains = sites ? sites.split(',') : []
@@ -19,19 +19,7 @@ const nextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
-                hostname: 'lian.storage.c2.liara.space',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
                 hostname: 'api.4sough.shop',
-                port: '',
-                pathname: '/**',
-            },
-            {
-                protocol: 'https',
-                hostname: 'stage-4sough-core.liara.run',
                 port: '',
                 pathname: '/**',
             },
@@ -78,7 +66,9 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    },
+    }
 }
 
-export default withNextIntl(withPWAConfig(nextConfig))
+// export default withNextIntl(withPWAConfig(nextConfig))
+
+export default withNextIntl(nextConfig)

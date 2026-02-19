@@ -63,6 +63,7 @@ export type Product = {
     status: number
     countInstances: number
     categoryId: string
+    formattedPrice: FormattedPrice
     brandId: string
     authorId: string
     galleries: Galleries[]
@@ -135,6 +136,7 @@ export type SuggestedInstanceProps = {
             html: string
         }
         storeSalesCount: number
+        storeActiveProducts: number
         address: {
             isActive: boolean
             id: string

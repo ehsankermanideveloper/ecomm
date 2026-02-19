@@ -30,16 +30,20 @@ export type MenuTreeCategoriesItemType = {
     children?: MenuTreeCategoriesItemType[]
 }
 
+export const getCategoryTree = async (
+    locale?: string
+): Promise<Response<MenuTreeCategoriesItemType[]>> => {
+    return await fetchWithAuth('/v1/categories/tree', {
+        headers: locale ? { 'Accept-Language': locale } : {},
+        next: { revalidate: 2 * 60 },
+    }).then((r) => r.json())
+}
+
 export default function useMegaCategories(locale?: string) {
     return useQuery({
         queryKey: ['megaCategories', locale],
         refetchOnMount: false,
         refetchOnWindowFocus: false,
-        queryFn: async (): Promise<Response<MenuTreeCategoriesItemType[]>> => {
-            return await fetchWithAuth('/v1/categories/tree', {
-                headers: locale ? { 'Accept-Language': locale } : {},
-                next: { revalidate: 2 * 60 },
-            }).then((r) => r.json())
-        },
+        queryFn: async () => await getCategoryTree(locale),
     })
 }
