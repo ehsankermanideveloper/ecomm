@@ -834,6 +834,7 @@
     "add-email": "Add Email",
     "change-email": "Change Email",
     "verify-new-email": "Verify New Email",
+    "verify-new-phone": "Verify New Phone",
     "enter-6-digit": "Enter the {count}-digit code sent to",
     "last-password-change": "Last password change {time}.",
     "magazine": "4Sough Magazine",
@@ -848,5 +849,6 @@
     "active": "Active",
     "inactive": "Inactive",
     "suspend": "Suspend",
-    "sorry-go": "We are sorry to see you go."
+    "sorry-go": "We are sorry to see you go.",
+    "change-phone": "Change phone"
 }

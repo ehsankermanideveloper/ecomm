@@ -101,7 +101,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
                 <strong className="text-lg font-semibold text-grayscale-950">
-                    {t('verify-new-email')}
+                    {param(ParamsEnum.emailOrPhoneNumber)
+                        ? t('verify-new-email')
+                        : t('verify-new-phone')}
                 </strong>
                 <p className="text-sm text-grayscale-700">
                     {t('enter-6-digit', { count: 6 })}
@@ -216,7 +218,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     clearParams()
                 }}
             >
-                {t('change-email')}
+                {param(ParamsEnum.emailOrPhoneNumber)
+                    ? t('change-email')
+                    : t('change-phone')}
             </Button>
 
             {/* {timeLeft === 0 ? (

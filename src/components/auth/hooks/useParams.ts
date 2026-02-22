@@ -31,6 +31,7 @@ export enum ParamsEnum {
     needCaptcha = 'needCaptcha',
     type = 'type',
     formType = 'formType',
+    form = 'form',
     emailOrPhoneNumber = 'emailOrPhoneNumber',
     codeTime = 'codeTime',
     backUrl = 'backUrl',
