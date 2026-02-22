@@ -44,7 +44,7 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                         ({ icon, title, description }, index) => (
                             <div
                                 key={`cart-item-${index}`}
-                                className="flex flex-col gap-2 rounded-2xl bg-primary-500 p-6 font-medium text-white lg:gap-4"
+                                className="flex flex-col gap-2 rounded-2xl bg-primary-600 p-6 font-medium text-white lg:gap-4"
                                 style={{
                                     backgroundImage:
                                         'url(/images/about-cart-bg.png)',
