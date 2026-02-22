@@ -1,8 +1,7 @@
+'use client'
 import { cn } from '@/lib/utils'
-import { format } from 'date-fns'
 import moment from 'moment-jalaali'
 import { useLocale } from 'next-intl'
-import React from 'react'
 export type ShowDateAndTimeProps = {
     className?: string
     showTime?: boolean
