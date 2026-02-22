@@ -21,7 +21,7 @@ export default function OrderHeader() {
                             '-mb-[0.0625rem] flex items-center gap-3 border-b-2 border-transparent pb-2.5 text-xs font-medium capitalize text-[#B0B0B0] duration-200 lg:text-lg',
 
                             type === String(tab?.type) &&
-                                'border-[#4A8CE7] text-[#4A8CE7]'
+                                'border-primary-600 text-primary-600'
                         )}
                     >
                         {tab?.title}
@@ -30,7 +30,7 @@ export default function OrderHeader() {
                                 'flex aspect-square w-5 items-center justify-center rounded-full bg-[#B0B0B0] text-xs text-white',
 
                                 type === String(tab?.type) &&
-                                    'bg-[#4A8CE7] text-white'
+                                    'bg-primary-600 text-white'
                             )}
                         >
                             {tab.count}

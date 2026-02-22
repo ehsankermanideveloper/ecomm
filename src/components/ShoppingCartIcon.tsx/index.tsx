@@ -22,7 +22,7 @@ const ShoppingCartIcon: FC<indexProps> = ({
             <div className={cn('relative text-[#070707]', className)}>
                 <ShoppingCart size="1.5rem" variant={variant} />
 
-                <Badge className="absolute -end-0.5 -top-1 flex h-4 w-4 items-center justify-center bg-[#4a8ce7] p-0 text-[#ffffff]">
+                <Badge className="absolute -end-0.5 -top-1 flex h-4 w-4 items-center justify-center bg-primary-600 p-0 text-[#ffffff]">
                     {cart?.cartItems?.length}
                 </Badge>
             </div>
