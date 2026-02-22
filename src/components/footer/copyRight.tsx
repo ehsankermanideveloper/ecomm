@@ -5,6 +5,9 @@ import { useState, type FC } from 'react'
 import { useTimeout } from 'usehooks-ts'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
+import Image from 'next/image'
+import Logo from '../logo/logo'
+import LogoWithText from '../logo/logoWithText'
 
 const Telegram = () => (
     <svg
@@ -38,7 +41,7 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
         <div className="border-t border-grayscale-300 bg-grayscale-200">
             <ContainerPrimary className="flex flex-row items-center justify-between py-4 text-sm">
                 <div className="flex items-center gap-3">
-                    <img src="/footerLogo.png" alt="" />
+                    <LogoWithText />
                     <span>{data?.result?.copyRight}</span>
                 </div>
                 <div className="flex items-center">

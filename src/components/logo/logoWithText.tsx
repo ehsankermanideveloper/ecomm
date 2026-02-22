@@ -1,7 +1,7 @@
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import type { FC } from 'react'
-import Logo from '../../../public/logo.svg'
+import Logo from '../../../public/logo.png'
 
 interface LogoWithTextProps {
     className?: string
