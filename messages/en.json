@@ -625,7 +625,7 @@
     "account-delete-alternatives-title": "Consider These Alternatives",
     "account-delete-alternatives-description": "Before you permanently delete your account, you may want to:",
     "account-update-credentials": "Update your email address or passowrd",
-    "account-resolve-issue": "to resolve a specific issue",
+    "account-resolve-issue": "Contact <link>support</link> to resolve a specific issue.",
     "account-delete-confirmation": "Ready to Delete?",
     "account-delete-steps": "To confirm your request, follow these steps:",
     "account-delete-step1": "Click the button below to start the deletion process.",
@@ -638,7 +638,7 @@
     "verification-code-message": "We have sent you a One Time Password (OTP) to <phone>insert user phone</phone>. Enter the 6-digital code from your mobile number to verify and continue.",
 
     "cancel-delete-request": "Cancel Delete Request",
-    "communication-preferences": "Change your communication preferences",
+    "communication-preferences": "Change your communication settings.",
     "unauthorized-access": "If you did not make this request, please <link>contact support team</link> immediately to ensure the security of your account. Unauthorized actions may indicate that your account has been compromised, and our team will assist you in securing your information and preventing any further unauthorized activity.",
     "AccountSetting&Verification": "Account Setting & Verification",
     "Manage-your-profile-update-documents-and-secure-your-account": "Manage your profile, update documents, and secure your account",
@@ -844,5 +844,9 @@
     "total-payable": "Total payable",
     "discount-profit": "Your profit from the purchase: {price}",
     "apply-discount-code": "Apply discount code",
-    "products": "products"
+    "products": "products",
+    "active": "Active",
+    "inactive": "Inactive",
+    "suspend": "Suspend",
+    "sorry-go": "We are sorry to see you go."
 }

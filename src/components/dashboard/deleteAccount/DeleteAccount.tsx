@@ -133,6 +133,10 @@ export default function DeleteAccountPage() {
                                 })}
                             </p>
                         </div>
+
+                        <strong className="mt-6 block text-xl text-primary-600">
+                            {t('sorry-go')}
+                        </strong>
                         {/* Notes */}
                         <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
                             <p className="mb-1 text-lg font-semibold text-grayscale-900">
@@ -154,13 +158,16 @@ export default function DeleteAccountPage() {
                             <li>{t('account-update-credentials')}</li>
                             <li>{t('communication-preferences')}</li>
                             <li>
-                                <Link
-                                    href={'/contact-us'}
-                                    className="text-primary-500 hover:underline"
-                                >
-                                    {t('contact-support')}
-                                </Link>{' '}
-                                {t('account-resolve-issue')}
+                                {t.rich('account-resolve-issue', {
+                                    link: (value) => (
+                                        <Link
+                                            href={'/contact-us'}
+                                            className="text-primary-600 underline-offset-2 hover:underline"
+                                        >
+                                            {value}
+                                        </Link>
+                                    ),
+                                })}
                             </li>
                         </ul>
 
@@ -183,7 +190,7 @@ export default function DeleteAccountPage() {
                                 <Button
                                     type="button"
                                     variant="destructive"
-                                    className="bg-error-800"
+                                    className="bg-error-600"
                                     onClick={() => setIsModalOpen(true)}
                                 >
                                     {t('account-delete-request')}

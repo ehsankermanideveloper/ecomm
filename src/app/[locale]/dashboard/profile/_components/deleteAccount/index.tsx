@@ -1,16 +1,18 @@
 'use client'
-import { InitUserDataType, UserDeletionRequestStatusEnum } from '@/_types/user'
-import { cn } from '@/lib/utils'
-import { FC } from 'react'
-import { SectionDivider } from '../SectionDivider'
-import { useTranslations } from 'next-intl'
+import { UserStatusEnum } from '@/app/[locale]/dashboard/profile/_components/badge.status'
+import { UserDeletionRequestStatusEnum } from '@/_types/user'
 import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletonPanel'
+import { BadgeStatus } from '@/app/[locale]/dashboard/profile/_components/badge.status'
 import { Button } from '@/components/ui/button'
 import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'
-import useProfile from '@/queries/profile/useProfile'
+import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
+import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
+import { FC } from 'react'
 import { toast } from 'react-toastify'
+import { SectionDivider } from '../SectionDivider'
 
 interface IAccountDelete {
     className?: string
@@ -65,7 +67,19 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
             <div className="flex items-end justify-between">
                 <div className="space-y-3">
                     <p className="text-sm font-medium text-grayscale-950">
-                        {t('account-status')}
+                        {t('account-status')}{' '}
+                        <BadgeStatus
+                            status={userData?.status as UserStatusEnum}
+                        >
+                            {userData?.status === UserStatusEnum.ACTIVE &&
+                                t('active')}
+                            {userData?.status === UserStatusEnum.INACTIVE &&
+                                t('inactive')}
+                            {userData?.status === UserStatusEnum.SUSPEND &&
+                                t('suspend')}
+                            {userData?.status === UserStatusEnum.DELETED &&
+                                t('delete')}
+                        </BadgeStatus>
                     </p>
                     <p className="text-sm text-grayscale-700">
                         {t('account-created')} {date} {t('at')} {time}
@@ -87,7 +101,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 ) : (
                     <Button
                         type="button"
-                        className="text-xs font-semibold"
+                        className="bg-error-50 text-xs font-semibold text-error-500"
                         onClick={() => router.push('/dashboard/profile/delete')}
                     >
                         {t('close-my-account')}
