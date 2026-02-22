@@ -3,7 +3,7 @@
 import { cn } from '@/lib/utils'
 import { More } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Button } from './button'
 import { Drawer, DrawerContent, DrawerTrigger } from './drawer'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
@@ -22,16 +22,6 @@ interface ResponsiveMenuProps {
     menuClassName?: string
 }
 
-// Function to hide handle bar
-function hideHandleBar() {
-    const handleBar = document.querySelector(
-        'div[class*="w-[6.25rem]"]'
-    ) as HTMLElement
-    if (handleBar) {
-        handleBar.style.display = 'none'
-    }
-}
-
 export function ResponsiveMenu({
     trigger,
     menuItems,
@@ -41,14 +31,6 @@ export function ResponsiveMenu({
     const [isOpen, setIsOpen] = useState(false)
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-
-    // Hide handle bar when drawer opens (portal rendering)
-    useEffect(() => {
-        if (isOpen) {
-            const timeout = setTimeout(hideHandleBar, 100)
-            return () => clearTimeout(timeout)
-        }
-    }, [isOpen])
 
     if (isDesktop) {
         return (
@@ -117,6 +99,7 @@ export function ResponsiveMenu({
                 </Button>
             </DrawerTrigger>
             <DrawerContent
+                handleClassName="hidden"
                 className={cn(
                     'max-h-[50vh] rounded-t-3xl px-4 pb-6',
                     menuClassName

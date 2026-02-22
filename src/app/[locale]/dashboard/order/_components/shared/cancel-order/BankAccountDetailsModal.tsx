@@ -216,14 +216,6 @@ function BankAccountDetailsModalContent({
                                                     value={bank.id}
                                                 >
                                                     <div className="flex items-center gap-2">
-                                                        {bank.logo && (
-                                                            <Image
-                                                                src={bank.logo}
-                                                                alt={bank.name}
-                                                                width={20}
-                                                                height={20}
-                                                            />
-                                                        )}
                                                         {bank.name}
                                                     </div>
                                                 </SelectItem>
