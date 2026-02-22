@@ -119,9 +119,10 @@ export function ResponsiveModal({
 
     // Mobile: Full-screen Drawer
     return (
-        <Drawer open={open} onOpenChange={handleOpenChange}>
+        <Drawer open={open} onOpenChange={handleOpenChange} direction={dir==='ltr'?"left":"right"}>
             {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
             <DrawerContent
+                handleClassName="hidden"
                 className={cn(
                     'fixed inset-x-0 bottom-0 z-50 flex h-screen flex-col rounded-none bg-white',
                     className
@@ -129,18 +130,18 @@ export function ResponsiveModal({
                 dir={dir}
             >
                 {/* Mobile Header: ArrowRight + Title */}
-                <div className="flex items-center gap-[35%] border-b border-grayscale-100 px-4 py-2">
+                <div className="relative flex min-h-[3rem] items-center border-b border-grayscale-100 px-4 py-2">
                     <button
                         type="button"
                         onClick={() => handleOpenChange(false)}
-                        className="flex items-center justify-center"
+                        className="relative z-10 flex items-center justify-center"
                     >
                         <ArrowRight
                             className="h-6 w-6 text-grayscale-700"
                             variant="Outline"
                         />
                     </button>
-                    <span className="text-base font-bold text-grayscale-950">
+                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-base font-bold text-grayscale-950">
                         {modalName}
                     </span>
                 </div>
