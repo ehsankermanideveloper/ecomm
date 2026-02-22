@@ -51,7 +51,7 @@ export default function SidebarMenu({ userData }: Props) {
                             )}
 
                             {link === '/dashboard/payment' && (
-                                <div className="flex aspect-square w-6 items-center justify-center rounded-full bg-[#4A8CE7] text-xs font-semibold text-white">
+                                <div className="flex aspect-square w-6 items-center justify-center rounded-full bg-primary-600 text-xs font-semibold text-white">
                                     1
                                 </div>
                             )}

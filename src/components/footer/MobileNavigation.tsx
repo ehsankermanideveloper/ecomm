@@ -60,7 +60,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     variant={pathname === '/cart' ? 'Bold' : 'Outline'}
                     className={cn(
                         'text-[#797979]',
-                        pathname === '/cart' && 'text-[#4A8CE7]'
+                        pathname === '/cart' && 'text-primary-600'
                     )}
                 />
             ),
@@ -102,7 +102,7 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
                     <li
                         className={cn(
                             'flex flex-col items-center justify-center gap-2',
-                            // selected === item.title && 'text-[#4A8CE7]',
+                            // selected === item.title && 'text-primary-600',
                             pathname === item?.url && 'text-primary-600'
                         )}
                     >
