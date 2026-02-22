@@ -302,7 +302,7 @@ export default function AddressCart({
                         </p>
                         <div className="flex items-center gap-1 text-sm text-grayscale-700">
                             <Location size={16} variant="Outline" />
-                            <span>{`${city?.name}, ${country?.name} ${postalCode}`}</span>
+                            <span>{`${city?.name}, ${country?.name} ${postalCode??''}`}</span>
                         </div>
                         {isSelect && <UserInfo />}
                         {isPreview && <UserInfo />}
