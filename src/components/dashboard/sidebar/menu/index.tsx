@@ -45,13 +45,13 @@ export default function SidebarMenu({ userData }: Props) {
                             <span className="me-auto">{name}</span>
 
                             {link === '/dashboard/notifications' && (
-                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-white text-xs font-semibold text-primary-500">
+                                <div className="ms-auto flex aspect-square w-6 items-center justify-center rounded-full bg-error-600 text-xs font-semibold text-white">
                                     {userData?.notification?.count || 0}
                                 </div>
                             )}
 
                             {link === '/dashboard/payment' && (
-                                <div className="flex aspect-square w-6 items-center justify-center rounded-full bg-[#4A8CE7] text-xs font-semibold text-white">
+                                <div className="flex aspect-square w-6 items-center justify-center rounded-full bg-primary-600 text-xs font-semibold text-white">
                                     1
                                 </div>
                             )}

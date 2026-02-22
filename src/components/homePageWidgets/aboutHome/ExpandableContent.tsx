@@ -16,7 +16,7 @@ export default async function ExpandableContent({ html,className }: Props) {
         <ExpandableContentClient
             html={html}
             showMoreLabel={t('showMore')}
-            showLessLabel={t('showLess')}
+            showLessLabel={<span>{t('showLess')}</span>}
             className={className}
         />
     )

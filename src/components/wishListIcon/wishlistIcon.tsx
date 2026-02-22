@@ -17,7 +17,7 @@ export default function WishlistIcon({
     return (
         <div className={cn('relative inline-block w-6', className)}>
             {count > 0 && (
-                <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
+                <div className="absolute -end-1.5 -top-1 z-10 flex aspect-square w-4 items-center justify-center rounded-full bg-primary-600 text-xs text-white">
                     {count}
                 </div>
             )}

@@ -31,6 +31,7 @@ export const routing = defineRouting({
         '/dashboard/ecomm-plus': '/dashboard/ecomm-plus',
         '/dashboard/notifications': '/dashboard/notifications',
         '/dashboard/order': '/dashboard/order',
+        '/dashboard/order/[type]/details/[code]':'/dashboard/order/[type]/details/[code]',
         '/dashboard/profile': '/dashboard/profile',
         '/dashboard/reviews': '/dashboard/reviews',
         '/dashboard/tickets': '/dashboard/tickets',
@@ -38,6 +39,7 @@ export const routing = defineRouting({
         '/contact-us': '/contact-us',
         '/landing/seller': '/landing/seller',
         '/cart/address': '/cart/address',
+        '/reviews/[slug]': '/reviews/[slug]',
     },
 })
 

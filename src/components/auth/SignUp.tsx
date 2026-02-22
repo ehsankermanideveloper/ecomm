@@ -1,4 +1,3 @@
-import formatDate from '@/lib/formatDate'
 import { cn } from '@/lib/utils'
 import { checkUser, TypeOfAction } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
@@ -7,10 +6,8 @@ import { format } from 'date-fns'
 
 import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
-import { useEffect, useRef, useState, type FC } from 'react'
-import { SelectedValue } from 'react-day-picker'
+import { useEffect, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
-import { useOnClickOutside } from 'usehooks-ts'
 
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
