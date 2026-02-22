@@ -650,7 +650,7 @@
     "under-review": "Under Review",
     "delete-account-request": "Your request delete your account has been received. Our team is currently reviewing it.",
     "delete-account-confirm": "Are you sure you want to delete your account?",
-    "delete-account-warning": "After deleting the account, it cannot be restored. Therefore, you should know that:",
+    "delete-account-warning": "Your account, along with all your personal information, order history, and preferences, will be permanently deleted. Closing your account will permanently delete your profile, preferences, order history, and all personal information associated with your account. This action cannot be undone.",
     "delete-account-services": "You will no longer be able to use Chaharsough services with this account.",
     "delete-account-history": "Your order history and invoices will be permanently deleted without the possibility of recovery.",
     "Account-Deletion-in-Progress": " Account Deletion in Progress",

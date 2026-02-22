@@ -72,6 +72,10 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                 value={date ? formatDate(date) : ''}
                 disabled
             /> */}
+            <input
+                style={{ opacity: '0%', width: 'full', height: '0px' }}
+                autoFocus
+            />
             <div className="relative flex w-full justify-center">
                 {userData?.birthDate && (
                     <FaEnDatePicker

@@ -196,7 +196,7 @@ export default function DeleteAccountPage() {
                                     {t('account-delete-request')}
                                 </Button>
                             }
-                            className="max-w-[600px]"
+                            className="max-w-[400px]"
                             component={
                                 <ModalConfirmDeleteAccount
                                     onClose={() => setIsModalOpen(false)}

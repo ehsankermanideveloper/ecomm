@@ -66,7 +66,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
 
             <div className="flex items-end justify-between">
                 <div className="space-y-3">
-                    <p className="text-sm font-medium text-grayscale-950">
+                    <p className="flex items-center gap-3 text-sm font-medium text-grayscale-950">
                         {t('account-status')}{' '}
                         <BadgeStatus
                             status={userData?.status as UserStatusEnum}
@@ -90,7 +90,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     UserDeletionRequestStatusEnum.CANCELED ? (
                     <Button
                         type="button"
-                        className="text bg-error-50 text-error-700"
+                        className="text bg-error-50 text-error-500"
                         variant={'ghost'}
                         onClick={handleCancelRequest}
                         disabled={cancelDeletion.isPending}
