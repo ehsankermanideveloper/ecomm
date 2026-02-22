@@ -33,7 +33,7 @@ const ChangeProductDirectionItem: FC<
                         'h-12 w-12 border-[0.0625rem] border-grayscale-100 p-0 hover:bg-red-400'
                     ),
                     direction === 'horizontal'
-                        ? 'bg-[#4A8CE7] text-[#fff]'
+                        ? 'bg-primary-600 text-[#fff]'
                         : 'bg-transparent text-[#B0B0B0]')
                 }
             >
@@ -46,7 +46,7 @@ const ChangeProductDirectionItem: FC<
                         'h-12 w-12 border-[0.0625rem] border-grayscale-100 hover:bg-red-400'
                     ),
                     direction == 'vertical'
-                        ? 'bg-[#4A8CE7] text-[#fff]'
+                        ? 'bg-primary-600 text-[#fff]'
                         : 'bg-transparent text-[#B0B0B0]')
                 }
             >

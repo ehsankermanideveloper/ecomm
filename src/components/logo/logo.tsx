@@ -1,7 +1,7 @@
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import type { FC } from 'react'
-import logo from '../../../public/logo.svg'
+import logo from '../../../public/logo.png'
 
 import logoWhite from '../../../public/Logo-white.svg'
 

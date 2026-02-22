@@ -15,7 +15,7 @@ const ReviewItemMobile: FC<IProps> = ({ review }) => {
     const t = useTranslations()
 
     return (
-        <div className="flex flex-col gap-4 border-b border-grayscale-200 pb-5 md:hidden">
+        <div className="flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden">
             <div className="flex w-full items-center justify-between">
                 <div className="flex items-center gap-1">
                     <Rating

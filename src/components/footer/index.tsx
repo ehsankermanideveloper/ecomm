@@ -31,7 +31,10 @@ const Footer: FC<indexProps> = ({ supportData }) => {
                     )) && <FooterLinks supportData={supportData} />}
                 {/* <DownloadSection /> */}
             </div>
-            {(!isDesktop && pathname.includes('/product')) || isShow ? null : (
+            {(!isDesktop &&
+                (pathname.includes('/product') ||
+                    pathname.includes('/dashboard/order'))) ||
+            isShow ? null : (
                 <div className="relative flex w-full lg:hidden">
                     <MobileNavigation />
                 </div>
