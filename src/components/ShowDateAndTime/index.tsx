@@ -1,3 +1,4 @@
+'use client'
 import { cn } from '@/lib/utils'
 import moment from 'moment-jalaali'
 import { useLocale } from 'next-intl'

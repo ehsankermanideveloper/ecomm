@@ -15,16 +15,26 @@ import Rating from '../../rating'
 import { Messages2 } from 'iconsax-react'
 import { Separator } from '@/components/ui/separator'
 import ProductPreview from './ProductPreview'
+import { cn } from '@/lib/utils'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = {
     slug: string
     onClose?: () => void
+    /** Optional isDesktop override for ResponsiveModal integration */
+    isDesktop?: boolean
 }
 
-export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
+export default function ModalWriteReview({
+    onClose = () => {},
+    slug,
+    isDesktop: isDesktopProp,
+}: Props) {
+    const { isDesktop: isDesktopHook } = useResponsive()
+    const isDesktop = isDesktopProp ?? isDesktopHook
+
     const { data } = useQuery({
         queryKey: [slug],
-        // refetchOnMount: false,
         queryFn: async () => await getProductBySlug(slug as string),
     })
     const suggestedInstance = data?.result?.suggestedProductInstances?.[0]
@@ -78,15 +88,20 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
     }
 
     return (
-        <form className="relative flex justify-center overflow-hidden">
-            <div className="flex flex-col gap-5 overflow-y-auto">
-                <div className="flex flex-col gap-3 px-6">
+        <div
+            className={cn(
+                'relative w-full',
+                !isDesktop && 'flex h-full flex-col'
+            )}
+        >
+            {/* Desktop: Header with Icon */}
+            {isDesktop && (
+                <div className="mb-4 flex flex-col gap-3 px-6">
                     <div className="hidden w-fit items-center justify-center rounded-full bg-primary-50 p-2 md:flex">
                         <div className="rounded-full bg-primary-100 p-2 text-primary-600">
                             <Messages2 />
                         </div>
                     </div>
-
                     <div className="flex flex-col gap-1">
                         <p className="text-lg font-semibold text-grayscale-950">
                             {t('writeAReview')}
@@ -96,8 +111,17 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                         </p>
                     </div>
                 </div>
+            )}
 
-                <Separator />
+            {/* Mobile: Scrollable Content */}
+            <div
+                className={cn(
+                    'flex flex-col gap-5',
+                    !isDesktop && 'flex-1 overflow-y-auto'
+                )}
+            >
+                {/* Desktop: Separator after header */}
+                {isDesktop && <Separator />}
 
                 <div className="flex flex-col gap-4 px-6">
                     {!!product && (
@@ -155,6 +179,7 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                         onChange={(e) =>
                             setValue('content', e.currentTarget.value)
                         }
+                        rows={4}
                         error={errors?.content?.message}
                     />
 
@@ -182,25 +207,37 @@ export default function ModalWriteReview({ onClose = () => {}, slug }: Props) {
                         }
                     />
 
-                    <div className="flex gap-3 pb-6 pt-3">
-                        <Button
-                            type="button"
-                            variant="outline"
-                            onClick={onClose}
-                        >
-                            {t('cancel')}
-                        </Button>
-
-                        <Button
-                            loading={addReviewMutation.isPending}
-                            type="submit"
-                            onClick={handleSubmit(submitForm)}
-                        >
-                            {t('review-register')}
-                        </Button>
-                    </div>
+                    {/* Mobile Divider before footer */}
+                    {!isDesktop && <Separator />}
                 </div>
             </div>
-        </form>
+
+            {/* Footer with Buttons - Fixed at bottom on mobile */}
+            <div
+                className={cn(
+                    'flex gap-3 px-6 py-4',
+                    !isDesktop && 'border-t border-grayscale-100',
+                    isDesktop && 'pt-3'
+                )}
+            >
+                <Button
+                    type="button"
+                    variant="outline"
+                    onClick={onClose}
+                    className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
+                >
+                    {t('cancel')}
+                </Button>
+
+                <Button
+                    loading={addReviewMutation.isPending}
+                    type="submit"
+                    onClick={handleSubmit(submitForm)}
+                    className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
+                >
+                    {t('review-register')}
+                </Button>
+            </div>
+        </div>
     )
 }
