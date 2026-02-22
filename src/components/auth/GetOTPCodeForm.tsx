@@ -22,6 +22,7 @@ import useLoading from '@/hooks/useLoading'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
 import useUserData from '@/queries/user/useUserData'
+import OtpField from '../form/otpInput'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -83,11 +84,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
             }
             if (result?.token?.available === true) {
                 setTimeout(() => {
-                    dispatch(login(result?.token)).finally(() => {
-                        clearParams()
-                        hideModal()
-                        setLoading(false)
-                    })
+                    dispatch(login(result?.token))
+                    clearParams()
+                    hideModal()
+                    setLoading(false)
                     hideModal()
                 }, 200)
             } else if (
@@ -115,15 +115,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 result.type === TypeOfAction.SIGNUP &&
                 result?.inputType === AuthUserNameInputType.PHONE
             ) {
-                setTimeout(() => {
-                    dispatch(login(result?.token))
-                        .then(() =>
-                            setParamsFn({
-                                formType: FormType.AddEmailAddress,
-                            })
-                        )
-                        .finally(() => setLoading(false))
-                }, 200)
+                dispatch(login(result?.token))
+                setParamsFn({
+                    formType: FormType.AddEmailAddress,
+                })
+                 setLoading(false)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
@@ -196,57 +192,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 />
             </div>
 
-            <div className="mx-auto w-fit justify-center">
-                <div style={{ direction: 'ltr' }}>
-                    <OtpInput
-                        value={watch('code')}
-                        onChange={(code) => {
-                            clearErrors('code')
-                            setValue('code', code)
-                        }}
-                        shouldAutoFocus
-                        numInputs={6}
-                        renderSeparator={<span className="w-2"></span>}
-                        inputType="tel"
-                        renderInput={(props, index) => (
-                            <input
-                                {...props}
-                                className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
-                                    isError ? '!border-error !text-error' : ''
-                                }`}
-                                placeholder="-"
-                                onInput={(e) => {
-                                    e.currentTarget.style.borderColor =
-                                        '#3570DB'
-                                    e.currentTarget.style.color = '#3570DB'
-                                }}
-                                onChange={(e) => {
-                                    const value = convertToEnglishDigits(
-                                        e.target.value
-                                    )
-                                    e.target.value = value
-                                    props.onChange?.({
-                                        ...e,
-                                        target: {
-                                            ...e.target,
-                                            value,
-                                        },
-                                    })
-                                }}
-                            />
-                        )}
-                        inputStyle={{
-                            direction: 'ltr',
-                            width: 48,
-                            height: 48,
-                            borderRadius: 12,
-                            fontSize: 20,
-                        }}
-                    />
-                </div>
-                {errors.code && (
-                    <span className="text-red-500">{errors.code.message}</span>
-                )}
+            <div className="mx-auto w-full justify-center">
+                <OtpField
+                    value={code}
+                    onChange={(e) => {
+                        clearErrors('code')
+                        setValue('code', e)
+                    }}
+                    error={errors?.code?.message}
+                />
             </div>
 
             <CountdownTimer

@@ -14,7 +14,7 @@ export const menuData = [
     {
         icon: <Home size="1.5rem" variant="Outline" />,
         name: 'Dashboard',
-        link: '/dashboard',
+        link: '/dashboard/overview',
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
@@ -57,7 +57,7 @@ export const menuData_ps = [
     {
         icon: <Home size="1.5rem" variant="Outline" />,
         name: 'ډشبورډ',
-        link: '/dashboard',
+        link: '/dashboard/overview',
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
@@ -99,7 +99,7 @@ export const menuData_fa = [
     {
         icon: <Home size="1.5rem" variant="Outline" />,
         name: 'داشبورد',
-        link: '/dashboard',
+        link: '/dashboard/overview',
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,

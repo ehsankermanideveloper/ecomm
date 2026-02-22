@@ -1,15 +1,21 @@
 'use client'
-import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
 import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
 import CardOrderShipping from '@/components/dashboard/order/shipping'
 import { useRouter } from '@/navigation'
-import { OrderStatusTypeEnum, ResultOrder } from '@/queries/order/type'
+import {
+    ResultOrderDetails
+} from '@/queries/order/type'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
+import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import OrderItemOnList from '../CardOrderItem/OrderItemOnList'
-import { useTranslations } from 'next-intl'
 
-export default function CardOrder({ ...order }: ResultOrder) {
+export default function CardOrderOnDetails({
+    order,
+}: {
+    order: ResultOrderDetails
+}) {
     const t = useTranslations()
     const router = useRouter()
     const { slug, code } = useParams()
@@ -25,15 +31,10 @@ export default function CardOrder({ ...order }: ResultOrder) {
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white p-4 lg:px-6">
             {/* header */}
             <div className="w-full">
-                <HeaderOrderCard {...order} />
+                {/* <HeaderOrderCard {...order} /> */}
 
                 <section className="hidden w-full lg:flex">
-                    {order?.status && (
-                        <CardOrderShipping
-                            status={order?.status}
-                            cart={order?.cart}
-                        />
-                    )}
+                    {order?.cart && <CardOrderShipping order={order} />}
                 </section>
             </div>
 
@@ -72,9 +73,7 @@ export default function CardOrder({ ...order }: ResultOrder) {
                 </div>
             </div>
 
-            {order?.status?.type === OrderStatusTypeEnum.DELIVERED && (
-                <OrderReceipt />
-            )}
+            {order?.orderTab === OrderTabEnum.DELIVERED && <OrderReceipt />}
         </div>
     )
 }

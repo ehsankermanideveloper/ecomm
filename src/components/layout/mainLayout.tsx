@@ -1,72 +1,42 @@
-'use client'
-import { cn } from '@/lib/utils'
-import { useEffect, type FC, type ReactNode } from 'react'
+import { Locale } from '@/i18n/routing'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
+import { SupportResult } from '@/queries/settings/useSupport'
+import { Response } from '@/queries/types'
+import { type FC, type ReactNode } from 'react'
 import Footer from '../footer'
 import Header from '../headers/header'
-import useResponsive from '@/lib/useResponsive'
-import { usePathname } from 'next/navigation'
 
 interface MainLayoutProps {
     children: ReactNode
     className?: string
+    locale: Locale
+    categoryTree: MenuTreeCategoriesItemType[]
 }
 
-const MainLayout: FC<MainLayoutProps> = ({ children, className }) => {
-    useEffect(() => {
-        if (
-            typeof window !== 'undefined' &&
-            process.env.NEXT_PUBLIC_CLARITY_CODE 
-           
-        ) {
-            ;(function (
-                c: any,
-                l: any,
-                a: any,
-                r: any,
-                i: any,
-                t: any,
-                y: any
-            ) {
-                c[a] =
-                    c[a] ||
-                    function () {
-                        ;(c[a].q = c[a].q || []).push(arguments)
-                    }
-                t = l.createElement(r)
-                t.async = true
-                t.src = `https://www.clarity.ms/tag/${i}`
-                y = l.getElementsByTagName(r)[0]
-                y.parentNode?.insertBefore(t, y)
-            })(
-                window,
-                document,
-                'clarity',
-                'script',
-                process.env.NEXT_PUBLIC_CLARITY_CODE,
-                undefined,
-                undefined
-            )
-        }
-    }, [])
-
-    const pathName = usePathname()
-    const { isDesktop } = useResponsive()
-    const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
-    const canShowMobileMenu =
-        mobileMenuNotShowPages.filter((item) => pathName.includes(item))
-            .length === 0
+const MainLayout: FC<MainLayoutProps> = async ({
+    children,
+    locale,
+    className,
+    categoryTree,
+}) => {
+    const supportData: Response<SupportResult> = await fetchWithAuth(
+        '/v1/settings/support'
+    ).then((r) => r.json())
 
     return (
-        <div className={cn('relative', className)}>
-            {isDesktop ? (
-                <Header lg />
-            ) : canShowMobileMenu ? (
-                <Header mobile mobileMenu />
-            ) : null}
+        <>
+            <div className={className}>
+                <Header categoryTree={categoryTree} locale={locale} />
+                <div className="pb-20 lg:min-h-[calc(100vh-400px)] lg:pb-0">
+                    {children}
+                </div>
+                <footer>
+                    <Footer supportData={supportData?.result} />
+                </footer>
+            </div>
 
-            <div className="min-h-screen pb-24 lg:pb-0">{children}</div>
-            <Footer />
-        </div>
+        </>
     )
 }
 export default MainLayout

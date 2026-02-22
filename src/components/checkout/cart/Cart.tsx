@@ -75,6 +75,10 @@ export default function Cart() {
     }, [step])
 
     useEffect(() => {
+        refetch()
+    }, [])
+
+    useEffect(() => {
         const timer = setTimeout(() => {
             if (
                 ['address', 'delivery', 'payment'].includes(step as string) &&
@@ -273,7 +277,7 @@ export default function Cart() {
             className={cn(
                 !isDesktop &&
                     currentStep !== 'cart' &&
-                    'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-x-auto'
+                    'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
             )}
         >
             {currentStep === 'cart' ? (

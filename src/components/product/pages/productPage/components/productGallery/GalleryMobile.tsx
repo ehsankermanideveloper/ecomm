@@ -1,17 +1,21 @@
+'use client'
+import Button3dImage from '@/components/buttons/3d-image'
+import ButtonChangeModel from '@/components/buttons/change-model'
+import CarouselPagination from '@/components/carousels/carousel/Pagination'
 import Image from '@/components/image'
+import { Galleries } from '@/components/product/type'
 import useProductData from '@/queries/product/useProductData'
+import { useLocale } from 'next-intl'
 import { Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Galleries } from '@/components/product/type'
-import CarouselPagination from '@/components/carousels/carousel/Pagination'
-import ButtonChangeModel from '@/components/buttons/change-model'
-import Button3dImage from '@/components/buttons/3d-image'
 
 type SliderProductMobileProps = {
     galleries: Galleries[]
 }
 
 export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
+    const locale = useLocale()
+    const dir = locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'
     const { product, suggestedInstance } = useProductData()
     const galleriesNew =
         suggestedInstance?.gallery ??
@@ -30,6 +34,7 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                 style={{
                     aspectRatio: 1.24375 / 1,
                 }}
+                dir={dir}
             >
                 {galleriesNew?.map((item, index) => (
                     <SwiperSlide
@@ -48,13 +53,13 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                         />
                     </SwiperSlide>
                 ))}
-            </Swiper>
 
-            <CarouselPagination
-                paginateID="slider-product-mobile"
-                style={1}
-                className="bottom-1 start-[45%]"
-            />
+                <CarouselPagination
+                    paginateID="slider-product-mobile"
+                    style={1}
+                    className="bottom-1 start-[45%]"
+                />
+            </Swiper>
 
             {false && (
                 <>

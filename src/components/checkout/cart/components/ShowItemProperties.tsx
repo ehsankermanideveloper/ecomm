@@ -14,7 +14,7 @@ export default function ShowItemProperties({
 
     if (fieldsValue?.length > 0)
         return (
-            <ul className="flex flex-row justify-start items-center gap-4 text-xs">
+            <ul className="flex flex-col justify-start gap-4 text-xs md:flex-row lg:items-center">
                 {fieldsValue
                     ?.filter((item) => item?.field?.affectPrice)
                     ?.slice(0, 4)

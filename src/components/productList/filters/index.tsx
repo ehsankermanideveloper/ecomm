@@ -1,27 +1,48 @@
 'use client'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
+import { useGetProductList } from '@/queries/productList/getProductList'
+import { useTranslations } from 'next-intl'
+import { useParams, useSearchParams } from 'next/navigation'
 import { Fragment, type FC } from 'react'
 import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
-import { Brand, PriceRange } from './types'
-import { PriceRangeType, ResultPLP } from '@/queries/productList/getProductList'
-import { useTranslations } from 'next-intl'
+import { SkeletonCard } from '@/components/loading/skeleton'
+import useProductSearch from '@/queries/search/useProductSearch'
 
 interface FilterSidebarProps {
-    filters?: ResultPLP['filters'] | null
-    priceRange?: PriceRangeType
-    brands?: Brand[]
     className?: string
+    initialFilters?: any
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({
-    className,
-    filters,
-    brands,
-    priceRange,
-}) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) => {
+    const { slug } = useParams()
+    const { query, sort } = useFilterQuery()
+
+    const searchParams = useSearchParams()
+    const q = searchParams.get('q') as string
+
+    const url = searchParams.get('url') as string
+    const keyword = searchParams.get('keyword') as string
+
+    const { data: searchData } = useProductSearch({
+        q,
+        query,
+        url,
+        keyword,
+    })
+
+    const { data, isLoading } = useGetProductList({
+        query,
+        slug: slug as string,
+        sort,
+    })
+
+    const filters = initialFilters || (!slug
+        ? searchData?.pages?.[0]?.result?.filters
+        : data?.pages?.[0]?.result?.filters)
+
     const isFirst = (index: number) => (index === 0 ? true : false)
     const t = useTranslations()
     const {
@@ -30,8 +51,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         clearAllFilters,
     } = useFilterQuery()
     const { price } = selectedFilters
-    const priceRangeData = priceRange || filters?.priceRange
-    const brandsData = brands || filters?.brands
+    const priceRangeData = filters?.priceRange
+    const brandsData = filters?.brands
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }
@@ -77,15 +98,12 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     <div className="my-4 h-px max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
                 </>
             )}
-            {brandsData && (
+            {brandsData && brandsData.length > 0 && (
                 <>
                     <li key={'filter'} className="w-full">
                         <CollapsibleLayoutItem
                             name={t('brand')}
-                            open={
-                                (brands?.length && brands?.length > 0) ||
-                                selectedFilters?.brands?.length > 0
-                            }
+                            open={selectedFilters?.brands?.length > 0}
                         >
                             <BrandFilters brands={brandsData} />
                         </CollapsibleLayoutItem>
@@ -95,7 +113,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
             )}
 
             {filters?.attributes &&
-                filters?.attributes?.map((attribute, index) => (
+                filters?.attributes?.map((attribute: any, index: number) => (
                     <Fragment key={attribute?.id}>
                         {!isFirst(index) && (
                             <div className="my-4 h-px w-full bg-[#E0E0E0]" />

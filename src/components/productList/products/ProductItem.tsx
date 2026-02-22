@@ -1,13 +1,14 @@
-'use client'
 import type { FC } from 'react'
+import dynamic from 'next/dynamic'
 
+const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), { ssr: false })
+import ColorBullets from '@/components/color__bullets'
 import ShowPrice from '@/components/showPrice'
+import ShowRate from '@/components/showRate'
 import { cn } from '@/lib/utils'
-import { ProductPLP } from '@/queries/productList/getProductList'
-import { Star1, TruckFast } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import { Link } from '@/navigation'
+import { ProductPLP } from '@/queries/productList/getProductList'
+import Image from 'next/image'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -26,14 +27,12 @@ const ProductItem: FC<ProductItemProps> = ({
         colorOptions,
         gallery,
         formattedPrice,
-        productId,
+
         slug,
         title,
         productName,
-        productModel,
     } = product
 
-    const t = useTranslations()
     return (
         <Link
             href={{
@@ -64,11 +63,17 @@ const ProductItem: FC<ProductItemProps> = ({
                     }
                     width={230}
                     height={230}
-                    alt=""
+                    alt={
+                        gallery?.[0]?.altText || productName || 'Product Image'
+                    }
                     className="aspect-square w-full overflow-hidden"
                 />
-
-                {/* <ColorBullets colors={colorOptions} /> */}
+                <ButtonFavorite
+                    place="card"
+                    className="absolute bottom-3 start-3 rounded-full bg-white p-1"
+                    slug={slug}
+                />
+                <ColorBullets colors={colorOptions ?? []} />
             </div>
 
             <div
@@ -77,42 +82,23 @@ const ProductItem: FC<ProductItemProps> = ({
                     direction == 'horizontal' ? 'w-full' : 'col-span-6'
                 )}
             >
-                <section className="flex flex-col gap-2">
-                    <h2 className="truncate text-start text-xs font-medium text-grayscale-950 md:h-12 lg:text-base">
+                <div className="flex flex-col justify-start gap-2">
+                    <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
                         {productName}
                     </h2>
-                    <p className="w-full truncate text-xs font-normal text-grayscale-500 md:text-sm">
+                    <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
                         {title}
                     </p>
-                </section>
-                <div className="flex flex-col justify-start gap-2 sm:flex-row sm:justify-between">
-                    <div className="flex flex-col justify-center md:items-end">
-                        <div className="flex flex-row items-center gap-1.5 text-xs font-bold">
-                            {review?.count && review?.count == 0 ? (
-                                <>
-                                    <Star1 color="#FFC700" size="1rem" />{' '}
-                                    <span className="text-black">
-                                        {review?.avg}
-                                    </span>{' '}
-                                    <span className="text-[#847379]">
-                                        ({review?.count} {t('reviews')})
-                                    </span>
-                                </>
-                            ) : (
-                                <div />
-                            )}
-                        </div>
-                        <div className="flex">
-                            <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
-                                <TruckFast size="1.125rem" />
-                                {t('Free-Shipping')}
-                            </div>
-                        </div>
-                    </div>
+
+                    <ShowRate
+                        rate={review?.avg ?? 0}
+                        total={review?.count ?? 0}
+                    />
+
                     <ShowPrice
                         price={formattedPrice}
                         className={cn(
-                            'truncate font-bold text-grayscale-700',
+                            'truncate text-start font-bold text-grayscale-950',
                             formattedPrice?.max?.value ? 'text-xl' : 'text-sm'
                         )}
                     />

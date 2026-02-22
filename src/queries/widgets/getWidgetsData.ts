@@ -1,7 +1,9 @@
 import { CarouselCategoriesGroupTypeData } from '@/components/carousels/categories-bottom'
-import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
+
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
+import { Locale } from '@/i18n/routing'
+import { defaultLocale } from '@/config'
 
 export enum Device {
     'desktop',
@@ -176,6 +178,9 @@ export interface SuperMarketBanners extends WidgetsType<BannerData> {
 export interface DigitalProductBanners extends WidgetsType<BannerData> {
     typeName?: 'digital_products_banners'
 }
+export interface BlogPostBanner extends WidgetsType<BannerData> {
+    typeName?: 'blog_post_banner'
+}
 export interface FirstFourBanners extends WidgetsType<BannerData> {
     typeName?: 'first_four_sections_banners'
 }
@@ -206,6 +211,9 @@ export interface FirstFourCategoryBanners
     extends WidgetsType<CarouselCategoriesGroupTypeData> {
     typeName?: 'first_four_category_banners'
 }
+export interface BecomeSellerBanner extends WidgetsType<BannerData> {
+    typeName?: 'become_seller_banner'
+}
 
 export type WidgetsDataType = {
     mostPopularProductsWidget: MostPopularProductsWidget | null
@@ -235,6 +243,8 @@ export type WidgetsDataType = {
     customerFavorites?: CustomerFavorites
     secondFourCategoryBanners?: SecondFourCategoryBanners
     firstFourCategoryBanners?: FirstFourCategoryBanners
+    blogPostBanner?: BlogPostBanner
+    becomeSellerBanner?: BecomeSellerBanner
 }
 
 export type WidgetsResultType =
@@ -265,25 +275,22 @@ export type WidgetsResultType =
     | CustomerFavorites
     | SecondFourCategoryBanners
     | FirstFourCategoryBanners
+    | BlogPostBanner
+    | BecomeSellerBanner
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export default async function getWidgetsData({
     locale,
 }: {
-    locale?: string
+    locale?: Locale
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType[]> = await fetchWithAuth(
-        '/v1/market/widgets',
+    const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
+        `${apiUrl}/v1/market/widgets`,
         {
-            // headers: locale ? { 'Accept-Language': locale } : {},
-            next: { revalidate: 2 * 60 },
+            headers: { 'Accept-Language': locale ?? defaultLocale },
+            next: { revalidate: 5 * 60 },
         }
     ).then((r) => r?.json())
-
-    // const getData = async (locale: string): Promise<Response<WidgetsResultType>> =>
-    //     await fetch(`${baseUrl}/market/widgets`, {
-    //         headers: { 'Accept-Language': locale || defaultLocale || 'en' },
-    //         next: { revalidate: 600 },
-    //     }).then((r) => r?.json())
 
     const widgets = widgetsResponse?.result || []
 
@@ -333,6 +340,10 @@ export default async function getWidgetsData({
     const shopByBrand = widgets.find(
         (widget): widget is ShopByBrandItem =>
             widget?.typeName === 'shop_by_brand'
+    )
+    const blogPostBanner = widgets.find(
+        (widget): widget is BlogPostBanner =>
+            widget?.typeName === 'blog_post_banner'
     )
     const carouselHeroSection = widgets.find(
         (widget): widget is CarouselHeroSection =>
@@ -391,7 +402,11 @@ export default async function getWidgetsData({
     )
     const firstFourCategoryBanners = widgets.find(
         (widget): widget is FirstFourCategoryBanners =>
-            widget?.typeName === 'second_four_category_banners'
+            widget?.typeName === 'first_four_category_banners'
+    )
+    const becomeSellerBanner = widgets.find(
+        (widget): widget is BecomeSellerBanner =>
+            widget?.typeName === 'become_seller_banner'
     )
 
     return {
@@ -421,5 +436,7 @@ export default async function getWidgetsData({
         firstFourBanners,
         secondFourCategoryBanners,
         firstFourCategoryBanners,
+        blogPostBanner,
+        becomeSellerBanner,
     }
 }

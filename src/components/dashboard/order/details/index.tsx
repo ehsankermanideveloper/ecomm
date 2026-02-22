@@ -16,6 +16,7 @@ import {
     createContext,
     Dispatch,
     SetStateAction,
+    useCallback,
     useRef,
     useState,
 } from 'react'
@@ -94,7 +95,7 @@ export default function OrderDetails() {
         )
 
     const cart = result?.cart
-    const createdAt = result?.createdAt
+    const createdAt = result?.createdAt ?? ''
     const transactionCode = result?.orderCode
     const items = result?.items
     const status = result?.status
@@ -143,9 +144,21 @@ export default function OrderDetails() {
         }
     }
 
-    const bankTransferHandleOnClose = () => {
+    const bankTransferHandleOnClose = useCallback(() => {
         bankTransferRefetch()
-    }
+    }, [bankTransferRefetch])
+
+    const BankPaymentComponent = useCallback(
+        (props: { handleClose: () => void }) => (
+            <BankPaymentConfirmation
+                handleClose={props.handleClose}
+                orderDate={createdAt}
+                orderCode={code as string}
+                className="z-20 -mt-6 h-full w-full px-4"
+            />
+        ),
+        [createdAt, code]
+    )
 
     const CancelModal = () => (
         <div className="relative w-full p-6">
@@ -196,15 +209,15 @@ export default function OrderDetails() {
                 refSubject={`${t('order-ticket')}: ${result?.orderCode}`}
                 refId={result?.id}
                 refType={TicketTypeEnum.ORDER}
-                className="h-[85vh]"
+                className="max-w:bottom-0! lg:h-[85vh]"
             />
-            <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white pb-4">
+            <div className="sticky top-0 flex w-full items-center justify-between border-b border-grayscale-100 bg-white py-2">
                 <BackButtonMobile
                     className="lg:hidden"
                     // url={`/dashboard/order/${slug}`}
                 />
 
-                <span className="flex flex-row items-center gap-2 text-2xl font-bold">
+                <span className="flex flex-row items-center gap-2 font-bold max-lg:me-auto max-lg:ms-4 lg:text-2xl">
                     {slug && !code
                         ? ` ${toCamelCaseCase(slug as string)} ${t('order')}`
                         : t('order-details')}
@@ -221,7 +234,7 @@ export default function OrderDetails() {
                                             ?.paymentDue?.fixed?.value === 0
                                     }
                                     className={cn(
-                                        'absolute end-16 top-6 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
+                                        'absolute end-16 top-8 -translate-y-1/2 rounded-lg bg-primary-100 px-2 py-2 text-sm text-primary-500 lg:px-5',
                                         {
                                             'cursor-not-allowed opacity-50':
                                                 remainingData?.result?.remaining
@@ -239,14 +252,7 @@ export default function OrderDetails() {
                                 </button>
                             }
                             modalName=""
-                            component={(props) => (
-                                <BankPaymentConfirmation
-                                    handleClose={props.handleClose}
-                                    orderDate={createdAt}
-                                    orderCode={code as string}
-                                    className="z-20 -mt-6 h-full w-full px-4"
-                                />
-                            )}
+                            component={BankPaymentComponent}
                             className="h-auto w-full px-0 lg:max-h-[90%] lg:max-w-md"
                             componentProps={{
                                 className: 'h-[100vh] max-w-lg border-none',
@@ -390,6 +396,17 @@ export default function OrderDetails() {
                             }
                         />
                         <ShowFieldValue
+                            fieldTitle={t('off')}
+                            fieldValue={
+                                <ShowPrice
+                                    price={{
+                                        fixed: result?.cart?.invoice?.discount
+                                            ?.fixed,
+                                    }}
+                                />
+                            }
+                        />
+                        <ShowFieldValue
                             fieldTitle={t('shipping-cost')}
                             fieldValue={
                                 result?.cart?.invoice?.shipmentAndHandling
@@ -433,29 +450,14 @@ export default function OrderDetails() {
                         />
                     </div>
                 </div>
-                <div>
+                <div className="space-y-2">
                     <section className="lg:hidden">
-                        {status && (
-                            <CardOrderShipping status={status} cart={cart} />
-                        )}
+                        <CardOrderShipping order={result} cart={cart} />
                     </section>
 
                     {/* @ts-ignore */}
-                    <CardOrderOnDetails
-                        {...{
-                            cart,
-                            createdAt,
-                            items,
-                            transactionCode,
-                            status,
-                            trackingCode,
-                            deliveryAt,
-                            id,
-                            instanceStatusType,
-                            orderCode: result?.orderCode,
-                        }}
-                    />
-                    {status?.type !== OrderStatusTypeEnum.CANCELLED && (
+                    {result && <CardOrderOnDetails order={result} />}
+                    {/* {status?.type !== OrderStatusTypeEnum.CANCELLED && (
                         <div className="mt-10 flex items-center gap-6">
                             {status?.type &&
                                 status.type === OrderStatusTypeEnum.DELIVERED &&
@@ -490,7 +492,7 @@ export default function OrderDetails() {
                                 </ButtonModal>
                             )}
                         </div>
-                    )}
+                    )} */}
                 </div>
             </div>
 

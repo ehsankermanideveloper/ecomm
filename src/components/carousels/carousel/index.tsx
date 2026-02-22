@@ -22,11 +22,13 @@ type Props = Children & {
     responsive?: NonNullable<SwiperOptions['breakpoints']>
     onSlideChange?: (e: SwiperType) => void
     className?: string
+    unmountClassName?: string
     banner?: BannerData
 }
 
 export default function Carousel(props: Props) {
     const dir = useDir() as Locale
+
     const {
         title,
         subTitle,
@@ -36,8 +38,10 @@ export default function Carousel(props: Props) {
         responsive,
         onSlideChange,
         className,
+        unmountClassName,
         icon,
         banner,
+        children,
     } = props
 
     return (
@@ -59,18 +63,16 @@ export default function Carousel(props: Props) {
                             prevEl: `#${prevID}`,
                         }}
                         loop={false}
-                        // autoplay={{
-                        //     delay: 2500,
-                        //     disableOnInteraction: false,
-                        // }}
                         onSlideChange={onSlideChange}
                         dir={dir}
+                        className={cn(unmountClassName)}
                     >
-                        {props.children}
+                        {children}
                     </Swiper>
-                    {/* navigation buttons */}
+
                     <CarouselNavigationButton {...{ nextID, prevID }} />
                 </div>
+
                 {banner && (
                     <ShowStaticBanner
                         href={banner?.data?.href}

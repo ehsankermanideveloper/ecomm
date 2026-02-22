@@ -132,6 +132,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             if (selected) setCountry(selected)
                         }}
                         dir={dir}
+                        name="phonePrefix"
                     >
                         <SelectTrigger className="w-40 border-none text-base text-grayscale-700">
                             <SelectValue placeholder="...." />
@@ -149,6 +150,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         </SelectContent>
                     </Select>
                     <input
+                        name="phoneNumber"
                         value={value}
                         onChange={(e) => setNumber(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"

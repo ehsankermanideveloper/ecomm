@@ -8,17 +8,17 @@ import { Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { Dispatch, SetStateAction, useCallback, useState } from 'react'
 
-type Props = { productId: string }
+type Props = { slug: string }
 
 export const FavoriteDeleteModal = ({
-    productId,
+    slug,
     setIsOpen,
 }: { setIsOpen?: Dispatch<SetStateAction<boolean>> } & Props) => {
     const t = useTranslations()
     const { refetch } = useFavorites()
 
     const deleteFav = useMutation({
-        mutationKey: ['delete-favorite', { productId }],
+        mutationKey: ['delete-favorite', { slug }],
         mutationFn: deleteFavorite,
         onSuccess: (res) => {
             if (res?.success) {
@@ -29,8 +29,8 @@ export const FavoriteDeleteModal = ({
     })
 
     const handleDeleteItem = useCallback(async () => {
-        await deleteFav.mutateAsync(productId)
-    }, [productId])
+        await deleteFav.mutateAsync({ slug })
+    }, [slug])
 
     return (
         <div className="relative">
@@ -64,7 +64,7 @@ export const FavoriteDeleteModal = ({
     )
 }
 
-export default function FavoriteDelete({ productId }: Props) {
+export default function FavoriteDelete({ slug }: Props) {
     const [isOpen, setIsOpen] = useState(false)
 
     return (
@@ -72,18 +72,15 @@ export default function FavoriteDelete({ productId }: Props) {
             open={isOpen}
             trigger={
                 <button
-                    className="flex aspect-square w-12 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
+                    className="flex aspect-square w-10 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
                     onClick={() => setIsOpen(true)}
                     title="Delete this product to your wish list"
                 >
-                    <Trash variant="Outline" size="1.5rem" />
+                    <Trash variant="Outline" size={20} />
                 </button>
             }
             component={
-                <FavoriteDeleteModal
-                    productId={productId}
-                    setIsOpen={setIsOpen}
-                />
+                <FavoriteDeleteModal slug={slug} setIsOpen={setIsOpen} />
             }
             className="max-w-[480px]"
         />

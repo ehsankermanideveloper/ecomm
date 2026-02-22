@@ -1,46 +1,16 @@
 import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
-import Image from 'next/image'
 import { FC } from 'react'
 
 import ContainerPrimary from '@/components/containers/primary'
-import useIdGen from '@/hooks/useIdGen'
-import img1 from './assets/1.png'
-import img2 from './assets/2.png'
-import img3 from './assets/3.png'
-import img4 from './assets/4.png'
+import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
+import ShowStaticBanner from '../ShowStaticBanner'
 
-const fakeData = [
-    {
-        image: img1,
-        link: '',
-        alt: '',
-    },
-    {
-        image: img2,
-        link: '',
-        alt: '',
-    },
-    {
-        image: img3,
-        link: '',
-        alt: '',
-    },
-    {
-        image: img4,
-        link: '',
-        alt: '',
-    },
-]
-
-interface IBannerGridProps {
-    data?: any[]
+interface IBannerGridProps extends WidgetsType<BannerData> {
     className?: string
     style: '1' | '2' | '3' | '4'
 }
 
-export const BannerGrid: FC<IBannerGridProps> = (props) => {
-    const id = useIdGen()
+const BannerGrid: FC<IBannerGridProps> = (props) => {
     if (props?.style === '1') {
         return (
             <ContainerPrimary
@@ -49,21 +19,14 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
                     props?.className
                 )}
             >
-                {fakeData?.map((item, index) => (
-                    <Link
-                        // @ts-expect-error
-                        href={item?.link}
-                        key={'banner-' + id + index}
-                        className="w-full"
-                    >
-                        {item?.image && (
-                            <Image
-                                src={item?.image}
-                                alt={item?.alt}
-                                className="h-auto w-full"
-                            />
-                        )}
-                    </Link>
+                {props?.data?.map((item) => (
+                    <ShowStaticBanner
+                        key={item?.brandId}
+                        href={item?.data?.href}
+                        img={item?.data?.img?.desktop?.file?.link}
+                        imgMobile={item?.data?.img?.mobile?.file?.link}
+                        className="max-lg:!px-0"
+                    />
                 ))}
             </ContainerPrimary>
         )
@@ -71,3 +34,5 @@ export const BannerGrid: FC<IBannerGridProps> = (props) => {
 
     return null
 }
+
+export default BannerGrid

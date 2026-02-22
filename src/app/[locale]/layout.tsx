@@ -1,8 +1,11 @@
 import { Children } from '@/_types'
-
+import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
@@ -11,10 +14,13 @@ import {
     getTranslations,
     setRequestLocale,
 } from 'next-intl/server'
-import dynamic from 'next/dynamic'
+
+import MainLayout from '@/components/layout/mainLayout'
+import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
+import { altLang } from '@/lib/altLang'
+import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
-import Script from 'next/script'
 
 type Props = {
     params: { locale: Locale }
@@ -35,8 +41,9 @@ export const viewport: Viewport = {
 export async function generateMetadata({
     params: { locale },
 }: Omit<Props, 'children'>) {
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
-    const SITE_ORIGIN = process.env.NEXT_PUBLIC_SITE_URL || 'https://4sough.com'
+    const SITE_ORIGIN = 'https://4sough.com'
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
@@ -69,19 +76,11 @@ export async function generateMetadata({
         ],
         alternates: {
             canonical: canonicalUrl,
-            languages: {
-                fa: `${SITE_ORIGIN}/`,
-                'fa-AF': `${SITE_ORIGIN}/`,
-                ps: `${SITE_ORIGIN}/ps/`,
-                'ps-AF': `${SITE_ORIGIN}/ps/`,
-                en: `${SITE_ORIGIN}/en/`,
-                'en-AF': `${SITE_ORIGIN}/en/`,
-                'x-default': `${SITE_ORIGIN}/`,
-            },
+            languages: altLang(),
         },
         robots: {
-            index: true,
-            follow: true,
+            index: isProduction,
+            follow: isProduction,
         },
         openGraph: {
             type: 'website',
@@ -130,8 +129,8 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const AppProviders = dynamic(() => import('@/appProviders'))
-    const MainLayout = dynamic(() => import('@/components/layout/mainLayout'))
+    const categoryTree = await getCategoryTree()
+
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (
         <html
@@ -139,33 +138,24 @@ export default async function LocaleLayout({
             dir={isRTL ? 'rtl' : 'ltr'}
             className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
         >
-            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
-                <>
-                    <Script
-                        src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_ANALYTICS_ID}`}
-                        strategy="afterInteractive"
-                    />
-
-                    <Script id="gtag-init" strategy="afterInteractive">
-                        {`
-                            window.dataLayer = window.dataLayer || [];
-                            function gtag(){dataLayer.push(arguments);}
-                            gtag('js', new Date());
-                            var GA_ID = '${process.env.NEXT_PUBLIC_ANALYTICS_ID || ''}';
-                            if (GA_ID) {
-                            gtag('config', GA_ID, { page_path: window.location.pathname });
-                            } else {
-                            console.warn('NEXT_PUBLIC_ANALYTICS_ID is missing');
-                            }
-                        `}
-                    </Script>
-                </>
+            {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
+                <GoogleTagManager
+                    gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
+                />
             )}
 
-            <body className={'flex h-full flex-col'}>
+            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
+                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID} />
+            )}
+
+            <body style={{ position: 'relative' }}>
                 <NextIntlClientProvider messages={messages}>
-                    <AppProviders>
-                        <MainLayout>
+                    <Providers>
+                        <MainLayout
+                            categoryTree={categoryTree?.result ?? []}
+                            locale={locale}
+                        >
+                            <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             {children}
@@ -173,7 +163,7 @@ export default async function LocaleLayout({
                         <div className="hidden lg:block">
                             <CopyRight />
                         </div>
-                    </AppProviders>
+                    </Providers>
                 </NextIntlClientProvider>
             </body>
         </html>

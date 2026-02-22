@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, Fragment } from 'react'
 import { useTranslations } from 'next-intl'
 import ReviewItem from './ReviewItem'
 import { openReviewsCount } from '@/const/product'
@@ -15,10 +15,10 @@ const ShowReviews: FC<IProps> = ({ reviews }) => {
     return (
         <ul className="flex w-full flex-col gap-6">
             {reviews.slice(0, openReviewsCount).map((review) => (
-                <>
-                    <ReviewItem key={review.id} review={review} />
-                    <ReviewItemMobile key={review.id} review={review} />
-                </>
+                <Fragment key={review.id}>
+                    <ReviewItem review={review} />
+                    <ReviewItemMobile review={review} />
+                </Fragment>
             ))}
 
             {reviews?.length > openReviewsCount && (

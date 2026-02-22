@@ -37,19 +37,41 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                             {t('product-detail')}
                         </span>
                         <div className="flex flex-wrap gap-x-6 gap-y-2">
-                            {review.fieldsValue.slice(0, 2).map((field) => (
-                                <div
-                                    key={field.id}
-                                    className="flex items-center gap-1"
-                                >
-                                    <span className="text-sm font-normal text-grayscale-600">
-                                        {field.name}:
-                                    </span>
-                                    <span className="text-sm font-normal text-grayscale-950">
-                                        {field.value}
-                                    </span>
-                                </div>
-                            ))}
+                            {review.fieldsValue
+                                .slice(0, 2)
+                                .map(({ type, name, id, option }) => (
+                                    <li
+                                        className="flex items-center gap-1"
+                                        key={`specification-item-${id}`}
+                                    >
+                                        <span className="text-sm font-normal text-grayscale-600">
+                                            {name}:
+                                        </span>
+
+                                        {(type === 'select' ||
+                                            type === 'text' ||
+                                            type === 'multi_select') && (
+                                            <span className="text-sm font-normal text-grayscale-950">
+                                                {option?.name}
+                                            </span>
+                                        )}
+
+                                        {type === 'color' && (
+                                            <div className="flex items-center gap-2">
+                                                <span className="text-sm font-normal text-grayscale-950">
+                                                    {option?.name}
+                                                </span>
+                                                <div
+                                                    className="mb-1 size-4 rounded-full"
+                                                    style={{
+                                                        backgroundColor:
+                                                            option?.value,
+                                                    }}
+                                                />
+                                            </div>
+                                        )}
+                                    </li>
+                                ))}
                         </div>
                     </div>
                 )}

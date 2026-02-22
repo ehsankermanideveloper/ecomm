@@ -1,12 +1,10 @@
-'use client'
-import useResponsive from '@/lib/useResponsive'
 import Image from 'next/image'
-import React from 'react'
 import ContainerPrimary from '../containers/primary'
-import { cn } from '@/lib/utils'
-import Title from './Title'
+
 import { Link } from '@/navigation'
 import { StaticImport } from 'next/dist/shared/lib/get-img-props'
+import { Skeleton } from '../ui/skeleton'
+import Title from './Title'
 
 type ShowStaticBannerProps = {
     className?: string
@@ -18,20 +16,15 @@ type ShowStaticBannerProps = {
 }
 export default function ShowStaticBanner({
     img,
+
     imgMobile,
     className,
     title,
     href,
     alt,
 }: ShowStaticBannerProps) {
-    const { isDesktop } = useResponsive()
-
-    const imgSrc = (isDesktop ? img : imgMobile ?? img) as string | StaticImport
-    const width = isDesktop ? 1400 : 1200
-    const height = isDesktop ? 230 : 900
-
     return (
-        <ContainerPrimary className={cn(className)}>
+        <ContainerPrimary className={className}>
             <Link
                 href={(href ?? '') as any}
                 className="relative inline-block h-full w-full"
@@ -39,15 +32,41 @@ export default function ShowStaticBanner({
                 {title && <Title title={title} />}
                 <Image
                     alt={`${alt ?? title}`}
-                    src={imgSrc}
-                    width={width}
-                    height={height}
-                    className="h-full w-full rounded-xl object-cover lg:rounded-2xl"
+                    src={img as string | StaticImport}
+                    width={1400}
+                    height={230}
+                    className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
                     unoptimized={
-                        typeof imgSrc === 'string' && imgSrc.includes('.svg')
+                        typeof img === 'string' && img.includes('.svg')
+                    }
+                />
+                <Image
+                    alt={`${alt ?? title}`}
+                    src={(imgMobile ?? img) as string | StaticImport}
+                    width={1200}
+                    height={900}
+                    className="block h-full w-full rounded-xl object-cover lg:hidden lg:rounded-2xl"
+                    unoptimized={
+                        typeof (imgMobile ?? img) === 'string' &&
+                        ((imgMobile ?? img) as string).includes('.svg')
                     }
                 />
             </Link>
+        </ContainerPrimary>
+    )
+}
+
+export function ShowStaticBannerLoading() {
+    return (
+        <ContainerPrimary className="mx-auto max-w-[1400px]">
+            <Skeleton
+                className="hidden lg:block"
+                style={{ width: 1400, height: 230 }}
+            />
+            <Skeleton
+                className="block lg:hidden"
+                style={{ width: '100%', height: '230px' }}
+            />
         </ContainerPrimary>
     )
 }

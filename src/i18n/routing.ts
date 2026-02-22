@@ -26,7 +26,7 @@ export const routing = defineRouting({
         '/checkout/address': '/checkout/address',
         '/dashboard/order/*/details/:orderCode':
             'dashboard/order/*/details/:orderCode',
-        '/dashboard': '/dashboard',
+        '/dashboard': '/dashboard/overview',
         '/dashboard/addresses': '/dashboard/addresses',
         '/dashboard/ecomm-plus': '/dashboard/ecomm-plus',
         '/dashboard/notifications': '/dashboard/notifications',

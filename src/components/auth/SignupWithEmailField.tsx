@@ -1,11 +1,10 @@
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { useEffect, type FC } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { type FC } from 'react'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
-import moment from 'moment-jalaali'
 
 import { emailRegex } from '@/lib/regex'
 import { TypeOfAction } from '@/queries/auth'
@@ -14,15 +13,15 @@ import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { format, parse } from 'date-fns'
+import { useParams as useParamsNext } from 'next/navigation'
 import { toast } from 'react-toastify'
-import { DatePickerInput } from '../form/datePicker'
+import { CalendarLocale } from '../form/datePicker/CalendarLocale'
+import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
-import { AuthModal, FormType } from './AuthModal'
+import { FormType } from './AuthModal'
+import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
-import Description from './components/Description'
-import { useParams as useParamsNext } from 'next/navigation'
 import { InputType } from './VerifyEmailOrMobile'
 
 interface SignupWithEmailFieldProps {
@@ -37,20 +36,21 @@ interface IFormInput {
 }
 
 const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
+    const { locale } = useParamsNext()
     const t = useTranslations()
     const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token)
-    const { locale } = useParamsNext()
+
+    const today = new Date()
+    const minAge = today.getFullYear() - 100
+    const maxAge = today.getFullYear() - 13
 
     const {
-        watch,
-        setValue,
+        control,
         register,
         getValues,
-        unregister,
-        setError,
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
@@ -60,7 +60,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
         onError: (err: Response<null>) => {
-            console.log({ err })
             let errorMessage = 'An unexpected error occurred'
 
             if (err.snackbar?.message) {
@@ -163,94 +162,30 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.email?.message}
             />
 
-            <div className="mx-auto flex w-full flex-row items-center justify-center">
-                <DatePickerInput
-                    onSelectDate={(date) => {
-                        setError('birthDate', { message: '' })
-                        setValue(
-                            'birthDate',
-                            moment(
-                                `${date?.year}-${date?.month}-${date?.day}`,
-                                'jYYYY-jMM-jDD'
-                            ).format('YYYY-MM-DD')
-                        )
-                    }}
-                    value={
-                        watch('birthDate')
-                            ? locale == 'en'
-                                ? {
-                                      year: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).year(),
-                                      day: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).date(),
-                                      month:
-                                          moment(
-                                              watch('birthDate'),
-                                              'YYYY-MM-DD'
-                                          ).month() + 1,
-                                  }
-                                : {
-                                      year: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).jYear(),
-                                      day: moment(
-                                          watch('birthDate'),
-                                          'YYYY-MM-DD'
-                                      ).jDate(),
-                                      month:
-                                          moment(
-                                              watch('birthDate'),
-                                              'YYYY-MM-DD'
-                                          ).jMonth() + 1,
-                                  }
-                            : undefined
-                    }
-                    calendarPopperPosition="top"
-                    placeholder={t('date-of-birth')}
-                    label={t('select-date-of-birth')}
-                    calendarTodayClassName="calendarToday"
-                    calendarSelectedDayClassName="calendarSelectedDay"
-                    inputClassName="w-full "
-                    defaultDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 20,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 20,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    maximumDate={
-                        locale === 'en'
-                            ? {
-                                  year: new Date().getFullYear() - 13,
-                                  month: new Date().getMonth() + 1,
-                                  day: new Date().getDate(),
-                              }
-                            : {
-                                  year: Number(moment().format('jYYYY')) - 13,
-                                  month: Number(moment().format('jMM')),
-                                  day: Number(moment().format('jDD')),
-                              }
-                    }
-                    {...register('birthDate', {
-                        required: {
-                            message: t('ThisFieldIsRequired'),
-                            value: true,
-                        },
-                    })}
-                    error={errors?.birthDate?.message}
-                />
-            </div>
+            <Controller
+                rules={{
+                    required: {
+                        message: t('ThisFieldIsRequired'),
+                        value: true,
+                    },
+                }}
+                control={control}
+                render={({
+                    field: { onChange, value },
+                    formState: { errors },
+                }) => (
+                    <FaEnDatePicker
+                        label={t('select-date-of-birth')}
+                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                        onChange={(e) => onChange(e)}
+                        value={value}
+                        maxDate={`${maxAge}-12-31`}
+                        minDate={`${minAge}-01-01`}
+                        error={errors?.birthDate?.message}
+                    />
+                )}
+                name="birthDate"
+            />
 
             <Button
                 onClick={handleSubmit(onSubmit)}

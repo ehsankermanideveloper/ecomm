@@ -49,12 +49,15 @@ const CreateTicket: FC<indexProps> = ({
     }
 
     return (
-        <Modal2
-            className={cn('max-w-lg', className)}
+        <CustomModal
+            modalName={t('createTicket')}
+            className={cn(
+                'lg:h-fit w-full overflow-y-auto lg:max-w-lg',
+                className
+            )}
             trigger={trigger}
             onClose={handleClose}
             component={Component}
-            modalName={t('createTicket')}
         />
     )
 }

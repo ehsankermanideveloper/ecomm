@@ -1,74 +1,75 @@
 'use client'
 import ProgressBar from '@/components/progress/bar'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
-import { ResultOrder } from '@/queries/order/type'
-import { format } from 'date-fns'
+import { ResultOrder, ResultOrderDetails } from '@/queries/order/type'
+import { OrderTabEnum } from '@/queries/order/useOrderCount'
+
 import { TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useState } from 'react'
 
-type Props = { status: ResultOrder['status']; cart: ResultOrder['cart'] }
+type Props = {
+    order?: ResultOrder | ResultOrderDetails
+    cart?: ResultOrder['cart']
+}
 
-export default function CardOrderShipping({ status, cart }: Props) {
+export default function CardOrderShipping({ order, cart }: Props) {
     const t = useTranslations()
-    const [color, setColor] = useState<string>()
-    const [statusName, setStatusName] = useState<string>()
-    const [nextStep, setNextStep] = useState<string>()
-    const [percent, setPercent] = useState<number>(50)
 
-    // PLACED = 1,
-    // PAYMENT_FAILED = 2,
-    // PROCESSING = 3,
-    // IN_PROGRESS = 4,
-    // CANCELLED = 5,
-    // REJECTED = 6,
-    // SHIPPED = 7,
-    // DELIVERED = 8,
+    const orderTab = order?.orderTab
 
-    const statusMap = {
-        1: {
-            color: '#3570DB',
-            name: t('order-placed'),
-            next: t('processing'),
-            percent: 15,
-        },
-        2: {
-            color: '#3570DB',
-            name: t('processing'),
-            next: t('progress-in'),
-            percent: 35,
-        },
+    const statusMap = (type?: OrderTabEnum) => {
+        switch (type) {
+            case OrderTabEnum.CANCELLED:
+                return {
+                    color: '#EF233C',
+                    name: t('canceled'),
+                    next: '',
+                    percent: 100,
+                }
 
-        3: { color: '#EF233C', name: t('canceled'), next: '', percent: 100 },
-        4: { color: '#EF233C', name: t('rejected'), next: '', percent: 100 },
+            case OrderTabEnum.PENDING:
+                return {
+                    color: '#3570DB',
+                    name: t('processing'),
+                    next: t('delivered-customer'),
+                    percent: 50,
+                }
 
-        5: {
-            color: '#3570DB',
-            name: t('shipping'),
-            next: t('delivered-customer'),
-            percent: 75,
-        },
-        6: {
-            color: '#40C792',
-            name: t('delivered-customer'),
-            next: '',
-            percent: 100,
-        },
-        7: { color: '#EF233C', name: t('returned'), next: '', percent: 100 },
+            case OrderTabEnum.RETURNED:
+                return {
+                    color: '#EF233C',
+                    name: t('returned'),
+                    next: '',
+                    percent: 100,
+                }
+
+            case OrderTabEnum.DELIVERED:
+                return {
+                    color: '#108b62',
+                    name: t('delivered-customer'),
+                    next: '',
+                    percent: 100,
+                }
+
+            case OrderTabEnum.PAYMENT_PENDING:
+                return {
+                    color: '#3570DB',
+                    name: t('payment-awaiting'),
+                    next: t('processing'),
+                    percent: 15,
+                }
+
+            default:
+                return {
+                    color: '#3570DB',
+                    name: t('order-placed'),
+                    next: t('processing'),
+                    percent: 15,
+                }
+        }
     }
 
-    useEffect(() => {
-        const statusInfo = statusMap[status?.type!] || {
-            color: '#888888',
-            name: t('status-unknown'),
-            next: '',
-            percent: 0,
-        }
-        setColor(statusInfo.color)
-        setStatusName(statusInfo.name)
-        setNextStep(statusInfo.next)
-        setPercent(statusInfo.percent)
-    }, [status])
+    const { color, name, next, percent } = statusMap(orderTab)
 
     return (
         <div className="mt-5 grid w-full grid-cols-12 items-start justify-between">
@@ -80,14 +81,14 @@ export default function CardOrderShipping({ status, cart }: Props) {
                         {cart?.shipmentMethod?.title}
                     </span>
                 </div>
-
+                {name}
                 <div className="hidden flex-row items-start text-[#888888]">
                     {t('deliver-in')}:
-                    {status?.createAt && (
+                    {order?.deliveredAt && (
                         <ShowDateAndTime
                             className="ms-1 text-[#252525]"
                             showDate
-                            date={status?.createAt}
+                            date={order?.deliveredAt}
                         />
                     )}
                 </div>
@@ -95,15 +96,13 @@ export default function CardOrderShipping({ status, cart }: Props) {
 
             <div className="col-span-12 flex w-full flex-col gap-1.5 rounded-md bg-blue-50 p-5 lg:col-span-6 lg:bg-white">
                 <div className="flex items-center text-xs font-semibold">
-                    <span style={{ color }}>{statusName}</span>
-                    {nextStep && (
+                    <span style={{ color }}>{name}</span>
+                    {next && (
                         <>
                             <span className="ms-auto text-[#888]">
                                 {t('step-next')}:
                             </span>
-                            <span className="ms-1 text-[#070707]">
-                                {nextStep}
-                            </span>
+                            <span className="ms-1 text-[#070707]">{next}</span>
                         </>
                     )}
                 </div>

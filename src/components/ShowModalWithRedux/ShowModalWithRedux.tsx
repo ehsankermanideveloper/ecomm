@@ -6,17 +6,15 @@ import {
 } from '@/redux/modal/modalSlice'
 import type { FC } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import CustomModal from '../modals/CustomModal'
 import { AuthModal } from '../auth/AuthModal'
 import LogoutModal from '../logout/LogoutModal'
+import CustomModal from '../modals/CustomModal'
 import useShowModal from './useShowModal'
-import useLoading from '@/hooks/useLoading'
-import { logout } from '@/redux/auth/authSlice'
-import { usePathname, useRouter } from 'next/navigation'
-import { useAppDispatch } from '@/redux/store'
-import { useQueryClient } from '@tanstack/react-query'
-import useFavorites from '@/queries/wishlists/useFavorites'
+
 import { protectedRoutes } from '@/config'
+import useUserData from '@/queries/user/useUserData'
+import useFavorites from '@/queries/wishlists/useFavorites'
+import { usePathname, useRouter } from 'next/navigation'
 
 interface ShowModalWithReduxProps {}
 
@@ -27,27 +25,19 @@ const ShowModalComponent = ({
 }) => {
     const { hideModal } = useShowModal()
     const pathname = usePathname()
-    const { setLoading } = useLoading()
-    const router = useRouter()
-    const dispatch = useAppDispatch()
-    const queryClient = useQueryClient()
 
     const favorite = useFavorites()
 
+    const router = useRouter()
+    const { logoutUser } = useUserData()
+
     const needsAuth = protectedRoutes.some((item) => pathname.includes(item))
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
         hideModal()
-        setLoading(true)
+
         if (needsAuth) router.push('/')
-        dispatch(logout())
-            .then(() => {
-                favorite.refetch()
-                queryClient.removeQueries({
-                    queryKey: ['userData'],
-                })
-            })
-            .finally(() => setLoading(false))
+        await logoutUser()
     }
 
     switch (component) {

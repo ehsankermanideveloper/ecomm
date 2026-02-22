@@ -41,7 +41,7 @@ export default function Notifications() {
     }, [notificationData, dataType])
 
     return (
-        <LayoutMobile title={t('notifications')} backUrl="/dashboard">
+        <LayoutMobile title={t('notifications')} backUrl="/dashboard/overview">
             {data?.result?.notifications?.length ? (
                 <div className="grid">
                     <div className="flex items-center gap-5 overflow-x-auto overflow-y-hidden border-b-2 border-grayscale-200">

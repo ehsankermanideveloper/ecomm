@@ -3,12 +3,9 @@ import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import useMegaCategories, {
-    MenuTreeCategoriesItemType,
-} from '@/queries/categories/useMegaCategories'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import { ArrowLeft2, ArrowRight2, HambergerMenu } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import ContainerPrimary from '../containers/primary'
@@ -16,19 +13,20 @@ import Image from '../image'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
 
-interface CategoryMenuProps {}
+interface CategoryMenuProps {
+    categoryTree: MenuTreeCategoriesItemType[]
+}
 
-const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
+const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
     const router = useRouter()
-    const { locale } = useParams()
+
     const t = useTranslations()
     const dir = useDir()
     const { isDesktop } = useResponsive()
     const [isOpen, setIsOpen] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
 
-    const { data } = useMegaCategories(locale as string)
-    const categories = data?.result || []
+    const categories = categoryTree
     const [activeCategory, setActiveCategory] = useState<{
         category: string
         subcategory: { name: string; id: string } | undefined
@@ -116,12 +114,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                     <DialogContent
                         aria-describedby={t('category')}
                         dir={dir}
-                        className="top-[7rem] w-screen max-w-full translate-y-0 rounded-none border-none bg-transparent shadow-none"
+                        className="top-[7rem] w-screen max-w-none m-0 translate-y-0 rounded-none border-none bg-transparent shadow-none [&_button.absolute]:hidden"
                     >
                         <ContainerPrimary className="flex">
                             <div
-                                className="flex h-[38rem] max-w-[80rem] items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
-                                ref={containerRef}
+                                className="flex h-[38rem] max-w-full items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
+                                ref={containerRef} 
                             >
                                 <ul
                                     className={cn(
@@ -164,6 +162,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                     }}
                                                 >
                                                     <Image
+                                                        unoptimized
                                                         src={
                                                             item.icon
                                                                 ?.link as string
@@ -274,6 +273,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                                             }
                                                         >
                                                             <Image
+                                                                unoptimized
                                                                 src={
                                                                     item?.image
                                                                         ?.link as string
@@ -299,7 +299,6 @@ const CategoryMenu: FC<CategoryMenuProps> = ({}) => {
                                 overflow:scroll;
                                     top: 8rem !important;
                                     background-color: rgb(47 50 55 / 0.74);
-
                                 }
                             `}</style>
                         </ContainerPrimary>

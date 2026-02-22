@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react'
 import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -11,18 +10,20 @@ import {
 } from '@/components/product/type'
 import { TFaqItem } from '@/types/product'
 import Sellers from './components/sellers'
-import ProductInfo from './components/productInfo'
+import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductGallery from './components/productGallery'
 import TrendingProducts from '../../trendingProducts'
 import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
 import ContainerPrimary from '@/components/containers/primary'
-import ProductStickyHeader from './components/ProductStickyHeader'
+import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
+import SimilarProduct from '../../similarProduct'
 
 interface IProps {
     productSSR?: GetProductBySlugResult
     product: Product | undefined
     suggestedInstance: SuggestedInstanceProps
+    selectedInstance: SuggestedInstanceProps
     sellers: SuggestedInstanceProps[]
     highlights: Product['highlights']
     description: Product['description']
@@ -35,6 +36,7 @@ export default function DesktopScreen({
     productSSR,
     product,
     suggestedInstance,
+    selectedInstance,
     sellers,
     highlights,
     description,
@@ -42,19 +44,13 @@ export default function DesktopScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const [isStickyVisible, setIsStickyVisible] = useState(false)
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsStickyVisible(window.scrollY > 120)
-        }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
-    }, [])
+    const relatedSlug = product?.category?.hierarchyCategories && product.category.hierarchyCategories.length > 1
+        ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
+        : ''
 
     return (
         <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
-            <ProductStickyHeader isVisible={isStickyVisible} />
+            <ProductStickyHeaderClient isVisible={false} />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
@@ -75,10 +71,15 @@ export default function DesktopScreen({
                     className="col-span-7 flex flex-col gap-12"
                 >
                     <ProductGallery
-                        galleries={productSSR?.product?.galleries ?? []}
+                        galleries={
+                            selectedInstance?.gallery ??
+                            productSSR?.suggestedProductInstances[0].gallery ??
+                            []
+                        }
                     />
 
                     <ProductData
+                        productName={product?.name || ''}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
@@ -90,12 +91,12 @@ export default function DesktopScreen({
                 </div>
 
                 <div id="left-container" className="col-span-5 pe-2">
-                    <ProductInfo productSSR={productSSR} />
+                    <ProductInfoClient productSSR={productSSR} />
                 </div>
             </ContainerPrimary>
 
             <RelatedProduct
-                categorySlug={product?.category?.slug}
+                categorySlug={relatedSlug}
                 productId={product?.id}
             />
 
@@ -107,6 +108,11 @@ export default function DesktopScreen({
             <ProductReviews
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
+            />
+
+            <SimilarProduct
+                categorySlug={product?.category?.slug}
+                productId={product?.id}
             />
 
             <LastViewedProducts categorySlug={product?.category?.slug} />

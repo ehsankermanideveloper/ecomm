@@ -3,12 +3,12 @@
 import {
     NavigationMenu,
     NavigationMenuItem,
-    NavigationMenuList,
-    navigationMenuTriggerStyle,
+    NavigationMenuList
 } from '@/components/ui/navigation-menu'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import useFeaturedCategories from '@/queries/categories/useMenuCategories'
 import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
@@ -16,7 +16,11 @@ import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
 import ShowLocation from './ShowLocation'
 
-export function MegaMenu() {
+export default function MegaMenu({
+    categoryTree,
+}: {
+    categoryTree: MenuTreeCategoriesItemType[]
+}) {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const { data: menuData } = useFeaturedCategories()
@@ -63,7 +67,7 @@ export function MegaMenu() {
                         className="flex flex-row justify-start gap-6"
                     >
                         <NavigationMenuItem>
-                            <CategoryMenu />
+                            <CategoryMenu categoryTree={categoryTree} />
                         </NavigationMenuItem>
                         {categories?.length > 0 &&
                             categories?.map((item) => {
@@ -85,7 +89,6 @@ export function MegaMenu() {
                                             href={`/search/${item.slug}`}
                                         >
                                             {name}
-                                            
                                         </Link>
                                     </NavigationMenuItem>
                                 )

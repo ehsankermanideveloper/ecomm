@@ -12,7 +12,6 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'iconsax-react'
 
 export default function ReviewPageComponent({ slug }: { slug: string }) {
     const t = useTranslations()

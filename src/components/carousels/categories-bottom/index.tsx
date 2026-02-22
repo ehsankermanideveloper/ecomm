@@ -2,7 +2,6 @@
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
-import { useId } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
 
@@ -35,14 +34,11 @@ type Props = WidgetsType<CarouselCategoriesGroupTypeData> & {
 }
 
 export default function CarouselCategoriesGroup({
-    subTitle,
-    typeName,
     viewAll,
     description,
     title,
     data,
 }: Props) {
-    const id = useId()
     return (
         <ContainerPrimary className="relative">
             <Carousel
@@ -61,9 +57,10 @@ export default function CarouselCategoriesGroup({
                 title={title}
                 subTitle={description}
                 url={viewAll?.url}
+                unmountClassName="[&_.swiper-slide]:w-[310px] rtl:[&_.swiper-slide]:ml-6 ltr:[&_.swiper-slide]:mr-6"
             >
-                {data?.map((item, index) => (
-                    <SwiperSlide key={id + index}>
+                {data?.map((item) => (
+                    <SwiperSlide key={item?.category?.id} className="!h-auto">
                         <Card {...item} />
                     </SwiperSlide>
                 ))}

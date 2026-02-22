@@ -52,7 +52,7 @@ export default function DeleteAccountPage() {
     }
 
     return (
-        <LayoutMobile title={t('profile')} backUrl="/dashboard">
+        <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
             {/* Back Button to profile page */}
             {largeScreen && (
                 <button

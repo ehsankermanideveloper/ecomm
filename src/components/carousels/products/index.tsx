@@ -11,11 +11,12 @@ import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { ReactNode, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
-import CarouselLoading from './CarouselLoading'
 import DiscountCountdown from './DiscountCountdown'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
+    unmountClassName?: string
     subTitle?: string
     discountTime?: string
     responsive?: NonNullable<SwiperOptions['breakpoints']>
@@ -36,20 +37,20 @@ export default function CarouselProducts({
     data,
     viewAll,
     className,
+    unmountClassName,
     discountTime, // 2025-12-31T23:59:59Z
     responsive,
     children,
     icon,
     banner,
-    loading = false,
-    skeletonCount = 4,
     countdownProps,
     style = '1',
 }: Props) {
     const id = useIdGen()
+    const { isDesktop } = useResponsive()
 
     const titleNode = useMemo(() => {
-        if (!discountTime) return title
+        // if (!discountTime) return title
         const dcDefaults: Partial<
             Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
         > = {
@@ -63,7 +64,9 @@ export default function CarouselProducts({
                 <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
                     {title}
                 </h2>
-                <DiscountCountdown endDate={discountTime} {...dc} />
+                {discountTime && (
+                    <DiscountCountdown endDate={discountTime} {...dc} />
+                )}
             </div>
         )
     }, [discountTime, title, countdownProps])
@@ -71,7 +74,7 @@ export default function CarouselProducts({
     const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
         ? {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 16,
               },
               992: {
@@ -81,11 +84,11 @@ export default function CarouselProducts({
           }
         : {
               320: {
-                  slidesPerView: 2.3,
+                  slidesPerView: 1.5,
                   spaceBetween: 8,
               },
               420: {
-                  slidesPerView: 2.5,
+                  slidesPerView: 2,
                   spaceBetween: 8,
               },
               768: {
@@ -106,8 +109,6 @@ export default function CarouselProducts({
               },
           }
 
-    if (loading) <CarouselLoading skeletonCount={skeletonCount} />
-
     return (
         <ContainerPrimary className={cn('', className)}>
             <Carousel
@@ -118,12 +119,15 @@ export default function CarouselProducts({
                 prevID={`prevId-${id}`}
                 responsive={responsive ?? defaultResponsive}
                 url={viewAll?.exist ? viewAll?.url : ''}
-                className={cn('items-stretch')}
-                banner={banner}
+                banner={isDesktop ? banner : undefined}
+                unmountClassName={unmountClassName}
             >
                 {children ??
                     data?.map((product) => (
-                        <SwiperSlide key={product?.productId}>
+                        <SwiperSlide
+                            key={product?.productId}
+                            className="h-auto! space-y-4"
+                        >
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />
                             )}

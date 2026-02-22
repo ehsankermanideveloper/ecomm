@@ -2,12 +2,10 @@ import ButtonAddToCart from '@/components/buttons/addToCart'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import Image from '@/components/image'
-import PriceOffer from '@/components/prices/offer'
 import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
-import BadgeOffer from '@/components/ui/Badge.offer'
+import { Rating } from '@/components/ui/rating'
 import { Link } from '@/navigation'
-import getRatingReviews from '@/queries/useReviews/getRatingReviews'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 
 export default function MyListCard({
@@ -21,112 +19,57 @@ export default function MyListCard({
         )[0]?.value,
     ]
 
-    const reviews = async () => await getRatingReviews(productInstance?.slug)
+    const image = product?.galleries?.[0]?.file?.link ?? ''
 
-    const image = productInstance?.gallery?.[0]?.file?.link
-    const price = {
-        min: productInstance?.price,
-        max: productInstance?.price,
-    }
     const title = productInstance?.title
 
-    const review = {
-        // @ts-ignore
-        count: reviews?.result?.total,
-        // @ts-ignore
-        avg: reviews?.result?.avg,
-    }
+    const review = productInstance?.review
 
-    const priceOnly = price?.min === price?.max
-    const discount = undefined
-    const currency = undefined
     return (
-        <div>
-            <Link
-                // @ts-expect-error
-                href={`/product/${productInstance?.slug}`}
-            >
-                <div className="flex w-full flex-1 gap-3 lg:flex-col">
-                    <div className="relative w-64 overflow-hidden rounded-2xl lg:w-full">
-                        {image && (
-                            <Image
-                                src={image}
-                                alt=""
-                                priority={false}
-                                width={360}
-                                height={360}
-                                className="aspect-square w-full"
-                            />
-                        )}
-                        <ColorBullets {...{ colors }} />
-                    </div>
-                    <div>
-                        <div className="flex items-start gap-1.5 text-2xl font-bold text-[#40C792]">
-                            {priceOnly ? (
-                                <div className="flex items-start gap-2">
-                                    <p
-                                        className={`truncate text-lg font-bold ${discount ? 'text-[#52C96C]' : 'text-black'} lg:text-2xl`}
-                                    >
-                                        {discount && 'NOW'}
-                                        <ShowPrice
-                                            price={
-                                                productInstance?.formattedPrice
-                                            }
-                                        />
-                                    </p>
-                                    {discount && (
-                                        <PriceOffer
-                                            formattedPrice={
-                                                productInstance?.formattedPrice
-                                            }
-                                            discount={discount}
-                                        />
-                                    )}
-                                </div>
-                            ) : (
-                                <div className="text-lg font-bold text-black lg:text-2xl">
-                                    From {currency}
-                                    {price?.min} - {currency}
-                                    {price?.max}
-                                </div>
-                            )}
-                        </div>
+        <div className="relative col-span-1">
+            <div className="grid w-full grid-cols-1 gap-3">
+                <div className="relative aspect-square w-full rounded-2xl">
+                    <Image
+                        src={image}
+                        alt=""
+                        priority={false}
+                        width={360}
+                        height={360}
+                        className="h-full w-full"
+                    />
 
-                        <p className="truncate font-medium text-[#666465] lg:text-lg">
-                            {title}
-                        </p>
+                    <ColorBullets {...{ colors }} />
+                </div>
+                <div className="space-y-2">
+                    <ShowPrice price={productInstance?.formattedPrice} />
 
-                        <div className="mt-auto">
-                            <ReviewCount
-                                number={review?.count}
-                                rate={review?.avg}
-                                instanceSlug={productInstance?.slug ?? ''}
-                            />
+                    <Link
+                        href={{
+                            pathname: `/product/[slug]`,
+                            params: { slug: productInstance?.slug },
+                        }}
+                        className="line-clamp-1 font-medium text-[#666465] lg:text-lg"
+                    >
+                        {title}
+                    </Link>
 
-                            <div className="mt-2 flex items-center gap-5">
-                                {/* <div className="flex items-center gap-1 truncate rounded-lg bg-[#F5F5F7] px-2 py-1 text-xs font-medium">
-                                    <TruckFast size="1.125rem" />
-                                    Free Shipping
-                                </div> */}
-
-                                {discount && <BadgeOffer discount={discount} />}
-                            </div>
-                        </div>
+                    <div className="mt-auto flex justify-start">
+                        <Rating value={review?.count} size={24} readOnly />
                     </div>
                 </div>
-            </Link>
+            </div>
 
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-4 flex items-end justify-between gap-2">
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
+                    showOutOfStuckText={productInstance?.amount === 0}
                     className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-[#3570DB] !shadow-none"
                 />
 
                 <ButtonFavorite
                     style={2}
                     place="card"
-                    productInstanceSlug={productInstance?.slug}
-                    productInstanceId={productInstance?.id}
+                    slug={productInstance?.slug}
                 />
             </div>
         </div>

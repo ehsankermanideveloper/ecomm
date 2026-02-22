@@ -15,6 +15,7 @@ export enum UserDeletionRequestStatusEnum {
 
 export type InitUserDataType = {
     user: {
+        id: string
         defaultLanguage: LocaleCode
         firstName: string
         lastName: string
@@ -69,5 +70,7 @@ export type InitUserDataType = {
     }
     review: {
         count: number
-    }
+    },
+    sellerPortal?: boolean
+
 }

@@ -1,19 +1,39 @@
-'use client'
-import { Suspense, type FC } from 'react'
-import ContainerPrimary from '../containers/primary'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
 import dynamic from 'next/dynamic'
+import ProductsList from '.'
+import Breadcrumb from '../breadcrumb'
+import ContainerPrimary from '../containers/primary'
+import ExpandableContent from '../homePageWidgets/aboutHome/ExpandableContent'
+const TextEditor = dynamic(()=>import('../textEditor/TextEditor'),{
+    ssr:true
+})
 
-interface ProductListPageProps {}
+interface ProductListPageProps {
+    title?: string
+    initialData?: Response<ResultPLP>
+    breadcrumbData?: { title: string; url: string }[]
+}
+export default function ProductListPage ({ title, initialData, breadcrumbData }:ProductListPageProps) {
+    const initialFilters = initialData?.result?.filters
 
-const ProductListPage: FC<ProductListPageProps> = ({}) => {
-    const ProductsList = dynamic(() => import('.'))
+    const categoryDescription=initialData?.result?.category?.description
 
     return (
-        <Suspense>
-            <ContainerPrimary className="relative flex flex-col lg:gap-8">
-                <ProductsList description="" title="" />
-            </ContainerPrimary>
-        </Suspense>
+        <>
+        <ContainerPrimary className="relative flex flex-col lg:gap-8">
+            <Breadcrumb
+                className="col-span-12 my-2 lg:my-4"
+                data={breadcrumbData ?? []}
+            />
+            <ProductsList description="" title={title} initialData={initialData} initialFilters={initialFilters} />
+            
+        </ContainerPrimary>
+        {
+                categoryDescription && 
+             <ExpandableContent html={categoryDescription} className='bg-none!' />
+            }
+        </>
     )
 }
-export default ProductListPage
+

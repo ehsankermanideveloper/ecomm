@@ -271,11 +271,11 @@ a[href^='tel:*'] {
 }
 
 #footer-content h1 {
-    @apply text-lg font-bold leading-loose text-grayscale-950;
+    @apply font-bold leading-loose text-grayscale-950 lg:text-lg;
 }
 
 #footer-content p {
-    @apply mb-4;
+    @apply mb-4 max-lg:text-sm;
 }
 
 #footer-content h2 {
@@ -288,4 +288,22 @@ a[href^='tel:*'] {
 *:focus {
     outline: none !important;
     box-shadow: none !important;
+}
+
+.scrollbar-floating {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+.scrollbar-floating::-webkit-scrollbar {
+    width: 6px;
+}
+.scrollbar-floating::-webkit-scrollbar-track {
+    background: transparent;
+}
+.scrollbar-floating::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+.scrollbar-floating::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
 }

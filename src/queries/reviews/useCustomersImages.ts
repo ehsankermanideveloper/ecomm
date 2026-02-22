@@ -14,6 +14,6 @@ export default function useCustomersImages(slug?: string) {
         enabled: !!slug,
         queryKey: ['customers-images'],
         queryFn: async (): Promise<Response<TCustomersImagesResult[]>> =>
-            await getCustomersImages(slug),
+            await getCustomersImages({ productInstanceSlug: slug }),
     })
 }

@@ -59,23 +59,17 @@ const WishlistHeader = () => {
                                                     priority={false}
                                                     className="h-24 w-24"
                                                     src={
-                                                        productInstance
-                                                            ?.gallery?.[0]?.file
-                                                            ?.link ?? ''
+                                                        product?.galleries?.[0]
+                                                            ?.file?.link ?? ''
                                                     }
                                                     alt=""
                                                     width={94}
                                                     height={94}
                                                 />
                                                 <section className="mt-4 flex w-full flex-col gap-2">
-                                                    <div className="flex flex-row justify-between text-base font-bold text-[#070707]">
-                                                        <span>
+                                                    <div className="flex flex-wrap justify-between text-base font-bold text-grayscale-950">
+                                                        <span className="line-clamp-1">
                                                             {product?.name}
-                                                            <span className="ms-2 text-base font-light text-[#101622]">
-                                                                {
-                                                                    product?.modelName
-                                                                }
-                                                            </span>
                                                         </span>
                                                         <span>
                                                             <ShowPrice
@@ -110,9 +104,12 @@ const WishlistHeader = () => {
                                                                     }
                                                                     :
                                                                     <span className="text-sm font-medium text-[#070707]">
-                                                                        {
-                                                                            item.value
-                                                                        }
+                                                                        {item.options?.map(
+                                                                            (
+                                                                                option
+                                                                            ) =>
+                                                                                option?.value
+                                                                        )}
                                                                     </span>
                                                                 </div>
                                                             )

@@ -1,12 +1,11 @@
 'use client'
 
 import type { FC } from 'react'
-
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { Link } from '@/navigation'
 import Star from '@/components/icons/star'
 import ButtonFavorite from '@/components/buttons/favorite'
@@ -89,9 +88,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                         className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
                         style={1}
                         place="page"
-                        productId={productId}
-                        productInstanceSlug={slug}
-                        productInstanceId={productInstanceId}
+                        slug={slug}
                     />
                 </div>
 
@@ -114,13 +111,11 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <Image
-                    src={
-                        gallery?.[0]?.url
-                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
-                            : '/images/placeholder.webp'
-                    }
+                    src={gallery?.[0]?.url as string}
                     width={310}
                     height={310}
+                    h_={300}
+                    w_={300}
                     alt={productName || ''}
                     className="aspect-square w-full overflow-hidden"
                 />

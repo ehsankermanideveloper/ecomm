@@ -2,155 +2,95 @@
 import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import { FilterSearch } from 'iconsax-react'
-import { useSearchParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
 
-import Products from '@/components/productList/products'
 import useFilterQuery from '@/hooks/useFilterQuery'
-import useResponsive from '@/lib/useResponsive'
+import { ResultPLP } from '@/queries/productList/getProductList'
 import useProductSearch from '@/queries/search/useProductSearch'
+import { Response } from '@/queries/types'
 import { useTranslations } from 'next-intl'
-import { SkeletonCard } from '../loading/skeleton'
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import RowFilterSection from '../productList/filters/rowFilterSection'
-import ChangeProductDirectionItem, {
-    ProductDirection,
-} from '../productList/products/ChangeProductDirectionItem'
-import ProductListTitle from '../productList/products/ProductListTitle'
-import SkeletonProductList from '../productList/SkeletonProductList'
+import ChangeProductDirectionItem from '../productList/products/ChangeProductDirectionItem'
+import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
+import ShowTitle from './ShowTitle'
 
-export default function Search() {
-    const t = useTranslations()
-    const { isDesktop } = useResponsive()
+interface SearchPageProps {
+    initialData?: Response<ResultPLP> | null
+    hasInitialProducts?: boolean
+}
+
+export default function Search({
+    initialData,
+    hasInitialProducts,
+}: SearchPageProps) {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
-    const url = searchParams.get('url') as string
-    const keyword = searchParams.get('keyword') as string
-
-    const [direction, setDirection] = useState<ProductDirection>('horizontal')
-
-    useEffect(() => {
-        if (!isDesktop) setDirection('vertical')
-    }, [])
-
-    const {
-        query,
-        clearAllFilters,
-        filters: selectedFilters,
-        sort,
-        setSort,
-    } = useFilterQuery()
-
-    const breadcrumbData = [
-        { title: 'Sub page', url: '/category/saving-3/kkkk' },
-        { title: 'Sub page', url: '/product/saving-3/kkkk' },
-    ]
-
-    const { data, fetchNextPage, isLoading, hasNextPage } = useProductSearch({
+    const { query, sort } = useFilterQuery()
+    const t = useTranslations()
+    const { data } = useProductSearch({
         q,
         query,
-        url,
-        keyword,
+        url: null,
+        keyword: undefined,
         sort,
     })
-
-    const { attributes, brands, price } = selectedFilters
-
-    const filters = data?.pages?.[0]?.result?.filters ?? null
-    const total = data?.pages[0]?.pagination?.total ?? 0
+    const hasProducts =
+        (data?.pages?.[0]?.result?.products?.length ?? 0) > 0 ||
+        !!hasInitialProducts
 
     return (
-        <>
-            <div className="grid w-full grid-cols-12 gap-6">
-                <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                    {!isDesktop && (
-                        <div className="flex w-full flex-row items-center justify-between">
-                            <div className="flex flex-row items-center justify-start gap-4">
+        <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
+            {hasProducts && (
+                <>
+                    <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                        <div className="flex w-full flex-row items-center justify-between lg:hidden">
+                            <div className="flex flex-row items-center justify-start gap-2">
                                 <MobileFilterLayout
-                                    text={`${t('filters')} (${attributes.length + brands?.length})`}
                                     className="flex flex-row justify-start lg:hidden"
-                                    title={t('filters')}
                                     Arrow={true}
                                     icon={<FilterSearch className="ms-2" />}
-                                    selected={
-                                        attributes.length + brands?.length > 0
-                                    }
-                                    clear={clearAllFilters}
                                 >
-                                    <FilterSidebar filters={filters} />
+                                    <FilterSidebar />
                                 </MobileFilterLayout>
-                                <RowFilterSection
-                                    className="my-5 lg:flex"
-                                    currentSort={
-                                        data?.pages?.[0]?.result?.sort?.current
-                                    }
-                                    onSelectSort={setSort}
-                                    sortOptions={
-                                        data?.pages?.[0].result?.sortOptions
-                                    }
-                                />
+                                <RowFilterSection className="my-5 lg:flex" />
                             </div>
-                            <ChangeProductDirectionItem
-                                onChange={setDirection}
-                                value={direction}
-                            />
+                            <ChangeProductDirectionItem />
                         </div>
+                    </div>
+
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
+                        initialFilters={initialData?.result?.filters}
+                    />
+                </>
+            )}
+
+            <div
+                className={`col-span-12 ${hasProducts ? 'lg:col-span-9' : 'lg:col-span-12'}`}
+            >
+                <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
+                    {hasProducts && (
+                        <>
+                            <Suspense>
+                                <ShowTitle />
+                            </Suspense>
+                            <div className="flex flex-row justify-start gap-4">
+                                <RowFilterSection className="w-min lg:flex" />
+                                <ChangeProductDirectionItem />
+                            </div>
+                        </>
                     )}
                 </div>
 
-                {isLoading ? (
-                    <SkeletonCard className="col-span-3 my-0 h-96" />
-                ) : (
-                    <FilterSidebar
-                        className="col-span-3 hidden lg:flex"
-                        filters={filters}
-                    />
-                )}
-
-                {isLoading ? (
-                    <SkeletonProductList className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0" />
-                ) : (
-                    <div className="col-span-12 lg:col-span-9">
-                        {isDesktop && (
-                            <div className="flex w-full flex-row items-center justify-between gap-3 pb-4">
-                                <ProductListTitle
-                                    productModel={''}
-                                    productName={''}
-                                    description={''}
-                                    title={q}
-                                    productCount={total}
-                                />
-                                <div className="flex flex-row justify-start gap-4">
-                                    <RowFilterSection
-                                        className="w-min lg:flex"
-                                        currentSort={
-                                            data?.pages?.[0]?.result?.sort
-                                                ?.current
-                                        }
-                                        onSelectSort={setSort}
-                                        sortOptions={
-                                            data?.pages?.[0].result?.sortOptions
-                                        }
-                                    />
-                                    <ChangeProductDirectionItem
-                                        onChange={setDirection}
-                                        value={direction}
-                                    />
-                                </div>
-                            </div>
-                        )}
-
-                        <Products
-                            direction={direction}
-                            productCount={total}
-                            className="col-span-12 px-4 pb-20 lg:col-span-9 lg:px-0"
-                            items={data?.pages}
-                            description={''}
-                            title={''}
-                            fetchNextPage={fetchNextPage}
-                        />
-                    </div>
-                )}
+                <ShowProductsOnSearchPage
+                    className="col-span-12 pb-20 lg:col-span-9"
+                    title={t('no-results-found') + (q ? `: ${q}` : '')}
+                    description={t('no-results-found-description')}
+                    initialData={initialData}
+                    hasInitialProducts={hasInitialProducts}
+                />
             </div>
-        </>
+        </div>
     )
 }

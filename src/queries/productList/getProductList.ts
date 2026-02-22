@@ -1,9 +1,9 @@
 'use client'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
-import { useInfiniteQuery, keepPreviousData } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Price, Response } from '../types'
-import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 
 export enum FieldTypeEnum {
     SELECT = 'select',
@@ -32,6 +32,7 @@ export type ProductPLP = {
         url: string
         fileId: string
         priority?: number
+        altText: null | string
     }[]
     viewsCount?: string
     review?: {
@@ -138,11 +139,12 @@ export const useGetProductList = ({
         queryKey: ['productList', query, slug, sort],
 
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
-            const response = await fetchWithAuthWithoutTranslate(
+            const response = await fetchWithAuth(
                 `/v1/market/by-category/${slug}?${query}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}`
             )
             return await response.json()
         },
+        enabled:!!slug,
         refetchOnWindowFocus: false,
         staleTime: 1000 * 60 * 10,
         placeholderData: keepPreviousData,
