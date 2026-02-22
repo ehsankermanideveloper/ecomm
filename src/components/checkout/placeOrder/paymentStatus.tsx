@@ -1,6 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
+import CreateStripePaymentLink from '@/app/[locale]/dashboard/order/_components/shared/CreateStripePaymentLink'
 import { SkeletonCard } from '@/components/loading/skeleton'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
@@ -30,7 +30,7 @@ export default function PaymentStatus({
                 size={'sm'}
                 type="button"
                 variant={'default'}
-                className="gap-2 w-full lg:w-auto"
+                className="w-full gap-2 lg:w-auto"
                 onClick={() => router.push('/')}
             >
                 <ArrowLeft
@@ -50,7 +50,7 @@ export default function PaymentStatus({
                         size={'sm'}
                         type="button"
                         variant={'ghost'}
-                        className="gap-2 bg-primary-100 text-primary-600  w-full lg:w-auto"
+                        className="w-full gap-2 bg-primary-100 text-primary-600 lg:w-auto"
                     >
                         <Messages3 variant="Outline" size={16} />{' '}
                         {t('contact-support')}
@@ -85,6 +85,7 @@ export default function PaymentStatus({
                         {t(
                             'there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart',
                             {
+                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }
@@ -150,6 +151,7 @@ export default function PaymentStatus({
                         {t(
                             'your-payment-has-been-successfully-processed-using-credit-card',
                             {
+                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }
@@ -230,7 +232,7 @@ export default function PaymentStatus({
                     handlerName={result?.paymentMethod?.handlerName}
                 />
                 <OrderSummaryView orderCode={orderCode as string} />
-                <div className="flex flex-row flex-wrap items-center justify-center gap-1 lg:hidden ">
+                <div className="flex flex-row flex-wrap items-center justify-center gap-1 lg:hidden">
                     {result?.paymentMethod?.handlerName === 'STRIPE' &&
                     result?.paymentStatus !== 'PAID' ? (
                         <div className="flex flex-row items-center justify-end gap-6">

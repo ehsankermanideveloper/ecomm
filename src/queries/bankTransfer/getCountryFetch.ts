@@ -5,6 +5,8 @@ export type CountriesResultType = {
     id: string
     name: string
     logo: string
+    swiftCode?: string
+    iban?: string
 }
 
 export default async function getCountryFetch(

@@ -1,4 +1,4 @@
-import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
+import { ShowFieldValue } from '@/app/[locale]/dashboard/order/_components/shared'
 import Image from '@/components/image'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
@@ -62,7 +62,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                 ))}
                             </div>
                         </div>
-                        <div className="flex flex-col gap-3 border-b border-grayscale-200 py-6 last:border-none overflow-hidden">
+                        <div className="flex flex-col gap-3 overflow-hidden border-b border-grayscale-200 py-6 last:border-none">
                             <p className="mb-3 hidden font-bold text-grayscale-950 underline underline-offset-4 print:block">
                                 {t('order-items')}
                             </p>
@@ -82,7 +82,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
                                     <div className="relative flex w-full flex-col items-start gap-2">
-                                        <p className="relative max-w-44 truncate text-xs lg:text-sm  font-semibold text-grayscale-950 print:max-w-none overflow-hidden">
+                                        <p className="relative max-w-44 overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
                                             {item?.productInstance?.title}
                                         </p>
                                         <ShowItemProperties
