@@ -26,7 +26,7 @@ export const Setting: FC<ISetting> = ({ className }) => {
     return (
         <SectionDivider
             title={t('setting')}
-            className={cn('grid gap-4', className)}
+            className={cn('grid gap-4 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
         >
             <div className="flex items-center gap-4">
                 <span className="text-grayscale-700">

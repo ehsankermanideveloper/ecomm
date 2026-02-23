@@ -121,6 +121,8 @@
     "edit-full-name": "د بشپړ نوم سمول",
     "edit-phone-number": "د تلیفون شمېره سمول",
     "edit-email": "ایمیل سمول",
+    "edit-personal-information": "د شخصي معلوماتو سمول",
+    "edit-date-of-birth": "د زیږون نیټه سمول",
     "edit-description": "د خپل معلوماتو داخلولو پر مهال احتیاط وکړئ.",
     "get-code": "کوډ ترلاسه کړئ",
     "password-current": "اوسنی پاسورډ",

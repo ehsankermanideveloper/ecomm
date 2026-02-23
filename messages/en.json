@@ -207,6 +207,8 @@
     "edit-full-name": "Edit Full Name",
     "edit-phone-number": "Edit Phone Number",
     "edit-email": "Edit Email",
+    "edit-personal-information": "Edit Personal Information",
+    "edit-date-of-birth": "Edit Date of Birth",
     "edit-description": "Be careful when entering your information.",
     "get-code": "Get the code",
     "password-current": "Current Password",

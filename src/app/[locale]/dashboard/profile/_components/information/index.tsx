@@ -15,6 +15,7 @@ import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
 import useUserData from '@/queries/user/useUserData'
 import AvatarUpload from '@/components/avatarUpload'
+import useResponsive from '@/lib/useResponsive'
 
 interface IInformation {
     className?: string
@@ -25,6 +26,7 @@ export const Information: FC<IInformation> = ({ className }) => {
     const status = query.get('status') === 'edit'
     const t = useTranslations()
     const { updateUserData, refetch, user } = useUserData()
+    const {isDesktop} = useResponsive()
 
     const sellerPortal = user?.sellerPortal
     const userData = user?.user
@@ -67,7 +69,7 @@ export const Information: FC<IInformation> = ({ className }) => {
 
     return (
         <>
-            <div className="space-y-5">
+            <div className="space-y-5 max-md:bg-white max-md:rounded-2xl max-md:p-4 max-md:pb-0">
                 {/* <Avatar
                     src={userData?.avatarUrl as string}
                     alt=""
@@ -89,7 +91,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                         value={userData?.firstName + ' ' + userData?.lastName}
                         editForm={EditFirstLastName}
                         sellerPortal={sellerPortal}
-                        modalName={getModalIcon(!!sellerPortal)}
+                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-personal-information')}
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <ShowField
@@ -107,7 +109,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                         status={userData?.verifiedPhone}
                         editForm={EditPhoneNumber}
                         sellerPortal={sellerPortal}
-                        modalName={getModalIcon(!!sellerPortal)}
+                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-phone-number')}
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     <SellerPortalShowField
@@ -117,7 +119,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                         status={userData?.verifiedEmail}
                         editForm={EditEmail}
                         sellerPortal={sellerPortal}
-                        modalName={getModalIcon(!!sellerPortal)}
+                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-email')}
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <SellerPortalShowField
@@ -158,7 +160,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                         }
                         editForm={EditBirthDateForm}
                         sellerPortal={sellerPortal}
-                        modalName={getModalIcon(!!sellerPortal)}
+                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-date-of-birth')}
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <ShowField

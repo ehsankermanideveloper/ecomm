@@ -130,7 +130,7 @@ export function ResponsiveModal({
                 dir={dir}
             >
                 {/* Mobile Header: ArrowRight + Title */}
-                <div className="relative flex min-h-[3rem] items-center border-b border-grayscale-100 px-4 py-2">
+                <div className="relative w-full flex min-h-[3rem] items-center border-b border-grayscale-100 px-4 py-2">
                     <button
                         type="button"
                         onClick={() => handleOpenChange(false)}

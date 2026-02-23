@@ -44,7 +44,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     return (
         <SectionDivider
             title={t('account')}
-            className={cn('grid gap-10', className)}
+            className={cn('grid gap-10 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
         >
             {userData?.deletionRequestStatus &&
                 userData?.deletionRequestStatus !==

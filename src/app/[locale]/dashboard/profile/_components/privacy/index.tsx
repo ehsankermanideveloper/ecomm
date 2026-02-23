@@ -15,7 +15,7 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
     return (
         <SectionDivider
             title={t('terms-&-conditions')}
-            className={cn('grid gap-2 text-primary-600', className)}
+            className={cn('grid gap-2 text-primary-600 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
         >
             <Link
                 href={'/policy'}
