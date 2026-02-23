@@ -1,3 +1,5 @@
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
 import { FilterSearch } from 'iconsax-react'
 import { type FC } from 'react'
 import FilterSidebar from './filters'
@@ -6,9 +8,6 @@ import RowFilterSection from './filters/rowFilterSection'
 import Products from './products'
 import ChangeProductDirectionItem from './products/ChangeProductDirectionItem'
 import ProductListTitle from './products/ProductListTitle'
-import ProductGrid from './products/ProductGrid'
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
 
 export interface ProductsListProps {
     title?: string
