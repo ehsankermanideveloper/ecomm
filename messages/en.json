@@ -935,7 +935,7 @@
     "inactive": "Inactive",
     "suspend": "Suspend",
     "sorry-go": "We are sorry to see you go.",
-    "change-phone": "Change phone"
+    "change-phone": "Change phone",
     "writeReview": {
         "title": "Write a Review",
         "description": "Share your experience with this product",
@@ -1022,13 +1022,13 @@
         "notes": "Notes",
         "receipt-image": "Payment Receipt Image"
     },
-    "magazine":"4Sough Magazine",
-    
-    "products":"products",
-    "off":"Off",
-    "cart-price":"To use this code, your shopping cart amount must be at least 300 Afghanis",
-    "discount-in-price":"Discount in price",
-    "total-sum":"Total sum",
-    "total-payable":"Total payable",
-    "discount-profit":"Your profit from the purchase: {price}"
+    "magazine": "4Sough Magazine",
+
+    "products": "products",
+    "off": "Off",
+    "cart-price": "To use this code, your shopping cart amount must be at least 300 Afghanis",
+    "discount-in-price": "Discount in price",
+    "total-sum": "Total sum",
+    "total-payable": "Total payable",
+    "discount-profit": "Your profit from the purchase: {price}"
 }

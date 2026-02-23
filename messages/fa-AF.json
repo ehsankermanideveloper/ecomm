@@ -1021,12 +1021,12 @@
     "inactive": "غیرفعال",
     "suspend": "در انتظار",
     "sorry-go": "از رفتنت متاسفیم",
-    "change-phone": "تغییر شماره تلفن"
-    "products":"محصولات",
-    "off":"تخفیف",
-    "cart-price":"برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
-    "discount-in-price":"تخفیف در قیمت",
-    "total-sum":"جمع کل",
-    "total-payable":"جمع قابل پرداخت",
-    "discount-profit":"سود شما از خرید: {price}"
+    "change-phone": "تغییر شماره تلفن",
+    "products": "محصولات",
+    "off": "تخفیف",
+    "cart-price": "برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
+    "discount-in-price": "تخفیف در قیمت",
+    "total-sum": "جمع کل",
+    "total-payable": "جمع قابل پرداخت",
+    "discount-profit": "سود شما از خرید: {price}"
 }

@@ -1,9 +1,11 @@
 import { VerifyStatus } from '@/_types/user'
 import useParams from '@/components/auth/hooks/useParams'
 import Modal2 from '@/components/modals/modal2'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { Add, Edit2 } from 'iconsax-react'
+import { Add, ArrowLeft, ArrowLeft2, Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 
@@ -31,6 +33,7 @@ const ShowField: FC<ShowFieldProps> = ({
     Icon,
 }) => {
     const t = useTranslations()
+    const {isDesktop} = useResponsive()
     const statusText = {
         3: t('confirmed'),
         2: t('pending'),
@@ -38,59 +41,64 @@ const ShowField: FC<ShowFieldProps> = ({
     }
     const { clearParams } = useParams()
 
+    const Badge = ()=>status && value && (
+        <span
+            className={cn(
+                'rounded-full border px-2 py-0.5 text-sm font-medium',
+                status === VerifyStatus.VERIFIED &&
+                    'border-success-200 bg-success-50 text-success-600',
+                status === VerifyStatus.PENDING &&
+                    'border-warning-200 bg-warning-50 text-warning-600',
+                status === VerifyStatus.REJECTED &&
+                    'border-error-200 bg-error-50 text-error-600'
+            )}
+        >
+            {statusText[status]}
+        </span>
+    )
+
     return (
         <div
             className={cn(
-                'flex w-full items-center justify-start gap-4',
+                'flex w-full max-md:flex-col md:items-center justify-start md:gap-4 max-md:border-b last:border-b-0 border-grayscale-200 max-md:mb-4',
                 className
             )}
         >
             <span
                 datatype="title"
-                className="inline-flex gap-2 font-medium text-grayscale-700"
+                className="inline-flex gap-2 font-medium text-grayscale-700 max-md:text-sm"
             >
-                {Icon}
+                {isDesktop && Icon}
                 {label}
+
+                {!isDesktop && <Badge />}
             </span>
 
             <div className="flex items-center gap-4">
                 <span
                     datatype="value"
                     style={valueStyle}
-                    className={cn('font-medium text-grayscale-950')}
+                    className={cn('font-medium text-grayscale-950 max-md:text-sm')}
                 >
                     {value}
                 </span>
-                {status && value && (
-                    <span
-                        className={cn(
-                            'rounded-full border px-2 py-0.5 text-sm font-medium',
-                            status === VerifyStatus.VERIFIED &&
-                                'border-success-200 bg-success-50 text-success-600',
-                            status === VerifyStatus.PENDING &&
-                                'border-warning-200 bg-warning-50 text-warning-600',
-                            status === VerifyStatus.REJECTED &&
-                                'border-error-200 bg-error-50 text-error-600'
-                        )}
-                    >
-                        {statusText[status]}
-                    </span>
-                )}
-                <Modal2
+                {isDesktop && <Badge />}
+                <ResponsiveModal
                     onClose={clearParams}
-                    className="h-auto w-full max-lg:items-center lg:max-w-[400px]"
+                    className="w-full max-lg:items-center lg:max-w-[400px]"
                     modalName={modalName}
-                    component={editForm}
                     trigger={
                         <Button
                             type="button"
                             variant="ghost"
-                            className="p-0 text-primary-500 hover:bg-transparent hover:text-primary-500/80"
+                            className="p-0 text-primary-500 hover:bg-transparent hover:text-primary-500/80 max-md:ms-auto"
                         >
-                            {value ? <Edit2 size={24} /> : <Add size={24} />}
+                            { value ? <Edit2 size={24} /> : <Add size={24} />}
                         </Button>
                     }
-                />
+                >
+                    {editForm}
+                </ResponsiveModal>
             </div>
         </div>
     )
