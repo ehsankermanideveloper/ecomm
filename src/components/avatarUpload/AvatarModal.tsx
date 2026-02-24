@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { UploadType, useUploadFile } from '@/queries/uploadFile/addFile'
-import { Add, Camera, ProfileCircle, User } from 'iconsax-react'
+import { Camera, ProfileCircle, User } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { toast } from 'react-toastify'
 import useResponsive from '@/lib/useResponsive'
@@ -20,6 +21,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
     url,
     onFileSelect = () => {},
 }) => {
+    const t = useTranslations()
     const { isDesktop } = useResponsive()
     const [selectedImage, setSelectedImage] = useState<string>()
     const [file, setFile] = useState<File | null>(null)
@@ -34,7 +36,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
 
     const checkMimesType = (type: TypeOfFile) => {
         if (allowedMimes?.includes(type)) return true
-        toast.error('Invalid file type')
+        toast.error(t('avatarModal-invalid-file-type'))
         return false
     }
 
@@ -52,7 +54,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
     }
 
     const handleUpload = async () => {
-        if (!file) return toast.error('لطفا ابتدا فایلی انتخاب کنید.')
+        if (!file) return toast.error(t('avatarModal-select-file-first'))
 
         const formData = new FormData()
         formData.append('file', file)
@@ -70,7 +72,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
     }, [upload?.data])
 
     return (
-        <div className="mx-auto w-full space-y-6 lg:w-[500px]">
+        <div className="flex flex-col gap-6 w-full max-md:h-full">
             <input
                 ref={fileInputRef}
                 type="file"
@@ -79,7 +81,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
                 className="hidden"
             />
             {/* Header */}
-            {isDesktop ? (
+            {isDesktop && (
                 <div className="relative">
                     <div className="relative">
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
@@ -90,22 +92,10 @@ const AvatarModal: FC<AvatarModalProps> = ({
                     </div>
 
                     <h2 className="mt-4 text-xl font-bold text-grayscale-950">
-                        View Profile Image
+                        {t('avatarModal-view-profile-image')}
                     </h2>
                 </div>
-            ) : (
-                <div className="flex flex-row items-center justify-start gap-4">
-                    <Button variant={'ghost'} className="p-0" onClick={onClose}>
-                        <Add
-                            size="32"
-                            className="rotate-45 text-grayscale-950"
-                        />
-                    </Button>
-                    <h2 className="text-xl font-bold text-grayscale-950">
-                        View Profile Image
-                    </h2>
-                </div>
-            )}
+            ) }
 
             <div
                 className="relative mx-auto flex h-fit w-fit cursor-pointer justify-center"
@@ -122,7 +112,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
                     {selectedImage ? (
                         <img
                             src={selectedImage}
-                            alt="Profile"
+                            alt={t('avatar')}
                             className="h-full w-full object-cover"
                         />
                     ) : (
@@ -140,14 +130,14 @@ const AvatarModal: FC<AvatarModalProps> = ({
             </div>
 
             {/* Update Button */}
-            <div className="fixed bottom-0 left-0 right-0 flex border-t border-grayscale-300 p-4 pb-6 lg:relative lg:border-none">
+            <div className="flex p-4 md:pb-6 lg:relative max-md:mt-auto">
                 <Button
                     loading={upload?.isPending}
                     onClick={handleUpload}
                     variant="secondary"
                     className="w-full lg:w-fit"
                 >
-                    Update Image
+                    {t('avatarModal-update-image')}
                 </Button>
             </div>
         </div>

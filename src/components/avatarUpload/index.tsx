@@ -1,9 +1,10 @@
-import Modal2 from '@/components/modals/modal2'
 import { Camera, User } from 'iconsax-react'
 import type { FC } from 'react'
 import AvatarModal from './AvatarModal'
 import { UploadType } from '@/queries/uploadFile/addFile'
 import Image from 'next/image'
+import ResponsiveModal from '../modals/responsive-modal'
+import { useTranslations } from 'next-intl'
 
 interface AvatarUploadProps {
     onFileSelect?: (file: UploadType) => void
@@ -14,10 +15,12 @@ const AvatarUpload: FC<AvatarUploadProps> = ({
     onFileSelect = () => {},
     url,
 }) => {
+    const t = useTranslations()
     return (
         <div className="relative">
-            <Modal2
-                className="h-full w-full overflow-hidden lg:h-fit lg:w-fit"
+            <ResponsiveModal
+                className="h-full  overflow-hidden lg:h-fit max-w-[500px] w-full"
+                modalName={t('profile-image')}
                 trigger={
                     <button
                         type="button"
@@ -26,7 +29,7 @@ const AvatarUpload: FC<AvatarUploadProps> = ({
                         {url ? (
                             <Image
                                 src={url}
-                                alt="Avatar"
+                                alt={t('avatar')}
                                 className="h-full w-full object-cover"
                                 width={96}
                                 height={96}
@@ -39,7 +42,8 @@ const AvatarUpload: FC<AvatarUploadProps> = ({
                         )}
                     </button>
                 }
-                component={(props) => (
+            >
+                {(props) => (
                     <AvatarModal
                         onClose={props.handleClose}
                         url={url}
@@ -49,9 +53,9 @@ const AvatarUpload: FC<AvatarUploadProps> = ({
                         }}
                     />
                 )}
-            />
+            </ResponsiveModal>
 
-            <div className="border-grayscbg-grayscale-200 absolute bottom-0 right-0 flex h-[30px] w-[30px] items-center justify-center rounded-full border bg-white">
+            <div className="border-grayscbg-grayscale-200 absolute bottom-0 start-16 flex h-[30px] w-[30px] items-center justify-center rounded-full border bg-white">
                 <Camera size={16} />
             </div>
         </div>
