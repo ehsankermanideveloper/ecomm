@@ -1024,5 +1024,12 @@
         "amount": "Payment Amount",
         "notes": "Notes",
         "receipt-image": "Payment Receipt Image"
-    }
+    },
+    "date-add": "Registration Date",
+  "verified": "Verified",
+  "verify-title": "Account Verification",
+  "avatarModal-invalid-file-type":"Invalid file type",
+  "avatarModal-select-file-first":"Please select a file first.",
+  "avatarModal-view-profile-image":"View Profile Image",
+  "avatarModal-update-image":"Update Image"
 }

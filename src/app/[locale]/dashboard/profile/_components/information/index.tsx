@@ -87,7 +87,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                 <SectionDivider title={t('person-info')}>
                     <SellerPortalShowField
                         Icon={<User {...iconProps} />}
-                        label={t('firstName-lastName')}
+                        label={t('name')}
                         value={userData?.firstName + ' ' + userData?.lastName}
                         editForm={EditFirstLastName}
                         sellerPortal={sellerPortal}
