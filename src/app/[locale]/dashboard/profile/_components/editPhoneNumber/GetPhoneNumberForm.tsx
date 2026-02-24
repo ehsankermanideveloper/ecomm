@@ -13,6 +13,7 @@ import { useMutation } from '@tanstack/react-query'
 import { CallCalling } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { FormType } from '.'
+import useResponsive from '@/lib/useResponsive'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -24,6 +25,7 @@ interface IFormInput {
 
 const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const { user: userData } = useUserData()
     const {
         register,
@@ -84,16 +86,16 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className={cn('flex w-full flex-col gap-6 md:max-w-md', className)}
+            className={cn('flex w-full flex-col gap-6 md:max-w-md max-md:h-full', className)}
         >
-            <div>
+            {isDesktop && (<div>
                 <p className="text-lg font-semibold text-grayscale-950">
                     {t('edit-phone-number')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
                     {t('edit-description')}
                 </p>
-            </div>
+            </div>)}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     className="w-full [&_input]:text-start"
@@ -116,7 +118,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                 disabled={isPending || !watch('PhoneNumber')}
                 type="submit"
                 variant="default"
-                className="w-full rounded-xl"
+                className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('get-code')}
             </Button>

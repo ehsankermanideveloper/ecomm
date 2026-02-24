@@ -1,11 +1,10 @@
 import { VerifyStatus } from '@/_types/user'
 import useParams from '@/components/auth/hooks/useParams'
-import Modal2 from '@/components/modals/modal2'
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { Add, ArrowLeft, ArrowLeft2, Edit2 } from 'iconsax-react'
+import { Add, Edit2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import type { FC, ReactNode } from 'react'
 
@@ -85,7 +84,7 @@ const ShowField: FC<ShowFieldProps> = ({
                 {isDesktop && <Badge />}
                 <ResponsiveModal
                     onClose={clearParams}
-                    className="w-full max-lg:items-center lg:max-w-[400px]"
+                    className="w-full max-lg:items-center lg:max-w-[400px] overflow-y-visible"
                     modalName={modalName}
                     trigger={
                         <Button

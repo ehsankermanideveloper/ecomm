@@ -1,7 +1,7 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import { Send2 } from 'iconsax-react'
+import { ArrowUp, Send2 } from 'iconsax-react'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
 import { useTranslations } from 'next-intl'
@@ -23,7 +23,7 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
                 target="_blank"
             >
                 <span>{t('privacy-policy')}</span>
-                <Send2 />
+                <ArrowUp variant="Outline" size={18} className='rotate-45 rtl:-rotate-45' />
             </Link>
             <Link
                 href={'/policy'}
@@ -31,7 +31,7 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
                 target="_blank"
             >
                 <span>{t('Terms-of-Use')}</span>
-                <Send2 />
+                <ArrowUp variant="Outline" size={18} className='rotate-45 rtl:-rotate-45' />
             </Link>
         </SectionDivider>
     )

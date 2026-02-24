@@ -44,7 +44,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     return (
         <SectionDivider
             title={t('account')}
-            className={cn('grid gap-10 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
+            className={cn('grid md:gap-10 gap-4 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
         >
             {userData?.deletionRequestStatus &&
                 userData?.deletionRequestStatus !==
@@ -64,7 +64,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     />
                 )}
 
-            <div className="flex items-end justify-between">
+            <div className="flex max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4 items-end justify-between">
                 <div className="space-y-3">
                     <p className="flex items-center gap-3 text-sm font-medium text-grayscale-950">
                         {t('account-status')}{' '}
@@ -90,7 +90,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     UserDeletionRequestStatusEnum.CANCELED ? (
                     <Button
                         type="button"
-                        className="text bg-error-50 text-error-500"
+                        className="text bg-error-50 text-error-500 max-md:ms-auto"
                         variant={'ghost'}
                         onClick={handleCancelRequest}
                         disabled={cancelDeletion.isPending}
@@ -101,7 +101,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 ) : (
                     <Button
                         type="button"
-                        className="bg-error-50 text-xs font-semibold text-error-500"
+                        className="bg-error-50 text-xs font-semibold text-error-500 max-md:ms-auto"
                         onClick={() => router.push('/dashboard/profile/delete')}
                     >
                         {t('close-my-account')}

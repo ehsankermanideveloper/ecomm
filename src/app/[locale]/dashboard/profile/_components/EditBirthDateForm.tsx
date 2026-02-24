@@ -13,6 +13,7 @@ import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
 import { useParams } from 'next/navigation'
+import useResponsive from '@/lib/useResponsive'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -26,7 +27,7 @@ interface IFormInput {
 
 const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const { locale } = useParams()
-
+    const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { updateUserData, refetch: refetchUserData, userData } = useUserData()
 
@@ -56,27 +57,25 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex h-fit flex-col gap-6 md:max-w-md"
+            className="z-20 flex h-fit flex-col gap-6 md:max-w-md max-md:h-full"
         >
-            <div>
+            {isDesktop && (<div>
                 <p className="text-lg font-semibold text-grayscale-950">
                     {t('birthday-your')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
                     {t('edit-description')}
                 </p>
-            </div>
+            </div>)}
 
             {/* <Input
                 label={t('select-date-of-birth')}
                 value={date ? formatDate(date) : ''}
                 disabled
             /> */}
-            <input
-                style={{ opacity: '0%', width: 'full', height: '0px' }}
-                autoFocus
-            />
-            <div className="relative flex w-full justify-center">
+           
+           
+            <div className=" w-full grid grid-cols-1 justify-center">
                 {userData?.birthDate && (
                     <FaEnDatePicker
                         label={t('select-date-of-birth')}
@@ -87,13 +86,18 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
                         minDate={`${minAge}-01-01`}
                     />
                 )}
+                <input
+                style={{ opacity: '0%', width: '100%', height: '0px' }}
+                autoFocus
+            />
             </div>
 
+           
             <Button
                 disabled={!date}
                 type="submit"
                 variant="default"
-                className="w-full rounded-xl"
+                className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('save-information')}
             </Button>

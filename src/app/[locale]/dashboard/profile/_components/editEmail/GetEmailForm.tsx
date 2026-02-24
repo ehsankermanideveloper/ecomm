@@ -25,6 +25,7 @@ import { useTranslations } from 'next-intl'
 import { FormType } from '@/components/auth/AuthModal'
 import useParams from '@/components/auth/hooks/useParams'
 import { sendOTP } from '@/queries/auth'
+import useResponsive from '@/lib/useResponsive'
 
 interface GetPhoneNumberFormProps {
     className?: string
@@ -34,7 +35,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
     const t = useTranslations()
     const { user: userData } = useUserData()
     const { setParamsFn } = useParams()
-
+    const { isDesktop } = useResponsive()
     const userEmail = userData?.user?.email
 
     const formSchema = useMemo(
@@ -133,18 +134,18 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className={cn(
-                    'flex w-full flex-col gap-6 md:max-w-md',
+                    'flex w-full flex-col gap-6 md:max-w-md max-md:h-full',
                     className
                 )}
             >
-                <div>
+                {isDesktop && (<div>
                     <p className="text-lg font-semibold text-grayscale-950">
                         {userEmail ? t('edit-email') : t('add-email')}
                     </p>
                     <p className="text-sm font-medium text-grayscale-700">
                         {t('edit-description')}
                     </p>
-                </div>
+                </div>)}    
 
                 <FormField
                     control={form.control}
@@ -176,7 +177,7 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                     disabled={isPending || !emailValue}
                     type="submit"
                     variant="default"
-                    className="w-full rounded-xl"
+                    className="w-full rounded-xl max-md:mt-auto"
                 >
                     {t('get-code')}
                 </Button>

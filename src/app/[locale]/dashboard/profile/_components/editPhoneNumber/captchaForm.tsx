@@ -10,6 +10,7 @@ import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
 import { FormType } from '.'
+import useResponsive from '@/lib/useResponsive'
 
 interface CaptchaFormProps {}
 
@@ -20,6 +21,7 @@ interface IFormInput {
 }
 const CaptchaForm: FC<CaptchaFormProps> = () => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const [uid, setUid] = useState<string>()
 
     const { param, setParam } = useQueryParams()
@@ -71,7 +73,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex w-full flex-col gap-6"
+            className="flex w-full flex-col gap-6 max-md:h-full"
         >
             <section className="flex w-full flex-row items-center justify-center gap-5">
                 <ShowCaptcha uid={uid} />
@@ -102,7 +104,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
                 disabled={sendOTPCode?.isPending}
                 type="submit"
                 variant="default"
-                className="w-full rounded-xl"
+                className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('get-code')}
             </Button>

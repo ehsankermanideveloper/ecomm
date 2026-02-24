@@ -3,6 +3,7 @@ import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import ShowCaptcha from '@/components/ShowCaptcha/ShowCaptcha'
 import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
 import { sendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { Refresh } from 'iconsax-react'
@@ -20,6 +21,7 @@ interface IFormInput {
 }
 const CaptchaForm: FC<CaptchaFormProps> = () => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const [uid, setUid] = useState<string>()
 
     const { param, setParamsFn } = useParams()
@@ -73,8 +75,16 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex w-full flex-col gap-6"
+            className="flex w-full flex-col gap-6 max-md:h-full "
         >
+            {isDesktop && (<div>
+                <p className="text-lg font-semibold text-grayscale-950">
+                    {t('edit-email')}
+                </p>
+                <p className="text-sm font-medium text-grayscale-700">
+                    {t('edit-description')}
+                </p>
+            </div>)}    
             <section className="flex w-full flex-row items-center justify-center gap-5">
                 <ShowCaptcha uid={uid} />
                 <Button
@@ -103,7 +113,7 @@ const CaptchaForm: FC<CaptchaFormProps> = () => {
                 disabled={sendOTPCode?.isPending}
                 type="submit"
                 variant="default"
-                className="w-full rounded-xl"
+                className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('get-code')}
             </Button>

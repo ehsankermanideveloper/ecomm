@@ -1,6 +1,7 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
 import {
     default as useUser,
     default as useUserData,
@@ -20,6 +21,7 @@ interface IFormInput {
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const { updateUserData, user: userData } = useUserData()
 
     const { refetch } = useUser()
@@ -52,16 +54,19 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex w-full max-w-md flex-col gap-6"
+            className="z-20 flex w-full max-w-md flex-col gap-6 max-md:h-full"
         >
-            <div>
-                <p className="text-lg font-semibold text-grayscale-950">
-                    {t('edit-full-name')}
-                </p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('edit-description')}
-                </p>
-            </div>
+            {isDesktop && (
+                <div>
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t('edit-full-name')}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('edit-description')}
+                    </p>
+                </div>
+            )}
+
             <InputWithActionButton
                 placeholder={t('first-name')}
                 label={t('first-name')}
@@ -82,7 +87,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
             <Button
                 type="submit"
                 variant="default"
-                className="w-full rounded-xl"
+                className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('save')}
             </Button>

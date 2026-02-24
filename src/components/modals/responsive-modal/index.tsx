@@ -130,18 +130,18 @@ export function ResponsiveModal({
                 dir={dir}
             >
                 {/* Mobile Header: ArrowRight + Title */}
-                <div className="relative w-full flex min-h-[3rem] items-center border-b border-grayscale-100 px-4 py-2">
+                <div className="relative w-full flex min-h-[3rem] items-center px-4 py-2 text-grayscale-950 ">
                     <button
                         type="button"
                         onClick={() => handleOpenChange(false)}
-                        className="relative z-10 flex items-center justify-center"
+                        className="relative z-10 flex items-center justify-center "
                     >
                         <ArrowRight
-                            className="h-6 w-6 text-grayscale-700"
+                            className="h-6 w-6 ltr:rotate-180 rtl:rotate-0"
                             variant="Outline"
                         />
                     </button>
-                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-base font-bold text-grayscale-950">
+                    <span className="absolute text-nowrap left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-base font-bold text-grayscale-950">
                         {modalName}
                     </span>
                 </div>
@@ -149,7 +149,7 @@ export function ResponsiveModal({
                 {/* Content */}
                 <div
                     className={cn(
-                        'flex-1 overflow-y-auto px-6 pt-6',
+                        'flex-1 overflow-y-auto px-6 py-6 w-full',
                         contentClassName
                     )}
                 >
