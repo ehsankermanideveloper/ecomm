@@ -180,7 +180,7 @@ input[type='number'] {
 }
 
 .pagination-style-2 .swiper-pagination-bullet {
-    @apply h-2 w-2 rounded-xl bg-[#9CC9F4] duration-200 lg:h-3 lg:w-3;
+    @apply h-2 w-2 rounded-xl bg-[#C9D0D8] duration-200 lg:h-3 lg:w-3;
 }
 
 .pagination-style-2 .swiper-pagination-bullet-active {
@@ -198,7 +198,7 @@ input[type='number'] {
 }
 
 #price-range-slider .range-slider__range {
-    background: #3570db;
+    background: #3C44FF;
     transition: height 0.3s;
     height: 4px;
 }

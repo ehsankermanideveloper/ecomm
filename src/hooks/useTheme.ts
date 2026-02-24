@@ -1,7 +1,7 @@
 // import { useAppSelector } from '@/redux/store'
 
 // const light = {
-//     primary: '#3570DB',
+//     primary: '#3C44FF',
 //     secondary: '#52C96C',
 //     badge: '#F02D3A',
 //     'text-black': '#000000',
