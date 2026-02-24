@@ -7,7 +7,7 @@ import { refetchToken } from '../user/useUserData'
 import { getStore } from '@/redux/lib/store'
 import { clearAuth } from '@/redux/auth/authSlice'
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL+'/1'
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 export default async function fetchWithAuth(
     url: string,
