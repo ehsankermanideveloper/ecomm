@@ -42,20 +42,20 @@ export default function HeaderOrderCard(order: ResultOrder) {
             case OrderTabEnum.PENDING:
                 return {
                     icon: MoreCircle,
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     label: t('order-current'),
                 }
 
             case OrderTabEnum.PAYMENT_PENDING:
                 return {
                     icon: Timer,
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     label: t('payment-awaiting'),
                 }
             default:
                 return {
                     icon: MoreCircle,
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     label: t('order-current'),
                 }
         }

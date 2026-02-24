@@ -37,8 +37,8 @@ export default function RegisterSection() {
 
     return (
         <div id="seller-register-step" className="px-4 lg:px-0">
-            <ContainerPrimary className="relative z-10 flex !max-w-[79rem] flex-col items-center justify-between gap-10 rounded-[20px] bg-[linear-gradient(249.84deg,_#F0F7FE_14.61%,_#DEEBFB_75.58%)] px-6 py-10 md:flex-row md:px-20 md:py-10">
-                <div className="absolute left-1/2 top-0 z-0 h-4 w-[92%] -translate-x-1/2 -translate-y-full rounded-t-full bg-[#DEEBFB]" />
+            <ContainerPrimary className="relative z-10 flex !max-w-[79rem] flex-col items-center justify-between gap-10 rounded-[20px] bg-[linear-gradient(249.84deg,_#EBF3FF_14.61%,_#DBE8FF_75.58%)] px-6 py-10 md:flex-row md:px-20 md:py-10">
+                <div className="absolute left-1/2 top-0 z-0 h-4 w-[92%] -translate-x-1/2 -translate-y-full rounded-t-full bg-[#DBE8FF]" />
                 <div className="space-y-10">
                     <h3 className="flex flex-col gap-1 text-2xl font-medium text-grayscale-950">
                         {t('seller-onboarding-registration-steps')}

@@ -109,7 +109,7 @@ export default function OrderItemOnList({
                     <ButtonModal
                         activeModal="write-reviews"
                         query={`?productInstanceId=${productInstance?.id}?type=edit`}
-                        className={`ms-auto flex items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 font-semibold text-primary-600 ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2B59C3] bg-[#2B59C3] text-white'}`}
+                        className={`ms-auto flex items-center gap-2.5 rounded-xl border bg-white px-5 py-2.5 font-semibold text-primary-600 ${review?.length ? 'border-[#FDF4F3] bg-[#FDF4F3] text-[#AA332B]' : 'border-[#2024E2] bg-[#2024E2] text-white'}`}
                         style={{
                             boxShadow: `0px 1px 2px 0px ${review?.length ? '#1018280D' : '#1018280D'}`,
                         }}

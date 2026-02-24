@@ -77,7 +77,7 @@ export function MobileFilterLayout({
 
                     <DrawerFooter className="fixed bottom-0 left-0 right-0 w-full bg-white">
                         <DrawerClose asChild>
-                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB] text-white">
+                            <Button className="w-full rounded-[0.75rem] bg-primary-600 text-white">
                                 {t('view-results')}
                             </Button>
                         </DrawerClose>
