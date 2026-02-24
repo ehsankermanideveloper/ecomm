@@ -901,10 +901,6 @@
     "profile-edit": "Edit Profile",
     "profile-image": "Profile Image",
     "avatar": "Avatar",
-    "avatarModal-view-profile-image": "View Profile Image",
-    "avatarModal-update-image": "Update Image",
-    "avatarModal-invalid-file-type": "Invalid file type",
-    "avatarModal-select-file-first": "Please select a file first.",
     "security": "Security",
     "security-description": "No password has been set for your account yet.",
     "login-otp": "Login with OTP only",
@@ -930,7 +926,6 @@
     "verify-new-phone": "Verify New Phone",
     "enter-6-digit": "Enter the {count}-digit code sent to",
     "last-password-change": "Last password change {time}.",
-    "magazine": "4Sough Magazine",
     "off": "Off",
     "cart-price": "To use this code, your shopping cart amount must be at least 300 Afghanis",
     "discount-in-price": "Discount in price",
@@ -1029,14 +1024,5 @@
         "amount": "Payment Amount",
         "notes": "Notes",
         "receipt-image": "Payment Receipt Image"
-    },
-    "magazine": "4Sough Magazine",
-
-    "products": "products",
-    "off": "Off",
-    "cart-price": "To use this code, your shopping cart amount must be at least 300 Afghanis",
-    "discount-in-price": "Discount in price",
-    "total-sum": "Total sum",
-    "total-payable": "Total payable",
-    "discount-profit": "Your profit from the purchase: {price}"
+    }
 }
