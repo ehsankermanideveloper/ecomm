@@ -13,8 +13,8 @@ export {
 
 // Mobile components (for mobile layout)
 export {
-    MobileCardOrder,
-    MobileCardOrderHeader,
+    MobileOrderCardHeader,
+    MobileOrderCardItems,
     MobileOrderDetailHeader,
     MobileOrderCard,
     MobileOrderHeader,

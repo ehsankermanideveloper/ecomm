@@ -22,7 +22,7 @@ export default function ShowDateAndTime({
                 {moment(date).format(
                     locale === 'ps' || locale === 'fa-AF'
                         ? 'jYYYY/jMM/jDD - hh:mm A'
-                        : 'YYYY/MMM/DD - hh:mm A'
+                        : 'YYYY/MM/DD - hh:mm A'
                 )}
             </span>
         )
@@ -32,7 +32,7 @@ export default function ShowDateAndTime({
                 {moment(date).format(
                     locale === 'ps' || locale === 'fa-AF'
                         ? 'jYYYY/jMM/jDD'
-                        : 'YYYY/MMM/DD'
+                        : 'YYYY/MM/DD'
                 )}
             </span>
         )

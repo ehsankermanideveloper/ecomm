@@ -1,10 +1,9 @@
-import { ResultOrder } from '@/queries/order/type'
-import { MobileCardOrderHeader, MobileCardOrder } from '.'
-import { Distance } from '../shared'
 import Divider from '@/components/divider'
 import ShowPrice from '@/components/showPrice'
-import { memo } from 'react'
+import { ResultOrder } from '@/queries/order/type'
 import { useTranslations } from 'next-intl'
+import { memo } from 'react'
+import { MobileOrderCardHeader, MobileOrderCardItems } from '.'
 
 /**
  * MobileOrderCard Component
@@ -21,18 +20,16 @@ const MobileOrderCard = memo((order: ResultOrder) => {
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-3 py-4">
             <div className="flex flex-col gap-3">
                 {/* Order header with order number, total amount, and delivery badges */}
-                <MobileCardOrderHeader {...order} />
+                <MobileOrderCardHeader {...order} />
 
                 {/* Order items list - mobile version */}
-                <MobileCardOrder
+                <MobileOrderCardItems
                     header={
                         <div className="flex items-center justify-between gap-2">
                             <div className="flex w-full items-center gap-2">
                                 <div className="flex items-center text-nowrap">
-                                    <span className="text-xs text-grayscale-950">
+                                    <span className="text-sm font-normal text-grayscale-600 ">
                                         {t('order-items')}
-                                    </span>
-                                    <span className="text-xs text-grayscale-950">
                                         ({order.items?.length || 0})
                                     </span>
                                 </div>
