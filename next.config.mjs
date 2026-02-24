@@ -15,19 +15,7 @@ const domains = sites ? sites.split(',') : []
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    async headers() {
-        return [
-            {
-                source: '/api/sentry/:path',
-                headers: [
-                    {
-                        key: 'Access-Control-Allow-Origin',
-                        value: 'https://sentry.baroholdinghub.com/',
-                    },
-                ],
-            },
-        ]
-    },
+    
     output: 'standalone',
     images: {
         remotePatterns: [
