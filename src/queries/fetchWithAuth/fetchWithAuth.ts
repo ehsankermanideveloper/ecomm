@@ -2,11 +2,12 @@ import { defaultLocale } from '@/config'
 import { Locale } from '@/i18n/routing'
 import { clearSession, getSession } from '@/utils/session'
 import Cookies from 'js-cookie'
+import * as Sentry from '@sentry/nextjs'
 import { refetchToken } from '../user/useUserData'
 import { getStore } from '@/redux/lib/store'
 import { clearAuth } from '@/redux/auth/authSlice'
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL
+const apiUrl = process.env.NEXT_PUBLIC_API_URL+'/1'
 
 export default async function fetchWithAuth(
     url: string,
@@ -52,5 +53,39 @@ export default async function fetchWithAuth(
         }
     }
 
+    if (response.status > 403 || response.status >= 500) {
+        const fullUrl = apiUrl + url
+        const payload =
+            typeof options.body === 'string'
+                ? options.body
+                : options.body != null
+                  ? JSON.stringify(options.body)
+                  : ''
+        const responseClone = response.clone()
+        let errorResult = ''
+        try {
+            errorResult = await responseClone.text()
+        } catch {
+            errorResult = '(failed to read response body)'
+        }
+        Sentry.captureException(
+            new Error(`API error ${response.status}: ${fullUrl}`),
+            {
+                tags: {
+                    url: fullUrl,
+                    status: String(response.status),
+                },
+                extra: {
+                    payload,
+                    errorResult:
+                        errorResult.length > 1000
+                            ? errorResult.slice(0, 1000) + '…'
+                            : errorResult,
+                },
+            }
+        )
+    }
+
     return response
+    
 }
