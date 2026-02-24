@@ -2,11 +2,12 @@ import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
 import { OrderItems } from '@/queries/order/type'
 import { ChevronDown, ChevronUp } from 'lucide-react'
-import { More, MessageQuestion, ShoppingCart } from 'iconsax-react'
+import { More, MessageQuestion } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
-import { FC, ReactNode, useState } from 'react'
+import { FC, Fragment, ReactNode, useState } from 'react'
+import Divider from '@/components/divider'
 import FieldsAffectPrice from '../shared/FieldsAffectPrice'
 import { Button } from '@/components/ui/button'
 import ModalWriteReview from '@/components/modals/writeReview'
@@ -138,43 +139,47 @@ const OrderItemsCard: FC<Props> = ({
             (f) => f.field.affectPrice === true
         )
 
+    const imageWrapperClass =
+        'flex h-[120px] w-[120px] flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-grayscale-100 p-2'
+
     return (
         <div className="flex flex-col gap-5">
             {header}
             <div
                 className={cn(
-                    'flex items-center',
-                    'max-h-[500px]',
-                    'overflow-hidden',
-                    isVertical ? 'flex-col items-start gap-3' : 'flex-row'
+                    'flex overflow-visible',
+                    isVertical ? 'flex-col items-start gap-3' : 'flex-row items-center'
                 )}
             >
                 {items && items.length > 0 ? (
-                    <div className="grid w-full grid-cols-1 gap-3">
+                    <div className="flex w-full flex-col gap-4">
                         {(showAllItems ? items : items.slice(0, 2)).map(
-                            (item, index) =>
-                                orderType && orderCode ? (
+                            (item, index) => {
+                                const displayedItems = showAllItems ? items! : items!.slice(0, 2)
+                                const isLast = index === displayedItems.length - 1
+                                return (
+                                    <Fragment key={item.id ?? index}>
+                                        {orderType && orderCode ? (
                                     <Link
-                                        key={item.id || index}
                                         href={`/dashboard/order/${orderType}/details/${orderCode}`}
                                         className="flex w-full gap-3"
                                     >
-                                        <div className="h-fit w-[50px] overflow-hidden rounded-md bg-grayscale-300 px-3 py-1">
+                                        <div className={imageWrapperClass}>
                                             <Image
-                                                className="text-xs"
+                                                className="object-contain"
                                                 src={
                                                     getProductImage(item) ||
                                                     '/images/product/product-2.png'
                                                 }
-                                                width={50}
-                                                height={70}
+                                                width={120}
+                                                height={120}
                                                 alt={getTruncatedProductName(
                                                     item
                                                 )}
                                             />
                                         </div>
-                                        <div className="flex flex-1 flex-col gap-2">
-                                            <span className="text-brand-600 w-full max-w-[330px] text-sm font-semibold">
+                                        <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                            <span className="text-brand-600 line-clamp-2 max-w-[330px] text-sm font-semibold">
                                                 {getProductName(item)}
                                             </span>
                                             <div className="flex gap-2">
@@ -214,27 +219,26 @@ const OrderItemsCard: FC<Props> = ({
                                             />
                                         </div>
                                     </Link>
-                                ) : (
+                                        ) : (
                                     <div
-                                        key={item.id || index}
-                                        className="flex w-full items-start gap-3 border-b pb-2 last:border-none"
+                                        className="flex w-full items-start gap-3"
                                     >
-                                        <div className="flex h-fit w-[60px] items-center justify-center overflow-hidden rounded-2xl bg-grayscale-300">
+                                        <div className={imageWrapperClass}>
                                             <Image
-                                                className="text-xs"
+                                                className="object-contain"
                                                 src={
                                                     getProductImage(item) ||
                                                     '/images/product/product-2.png'
                                                 }
-                                                width={50}
-                                                height={70}
+                                                width={120}
+                                                height={120}
                                                 alt={getTruncatedProductName(
                                                     item
                                                 )}
                                             />
                                         </div>
-                                        <div className="flex flex-1 flex-col gap-2">
-                                            <span className="w-full text-sm font-normal text-grayscale-900">
+                                        <div className="flex min-w-0 flex-1 flex-col gap-2">
+                                            <span className="line-clamp-2 text-sm font-normal text-grayscale-900">
                                                 {getProductName(item)}
                                             </span>
                                             <div className="flex gap-2">
@@ -274,7 +278,11 @@ const OrderItemsCard: FC<Props> = ({
                                             />
                                         </div>
                                     </div>
+                                        )}
+                                        {displayedItems.length > 1 && !isLast && <Divider className="my-1" />}
+                                    </Fragment>
                                 )
+                            }
                         )}
                     </div>
                 ) : (

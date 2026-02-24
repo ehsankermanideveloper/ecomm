@@ -67,14 +67,14 @@ const OrderStepper: React.FC<StepperProps> = ({
                                 )}
                             >
                                 <div
-                                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                                    className={`flex h-6 w-6 items-center justify-center rounded-full ${
                                         isCompleted || isActive
                                             ? 'bg-blue-600 text-white'
                                             : 'bg-grayscale-100 text-gray-400'
                                     }`}
                                 >
                                     {isCompleted ? (
-                                        '✔'
+                                        <span className="leading-none text-xs">✔</span>
                                     ) : (
                                         <span className="h-2 w-2 rounded-full bg-white" />
                                     )}

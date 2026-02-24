@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useParams, usePathname } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { More } from 'iconsax-react'
 
 import PopoverCustom from '@/components/popover'
@@ -10,7 +10,7 @@ import ShowPrice from '@/components/showPrice'
 import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Link } from '@/navigation'
 import { ResultOrder } from '@/queries/order/type'
-import { formatDateToPersian } from '@/lib/formatDate'
+import { formatDateByLocale, formatDateToPersian } from '@/lib/formatDate'
 import { getDefaultBankTransferAmount } from '../../_utils/getDefaultBankTransferAmount'
 
 import CancelOrderDialog from '../shared/cancel-order/CancelOrderModal'
@@ -25,6 +25,7 @@ interface OrderCardHeaderActionsProps extends ResultOrder {
 
 const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
     const t = useTranslations()
+    const locale = useLocale()
     const pathname = usePathname()
     const params = useParams()
     const isCancelledPage = pathname?.includes('CANCELLED')
@@ -96,8 +97,8 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         return {
             invoiceNumber: orderCode || '',
             status,
-            issueDate: formatDateToPersian(createdAt),
-            dueDate: formatDateToPersian(dueDate.toISOString()),
+            issueDate: formatDateByLocale(createdAt, locale),
+            dueDate: formatDateByLocale(dueDate.toISOString(), locale),
             customerName: `${user?.firstName || ''} ${user?.lastName || ''}`,
             customerAddress,
             customerPhone: user?.phone || '',
@@ -115,6 +116,7 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         paymentDue,
         orderCode,
         user,
+        locale,
     ])
 
     // Determine the payment/refund state for display
@@ -170,8 +172,8 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                 </PopoverTrigger>
 
                 <PopoverContent className="ml-10 mt-2 w-[180px] overflow-hidden rounded-[0.5rem] p-0">
-                    <ul className="flex list-none flex-col rounded-md bg-white">
-                        <li className="cursor-pointer p-2 text-sm text-grayscale-900 hover:bg-primary-50">
+                    <ul className="flex list-none flex-col rounded-md bg-white space-1 py-2">
+                        <li className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50">
                             <Link
                                 href={{
                                     pathname:
@@ -186,13 +188,13 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                             </Link>
                         </li>
                         <li
-                            className="cursor-pointer p-2 text-sm text-grayscale-900 hover:bg-primary-50"
+                            className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsWriteReviewModalOpen(true)}
                         >
                             {t('order-write-feedback')}
                         </li>
                         <li
-                            className="cursor-pointer p-2 text-sm text-grayscale-900 hover:bg-primary-50"
+                            className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsInvoiceModalOpen(true)}
                         >
                             {t('order-view-invoice')}
@@ -200,7 +202,7 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                         {!isCancelledPage &&
                             (isPaymentPendingPage || isPendingPage) && (
                                 <li
-                                    className="cursor-pointer p-2 text-sm text-grayscale-900 hover:bg-primary-50"
+                                    className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                                     onClick={() =>
                                         setIsCancelOrderModalOpen(true)
                                     }
@@ -225,10 +227,10 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         t,
     ])
 
-    // Format date for display: ۲۰۲۴/jan/۸ (year Persian, month English abbreviated, day Persian)
+    // Format date by locale: fa/ps → 1404/05/21 (Jalali), en → 2026/06/21 (Gregorian)
     const formatDate = (dateString: string) => {
         try {
-            return formatDateToPersian(dateString)
+            return formatDateByLocale(dateString, locale)
         } catch {
             return dateString
         }
