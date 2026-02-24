@@ -5,7 +5,7 @@ import Cookies from 'js-cookie'
 import * as Sentry from '@sentry/nextjs'
 import { refetchToken } from '../user/useUserData'
 
-const apiUrl = process.env.NEXT_PUBLIC_API_URL+'/1'
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 export default async function fetchWithAuthWithoutTranslate(
     url: string,
