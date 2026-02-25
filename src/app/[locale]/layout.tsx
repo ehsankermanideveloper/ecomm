@@ -20,7 +20,6 @@ import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicke
 import { altLang } from '@/lib/altLang'
 import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
-import Script from 'next/script'
 import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
 
 type Props = {

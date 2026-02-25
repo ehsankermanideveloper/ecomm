@@ -67,7 +67,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    },
+    }
 }
 
 export default withSentryConfig(withNextIntl(withPWAConfig(nextConfig)), {
