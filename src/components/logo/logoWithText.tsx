@@ -1,7 +1,7 @@
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import type { FC } from 'react'
-import Logo from '../../../public/logo.png'
+
 
 interface LogoWithTextProps {
     className?: string
@@ -13,9 +13,9 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
         return (
             <Link href={'/'} className="relative flex min-w-fit flex-row gap-2">
                 <Image
-                    src={Logo}
+                    src={'/logo.png'}
                     alt=""
-                    className={`h-9 lg:h-12 w-auto ${className}`}
+                    className={`h-9 w-auto lg:h-12 ${className}`}
                     width={195}
                     height={48}
                 />
@@ -29,9 +29,9 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
         )
     return (
         <Image
-            src={Logo}
+            src={'/logo.png'}
             alt=""
-            className={`h-9 lg:h-12 w-auto ${className}`}
+            className={`h-9 w-auto lg:h-12 ${className}`}
             width={195}
             height={48}
         />
