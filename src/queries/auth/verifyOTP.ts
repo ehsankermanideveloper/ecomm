@@ -18,6 +18,7 @@ type Props = {
     firstName?: string
     lastName?: string
     birthDate?: string
+    email?: string
 }
 export enum AuthUserNameInputType {
     'PHONE' = 'PHONE',

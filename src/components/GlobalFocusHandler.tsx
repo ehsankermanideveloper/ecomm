@@ -1,9 +1,12 @@
 "use client"
 
+import useResponsive from "@/lib/useResponsive";
 import { useEffect } from "react"
 
 export default function GlobalFocusHandler() {
+  const {isDesktop} = useResponsive()
   useEffect(() => {
+    if(isDesktop) return
     const handleFocus = (e: FocusEvent) => {
       const target = e.target as HTMLElement;
       
@@ -24,7 +27,7 @@ export default function GlobalFocusHandler() {
     return () => {
       window.removeEventListener("focus", handleFocus, true);
     };
-  }, []);
+  }, [isDesktop]);
 
   return null;
 }

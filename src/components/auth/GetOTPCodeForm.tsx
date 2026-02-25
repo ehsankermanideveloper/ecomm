@@ -4,12 +4,16 @@ import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 
+import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
+import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
+import OtpField from '../form/otpInput'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
@@ -17,12 +21,6 @@ import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { useCountdown } from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
-import useLoading from '@/hooks/useLoading'
-import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
-import useUserData from '@/queries/user/useUserData'
-import OtpField from '../form/otpInput'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -59,6 +57,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
+    const email = param(ParamsEnum.email) ?? undefined
 
     const { secondsLeft } = useCountdown({ seconds: Number(ttl ?? 120) })
 
@@ -71,7 +70,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { mutate, isError, isPending } = useMutation({
+    const { mutate, isError, isPending} = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, result, snackbar }) => {
             if (success === false) {
@@ -143,6 +142,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 birthDate,
                 lastName,
                 firstName,
+                email
             })
         }
     }
