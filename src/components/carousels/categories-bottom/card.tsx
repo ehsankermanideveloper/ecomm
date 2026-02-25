@@ -1,5 +1,5 @@
 import { Link } from '@/navigation'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { CarouselCategoriesGroupTypeData } from '.'
 
 export default function Card(props: CarouselCategoriesGroupTypeData) {
@@ -24,6 +24,8 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                             alt={item?.image?.alt || item?.name || ''}
                             width={320}
                             height={320}
+                            h_={320}
+                            w_={320}
                             className="aspect-[136/120] w-full rounded-xl"
                         />
                         <span className="line-clamp-1 text-sm">

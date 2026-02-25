@@ -1,14 +1,10 @@
+import { defaultLocale } from '@/config'
+import { Locale } from '@/i18n/routing'
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
-import {
-    WidgetsDataType,
-    WidgetsResultType,
-    WidgetsType,
-} from './getWidgetsData'
-import { Locale } from '@/i18n/routing'
-import { defaultLocale } from '@/config'
+import { WidgetsType } from './getWidgetsData'
 
 export default function useTrendingProduct() {
     return useQuery({

@@ -48,7 +48,7 @@ export default function OrderDashboard() {
 
                 <Link
                     href={'/dashboard/order'}
-                    className="font-semibold text-[#4A8CE7] underline underline-offset-2"
+                    className="font-semibold text-primary-600 underline underline-offset-2"
                 >
                     {t('show-all')}
                 </Link>

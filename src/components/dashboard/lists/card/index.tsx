@@ -63,7 +63,7 @@ export default function MyListCard({
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
                     showOutOfStuckText={productInstance?.amount === 0}
-                    className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-[#3570DB] !shadow-none"
+                    className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-primary-600 !shadow-none"
                 />
 
                 <ButtonFavorite

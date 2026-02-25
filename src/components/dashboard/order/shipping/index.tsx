@@ -29,7 +29,7 @@ export default function CardOrderShipping({ order, cart }: Props) {
 
             case OrderTabEnum.PENDING:
                 return {
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     name: t('processing'),
                     next: t('delivered-customer'),
                     percent: 50,
@@ -53,7 +53,7 @@ export default function CardOrderShipping({ order, cart }: Props) {
 
             case OrderTabEnum.PAYMENT_PENDING:
                 return {
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     name: t('payment-awaiting'),
                     next: t('processing'),
                     percent: 15,
@@ -61,7 +61,7 @@ export default function CardOrderShipping({ order, cart }: Props) {
 
             default:
                 return {
-                    color: '#3570DB',
+                    color: '#3C44FF',
                     name: t('order-placed'),
                     next: t('processing'),
                     percent: 15,

@@ -28,7 +28,7 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({
                     cy="50"
                     r="45"
                     fill="none"
-                    stroke="#3570db"
+                    stroke="#3C44FF"
                     strokeWidth="4"
                 />
 

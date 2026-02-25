@@ -36,7 +36,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     const ButtonDesktop = () => (
         <Button
             className={cn(
-                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-[#2B59C3]',
+                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-[#2024E2]',
                 className
             )}
             onClick={() => setIsOpen(true)}

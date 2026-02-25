@@ -11,13 +11,14 @@ type ShowPriceType = {
 export default function ShowPrice(props: ShowPriceType) {
     const { price, className } = props
     const t = useTranslations()
+   
 
     if (price?.afterDiscount?.value) {
         return (
             <div className="flex flex-wrap items-center gap-x-3 lg:gap-4">
                 <div
                     className={cn(
-                        'flex items-center justify-start gap-1 text-lg font-bold text-grayscale-950 lg:text-2xl',
+                        'flex items-center justify-start gap-1 text-sm font-semibold text-grayscale-950',
                         className
                     )}
                 >
@@ -27,7 +28,7 @@ export default function ShowPrice(props: ShowPriceType) {
 
                 <div
                     className={cn(
-                        'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:text-lg lg:font-semibold'
+                        'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:font-semibold'
                     )}
                 >
                     <span>{price?.fixed?.value}</span>
@@ -59,7 +60,7 @@ export default function ShowPrice(props: ShowPriceType) {
 
     if (price?.min && price?.max)
         return (
-            <div className={cn('text-lg font-bold text-black', className)}>
+            <div className={cn('font- text-sm text-grayscale-950', className)}>
                 {` ${price?.min?.currency?.symbol}
                 ${price?.min?.value} - ${price?.max?.currency?.symbol}
                 ${price?.max?.value}`}

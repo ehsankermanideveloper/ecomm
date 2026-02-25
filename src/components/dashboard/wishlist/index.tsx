@@ -23,13 +23,13 @@ export default function Wishlist() {
             className="flex h-full flex-col rounded-2xl bg-white px-6 py-7"
         >
             <ul className="mb-10 flex border-b border-grayscale-100 text-lg font-medium">
-                <li className="-mb-[1px] border-b-4 border-primary-500 pb-2">
+                <li className="-mb-[1px] border-b-4 border-primary-600 pb-2">
                     <button
                         type="button"
                         className="flex items-center gap-2.5 capitalize text-primary-500"
                     >
                         {t('favorite-list')}
-                        <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-500 text-xs text-white">
+                        <div className="flex aspect-square w-5 items-center justify-center rounded-full bg-primary-600 text-xs text-white">
                             {data?.result?.length ?? 0}
                         </div>
                     </button>

@@ -4,14 +4,21 @@ import { cn } from '@/lib/utils'
 import { CartData } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
 
+import useResponsive from '@/lib/useResponsive'
+import { useCartActions } from '@/queries/cart/useCart'
+import {
+    BoxTick,
+    Danger,
+    DiscountShape,
+    Location,
+    ShoppingCart,
+    Truck,
+} from 'iconsax-react'
+import { useParams } from 'next/navigation'
 import type { FC, ReactNode } from 'react'
 import DiscountCart from '../address/components/DiscountCart'
-import { useParams } from 'next/navigation'
-import { BoxTick, Danger, Location, ShoppingCart, Truck } from 'iconsax-react'
 import PaymentNotice from './components/PaymentNotice'
-import useResponsive from '@/lib/useResponsive'
-import { cartData } from './data'
-import { useCartActions } from '@/queries/cart/useCart'
+import DiscountPriveiw from './components/DiscountPriveiw'
 
 interface OrderSummaryProps {
     className?: string
@@ -36,13 +43,13 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     const translateCheckout = useTranslations()
     const { step } = useParams()
     const { isDesktop } = useResponsive()
-    const discount = summary?.discount
+    const { cart } = useCartActions()
+
     const shipmentAndHandling = summary?.shipmentAndHandling
     const subTotal = summary?.subTotal
     const total = summary?.total
     const vat = summary?.vat
     const vatPercent = summary?.vatPercent
-    const { cart } = useCartActions()
 
     const Field = ({
         name,
@@ -51,7 +58,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         name: string
         value: string | number | ReactNode
     }) => (
-        <span className="flex w-full flex-row items-center justify-between text-lg font-normal text-grayscale-700">
+        <span className="flex w-full flex-row items-center justify-between text-sm font-semibold text-grayscale-700">
             {name}
             <span className="font-semibold text-grayscale-950">{value}</span>
         </span>
@@ -69,8 +76,8 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 className
             )}
         >
-            {t('total')}
-            <span className="text-xl font-semibold text-success-600">
+            {t('total-payable')}
+            <span className="text-lg font-semibold text-success-600">
                 {value}
             </span>
         </span>
@@ -141,39 +148,27 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         <>
             <div
                 className={cn(
-                    'flex h-fit w-full flex-col items-center justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-4 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
+                    'flex h-fit w-full flex-col items-center justify-start gap-10 rounded-2xl bg-[#F5F5F7] px-4 pb-6 pt-6 lg:max-w-[26.875rem] lg:rounded-2xl lg:bg-grayscale-50',
                     className
                 )}
             >
-                <span className="text-xl font-bold text-grayscale-950">
+                <p className="w-full text-xl font-bold text-grayscale-950">
                     {t('order-summary')}
-                </span>
+                </p>
 
                 <DiscountCart />
 
                 <section className="flex w-full flex-col items-center justify-start gap-4">
                     <Field
-                        name={t('subtotal')}
+                        name={t('total-sum')}
                         value={
-                            <ShowPrice
-                                data-testid="subtotal"
-                                price={subTotal}
-                            />
+                            <ShowPrice data-testid="total" price={subTotal} />
                         }
                     />
-                    <Field
-                        name={t('discount')}
-                        value={
-                            discount?.fixed?.value === 0 ? (
-                                t('discount-no')
-                            ) : (
-                                <ShowPrice
-                                    data-testid="discount"
-                                    price={discount}
-                                />
-                            )
-                        }
-                    />
+                    {(cart?.summary?.discount?.fixed?.value as number) > 0 && (
+                        <DiscountPriveiw {...cart} />
+                    )}
+
                     <Field
                         name={
                             !!vatPercent?.fixed?.value
@@ -201,7 +196,20 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                <ActionButton className="mb-4 hidden py-3 lg:flex" />
+                {isDesktop && <ActionButton className="flex py-3" />}
+
+                {(cart?.summary?.discount?.fixed?.value as number) > 0 && (
+                    <p className="-mt-3 flex w-full items-center gap-1 text-sm font-semibold text-grayscale-950">
+                        <DiscountShape size={20} />
+                        {t('discount-profit', {
+                            price:
+                                cart?.summary?.discount?.fixed?.value +
+                                ' ' +
+                                cart?.summary?.discount?.fixed?.currency
+                                    ?.symbol,
+                        })}
+                    </p>
+                )}
             </div>
             {!isDesktop && <PaymentNotice />}
             <div

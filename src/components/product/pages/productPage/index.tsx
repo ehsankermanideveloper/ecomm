@@ -71,7 +71,12 @@ export default function ProductPage({ productSSR }: IProps) {
         productIdentifier: null,
     }
     const selectedInstance = suggestedInstance
-    const sellers = productSSR?.suggestedProductInstances?.slice(1) || []
+    const sellers =
+        productSSR?.suggestedProductInstances?.filter(
+            (s) =>
+                s.store.id !==
+                productSSR?.suggestedProductInstances?.[0]?.store?.id
+        ) ?? []
 
     const highlights: Product['highlights'] = product?.highlights || []
     const description: Product['description'] = product?.description || {

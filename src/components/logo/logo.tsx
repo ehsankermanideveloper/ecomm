@@ -1,7 +1,6 @@
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import type { FC } from 'react'
-import logo from '../../../public/logo.svg'
 
 import logoWhite from '../../../public/Logo-white.svg'
 
@@ -36,7 +35,7 @@ const Logo: FC<LogoTextProps> = ({
             <Link href="/">
                 <Image
                     className={className}
-                    src={logo}
+                    src={'/logo.png'}
                     alt="4sough"
                     width={width}
                     height={height}
