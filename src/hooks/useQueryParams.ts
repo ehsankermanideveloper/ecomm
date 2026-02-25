@@ -34,7 +34,7 @@ export default function useQueryParamsNoReload() {
 
         window.history.replaceState(null, '', newUrl)
         setParams(newParams)
-    }, [])
+    }, [window])
 
     const clear = useCallback(
         (name: string) => {

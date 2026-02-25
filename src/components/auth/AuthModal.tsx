@@ -8,7 +8,7 @@ import GetNumberOrEmailForm from './GetNumberOrEmailForm'
 import GetVerificationCodeForm from './GetOTPCodeForm'
 
 import { cn } from '@/lib/utils'
-import CreatePasswordForm from '../dashboard/CustomerProfile/component/CreatePasswordForm'
+import CreatePasswordForm from '../../app/[locale]/dashboard/profile/_components/CreatePasswordForm'
 import AddEmailAddress from './AddEmailAddress'
 import AddPhoneNumber from './AddPhoneNumber'
 import AuthMainLayout from './components/AuthMainLayout'
