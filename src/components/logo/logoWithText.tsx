@@ -9,16 +9,15 @@ interface LogoWithTextProps {
 }
 
 const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
- 
     if (link)
         return (
             <Link href={'/'} className="relative flex min-w-fit flex-row gap-2">
                 <Image
                     src={Logo}
                     alt=""
-                    className={`h-10 w-32 lg:h-12 lg:w-36 ${className}`}
-                    width={200}
-                    height={100}
+                    className={`h-9 lg:h-12 w-auto ${className}`}
+                    width={195}
+                    height={48}
                 />
                 {process?.env?.NEXT_PUBLIC_ENV &&
                     process?.env?.NEXT_PUBLIC_ENV !== 'production' && (
@@ -32,9 +31,9 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
         <Image
             src={Logo}
             alt=""
-            className={`h-10 w-32 lg:h-12 lg:w-36 ${className}`}
-            width={200}
-            height={100}
+            className={`h-9 lg:h-12 w-auto ${className}`}
+            width={195}
+            height={48}
         />
     )
 }
