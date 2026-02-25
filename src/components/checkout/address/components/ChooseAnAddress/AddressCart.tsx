@@ -142,21 +142,6 @@ export default function AddressCart({
             </div>
         )
     }
-    const EditAddressModal = ({ onClose }: { onClose: () => void }) => {
-        return (
-            <div className="h-full overflow-y-auto pb-60 lg:pb-0">
-                <AddNewAddressModal
-                    address={selectedAddress}
-                    onClose={async () => {
-                        onClose()
-                        setActionType(undefined)
-                        await refetchCart()
-                    }}
-                    className="px-4"
-                />
-            </div>
-        )
-    }
 
     const DeliveryDescription = () => (
         <div className="mt-auto min-h-16 space-y-2 border-t pt-4 text-sm">
@@ -224,30 +209,36 @@ export default function AddressCart({
             <Modal2
                 trigger=""
                 modalName=""
-                open={!!activeType}
+                open={activeType === 'delete'}
                 onClose={async () => {
                     setActionType(undefined)
                 }}
                 component={(props) => (
-                    <>
-                        {activeType === 'edit' && (
-                            <EditAddressModal
-                                onClose={() => props.handleClose()}
-                            />
-                        )}
-                        {activeType === 'delete' && (
-                            <DeleteModalContent
-                                onClose={() => props.handleClose()}
-                            />
-                        )}
-                    </>
+                    <DeleteModalContent onClose={() => props.handleClose()} />
                 )}
                 className={cn(
-                    'w-white z-[99] px-0',
-                    activeType === 'delete' ? 'h-auto lg:max-w-[30rem]' : '',
-                    activeType === 'edit'
-                        ? 'h-[100vh] lg:h-fit max-w-[40rem]  lg:max-h-[92vh]'
-                        : ''
+                    'w-white z-[99] h-full max-h-[80vh] max-w-[40rem] overflow-y-auto px-0 lg:h-fit lg:max-h-[92vh]'
+                )}
+            />
+            <CustomModal
+                modalName=""
+                open={activeType === 'edit'}
+                onClose={async () => {
+                    setActionType(undefined)
+                }}
+                component={(props) => (
+                    <AddNewAddressModal
+                        address={selectedAddress}
+                        onClose={async () => {
+                            props.handleClose()
+                            setActionType(undefined)
+                            await refetchCart()
+                        }}
+                        className="h-full px-4"
+                    />
+                )}
+                className={cn(
+                    'w-white z-[99] h-full max-w-[40rem] overflow-y-auto px-0 lg:h-fit lg:max-h-[92vh]'
                 )}
             />
 
@@ -302,7 +293,7 @@ export default function AddressCart({
                         </p>
                         <div className="flex items-center gap-1 text-sm text-grayscale-700">
                             <Location size={16} variant="Outline" />
-                            <span>{`${city?.name}, ${country?.name} ${postalCode}`}</span>
+                            <span>{`${city?.name}, ${country?.name} ${postalCode ?? ''}`}</span>
                         </div>
                         {isSelect && <UserInfo />}
                         {isPreview && <UserInfo />}

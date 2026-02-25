@@ -1,6 +1,7 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
+import Image from '@/components/image'
 
 type SlideItem = BannerData
 
@@ -24,11 +25,12 @@ export default function HeroCarouselLoading({
                             srcSet={desktopSrc}
                         />
                     )}
-                    <img
+                    <Image
                         src={mobileSrc || desktopSrc}
                         alt="slide"
                         className="absolute inset-0 h-full w-full object-cover"
                         loading="eager"
+                        fill
                     />
                 </picture>
             </div>

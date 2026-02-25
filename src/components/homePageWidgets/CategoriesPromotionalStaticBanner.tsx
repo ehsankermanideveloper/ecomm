@@ -3,7 +3,7 @@ import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import {
     A11y,
     Autoplay,
@@ -50,6 +50,7 @@ export default function CategoriesPromotionalStaticBanner({
                             height={500}
                             alt={`Categories Promotional Banner ${index}`}
                             src={image?.data?.img?.desktop?.file?.link}
+                            unoptimized
                         />
                     </Link>
                 ))}
@@ -95,6 +96,7 @@ export default function CategoriesPromotionalStaticBanner({
                                 loading="lazy"
                                 width={1200}
                                 height={900}
+                                unoptimized
                             />
                         )
 

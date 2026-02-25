@@ -625,9 +625,9 @@ const AddNewAddressModal = ({
                     <FormField
                         control={form.control}
                         name="label"
-                        rules={{
-                            required: t('address-label-require') as any,
-                        }}
+                        // rules={{
+                        //     required: t('address-label-require') as any,
+                        // }}
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>{t('address-label')}</FormLabel>

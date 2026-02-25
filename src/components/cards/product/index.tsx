@@ -20,6 +20,7 @@ export default function CardProduct({
     version,
     slug,
     productName,
+    title,
 }: Props) {
     if (version === 'v1.1') {
         return (
@@ -44,7 +45,11 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={productName} className="mb-auto h-12" />
+                    <Title title={productName} className="max-w-max truncate" />
+                    {/* <Title
+                        title={productName}
+                        className="mb-auto max-w-max truncate text-xs lg:text-sm"
+                    /> */}
                     <RateReview
                         className="max-md:hidden"
                         rate={review?.avg}
@@ -70,6 +75,8 @@ export default function CardProduct({
                     priority={false}
                     width={360}
                     height={360}
+                    h_={360}
+                    w_={360}
                     className="w-ful aspect-square object-cover"
                 />
                 <ColorBullets colors={colorOptions || []} />

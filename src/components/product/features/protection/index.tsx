@@ -38,7 +38,7 @@ export default function FeatureProtection() {
                     >
                         <input
                             type="radio"
-                            className="focus:accent-[#3570DB]"
+                            className="focus:accent-primary-600"
                             name="protection-plan"
                         />{' '}
                         <span>
@@ -50,7 +50,7 @@ export default function FeatureProtection() {
                 <label className="flex items-center gap-2.5 text-xs font-medium">
                     <input
                         type="radio"
-                        className="focus:accent-[#3570DB]"
+                        className="focus:accent-primary-600"
                         name="protection-plan"
                     />{' '}
                     <span>I do not need a warranty</span>

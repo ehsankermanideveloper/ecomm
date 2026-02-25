@@ -24,7 +24,7 @@ export default function ListsDashboard() {
                 <Link
                     // @ts-expect-error
                     href={'/dashboard/myList'}
-                    className="font-semibold text-[#4A8CE7] underline underline-offset-2"
+                    className="font-semibold text-primary-600 underline underline-offset-2"
                 >
                     {t('show-all')}
                 </Link>

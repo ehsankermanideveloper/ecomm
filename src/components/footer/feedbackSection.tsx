@@ -9,7 +9,7 @@ const FeedbackSection: FC<FeedbackSectionProps> = ({}) => {
             <span className="text-2xl font-bold text-[#000000]">
                 We’d love to hear what you think
             </span>
-            <Button className="w-72 bg-primary-50 px-7 py-4 text-lg font-semibold text-[#2b59c3] hover:bg-[#F0F7FE]">
+            <Button className="w-72 bg-primary-50 px-7 py-4 text-lg font-semibold text-[#2024E2] hover:bg-primary-50">
                 Give a Feedback
             </Button>
         </div>

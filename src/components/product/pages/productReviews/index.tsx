@@ -1,21 +1,11 @@
 'use client'
 
-import type { FC } from 'react'
-import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import type { FC } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 import ContainerPrimary from '@/components/containers/primary'
 import ContainerProduct from '@/components/containers/product'
-import CustomerRatings from '../../customerRatings'
-import { cn } from '@/lib/utils'
-import { Separator } from '@/components/ui/separator'
-import ShowReviews from './ShowReviews'
-import useReviewsWithDetails, {
-    TReviewsWithDetail,
-} from '@/queries/reviews/useReviewsWithDetails'
-import CustomerImages from './CustomerImages'
-import useCustomersImages from '@/queries/reviews/useCustomersImages'
-import CustomerImagesMobile from './CustomerImagesMobile'
 import {
     Select,
     SelectContent,
@@ -23,7 +13,17 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
+import { Separator } from '@/components/ui/separator'
 import { openReviewsCount } from '@/const/product'
+import { cn } from '@/lib/utils'
+import useCustomersImages from '@/queries/reviews/useCustomersImages'
+import useReviewsWithDetails, {
+    TReviewsWithDetail,
+} from '@/queries/reviews/useReviewsWithDetails'
+import CustomerRatings from '../../customerRatings'
+import CustomerImages from './CustomerImages'
+import CustomerImagesMobile from './CustomerImagesMobile'
+import ShowReviews from './ShowReviews'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
@@ -37,10 +37,16 @@ const ProductReviews: FC<ProductReviewsProps> = ({
     className,
 }) => {
     const [sortValue, setSortValue] = useState<TReviewsWithDetail['sort']>(10)
+    const [showAllReviews, setShowAllReviews] = useState(false)
 
     const t = useTranslations()
 
-    const { data: reviewsData } = useReviewsWithDetails({
+    // Reset showAllReviews when sortValue changes
+    useEffect(() => {
+        setShowAllReviews(false)
+    }, [sortValue])
+
+    const { data: reviewsData, isFetching } = useReviewsWithDetails({
         slug: productInstanceSlug,
         sort: sortValue,
         size,
@@ -53,6 +59,14 @@ const ProductReviews: FC<ProductReviewsProps> = ({
             .map((item) => item.files.map((file) => file))
             .flat()
     }, [customersImagesData])
+
+    if (isFetching) {
+        return (
+            <div className="flex h-96 items-center justify-center">
+                <div className="h-20 w-20 animate-spin rounded-full border-t-4 border-blue-500"></div>
+            </div>
+        )
+    }
 
     if (reviewsData?.result?.length === 0)
         return (
@@ -87,10 +101,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         <span className="text-base font-semibold text-grayscale-950 lg:text-xl lg:font-bold">
                             {t('showing-reviews', {
                                 from: 1,
-                                to: Math.min(
-                                    openReviewsCount,
-                                    reviewsData?.pagination?.total || 0
-                                ),
+                                to: showAllReviews
+                                    ? reviewsData?.result?.length || 0
+                                    : Math.min(
+                                          openReviewsCount,
+                                          reviewsData?.result?.length || 0
+                                      ),
                                 total: reviewsData?.pagination?.total || 0,
                             })}
                         </span>
@@ -114,7 +130,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </Select>
                     </div>
 
-                    <ShowReviews key={sortValue} reviews={reviewsData?.result} />
+                    <ShowReviews
+                        key={sortValue}
+                        reviews={reviewsData?.result}
+                        showAllReviews={showAllReviews}
+                        onShowAllReviewsChange={setShowAllReviews}
+                    />
                 </ContainerProduct>
             </ContainerPrimary>
         )
