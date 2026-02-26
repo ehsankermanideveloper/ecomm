@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import DeliveryAddress from '@/app/[locale]/dashboard/order/_components/details/DeliveryAddress'
 
 type Props = {
     className?: string
@@ -23,7 +22,7 @@ export default function Addresses({ className }: Props) {
         <LayoutMobile
             title={t('locations')}
             backUrl="/dashboard/overview"
-            className={cn('bg-white !px-4 !py-2', className)}
+            className={cn('', className)}
         >
             <GoogleProvider>
                 <div className="flex h-full flex-col gap-6 rounded-2xl bg-white py-7">

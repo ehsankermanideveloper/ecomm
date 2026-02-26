@@ -33,8 +33,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         <section className="flex flex-col gap-6">
             <ProductTitle
                 brand={productBrand}
-                brandCode={productSSR?.product?.brand?.code || product?.brand?.code}
-                name={productName}  
+                name={productName}
                 selectedInstance={selectedInstance}
                 suggestedInstance={suggestedInstance}
                 productId={product?.id || ''}

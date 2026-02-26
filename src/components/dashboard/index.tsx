@@ -1,7 +1,7 @@
 'use client'
 
 import ListsDashboard from '@/components/dashboard/lists/dashboard'
-import OrderDashboard from '@/app/[locale]/dashboard/order/_components/shared/OrderDashboard'
+import OrderDashboard from '@/components/dashboard/order/dashboard'
 // import EcommPlusLink from '@/components/dashboard/sidebar/ecommPlusLink'
 import SidebarMenu from '@/components/dashboard/sidebar/menu'
 import UserInfo from '@/components/dashboard/sidebar/userInfo'

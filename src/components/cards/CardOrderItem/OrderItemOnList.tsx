@@ -1,7 +1,7 @@
 'use client'
 import ButtonModal from '@/components/buttons/modal'
 import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
-import { cardOrderContext } from '@/app/[locale]/dashboard/order/_components/shared/OrderDetailsList'
+import { cardOrderContext } from '@/components/dashboard/order/details'
 import FieldsList, { FieldsType } from '@/components/FieldsList'
 import ShowKeyValue from '@/components/FieldsList/ShowKeyValue'
 import { CheckBox } from '@/components/form'
