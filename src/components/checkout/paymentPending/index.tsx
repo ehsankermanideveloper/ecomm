@@ -1,11 +1,12 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
+import CreateStripePaymentLink from '@/app/[locale]/dashboard/order/_components/shared/CreateStripePaymentLink'
 import { SkeletonCard } from '@/components/loading/skeleton'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
+import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
 import {
     ArrowLeft,
     Danger,
@@ -15,12 +16,10 @@ import {
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
-import Modal2 from '@/components/modals/modal2'
+import BankTransferReceiptModal from '@/app/[locale]/dashboard/order/_components/shared/BankTransferReceiptModal'
 import useSupport from '@/queries/settings/useSupport'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-// import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({
     orderCode,
@@ -36,7 +35,7 @@ export default function PaymentPending({
 
     if (loading) return <SkeletonCard className="mx-auto" />
     const Buttons = () => (
-        <div className="w-full flex flex-col justify-start gap-2 lg:flex-row lg:justify-between lg:gap-3">
+        <div className="flex w-full flex-col justify-start gap-2 lg:flex-row lg:justify-between lg:gap-3">
             <Button
                 size={'sm'}
                 type="button"
@@ -68,16 +67,11 @@ export default function PaymentPending({
                     </Button>
                 }
             />
-            <Modal2
-                component={
-                    <BankPaymentConfirmation
-                        className="z-20 -mt-6 h-full w-full px-4"
-                        orderDate={result?.createdAt}
-                        handleClose={() => {}}
-                        orderCode={orderCode as string}
-                    />
-                }
-                // open
+            <BankTransferReceiptModal
+                orderCode={orderCode as string}
+                onSuccess={refetch}
+                defaultAmount={getDefaultBankTransferAmount(result)}
+                showSuccessModal={false}
                 trigger={
                     <Button
                         size={'sm'}
@@ -89,8 +83,6 @@ export default function PaymentPending({
                         {t('upload-receipt')}
                     </Button>
                 }
-                modalName={''}
-                className="h-[92vh] px-0 lg:w-[470px]"
             />
         </div>
     )

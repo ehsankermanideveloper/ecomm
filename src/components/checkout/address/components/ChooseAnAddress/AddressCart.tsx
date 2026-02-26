@@ -11,16 +11,14 @@ import {
     CallCalling,
     Edit2,
     Location,
-    LocationAdd,
     Trash,
-    User,
+    User
 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
-import CustomModal from '@/components/modals/CustomModal'
 
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
