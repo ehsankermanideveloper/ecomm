@@ -1,9 +1,6 @@
 'use client'
 import Image from 'next/image'
-import Link from 'next/link'
-import { useLocale } from 'next-intl'
 import { SwiperSlide } from 'swiper/react'
-import { defaultLocale } from '@/config'
 import CarouselProducts from '../carousels/products'
 
 export type Brand = {
@@ -28,10 +25,6 @@ export type ShopByBrandProps = {
 }
 
 export default function ShopByBrand({ data, title }: ShopByBrandProps) {
-    const locale = useLocale()
-    const searchBase =
-        locale === defaultLocale ? '/search' : `/${locale}/search`
-
     return (
         <div className="pb-8 pt-4">
             <CarouselProducts
@@ -55,25 +48,19 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                             loading="lazy"
                         />
                     )
-                    const href =
-                        s.href ??
-                        (s.code != null && String(s.code).trim() !== ''
-                            ? `${searchBase}?brands[0]=${encodeURIComponent(String(s.code))}`
-                            : undefined)
 
                     return (
                         <SwiperSlide
                             key={s.id ?? idx}
                             className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
                         >
-                            {href ? (
-                                <Link
-                                    href={href}
+                            {s.href ? (
+                                <a
+                                    href={s.href}
                                     aria-label={s.title || `Slide ${idx + 1}`}
-                                    className="cursor-pointer"
                                 >
                                     {image}
-                                </Link>
+                                </a>
                             ) : (
                                 image
                             )}

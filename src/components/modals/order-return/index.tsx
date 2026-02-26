@@ -1,5 +1,5 @@
 'use client'
-import { cardOrderContext } from '@/app/[locale]/dashboard/order/_components/shared/OrderDetailsList'
+import { cardOrderContext } from '@/components/dashboard/order/details'
 import useUrl from '@/hooks/useUrl'
 import {
     TicketTypeEnum,

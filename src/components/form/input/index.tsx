@@ -7,13 +7,13 @@ export function Input({ label, error, required, className, ...rest }: Input) {
     const dir = useDir()
     return (
         <label className="relative flex w-full flex-col gap-1.5" dir={dir}>
-            <p className="flex items-center gap-1.5 text-sm font-medium text-grayscale-700">
+            <p className="flex items-center gap-1.5 text-sm font-medium text-[#3E5D66]">
                 {label}
                 {required && <span className="text-error-600">*</span>}
             </p>
             <input
                 className={cn(
-                    'h-10 w-full rounded-lg border border-grayscale-300 px-4 font-medium text-grayscale-950 placeholder:text-sm placeholder:text-grayscale-600 focus-within:outline-none',
+                    'h-10 w-full rounded-lg border border-[#ACC6CD] px-4 font-normal text-[#5F8D98] focus-within:outline-none',
                     className
                 )}
                 style={{

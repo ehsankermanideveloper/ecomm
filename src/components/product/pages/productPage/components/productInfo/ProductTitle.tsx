@@ -1,5 +1,4 @@
 import { FC } from 'react'
-import Link from 'next/link'
 
 import { Product, SuggestedInstanceProps } from '@/components/product/type'
 import ShowRate from '@/components/showRate'
@@ -14,7 +13,6 @@ import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
 interface IProps {
     brand: Product['brand']['title']
-    brandCode?: Product['brand']['code']
     name: Product['name']
     productId: Product['id']
     selectedInstance: SuggestedInstanceProps
@@ -22,9 +20,8 @@ interface IProps {
 }
 
 const ProductTitle: FC<IProps> = ({
-    brand,
-    brandCode,
     name,
+    brand,
     selectedInstance,
     suggestedInstance,
     productId,
@@ -38,12 +35,9 @@ const ProductTitle: FC<IProps> = ({
         <section className="flex gap-4">
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
-                    <Link
-                        href={`/search?brands[0]=${brandCode}`}
-                        className="text-base font-semibold text-warning-600 underline"
-                    >
+                    <span className="text-base font-semibold text-warning-600 underline">
                         {brand}
-                    </Link>
+                    </span>
                     <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
                         {name}
                     </h1>

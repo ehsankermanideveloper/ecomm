@@ -7,19 +7,13 @@ import { useTranslations } from 'next-intl'
 import { Dispatch, SetStateAction, useState } from 'react'
 import Modal2 from '../modals/modal2'
 import { Button } from '../ui/button'
-import { cn } from '@/lib/utils'
 
 type Props = {
     addressName?: string
     location: AddressType['location']
-    className?: string
 }
 
-export default function MapPreviewMarker({
-    addressName,
-    location,
-    className,
-}: Props) {
+export default function MapPreviewMarker({ addressName, location }: Props) {
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
     return (
@@ -29,10 +23,7 @@ export default function MapPreviewMarker({
                 <Button
                     type="button"
                     variant="link"
-                    className={cn(
-                        'flex items-start gap-1 text-wrap p-0 text-start text-sm font-medium text-primary-600 hover:underline',
-                        className
-                    )}
+                    className="flex items-start gap-1 text-wrap p-0 text-start text-sm font-medium text-primary-600 hover:underline"
                     onClick={() => setIsOpen(true)}
                 >
                     <Map size="16" />
@@ -66,11 +57,7 @@ const MapPreviewMarkerModal = ({
 
     return (
         <>
-            <div
-                className={cn(
-                    '-mt-6 ms-6 flex aspect-square w-12 items-center justify-center self-start rounded-full border-8 border-primary-50 bg-primary-200 text-primary-600'
-                )}
-            >
+            <div className="-mt-6 ms-6 flex aspect-square w-12 items-center justify-center self-start rounded-full border-8 border-primary-50 bg-primary-200 text-primary-600">
                 <Map size="20" />
             </div>
             <div className="relative flex h-full w-full flex-col items-start gap-6 overflow-y-auto px-6">

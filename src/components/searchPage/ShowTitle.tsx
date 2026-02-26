@@ -1,24 +1,17 @@
 'use client'
-
 import React from 'react'
 import ProductListTitle from '../productList/products/ProductListTitle'
 import { useSearchParams } from 'next/navigation'
 
-interface ShowTitleProps {
-    /** When on brands-only page, title from API (filters.brands[0].title) */
-    brandTitle?: string | null
-}
-
-export default function ShowTitle({ brandTitle }: ShowTitleProps) {
+export default function ShowTitle() {
     const searchParams = useSearchParams()
-    const q = searchParams.get('q') ?? ''
-    const title = brandTitle != null && brandTitle !== '' ? brandTitle : q
+    const q = searchParams.get('q') as string
     return (
         <ProductListTitle
-            productModel=""
-            productName=""
-            description=""
-            title={title}
+            productModel={''}
+            productName={''}
+            description={''}
+            title={q}
         />
     )
 }

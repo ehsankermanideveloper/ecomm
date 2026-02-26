@@ -1,6 +1,0 @@
-export { default as OrderCard } from './OrderCard'
-export { default as OrderItemsCard } from './OrderItemsCard'
-export { default as OrderCardHeaderActions } from './OrderCardHeaderActions'
-export { default as OrderCardHeaderStatus } from './OrderCardHeader'
-export { default as DesktopOrdersPage } from './DesktopOrdersPage'
-export { default as OrdersPageHeader } from './OrdersPageHeader'

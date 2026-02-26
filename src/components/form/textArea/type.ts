@@ -1,7 +1,7 @@
 import { TextareaHTMLAttributes } from 'react'
 
 export type TextArea = {
-    required?: boolean,
+    required?: boolean
     label: string
     error?: string
 } & TextareaHTMLAttributes<HTMLTextAreaElement>

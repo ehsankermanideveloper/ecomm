@@ -34,16 +34,10 @@ const DrawerOverlay = React.forwardRef<
 ))
 DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName
 
-interface DrawerContentProps
-    extends React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content> {
-    /** Optional class for the handle bar (e.g. "hidden" to hide it) */
-    handleClassName?: string
-}
-
 const DrawerContent = React.forwardRef<
     React.ElementRef<typeof DrawerPrimitive.Content>,
-    DrawerContentProps
->(({ className, children, handleClassName, ...props }, ref) => (
+    React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content>
+>(({ className, children, ...props }, ref) => (
     <DrawerPortal>
         <DrawerOverlay />
         <DrawerPrimitive.Content
@@ -54,12 +48,7 @@ const DrawerContent = React.forwardRef<
             )}
             {...props}
         >
-            <div
-                className={cn(
-                    'drawer-handle mx-auto mt-4 h-2 w-[6.25rem] rounded-full bg-muted',
-                    handleClassName
-                )}
-            />
+            <div className="mx-auto mt-4 h-2 w-[6.25rem] rounded-full bg-muted" />
             {children}
         </DrawerPrimitive.Content>
     </DrawerPortal>

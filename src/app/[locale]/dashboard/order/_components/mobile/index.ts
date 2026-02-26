@@ -1,6 +1,0 @@
-export { default as MobileCardOrderHeader } from './MobileCardOrderHeader'
-export { default as MobileCardOrder } from './MobileCardOrder'
-export { default as MobileOrderCard } from './MobileOrderCard'
-export { default as MobileOrderHeader } from './MobileOrderHeader'
-export { default as MobileOrdersPage } from './MobileOrdersPage'
-export { default as MobileOrderDetailHeader } from '../mobile/MobileOrderDetailHeader'

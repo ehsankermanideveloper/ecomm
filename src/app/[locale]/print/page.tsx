@@ -2,7 +2,7 @@
 
 import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
 import ContainerPrimary from '@/components/containers/primary'
-import { ShowFieldValue } from '@/app/[locale]/dashboard/order/_components/shared'
+import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import useDir from '@/hooks/useDir'

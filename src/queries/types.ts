@@ -4,7 +4,6 @@ export type Response<T> = {
     pagination?: {
         total: number
         currentPage: number
-        pageSize?: number
     }
     error?: {
         code: number

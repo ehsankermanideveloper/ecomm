@@ -19,7 +19,6 @@ export default function CustomImage({
             src={src ? `${src}` : '/images/placeholder.webp'}
             priority={false}
             {...props}
-            alt=''
         />
     )
 }
