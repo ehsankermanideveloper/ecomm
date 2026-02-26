@@ -41,7 +41,7 @@ export default function QasedSection() {
                         {qasedItems?.map((item, index) => (
                             <React.Fragment key={`qased-item-${index}`}>
                                 <div className="relative flex h-[85px] flex-col items-center justify-start md:h-[92px]">
-                                    <div className="flex aspect-square w-12 items-center justify-center rounded-full bg-[#F0F7FE] text-primary-600 md:w-14">
+                                    <div className="flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600 md:w-14">
                                         {item.icon}
                                     </div>
 

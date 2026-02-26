@@ -1,7 +1,7 @@
 import { LocaleCode } from '@/hooks/useLocale'
 
 const fa = {
-    title: 'با ما  <span style="color:#4a8ce7;">تماس </span>بگیرید',
+    title: 'با ما  <span style="color:#4c61FF;">تماس </span>بگیرید',
     description:
         'سوالی دارید یا نیاز به راهنمایی دارید؟ از طریق ایمیل، تلفن یا فرم تماس زیر با ما در ارتباط باشید. تیم ما همیشه آماده پاسخ‌گویی و همراهی با شماست.',
     popularInquiries: 'سوالات پرتکرار',
@@ -28,7 +28,7 @@ const fa = {
 }
 
 const ps = {
-    title: 'له موږ سره <span style="color:#4a8ce7;">اړیکه</span> ونیسئ',
+    title: 'له موږ سره <span style="color:#4c61FF;">اړیکه</span> ونیسئ',
     description:
         'کومه پوښتنه لرئ یا مرستې ته اړتیا لرئ؟ له موږ سره د ایمیل، ټیلیفون یا لاندې د اړیکې فورم له لارې اړیکه ونیسئ. زموږ ټیم تل ستاسو د پوښتنو ځواب ویلو او مرستې لپاره چمتو دی.',
     popularInquiries: 'اکثر پوښتنې',
@@ -54,7 +54,7 @@ const ps = {
 }
 
 const en = {
-    title: 'Contact <span style="color:#4a8ce7;">Us</span>',
+    title: 'Contact <span style="color:#4c61FF;">Us</span>',
     description:
         'Have a question or need assistance? Get in touch with us via email, phone, or the contact form below. Our team is always ready to respond and assist you.',
     popularInquiries: 'Frequently Asked Questions',

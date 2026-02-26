@@ -81,7 +81,7 @@ const OrderReceipt: FC<OrderReceiptProps> = ({}) => {
 
     return (
         <>
-            <div className="ms-auto flex items-center gap-2 font-medium text-[#3570DB]">
+            <div className="ms-auto flex items-center gap-2 font-medium text-primary-600">
                 <ReceiptDiscount size="1.25rem" variant="Outline" />
                 {isDesktop ? (
                     <Modal />

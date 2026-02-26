@@ -118,7 +118,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                     setModal('auth')
                 }}
             >
-                <span className="text-base font-medium text-[#3570DB]">
+                <span className="text-base font-medium text-primary-600">
                     {t('password-forget')}
                 </span>
             </Link>

@@ -168,8 +168,7 @@ export default async function ProductPageComponent({
                     },
                 ]}
             />
-            <ProductJsonLd product={res?.result?.product} />
-
+            <ProductJsonLd data={res.result} />
             <ProductPage productSSR={res.result} />
         </>
     )

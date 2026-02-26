@@ -48,7 +48,7 @@ export default function ProgressBar({
                     <div
                         className={`h-full w-full rounded-full ${s.animation}`}
                         style={{
-                            backgroundColor: `${color ?? '#3570DB'}`,
+                            backgroundColor: `${color ?? '#3C44FF'}`,
                         }}
                     />
                 </div>

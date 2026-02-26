@@ -371,7 +371,7 @@ export default function MapWithMarker({
 
       <p className="text-sm font-semibold text-grayscale-700">{t('address-shipment')}</p>
 
-      <div className="sticky -bottom-2 flex items-center gap-3 bg-white py-3">
+      <div className=" flex items-center gap-3 bg-white py-3">
         <Button type="button" variant="outline" onClick={backHandle}>
           {t('back')}
         </Button>

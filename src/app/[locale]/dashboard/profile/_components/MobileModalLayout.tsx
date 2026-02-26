@@ -38,10 +38,10 @@ export function MobileFilterLayout({
             <DrawerTrigger asChild className={cn(className)}>
                 <Button
                     variant="outline"
-                    className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DEEBFB] px-2 py-1 text-[0.75rem] font-normal"
+                    className="flex w-fit flex-row items-center justify-between gap-1 rounded-[2rem] bg-[#DBE8FF] px-2 py-1 text-[0.75rem] font-normal"
                     style={
                         selected
-                            ? { backgroundColor: '#3570db', color: '#fff' }
+                            ? { backgroundColor: '#3C44FF', color: '#fff' }
                             : {}
                     }
                 >
@@ -74,7 +74,7 @@ export function MobileFilterLayout({
 
                     <DrawerFooter>
                         <DrawerClose asChild>
-                            <Button className="w-full rounded-[0.75rem] bg-[#3570DB] text-white">
+                            <Button className="w-full rounded-[0.75rem] bg-primary-600 text-white">
                                 View Results
                             </Button>
                         </DrawerClose>

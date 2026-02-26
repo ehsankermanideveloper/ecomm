@@ -165,8 +165,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                             <ShowPrice data-testid="total" price={subTotal} />
                         }
                     />
-
-                    <DiscountPriveiw {...cart} />
+                    {(cart?.summary?.discount?.fixed?.value as number) > 0 && (
+                        <DiscountPriveiw {...cart} />
+                    )}
 
                     <Field
                         name={
@@ -197,7 +198,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
 
                 {isDesktop && <ActionButton className="flex py-3" />}
 
-                {cart?.summary?.discount?.fixed?.value && (
+                {(cart?.summary?.discount?.fixed?.value as number) > 0 && (
                     <p className="-mt-3 flex w-full items-center gap-1 text-sm font-semibold text-grayscale-950">
                         <DiscountShape size={20} />
                         {t('discount-profit', {

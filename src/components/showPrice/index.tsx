@@ -11,7 +11,6 @@ type ShowPriceType = {
 export default function ShowPrice(props: ShowPriceType) {
     const { price, className } = props
     const t = useTranslations()
-   
 
     if (price?.afterDiscount?.value) {
         return (
@@ -36,7 +35,10 @@ export default function ShowPrice(props: ShowPriceType) {
                 </div>
 
                 {price?.discount?.precent && (
-                    <Badge className="inline-flex h-5 items-center gap-1 rounded-lg bg-error-600 px-1 text-[10px] font-normal text-white lg:h-7 lg:px-2 lg:text-xs">
+                    <Badge
+                        variant={'destructive'}
+                        className="inline-flex h-5 items-center gap-1 rounded-lg bg-error-600 px-1 text-[10px] font-normal text-white lg:h-7 lg:px-2 lg:text-xs"
+                    >
                         <span>{price?.discount?.precent}%</span>
                         <span>{t('off')}</span>
                     </Badge>
