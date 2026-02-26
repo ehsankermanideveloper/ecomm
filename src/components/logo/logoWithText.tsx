@@ -2,7 +2,6 @@ import { Link } from '@/navigation'
 import Image from 'next/image'
 import type { FC } from 'react'
 
-
 interface LogoWithTextProps {
     className?: string
     link?: boolean

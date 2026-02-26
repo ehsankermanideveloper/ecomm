@@ -7,14 +7,7 @@ import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
-import {
-    CallCalling,
-    Edit2,
-    Location,
-    LocationAdd,
-    Trash,
-    User,
-} from 'iconsax-react'
+import { CallCalling, Edit2, Location, Trash, User } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'

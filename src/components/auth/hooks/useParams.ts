@@ -22,6 +22,7 @@ type ParamsType = {
     typeOfUserName?: InputType
     ttl?: number
     message?: string
+    email?: string
 }
 
 export enum ParamsEnum {
@@ -30,6 +31,7 @@ export enum ParamsEnum {
     needCaptcha = 'needCaptcha',
     type = 'type',
     formType = 'formType',
+    form = 'form',
     emailOrPhoneNumber = 'emailOrPhoneNumber',
     codeTime = 'codeTime',
     backUrl = 'backUrl',
@@ -40,6 +42,7 @@ export enum ParamsEnum {
     typeOfUserName = 'typeOfUserName',
     ttl = 'ttl',
     message = 'message',
+    email = 'email',
 }
 
 const useParams = () => {

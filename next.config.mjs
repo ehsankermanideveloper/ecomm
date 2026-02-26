@@ -1,14 +1,13 @@
 import { withSentryConfig } from '@sentry/nextjs'
 import createNextIntlPlugin from 'next-intl/plugin'
-import withPWA from 'next-pwa'
 
 const withNextIntl = createNextIntlPlugin()
-const withPWAConfig = withPWA({
-    dest: 'public',
-    disable: false,
-    register: true,
-    skipWaiting: true,
-})
+// const withPWAConfig = withPWA({
+//     dest: 'public',
+//     disable: false,
+//     register: true,
+//     skipWaiting: true,
+// })
 
 const sites = process.env.NEXT_PUBLIC_CONFIG_IMAGE_URL
 const domains = sites ? sites.split(',') : []
@@ -55,6 +54,12 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
+                protocol: 'https',
+                hostname: 'api.bsla.shop',
+                port: '',
+                pathname: '/**',
+            },
+            {
                 protocol: 'http',
                 hostname: 'ao08kc08k8k0ss4o08ckgoog.65.108.240.159.sslip.io/',
                 port: '',
@@ -66,11 +71,29 @@ const nextConfig = {
                 port: '',
                 pathname: '/**',
             },
+            {
+                protocol: 'https',
+                hostname: 'stage-4sough-api.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'stage-4sough-core.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'as2.ftcdn.net',
+                port: '',
+                pathname: '/**',
+            },
         ],
     }
 }
 
-export default withSentryConfig(withNextIntl(withPWAConfig(nextConfig)), {
+export default withSentryConfig(withNextIntl(nextConfig), {
     // For all available options, see:
     // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 

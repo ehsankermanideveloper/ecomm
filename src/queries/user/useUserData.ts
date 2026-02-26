@@ -50,7 +50,7 @@ export default function useUserData() {
     })
 
     useEffect(() => {
-        if (userData?.data?.result ) {
+        if (userData?.data?.result) {
             dispatch(setUser(userData?.data?.result))
         }
     }, [userData?.data?.result])
@@ -59,7 +59,7 @@ export default function useUserData() {
         userData.refetch()
     }
     const logout = async () => {
-          queryClient.removeQueries({
+        queryClient.removeQueries({
             queryKey: ['favorites'],
         })
         dispatch(clearAuth())
@@ -70,24 +70,25 @@ export default function useUserData() {
         queryClient.removeQueries({
             queryKey: ['userData'],
         })
-       
 
         getCartData.mutate()
 
         if (refreshToken) await clearCartIdFromCookies()
     }
 
-    const { mutate: updateUserData } = useMutation({
-        mutationFn: updateUserDataAPI,
-        onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
-            else toast.error(data?.snackbar?.message)
-            refetch()
-        },
-        onError: (error) => {
-            toast.error('Something went wrong!')
-        },
-    })
+    const { mutateAsync: updateUserData, isPending: updateUserPending } =
+        useMutation({
+            mutationFn: updateUserDataAPI,
+            onSuccess: (data) => {
+                if (data?.success) {
+                    refetch()
+                    toast.success(data?.snackbar?.message)
+                } else toast.error(data?.snackbar?.message)
+            },
+            onError: (error) => {
+                toast.error('Something went wrong!')
+            },
+        })
     const changeLanguage = useMutation({
         mutationFn: changeLanguageAPI,
         onSuccess: () => {
@@ -102,6 +103,7 @@ export default function useUserData() {
         userData: data?.user?.user,
         refetch,
         updateUserData,
+        updateUserPending,
         refetchToken,
         logoutUser: logout,
         accessToken: data?.accessToken,

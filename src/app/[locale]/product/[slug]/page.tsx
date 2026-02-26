@@ -151,7 +151,6 @@ export default async function ProductPageComponent({
         notFound()
     }
 
-
     return (
         <>
             <BreadcrumbJsonLd
