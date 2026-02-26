@@ -307,3 +307,25 @@ a[href^='tel:*'] {
 .scrollbar-floating::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 0, 0, 0.5);
 }
+
+.orderDetailDescription::before{
+    content: "";
+    width: 13px;
+    height: 13px;
+    background-color: seagreen;
+    border-radius: 50%;
+    position: absolute;
+    right: 6px;
+    top:0;
+    z-index: 1;
+}
+
+.orderDetailDescription::after{
+    content: "";
+    width: 1px;
+    height: 100%;
+    background-color: rgba(116, 123, 142,0.5);
+    position: absolute;
+    right: 12px;
+    top:5px
+}
