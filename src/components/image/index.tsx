@@ -11,24 +11,15 @@ export default function CustomImage({
     w_ = 200,
     ...props
 }: ImagePropsType) {
-    // Check if src is a blob URL or data URL - don't add OSS parameters
-    const isLocalUrl =
-        typeof src === 'string' &&
-        (src.startsWith('blob:') || src.startsWith('data:'))
-
-    const imageSrc = src
-        ? isLocalUrl
-            ? src
-            : `${src}&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
-        : '/images/placeholder.webp'
-
+    const q = props.unoptimized
+        ? ''
+        : `&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
     return (
         <Image
-            src={imageSrc}
+            src={src ? `${src}` : '/images/placeholder.webp'}
             priority={false}
-            unoptimized={isLocalUrl}
             {...props}
-            alt=''
+            alt=""
         />
     )
 }

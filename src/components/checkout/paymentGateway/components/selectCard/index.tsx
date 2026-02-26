@@ -33,7 +33,7 @@ const SelectCard: FC<SelectCardProps> = ({}) => {
                         'flex h-24 w-32 min-w-[7.5rem] cursor-pointer flex-row justify-start gap-3 rounded-2xl border-[0.0625rem] border-[#D3E0E4] p-4',
                         !card.status && 'text-[#ACC6CD]',
                         selected === card.id &&
-                            'border-[0.125rem] border-[#3570DB]'
+                            'border-[0.125rem] border-primary-600'
                     )}
                 >
                     <div className="flex flex-col justify-start gap-1">
@@ -42,7 +42,7 @@ const SelectCard: FC<SelectCardProps> = ({}) => {
                             className={cn(
                                 'flex flex-row justify-start gap-2 text-sm font-medium',
                                 card.status && 'text-[#3E5D66]',
-                                selected === card.id && 'text-[#2A4BA3]'
+                                selected === card.id && 'text-[#1D23B6]'
                             )}
                         >
                             {card.name}{' '}

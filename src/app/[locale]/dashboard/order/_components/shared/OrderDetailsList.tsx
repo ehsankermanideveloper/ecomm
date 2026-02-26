@@ -460,7 +460,7 @@ export default function OrderDetailsList() {
                                 !repurchase && (
                                     <button
                                         type="button"
-                                        className={`w-full rounded-md border border-[#2B59C3] bg-[#2B59C3] py-2.5 font-semibold text-white`}
+                                        className={`w-full rounded-md border border-[#2024E2] bg-[#2024E2] py-2.5 font-semibold text-white`}
                                         style={{
                                             boxShadow: `0px 1px 2px 0px #1018280D`,
                                         }}
@@ -475,7 +475,7 @@ export default function OrderDetailsList() {
                                     activeModal="returnOrderModal"
                                     query="?orderCode=st-code-12345"
                                     className={cn(
-                                        `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
+                                        `rounded-md border border-[#2024E2] bg-[#2024E2] px-[10.5rem] py-2.5 font-semibold text-white`,
                                         returnList.length
                                             ? ''
                                             : 'pointer-events-none opacity-30'

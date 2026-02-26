@@ -26,7 +26,7 @@ export function CheckBox({
             />
 
             <div
-                className={`flex aspect-square w-4 items-center justify-center rounded border ${checked ? 'bg-[#3570DB]' : 'border-[#ddd]'}`}
+                className={`flex aspect-square w-4 items-center justify-center rounded border ${checked ? 'bg-primary-600' : 'border-[#ddd]'}`}
             >
                 {checked && <Check size="0.6875rem" />}
             </div>

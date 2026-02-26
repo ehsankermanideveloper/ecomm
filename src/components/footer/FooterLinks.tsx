@@ -168,7 +168,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 <Button
                                     disabled={!supportData?.androidDownloadLink}
                                     type="button"
-                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#131553] px-4 py-3"
                                 >
                                     {t('download-for-android')}
                                     <Android />
@@ -182,7 +182,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 <Button
                                     disabled={!supportData?.iosDownloadLink}
                                     type="button"
-                                    className="w-[200px] justify-between rounded-lg bg-[#1C2A4F] px-4 py-3"
+                                    className="w-[200px] justify-between rounded-lg bg-[#131553] px-4 py-3"
                                 >
                                     {t('download-for-iOS')}
                                     <Apple size={20} variant="Bold" />
