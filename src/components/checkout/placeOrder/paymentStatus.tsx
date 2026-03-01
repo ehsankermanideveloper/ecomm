@@ -11,6 +11,9 @@ import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 
+import { PaymentStatusEnum } from '@/queries/order/type'
+import PaymentIssueSkeleton from './PaymentIssueSkeleton'
+
 export default function PaymentStatus({
     orderCode,
 }: {
@@ -22,6 +25,7 @@ export default function PaymentStatus({
 
     const { loading, result, refetch } = useOrderDetails(orderCode as string)
 
+
     if (loading) return <SkeletonCard className="mx-auto" />
 
     const Buttons = () => (
@@ -30,7 +34,7 @@ export default function PaymentStatus({
                 size={'sm'}
                 type="button"
                 variant={'default'}
-                className="gap-2 w-full lg:w-auto"
+                className="w-full gap-2 lg:w-auto"
                 onClick={() => router.push('/')}
             >
                 <ArrowLeft
@@ -50,7 +54,7 @@ export default function PaymentStatus({
                         size={'sm'}
                         type="button"
                         variant={'ghost'}
-                        className="gap-2 bg-primary-100 text-primary-600  w-full lg:w-auto"
+                        className="w-full gap-2 bg-primary-100 text-primary-600 lg:w-auto"
                     >
                         <Messages3 variant="Outline" size={16} />{' '}
                         {t('contact-support')}
@@ -61,6 +65,12 @@ export default function PaymentStatus({
     )
 
     const ResultContent = ({ handlerName }: { handlerName?: string }) => {
+        // return <PaymentIssueSkeleton />
+        if (
+            handlerName === 'STRIPE' &&
+            result?.paymentStatus === PaymentStatusEnum.PENDING
+        )
+            return <PaymentIssueSkeleton />
         if (handlerName === 'STRIPE' && result?.paymentStatus !== 'PAID')
             return (
                 <div className="mx-auto flex max-w-[600px] flex-col gap-4 font-medium text-grayscale-700">
@@ -230,7 +240,7 @@ export default function PaymentStatus({
                     handlerName={result?.paymentMethod?.handlerName}
                 />
                 <OrderSummaryView orderCode={orderCode as string} />
-                <div className="flex flex-row flex-wrap items-center justify-center gap-1 lg:hidden ">
+                <div className="flex flex-row flex-wrap items-center justify-center gap-1 lg:hidden">
                     {result?.paymentMethod?.handlerName === 'STRIPE' &&
                     result?.paymentStatus !== 'PAID' ? (
                         <div className="flex flex-row items-center justify-end gap-6">

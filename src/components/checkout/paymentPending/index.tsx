@@ -36,7 +36,7 @@ export default function PaymentPending({
 
     if (loading) return <SkeletonCard className="mx-auto" />
     const Buttons = () => (
-        <div className="w-full flex flex-col justify-start gap-2 lg:flex-row lg:justify-between lg:gap-3">
+        <div className="flex w-full flex-col justify-start gap-2 lg:flex-row lg:justify-between lg:gap-3">
             <Button
                 size={'sm'}
                 type="button"
@@ -179,7 +179,6 @@ export default function PaymentPending({
                             className="flex w-48 flex-row justify-center gap-3"
                             orderCode={orderCode}
                         ></CreateStripePaymentLink>
-                        test
                     </div>
                 )}
             </div>
