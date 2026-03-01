@@ -813,5 +813,6 @@
     "total-payable": "جمع قابل پرداخت",
     "discount-profit": "سود شما از خرید: {price}",
     "apply-discount-code": "اعمال کد تخفیف",
-    "products": "محصولات"
+    "products": "محصولات",
+    "help-center":"مرکز پشتیبانی"
 }

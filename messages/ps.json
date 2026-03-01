@@ -812,5 +812,6 @@
     "total-payable": "ټول ورکړل شوي",
     "discount-profit": "ستاسو د پیرود څخه ګټه: {price}",
     "apply-discount-code": "د تخفیف کوډ تطبیق کړئ",
-    "products": "محصولات"
+    "products": "محصولات",
+    "help-center":"مرکز پشتیبانی"
 }
