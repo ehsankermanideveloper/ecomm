@@ -20,6 +20,7 @@ import ProductGallery from './components/productGallery'
 import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
+import { BreadcrumbSSR } from '@/components/breadcrumb/BreadcrumbSSR'
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -92,22 +93,20 @@ export default function ProductPage({ productSSR }: IProps) {
             ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
             : ''
 
+    const breadcrumbData =
+        product?.category?.hierarchyCategories?.map((category) => ({
+            title: category.name,
+            url: `/search/${category.slug}`,
+        })) ?? []
+
     return (
         <section className="relative flex flex-col gap-6 lg:pb-6">
             <ProductStickyHeaderClient isVisible={false} />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
-                    <Breadcrumb
-                        data={
-                            product?.category?.hierarchyCategories?.map(
-                                (category) => ({
-                                    title: category.name,
-                                    url: `/search/${category.slug}`,
-                                })
-                            ) ?? []
-                        }
-                    />
+                    <BreadcrumbSSR data={breadcrumbData} />
+                    <Breadcrumb data={breadcrumbData} />
                 </div>
 
                 <div className="col-span-12 lg:col-span-7">

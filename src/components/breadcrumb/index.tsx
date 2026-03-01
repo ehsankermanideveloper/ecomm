@@ -1,9 +1,9 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import { Fragment, type FC } from 'react'
-import { type Breadcrumb } from './type'
 import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
+import { type Breadcrumb } from './type'
 
 const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
     const t = useTranslations()
