@@ -12,26 +12,10 @@ import { notFound } from 'next/navigation'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
 
+// Render product pages on demand so build does not depend on API availability
+export const dynamic = 'force-dynamic'
+
 // ---------- data fetching ----------
-
-export async function generateStaticParams() {
-    try {
-        const res = await fetch(`${apiBase}/v1/market/cache`, {
-            headers: { 'accept-language': 'fa-AF' },
-            next: { revalidate: 60 * 60, tags: ['product'] },
-        })
-        if (!res.ok) return []
-        const data = await res.json()
-        const locales = routing?.locales ?? []
-
-        return (data?.result ?? []).flatMap((product: { slug: string }) =>
-            locales.map((locale: string) => ({ slug: product.slug, locale }))
-        )
-    } catch (error) {
-        console.error('Error generating static params:', error)
-        return []
-    }
-}
 
 async function getProductData({
     slug,
