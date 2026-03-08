@@ -17,18 +17,28 @@ export default function useTrendingProduct() {
 }
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
+
+/** ISR: revalidate every 5 minutes. Tag allows on-demand revalidation via revalidateTag('trending-products'). */
 export async function getTrendingProduct({
     locale,
 }: {
     locale?: Locale
 }): Promise<Response<WidgetsType<ProductPLP>>> {
-    const widgetsResponse: Response<WidgetsType<ProductPLP>> = await fetch(
-        `${apiUrl}/v1/market/trending-products?size=20&offset=0`,
-        {
-            headers: { 'Accept-Language': locale ?? defaultLocale },
-            next: { revalidate: 5 * 60 },
-        }
-    ).then((r) => r?.json())
+    try {
+        const widgetsResponse: Response<WidgetsType<ProductPLP>> = await fetch(
+            `${apiUrl}/v1/market/trending-products?size=20&offset=0`,
+            {
+                headers: { 'Accept-Language': locale ?? defaultLocale },
+                next: {
+                    revalidate: 5 * 60,
+                    tags: ['trending-products', `trending-products-${locale ?? defaultLocale}`],
+                },
+            }
+        ).then((r) => r?.json())
 
-    return widgetsResponse || []
+        return widgetsResponse ?? ({} as Response<WidgetsType<ProductPLP>>)
+    } catch (error) {
+        console.error('[getTrendingProduct] Failed to fetch:', error)
+        return {} as Response<WidgetsType<ProductPLP>>
+    }
 }

@@ -321,6 +321,11 @@
     "country": "Country",
     "state": "State",
     "city": "City",
+    "select-location": "Select Location",
+    "select-location-subtitle": "Delivery options and delivery speed may vary for different locations.",
+    "province-city-placeholder": "Province, City",
+    "use-current-location": "Use my current location.",
+    "location-update": "Update",
     "zip-code": "ZIP Code",
     "zip-code-required": "ZIP Code is required",
     "recipient-details": "Details of the Recipient",
@@ -814,5 +819,6 @@
     "total-payable": "Total payable",
     "discount-profit": "Your profit from the purchase: {price}",
     "apply-discount-code": "Apply discount code",
-    "products": "products"
+    "products": "products",
+    "help-center":"Support"
 }

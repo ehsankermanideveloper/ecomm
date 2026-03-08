@@ -251,6 +251,11 @@
     "country": "کشور",
     "state": "ایالت",
     "city": "شهر",
+    "select-location": "انتخاب موقعیت",
+    "select-location-subtitle": "گزینه های تحویل و سرعت تحویل ممکن است برای مکان های مختلف متفاوت باشد.",
+    "province-city-placeholder": "استان، شهر",
+    "use-current-location": "از مکان فعلی من استفاده کنید.",
+    "location-update": "بروزرسانی",
     "zip-code": "کد پستی",
     "zip-code-required": "کد پستی مورد نیاز است",
     "recipient-details": "جزئیات دریافت کننده",
@@ -813,5 +818,6 @@
     "total-payable": "جمع قابل پرداخت",
     "discount-profit": "سود شما از خرید: {price}",
     "apply-discount-code": "اعمال کد تخفیف",
-    "products": "محصولات"
+    "products": "محصولات",
+    "help-center":"مرکز پشتیبانی"
 }

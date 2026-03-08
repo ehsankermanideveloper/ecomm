@@ -212,6 +212,17 @@ type OnlinePaymentDetails = {
     type: string
 }
 
+export enum PaymentStatusEnum {
+    PENDING = 'PAYMENT_PENDING',
+    NOT_PAID = 'NOT_PAID',
+    PAID = 'PAID',
+    FAILED = 'FAILED',
+    REFUNDED = 'REFUNDED',
+    REJECTED = 'REJECTED',
+    PENDING_VERIFICATION = 'PENDING_VERIFICATION',
+    PARTIAL_PAYMENT_PENDING = 'PARTIAL_PAYMENT_PENDING',
+}
+
 export type ResultOrder = {
     sentAt?: null
     orderTab: OrderTabEnum
@@ -221,7 +232,7 @@ export type ResultOrder = {
     shippedAt: string | null
     deliveredAt: string | null
     orderCode: string
-    paymentStatus: string
+    paymentStatus: PaymentStatusEnum
 
     paymentDetails: {
         online?: OnlinePaymentDetails
@@ -272,5 +283,5 @@ export type ResultOrderDetails = {
             totalPrice: number
         }
     }
-    items:OrderItems[]
+    items: OrderItems[]
 }

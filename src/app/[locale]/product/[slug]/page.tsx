@@ -12,13 +12,16 @@ import { notFound } from 'next/navigation'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
 
-// ---------- data fetching ----------
+// ISR: revalidate product pages every hour; on-demand revalidation via tag 'product'
+export const revalidate = 60 * 60 *  24
+
+// ---------- generateStaticParams (ISR) ----------
 
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
             headers: { 'accept-language': 'fa-AF' },
-            next: { revalidate: 60 * 60, tags: ['product'] },
+            next: { revalidate: 60 * 60 *  24, tags: ['product'] },
         })
         if (!res.ok) return []
         const data = await res.json()
@@ -32,6 +35,8 @@ export async function generateStaticParams() {
         return []
     }
 }
+
+// ---------- data fetching ----------
 
 async function getProductData({
     slug,
@@ -48,7 +53,7 @@ async function getProductData({
             `${apiBase}/v1/market/product/by-slug/${slug}`,
             {
                 headers,
-                next: { revalidate: 60 * 60, tags: ['product'] },
+                next: { revalidate: 60 * 60 *  24, tags: ['product'] },
             }
         )
 
@@ -150,7 +155,6 @@ export default async function ProductPageComponent({
     if (!res?.result) {
         notFound()
     }
-
 
     return (
         <>
