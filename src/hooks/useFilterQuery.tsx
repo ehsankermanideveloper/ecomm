@@ -1,5 +1,5 @@
-import { usePathname, useSearchParams } from 'next/navigation'
-import { useMemo, useCallback, useEffect } from 'react'
+import { usePathname, useSearchParams, useRouter } from 'next/navigation'
+import { useMemo, useCallback } from 'react'
 
 interface AttributeProps {
     f: string
@@ -73,6 +73,7 @@ const usePriceFromUrl = (): PriceProps | null => {
 export default function useFilterQuery() {
     const pathname = usePathname()
     const searchParams = useSearchParams()
+    const router = useRouter()
 
     const attributes = useMemo(
         () => parseAttributesFromQuery(searchParams),
@@ -129,11 +130,9 @@ export default function useFilterQuery() {
             })
             const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${keyword ? `keyword=${keyword}&` : ''}${queryString}`
 
-            if (window.location.href !== url) {
-                window.history.pushState(null, '', url)
-            }
+            router.push(url, { scroll: false })
         },
-        [constructQueryString, filters, pathname, searchKey]
+        [constructQueryString, filters, pathname, searchKey, router]
     )
 
     const clearFilter = useCallback(

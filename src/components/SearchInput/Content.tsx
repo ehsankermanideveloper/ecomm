@@ -29,8 +29,7 @@ export const SearchIcon = () => (
 interface ContentProps {
     openSuggestions: boolean
     setOpenSuggestions?: (event: boolean) => void
-    setSelectRecentSearch: (value: string) => void
-    setSelectTrendingSearch: (value: string) => void
+
     handelRedirectToUrl?: (url: string) => void
     className?: string
 }
@@ -38,8 +37,7 @@ interface ContentProps {
 const Content: FC<ContentProps> = ({
     openSuggestions,
     setOpenSuggestions,
-    setSelectTrendingSearch,
-    setSelectRecentSearch,
+
     handelRedirectToUrl,
     className,
 }) => {
@@ -53,7 +51,7 @@ const Content: FC<ContentProps> = ({
     const qParam = searchParams.get('q') || ''
     const [searchInput, setSearchInput] = useState<string>(qParam)
     const [error, setError] = useState<string>('')
-    const [debouncedSearchKey] = useDebounceValue(searchInput, 200)
+    const [debouncedSearchKey] = useDebounceValue(searchInput, 500)
 
     useEffect(() => {
         if (qParam !== searchInput) {
@@ -123,8 +121,6 @@ const Content: FC<ContentProps> = ({
             {openSuggestions && (
                 <Suggestions
                     setOpenSuggestions={setOpenSuggestions}
-                    setSelectRecentSearch={setSelectRecentSearch}
-                    setSelectTrendingSearch={setSelectTrendingSearch}
                     searchKey={debouncedSearchKey}
                     handelRedirectToUrl={handelRedirectToUrl}
                 />
