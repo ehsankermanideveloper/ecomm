@@ -27,18 +27,16 @@ export default function DiscountCart() {
     })
     const onSubmit: SubmitHandler<Inputs> = (data) => {
         if (!cart?.setting?.canPlaceOrder) {
-            toast.error(t('cart-price', { position: 'top-center' }))
-            setValue('code', '')
+            toast.error(cart?.setting?.errors?.[0])
             return
         }
         addDiscountCart({ code: data.code }).then((res) => {
             if (res?.success) {
                 refetch()
                 toast.success(res.snackbar?.message)
+                setValue('code', '')
             }
         })
-
-        setValue('code', '')
     }
 
     const handleDelete = () => {

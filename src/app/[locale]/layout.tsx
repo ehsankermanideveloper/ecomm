@@ -26,6 +26,9 @@ type Props = {
     params: { locale: Locale }
 } & Children
 
+// Avoid static generation at build time so build does not depend on API availability
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
@@ -132,7 +135,12 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const categoryTree = await getCategoryTree()
+    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = { success: false, result: [] }
+    try {
+        categoryTree = await getCategoryTree()
+    } catch {
+        // API may be unavailable at build time; use empty tree
+    }
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (

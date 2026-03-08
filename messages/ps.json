@@ -352,6 +352,11 @@
     "country": "هیواد",
     "state": "ایالت",
     "city": "ښار",
+    "select-location": "د موقعیت انتخاب",
+    "select-location-subtitle": "د تحویل اختیارونه او د تحویل سرعت ممکن د مختلفو ځایونو لپاره توپیر ولري.",
+    "province-city-placeholder": "ولایت، ښار",
+    "use-current-location": "زما اوسنی ځای وکاروئ.",
+    "location-update": "بروزرسانی",
     "zip-code": "زیپ کوډ",
     "zip-code-required": "زیپ کوډ اړین دی",
     "recipient-details": "د ترلاسه کوونکي تفصیلات",
@@ -812,5 +817,6 @@
     "total-payable": "ټول ورکړل شوي",
     "discount-profit": "ستاسو د پیرود څخه ګټه: {price}",
     "apply-discount-code": "د تخفیف کوډ تطبیق کړئ",
-    "products": "محصولات"
+    "products": "محصولات",
+    "help-center":"مرکز پشتیبانی"
 }

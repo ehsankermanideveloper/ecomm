@@ -3,6 +3,7 @@ import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
 import { useTranslations } from 'next-intl'
 import { Badge } from '../ui/badge'
+import { Button } from '../ui/button'
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
@@ -11,7 +12,6 @@ type ShowPriceType = {
 export default function ShowPrice(props: ShowPriceType) {
     const { price, className } = props
     const t = useTranslations()
-   
 
     if (price?.afterDiscount?.value) {
         return (
@@ -66,4 +66,10 @@ export default function ShowPrice(props: ShowPriceType) {
                 ${price?.max?.value}`}
             </div>
         )
+
+    return (
+        <div className="flex h-8 items-center">
+            <div className="h-6 w-6 animate-spin rounded-full border-t-2 border-primary-500" />
+        </div>
+    )
 }

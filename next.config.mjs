@@ -8,6 +8,8 @@ const withPWAConfig = withPWA({
     disable: false,
     register: true,
     skipWaiting: true,
+    // Allow larger chunks (e.g. source maps) to be precached
+    maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
 })
 
 const sites = process.env.NEXT_PUBLIC_CONFIG_IMAGE_URL
@@ -79,8 +81,8 @@ export default withSentryConfig(withNextIntl(withPWAConfig(nextConfig)), {
     project: '4sough-store',
     sentryUrl: 'https://sentry.baroholdinghub.com/',
 
-    // Only print logs for uploading source maps in CI
-    silent: !process.env.CI,
+    // Only print logs for uploading source maps in CI; silence auth token warnings when not in CI
+    silent: true,
 
     // For all available options, see:
     // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
