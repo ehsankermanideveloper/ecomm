@@ -79,7 +79,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
     return (
         <div
             className={cn(
-                'relative my-8 h-full w-full text-sm font-normal text-[#000]',
+                'relative mt-8 h-full w-full text-sm font-normal text-[#000]',
                 className
             )}
         >
@@ -88,6 +88,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
                     id="price-range-slider"
                     min={min}
                     max={max}
+                    step={1}
                     value={value}
                     onInput={setValue}
                 />

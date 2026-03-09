@@ -5,13 +5,11 @@ import { useGetProductList } from '@/queries/productList/getProductList'
 import useProductSearch from '@/queries/search/useProductSearch'
 import { useTranslations } from 'next-intl'
 import { useParams, useSearchParams } from 'next/navigation'
-import { Fragment, type FC } from 'react'
-import { AsideFilter } from './AsideFilter'
+import { type FC } from 'react'
 import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
-
 interface FilterSidebarProps {
     className?: string
     initialFilters?: any
@@ -36,7 +34,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         keyword,
     })
 
-    const { data, isLoading } = useGetProductList({
+    const { data } = useGetProductList({
         query,
         slug: slug as string,
         sort,
@@ -64,17 +62,17 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
 
     return (
         <>
-            <AsideFilter />
-            <ul
+            <aside
                 className={cn(
-                    'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-6',
+                    'sidebar flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-6',
                     className
                 )}
             >
+                <h2 hidden>{t('filters')}</h2>
                 {(selectedFilters.attributes.length > 0 ||
                     selectedFilters.brands.length > 0 ||
                     selectedFilters.price !== null) && (
-                    <li className="flex w-full flex-row items-center justify-between gap-4 py-3 text-xl font-bold text-[#212121]">
+                    <div className="flex w-full flex-row items-center justify-between gap-4 py-3 text-xl font-bold text-[#212121]">
                         <button
                             className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
                             onClick={clearAllFilters}
@@ -86,68 +84,48 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                                 selectedFilters.brands.length +
                                 (selectedFilters.price ? 1 : 0)}
                         </span>
-                    </li>
+                    </div>
                 )}
                 {priceRangeData && (
-                    <>
-                        <li key={'price'} className="w-full">
-                            <CollapsibleLayoutItem name={t('price')} open>
-                                <PriceRangSlider
-                                    from={price?.min}
-                                    to={price?.max}
-                                    onChange={onchange}
-                                    className={className}
-                                    max={priceRangeData?.max}
-                                    min={priceRangeData?.min}
-                                />
-                            </CollapsibleLayoutItem>
-                        </li>
-                        <div className="my-4 h-px max-h-96 w-full overflow-y-auto bg-[#E0E0E0]" />
-                    </>
+                    <CollapsibleLayoutItem name={t('price')} open>
+                        <PriceRangSlider
+                            from={price?.min}
+                            to={price?.max}
+                            onChange={onchange}
+                            className={className}
+                            max={priceRangeData?.max}
+                            min={priceRangeData?.min}
+                        />
+                    </CollapsibleLayoutItem>
                 )}
                 {brandsData && brandsData.length > 0 && (
-                    <>
-                        <li key={'filter'} className="w-full">
-                            <CollapsibleLayoutItem
-                                name={t('brand')}
-                                open={selectedFilters?.brands?.length > 0}
-                            >
-                                <BrandFilters brands={brandsData} />
-                            </CollapsibleLayoutItem>
-                        </li>
-                        <div className="my-4 h-px w-full bg-[#E0E0E0]" />
-                    </>
+                    <CollapsibleLayoutItem
+                        name={t('brand')}
+                        open={selectedFilters?.brands?.length > 0}
+                    >
+                        <BrandFilters brands={brandsData} />
+                    </CollapsibleLayoutItem>
                 )}
 
                 {filters?.attributes &&
-                    filters?.attributes?.map(
-                        (attribute: any, index: number) => (
-                            <Fragment key={attribute?.id}>
-                                {!isFirst(index) && (
-                                    <div className="my-4 h-px w-full bg-[#E0E0E0]" />
-                                )}
-                                <li className="">
-                                    <CollapsibleLayoutItem
-                                        open={
-                                            selectedFilters.attributes.filter(
-                                                (item) =>
-                                                    item.f ===
-                                                    attribute.fieldName
-                                            ).length > 0
-                                        }
-                                        name={attribute.name}
-                                    >
-                                        <ShowFilterItem
-                                            fieldName={attribute?.fieldName}
-                                            data={attribute}
-                                            key={attribute?.id}
-                                        />
-                                    </CollapsibleLayoutItem>
-                                </li>
-                            </Fragment>
-                        )
-                    )}
-            </ul>
+                    filters?.attributes?.map((attribute: any) => (
+                        <CollapsibleLayoutItem
+                            key={attribute.id}
+                            open={
+                                selectedFilters.attributes.filter(
+                                    (item) => item.f === attribute.fieldName
+                                ).length > 0
+                            }
+                            name={attribute.name}
+                        >
+                            <ShowFilterItem
+                                fieldName={attribute?.fieldName}
+                                data={attribute}
+                                key={attribute?.id}
+                            />
+                        </CollapsibleLayoutItem>
+                    ))}
+            </aside>
         </>
     )
 }
