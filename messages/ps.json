@@ -987,15 +987,6 @@
         "notes": "یادداشتونه",
         "receipt-image": "د تادیاتو رسید انځور"
     },
-    "magazine": "مجله چهارسوق ",
-    "products": "محصولات",
-    "off": "تخفیف",
-    "cart-price": "د دې کوډ کارولو لپاره، ستاسو د سپارلو ټولټالټل باید لږترلږه 300 افغانۍ وي",
-    "discount-in-price": "د قيمت تخفيف",
-    "total-sum": "ټولټال مجموعه",
-    "total-payable": "ټول ورکړل شوي",
-    "apply-discount-code": "د تخفیف کوډ تطبیق کړئ",
-    "discount-profit": "ستاسو د پیرود څخه ګټه: {price}",
     "BSLA-Sales-Account-Holder": "د BSLA د پلور حساب لرونکی",
     "active": "فعال",
     "active-2FA": "دوه پړاويزه تصدیق فعال دی",
@@ -1043,5 +1034,6 @@
     "system": "سیستم",
     "security": "امنیت",
     "profileManagement-description": "ستاسو د ملک اطلاعاتو او فعالیتونه لومړی وګورئ",
-    "profile-image": "پروفایل انځور"
+    "profile-image": "پروفایل انځور",
+    "products-category": "د محصولاتو کټګورۍ:"
 }

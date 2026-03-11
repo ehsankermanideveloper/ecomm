@@ -9,14 +9,13 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 
-import useProductSearch from '@/queries/search/useProductSearch'
-import SkeletonProductList from '../productList/SkeletonProductList'
-import ProductItem from '../productList/products/ProductItem'
-import ProductGrid from '../productList/products/ProductGrid'
-import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
-import { useSelector } from 'react-redux'
+import useProductSearch from '@/queries/search/useProductSearch'
+import { Response } from '@/queries/types'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
+import { useSelector } from 'react-redux'
+import SkeletonProductList from '../productList/SkeletonProductList'
+import ProductGrid from '../productList/products/ProductGrid'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {

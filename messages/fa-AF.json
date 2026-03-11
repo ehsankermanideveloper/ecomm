@@ -989,13 +989,6 @@
     "discount-profit": "سود شما از خرید: {price}",
     "apply-discount-code": "اعمال کد تخفیف",
     "products": "محصولات",
-    "off": "تخفیف",
-    "cart-price": "برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
-    "discount-in-price": "تخفیف در قیمت",
-    "total-sum": "جمع کل",
-    "total-payable": "جمع قابل پرداخت",
-    "discount-profit": "سود شما از خرید: {price}",
-    "apply-discount-code": "اعمال کد تخفیف",
     "BSLA-Sales-Account-Holder": "دارنده حساب فروش BSLA",
     "Cancel-Delete-Request": "لغو درخواست حذف",
     "active": "فعال",
@@ -1044,5 +1037,6 @@
     "system": "سیستم",
     "security": "امنیت",
     "profileManagement-description": "اطلاعات و فعالیت‌های ملک خود را در حال حاضر دریافت کنید",
-    "profile-image": "تصویر پروفایل"
+    "profile-image": "تصویر پروفایل",
+    "products-category": "محصولات دسته‌بندی:"
 }

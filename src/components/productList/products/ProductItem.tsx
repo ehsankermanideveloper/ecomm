@@ -1,7 +1,9 @@
 import type { FC } from 'react'
 import dynamic from 'next/dynamic'
 
-const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), { ssr: false })
+const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), {
+    ssr: false,
+})
 import ColorBullets from '@/components/color__bullets'
 import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
@@ -34,20 +36,20 @@ const ProductItem: FC<ProductItemProps> = ({
     } = product
 
     return (
-        <Link
-            href={{
-                pathname: `/product/[slug]`,
-                params: { slug },
-            }}
+        <article
             className={cn(
-                'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
+                'product-item w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
                 className,
                 direction == 'horizontal'
                     ? 'flex flex-col justify-between gap-2'
                     : 'grid grid-cols-12 gap-4'
             )}
         >
-            <div
+            <Link
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug },
+                }}
                 className={cn(
                     'relative rounded-md bg-white p-2 md:p-5',
                     direction == 'horizontal'
@@ -55,26 +57,33 @@ const ProductItem: FC<ProductItemProps> = ({
                         : 'col-span-6 rounded-e-none'
                 )}
             >
-                <Image
-                    src={
-                        gallery?.[0]?.url
-                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
-                            : '/images/placeholder.webp'
-                    }
-                    width={230}
-                    height={230}
-                    alt={
-                        gallery?.[0]?.altText || productName || 'Product Image'
-                    }
-                    className="aspect-square w-full overflow-hidden"
-                />
+                <figure>
+                    <Image
+                        src={
+                            gallery?.[0]?.url
+                                ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
+                                : '/images/placeholder.webp'
+                        }
+                        width={230}
+                        height={230}
+                        alt={
+                            gallery?.[0]?.altText ||
+                            productName ||
+                            'Product Image'
+                        }
+                        className="aspect-square w-full overflow-hidden"
+                    />
+                    <figcaption className="sr-only">
+                        <h3>{productName}</h3>
+                    </figcaption>
+                </figure>
                 <ButtonFavorite
                     place="card"
                     className="absolute bottom-3 start-3 rounded-full bg-white p-1"
                     slug={slug}
                 />
                 <ColorBullets colors={colorOptions ?? []} />
-            </div>
+            </Link>
 
             <div
                 className={cn(
@@ -83,9 +92,16 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <div className="flex flex-col justify-start gap-2">
-                    <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
-                        {productName}
-                    </h2>
+                    <Link
+                        href={{
+                            pathname: `/product/[slug]`,
+                            params: { slug },
+                        }}
+                    >
+                        <h3 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
+                            {productName}
+                        </h3>
+                    </Link>
                     <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
                         {title}
                     </p>
@@ -104,7 +120,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     />
                 </div>
             </div>
-        </Link>
+        </article>
     )
 }
 export default ProductItem

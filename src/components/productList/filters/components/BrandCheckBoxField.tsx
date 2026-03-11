@@ -1,3 +1,4 @@
+'use client'
 import { useState, type FC } from 'react'
 import { Brand } from '../types'
 import { cn } from '@/lib/utils'

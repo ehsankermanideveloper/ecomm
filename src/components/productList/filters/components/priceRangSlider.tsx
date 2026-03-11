@@ -80,7 +80,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
 
     return (
         <div className="flex flex-col gap-4">
-            <section className="flex flex-row justify-center gap-2">
+            <div className="flex flex-row justify-center gap-2">
                 <InputWithActionButton
                     type="number"
                     value={String(price?.to)}
@@ -93,7 +93,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
                     icon={min?.currency?.symbol}
                     onChange={(e) => handleSetMinPrice(Number(e.target.value))}
                 />
-            </section>
+            </div>
             <RangeSlider
                 from={from}
                 to={to}
