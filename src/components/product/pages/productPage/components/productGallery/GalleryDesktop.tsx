@@ -181,7 +181,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         )
 
     return (
-        <div className="relative z-20 hidden gap-4 md:flex">
+        <section className="relative z-20 hidden gap-4 md:flex">
             <div className="flex flex-col gap-4">
                 {galleries.slice(0, thumbnailLimit).map((gallery, idx) => (
                     <button
@@ -192,12 +192,16 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                             { 'border-primary-500': selectedIndex === idx }
                         )}
                     >
-                        <Image
-                            src={gallery.file.link}
-                            alt={gallery.file?.altText || product?.name || ''}
-                            fill
-                            className="object-cover"
-                        />
+                        <figure>
+                            <Image
+                                src={gallery.file.link}
+                                alt={
+                                    gallery.file?.altText || product?.name || ''
+                                }
+                                fill
+                                className="object-cover"
+                            />
+                        </figure>
                     </button>
                 ))}
 
@@ -233,21 +237,25 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
                 >
-                    <Image
-                        src={selectedGallery?.file?.link}
-                        alt={
-                            selectedGallery?.file?.altText || product?.name || ''
-                        }
-                        fill
-                        className="object-contain transition-all duration-300"
-                        onLoad={(e) => {
-                            const img = e.currentTarget
-                            setNaturalSize({
-                                w: img.naturalWidth,
-                                h: img.naturalHeight,
-                            })
-                        }}
-                    />
+                    <figure>
+                        <Image
+                            src={selectedGallery?.file?.link}
+                            alt={
+                                selectedGallery?.file?.altText ||
+                                product?.name ||
+                                ''
+                            }
+                            fill
+                            className="object-contain transition-all duration-300"
+                            onLoad={(e) => {
+                                const img = e.currentTarget
+                                setNaturalSize({
+                                    w: img.naturalWidth,
+                                    h: img.naturalHeight,
+                                })
+                            }}
+                        />
+                    </figure>
 
                     {showMagnifier &&
                         !isFullscreen &&
@@ -299,7 +307,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
-        </div>
+        </section>
     )
 }
 
