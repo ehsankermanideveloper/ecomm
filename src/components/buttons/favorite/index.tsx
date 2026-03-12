@@ -74,6 +74,7 @@ export default function ButtonFavorite({
 
     const handleFavoriteClick = (e: any) => {
         e.preventDefault()
+        e.stopPropagation()
         if (authStatus === 'succeeded' && user !== null && slug) {
             status
                 ? deleteFav.mutateAsync({ slug })

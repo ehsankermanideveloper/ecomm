@@ -28,15 +28,31 @@ interface AccordionTriggerProps
 const AccordionTrigger = React.forwardRef<
     React.ElementRef<typeof AccordionPrimitive.Trigger>,
     AccordionTriggerProps
->(({ className, children, hasIcon = true, ...props }, ref) => (
-    <AccordionPrimitive.Header className="flex" asChild>
-        <span>
+>(({ className, children, disabled, hasIcon = true, ...props }, ref) => {
+    const triggerClassName = cn(
+        'flex flex-1 items-center justify-between font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180',
+        className
+    )
+
+    if (disabled) {
+        return (
+            <div className="flex">
+                <div className={triggerClassName} aria-disabled="true">
+                    {children}
+                    {hasIcon && (
+                        <ChevronDown className="h-4 w-4 transition-transform duration-200" />
+                    )}
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <AccordionPrimitive.Header className="flex">
             <AccordionPrimitive.Trigger
                 ref={ref}
-                className={cn(
-                    'flex flex-1 items-center justify-between font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180',
-                    className
-                )}
+                className={triggerClassName}
+                disabled={disabled}
                 {...props}
             >
                 {children}
@@ -44,17 +60,18 @@ const AccordionTrigger = React.forwardRef<
                     <ChevronDown className="h-4 w-4 transition-transform duration-200" />
                 )}
             </AccordionPrimitive.Trigger>
-        </span>
-    </AccordionPrimitive.Header>
-))
+        </AccordionPrimitive.Header>
+    )
+})
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName
 
 const AccordionContent = React.forwardRef<
     React.ElementRef<typeof AccordionPrimitive.Content>,
     React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, forceMount = true, ...props }, ref) => (
     <AccordionPrimitive.Content
         ref={ref}
+        forceMount={forceMount}
         className="overflow-hidden transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
         {...props}
     >

@@ -192,7 +192,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                             { 'border-primary-500': selectedIndex === idx }
                         )}
                     >
-                        <figure>
+                        <span className="block h-full w-full">
                             <Image
                                 src={gallery.file.link}
                                 alt={
@@ -201,7 +201,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                                 fill
                                 className="object-cover"
                             />
-                        </figure>
+                        </span>
                     </button>
                 ))}
 
@@ -210,13 +210,13 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                         onClick={() => setIsDialogOpen(true)}
                         className="group relative flex h-[138px] w-[138px] items-center justify-center overflow-hidden rounded-2xl text-lg"
                     >
-                        <div
+                        <span
                             className="absolute inset-0 bg-cover bg-center"
                             style={{
                                 backgroundImage: `url(${galleries?.[thumbnailLimit]?.file?.link})`,
                             }}
                         />
-                        <div className="absolute inset-0 bg-black/50" />
+                        <span className="absolute inset-0 bg-black/50" />
                         <span className="relative z-10 text-3xl font-bold text-base-white">
                             {extraCount}+
                         </span>

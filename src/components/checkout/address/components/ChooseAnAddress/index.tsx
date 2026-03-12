@@ -88,7 +88,7 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
 
                     return (
                         <label
-                            htmlFor={id}
+                            htmlFor={isDesktop ? id : undefined}
                             key={id}
                             className="flex cursor-pointer flex-row items-start gap-3 "
                         >

@@ -54,7 +54,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
 
                 {fieldsValue?.length > openSpecificationsCount && (
                     <div className="flex flex-col gap-3">
-                        <AccordionContent aria-label="Specification">
+                        <AccordionContent>
                             <table className="flex w-full flex-col gap-3 text-wrap border-0">
                                 <tbody>
                                     {fieldsValue

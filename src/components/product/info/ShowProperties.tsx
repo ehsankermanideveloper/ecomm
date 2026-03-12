@@ -18,9 +18,9 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
     if (fieldsValue?.length > 0)
         return (
             <section className="flex flex-col justify-start gap-3">
-                <h3 className="text-base font-bold text-grayscale-950">
+                <h2 className="text-base font-bold text-grayscale-950">
                     {t('Features')}
-                </h3>
+                </h2>
 
                 <ul className="grid w-full grid-cols-2 gap-4">
                     {fieldsValue

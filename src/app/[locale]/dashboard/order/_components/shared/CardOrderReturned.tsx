@@ -3,13 +3,12 @@ import Image from 'next/image'
 
 import { ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, InfoCircle, TickCircle } from 'iconsax-react'
-import { useState, useMemo } from 'react'
-import { OrderCardHeaderStatus } from '../desktop'
 import { useTranslations } from 'next-intl'
+import { useMemo, useState } from 'react'
 import {
-    getProductImage,
-    getTruncatedProductName,
+    getProductImage
 } from '../../_utils/orderHelpers'
+import { OrderCardHeaderStatus } from '../desktop'
 
 export default function CardOrderReturned({ ...order }: ResultOrder) {
     const t = useTranslations()

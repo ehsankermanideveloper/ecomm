@@ -39,12 +39,24 @@ const ProductTitle: FC<IProps> = ({
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
                     <Link
-                        href={`/search?brands[0]=${brandCode}`}
+                        href={
+                            brandCode
+                                ? {
+                                      pathname: '/search',
+                                      query: {
+                                          'brands[0]': String(brandCode),
+                                      },
+                                  }
+                                : '/search'
+                        }
                         className="text-base font-semibold text-warning-600 underline"
                     >
                         {brand}
                     </Link>
-                    <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
+                    <h1
+                        id="product-title"
+                        className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl"
+                    >
                         {name}
                     </h1>
                 </div>
@@ -62,7 +74,7 @@ const ProductTitle: FC<IProps> = ({
                 </div>
             </div>
 
-            <div className="hidden flex-col gap-4 lg:flex">
+            <aside className="hidden flex-col gap-4 lg:flex" aria-label="Product actions">
                 <ButtonFavorite
                     style={1}
                     place="page"
@@ -85,7 +97,7 @@ const ProductTitle: FC<IProps> = ({
                     refId={productInstanceId}
                     refType={TicketTypeEnum.PRODUCT}
                 />
-            </div>
+            </aside>
         </div>
     )
 }

@@ -10,17 +10,22 @@ const WarrantySection: FC<IProps> = ({ city }) => {
     const t = useTranslations()
 
     return (
-        <section className="flex flex-col gap-6 text-base text-grayscale-950">
-            <div className="flex items-start gap-2">
-                <ShieldTick size="24" />
-                {t('warranty-quality')}
-            </div>
+        <div
+            className="flex flex-col gap-6 text-base text-grayscale-950"
+            aria-label="Product warranty details"
+        >
+            <ul className="flex flex-col gap-6">
+                <li className="flex items-start gap-2">
+                    <ShieldTick size="24" />
+                    {t('warranty-quality')}
+                </li>
 
-            <div className="flex items-start gap-2">
-                <Location size="24" />
-                {t('sell-city', { city })}
-            </div>
-        </section>
+                <li className="flex items-start gap-2">
+                    <Location size="24" />
+                    {t('sell-city', { city })}
+                </li>
+            </ul>
+        </div>
     )
 }
 

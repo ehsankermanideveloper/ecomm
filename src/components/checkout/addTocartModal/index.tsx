@@ -53,14 +53,15 @@ export default function ModalAddToCart({
                 {!!product && <ProductPreview product={product} />}
 
                 <div className="fixed bottom-0 end-0 start-0 flex gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                    <Link className="w-full" href={'/cart'}>
-                        <Button
-                            variant="outline"
-                            className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                        >
+                    <Button
+                        asChild
+                        variant="outline"
+                        className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                    >
+                        <Link className="w-full" href={'/cart'}>
                             {t('cart-view')}
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
 
                     <Button
                         className="w-full text-sm font-semibold"
@@ -71,20 +72,21 @@ export default function ModalAddToCart({
                 </div>
 
                 <div className="hidden flex-col gap-5 lg:flex">
-                    <Link href={{ pathname: '/cart' }}>
-                        <Button className="w-full text-sm font-semibold">
+                    <Button asChild className="w-full text-sm font-semibold">
+                        <Link href={{ pathname: '/cart' }}>
                             {t('checkout')} ({cartItems?.length})
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
 
-                    <Link href={'/cart'}>
-                        <Button
-                            variant="outline"
-                            className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                        >
+                    <Button
+                        asChild
+                        variant="outline"
+                        className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                    >
+                        <Link href={'/cart'}>
                             {t('cart-view')}
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
                 </div>
             </div>
             <Separator />

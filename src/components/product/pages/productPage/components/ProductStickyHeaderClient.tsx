@@ -15,26 +15,34 @@ interface IProps {
 
 const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
     const { product, selectedInstance } = useProductData()
+    const previewImage = selectedInstance?.gallery?.[0]?.file?.link
 
     const data = useReviewRating(selectedInstance?.slug || '')
 
     return (
-        <section
+        <div
             className={`${isVisible ? 'sticky top-20 opacity-100' : 'hidden opacity-0'} left-0 right-0 top-0 z-50 flex items-center justify-center bg-primary-100 px-16 py-3 transition-opacity duration-300`}
         >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Image
-                        className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                        src={selectedInstance?.gallery?.[0]?.file?.link || ''}
-                        alt={
-                            selectedInstance?.gallery?.[0]?.file?.altText ||
-                            selectedInstance?.name ||
-                            ''
-                        }
-                        width={64}
-                        height={64}
-                    />
+                    {previewImage ? (
+                        <Image
+                            className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
+                            src={previewImage}
+                            alt={
+                                selectedInstance?.gallery?.[0]?.file?.altText ||
+                                selectedInstance?.name ||
+                                ''
+                            }
+                            width={64}
+                            height={64}
+                        />
+                    ) : (
+                        <div
+                            className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
+                            aria-hidden="true"
+                        />
+                    )}
 
                     <div className="flex flex-col gap-1">
                         <span className="text-xs font-semibold text-warning-600 underline">
@@ -59,7 +67,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
                     <ButtonAddToCart className="" />
                 </div>
             </div>
-        </section>
+        </div>
     )
 }
 

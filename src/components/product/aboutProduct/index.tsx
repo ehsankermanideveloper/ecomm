@@ -87,7 +87,7 @@ export default function AboutProduct({
                         {t('specification')}
                     </AccordionTrigger>
 
-                    <AccordionContent aria-label="Specification">
+                    <AccordionContent>
                         {(fieldsValue ?? [])?.length > 0 ? (
                             <ul className="grid w-full list-disc grid-cols-2 gap-y-6 text-wrap ps-5">
                                 {fieldsValue?.map(

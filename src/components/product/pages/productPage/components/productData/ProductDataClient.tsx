@@ -40,11 +40,14 @@ const ProductDataClient: FC<IProps> = ({
     const [descriptionOpen, setDescriptionOpen] = useState<boolean>(true)
 
     return (
-        <section className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5" aria-labelledby="product-details-heading">
             <Services />
             <Separator />
 
-            <h2 className="text-xl font-bold text-grayscale-950">
+            <h2
+                id="product-details-heading"
+                className="text-xl font-bold text-grayscale-950"
+            >
                 {t('about-item')} ({productName})
             </h2>
 

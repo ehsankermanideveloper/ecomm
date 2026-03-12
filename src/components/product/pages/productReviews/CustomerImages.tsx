@@ -50,20 +50,20 @@ const CustomerImages: FC<IProps> = ({ imagesList }) => {
                         onClick={() => setIsDialogOpen(true)}
                         className="group relative flex h-[138px] w-[138px] items-center justify-center overflow-hidden rounded-2xl text-lg"
                     >
-                        <div
+                        <span
                             className="absolute inset-0 bg-cover bg-center"
                             style={{
                                 backgroundImage: `url(${imagesList[thumbnailLimit].link})`,
                             }}
                         />
 
-                        <div className="absolute inset-0 bg-black/50" />
+                        <span className="absolute inset-0 bg-black/50" />
 
                         <span className="relative z-10 text-3xl font-bold text-base-white">
                             {extraCount}+
                         </span>
 
-                        <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                        <span className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     </button>
                 )}
             </div>

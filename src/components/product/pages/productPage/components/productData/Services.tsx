@@ -28,7 +28,10 @@ const Services: FC = () => {
     ]
 
     return (
-        <ul className="mt-6 grid grid-cols-4 items-center justify-between gap-6 md:mt-0">
+        <ul
+            className="mt-6 grid grid-cols-4 items-center justify-between gap-6 md:mt-0"
+            aria-label="Product services"
+        >
             {serviceItems.map(({ icon, text }) => (
                 <li
                     key={text}

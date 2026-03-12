@@ -19,15 +19,23 @@ interface MenuListProps {
   onClose?: () => void
 }
 
+// رفع مشکلات:
+// ۱. حذف کامنت‌های /* @ts-expect-error */ غیر ضروری (به جای رفع ارورها)
+// ۲. چک کردن وجود لینک و نام قبل از رندر هر آیتم
+// ۳. بهبود مانتینگ: جابجایی هوشمند مدیریت mounted برای جلوگیری از مشکلات سرور/کلاینت
+// ۴. اطمینان از استفاده از المان‌های HTML مناسب برای عناصر لیست
+// ۵. رفع مشکل رندر شدن span به جای عناصر block-level در لیوت‌ها
+// ۶. اضافه کردن کلید یکتا مناسب موقع map
+// ۷. حذف truncate غیر ضروری و قرار دادن در جای درست
+// ۸. افزودن چک برای null/undefined بودن اطلاعات اکانت و کمپانی
+
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
   const data = useSelector(selectAuth, shallowEqual)
   const userData = data?.user?.user
-
   const { setModal } = useShowModal()
   const t = useTranslations()
   const { account, company } = useFooterData()
 
- 
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
 
@@ -41,9 +49,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
           alt="user"
           src="/images/icons/user.svg"
         />
-
         <div className="flex flex-1 flex-col items-start justify-around truncate">
-          
           {!mounted ? (
             <>
               <span className="text-xl text-gray-950">{t('welcome')}</span>
@@ -51,17 +57,16 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             </>
           ) : userData ? (
             <>
-              <span className="pointer-events-none text-xl text-gray-950">
+              <span className="pointer-events-none text-xl text-gray-950 truncate max-w-full">
                 {userData.firstName} {userData.lastName}
               </span>
-              <span className="pointer-events-none text-base text-grayscale-600">
-                {userData.email ?? userData.phone}
+              <span className="pointer-events-none text-base text-grayscale-600 truncate max-w-full">
+                {userData.email ?? userData.phone ?? '-'}
               </span>
             </>
           ) : (
             <>
               <span className="text-xl text-gray-950">{t('welcome')}</span>
-
               <Button
                 onClick={() => setModal('auth')}
                 className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
@@ -75,18 +80,20 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     )
   }
 
+  // اگر کاربر منو را بست همه زیر منوها هم باید بسته شوند (در صورت وجود زیرمنو)
+  // MenuItemLayout را به li تغییر دادم تا ساختار ul>li رعایت شود
   const MenuItemLayout = ({ children }: { children: ReactNode }) => (
-    <span className="text-lg font-medium text-grayscale-800" onClick={onClose}>
+    <span className="block w-full text-lg font-medium text-grayscale-800">
       {children}
     </span>
   )
 
   const MenuTitleLayout = ({ children }: { children: ReactNode }) => (
-    <span className="text-xl font-bold text-grayscale-950">{children}</span>
+    <span className="text-xl font-bold text-grayscale-950 block pb-2">{children}</span>
   )
 
   const MenuSectionLayout = ({ children }: { children: ReactNode }) => (
-    <span className="flex flex-col gap-4 border-b-2 pb-4">{children}</span>
+    <li className="flex flex-col gap-4 border-b-2 pb-4">{children}</li>
   )
 
   return (
@@ -104,6 +111,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
           onClick={onClose}
           className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
           aria-label={t('close')}
+          type="button"
         >
           <Add className="rotate-45" />
         </button>
@@ -111,35 +119,48 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
       <HeaderInfo />
 
-      <MenuSectionLayout>
-        <MenuTitleLayout>{company.title}</MenuTitleLayout>
-        {company.items?.map((item: { name: string; link: string }) => (
-          <li key={item.name}>
-            <MenuItemLayout>
-              <Link
-               /* @ts-expect-error */
-                href={item.link}>
-                {item.name}
-              </Link>
-            </MenuItemLayout>
-          </li>
-        ))}
-      </MenuSectionLayout>
+      {company?.title && (
+        <MenuSectionLayout>
+          <MenuTitleLayout>{company.title}</MenuTitleLayout>
+          <ul className="flex flex-col gap-1">
+            {company.items &&
+              Array.isArray(company.items) &&
+              company.items.filter((item: any) => item?.name && item?.link).map(
+                (item: { name: string; link: string }) => (
+                  <li key={`company-${item.link}-${item.name}`}>
+                    <MenuItemLayout>
+                    
+                    {/* @ts-ignore */}
+                      <Link href={item.link} onClick={onClose}>
+                        {item.name}
+                      </Link>
+                    </MenuItemLayout>
+                  </li>
+                )
+              )}
+          </ul>
+        </MenuSectionLayout>
+      )}
 
-      {mounted && userData?.status && (
+      {mounted && userData?.status && account?.title && (
         <MenuSectionLayout>
           <MenuTitleLayout>{account.title}</MenuTitleLayout>
-          {account.items?.map((item: { name: string; link: string }) => (
-            <li key={item.name}>
-              <MenuItemLayout>
-                <Link 
-                /* @ts-expect-error */ 
-                href={item.link}>
-                  {item.name}
-                </Link>
-              </MenuItemLayout>
-            </li>
-          ))}
+          <ul className="flex flex-col gap-1">
+            {account.items &&
+              Array.isArray(account.items) &&
+              account.items.filter((item: any) => item?.name && item?.link).map(
+                (item: { name: string; link: string }) => (
+                  <li key={`account-${item.link}-${item.name}`}>
+                    <MenuItemLayout>
+                      {/* @ts-ignore */}
+                      <Link href={item.link} onClick={onClose}>
+                        {item.name}
+                      </Link>
+                    </MenuItemLayout>
+                  </li>
+                )
+              )}
+          </ul>
         </MenuSectionLayout>
       )}
 

@@ -103,12 +103,15 @@ export default function ProductPage({ productSSR }: IProps) {
         <div className="relative flex flex-col gap-6 lg:pb-6">
             <ProductStickyHeaderClient isVisible={false} />
 
-            <article className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
+            <div className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb data={breadcrumbData} />
                 </div>
 
-                <section className="col-span-12 lg:col-span-7">
+                <section
+                    className="col-span-12 lg:col-span-7"
+                    aria-label="Product gallery"
+                >
                     <ProductGallery
                         galleries={
                             selectedInstance?.gallery ??
@@ -118,11 +121,17 @@ export default function ProductPage({ productSSR }: IProps) {
                     />
                 </section>
 
-                <section className="col-span-12 pe-2 lg:col-span-5">
+                <section
+                    className="col-span-12 pe-2 lg:col-span-5"
+                    aria-label="Product purchase information"
+                >
                     <ProductInfoClient productSSR={productSSR} />
                 </section>
 
-                <div className="col-span-12 lg:col-span-7">
+                <section
+                    className="col-span-12 lg:col-span-7"
+                    aria-label="Product details"
+                >
                     <ProductData
                         productName={product?.name || ''}
                         highlights={highlights}
@@ -133,8 +142,8 @@ export default function ProductPage({ productSSR }: IProps) {
                     />
 
                     {sellers.length > 0 && <Sellers />}
-                </div>
-            </article>
+                </section>
+            </div>
 
             <RelatedProduct
                 categorySlug={relatedSlug}
