@@ -10,7 +10,11 @@ type ShowPriceType = {
 }
 
 export default function ShowPrice(props: ShowPriceType) {
+
+
+
     const { price, className } = props
+   
     const t = useTranslations()
 
     if (price?.afterDiscount?.value) {
