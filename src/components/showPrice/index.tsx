@@ -11,29 +11,29 @@ type ShowPriceType = {
 export default function ShowPrice(props: ShowPriceType) {
     const { price, className } = props
     const t = useTranslations()
-   
 
     if (price?.afterDiscount?.value) {
         return (
             <div className="flex flex-wrap items-center gap-x-3 lg:gap-4">
-                <div
+                <data
+                    value={price?.afterDiscount?.value}
                     className={cn(
                         'flex items-center justify-start gap-1 text-sm font-semibold text-grayscale-950',
                         className
                     )}
                 >
-                    <span>{price?.afterDiscount?.value}</span>
-                    <span>{price?.afterDiscount?.currency?.symbol}</span>
-                </div>
+                    {price?.afterDiscount?.value}{' '}
+                    {price?.afterDiscount?.currency?.symbol}
+                </data>
 
-                <div
+                <data
+                    value={price?.fixed?.value}
                     className={cn(
                         'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:font-semibold'
                     )}
                 >
-                    <span>{price?.fixed?.value}</span>
-                    <span>{price?.fixed?.currency?.symbol}</span>
-                </div>
+                    {price?.fixed?.value} {price?.fixed?.currency?.symbol}
+                </data>
 
                 {price?.discount?.precent && (
                     <Badge
@@ -50,23 +50,27 @@ export default function ShowPrice(props: ShowPriceType) {
 
     if (price?.fixed?.value || price?.fixed?.value === 0)
         return (
-            <div
+            <data
+                value={price?.fixed?.value}
+                {...props}
                 className={cn(
                     'flex items-center justify-start gap-1 text-grayscale-950',
                     className
                 )}
             >
-                <span {...props}>{price?.fixed?.value}</span>
-                <span>{price?.fixed?.currency?.symbol}</span>
-            </div>
+                {price?.fixed?.value} {price?.fixed?.currency?.symbol}
+            </data>
         )
 
     if (price?.min && price?.max)
         return (
-            <div className={cn('font- text-sm text-grayscale-950', className)}>
+            <data
+                value={price?.min?.value}
+                className={cn('font- text-sm text-grayscale-950', className)}
+            >
                 {` ${price?.min?.currency?.symbol}
                 ${price?.min?.value} - ${price?.max?.currency?.symbol}
                 ${price?.max?.value}`}
-            </div>
+            </data>
         )
 }

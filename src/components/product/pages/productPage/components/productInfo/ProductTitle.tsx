@@ -35,7 +35,7 @@ const ProductTitle: FC<IProps> = ({
     const productInstanceId = suggestedInstance?.id
 
     return (
-        <section className="flex gap-4">
+        <div className="flex gap-4">
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
                     <Link
@@ -86,7 +86,7 @@ const ProductTitle: FC<IProps> = ({
                     refType={TicketTypeEnum.PRODUCT}
                 />
             </div>
-        </section>
+        </div>
     )
 }
 

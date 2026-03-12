@@ -36,16 +36,18 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                 </AccordionTrigger>
 
                 {(fieldsValue ?? [])?.length > 0 ? (
-                    <ul className="flex w-full flex-col gap-3 text-wrap">
-                        {fieldsValue
-                            .slice(0, openSpecificationsCount)
-                            .map((specification) => (
-                                <SpecificationItem
-                                    key={specification.id}
-                                    specification={specification}
-                                />
-                            ))}
-                    </ul>
+                    <table className="flex w-full flex-col gap-3 text-wrap border-0 [&_tr:nth-child(even)]:bg-transparent">
+                        <tbody>
+                            {fieldsValue
+                                .slice(0, openSpecificationsCount)
+                                .map((specification) => (
+                                    <SpecificationItem
+                                        key={specification.id}
+                                        specification={specification}
+                                    />
+                                ))}
+                        </tbody>
+                    </table>
                 ) : (
                     <p>{t('not-specification')}</p>
                 )}
@@ -53,16 +55,18 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                 {fieldsValue?.length > openSpecificationsCount && (
                     <div className="flex flex-col gap-3">
                         <AccordionContent aria-label="Specification">
-                            <ul className="flex w-full flex-col gap-3 text-wrap">
-                                {fieldsValue
-                                    ?.slice(openSpecificationsCount)
-                                    ?.map((specification) => (
-                                        <SpecificationItem
-                                            key={specification.id}
-                                            specification={specification}
-                                        />
-                                    ))}
-                            </ul>
+                            <table className="flex w-full flex-col gap-3 text-wrap border-0">
+                                <tbody>
+                                    {fieldsValue
+                                        ?.slice(openSpecificationsCount)
+                                        ?.map((specification) => (
+                                            <SpecificationItem
+                                                key={specification.id}
+                                                specification={specification}
+                                            />
+                                        ))}
+                                </tbody>
+                            </table>
                         </AccordionContent>
 
                         <AccordionTrigger

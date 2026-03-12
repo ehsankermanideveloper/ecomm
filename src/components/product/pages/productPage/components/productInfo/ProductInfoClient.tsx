@@ -30,11 +30,13 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
 
     return (
-        <section className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
             <ProductTitle
                 brand={productBrand}
-                brandCode={productSSR?.product?.brand?.code || product?.brand?.code}
-                name={productName}  
+                brandCode={
+                    productSSR?.product?.brand?.code || product?.brand?.code
+                }
+                name={productName}
                 selectedInstance={selectedInstance}
                 suggestedInstance={suggestedInstance}
                 productId={product?.id || ''}
@@ -81,7 +83,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             <Separator />
 
             <ShopSection store={selectedInstanceP?.store} />
-        </section>
+        </div>
     )
 }
 

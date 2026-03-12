@@ -100,16 +100,15 @@ export default function ProductPage({ productSSR }: IProps) {
         })) ?? []
 
     return (
-        <section className="relative flex flex-col gap-6 lg:pb-6">
+        <div className="relative flex flex-col gap-6 lg:pb-6">
             <ProductStickyHeaderClient isVisible={false} />
 
-            <ContainerPrimary className="grid grid-cols-12 gap-6">
+            <article className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
-                    <BreadcrumbSSR data={breadcrumbData} />
                     <Breadcrumb data={breadcrumbData} />
                 </div>
 
-                <div className="col-span-12 lg:col-span-7">
+                <section className="col-span-12 lg:col-span-7">
                     <ProductGallery
                         galleries={
                             selectedInstance?.gallery ??
@@ -117,11 +116,11 @@ export default function ProductPage({ productSSR }: IProps) {
                             []
                         }
                     />
-                </div>
+                </section>
 
-                <div className="col-span-12 pe-2 lg:col-span-5">
+                <section className="col-span-12 pe-2 lg:col-span-5">
                     <ProductInfoClient productSSR={productSSR} />
-                </div>
+                </section>
 
                 <div className="col-span-12 lg:col-span-7">
                     <ProductData
@@ -135,7 +134,7 @@ export default function ProductPage({ productSSR }: IProps) {
 
                     {sellers.length > 0 && <Sellers />}
                 </div>
-            </ContainerPrimary>
+            </article>
 
             <RelatedProduct
                 categorySlug={relatedSlug}
@@ -167,6 +166,6 @@ export default function ProductPage({ productSSR }: IProps) {
 
                 <ButtonAddToCart className="w-fit px-4" />
             </div>
-        </section>
+        </div>
     )
 }

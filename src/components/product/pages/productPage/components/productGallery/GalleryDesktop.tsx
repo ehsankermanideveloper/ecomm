@@ -181,7 +181,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         )
 
     return (
-        <section className="relative z-20 hidden gap-4 md:flex">
+        <div className="relative z-20 hidden gap-4 md:flex">
             <div className="flex flex-col gap-4">
                 {galleries.slice(0, thumbnailLimit).map((gallery, idx) => (
                     <button
@@ -307,7 +307,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
-        </section>
+        </div>
     )
 }
 
