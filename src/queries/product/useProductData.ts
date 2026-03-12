@@ -175,8 +175,8 @@ export default function useProductData() {
         }
     }
 
-    useEffect(() => {
-        if (data?.result?.product.isSimpleProduct) clearOptions()
+   useEffect(() => {
+        if (data?.result?.product.isSimpleProduct) clearSelectedOptions()
     }, [slug])
 
     return {
