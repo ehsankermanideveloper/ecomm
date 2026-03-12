@@ -12,8 +12,29 @@ import { notFound } from 'next/navigation'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
 
-// Render product pages on demand so build does not depend on API availability
-export const dynamic = 'force-dynamic'
+// ISR: revalidate product pages every hour; on-demand revalidation via tag 'product'
+export const revalidate = 60 * 60 *  24
+
+// ---------- generateStaticParams (ISR) ----------
+
+export async function generateStaticParams() {
+    try {
+        const res = await fetch(`${apiBase}/v1/market/cache`, {
+            headers: { 'accept-language': 'fa-AF' },
+            next: { revalidate: 60 * 60 *  24, tags: ['product'] },
+        })
+        if (!res.ok) return []
+        const data = await res.json()
+        const locales = routing?.locales ?? []
+
+        return (data?.result ?? []).flatMap((product: { slug: string }) =>
+            locales.map((locale: string) => ({ slug: product.slug, locale }))
+        )
+    } catch (error) {
+        console.error('Error generating static params:', error)
+        return []
+    }
+}
 
 // ---------- data fetching ----------
 
@@ -32,7 +53,7 @@ async function getProductData({
             `${apiBase}/v1/market/product/by-slug/${slug}`,
             {
                 headers,
-                next: { revalidate: 60 * 60, tags: ['product'] },
+                next: { revalidate: 60 * 60 *  24, tags: ['product'] },
             }
         )
 
@@ -152,7 +173,7 @@ export default async function ProductPageComponent({
                     },
                 ]}
             />
-            <ProductJsonLd product={res?.result?.product} />
+            <ProductJsonLd data={res?.result} />
 
             <ProductPage productSSR={res.result} />
         </>
