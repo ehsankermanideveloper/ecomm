@@ -13,7 +13,7 @@ import {
 import { RootState } from '@/redux/store'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { Response } from '../types'
@@ -174,6 +174,10 @@ export default function useProductData() {
             return false
         }
     }
+
+    useEffect(() => {
+        if (data?.result?.product.isSimpleProduct) clearOptions()
+    }, [slug])
 
     return {
         defaultInstance: data?.result?.suggestedProductInstances?.[0],
