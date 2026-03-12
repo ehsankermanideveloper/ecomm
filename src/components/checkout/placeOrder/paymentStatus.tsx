@@ -15,6 +15,9 @@ import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
 import { PaymentStatusEnum } from '@/queries/order/type'
 import PaymentIssueSkeleton from './PaymentIssueSkeleton'
 
+import { PaymentStatusEnum } from '@/queries/order/type'
+import PaymentIssueSkeleton from './PaymentIssueSkeleton'
+
 export default function PaymentStatus({
     orderCode,
 }: {
