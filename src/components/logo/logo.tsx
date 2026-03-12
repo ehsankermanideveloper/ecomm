@@ -35,7 +35,7 @@ const Logo: FC<LogoTextProps> = ({
             <Link href="/">
                 <Image
                     className={className}
-                    src={'/logo.png'}
+                    src={'/logo.svg'}
                     alt="4sough"
                     width={width}
                     height={height}
