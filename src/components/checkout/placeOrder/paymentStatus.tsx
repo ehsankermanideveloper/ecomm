@@ -12,8 +12,7 @@ import OrderSummaryView from '../cart/OrderSummaryView'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
 
-import { PaymentStatusEnum } from '@/queries/order/type'
-import PaymentIssueSkeleton from './PaymentIssueSkeleton'
+
 
 import { PaymentStatusEnum } from '@/queries/order/type'
 import PaymentIssueSkeleton from './PaymentIssueSkeleton'
