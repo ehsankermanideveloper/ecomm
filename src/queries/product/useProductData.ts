@@ -123,6 +123,7 @@ export default function useProductData() {
         data?.result?.suggestedProductInstances,
         optionField.join(),
         optionValue.join(),
+        slug,
     ])
 
     const availableAttributes = useMemo(() => {
@@ -138,10 +139,11 @@ export default function useProductData() {
     const instancesWithAmounts = selectedInstances.filter(
         (instance) => instance.amount > 0
     )
-    const selectedInstance =
-        instancesWithAmounts.length > 0
-            ? instancesWithAmounts[0]
-            : selectedInstances[0]
+    const selectedInstance = data?.result?.product.isSimpleProduct
+        ? data?.result?.suggestedProductInstances?.[0]
+        : instancesWithAmounts.length > 0
+          ? instancesWithAmounts[0]
+          : selectedInstances[0]
 
     let sellers = instancesWithAmounts.slice(1)
 
@@ -175,9 +177,11 @@ export default function useProductData() {
         }
     }
 
-   useEffect(() => {
+    useEffect(() => {
         if (data?.result?.product.isSimpleProduct) clearSelectedOptions()
     }, [slug])
+
+    console.log({ selectedInstance, optionValue, optionField })
 
     return {
         defaultInstance: data?.result?.suggestedProductInstances?.[0],
