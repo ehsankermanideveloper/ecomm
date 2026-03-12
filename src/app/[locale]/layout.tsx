@@ -93,7 +93,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.png',
+                    url: '/logo.svg',
                     width: 1024,
                     height: 331,
                     alt: title,
@@ -106,7 +106,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.png',
+                    url: '/logo.svg',
                     width: 1024,
                     height: 331,
                     alt: title,
