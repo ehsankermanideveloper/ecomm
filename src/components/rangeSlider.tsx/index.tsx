@@ -4,6 +4,7 @@ import type { FC } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import Slider from 'react-range-slider-input'
+// @ts-expect-error
 import 'react-range-slider-input/dist/style.css'
 
 export type Range = {

@@ -17,12 +17,17 @@ export interface ProductsListProps {
     initialFilters?: any
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData, initialFilters }) => {
+const ProductsList: FC<ProductsListProps> = ({
+    description,
+    title = '',
+    initialData,
+    initialFilters,
+}) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
-            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
+            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                    <div className="flex flex-row items-center justify-start  gap-2">
+                    <div className="flex flex-row items-center justify-start gap-2">
                         <MobileFilterLayout
                             className="flex flex-row justify-start lg:hidden"
                             Arrow={true}
@@ -36,17 +41,20 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                 </div>
             </div>
 
-            <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialFilters} />
+            <FilterSidebar
+                className="col-span-3 hidden lg:flex"
+                initialFilters={initialFilters}
+            />
 
-            <div className="col-span-12 lg:col-span-9">
-                <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">
+            <section className="col-span-12 lg:col-span-9">
+                <div className="flex w-full flex-row items-center justify-between gap-3 pb-4">
                     <ProductListTitle
                         productModel={''}
                         productName={''}
                         description={''}
                         title={title}
                     />
-                    <div className="hidden lg:flex flex-row justify-start gap-4">
+                    <div className="hidden flex-row justify-start gap-4 lg:flex">
                         <RowFilterSection className="w-min lg:flex" />
                         <ChangeProductDirectionItem />
                     </div>
@@ -61,7 +69,7 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                     description={description}
                     initialData={initialData}
                 />
-            </div>
+            </section>
         </div>
     )
 }

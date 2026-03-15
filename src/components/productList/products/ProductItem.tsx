@@ -73,9 +73,7 @@ const ProductItem: FC<ProductItemProps> = ({
                         }
                         className="aspect-square w-full overflow-hidden"
                     />
-                    <figcaption className="sr-only">
-                        <h3>{productName}</h3>
-                    </figcaption>
+                    <figcaption className="sr-only">{productName}</figcaption>
                 </figure>
                 <ButtonFavorite
                     place="card"
@@ -98,9 +96,9 @@ const ProductItem: FC<ProductItemProps> = ({
                             params: { slug },
                         }}
                     >
-                        <h3 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
+                        <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
                             {productName}
-                        </h3>
+                        </h2>
                     </Link>
                     <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
                         {title}

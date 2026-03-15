@@ -70,7 +70,10 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
 
     return (
         <Popover open={isOpen} onOpenChange={(e) => setIsOpen(e)}>
-            <PopoverTrigger className="flex flex-row items-center justify-center gap-2">
+            <PopoverTrigger
+                className="flex flex-row items-center justify-center gap-2"
+                asChild
+            >
                 <Button
                     variant="outline"
                     className="flex w-fit flex-row items-center justify-between gap-1"
