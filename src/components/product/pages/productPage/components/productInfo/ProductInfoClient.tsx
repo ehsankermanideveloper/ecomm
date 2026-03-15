@@ -16,27 +16,32 @@ import DeliverySection from './DeliverySection'
 import ShopSection from './ShopSection'
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
-    const { attributes, suggestedInstance, product, selectedInstance } =
-        useProductData()
+    const { attributes, selectedInstance } = useProductData(productSSR)
+    const product = productSSR?.product
 
     const productName = productSSR?.product?.name || product?.name || ''
     const productBrand =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
-    const selectedInstanceP =
-        selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
+
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstance?.id
+    )?.[0]
+    const productBrandCode =
+        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
+   
 
     return (
         <section className="flex flex-col gap-6">
             <ProductTitle
                 brand={productBrand}
-                brandCode={productSSR?.product?.brand?.code || product?.brand?.code}
-                name={productName}  
-                selectedInstance={selectedInstance}
-                suggestedInstance={suggestedInstance}
+                brandCode={productBrandCode}
+                name={productName}
+                selectedInstance={selectedInstanceSSR}
+                suggestedInstance={selectedInstanceSSR}
                 productId={product?.id || ''}
             />
             <Separator />
@@ -73,14 +78,14 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             <ShowProperties productSSR={productSSR} />
 
             <WarrantySection
-                city={selectedInstanceP?.store?.address?.city?.name}
+                city={selectedInstanceSSR?.store?.address?.city?.name}
             />
             <Separator />
 
             <DeliverySection productInstanceId={selectedInstance?.id} />
             <Separator />
 
-            <ShopSection store={selectedInstanceP?.store} />
+            <ShopSection store={selectedInstanceSSR?.store} />
         </section>
     )
 }

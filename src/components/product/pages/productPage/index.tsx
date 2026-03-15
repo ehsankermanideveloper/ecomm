@@ -20,6 +20,7 @@ import ProductGallery from './components/productGallery'
 import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
+import ShowPriceOnMobile from './components/ShowPriceOnMobile'
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -29,7 +30,7 @@ const ButtonAddToCart = dynamic(
 )
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 export default function ProductPage({ productSSR }: IProps) {
@@ -94,7 +95,10 @@ export default function ProductPage({ productSSR }: IProps) {
 
     return (
         <section className="relative flex flex-col gap-6 lg:pb-6">
-            <ProductStickyHeaderClient isVisible={false} />
+            <ProductStickyHeaderClient
+                productSSR={productSSR}
+                isVisible={false}
+            />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
@@ -112,6 +116,8 @@ export default function ProductPage({ productSSR }: IProps) {
 
                 <div className="col-span-12 lg:col-span-7">
                     <ProductGallery
+                        productSSR={productSSR}
+                        productName={productSSR?.product?.name ?? ''}
                         galleries={
                             selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??
@@ -149,6 +155,7 @@ export default function ProductPage({ productSSR }: IProps) {
             />
 
             <ProductReviews
+                productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
             />
@@ -161,11 +168,7 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPrice
-                    price={selectedInstance?.formattedPrice}
-                    className="text-base font-bold text-grayscale-950"
-                />
-
+                <ShowPriceOnMobile />
                 <ButtonAddToCart className="w-fit px-4" />
             </div>
         </section>

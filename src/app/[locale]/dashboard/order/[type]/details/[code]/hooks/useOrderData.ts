@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { formatDateToPersian } from '@/lib/formatDate'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import useBankTransfer from '@/queries/order/useBankTransfer'
-import { ResultOrder } from '@/queries/order/type'
+import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
 import type { OrderStepperType } from '@/app/[locale]/dashboard/order/_components/shared'
 import {
     BankDetails,
@@ -91,7 +91,7 @@ export const useOrderStatus = (orderData: ResultOrder | null) => {
 
         const isBankTransfer = orderData.paymentType === 'BANK_TRANSFER'
         const isCashOnDelivery = orderData.paymentType === 'CASH_ON_DELIVERY'
-        const isUnpaid = orderData.paymentStatus !== 'paid'
+        const isUnpaid = orderData.paymentStatus !== PaymentStatusEnum.PAID
 
         return {
             stepperData,
@@ -244,9 +244,9 @@ export const useInvoice = (
         if (!orderData) return undefined
 
         const status: 'paid' | 'pending' | 'overdue' =
-            orderData.paymentStatus === 'paid'
+            orderData.paymentStatus === PaymentStatusEnum.PAID
                 ? 'paid'
-                : orderData.paymentStatus === 'overdue'
+                : orderData.paymentStatus === PaymentStatusEnum.NOT_PAID
                   ? 'overdue'
                   : 'pending'
 

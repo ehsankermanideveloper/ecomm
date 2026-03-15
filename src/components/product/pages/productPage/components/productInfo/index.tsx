@@ -14,26 +14,31 @@ import DeliverySection from './DeliverySection'
 import ShopSection from './ShopSection'
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
-    const { attributes, suggestedInstance, product, selectedInstance } =
-        useProductData()
-
+    const { attributes, suggestedInstance, selectedInstance } = useProductData()
+    const product = productSSR?.product
     const productName = productSSR?.product?.name || product?.name || ''
     const productBrand =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
+    const productBrandCode =
+        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
     const selectedInstanceP =
         selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
+
+         const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
+
 
     return (
         <section className="flex flex-col gap-6">
             <ProductTitle
                 brand={productBrand}
+                brandCode={productBrandCode}
                 name={productName}
-                selectedInstance={selectedInstance}
-                suggestedInstance={suggestedInstance}
+                selectedInstance={selectedInstanceSSR}
+                suggestedInstance={selectedInstanceSSR}
                 productId={product?.id || ''}
             />
             <Separator />
@@ -70,14 +75,14 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             <ShowProperties productSSR={productSSR} />
 
             <WarrantySection
-                city={selectedInstanceP?.store?.address?.city?.name}
+                city={selectedInstanceSSR?.store?.address?.city?.name}
             />
             <Separator />
 
             <DeliverySection productInstanceId={selectedInstance?.id} />
             <Separator />
 
-            <ShopSection store={selectedInstanceP?.store} />
+            <ShopSection store={selectedInstanceSSR?.store} />
         </section>
     )
 }

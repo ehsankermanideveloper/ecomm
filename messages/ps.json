@@ -440,6 +440,11 @@
     "country": "هیواد",
     "state": "ایالت",
     "city": "ښار",
+    "select-location": "د موقعیت انتخاب",
+    "select-location-subtitle": "د تحویل اختیارونه او د تحویل سرعت ممکن د مختلفو ځایونو لپاره توپیر ولري.",
+    "province-city-placeholder": "ولایت، ښار",
+    "use-current-location": "زما اوسنی ځای وکاروئ.",
+    "location-update": "بروزرسانی",
     "zip-code": "زیپ کوډ",
     "zip-code-required": "زیپ کوډ اړین دی",
     "recipient-details": "د ترلاسه کوونکي تفصیلات",
@@ -892,15 +897,7 @@
     "seller-portal-popup-go-to-seller-panel": "د پلورونکي پینل ته لاړ شه",
     "no-results-found": "هیڅ پایله ونه موندل شوه",
     "no-results-found-description": "د هغه څه د موندلو لپاره چې تاسو یې لټوئ، هڅه وکړئ د خپل لټون یا فلټر غوراوي تنظیم کړئ.",
-    "magazine": "مجله چهارسوق ",
-    "off": "تخفیف",
-    "cart-price": "د دې کوډ کارولو لپاره، ستاسو د سپارلو ټولټالټل باید لږترلږه 300 افغانۍ وي",
-    "discount-in-price": "د قيمت تخفيف",
-    "total-sum": "ټولټال مجموعه",
-    "total-payable": "ټول ورکړل شوي",
-    "discount-profit": "ستاسو د پیرود څخه ګټه: {price}",
-    "apply-discount-code": "د تخفیف کوډ تطبیق کړئ",
-    "products": "محصولات",
+
     "writeReview": {
         "title": "لیک کول",
         "description": "خپل تجربه دېد محصول سره شریک کړئ",
@@ -1043,5 +1040,6 @@
     "system": "سیستم",
     "security": "امنیت",
     "profileManagement-description": "ستاسو د ملک اطلاعاتو او فعالیتونه لومړی وګورئ",
-    "profile-image": "پروفایل انځور"
+    "profile-image": "پروفایل انځور",
+    "help-center": "پوښتنه لرئ؟"
 }

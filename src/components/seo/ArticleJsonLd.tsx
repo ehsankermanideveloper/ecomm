@@ -41,7 +41,7 @@ export function ArticleJsonLd({
             name: publisher,
             logo: {
                 '@type': 'ImageObject',
-                url: `${baseUrl}/logo.png`, // Replace with actual logo URL
+                url: `${baseUrl}/logo.svg`, // Replace with actual logo URL
             },
         },
         mainEntityOfPage: {

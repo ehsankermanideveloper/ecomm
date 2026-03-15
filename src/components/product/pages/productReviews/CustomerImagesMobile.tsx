@@ -8,12 +8,14 @@ import { SwiperSlide } from 'swiper/react'
 
 import ShowAllDialog from '../productPage/components/productGallery/ShowAllDialog'
 import { Galleries } from '../../type'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 interface IProps {
     imagesList: Galleries['file'][]
+    productSSR: GetProductBySlugResult
 }
 
-const CustomerImagesMobile: FC<IProps> = ({ imagesList }) => {
+const CustomerImagesMobile: FC<IProps> = ({ imagesList, productSSR }) => {
     const t = useTranslations()
 
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -21,6 +23,7 @@ const CustomerImagesMobile: FC<IProps> = ({ imagesList }) => {
     return (
         <section className="flex flex-col gap-4 md:hidden md:gap-6">
             <ShowAllDialog
+                productSSR={productSSR}
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}

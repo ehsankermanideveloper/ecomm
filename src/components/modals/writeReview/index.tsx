@@ -1,22 +1,22 @@
 'use client'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
-import Price from '@/components/prices/price'
 import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import useUrl from '@/hooks/useUrl'
-import { getProductBySlug } from '@/queries/product/useProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
+
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useTranslations } from 'next-intl'
-import Image from 'next/image'
+import { Messages2 } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
-import { CheckBox, InputPoints, TextArea, UploadImage } from '../../form'
+import { CheckBox, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
-import { Messages2 } from 'iconsax-react'
-import { Separator } from '@/components/ui/separator'
 import ProductPreview from './ProductPreview'
 import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
+import { getProductData } from '@/queries/product/getProductData'
+import { Locale } from '@/i18n/routing'
 
 type Props = {
     slug: string
@@ -30,13 +30,15 @@ export default function ModalWriteReview({
     slug,
     isDesktop: isDesktopProp,
 }: Props) {
+    const locale = useLocale() as Locale
     const { isDesktop: isDesktopHook } = useResponsive()
     const isDesktop = isDesktopProp ?? isDesktopHook
 
     const { data } = useQuery({
         queryKey: [slug],
-        queryFn: async () => await getProductBySlug(slug as string),
+        queryFn: async () => await getProductData({ locale, slug }),
     })
+
     const suggestedInstance = data?.result?.suggestedProductInstances?.[0]
     const product = data?.result?.product
 

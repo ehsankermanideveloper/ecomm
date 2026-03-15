@@ -94,7 +94,7 @@ export async function generateMetadata({
           : `/${locale}/search/${slug}`
     const follow = isProduction ? category?.seoFollow : false
     const index = isProduction ? category?.seoIndex : false
-    const imageUrl = category?.image?.link || '/logo.png'
+    const imageUrl = category?.image?.link || '/logo.svg'
     const keywords = category?.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())
         : ['چهارسوق']

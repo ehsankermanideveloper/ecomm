@@ -316,16 +316,31 @@ type OnlinePaymentDetails = {
     type: string
 }
 
+export enum PaymentStatusEnum {
+    PENDING = 'PAYMENT_PENDING',
+    NOT_PAID = 'NOT_PAID',
+    PAID = 'PAID',
+    FAILED = 'FAILED',
+    REFUNDED = 'REFUNDED',
+    REJECTED = 'REJECTED',
+    PENDING_VERIFICATION = 'PENDING_VERIFICATION',
+    PARTIAL_PAYMENT_PENDING = 'PARTIAL_PAYMENT_PENDING',
+}
+
 export type ResultOrder = {
     id: string
     createdAt: string
     shippedAt: string | null
     deliveredAt: string | null
     orderCode: string
-    paymentStatus: string
+    paymentStatus: PaymentStatusEnum
+
+    paymentDetails: {
+        online?: OnlinePaymentDetails
+    }
     instanceStatusType: number
     paymentType: string
-    paymentDetails?: Record<string, unknown>
+  
     status: OrderStatus
     cart?: Cart
     paymentMethod: PaymentMethod

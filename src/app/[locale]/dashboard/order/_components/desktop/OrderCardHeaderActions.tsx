@@ -9,7 +9,7 @@ import PopoverCustom from '@/components/popover'
 import ShowPrice from '@/components/showPrice'
 import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Link } from '@/navigation'
-import { ResultOrder } from '@/queries/order/type'
+import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
 import { formatDateByLocale, formatDateToPersian } from '@/lib/formatDate'
 import { getDefaultBankTransferAmount } from '../../_utils/getDefaultBankTransferAmount'
 
@@ -57,9 +57,9 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
     const invoiceData: InvoiceData | undefined = useMemo(() => {
         // Determine payment status
         let status: 'paid' | 'pending' | 'overdue' = 'pending'
-        if (paymentStatus === 'paid') {
+        if (paymentStatus === PaymentStatusEnum.PAID) {
             status = 'paid'
-        } else if (paymentStatus === 'overdue') {
+        } else if (paymentStatus === PaymentStatusEnum.NOT_PAID) {
             status = 'overdue'
         }
 
