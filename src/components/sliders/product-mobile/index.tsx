@@ -9,13 +9,14 @@ import ButtonChangeModel from '../../buttons/change-model'
 import CarouselPagination from '../../carousels/carousel/Pagination'
 
 type SliderProductMobileProps = {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 export default function SliderProductMobile({
     productSSR,
 }: SliderProductMobileProps) {
-    const { product, suggestedInstance } = useProductData()
+    const { suggestedInstance } = useProductData()
+    const product = productSSR?.product
     const galleries =
         suggestedInstance?.gallery ??
         suggestedInstance?.template?.gallery ??

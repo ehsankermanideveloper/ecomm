@@ -20,7 +20,7 @@ import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import SimilarProduct from '../../similarProduct'
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
     product: Product | undefined
     suggestedInstance: SuggestedInstanceProps
     selectedInstance: SuggestedInstanceProps
@@ -44,13 +44,18 @@ export default function DesktopScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const relatedSlug = product?.category?.hierarchyCategories && product.category.hierarchyCategories.length > 1
-        ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
-        : ''
+    const relatedSlug =
+        product?.category?.hierarchyCategories &&
+        product.category.hierarchyCategories.length > 1
+            ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
+            : ''
 
     return (
         <section className="relative hidden flex-col gap-16 pb-16 lg:flex">
-            <ProductStickyHeaderClient isVisible={false} />
+            <ProductStickyHeaderClient
+                productSSR={productSSR}
+                isVisible={false}
+            />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
                 <div className="col-span-12 pt-6">
@@ -71,6 +76,8 @@ export default function DesktopScreen({
                     className="col-span-7 flex flex-col gap-12"
                 >
                     <ProductGallery
+                        productSSR={productSSR}
+                        productName={productSSR?.product?.name ?? ''}
                         galleries={
                             selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??
@@ -106,6 +113,7 @@ export default function DesktopScreen({
             />
 
             <ProductReviews
+                productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
             />

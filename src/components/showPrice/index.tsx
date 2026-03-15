@@ -4,17 +4,15 @@ import { FormattedPrice } from '@/queries/types'
 import { useTranslations } from 'next-intl'
 import { Badge } from '../ui/badge'
 import { Button } from '../ui/button'
+import { Skeleton } from '../ui/skeleton'
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
 }
 
 export default function ShowPrice(props: ShowPriceType) {
-
-
-
     const { price, className } = props
-   
+
     const t = useTranslations()
 
     if (price?.afterDiscount?.value) {
@@ -72,8 +70,11 @@ export default function ShowPrice(props: ShowPriceType) {
         )
 
     return (
-        <div className="flex h-8 items-center">
-            <div className="h-6 w-6 animate-spin rounded-full border-t-2 border-primary-500" />
+        <div className="grid h-8 grid-cols-12 items-center gap-4">
+            <Skeleton className="col-span-8 h-full" />
+            {/* <Skeleton className="col-span-2 h-full" /> */}
+            {/*
+           <Skeleton className='col-span-3 h-full'/> */}
         </div>
     )
 }

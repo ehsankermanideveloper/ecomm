@@ -19,7 +19,7 @@ import { useTranslations } from 'next-intl'
 
 type AddToBasketCardProps = {
     className?: string
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 export default function AddToBasketCard({
@@ -31,6 +31,8 @@ export default function AddToBasketCard({
     const selectedInstance =
         selectedInstanceCSR ?? productSSR?.suggestedProductInstances?.[0]
     const dataReview = useReviewRating(selectedInstance?.slug)
+
+    const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstanceCSR?.id)?.[0]
 
     return (
         <div
@@ -49,7 +51,7 @@ export default function AddToBasketCard({
                 value={
                     <span className="flex flex-row items-center justify-start gap-2 rounded-md bg-grayscale-100 p-1">
                         <Shop size={20} />
-                        {selectedInstance?.store?.name}
+                        {selectedInstanceSSR?.store?.name}
                     </span>
                 }
             />

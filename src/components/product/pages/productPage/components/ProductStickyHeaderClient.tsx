@@ -7,16 +7,22 @@ import useReviewRating from '@/hooks/useReviewRating'
 import ReviewCount from '@/components/product/reviewCount'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 
 interface IProps {
     isVisible: boolean
+    productSSR: GetProductBySlugResult
 }
 
-const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
-    const { product, selectedInstance } = useProductData()
-
+const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
+    const { selectedInstance } = useProductData()
+    const product = productSSR?.product
     const data = useReviewRating(selectedInstance?.slug || '')
+
+     const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
+
 
     return (
         <section
@@ -26,10 +32,10 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
                 <div className="flex items-center gap-4">
                     <Image
                         className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                        src={selectedInstance?.gallery?.[0]?.file?.link || ''}
+                        src={selectedInstanceSSR?.gallery?.[0]?.file?.link || ''}
                         alt={
-                            selectedInstance?.gallery?.[0]?.file?.altText ||
-                            selectedInstance?.name ||
+                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ||
+                            selectedInstanceSSR?.name ||
                             ''
                         }
                         width={64}
