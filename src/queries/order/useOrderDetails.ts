@@ -15,7 +15,10 @@ export default function useOrderDetails(code: string) {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            if (data?.result?.paymentStatus === PaymentStatusEnum.PENDING) {
+            if (
+                data?.result?.paymentStatus === PaymentStatusEnum.PENDING &&
+                data?.result?.paymentMethod?.handlerName === 'STRIPE'
+            ) {
                 refetch()
             }
         }, 5000)
