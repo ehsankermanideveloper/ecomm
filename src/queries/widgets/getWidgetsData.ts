@@ -279,20 +279,48 @@ export type WidgetsResultType =
     | BecomeSellerBanner
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
+
+/** ISR: revalidate every 5 minutes. Tags allow on-demand revalidation via revalidateTag('widgets') or revalidateTag(`widgets-${locale}`). */
+const WIDGETS_REVALIDATE_SECONDS = 5 * 60
+
+const emptyWidgetsData: WidgetsDataType = {
+    mostPopularProductsWidget: null,
+    mostSoldProductsWidget: null,
+    mostViewedProductsWidget: null,
+    productCategoryWidget: null,
+    alwaysNeededInHome: null,
+    featuredThisWeek: null,
+    firstFullBanners: null,
+    latestInChaharSough: null,
+    hotProductsOfTheWeek: null,
+    hotProductTorToday: null,
+    shopByBrand: null,
+    carouselHeroSection: null,
+    mostPopularCategories: null,
+    boldCategory: null,
+    serviceBanners: null,
+    carouselFaqSection: null,
+}
+
 export default async function getWidgetsData({
     locale,
 }: {
     locale?: Locale
 }): Promise<WidgetsDataType> {
-    const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
-        `${apiUrl}/v1/market/widgets`,
-        {
-            headers: { 'Accept-Language': locale ?? defaultLocale },
-            next: { revalidate: 5 * 60 },
-        }
-    ).then((r) => r?.json())
+    const lang = locale ?? defaultLocale
+    try {
+        const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
+            `${apiUrl}/v1/market/widgets`,
+            {
+                headers: { 'Accept-Language': lang },
+                next: {
+                    revalidate: WIDGETS_REVALIDATE_SECONDS,
+                    tags: ['widgets', `widgets-${lang}`],
+                },
+            }
+        ).then((r) => r?.json())
 
-    const widgets = widgetsResponse?.result || []
+        const widgets = widgetsResponse?.result || []
 
     const mostSoldProductsWidget = widgets.find(
         (widget): widget is MostSoldProductsWidget =>
@@ -409,34 +437,38 @@ export default async function getWidgetsData({
             widget?.typeName === 'become_seller_banner'
     )
 
-    return {
-        mostPopularProductsWidget: mostPopularProductsWidget ?? null,
-        mostSoldProductsWidget: mostSoldProductsWidget ?? null,
-        mostViewedProductsWidget: mostViewedProductsWidget ?? null,
-        productCategoryWidget: productCategoryWidget ?? null,
-        alwaysNeededInHome: alwaysNeededInHome ?? null,
-        featuredThisWeek: featuredThisWeek ?? null,
-        firstFullBanners: firstFullBanners ?? null,
-        latestInChaharSough: latestInChaharSough ?? null,
-        hotProductsOfTheWeek: hotProductsOfTheWeek ?? null,
-        hotProductTorToday: hotProductTorToday ?? null,
-        shopByBrand: shopByBrand ?? null,
-        carouselHeroSection: carouselHeroSection ?? null,
-        mostPopularCategories: mostPopularCategories ?? null,
-        boldCategory: boldCategory ?? null,
-        serviceBanners: serviceBanners ?? null,
-        carouselFaqSection: carouselFaqSection ?? null,
-        firstThreeBanners,
-        newArrivalProducts,
-        winterChoices,
-        customerFavorites,
-        fiveBanners,
-        superMarketBanners,
-        digitalProductBanners,
-        firstFourBanners,
-        secondFourCategoryBanners,
-        firstFourCategoryBanners,
-        blogPostBanner,
-        becomeSellerBanner,
+        return {
+            mostPopularProductsWidget: mostPopularProductsWidget ?? null,
+            mostSoldProductsWidget: mostSoldProductsWidget ?? null,
+            mostViewedProductsWidget: mostViewedProductsWidget ?? null,
+            productCategoryWidget: productCategoryWidget ?? null,
+            alwaysNeededInHome: alwaysNeededInHome ?? null,
+            featuredThisWeek: featuredThisWeek ?? null,
+            firstFullBanners: firstFullBanners ?? null,
+            latestInChaharSough: latestInChaharSough ?? null,
+            hotProductsOfTheWeek: hotProductsOfTheWeek ?? null,
+            hotProductTorToday: hotProductTorToday ?? null,
+            shopByBrand: shopByBrand ?? null,
+            carouselHeroSection: carouselHeroSection ?? null,
+            mostPopularCategories: mostPopularCategories ?? null,
+            boldCategory: boldCategory ?? null,
+            serviceBanners: serviceBanners ?? null,
+            carouselFaqSection: carouselFaqSection ?? null,
+            firstThreeBanners,
+            newArrivalProducts,
+            winterChoices,
+            customerFavorites,
+            fiveBanners,
+            superMarketBanners,
+            digitalProductBanners,
+            firstFourBanners,
+            secondFourCategoryBanners,
+            firstFourCategoryBanners,
+            blogPostBanner,
+            becomeSellerBanner,
+        }
+    } catch (error) {
+        console.error('[getWidgetsData] Failed to fetch widgets:', error)
+        return emptyWidgetsData
     }
 }

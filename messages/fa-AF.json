@@ -338,6 +338,11 @@
     "country": "کشور",
     "state": "ایالت",
     "city": "شهر",
+    "select-location": "انتخاب موقعیت",
+    "select-location-subtitle": "گزینه های تحویل و سرعت تحویل ممکن است برای مکان های مختلف متفاوت باشد.",
+    "province-city-placeholder": "استان، شهر",
+    "use-current-location": "از مکان فعلی من استفاده کنید.",
+    "location-update": "بروزرسانی",
     "zip-code": "کد پستی",
     "zip-code-required": "کد پستی مورد نیاز است",
     "recipient-details": "جزئیات دریافت کننده",
@@ -989,13 +994,6 @@
     "discount-profit": "سود شما از خرید: {price}",
     "apply-discount-code": "اعمال کد تخفیف",
     "products": "محصولات",
-    "off": "تخفیف",
-    "cart-price": "برای استفاده از این کد، مبلغ سبد خرید شما باید حداقل 300 افغانی باشد",
-    "discount-in-price": "تخفیف در قیمت",
-    "total-sum": "جمع کل",
-    "total-payable": "جمع قابل پرداخت",
-    "discount-profit": "سود شما از خرید: {price}",
-    "apply-discount-code": "اعمال کد تخفیف",
     "BSLA-Sales-Account-Holder": "دارنده حساب فروش BSLA",
     "Cancel-Delete-Request": "لغو درخواست حذف",
     "active": "فعال",
@@ -1044,5 +1042,6 @@
     "system": "سیستم",
     "security": "امنیت",
     "profileManagement-description": "اطلاعات و فعالیت‌های ملک خود را در حال حاضر دریافت کنید",
-    "profile-image": "تصویر پروفایل"
+    "profile-image": "تصویر پروفایل",
+    "help-center": "سوالی دارید؟"
 }

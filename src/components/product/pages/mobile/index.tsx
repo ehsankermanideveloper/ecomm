@@ -24,13 +24,14 @@ import MarketingOptions from '../productPage/components/MarketingOptions'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 
 type ProductPageMobileProps = {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 export default function ProductPageMobile({
     productSSR,
 }: ProductPageMobileProps) {
-    const { suggestedInstance, product } = useProductData()
+    const { suggestedInstance } = useProductData()
+    const product = productSSR?.product
 
     return (
         <>
@@ -95,6 +96,7 @@ export default function ProductPageMobile({
             />
 
             <ProductReviews
+                productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
             />
 

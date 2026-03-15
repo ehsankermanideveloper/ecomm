@@ -9,11 +9,12 @@ import {
     clearOptions,
     setError,
     setOption,
+    setProduct,
 } from '@/redux/product/productOptionsSlice'
 import { RootState } from '@/redux/store'
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { Response } from '../types'
@@ -24,17 +25,34 @@ export type GetProductBySlugResult = {
     attributes: AttributesProps[]
     suggestedProductInstances: SuggestedInstanceProps[]
 }
-export const getProductBySlug = async (
+
+type GetProductBySlugClientResult = {
+    product: {
+        isSimpleProduct: boolean
+    }
+
+    attributes: AttributesProps[]
+    suggestedProductInstances: Pick<
+        SuggestedInstanceProps,
+        | 'fieldsValue'
+        | 'formattedPrice'
+        | 'amount'
+        | 'slug'
+        | 'uniqueSlug'
+        | 'id'
+    >[]
+}
+export const getProductBySlugClient = async (
     slug: string
-): Promise<Response<GetProductBySlugResult>> => {
+): Promise<Response<GetProductBySlugClientResult>> => {
     const response = await fetchWithAuthWithoutTranslate(
-        `/v1/market/product/by-slug/${slug}`
+        `/v1/market/product/base-info/${slug}`
     )
     return response.json()
 }
 
 function getAvailableAttributeValuesByLevel(
-    instances: SuggestedInstanceProps[],
+    instances: GetProductBySlugClientResult['suggestedProductInstances'],
     optionField: (string | null | undefined)[],
     optionValue: (string | null | undefined)[]
 ): Record<number, string[]> {
@@ -76,10 +94,13 @@ function getAvailableAttributeValuesByLevel(
     return availableAttributes
 }
 
-export default function useProductData() {
+export default function useProductData(productSSR?: GetProductBySlugResult) {
     const dispatch = useDispatch()
-
     const { slug } = useParams()
+
+    useEffect(() => {
+        if (productSSR) dispatch(setProduct(productSSR))
+    }, [productSSR, slug])
 
     const optionField = useSelector(
         (state: RootState) => state.productOption?.optionField
@@ -90,11 +111,18 @@ export default function useProductData() {
     const optionValue = useSelector(
         (state: RootState) => state.productOption?.optionValue
     )
+    const suggestedProductInstances = useSelector(
+        (state: RootState) =>
+            state?.productOption?.productData?.suggestedProductInstances
+    )
+    const productData = useSelector(
+        (state: RootState) => state?.productOption?.productData
+    )
 
     const { data, isLoading, isError } = useQuery({
-        queryKey: [slug],
+        queryKey: ['', slug],
         refetchOnMount: false,
-        queryFn: async () => await getProductBySlug(slug as string),
+        queryFn: async () => await getProductBySlugClient(slug as string),
     })
 
     const clearSelectedOptions = () => {
@@ -102,17 +130,17 @@ export default function useProductData() {
     }
 
     const selectedInstances = useMemo(() => {
-        if (!data?.result?.suggestedProductInstances) return []
+        if (!suggestedProductInstances) return []
 
-        let result = data.result.suggestedProductInstances
+        let result = suggestedProductInstances
 
-        for (let i = 0; i < optionField.length; i++) {
-            if (optionField[i] && optionValue[i]) {
-                result = result.filter((instance) =>
-                    instance.fieldsValue.some(
+        for (let i = 0; i < optionField?.length; i++) {
+            if (optionField?.[i] && optionValue?.[i]) {
+                result = result?.filter((instance) =>
+                    instance?.fieldsValue?.some(
                         (fv) =>
-                            fv.fieldId === optionField[i] &&
-                            fv.options?.[0]?.value === optionValue[i]
+                            fv?.fieldId === optionField?.[i] &&
+                            fv?.options?.[0]?.value === optionValue?.[i]
                     )
                 )
             }
@@ -120,28 +148,31 @@ export default function useProductData() {
 
         return result
     }, [
-        data?.result?.suggestedProductInstances,
+        slug,
+        suggestedProductInstances,
         optionField.join(),
         optionValue.join(),
+        slug,
     ])
 
     const availableAttributes = useMemo(() => {
-        if (!data?.result) return {}
+        if (!productData) return {}
 
         return getAvailableAttributeValuesByLevel(
-            data?.result?.suggestedProductInstances || [],
+            suggestedProductInstances || [],
             optionField,
             optionValue
         )
-    }, [data?.result, optionField, optionValue])
+    }, [productData, optionField, optionValue])
 
     const instancesWithAmounts = selectedInstances.filter(
         (instance) => instance.amount > 0
     )
-    const selectedInstance =
-        instancesWithAmounts.length > 0
-            ? instancesWithAmounts[0]
-            : selectedInstances[0]
+    const selectedInstance = productData?.product.isSimpleProduct
+        ? suggestedProductInstances?.[0]
+        : instancesWithAmounts.length > 0
+          ? instancesWithAmounts[0]
+          : selectedInstances[0]
 
     let sellers = instancesWithAmounts.slice(1)
 
@@ -159,8 +190,8 @@ export default function useProductData() {
 
     const canAddToCart = (): boolean => {
         if (
-            data?.result?.product.isSimpleProduct ||
-            data?.result?.attributes.length ===
+            productData?.product?.isSimpleProduct ||
+            productData?.attributes.length ===
                 optionValue.filter((item) => !!item).length
         )
             return true
@@ -175,10 +206,30 @@ export default function useProductData() {
         }
     }
 
+    useEffect(() => {
+        if (productData?.product.isSimpleProduct) clearSelectedOptions()
+    }, [slug])
+
+    const productSuggestedPrice =
+        data?.result?.suggestedProductInstances?.filter(
+            (item) => item.id === selectedInstance?.id
+        )?.[0]?.formattedPrice
+
+    const productSuggestedQuantity = (id?: string) => {
+        if (!id) return 0
+        return (
+            data?.result?.suggestedProductInstances?.filter(
+                (item) => item.id === id
+            )?.[0]?.amount ?? 0
+        )
+    }
+
     return {
-        defaultInstance: data?.result?.suggestedProductInstances?.[0],
-        product: data?.result?.product,
-        attributes: data?.result?.attributes,
+        productSuggestedQuantity,
+        productSuggestedPrice,
+        defaultInstance: suggestedProductInstances?.[0],
+        product: productData?.product,
+        attributes: productData?.attributes,
         suggestedInstance: selectedInstance,
         selectedProducts: sellers,
         sellers: sellers,

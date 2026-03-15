@@ -2,12 +2,14 @@ import { withSentryConfig } from '@sentry/nextjs'
 import createNextIntlPlugin from 'next-intl/plugin'
 
 const withNextIntl = createNextIntlPlugin()
-// const withPWAConfig = withPWA({
-//     dest: 'public',
-//     disable: false,
-//     register: true,
-//     skipWaiting: true,
-// })
+const withPWAConfig = withPWA({
+    dest: 'public',
+    disable: false,
+    register: true,
+    skipWaiting: true,
+    // Allow larger chunks (e.g. source maps) to be precached
+    maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
+})
 
 const sites = process.env.NEXT_PUBLIC_CONFIG_IMAGE_URL
 const domains = sites ? sites.split(',') : []

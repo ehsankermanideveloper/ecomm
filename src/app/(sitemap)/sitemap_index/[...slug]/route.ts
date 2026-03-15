@@ -121,10 +121,11 @@ async function generatePageSitemap() {
 }
 
 async function generateProductSitemap() {
-    const res = await fetchWithAuth('/v1/market/indexed', {
-        next: { revalidate },
-    })
-    const data = (await res.json()) as Response<
+    try {
+        const res = await fetchWithAuth('/v1/market/indexed', {
+            next: { revalidate },
+        })
+        const data = (await res.json()) as Response<
         {
             slug: string
             createdAt?: string
@@ -180,6 +181,10 @@ async function generateProductSitemap() {
 ${urls}
 </urlset>`
     return xml
+    } catch (error) {
+        console.error('Error generating product sitemap:', error)
+        return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"></urlset>`
+    }
 }
 
 async function generateSearchSitemap() {

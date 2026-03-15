@@ -9,10 +9,6 @@ import Link from 'next/link'
 
 export default async function Page404() {
     const t = await getTranslations()
-    
-    // useEffect(() => {
-    //     Sentry.captureException(error)
-    // }, [error])
 
     return (
         <div className="mx-auto flex w-full max-w-[380px] flex-col items-center justify-center gap-10 lg:max-w-[1340px] lg:flex-row">

@@ -1,6 +1,8 @@
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 
 interface ProductOptionsState {
+    productData: GetProductBySlugResult | null
     optionField: (string | null)[]
     optionValue: (string | null)[]
     error: (string | null)[]
@@ -10,6 +12,7 @@ const initialState: ProductOptionsState = {
     optionField: [],
     optionValue: [],
     error: [],
+    productData: null,
 }
 
 const productOptionsState = createSlice({
@@ -30,6 +33,12 @@ const productOptionsState = createSlice({
                 state.error.length = index + 1
             }
             state.error[index] = message
+        },
+        setProduct: (
+            state,
+            action: PayloadAction<GetProductBySlugResult | null>
+        ) => {
+            state.productData = action?.payload
         },
         setOption: (
             state,
@@ -56,5 +65,5 @@ const productOptionsState = createSlice({
     },
 })
 
-export const { setOption, clearOptions, setError } = productOptionsState.actions
+export const { setOption, clearOptions, setError,setProduct } = productOptionsState.actions
 export default productOptionsState.reducer

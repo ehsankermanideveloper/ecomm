@@ -407,6 +407,11 @@
     "country": "Country",
     "state": "State",
     "city": "City",
+    "select-location": "Select Location",
+    "select-location-subtitle": "Delivery options and delivery speed may vary for different locations.",
+    "province-city-placeholder": "Province, City",
+    "use-current-location": "Use my current location.",
+    "location-update": "Update",
     "zip-code": "ZIP Code",
     "zip-code-required": "ZIP Code is required",
     "recipient-details": "Details of the Recipient",
@@ -1031,5 +1036,6 @@
     "avatarModal-invalid-file-type": "Invalid file type",
     "avatarModal-select-file-first": "Please select a file first.",
     "avatarModal-view-profile-image": "View Profile Image",
-    "avatarModal-update-image": "Update Image"
+    "avatarModal-update-image": "Update Image",
+    "help-center":"Have a question?"
 }

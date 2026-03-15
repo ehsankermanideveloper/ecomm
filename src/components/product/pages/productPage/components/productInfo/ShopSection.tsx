@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 
 import { SuggestedInstanceProps } from '@/components/product/type'
 import { Separator } from '@/components/ui/separator'
+import Image from 'next/image'
 
 interface IProps {
     store: SuggestedInstanceProps['store']
@@ -18,7 +19,7 @@ const ShopSection: FC<IProps> = ({ store }) => {
             </span>
 
             <div className="flex items-center gap-4">
-                <img
+                <Image
                     className="size-[56px] md:size-[72px]"
                     src="/images/product/seller-default.png"
                     alt="shop"
@@ -28,12 +29,12 @@ const ShopSection: FC<IProps> = ({ store }) => {
 
                 <div className="flex flex-1 flex-col gap-3">
                     <span className="text-md font-semibold md:text-xl">
-                        {store.name}
+                        {store?.name}
                     </span>
 
                     <div className="flex items-center gap-2">
                         <span className="text-xs font-normal text-grayscale-700 md:text-base">
-                            {store.address?.city?.name}
+                            {store?.address?.city?.name}
                         </span>
 
                         {store?.storeActiveProducts > 0 && (

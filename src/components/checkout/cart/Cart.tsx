@@ -35,6 +35,7 @@ import CartPage from './cartPage'
 import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
+import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -264,12 +265,21 @@ export default function Cart() {
 
     if (!cart?.cartItems?.length)
         return (
-            <>
+            <div className="bg-[#F5F5F5]">
                 <HeaderMobileMinimal />
-                <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-16 lg:flex-row lg:pt-16">
-                    <NoCart />
+                <ContainerPrimary
+                    className={cn(
+                        'relative flex w-full flex-col gap-6 lg:flex-row',
+                        step === 'payment' ? '' : 'pb-16 lg:pt-16'
+                    )}
+                >
+                    {step === 'payment' ? (
+                        <PaymentPendingSkeleton className="rounded-3xl max-lg:mt-10" />
+                    ) : (
+                        <NoCart />
+                    )}
                 </ContainerPrimary>
-            </>
+            </div>
         )
 
     return (
