@@ -61,9 +61,12 @@ export default function CarouselProducts({
         const dc = { ...dcDefaults, ...(countdownProps || {}) }
         return (
             <div className="flex items-center gap-4">
-                <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
-                    {title}
-                </h2>
+                {title && (
+                    <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
+                        {title}
+                    </h2>
+                )}
+
                 {discountTime && (
                     <DiscountCountdown endDate={discountTime} {...dc} />
                 )}

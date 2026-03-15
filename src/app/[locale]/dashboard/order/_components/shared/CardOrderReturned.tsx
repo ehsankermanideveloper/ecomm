@@ -5,9 +5,7 @@ import { ResultOrder } from '@/queries/order/type'
 import { ArrowDown2, ArrowUp2, InfoCircle, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import {
-    getProductImage
-} from '../../_utils/orderHelpers'
+import { getProductImage } from '../../_utils/orderHelpers'
 import { OrderCardHeaderStatus } from '../desktop'
 
 export default function CardOrderReturned({ ...order }: ResultOrder) {

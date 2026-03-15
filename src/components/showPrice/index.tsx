@@ -52,7 +52,6 @@ export default function ShowPrice(props: ShowPriceType) {
         return (
             <data
                 value={price?.fixed?.value}
-                {...props}
                 className={cn(
                     'flex items-center justify-start gap-1 text-grayscale-950',
                     className

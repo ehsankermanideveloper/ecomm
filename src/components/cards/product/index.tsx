@@ -44,12 +44,10 @@ export default function CardProduct({
     if (version === 'v1.1') {
         return (
             <div
-                role="link"
                 className="relative flex h-full cursor-pointer flex-col gap-4"
                 tabIndex={0}
                 onClick={navigateToProduct}
                 onKeyDown={handleCardKeyDown}
-                aria-label={productName || title || ''}
             >
                 <ButtonFavorite
                     slug={slug}
