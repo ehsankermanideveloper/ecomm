@@ -181,7 +181,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
         )
 
     return (
-        <div className="relative z-20 hidden gap-4 md:flex">
+        <figure className="relative z-20 hidden gap-4 md:flex">
             <div className="flex flex-col gap-4">
                 {galleries.slice(0, thumbnailLimit).map((gallery, idx) => (
                     <button
@@ -237,7 +237,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
                 >
-                    <figure>
                         <Image
                             src={selectedGallery?.file?.link}
                             alt={
@@ -255,7 +254,6 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                                 })
                             }}
                         />
-                    </figure>
 
                     {showMagnifier &&
                         !isFullscreen &&
@@ -307,7 +305,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
-        </div>
+        </figure>
     )
 }
 
