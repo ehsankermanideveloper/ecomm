@@ -24,6 +24,8 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
     const productName = productSSR?.product?.name || product?.name || ''
     const productBrand =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
+    const productBrandCode =
+        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
     const selectedInstanceP =
         selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
 
@@ -31,6 +33,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
         <section className="flex flex-col gap-6">
             <ProductTitle
                 brand={productBrand}
+                brandCode={productBrandCode}
                 name={productName}
                 selectedInstance={selectedInstance}
                 suggestedInstance={suggestedInstance}
