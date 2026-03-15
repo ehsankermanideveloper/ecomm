@@ -220,7 +220,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                     />
                 </SelectTrigger>
                 <SelectContent>
-                    {countries?.result?.map((country) => (
+                    {countries?.map((country) => (
                         <SelectItem key={country?.id} value={country?.id}>
                             {country?.name}
                         </SelectItem>

@@ -6,16 +6,17 @@ import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Galleries } from '@/components/product/type'
 import { cn } from '@/lib/utils'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 interface IProps {
     open: boolean
     galleries: Galleries['file'][]
     onOpenChange: (open: boolean) => void
+     productSSR: GetProductBySlugResult
 }
 
-const ShowAllDialog: FC<IProps> = ({ open, galleries, onOpenChange }) => {
-    const { product } = useProductData()
+const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange }) => {
+    const product = productSSR?.product
 
     const scrollRef = useRef<HTMLDivElement | null>(null)
 

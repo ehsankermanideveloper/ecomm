@@ -1,4 +1,8 @@
+'use client'
+
 import { FC } from 'react'
+import Link from 'next/link'
+import { useLocale } from 'next-intl'
 
 import { Product, SuggestedInstanceProps } from '@/components/product/type'
 import ShowRate from '@/components/showRate'
@@ -10,9 +14,12 @@ import { NoteRemove } from 'iconsax-react'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ButtonFavorite from '@/components/buttons/favorite'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import useProductData from '@/queries/product/useProductData'
+import { defaultLocale } from '@/config'
 
 interface IProps {
     brand: Product['brand']['title']
+    brandCode?: string | null
     name: Product['name']
     productId: Product['id']
     selectedInstance: SuggestedInstanceProps
@@ -22,22 +29,45 @@ interface IProps {
 const ProductTitle: FC<IProps> = ({
     name,
     brand,
+    brandCode,
     selectedInstance,
     suggestedInstance,
-    productId,
 }) => {
+    const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
+    const { productSuggestedPrice } = useProductData()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
+
+    const searchBase =
+        locale === defaultLocale ? '/search' : `/${locale}/search`
+    const brandHref =
+        brandCode != null && String(brandCode).trim() !== ''
+            ? `${searchBase}?brands[0]=${encodeURIComponent(String(brandCode))}`
+            : undefined
+
+    const brandEl = (
+        <span className="text-base font-semibold text-warning-600 underline">
+            {brand}
+        </span>
+    )
 
     return (
         <section className="flex gap-4">
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
-                    <span className="text-base font-semibold text-warning-600 underline">
-                        {brand}
-                    </span>
+                    {brandHref ? (
+                        <Link
+                            href={brandHref}
+                            className="text-base font-semibold text-warning-600 underline hover:opacity-90"
+                            aria-label={brand}
+                        >
+                            {brand}
+                        </Link>
+                    ) : (
+                        brandEl
+                    )}
                     <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
                         {name}
                     </h1>
@@ -50,7 +80,7 @@ const ProductTitle: FC<IProps> = ({
 
                 <div className="hidden md:block">
                     <ShowPrice
-                        price={selectedInstance?.formattedPrice}
+                        price={productSuggestedPrice}
                         className="text-2xl font-bold text-grayscale-950"
                     />
                 </div>
