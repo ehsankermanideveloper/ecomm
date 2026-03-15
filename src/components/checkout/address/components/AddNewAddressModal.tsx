@@ -300,7 +300,7 @@ const AddNewAddressModal = ({
                                             setDetailAddress((prev) => ({
                                                 ...prev,
                                                 country:
-                                                    countries?.result?.find(
+                                                    countries?.find(
                                                         (f) => f.id === value
                                                     )?.name,
                                             }))
@@ -315,7 +315,7 @@ const AddNewAddressModal = ({
                                             />
                                         </SelectTrigger>
                                         <SelectContent className="z-[101]">
-                                            {countries?.result?.map(
+                                            {countries?.map(
                                                 (country) => (
                                                     <SelectItem
                                                         key={country.id}

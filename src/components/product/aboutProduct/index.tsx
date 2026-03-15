@@ -13,7 +13,7 @@ import {
 } from '../../ui/accordion'
 
 interface AboutProductProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
     className?: string
 }
 
@@ -23,8 +23,8 @@ export default function AboutProduct({
 }: AboutProductProps) {
     const t = useTranslations()
     const translateProduct = useTranslations()
-    const { product, suggestedInstance } = useProductData()
-
+    const { suggestedInstance } = useProductData()
+    const product = productSSR?.product
     const fieldsValue =
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
@@ -42,7 +42,7 @@ export default function AboutProduct({
                 className="w-full"
             >
                 {highlights && highlights?.length > 0 && (
-                    <AccordionItem value="highlights" className='border-0'>
+                    <AccordionItem value="highlights" className="border-0">
                         <AccordionTrigger
                             className="text-sm font-bold text-grayscale-950 lg:text-lg"
                             aria-label="highlights"
@@ -62,7 +62,11 @@ export default function AboutProduct({
                         </AccordionContent>
                     </AccordionItem>
                 )}
-                <AccordionItem value="item-1" id="Properties" className='border-0'>
+                <AccordionItem
+                    value="item-1"
+                    id="Properties"
+                    className="border-0"
+                >
                     <AccordionTrigger
                         className="text-sm font-bold text-grayscale-950 lg:text-lg"
                         aria-label="Description"
@@ -82,7 +86,7 @@ export default function AboutProduct({
                     </AccordionContent>
                 </AccordionItem>
 
-                <AccordionItem value="item-2" className='border-0'>
+                <AccordionItem value="item-2" className="border-0">
                     <AccordionTrigger className="text-sm font-bold text-grayscale-950 lg:text-lg">
                         {t('specification')}
                     </AccordionTrigger>

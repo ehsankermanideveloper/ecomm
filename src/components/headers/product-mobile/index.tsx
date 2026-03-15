@@ -12,7 +12,7 @@ export default function HeaderProductMobile({
 }: {
     className?: string
 }) {
-    const { suggestedInstance, product } = useProductData()
+    const { suggestedInstance } = useProductData()
     return (
         <div className={cn('flex items-center gap-4 px-4 py-3', className)}>
             <ButtonBack />
