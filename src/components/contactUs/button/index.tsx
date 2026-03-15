@@ -1,3 +1,4 @@
+import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { Call, Location, Sms } from 'iconsax-react'
@@ -84,7 +85,7 @@ export default function ContactUsButton({
                     )}
                     dir="ltr"
                 >
-                    {value}
+                    {formatAfghanPhoneNumber(value)}
                 </span>
             </div>
         </Link>

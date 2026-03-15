@@ -25,15 +25,15 @@ export default async function ContactUs() {
                     />
 
                     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 text-center">
-                        <h2 className="text-3xl font-bold lg:text-5xl">
-                            {data?.title && (
-                                <div
-                                    dangerouslySetInnerHTML={{
-                                        __html: data?.title,
-                                    }}
-                                />
-                            )}
-                        </h2>
+                        {data?.title && (
+                            <h2
+                                className="text-3xl font-bold lg:text-5xl"
+                                dangerouslySetInnerHTML={{
+                                    __html: data?.title,
+                                }}
+                            />
+                        )}
+
                         <p className="font-medium text-grayscale-950 lg:text-center lg:text-lg">
                             {data?.description}
                         </p>
@@ -61,9 +61,9 @@ export default async function ContactUs() {
                                     key={`info-card-${index}`}
                                     className="rounded-lg bg-grayscale-50 p-5"
                                 >
-                                    <h4 className="text-2xl font-semibold text-grayscale-950">
+                                    <h3 className="text-2xl font-semibold text-grayscale-950">
                                         {item?.title}
-                                    </h4>
+                                    </h3>
                                     <p className="mt-5 leading-loose text-grayscale-950">
                                         {item?.description}
                                     </p>

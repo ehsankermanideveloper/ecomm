@@ -1,13 +1,12 @@
 'use client'
+import { cn } from '@/lib/utils'
+import useSendEmail from '@/queries/contact-us/useSendEmail'
 import { useLocale, useTranslations } from 'next-intl'
 import { FormEvent, useMemo, useState, type FC } from 'react'
+import { toast } from 'react-toastify'
 import { Input } from '../form/input'
 import { TextArea } from '../form/textArea'
-import { cn } from '@/lib/utils'
 import ContactUsButton from './button'
-import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
-import useSendEmail from '@/queries/contact-us/useSendEmail'
-import { toast } from 'react-toastify'
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE as string
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL as string
@@ -162,7 +161,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                     <ContactUsButton
                         type="tel"
                         title={t('call')}
-                        value={formatAfghanPhoneNumber(supportPhone)}
+                        value={supportPhone}
                     />
 
                     <ContactUsButton

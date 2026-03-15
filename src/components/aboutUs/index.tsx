@@ -69,9 +69,9 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
                                 {icon === 'shield' && <ShieldTick size={32} />}
                                 {icon === 'key' && <Key size={32} />}
                                 <div className="space-y-1">
-                                    <h4 className="text-lg font-bold">
+                                    <h3 className="text-lg font-bold">
                                         {title}
-                                    </h4>
+                                    </h3>
                                     <p className="text-sm font-normal">
                                         {description}
                                     </p>
