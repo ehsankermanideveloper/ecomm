@@ -3,8 +3,6 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '../containers/primary'
 
 import { Link } from '@/navigation'
-import { ArrowLeft2 } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
 import { useTranslations } from 'next-intl'
