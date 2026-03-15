@@ -6,10 +6,11 @@ import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata({
-    params: { locale },
+    params,
 }: {
-    params: { locale: string }
+    params: Promise<{ locale: string }>
 }) {
+    const { locale } = await params
     const t = await getTranslations({ locale })
     const isDefaultLocale = locale === routing.defaultLocale
     const canonical = isDefaultLocale ? '/policy' : `/${locale}/policy`
@@ -23,8 +24,13 @@ export async function generateMetadata({
     }
 }
 
-export default async function page() {
-    const t = await getTranslations()
+export default async function PolicyPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>
+}) {
+    const { locale } = await params
+    const t = await getTranslations({ locale })
     return (
         <>
             <BreadcrumbJsonLd
@@ -34,7 +40,7 @@ export default async function page() {
                 ]}
             />
             <OrganizationJsonLd />
-            <Policy />
+            <Policy locale={locale} />
         </>
     )
 }
