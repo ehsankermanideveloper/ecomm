@@ -97,7 +97,6 @@ export default function PaymentStatus({
                         {t(
                             'there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart',
                             {
-                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }
@@ -163,7 +162,6 @@ export default function PaymentStatus({
                         {t(
                             'your-payment-has-been-successfully-processed-using-credit-card',
                             {
-                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }
