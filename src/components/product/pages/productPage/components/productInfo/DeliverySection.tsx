@@ -7,7 +7,7 @@ import useShipmentMethod from '@/queries/shipment/useShipmentMethod'
 import { cn } from '@/lib/utils'
 
 interface IProps {
-    productInstanceId: string
+    productInstanceId?: string
 }
 
 const DeliverySection: FC<IProps> = ({ productInstanceId }) => {

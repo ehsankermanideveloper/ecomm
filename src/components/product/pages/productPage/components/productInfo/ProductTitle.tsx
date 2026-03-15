@@ -14,6 +14,7 @@ import { NoteRemove } from 'iconsax-react'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import ButtonFavorite from '@/components/buttons/favorite'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import useProductData from '@/queries/product/useProductData'
 import { defaultLocale } from '@/config'
 
 interface IProps {
@@ -31,10 +32,10 @@ const ProductTitle: FC<IProps> = ({
     brandCode,
     selectedInstance,
     suggestedInstance,
-    productId,
 }) => {
     const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
+    const { productSuggestedPrice } = useProductData()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
@@ -79,7 +80,7 @@ const ProductTitle: FC<IProps> = ({
 
                 <div className="hidden md:block">
                     <ShowPrice
-                        price={selectedInstance?.formattedPrice}
+                        price={productSuggestedPrice}
                         className="text-2xl font-bold text-grayscale-950"
                     />
                 </div>

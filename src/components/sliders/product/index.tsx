@@ -18,12 +18,8 @@ export default function SliderProduct({
     className,
 }: SliderProductProps) {
     const previewCountImage = 4
-    const { suggestedInstance, product } = useProductData()
-    const galleriesPic =
-        suggestedInstance?.gallery ??
-        suggestedInstance?.template?.gallery ??
-        product?.galleries ??
-        galleries
+    const { suggestedInstance } = useProductData()
+    const galleriesPic = galleries ?? suggestedInstance?.gallery
 
     return (
         <div className={cn('flex flex-col items-start gap-0', className)}>

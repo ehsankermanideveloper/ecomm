@@ -17,7 +17,7 @@ import FeatureSelect from '../features/select'
 import ShowProperties from './ShowProperties'
 
 interface InformationProductProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
     className?: string
 }
 
@@ -25,8 +25,8 @@ export default function InformationProduct({
     productSSR,
     className,
 }: InformationProductProps) {
-    const { attributes, suggestedInstance, product } = useProductData()
-
+    const { attributes, suggestedInstance } = useProductData()
+    const product = productSSR?.product
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
 

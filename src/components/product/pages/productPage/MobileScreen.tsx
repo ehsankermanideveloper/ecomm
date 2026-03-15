@@ -31,7 +31,7 @@ const ButtonAddToCart = dynamic(
 )
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
     product: Product | undefined
     suggestedInstance: SuggestedInstanceProps
     selectedInstance: SuggestedInstanceProps
@@ -64,6 +64,8 @@ export default function MobileScreen({
     return (
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
             <ProductGallery
+                productSSR={productSSR}
+                productName={productSSR?.product?.name ?? ''}
                 galleries={
                     selectedInstance?.gallery ??
                     productSSR?.product?.galleries ??
@@ -104,6 +106,7 @@ export default function MobileScreen({
             />
 
             <ProductReviews
+                productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
             />
