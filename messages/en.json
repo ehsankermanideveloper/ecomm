@@ -1026,10 +1026,16 @@
         "receipt-image": "Payment Receipt Image"
     },
     "date-add": "Registration Date",
-  "verified": "Verified",
-  "verify-title": "Account Verification",
-  "avatarModal-invalid-file-type":"Invalid file type",
-  "avatarModal-select-file-first":"Please select a file first.",
-  "avatarModal-view-profile-image":"View Profile Image",
-  "avatarModal-update-image":"Update Image"
+    "verified": "Verified",
+    "verify-title": "Account Verification",
+    "avatarModal-invalid-file-type": "Invalid file type",
+    "avatarModal-select-file-first": "Please select a file first.",
+    "avatarModal-view-profile-image": "View Profile Image",
+    "avatarModal-update-image": "Update Image",
+    "confirm-current-phone": "Confirm current phone",
+    "confirm-current-phone-description": "Confirm current phone description",
+    "enter-new-phone-number": "Enter new phone number",
+    "we-will-send-verification-code": "We will send verification code",
+    "verify-its-you": "Verify its you",
+    "enter-captcha-to-continue": "Enter captcha to continue {phone}"
 }

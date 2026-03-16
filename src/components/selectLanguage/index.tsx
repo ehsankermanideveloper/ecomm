@@ -8,6 +8,10 @@ import { ArrowLeft2, Global } from 'iconsax-react'
 import { startTransition, useEffect, type FC } from 'react'
 
 import Image from '@/components/image'
+import useDir from '@/hooks/useDir'
+import useUserData from '@/queries/user/useUserData'
+import { useParams } from 'next/navigation'
+import ResponsiveModal from '../modals/responsive-modal'
 import {
     Select,
     SelectContent,
@@ -15,14 +19,9 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
-import { useParams } from 'next/navigation'
-import useDir from '@/hooks/useDir'
-import useUserData from '@/queries/user/useUserData'
-import ResponsiveModal from '../modals/responsive-modal'
-import { Button } from '../ui/button'
 
 interface SelectLanguageProps {
-    variant?: 'secondary' | 'primary'|'tertiary'
+    variant?: 'secondary' | 'primary' | 'tertiary'
     className?: string
     isFlag?: boolean
 }
@@ -71,26 +70,36 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
         }
     }, [locale])
 
-
-    if(variant === 'tertiary') {
+    if (variant === 'tertiary') {
         return (
-
-                <div className="flex items-center justify-between w-full text-grayscale-950">
-                <span className="text-grayscale-950 text-sm">{locale?.localeName}</span>
-                    <ResponsiveModal
+            <div className="flex w-full items-center justify-between text-grayscale-950">
+                <span className="text-sm text-grayscale-950">
+                    {locale?.localeName}
+                </span>
+                <ResponsiveModal
                     trigger={
                         <button type="button">
-                            <ArrowLeft2 variant="Outline" size={18} className='ltr:rotate-180 rtl:rotate-0 ' />
+                            <ArrowLeft2
+                                variant="Outline"
+                                size={18}
+                                className="ltr:rotate-180 rtl:rotate-0"
+                            />
                         </button>
                     }
                     modalName={locale?.localeName}
                 >
                     <div className="grid grid-cols-1 gap-2">
-                    {locales?.map((language) => (
-                            <div
-                                key={language?.localeCode}
-                            >
-                                <button type='button' onClick={() => handleChange(language?.localeCode as LocaleCode)} className="flex items-center gap-1">
+                        {locales?.map((language) => (
+                            <div key={language?.localeCode}>
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        handleChange(
+                                            language?.localeCode as LocaleCode
+                                        )
+                                    }
+                                    className="flex items-center gap-1"
+                                >
                                     <Image
                                         height={20}
                                         width={20}
@@ -106,8 +115,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                         ))}
                     </div>
                 </ResponsiveModal>
-
-                </div>
+            </div>
         )
     }
 
