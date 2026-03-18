@@ -374,6 +374,21 @@ export default function OrderDetails() {
                             fieldValue={address?.phone}
                         />
                         <ShowFieldValue
+                            fieldTitle={`${t('country')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.country.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('state')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.state.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('city')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.city.name}
+                        />
+                        <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
                             fieldValue={address?.additionalForAddress}
