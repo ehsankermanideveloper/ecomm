@@ -1,8 +1,6 @@
 import { FieldsValueProduct } from '@/components/product/type'
 import { cn } from '@/lib/utils'
-import { CartItem } from '@/redux/cart/cartSlice'
 import { useTranslations } from 'next-intl'
-import React from 'react'
 
 interface ShowPropertiesProps {
     fieldsValue?: FieldsValueProduct[]
