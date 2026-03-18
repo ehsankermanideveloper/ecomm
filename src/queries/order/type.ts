@@ -14,6 +14,7 @@ export type OrderItems = {
     productInstance?: {
         id?: string
         title?: string
+        name?: string
         slug?: string
         uniqueSlug?: string
         price?: number
@@ -43,6 +44,7 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
+        name?: string
         galleries?: {
             id?: string
             file?: {
