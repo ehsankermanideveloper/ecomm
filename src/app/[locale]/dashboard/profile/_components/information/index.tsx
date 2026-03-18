@@ -20,8 +20,6 @@ interface IInformation {
 }
 
 export const Information: FC<IInformation> = ({ className }) => {
-    const query = useSearchParams()
-    const status = query.get('status') === 'edit'
     const t = useTranslations()
     const { updateUserData, refetch, user } = useUserData()
     const { isDesktop } = useResponsive()

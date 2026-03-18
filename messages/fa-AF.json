@@ -1038,10 +1038,11 @@
     "security": "امنیت",
     "profileManagement-description": "اطلاعات و فعالیت‌های ملک خود را در حال حاضر دریافت کنید",
     "profile-image": "تصویر پروفایل",
-    "confirm-current-phone": "Confirm current phone",
-    "confirm-current-phone-description": "Confirm current phone description",
-    "enter-new-phone-number": "Enter new phone number",
-    "we-will-send-verification-code": "We will send verification code",
-    "verify-its-you": "Verify its you",
-    "enter-captcha-to-continue": "Enter captcha to continue {phone}"
+    "confirm-current-phone": "تأیید شماره تلفن فعلی",
+    "confirm-current-phone-description": "برای تغییر به شماره جدید باید شماره تماس فعلی (<phone></phone>) را دوباره تایید کنید.",
+    "enter-new-phone-number": "شماره تلفن جدید را وارد کنید",
+    "we-will-send-verification-code": "ما یک کد تأیید برای شما ارسال خواهیم کرد",
+    "verify-its-you": "هویت خود را تأیید کنید",
+    "enter-captcha-to-continue": "برای ادامه کپچا را وارد کنید {phone}",
+    "get-code-confirm": "دریافت  کد تایید"
 }

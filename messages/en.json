@@ -1033,9 +1033,10 @@
     "avatarModal-view-profile-image": "View Profile Image",
     "avatarModal-update-image": "Update Image",
     "confirm-current-phone": "Confirm current phone",
-    "confirm-current-phone-description": "Confirm current phone description",
+    "confirm-current-phone-description": "For switching to a new number, you need to re-confirm your current phone number (<phone></phone>).",
     "enter-new-phone-number": "Enter new phone number",
     "we-will-send-verification-code": "We will send verification code",
     "verify-its-you": "Verify its you",
-    "enter-captcha-to-continue": "Enter captcha to continue {phone}"
+    "enter-captcha-to-continue": "Enter captcha to continue {phone}",
+    "get-code-confirm": "Get verification code"
 }

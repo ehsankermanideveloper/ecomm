@@ -1,21 +1,16 @@
 'use client'
 
+import CustomModal from '@/components/modals/CustomModal'
 import Modal2 from '@/components/modals/modal2'
 import UpdateReview from '@/components/reviews/updateReview'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
-import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import deleteReview from '@/queries/reviews/deleteReview'
 import { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Edit2, I3DRotate, More, Trash } from 'iconsax-react'
-import { Loader2 } from 'lucide-react'
+import { Edit2, More, Trash } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useCallback, useRef, useState } from 'react'
-import { toast } from 'react-toastify'
+import { useRef, useState } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import DeleteReViewModal from '../DeleteReViewModal'
-import CustomModal from '@/components/modals/CustomModal'
 
 type Props = {
     className?: string
@@ -25,10 +20,8 @@ export default function ReviewOptionButton({ className, ...review }: Props) {
     const t = useTranslations()
     const { setModal } = useShowModal()
     const [isOpen, setIsOpen] = useState(false)
-    const [isModalDelete, setIsModalDelete] = useState(false)
     const [isModalEdit, setIsModalEdit] = useState(false)
     const refContainer = useRef(null)
-    const deleteButtonRef = useRef<HTMLButtonElement>(null)
     const editButtonRef = useRef<HTMLButtonElement>(null)
 
     useOnClickOutside(refContainer, () => setIsOpen(false))
