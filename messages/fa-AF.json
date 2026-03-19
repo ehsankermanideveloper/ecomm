@@ -1036,6 +1036,7 @@
     "show-default": "نمایش پیش فرض",
     "system": "سیستم",
     "security": "امنیت",
+    "security-description": "هنوز رمز عبوری برای حساب شما تنظیم نشده است.",
     "profileManagement-description": "اطلاعات و فعالیت‌های ملک خود را در حال حاضر دریافت کنید",
     "profile-image": "تصویر پروفایل",
     "confirm-current-phone": "تأیید شماره تلفن فعلی",

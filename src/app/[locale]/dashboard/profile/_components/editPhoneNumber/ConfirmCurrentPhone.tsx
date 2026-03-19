@@ -4,36 +4,51 @@ import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
+import type { ContactType } from './types'
 
 interface ConfirmCurrentPhoneProps {
+    contactType?: ContactType
     onConfirm: () => void
     isLoading: boolean
     handleClose?: () => void
 }
 
 const ConfirmCurrentPhone: FC<ConfirmCurrentPhoneProps> = ({
+    contactType = 'phone',
     onConfirm,
     isLoading,
     handleClose,
 }) => {
     const t = useTranslations()
     const { user } = useUserData()
-    const currentPhone = user?.user?.phone || ''
+    const currentContact =
+        contactType === 'email'
+            ? (user?.user?.email || '')
+            : (user?.user?.phone || '')
+
+    const titleKey =
+        contactType === 'email'
+            ? 'confirm-current-email'
+            : 'confirm-current-phone'
+    const descriptionKey =
+        contactType === 'email'
+            ? 'verify-current-email-description'
+            : 'confirm-current-phone-description'
 
     return (
         <div className="flex w-full flex-col gap-6 max-md:h-full md:max-w-md">
             <div>
                 <h3 className="text-lg font-semibold text-grayscale-950">
-                    {t('confirm-current-phone') || t('edit-phone-number')}
+                    {t(titleKey)}
                 </h3>
                 <p className="mt-1 text-sm text-grayscale-700">
-                    {t.rich('confirm-current-phone-description', {
+                    {t.rich(descriptionKey, {
                         phone: () => (
                             <span dir="ltr" className="text-primary-600">
-                                {currentPhone}
+                                {currentContact}
                             </span>
                         ),
-                    }) || t('verification-code-message')}
+                    })}
                 </p>
             </div>
 

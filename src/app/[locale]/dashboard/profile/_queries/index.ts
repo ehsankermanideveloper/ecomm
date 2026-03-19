@@ -37,7 +37,7 @@ export const verifyCurrentPhone = async (
     data: VerifyCurrentPhoneParams
 ): Promise<Response<VerifyCurrentPhoneResponse>> => {
     return await fetchWithAuth(`/v1/user/contact-change/current/verify`, {
-        method: 'POST',
+        method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
     }).then((r) => r.json())

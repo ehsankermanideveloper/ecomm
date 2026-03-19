@@ -1,6 +1,5 @@
 'use client'
 import useDir from '@/hooks/useDir'
-import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
@@ -22,7 +21,6 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
 
     const t = useTranslations()
     const dir = useDir()
-    const { isDesktop } = useResponsive()
     const [isOpen, setIsOpen] = useState(false)
     const containerRef = useRef<HTMLDivElement>(null)
 
@@ -102,7 +100,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
 
     return (
         <>
-            {isDesktop && categories?.length > 0 && (
+            {categories?.length > 0 && (
                 <Dialog open={isOpen}>
                     <DialogTrigger
                         className="flex cursor-pointer items-center gap-2"

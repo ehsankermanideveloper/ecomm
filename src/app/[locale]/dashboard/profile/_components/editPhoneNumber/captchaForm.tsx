@@ -1,6 +1,3 @@
-import type { ContactType } from './types'
-import { FormType } from '@/components/auth/AuthModal'
-import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import ShowCaptcha from '@/components/ShowCaptcha/ShowCaptcha'
 import { Button } from '@/components/ui/button'
@@ -12,10 +9,13 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
+import type { ContactType } from './types'
+import { Label } from '@/components/ui/label'
+import { Input } from '@/components/ui/input'
 
 interface CaptchaFormProps {
     /** When provided (e.g. edit-phone flow), used instead of URL params and onSuccess is called on success */
-    emailOrPhoneNumber?: string
+    emailOrPhoneNumber: string
     onSuccess?: (ttl?: number) => void
     handleClose?: () => void
     /** 'phone' or 'email' – used for title/description. Defaults to 'phone' when emailOrPhoneNumber looks like email */
@@ -28,7 +28,7 @@ interface IFormInput {
 }
 
 const CaptchaForm: FC<CaptchaFormProps> = ({
-    emailOrPhoneNumber: emailOrPhoneNumberProp,
+    emailOrPhoneNumber,
     onSuccess,
     handleClose,
     contactType = 'phone',
@@ -36,11 +36,6 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const [uid, setUid] = useState<string>()
-
-    const { param, setParamsFn } = useParams()
-
-    const phone =
-        emailOrPhoneNumberProp ?? param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const {
         register,
@@ -53,7 +48,7 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
     const sendOTPCode = useMutation({
         mutationFn: (data: { captchaCode: string; captchaKey: string }) =>
             sendOTP({
-                emailOrPhoneNumber: phone,
+                emailOrPhoneNumber,
                 captchaCode: data.captchaCode,
                 captchaKey: data.captchaKey,
             }),
@@ -61,8 +56,6 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
             if (data?.success) {
                 if (onSuccess) {
                     onSuccess(data?.result?.ttl)
-                } else {
-                    setParamsFn({ formType: FormType.getVerificationCode })
                 }
             } else {
                 setError('captchaCode', {
@@ -92,7 +85,7 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
 
     const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
         e?.preventDefault()
-        if (!phone) {
+        if (!emailOrPhoneNumber) {
             setError('captchaCode', {
                 type: 'manual',
                 message: t('message-email-required'),
@@ -108,7 +101,9 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
     const titleKey =
         contactType === 'email' ? 'edit-email' : 'edit-phone-number'
     const descriptionKey =
-        contactType === 'email' ? 'edit-description' : 'enter-captcha-to-continue'
+        contactType === 'email'
+            ? 'edit-description'
+            : 'enter-captcha-to-continue'
 
     return (
         <form
@@ -125,28 +120,36 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
                     </p>
                 </div>
             )}
-            <section className="flex w-full flex-row items-center justify-center gap-5">
-                <ShowCaptcha uid={uid} />
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={refreshCaptcha}
-                    className="h-10 w-10 p-1 text-primary-600"
-                    aria-label={t('captcha-code')}
-                >
-                    <Refresh size={20} />
-                </Button>
-            </section>
-            <div className="flex w-full flex-col">
-                <InputWithActionButton
-                    style={{ direction: 'ltr' }}
-                    autoFocus
-                    placeholder="----"
-                    label={t('captcha-code')}
-                    {...register('captchaCode')}
-                />
+
+            <div className="space-y-2 text-grayscale-700">
+                <Label>{t('captcha-code')}</Label>
+                <div className="flex rounded-lg border border-grayscale-200">
+                    <Input
+                        {...register('captchaCode')}
+                        placeholder="-------"
+                        style={{ direction: 'ltr' }}
+                        autoFocus
+                        className="flex-1 border-none text-start"
+                    />
+                    <div className="flex items-center justify-center">
+                        <ShowCaptcha
+                            uid={uid}
+                            className="h-10 border-none p-0 [&_svg]:h-10 [&_svg]:h-12"
+                        />
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            onClick={refreshCaptcha}
+                            className="h-10 w-10 p-0 text-grayscale-700"
+                            aria-label={t('captcha-code')}
+                        >
+                            <Refresh size={20} />
+                        </Button>
+                    </div>
+                </div>
+
                 {errors.captchaCode && (
-                    <span className="text-red-500">
+                    <span className="text-error-500">
                         {errors.captchaCode.message}
                     </span>
                 )}

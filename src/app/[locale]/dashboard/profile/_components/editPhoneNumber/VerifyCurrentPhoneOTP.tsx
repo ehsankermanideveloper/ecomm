@@ -2,12 +2,12 @@
 
 import { Button } from '@/components/ui/button'
 import useUserData from '@/queries/user/useUserData'
-import { useEffect, useState } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
-import OtpInput from 'react-otp-input'
-import CircularTimer from '../CircularTimer'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { SubmitHandler, useForm } from 'react-hook-form'
+import OtpInput from 'react-otp-input'
+import CircularTimer, { type CircularTimerRef } from '../CircularTimer'
 import type { ContactType } from './types'
 
 interface VerifyCurrentPhoneOTPProps {
@@ -34,33 +34,19 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
     const t = useTranslations()
     const { user } = useUserData()
     const [otp, setOtp] = useState<string | null>('')
-    const [timeLeft, setTimeLeft] = useState<number>(ttl)
     const [isResendEnabled, setIsResendEnabled] = useState<boolean>(false)
+    const timerRef = useRef<CircularTimerRef>(null)
 
     const {
         handleSubmit,
         setValue,
-        setError,
         clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
 
-    useEffect(() => {
-        setTimeLeft(ttl)
-    }, [ttl])
 
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setTimeLeft((prevTime) => {
-                if (prevTime <= 1) {
-                    setIsResendEnabled(true)
-                    return 0
-                }
-                return prevTime - 1
-            })
-        }, 1000)
-        return () => clearInterval(timerId)
-    }, [])
+
+
 
     useEffect(() => {
         if (otp && otp.length === 6) {
@@ -75,18 +61,13 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
         }
     }
 
-    const formatTime = (time: number) => {
-        const minutes = Math.floor(time / 60)
-        const seconds = time % 60
-        return `${minutes}:${seconds < 10 ? `0${seconds}` : seconds}`
-    }
 
     const handleResend = () => {
         if (isResendEnabled) {
             setOtp('')
-            setTimeLeft(ttl)
             setIsResendEnabled(false)
             onResend()
+            timerRef.current?.reset?.()
         }
     }
 
@@ -166,6 +147,7 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
 
             <div className="mx-auto py-2">
                 <CircularTimer
+                    ref={timerRef}
                     size={80}
                     initialSeconds={ttl}
                     strokeWidth={2}

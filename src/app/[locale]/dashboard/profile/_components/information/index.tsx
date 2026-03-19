@@ -107,7 +107,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
                         editForm={({ handleClose }) => (
-                            <EditPhoneNumber handleClose={handleClose} />
+                            <EditPhoneNumber handleClose={handleClose} mode='phone' />
                         )}
                         sellerPortal={sellerPortal}
                         modalName={

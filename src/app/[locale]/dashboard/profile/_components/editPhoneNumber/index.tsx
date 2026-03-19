@@ -6,9 +6,9 @@ import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { useUserProfile, VerifyNewPhoneParams } from '../../_queries'
 import CaptchaForm from './captchaForm'
-import type { ContactType } from './types'
 import ConfirmCurrentPhone from './ConfirmCurrentPhone'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
+import type { ContactType } from './types'
 import VerifyCurrentPhoneOTP from './VerifyCurrentPhoneOTP'
 import VerifyNewPhoneOTP from './VerifyNewPhoneOTP'
 
@@ -44,9 +44,7 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
 
     const { user } = useUserData()
     const emailOrPhoneNumber =
-        mode === 'email'
-            ? (user?.user?.email || '')
-            : (user?.user?.phone || '')
+        (mode === 'email' ? user?.user?.email : user?.user?.phone) as string
 
     const {
         sendCodeToCurrent,
@@ -66,6 +64,9 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
                     toast.error(
                         data?.snackbar?.message || 'Failed to send code'
                     )
+                    if(data?.error?.message==='Captcha is Required'){
+                        setCurrentStep(PhoneChangeStep.captcha)
+                    }
                 }
             },
             onError: () => {
@@ -187,6 +188,7 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
         case PhoneChangeStep.confirmCurrent:
             return (
                 <ConfirmCurrentPhone
+                    contactType={mode}
                     onConfirm={handleSendCode}
                     isLoading={sendCodeToCurrent.isPending}
                     handleClose={handleClose}
