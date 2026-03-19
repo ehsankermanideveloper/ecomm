@@ -2,24 +2,17 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
-import { SkeletonCard } from '@/components/loading/skeleton'
+import Modal2 from '@/components/modals/modal2'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import {
-    ArrowLeft,
-    Danger,
-    ExportCurve,
-    Messages3,
-    Refresh,
-} from 'iconsax-react'
+import useSupport from '@/queries/settings/useSupport'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
-import Modal2 from '@/components/modals/modal2'
-import useSupport from '@/queries/settings/useSupport'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import BankPaymentConfirmation from './BankPaymentConfirmation'
 import PaymentPendingSkeleton from './PaymentPendingSkeleton'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 

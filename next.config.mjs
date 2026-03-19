@@ -56,6 +56,18 @@ const nextConfig = {
                 pathname: '/**',
             },
             {
+                protocol: 'https',
+                hostname: 'api.bsla.shop',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'stage-4sough-api.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
                 protocol: 'http',
                 hostname: 'ao08kc08k8k0ss4o08ckgoog.65.108.240.159.sslip.io/',
                 port: '',

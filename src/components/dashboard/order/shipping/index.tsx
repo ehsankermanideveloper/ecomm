@@ -81,7 +81,6 @@ export default function CardOrderShipping({ order, cart }: Props) {
                         {cart?.shipmentMethod?.title}
                     </span>
                 </div>
-                {name}
                 <div className="hidden flex-row items-start text-[#888888]">
                     {t('deliver-in')}:
                     {order?.deliveredAt && (
