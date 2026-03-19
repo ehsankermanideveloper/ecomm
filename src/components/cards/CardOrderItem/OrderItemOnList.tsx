@@ -45,7 +45,7 @@ export default function OrderItemOnList({
             alt={productInstance?.title ?? ''}
             width={200}
             height={200}
-            className="h-28 w-28 rounded-2xl bg-grayscale-300 lg:h-52 lg:w-52"
+            className="h-28 w-28 rounded-2xl bg-[#f2f2f2] lg:h-52 lg:w-52"
         />
     )
 
