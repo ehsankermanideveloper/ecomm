@@ -22,26 +22,19 @@ const ConfirmCurrentPhone: FC<ConfirmCurrentPhoneProps> = ({
 
     return (
         <div className="flex w-full flex-col gap-6 max-md:h-full md:max-w-md">
-            <div className="flex flex-col items-start gap-4 text-center">
-                {/* Icon phone */}
-                {/* <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100 text-primary-600">
-                    <Phone size={32} />
-                </div> */}
-
-                <div>
-                    <h3 className="text-lg font-semibold text-grayscale-950">
-                        {t('confirm-current-phone') || t('edit-phone-number')}
-                    </h3>
-                    <p className="mt-1 text-sm text-grayscale-700">
-                        {t.rich('confirm-current-phone-description', {
-                            phone: () => (
-                                <span dir="ltr" className="text-primary-600">
-                                    {currentPhone}
-                                </span>
-                            ),
-                        }) || t('verification-code-message')}
-                    </p>
-                </div>
+            <div>
+                <h3 className="text-lg font-semibold text-grayscale-950">
+                    {t('confirm-current-phone') || t('edit-phone-number')}
+                </h3>
+                <p className="mt-1 text-sm text-grayscale-700">
+                    {t.rich('confirm-current-phone-description', {
+                        phone: () => (
+                            <span dir="ltr" className="text-primary-600">
+                                {currentPhone}
+                            </span>
+                        ),
+                    }) || t('verification-code-message')}
+                </p>
             </div>
 
             {/* <div className="rounded-lg bg-gray-50 p-4">

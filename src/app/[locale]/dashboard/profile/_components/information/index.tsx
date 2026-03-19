@@ -1,6 +1,5 @@
 'use client'
 import EditBirthDateForm from '@/app/[locale]/dashboard/profile/_components/EditBirthDateForm'
-import EditEmail from '@/app/[locale]/dashboard/profile/_components/editEmail'
 import EditFirstLastName from '@/app/[locale]/dashboard/profile/_components/EditFirstLastName'
 import EditPhoneNumber from '@/app/[locale]/dashboard/profile/_components/editPhoneNumber'
 import SellerPortalShowField from '@/app/[locale]/dashboard/profile/_components/SellerPortalShowField'
@@ -107,7 +106,9 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('phone-number')}
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
-                        editForm={EditPhoneNumber}
+                        editForm={({ handleClose }) => (
+                            <EditPhoneNumber handleClose={handleClose} />
+                        )}
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
@@ -121,7 +122,9 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('email')}
                         value={userData?.email ?? ''}
                         status={userData?.verifiedEmail}
-                        editForm={EditEmail}
+                        editForm={({ handleClose }) => (
+                            <EditPhoneNumber handleClose={handleClose} mode="email" />
+                        )}
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop

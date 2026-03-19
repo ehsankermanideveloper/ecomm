@@ -8,8 +8,10 @@ import OtpInput from 'react-otp-input'
 import CircularTimer from '../CircularTimer'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
+import type { ContactType } from './types'
 
 interface VerifyCurrentPhoneOTPProps {
+    contactType?: ContactType
     ttl: number
     onVerify: (code: string) => void
     isLoading: boolean
@@ -22,6 +24,7 @@ interface IFormInput {
 }
 
 const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
+    contactType = 'phone',
     ttl,
     onVerify,
     isLoading,
@@ -87,22 +90,34 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
         }
     }
 
-    const currentPhone = user?.user?.phone || ''
+    const currentContact =
+        contactType === 'email'
+            ? (user?.user?.email || '')
+            : (user?.user?.phone || '')
+
+    const titleKey =
+        contactType === 'email'
+            ? 'confirm-current-email'
+            : 'confirm-current-phone'
+    const descriptionKey =
+        contactType === 'email'
+            ? 'verify-current-email-description'
+            : 'verify-current-phone-description'
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex w-full flex-col gap-6 max-md:h-full md:max-w-md"
         >
-            <div className="flex flex-col items-center gap-2 text-center">
+            <div className="space-y-1">
                 <h3 className="text-lg font-semibold text-grayscale-950">
-                    {t('verify-current-phone')}
+                    {t(titleKey)}
                 </h3>
                 <p className="text-sm text-grayscale-700">
-                    {t.rich('enter-code-sent-to', {
+                    {t.rich(descriptionKey, {
                         phone: () => (
-                            <span className="text-primary-500" dir="ltr">
-                                {currentPhone}
+                            <span className="text-primary-600" dir="ltr">
+                                {currentContact}
                             </span>
                         ),
                     })}
@@ -120,17 +135,17 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                     renderInput={(props) => (
                         <input
                             {...props}
-                            className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                            className={`border border-grayscale-200 text-xl text-grayscale-950 placeholder:font-bold placeholder:text-grayscale-700 focus-within:outline-none ${
                                 otp?.length === 6
                                     ? errors.code
                                         ? '!border-error !text-error'
                                         : ''
                                     : ''
                             }`}
-                            placeholder="-"
+                            placeholder=""
                             onInput={(e) => {
-                                e.currentTarget.style.borderColor = '#3570DB'
-                                e.currentTarget.style.color = '#3570DB'
+                                e.currentTarget.style.borderColor = '#3c44ff'
+                                e.currentTarget.style.color = '#3c44ff'
                             }}
                         />
                     )}
@@ -138,12 +153,12 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                         direction: 'ltr',
                         width: 48,
                         height: 48,
-                        borderRadius: 12,
+                        borderRadius: 8,
                         fontSize: 20,
                     }}
                 />
                 {errors.code && (
-                    <span className="mt-2 block text-center text-red-500">
+                    <span className="mt-2 block text-center text-error-500">
                         {errors.code.message}
                     </span>
                 )}
@@ -161,7 +176,7 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
             </div>
 
             <div className="mx-auto text-[#6D6D6D]">
-                {t('Didnt-get-the-code')}
+                {t('order-cancel-otp-resend-start')}
                 <button
                     type="button"
                     onClick={handleResend}
@@ -171,10 +186,11 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                         className={`font-medium ${
                             isResendEnabled
                                 ? 'cursor-pointer text-primary-600'
-                                : 'text-gray-400'
+                                : 'text-primary-600/80'
                         }`}
                     >
-                        {t('resend')} {isLoading ? '...' : ''}
+                        {t('order-cancel-otp-resend-link')}{' '}
+                        {isLoading ? '...' : ''}
                     </strong>
                 </button>
             </div>
@@ -189,14 +205,14 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                     {t('verify')}
                 </Button>
 
-                <Button
+                {/* <Button
                     type="button"
                     variant="secondary"
                     className="w-full rounded-xl"
                     onClick={handleClose}
                 >
                     {t('cancel')}
-                </Button>
+                </Button> */}
             </div>
         </form>
     )

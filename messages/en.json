@@ -1034,9 +1034,16 @@
     "avatarModal-update-image": "Update Image",
     "confirm-current-phone": "Confirm current phone",
     "confirm-current-phone-description": "For switching to a new number, you need to re-confirm your current phone number (<phone></phone>).",
-    "enter-new-phone-number": "Enter new phone number",
-    "we-will-send-verification-code": "We will send verification code",
-    "verify-its-you": "Verify its you",
-    "enter-captcha-to-continue": "Enter captcha to continue {phone}",
-    "get-code-confirm": "Get verification code"
+    "enter-new-phone-number": "New mobile number",
+    "enter-new-phone-number-placeholder": "Enter your new mobile number.",
+    "we-will-send-verification-code": "We will send you a verification code",
+    "verify-its-you": "Verify security code",
+    "enter-captcha-to-continue": "Due to incorrect code entry, please complete the CAPTCHA to continue.",
+    "get-code-confirm": "Get verification code",
+
+    "verify-current-phone-description": "Enter the 6-digit code sent to your current mobile number <phone></phone>.",
+    "verify-new-phone-description": "Enter the 6-digit code sent to your new mobile number <phone></phone>.",
+    "confirm-current-email": "Confirm current email",
+    "verify-current-email-description": "For switching to a new email, you need to re-confirm your current email (<phone></phone>). Enter the 6-digit code sent to your current email.",
+    "verify-new-email-description": "Enter the 6-digit code sent to your new email <phone></phone>."
 }

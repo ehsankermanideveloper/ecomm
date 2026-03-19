@@ -1,21 +1,16 @@
 'use client'
 
-import {
-    sendCodeToCurrentPhone,
-    verifyCurrentPhone,
-    sendCodeToNewPhone,
-    verifyNewPhone,
-} from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
 import type { FC } from 'react'
 import { useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
-import ConfirmCurrentPhone from './ConfirmCurrentPhone'
-import VerifyCurrentPhoneOTP from './VerifyCurrentPhoneOTP'
+import { useUserProfile, VerifyNewPhoneParams } from '../../_queries'
 import CaptchaForm from './captchaForm'
+import type { ContactType } from './types'
+import ConfirmCurrentPhone from './ConfirmCurrentPhone'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
+import VerifyCurrentPhoneOTP from './VerifyCurrentPhoneOTP'
 import VerifyNewPhoneOTP from './VerifyNewPhoneOTP'
-import useUserData from '@/queries/user/useUserData'
 
 // Step types for the modal flow
 export enum PhoneChangeStep {
@@ -26,147 +21,165 @@ export enum PhoneChangeStep {
     verifyNewOTP = 'verifyNewOTP',
 }
 
+export type { ContactType } from './types'
+
 interface EditPhoneNumberProps {
     handleClose?: () => void
+    /** 'phone' for phone number edit, 'email' for email edit. Default: 'phone' */
+    mode?: ContactType
 }
 
-const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
+const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
+    handleClose,
+    mode = 'phone',
+}) => {
     const { refetch: refetchUserData } = useUserData()
     const [currentStep, setCurrentStep] = useState<PhoneChangeStep>(
-        PhoneChangeStep.confirmCurrent
+        PhoneChangeStep.captcha
     )
     const [verificationToken, setVerificationToken] = useState<string>('')
     const [currentPhoneTTL, setCurrentPhoneTTL] = useState<number>(120)
     const [newPhoneTTL, setNewPhoneTTL] = useState<number>(120)
-    const [newPhoneNumber, setNewPhoneNumber] = useState<string>('')
+    const [newContactValue, setNewContactValue] = useState<string>('')
+
+    const { user } = useUserData()
+    const emailOrPhoneNumber =
+        mode === 'email'
+            ? (user?.user?.email || '')
+            : (user?.user?.phone || '')
+
+    const {
+        sendCodeToCurrent,
+        verifyCurrentPhoneOTP,
+        sendCodeToNew,
+        verifyNewPhoneOTP,
+    } = useUserProfile()
 
     // Step 1: Send code to current phone
-    const sendCodeToCurrent = useMutation({
-        mutationFn: async () => {
-            const response = await sendCodeToCurrentPhone()
-            return response as unknown as {
-                success: boolean
-                snackbar?: { message: string }
-                result?: { ttl: number }
-            }
-        },
-        onSuccess: (data) => {
-            if (data?.success) {
-                setCurrentPhoneTTL(data?.result?.ttl || 120)
-                setCurrentStep(PhoneChangeStep.verifyCurrentOTP)
-            } else {
-                toast.error(data?.snackbar?.message || 'Failed to send code')
-            }
-        },
-        onError: () => {
-            toast.error('Something went wrong!')
-        },
-    })
+    const handleSendCode = () => {
+        sendCodeToCurrent.mutateAsync(emailOrPhoneNumber, {
+            onSuccess: (data) => {
+                if (data?.success) {
+                    setCurrentPhoneTTL(data?.result?.ttl || 120)
+                    setCurrentStep(PhoneChangeStep.verifyCurrentOTP)
+                } else {
+                    toast.error(
+                        data?.snackbar?.message || 'Failed to send code'
+                    )
+                }
+            },
+            onError: () => {
+                toast.error('Something went wrong!')
+            },
+        })
+    }
 
     // Step 2: Verify current phone OTP
-    const verifyCurrentPhoneOTP = useMutation({
-        mutationFn: async (data: { code: string }) => {
-            const response = await verifyCurrentPhone(data)
-            return response as unknown as {
-                success: boolean
-                snackbar?: { message: string }
-                result?: { token: string }
-            }
-        },
-        onSuccess: (data) => {
-            if (data?.success) {
-                setVerificationToken(data?.result?.token || '')
-                setCurrentStep(PhoneChangeStep.newPhoneNumber)
-            } else {
-                // If verification fails, show captcha
-                if (
-                    data?.snackbar?.message?.includes('wrong') ||
-                    data?.snackbar?.message?.includes('incorrect')
-                ) {
+    const handleVerifyCurrent = (code: string) => {
+        verifyCurrentPhoneOTP.mutateAsync(
+            { emailOrPhoneNumber, code },
+            {
+                onSuccess: (data) => {
+                    if (data?.success) {
+                        setVerificationToken(data?.result?.token || '')
+                        setCurrentStep(PhoneChangeStep.newPhoneNumber)
+                    } else {
+                        // If verification fails, show captcha
+                        if (
+                            data?.snackbar?.message?.includes('wrong') ||
+                            data?.snackbar?.message?.includes('incorrect')
+                        ) {
+                            setCurrentStep(PhoneChangeStep.captcha)
+                        }
+                        toast.error(
+                            data?.snackbar?.message || 'Verification failed'
+                        )
+                    }
+                },
+                onError: () => {
+                    toast.error('Something went wrong!')
                     setCurrentStep(PhoneChangeStep.captcha)
-                }
-                toast.error(data?.snackbar?.message || 'Verification failed')
+                },
             }
-        },
-        onError: () => {
-            toast.error('Something went wrong!')
-            setCurrentStep(PhoneChangeStep.captcha)
-        },
-    })
+        )
+    }
 
     // Step 4: Send code to new phone
-    const sendCodeToNew = useMutation({
-        mutationFn: async ({
-            phone,
-            token,
-        }: {
-            phone: string
-            token: string
-        }) => {
-            const response = await sendCodeToNewPhone({ phone, token })
-            return response as unknown as {
-                success: boolean
-                snackbar?: { message: string }
-                result?: { ttl: number }
-            }
-        },
-        onSuccess: (data) => {
-            if (data?.success) {
-                setNewPhoneTTL(data?.result?.ttl || 120)
-                setCurrentStep(PhoneChangeStep.verifyNewOTP)
-            } else {
-                toast.error(
-                    data?.snackbar?.message ||
-                        'Failed to send code to new phone'
-                )
-            }
-        },
-        onError: () => {
-            toast.error('Something went wrong!')
-        },
-    })
+    const handleSendCodeToNew = (emailOrPhoneNumber: string) => {
+        sendCodeToNew.mutateAsync(emailOrPhoneNumber, {
+            onSuccess: (data) => {
+                if (data?.success) {
+                    setNewPhoneTTL(data?.result?.ttl || 120)
+                    setCurrentStep(PhoneChangeStep.verifyNewOTP)
+                } else {
+                    toast.error(
+                        data?.snackbar?.message ||
+                            'Failed to send code to new phone'
+                    )
+                }
+            },
+            onError: () => {
+                toast.error('Something went wrong!')
+            },
+        })
+    }
 
-    // Step 5: Verify new phone OTP
-    const verifyNewPhoneOTP = useMutation({
-        mutationFn: async ({
-            code,
-            token,
-        }: {
-            code: string
-            token: string
-        }) => {
-            const response = await verifyNewPhone({ code, token })
-            return response as unknown as {
-                success: boolean
-                snackbar?: { message: string }
+    // Step 5: Verify new contact OTP
+    const handleVerifyNewContactOTP = ({
+        emailOrPhoneNumber,
+        code,
+    }: VerifyNewPhoneParams) => {
+        verifyNewPhoneOTP.mutateAsync(
+            { emailOrPhoneNumber, code },
+            {
+                onSuccess: (data) => {
+                    if (data?.success) {
+                        toast.success(
+                            data?.snackbar?.message ||
+                                (mode === 'email'
+                                    ? 'Email updated successfully'
+                                    : 'Phone number updated successfully')
+                        )
+                        refetchUserData()
+                        handleClose?.()
+                    } else {
+                        toast.error(
+                            data?.snackbar?.message || 'Verification failed'
+                        )
+                    }
+                },
+                onError: () => {
+                    toast.error('Something went wrong!')
+                },
             }
-        },
-        onSuccess: (data) => {
-            if (data?.success) {
-                toast.success(
-                    data?.snackbar?.message ||
-                        'Phone number updated successfully'
-                )
-                refetchUserData()
-                handleClose?.()
-            } else {
-                toast.error(data?.snackbar?.message || 'Verification failed')
-            }
-        },
-        onError: () => {
-            toast.error('Something went wrong!')
-        },
-    })
+        )
+    }
 
-    // Handle captcha success - go back to verify current phone
-    const handleCaptchaSuccess = () => {
+    // Handle captcha success – OTP sent to current phone, go to verify step
+    const handleCaptchaSuccess = (ttl?: number) => {
+        if (ttl != null) setCurrentPhoneTTL(ttl)
         setCurrentStep(PhoneChangeStep.verifyCurrentOTP)
     }
 
-    // Handle new phone submission
-    const handleNewPhoneSubmit = (phone: string) => {
-        setNewPhoneNumber(phone)
-        sendCodeToNew.mutate({ phone, token: verificationToken })
+    // Handle new contact submission – must use mutation callbacks to advance step
+    const handleNewContactSubmit = (value: string) => {
+        setNewContactValue(value)
+        sendCodeToNew.mutateAsync(value, {
+            onSuccess: (data) => {
+                if (data?.success) {
+                    setNewPhoneTTL(data?.result?.ttl ?? 120)
+                    setCurrentStep(PhoneChangeStep.verifyNewOTP)
+                } else {
+                    toast.error(
+                        data?.snackbar?.message ??
+                            'Failed to send code to new phone'
+                    )
+                }
+            },
+            onError: () => {
+                toast.error('Something went wrong!')
+            },
+        })
     }
 
     // Render current step
@@ -174,7 +187,7 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
         case PhoneChangeStep.confirmCurrent:
             return (
                 <ConfirmCurrentPhone
-                    onConfirm={() => sendCodeToCurrent.mutate()}
+                    onConfirm={handleSendCode}
                     isLoading={sendCodeToCurrent.isPending}
                     handleClose={handleClose}
                 />
@@ -183,12 +196,11 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
         case PhoneChangeStep.verifyCurrentOTP:
             return (
                 <VerifyCurrentPhoneOTP
+                    contactType={mode}
                     ttl={currentPhoneTTL}
-                    onVerify={(code: string) =>
-                        verifyCurrentPhoneOTP.mutate({ code })
-                    }
+                    onVerify={(code: string) => handleVerifyCurrent(code)}
                     isLoading={verifyCurrentPhoneOTP.isPending}
-                    onResend={() => sendCodeToCurrent.mutate()}
+                    onResend={handleSendCode}
                     handleClose={handleClose}
                 />
             )
@@ -196,15 +208,18 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
         case PhoneChangeStep.captcha:
             return (
                 <CaptchaForm
+                    emailOrPhoneNumber={emailOrPhoneNumber}
                     onSuccess={handleCaptchaSuccess}
                     handleClose={handleClose}
+                    contactType={mode}
                 />
             )
 
         case PhoneChangeStep.newPhoneNumber:
             return (
                 <GetPhoneNumberForm
-                    onSubmit={handleNewPhoneSubmit}
+                    contactType={mode}
+                    onSubmit={handleNewContactSubmit}
                     isLoading={sendCodeToNew.isPending}
                     handleClose={handleClose}
                 />
@@ -213,23 +228,20 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({ handleClose }) => {
         case PhoneChangeStep.verifyNewOTP:
             return (
                 <VerifyNewPhoneOTP
+                    contactType={mode}
                     ttl={newPhoneTTL}
                     onVerify={(code: string) =>
-                        verifyNewPhoneOTP.mutate({
+                        handleVerifyNewContactOTP({
+                            emailOrPhoneNumber: newContactValue,
                             code,
-                            token: verificationToken,
                         })
                     }
                     isLoading={verifyNewPhoneOTP.isPending}
                     onResend={() =>
-                        newPhoneNumber &&
-                        sendCodeToNew.mutate({
-                            phone: newPhoneNumber,
-                            token: verificationToken,
-                        })
+                        newContactValue && handleSendCodeToNew(newContactValue)
                     }
                     handleClose={handleClose}
-                    phone={newPhoneNumber}
+                    phone={newContactValue}
                 />
             )
 

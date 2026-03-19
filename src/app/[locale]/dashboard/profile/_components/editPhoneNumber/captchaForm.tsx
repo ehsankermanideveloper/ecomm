@@ -1,20 +1,25 @@
-'use client'
-
+import type { ContactType } from './types'
+import { FormType } from '@/components/auth/AuthModal'
+import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import ShowCaptcha from '@/components/ShowCaptcha/ShowCaptcha'
 import { Button } from '@/components/ui/button'
-import { sendCodeToCurrentPhone } from '@/queries/user/getUserData'
+import useResponsive from '@/lib/useResponsive'
+import { sendOTP } from '@/queries/auth'
 import { useMutation } from '@tanstack/react-query'
 import { Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, type FC } from 'react'
+import { useCallback, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
-import useUserData from '@/queries/user/useUserData'
 
 interface CaptchaFormProps {
-    onSuccess?: () => void
+    /** When provided (e.g. edit-phone flow), used instead of URL params and onSuccess is called on success */
+    emailOrPhoneNumber?: string
+    onSuccess?: (ttl?: number) => void
     handleClose?: () => void
+    /** 'phone' or 'email' – used for title/description. Defaults to 'phone' when emailOrPhoneNumber looks like email */
+    contactType?: ContactType
 }
 
 interface IFormInput {
@@ -22,85 +27,116 @@ interface IFormInput {
     captchaKey: string
 }
 
-const CaptchaForm: FC<CaptchaFormProps> = ({ onSuccess, handleClose }) => {
+const CaptchaForm: FC<CaptchaFormProps> = ({
+    emailOrPhoneNumber: emailOrPhoneNumberProp,
+    onSuccess,
+    handleClose,
+    contactType = 'phone',
+}) => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const [uid, setUid] = useState<string>()
-    const { user } = useUserData()
-    const currentPhone = user?.user?.phone || ''
+
+    const { param, setParamsFn } = useParams()
+
+    const phone =
+        emailOrPhoneNumberProp ?? param(ParamsEnum.emailOrPhoneNumber) ?? ''
 
     const {
         register,
         handleSubmit,
         setError,
+        clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
 
     const sendOTPCode = useMutation({
-        mutationFn: sendCodeToCurrentPhone,
+        mutationFn: (data: { captchaCode: string; captchaKey: string }) =>
+            sendOTP({
+                emailOrPhoneNumber: phone,
+                captchaCode: data.captchaCode,
+                captchaKey: data.captchaKey,
+            }),
         onSuccess: (data) => {
             if (data?.success) {
-                onSuccess?.()
+                if (onSuccess) {
+                    onSuccess(data?.result?.ttl)
+                } else {
+                    setParamsFn({ formType: FormType.getVerificationCode })
+                }
             } else {
                 setError('captchaCode', {
                     type: 'manual',
-                    message: data?.snackbar?.message || 'Failed to send code',
+                    message: data?.snackbar?.message ?? t('captcha-code'),
                 })
+                setUid(uuidv4())
             }
         },
-        onError: () => {
+        onError: (err: Error) => {
             setError('captchaCode', {
                 type: 'manual',
-                message: 'Something went wrong!',
+                message: err.message,
             })
+            setUid(uuidv4())
         },
     })
 
-    const getUid = () => {
-        const newUid = uuidv4()
-        setUid(newUid)
-    }
+    const refreshCaptcha = useCallback(() => {
+        setUid(uuidv4())
+        clearErrors('captchaCode')
+    }, [clearErrors])
 
     useEffect(() => {
-        getUid()
+        setUid(uuidv4())
     }, [])
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        // For now, just call onSuccess since captcha verification is handled differently
-        // In a real implementation, you would send the captcha code to the API
-        onSuccess?.()
+    const onSubmit: SubmitHandler<IFormInput> = (data, e) => {
+        e?.preventDefault()
+        if (!phone) {
+            setError('captchaCode', {
+                type: 'manual',
+                message: t('message-email-required'),
+            })
+            return
+        }
+        sendOTPCode.mutate({
+            captchaCode: data.captchaCode,
+            captchaKey: uid || '',
+        })
     }
+
+    const titleKey =
+        contactType === 'email' ? 'edit-email' : 'edit-phone-number'
+    const descriptionKey =
+        contactType === 'email' ? 'edit-description' : 'enter-captcha-to-continue'
 
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex w-full flex-col gap-6 max-md:h-full"
         >
-            <div className="flex flex-col items-center gap-2 text-center">
-                <h3 className="text-lg font-semibold text-grayscale-950">
-                    {t('verify-its-you')}
-                </h3>
-                <p className="text-sm text-grayscale-700">
-                    {t.rich('enter-captcha-to-continue', {
-                        phone: () => (
-                            <span className="text-primary-500" dir="ltr">
-                                {currentPhone}
-                            </span>
-                        ),
-                    })}
-                </p>
-            </div>
-
+            {isDesktop && (
+                <div>
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t(titleKey)}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t(descriptionKey)}
+                    </p>
+                </div>
+            )}
             <section className="flex w-full flex-row items-center justify-center gap-5">
                 <ShowCaptcha uid={uid} />
                 <Button
-                    variant={'outline'}
-                    onClick={getUid}
+                    type="button"
+                    variant="outline"
+                    onClick={refreshCaptcha}
                     className="h-10 w-10 p-1 text-primary-600"
+                    aria-label={t('captcha-code')}
                 >
                     <Refresh size={20} />
                 </Button>
             </section>
-
             <div className="flex w-full flex-col">
                 <InputWithActionButton
                     style={{ direction: 'ltr' }}
@@ -115,28 +151,15 @@ const CaptchaForm: FC<CaptchaFormProps> = ({ onSuccess, handleClose }) => {
                     </span>
                 )}
             </div>
-
-            <div className="flex flex-col gap-3">
-                <Button
-                    disabled={sendOTPCode?.isPending}
-                    type="submit"
-                    variant="default"
-                    className="w-full rounded-xl max-md:mt-auto"
-                >
-                    {t('submit')}
-                </Button>
-
-                <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full rounded-xl"
-                    onClick={handleClose}
-                >
-                    {t('cancel')}
-                </Button>
-            </div>
+            <Button
+                disabled={sendOTPCode.isPending}
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl max-md:mt-auto"
+            >
+                {t('get-code')}
+            </Button>
         </form>
     )
 }
-
 export default CaptchaForm

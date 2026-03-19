@@ -7,8 +7,10 @@ import OtpInput from 'react-otp-input'
 import CircularTimer from '../CircularTimer'
 import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
+import type { ContactType } from './types'
 
 interface VerifyNewPhoneOTPProps {
+    contactType?: ContactType
     ttl: number
     onVerify: (code: string) => void
     isLoading: boolean
@@ -22,6 +24,7 @@ interface IFormInput {
 }
 
 const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
+    contactType = 'phone',
     ttl,
     onVerify,
     isLoading,
@@ -88,16 +91,25 @@ const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
         >
             <div className="flex flex-col items-center gap-2 text-center">
                 <h3 className="text-lg font-semibold text-grayscale-950">
-                    {t('verify-new-phone')}
+                    {t(
+                        contactType === 'email'
+                            ? 'verify-new-email'
+                            : 'verify-new-phone'
+                    )}
                 </h3>
                 <p className="text-sm text-grayscale-700">
-                    {t.rich('enter-code-sent-to-new', {
-                        phone: () => (
-                            <span className="text-primary-500" dir="ltr">
-                                {phone}
-                            </span>
-                        ),
-                    })}
+                    {t.rich(
+                        contactType === 'email'
+                            ? 'verify-new-email-description'
+                            : 'verify-new-phone-description',
+                        {
+                            phone: () => (
+                                <span className="text-primary-500" dir="ltr">
+                                    {phone}
+                                </span>
+                            ),
+                        }
+                    )}
                 </p>
             </div>
 
@@ -153,7 +165,7 @@ const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
             </div>
 
             <div className="mx-auto text-[#6D6D6D]">
-                {t('Didnt-get-the-code')}
+                {t('order-cancel-otp-resend-start')}
                 <button
                     type="button"
                     onClick={handleResend}
@@ -166,7 +178,8 @@ const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
                                 : 'text-gray-400'
                         }`}
                     >
-                        {t('resend')} {isLoading ? '...' : ''}
+                        {t('order-cancel-otp-resend-link')}{' '}
+                        {isLoading ? '...' : ''}
                     </strong>
                 </button>
             </div>
@@ -181,14 +194,14 @@ const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
                     {t('verify')}
                 </Button>
 
-                <Button
+                {/* <Button
                     type="button"
                     variant="secondary"
                     className="w-full rounded-xl"
                     onClick={handleClose}
                 >
                     {t('cancel')}
-                </Button>
+                </Button> */}
             </div>
         </form>
     )
