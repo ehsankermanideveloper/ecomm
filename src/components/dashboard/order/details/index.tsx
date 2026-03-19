@@ -1,5 +1,4 @@
 'use client'
-import ButtonModal from '@/components/buttons/modal'
 import CardOrderOnDetails from '@/components/cards/CardOrder/CardOrderOnDetails'
 import Modal from '@/components/modals/modal'
 import ModalOrderReturn from '@/components/modals/order-return'
@@ -9,7 +8,6 @@ import { cn } from '@/lib/utils'
 import cancelOrder from '@/queries/order/cancelOrder'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import { useMutation } from '@tanstack/react-query'
-import { format } from 'date-fns'
 import { More, Trash } from 'iconsax-react'
 import { useParams, useRouter } from 'next/navigation'
 import {
@@ -24,6 +22,7 @@ import {
 import BankPaymentConfirmation from '@/components/checkout/paymentPending/BankPaymentConfirmation'
 import BackButtonMobile from '@/components/mobileLayout/BackButtonMobile'
 import Modal2 from '@/components/modals/modal2'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,14 +34,13 @@ import toCamelCaseCase from '@/lib/toCamelCaseCase'
 import { OrderItems, OrderStatusTypeEnum } from '@/queries/order/type'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
+import useOrderList from '@/queries/order/useOrderCount'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { useTranslations } from 'next-intl'
 import BankTransferTable from '../bankTransfer/table'
+import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
 import CardOrderShipping from '../shipping'
 import ShowFieldValue from './ShowFieldValue'
-import useOrderList from '@/queries/order/useOrderCount'
-import CreateStripePaymentLink from '../createPaymentLink/CreateStripePaymentLink'
-import ShowDateAndTime from '@/components/ShowDateAndTime'
 
 type CardOrderContext = {
     repurchase: boolean
@@ -373,7 +371,7 @@ export default function OrderDetails() {
                             fieldTitle={`${t('phone-number')}:`}
                             fieldValue={address?.phone}
                         />
-                        <ShowFieldValue
+                        {/* <ShowFieldValue
                             fieldTitle={`${t('country')}:`}
                             className="gap-6 lg:gap-0"
                             fieldValue={address?.country.name}
@@ -387,7 +385,7 @@ export default function OrderDetails() {
                             fieldTitle={`${t('city')}:`}
                             className="gap-6 lg:gap-0"
                             fieldValue={address?.city.name}
-                        />
+                        /> */}
                         <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
