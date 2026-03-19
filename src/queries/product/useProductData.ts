@@ -118,13 +118,7 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     const productData = useSelector(
         (state: RootState) => state?.productOption?.productData
     )
-    const suggestedProductInstances = useSelector(
-        (state: RootState) =>
-            state?.productOption?.productData?.suggestedProductInstances
-    )
-    const productData = useSelector(
-        (state: RootState) => state?.productOption?.productData
-    )
+
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ['', slug],
