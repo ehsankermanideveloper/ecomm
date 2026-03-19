@@ -68,6 +68,7 @@ export default function CardOrderOnDetails({
                         <OrderItemOnList
                             key={`order-list-${index}`}
                             {...item}
+                            link={`/product/${item.productInstance?.slug}`}
                         />
                     ))}
                 </div>

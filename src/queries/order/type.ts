@@ -56,7 +56,8 @@ export type OrderItems = {
     store?: {
         name?: string
         code?: string
-    }
+    },
+    link?:string
 }
 
 export type AddressOrder = {
