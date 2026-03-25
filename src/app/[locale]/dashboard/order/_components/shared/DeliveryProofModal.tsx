@@ -3,10 +3,11 @@
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Badge } from '@/components/ui/badge'
 import { TruckTick } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import useResponsive from '@/lib/useResponsive'
 import { useMemo } from 'react'
+import { formatDateStandard } from '@/lib/utils'
 
 // ============================================================================
 // Types (matches API: GET /v1/orders/proof-of-delivery/:orderCode)
@@ -20,7 +21,7 @@ export interface DeliveryProofData {
     trackingNumber: string
     weight: number
     weightUnit: string
-    deliveryAt?: string
+    deliveredAt: string
     proofImage?: string
 }
 
@@ -43,13 +44,12 @@ const DeliveryProofModal = ({
 }: DeliveryProofModalProps) => {
     const t = useTranslations()
     const { isDesktop: responsiveIsDesktop } = useResponsive()
+    const locale=useLocale();
 
     const isDesktop = useMemo(() => responsiveIsDesktop, [responsiveIsDesktop])
 
     const weightDisplay =
-        data != null
-            ? `${data.weight} ${data.weightUnit || 'kg'}`
-            : ''
+        data != null ? `${data.weight} ${data.weightUnit || 'kg'}` : ''
 
     const infoItems = data
         ? [
@@ -57,14 +57,11 @@ const DeliveryProofModal = ({
                   key: t('order-delivery-proof-order-id'),
                   value: `#${data.orderCode}`,
               },
-              ...(data.deliveryAt
-                  ? [
-                        {
-                            key: t('order-delivery-proof-delivery-date'),
-                            value: data.deliveryAt,
-                        },
-                    ]
-                  : []),
+
+              {
+                  key: t('order-delivery-proof-delivery-date'),
+                  value: formatDateStandard(data.deliveredAt,locale),
+              },
               {
                   key: t('order-delivery-proof-recipient-name'),
                   value: data.deliveredTo,
@@ -135,9 +132,12 @@ const DeliveryProofModal = ({
                                 {/* Delivery Status with Badge */}
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm font-semibold text-grayscale-600">
-                                        {t('order-delivery-proof-delivery-status')}:
+                                        {t(
+                                            'order-delivery-proof-delivery-status'
+                                        )}
+                                        :
                                     </span>
-                                    <Badge className="bg-success-50 text-success-600 border border-success-200 hover:bg-success-100 rounded">
+                                    <Badge className="rounded border border-success-200 bg-success-50 text-success-600 hover:bg-success-100">
                                         {data.deliveryLabel}
                                     </Badge>
                                 </div>
@@ -167,7 +167,9 @@ const DeliveryProofModal = ({
                                     <div className="relative aspect-video w-full overflow-hidden rounded-lg">
                                         <Image
                                             src={data.proofImage}
-                                            alt={t('order-delivery-proof-image-alt')}
+                                            alt={t(
+                                                'order-delivery-proof-image-alt'
+                                            )}
                                             fill
                                             className="object-cover"
                                         />
