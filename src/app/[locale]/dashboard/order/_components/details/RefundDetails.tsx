@@ -8,12 +8,17 @@ import {
     AccordionTrigger,
 } from '@/components/ui/accordion'
 import Divider from '@/components/divider'
+import { formatDateStandard } from '@/lib/utils'
+import { useLocale, useTranslations } from 'next-intl'
 
 interface RefundDetailsProps {
     refunds: Refunds
 }
 
 const RefundDetails = ({ refunds }: RefundDetailsProps) => {
+    const t = useTranslations()
+    const locale = useLocale()
+
     // Check if refunds exist
     if (!refunds) return null
 
@@ -70,20 +75,18 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
     const totalDeductions = calculateTotalDeductions()
     const totalDeductionsPrice = buildFormattedPrice(totalDeductions)
 
-    // Get refund method text
     const getRefundMethodText = (method: string) => {
         switch (method) {
             case 'bank_transfer':
-                return 'انتقال بانکی'
+                return t('order-cancel-refund-method-bank-transfer')
             default:
                 return method
         }
     }
 
-    // Format date
-    const formatDate = (dateString: string) => {
+    const formatRefundDate = (dateString: string) => {
         if (!dateString) return ''
-        return dateString.split('T')[0]
+        return formatDateStandard(dateString, locale)
     }
 
     // Check if refund type is full
@@ -94,7 +97,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
             <AccordionItem value="refund-details" className="border-none p-2">
                 <AccordionTrigger className="no-underline hover:no-underline">
                     <span className="text-lg font-semibold text-grayscale-950">
-                        جزئیات بازپرداخت
+                        {t('order-refund-details-title')}
                     </span>
                 </AccordionTrigger>
                 <AccordionContent>
@@ -103,7 +106,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                             {/* بازپرداخت از طریق - Always show */}
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    بازپرداخت از طریق:
+                                    {t('order-refund-via-label')}
                                 </span>
                                 <span className="text-sm font-bold text-grayscale-950">
                                     {getRefundMethodText(refunds.method)}
@@ -114,7 +117,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                             {isFullRefund ? (
                                 <div className="mb-3 flex items-center justify-between">
                                     <span className="text-sm font-bold text-grayscale-950">
-                                        مبلغ قابل بازپرداخت:
+                                        {t('order-refund-amount-refundable')}
                                     </span>
                                     <ShowPrice
                                         price={refundableAmount}
@@ -127,7 +130,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                                     {/* مبلغ پرداخت شده */}
                                     <div className="mb-3 flex items-center justify-between">
                                         <span className="text-sm text-grayscale-700">
-                                            مبلغ پرداخت شده:
+                                            {t('order-refund-amount-paid')}
                                         </span>
                                         <ShowPrice
                                             price={orderPaidAmount}
@@ -140,7 +143,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                                         <>
                                             <div className="mb-3 flex items-center justify-between">
                                                 <span className="text-sm text-grayscale-700">
-                                                    کسورات:
+                                                    {t('order-refund-deductions-label')}
                                                 </span>
                                                 <ShowPrice
                                                     price={totalDeductionsPrice}
@@ -154,7 +157,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                                     {/* مبلغ بازپرداخت شده */}
                                     <div className="mb-3 flex items-center justify-between">
                                         <span className="text-sm text-grayscale-700">
-                                            مبلغ بازپرداخت شده:
+                                            {t('order-refund-amount-issued')}
                                         </span>
                                         <ShowPrice
                                             price={issuedRefundAmount}
@@ -165,7 +168,7 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                                     {/* مبلغ قابل بازپرداخت */}
                                     <div className="mb-3 flex items-center justify-between">
                                         <span className="text-sm font-bold text-grayscale-950">
-                                            مبلغ قابل بازپرداخت:
+                                            {t('order-refund-amount-refundable')}
                                         </span>
                                         <ShowPrice
                                             price={refundableAmount}
@@ -181,13 +184,13 @@ const RefundDetails = ({ refunds }: RefundDetailsProps) => {
                             <div className="mt-3 flex flex-col gap-3">
                                 <div className="flex flex-row items-center justify-between">
                                     <span className="text-sm text-grayscale-700">
-                                        {formatDate(refunds.createdAt || '')}-
-                                        پرداخت از طریق{' '}
+                                        {formatRefundDate(refunds.createdAt || '')}{' '}
+                                        — {t('order-payment-via')}{' '}
                                         {getRefundMethodText(refunds.method)}
                                     </span>
                                     <div className="flex items-center gap-3">
                                         <button className="text-sm font-semibold text-primary-600 underline">
-                                            جزئیات
+                                            {t('details')}
                                         </button>
                                         <ShowPrice
                                             price={issuedRefundAmount}

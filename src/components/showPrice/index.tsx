@@ -3,7 +3,6 @@ import { cn } from '@/lib/utils'
 import { FormattedPrice } from '@/queries/types'
 import { useTranslations } from 'next-intl'
 import { Badge } from '../ui/badge'
-import { Button } from '../ui/button'
 import { Skeleton } from '../ui/skeleton'
 type ShowPriceType = {
     price?: FormattedPrice
@@ -24,7 +23,7 @@ export default function ShowPrice(props: ShowPriceType) {
                         className
                     )}
                 >
-                    <span>{price?.afterDiscount?.value}</span>
+                    <span>{price?.afterDiscount?.value.toLocaleString()}</span>
                     <span>{price?.afterDiscount?.currency?.symbol}</span>
                 </div>
 
@@ -33,7 +32,7 @@ export default function ShowPrice(props: ShowPriceType) {
                         'flex items-center justify-start gap-1 text-sm font-medium text-grayscale-700 line-through lg:font-semibold'
                     )}
                 >
-                    <span>{price?.fixed?.value}</span>
+                    <span>{price?.fixed?.value.toLocaleString()}</span>
                     <span>{price?.fixed?.currency?.symbol}</span>
                 </div>
 
@@ -58,7 +57,7 @@ export default function ShowPrice(props: ShowPriceType) {
                     className
                 )}
             >
-                <span {...props}>{price?.fixed?.value}</span>
+                <span {...props}>{Number(price?.fixed?.value).toLocaleString()}</span>
                 <span>{price?.fixed?.currency?.symbol}</span>
             </div>
         )

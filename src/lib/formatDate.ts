@@ -3,7 +3,7 @@ import moment from 'moment-jalaali'
 /**
  * Format date to: dd / mm / yyyy (e.g., "09 / 05 / 2024")
  */
-export const formatDate = (isoDate: string): string => {
+export const formatDate = (isoDate: string, locale: string): string => {
     const date = new Date(isoDate)
     const day = String(date.getDate()).padStart(2, '0')
     const month = String(date.getMonth() + 1).padStart(2, '0')

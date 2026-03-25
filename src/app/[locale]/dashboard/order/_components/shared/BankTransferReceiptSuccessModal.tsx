@@ -95,7 +95,7 @@ function SuccessFormContent({
                 </p>
 
                 {/* Full Divider after description */}
-                <div className="-mx-2 lg:-mx-6 h-px bg-grayscale-100" />
+                <div className="lg:-mx-6 h-px bg-grayscale-100" />
                 {/* Key-Value Pairs */}
             <div className="my-6 flex flex-col gap-3">
                 {/* Reference Number */}

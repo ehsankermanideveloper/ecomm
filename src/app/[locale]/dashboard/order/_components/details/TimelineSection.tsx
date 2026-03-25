@@ -2,6 +2,7 @@ import { Input, TextArea } from '@/components/form'
 import Pdf from '@/components/icons/pdf'
 import { Button } from '@/components/ui/button'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { PiUpload } from 'react-icons/pi'
 
 interface TimelineSectionProps {
@@ -27,31 +28,33 @@ const TimelineSection = ({
     onFileUpload,
     timelineEntry,
 }: TimelineSectionProps) => {
+    const t = useTranslations()
+
     return (
         <div className="w-full rounded-2xl bg-white p-3">
             <h3 className="mb-4 text-lg font-semibold text-grayscale-900">
-                جدول زمانی
+                {t('order-timeline-title')}
             </h3>
             <div className="mb-4">
                 <Input
                     className="text-sm text-grayscale-700 placeholder:text-grayscale-700"
-                    label="عنوان"
-                    placeholder="عنوان را وارد کنید"
+                    label={t('order-timeline-field-title')}
+                    placeholder={t('order-timeline-title-placeholder')}
                 />
             </div>
             <div className="mb-4">
                 <TextArea
                     className="text-grayscale-700 placeholder:text-grayscale-700"
-                    label="توضیحات"
+                    label={t('order-timeline-field-description')}
                     rows={4}
-                    placeholder="توضیحات را وارد نمایید..."
+                    placeholder={t('order-timeline-description-placeholder')}
                 />
             </div>
             <div className="mb-6 flex items-center gap-3">
-                <Button>ارسال</Button>
+                <Button>{t('order-timeline-submit')}</Button>
                 <Button variant={'secondary'} className="gap-1">
                     <PiUpload />
-                    <span>پیوست فایل</span>
+                    <span>{t('order-timeline-attach-file')}</span>
                 </Button>
             </div>
             <div className="orderDetailDescription relative flex flex-col pr-12">
@@ -63,7 +66,7 @@ const TimelineSection = ({
                         <Image
                             className="overflow-hidden rounded-[50%]"
                             src={timelineEntry.userAvatar}
-                            alt="user avatar"
+                            alt={t('order-timeline-user-avatar-alt')}
                             width={20}
                             height={20}
                         />
@@ -79,7 +82,7 @@ const TimelineSection = ({
                     </p>
                     <div className="flex flex-col items-start gap-3">
                         <span className="text-xs font-semibold text-grayscale-700">
-                            تصاویر:
+                            {t('order-timeline-images-label')}
                         </span>
                         <div className="flex items-center gap-2">
                             {timelineEntry.images.map((image, index) => (
@@ -89,7 +92,7 @@ const TimelineSection = ({
                                 >
                                     <Image
                                         src={image}
-                                        alt="product image"
+                                        alt={t('order-timeline-product-image-alt')}
                                         width={30}
                                         height={30}
                                     />
@@ -99,7 +102,7 @@ const TimelineSection = ({
                     </div>
                     <div className="flex flex-col gap-2">
                         <span className="text-xs font-semibold text-grayscale-700">
-                            پیوست ها:
+                            {t('order-timeline-attachments-label')}
                         </span>
                         <div className="flex w-[60%] cursor-pointer items-center gap-2 rounded-xl border border-grayscale-200 p-2">
                             <Pdf />

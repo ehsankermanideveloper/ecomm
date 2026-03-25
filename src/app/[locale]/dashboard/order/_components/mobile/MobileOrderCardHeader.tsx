@@ -1,24 +1,25 @@
 'use client'
-import ShowPrice from '@/components/showPrice'
-import { ArrowLeft2 } from 'iconsax-react'
+import { Badge } from '@/components/ui/badge'
+import { formatDateStandard } from '@/lib/utils'
+import useDir from '@/hooks/useDir'
 import { ResultOrder } from '@/queries/order/type'
 import { OrderTabEnum } from '@/queries/order/useOrderCount'
+import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Badge } from '@/components/ui/badge'
-import { formatDateByLocale } from '@/lib/formatDate'
 import { getVariantStyles } from '../../_utils/variantUtils'
 
 interface MobileOrderCardHeaderProps extends ResultOrder {}
 
 /**
  * MobileOrderCardHeader - Header of the mobile order card
- * Shows order number and total amount with ArrowLeft icon at the end
+ * Shows order number and total amount with a directional chevron at the end (RTL: ArrowLeft2, LTR: ArrowRight2)
  * Also displays estimated delivery time and status badges below
  */
 const MobileOrderCardHeader = (props: MobileOrderCardHeaderProps) => {
     const { orderCode, cart, statuses, orderTab } = props
     const t = useTranslations()
     const locale = useLocale()
+    const dir = useDir()
 
     // Get styles based on variant from API
     const deliveryStatus = getVariantStyles(
@@ -32,7 +33,7 @@ const MobileOrderCardHeader = (props: MobileOrderCardHeaderProps) => {
     const getEstimatedDeliveryDate = () => {
         const dateToUse = cart?.scheduleDate
         if (dateToUse) {
-            return formatDateByLocale(dateToUse, locale)
+            return formatDateStandard(dateToUse, locale)
         }
         return t('date-unknown')
     }
@@ -53,10 +54,17 @@ const MobileOrderCardHeader = (props: MobileOrderCardHeaderProps) => {
                     </span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <ArrowLeft2
-                        className="cursor-pointer text-grayscale-950"
-                        size={20}
-                    />
+                    {dir === 'rtl' ? (
+                        <ArrowLeft2
+                            className="cursor-pointer text-grayscale-950"
+                            size={20}
+                        />
+                    ) : (
+                        <ArrowRight2
+                            className="cursor-pointer text-grayscale-950"
+                            size={20}
+                        />
+                    )}
                 </div>
             </div>
 

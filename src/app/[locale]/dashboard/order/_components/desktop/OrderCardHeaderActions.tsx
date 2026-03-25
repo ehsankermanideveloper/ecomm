@@ -1,23 +1,24 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { useParams, usePathname } from 'next/navigation'
-import { useLocale, useTranslations } from 'next-intl'
 import { More } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useParams, usePathname } from 'next/navigation'
+import { useMemo, useState } from 'react'
 
 import PopoverCustom from '@/components/popover'
 import ShowPrice from '@/components/showPrice'
 import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { formatDateByLocale } from '@/lib/formatDate'
 import { Link } from '@/navigation'
 import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
-import { formatDateByLocale, formatDateToPersian } from '@/lib/formatDate'
 import { getDefaultBankTransferAmount } from '../../_utils/getDefaultBankTransferAmount'
 
-import CancelOrderDialog from '../shared/cancel-order/CancelOrderModal'
-import WriteReviewModal from '../shared/WriteReviewModal'
-import InvoiceModal, { InvoiceData } from '../shared/InvoiceModal'
-import BankTransferReceiptModal from '../shared/BankTransferReceiptModal'
 import { Button } from '@/components/ui/button'
+import { formatDateStandard } from '@/lib/utils'
+import BankTransferReceiptModal from '../shared/BankTransferReceiptModal'
+import CancelOrderDialog from '../shared/cancel-order/CancelOrderModal'
+import InvoiceModal, { InvoiceData } from '../shared/InvoiceModal'
+import WriteReviewModal from '../shared/WriteReviewModal'
 
 interface OrderCardHeaderActionsProps extends ResultOrder {
     onCancelSuccess?: () => void
@@ -227,15 +228,6 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         t,
     ])
 
-    // Format date by locale: fa/ps → 1404/05/21 (Jalali), en → 2026/06/21 (Gregorian)
-    const formatDate = (dateString: string) => {
-        try {
-            return formatDateByLocale(dateString, locale)
-        } catch {
-            return dateString
-        }
-    }
-
     return (
         <>
             <div className="flex flex-col gap-5 p-2">
@@ -281,7 +273,7 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                                 className="text-sm text-grayscale-950"
                                 style={{ direction: 'ltr' }}
                             >
-                                {formatDate(createdAt)}
+                                {formatDateStandard(createdAt,locale)}
                             </span>
                         </div>
                         <div className="flex items-center gap-2">

@@ -1,10 +1,11 @@
 'use client'
 
-import React from 'react'
-import { ArrowRight } from 'iconsax-react'
-import { useRouter } from 'next/navigation'
 import ResponsiveMenu from '@/components/ui/responsive-menu'
+import useDir from '@/hooks/useDir'
+import { ArrowLeft, ArrowRight } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
+import React from 'react'
 
 interface MobileOrderDetailHeaderProps {
     className?: string
@@ -29,6 +30,8 @@ const MobileOrderDetailHeader = ({
 }: MobileOrderDetailHeaderProps) => {
     const router = useRouter()
     const t = useTranslations()
+    const dir = useDir()
+    /** RTL: back is visually to the right; LTR: back is to the left */
 
     const handleBack = () => {
         router.back()
@@ -45,7 +48,11 @@ const MobileOrderDetailHeader = ({
                     className="cursor-pointer"
                     onClick={handleBack}
                 >
-                    <ArrowRight size={24} className="text-gray-900" />
+                    {dir === 'rtl' ? (
+                        <ArrowRight size={24} className="text-gray-900" />
+                    ) : (
+                        <ArrowLeft size={24} className="text-gray-900" />
+                    )}
                 </button>
                 <span className="text-lg font-bold text-grayscale-950">
                     {t('order-details')}

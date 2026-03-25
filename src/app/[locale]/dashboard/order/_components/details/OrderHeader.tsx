@@ -1,13 +1,13 @@
 'use client'
 import { Badge } from '@/components/ui/badge'
-import { ArrowRight } from 'iconsax-react'
-import { useRouter } from 'next/navigation'
-import { getVariantBadgeClassName } from '../../_utils/variantUtils'
-import { useState } from 'react'
+import useDir from '@/hooks/useDir'
+import { ArrowLeft, ArrowLeft2, ArrowRight, ArrowRight2 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import DeliveryProofModal, {
-    DeliveryProofData,
-} from '../shared/DeliveryProofModal'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { getVariantBadgeClassName } from '../../_utils/variantUtils'
+import DeliveryProofModal from '../shared/DeliveryProofModal'
+import { useOrderDetailsDelivery } from '@/queries/order/useOrderDetails'
 
 interface OrderHeaderProps {
     orderId: string
@@ -18,7 +18,6 @@ interface OrderHeaderProps {
     estimatedDelivery: string
     orderDate: string
     isDelivered?: boolean
-    deliveryProofData?: DeliveryProofData
 }
 
 const OrderHeader = ({
@@ -27,10 +26,13 @@ const OrderHeader = ({
     estimatedDelivery,
     orderDate,
     isDelivered = false,
-    deliveryProofData,
 }: OrderHeaderProps) => {
     const router = useRouter()
     const t = useTranslations()
+    const dir = useDir()
+    const deliveryDetail = useOrderDetailsDelivery(orderId, {
+        enabled: isDelivered,
+    })
     const [isDeliveryProofModalOpen, setIsDeliveryProofModalOpen] =
         useState(false)
 
@@ -55,10 +57,14 @@ const OrderHeader = ({
                         className="hidden cursor-pointer lg:block"
                         onClick={handleBack}
                     >
-                        <ArrowRight size={25} />
+                         {dir === 'rtl' ? (
+                        <ArrowRight size={24} className="text-gray-900" />
+                    ) : (
+                        <ArrowLeft size={24} className="text-gray-900" />
+                    )}
                     </button>
                     <span className="text-base font-bold text-grayscale-950 lg:text-lg">
-                        شناسه سفارش:
+                        {t('order-order-id-label')}
                     </span>
                     <span className="text-base font-bold text-grayscale-950 lg:text-lg">
                         #{orderId}
@@ -67,22 +73,24 @@ const OrderHeader = ({
 
                 {/* Badges - Desktop: inline, Mobile: stacked below */}
                 <div className="flex flex-col items-end gap-2">
-                   <div className="flex flex-wrap gap-2">
-                     {statusBadges.map((badge, index) => (
-                        <Badge
-                            key={index}
-                            className={getVariantBadgeClassName(badge.variant)}
-                        >
-                            {badge.text}
-                        </Badge>
-                    ))}
-                   </div>
+                    <div className="flex flex-wrap gap-2">
+                        {statusBadges.map((badge, index) => (
+                            <Badge
+                                key={index}
+                                className={getVariantBadgeClassName(
+                                    badge.variant
+                                )}
+                            >
+                                {badge.text}
+                            </Badge>
+                        ))}
+                    </div>
                     {/* Delivery Proof Button - Only show when order is delivered */}
-                    {isDelivered && deliveryProofData && (
+                    {isDelivered && (
                         <button
                             type="button"
                             onClick={handleViewDeliveryProof}
-                            className="w-fit cursor-pointer text-sm font-medium text-primary-500 hover:text-primary-600 underline"
+                            className="w-fit cursor-pointer text-sm font-medium text-primary-500 underline hover:text-primary-600"
                         >
                             {t('order-delivery-proof-button')}
                         </button>
@@ -94,25 +102,27 @@ const OrderHeader = ({
             <div className="flex w-full items-center gap-2">
                 <div className="flex items-center gap-2 after:h-[12px] after:w-[1px] after:bg-grayscale-700">
                     <span className="text-xs text-grayscale-700">
-                        زمان تقریبی رسیدن:
+                        {t('order-estimated-delivery-time')}
                     </span>
                     <span className="text-xs text-grayscale-700">
                         {estimatedDelivery}
                     </span>
                 </div>
-                <div>
+                <div className="flex items-center gap-2">
                     <span className="text-xs text-grayscale-700">
-                        {orderDate}
+                        {t('order-order-date-label')}
                     </span>
+                    <span className="text-xs text-grayscale-700">{orderDate}</span>
                 </div>
             </div>
 
-            {/* Delivery Proof Modal */}
-            {deliveryProofData && (
+            {/* Delivery Proof Modal - uses API data when opened */}
+            {isDelivered && (
                 <DeliveryProofModal
                     open={isDeliveryProofModalOpen}
                     onClose={() => setIsDeliveryProofModalOpen(false)}
-                    data={deliveryProofData}
+                    data={deliveryDetail.result}
+                    isLoading={deliveryDetail.loading}
                 />
             )}
         </div>

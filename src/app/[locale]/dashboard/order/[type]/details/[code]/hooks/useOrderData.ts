@@ -3,8 +3,8 @@
 // ============================================================================
 
 import { useCallback, useMemo } from 'react'
-import { useTranslations } from 'next-intl'
-import { formatDateToPersian } from '@/lib/formatDate'
+import { useLocale, useTranslations } from 'next-intl'
+import { formatDateStandard } from '@/lib/utils'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
@@ -110,9 +110,15 @@ export const useOrderStatus = (orderData: ResultOrder | null) => {
  * Hook for formatting dates using Persian calendar
  */
 export const useFormatDate = () => {
-    const formatDate = useCallback((dateString?: string | null) => {
-        return formatDateToPersian(dateString)
-    }, [])
+    const locale = useLocale()
+
+    const formatDate = useCallback(
+        (dateString?: string | null) => {
+            if (!dateString) return ''
+            return formatDateStandard(dateString, locale)
+        },
+        [locale]
+    )
 
     return { formatDate }
 }

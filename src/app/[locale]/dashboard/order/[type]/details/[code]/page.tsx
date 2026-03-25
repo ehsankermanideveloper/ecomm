@@ -3,9 +3,9 @@
 import GoogleProvider from '@/appProviders/GoogleProvider'
 import Loading from '@/components/loading/Loading'
 import { Button } from '@/components/ui/button'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useCallback, useState, useMemo } from 'react'
+import { useCallback, useState } from 'react'
 import {
     MobileOrderDetailHeader,
     OrderActions,
@@ -24,7 +24,6 @@ import BankTransferReceiptModal from '../../../_components/shared/BankTransferRe
 import CancelOrderModal from '../../../_components/shared/cancel-order/CancelOrderModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'
-import { DeliveryProofData } from '../../../_components/shared/DeliveryProofModal'
 import { DEFAULT_TIMELINE_ENTRY } from './constants'
 import { useModals } from './hooks/useModals'
 import {
@@ -36,9 +35,12 @@ import {
     usePaymentHistory,
     useStatusBadges,
 } from './hooks/useOrderData'
+import { formatDateStandard } from '@/lib/utils'
 
 export default function OrderDetailsPage() {
     const t = useTranslations()
+
+    const locale = useLocale()
 
     // Get order code from URL
     const params = useParams()
@@ -59,22 +61,6 @@ export default function OrderDetailsPage() {
 
     // Check if order is delivered (instanceStatusType 6 = DELIVERED)
     const isDelivered = orderData?.instanceStatusType === 6
-
-    // Delivery proof data (fake data for now - API not available yet)
-    const deliveryProofData = useMemo<DeliveryProofData | undefined>(() => {
-        if (!isDelivered || !orderData) return undefined
-
-        return {
-            orderId: '۸۱۲۶۵',
-            deliveryStatus: 'تحویل داده شد',
-            deliveryDate: 'July 8, 2024 at 9:48 pm',
-            recipientName: 'مصطفی فرهادی',
-            trackingNumber: 'TQ123456789',
-            shippingService: 'پست سلطنتی ردیابی ۴۸',
-            weight: '30 کیلوگرم',
-            proofImage: undefined,
-        }
-    }, [isDelivered, orderData])
 
     // Check if order is refunded
     const isRefunded =
@@ -157,12 +143,18 @@ export default function OrderDetailsPage() {
                                     orderId={orderData.orderCode || ''}
                                     statusBadges={statusBadges}
                                     isDelivered={isDelivered}
-                                    deliveryProofData={deliveryProofData}
-                                    estimatedDelivery={formatDate(
-                                        orderData.cart?.scheduleDate ||
-                                            orderData.deliveredAt
+                                    estimatedDelivery={
+                                        orderData.cart?.scheduleDate
+                                            ? formatDateStandard(
+                                                  orderData.cart.scheduleDate,
+                                                  locale
+                                              )
+                                            : ''
+                                    }
+                                    orderDate={formatDateStandard(
+                                        orderData.createdAt,
+                                        locale
                                     )}
-                                    orderDate={formatDate(orderData.createdAt)}
                                 />
                             </div>
                             <div className="order-1 lg:order-none">
