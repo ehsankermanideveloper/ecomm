@@ -1,5 +1,4 @@
 'use client'
-
 import useFilterQuery from '@/hooks/useFilterQuery'
 import useSearchAutocomplete from '@/queries/search/useSearchAutocomplete'
 import type { FC } from 'react'
@@ -12,6 +11,12 @@ export type SuggestionsProps = {
     searchKey: string
     setOpenSuggestions?: (value: boolean) => void
     handelRedirectToUrl?: (url: string) => void
+}
+
+interface SuggestionState {
+    categories: any[]
+    trends: any[]
+    histories: any[]
 }
 
 const Suggestions: FC<SuggestionsProps> = ({

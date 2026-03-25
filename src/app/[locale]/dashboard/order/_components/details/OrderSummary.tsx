@@ -2,6 +2,7 @@ import Divider from '@/components/divider'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import ShowPrice from '@/components/showPrice'
+import { useTranslations } from 'next-intl'
 import { FormattedPrice } from '@/queries/types'
 import { ResultOrder, Refunds } from '@/queries/order/type'
 import {
@@ -35,6 +36,8 @@ const OrderSummary = ({
     isCOD = false,
     isDelivered = false,
 }: OrderSummaryProps) => {
+    const t = useTranslations()
+
     // Extract values from orderData
     const paymentType =
         orderData.paymentMethod?.name || orderData.paymentType || ''
@@ -68,7 +71,7 @@ const OrderSummary = ({
                 <AccordionTrigger className="no-underline hover:no-underline">
                     <div className="flex items-center gap-3 text-nowrap">
                         <span className="text-lg font-semibold text-grayscale-950">
-                            خلاصه سفارش
+                            {t('order-summary')}
                         </span>
                         <Badge
                             className={getVariantBadgeClassName(
@@ -84,7 +87,7 @@ const OrderSummary = ({
                         <div className="flex w-full flex-col gap-2">
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    نوع پرداخت:
+                                    {t('order-payment-type-label')}
                                 </span>
                                 <span className="text-sm font-bold text-grayscale-950">
                                     {paymentType}
@@ -92,7 +95,7 @@ const OrderSummary = ({
                             </div>
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    جمع فرعی:
+                                    {t('subtotal')}:
                                 </span>
                                 <ShowPrice
                                     price={subtotal}
@@ -101,7 +104,7 @@ const OrderSummary = ({
                             </div>
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    تخفیف:
+                                    {t('discount')}:
                                 </span>
                                 <ShowPrice
                                     price={discount}
@@ -110,7 +113,7 @@ const OrderSummary = ({
                             </div>
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    مالیات:
+                                    {t('vat')}:
                                 </span>
                                 <ShowPrice
                                     price={tax}
@@ -119,7 +122,7 @@ const OrderSummary = ({
                             </div>
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    حمل و نقل:
+                                    {t('shipping')}:
                                 </span>
                                 <ShowPrice
                                     price={shipping}
@@ -128,7 +131,7 @@ const OrderSummary = ({
                             </div>
                             <div className="mb-3 flex items-center justify-between">
                                 <span className="text-sm font-bold text-grayscale-950">
-                                    مجموع :
+                                    {t('total')}:
                                 </span>
                                 <ShowPrice
                                     price={total}
@@ -153,7 +156,7 @@ const OrderSummary = ({
                                             className="flex flex-row items-center justify-between"
                                         >
                                             <span className="text-sm text-grayscale-700">
-                                                {payment.date}- پرداخت از طریق{' '}
+                                                {payment.date} — {t('order-payment-via')}{' '}
                                                 {payment.method}
                                             </span>
                                             <div className="flex items-center gap-3">
@@ -163,7 +166,7 @@ const OrderSummary = ({
                                                     }
                                                     className="text-sm font-semibold text-primary-600 underline"
                                                 >
-                                                    جزئیات
+                                                    {t('details')}
                                                 </button>
                                                 <ShowPrice
                                                     price={payment.amount}
@@ -175,7 +178,7 @@ const OrderSummary = ({
                             {/* Payment Due - Show 0 for delivered orders */}
                             <div className="flex flex-row items-center justify-between">
                                 <span className="text-sm text-grayscale-700">
-                                    مانده قابل پرداخت
+                                    {t('order-payment-due-label')}
                                 </span>
                                 <ShowPrice
                                     price={
