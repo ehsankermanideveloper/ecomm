@@ -39,55 +39,34 @@ const Pagination = React.forwardRef<HTMLDivElement, PaginationProps>(
         const t = useTranslations()
 
         // Generate pagination range with ellipsis
+        // هدف: نمایش صحیح مثل 1 2 3 ... 10 یا 1 ... 5 6 7 ... 10
         const range = React.useMemo(() => {
-            const range: (number | string)[] = []
+            const result: (number | string)[] = []
 
-            // Always show first boundaryCount pages
-            for (let i = 1; i <= Math.min(boundaryCount, totalPages); i++) {
-                range.push(i)
+            // مرز چپ: اولین boundaryCount صفحه
+            const leftEnd = Math.min(boundaryCount, totalPages)
+            // مرز راست: آخرین boundaryCount صفحه
+            const rightStart = Math.max(1, totalPages - boundaryCount + 1)
+            // بازه اطراف صفحه فعلی
+            const middleStart = Math.max(1, currentPage - siblingCount)
+            const middleEnd = Math.min(totalPages, currentPage + siblingCount)
+
+            // مجموعه تمام شماره‌هایی که باید نشان داده شوند (یکتا و مرتب)
+            const pageSet = new Set<number>()
+            for (let i = 1; i <= leftEnd; i++) pageSet.add(i)
+            for (let i = rightStart; i <= totalPages; i++) pageSet.add(i)
+            for (let i = middleStart; i <= middleEnd; i++) pageSet.add(i)
+            const pages = Array.from(pageSet).sort((a, b) => a - b)
+
+            // ساخت خروجی و قرار دادن "..." فقط در فاصله‌ها
+            for (let i = 0; i < pages.length; i++) {
+                if (i > 0 && pages[i]! - pages[i - 1]! > 1) {
+                    result.push('...')
+                }
+                result.push(pages[i]!)
             }
 
-            // Add ellipsis if needed
-            if (boundaryCount < totalPages - siblingCount - 1) {
-                range.push('...')
-            }
-
-            // Show pages around current page
-            const start = Math.max(
-                boundaryCount + 1,
-                currentPage - siblingCount
-            )
-            const end = Math.min(
-                totalPages - boundaryCount,
-                currentPage + siblingCount
-            )
-
-            for (let i = start; i <= end; i++) {
-                range.push(i)
-            }
-
-            // Add ellipsis if needed
-            if (totalPages - boundaryCount > boundaryCount + siblingCount + 1) {
-                range.push('...')
-            }
-
-            // Always show last boundaryCount pages
-            for (
-                let i = Math.max(
-                    totalPages - boundaryCount + 1,
-                    boundaryCount + 1
-                );
-                i <= totalPages;
-                i++
-            ) {
-                range.push(i)
-            }
-
-            // Remove duplicates
-            return range.filter(
-                (item, index, self) =>
-                    index === self.findIndex((t) => t === item)
-            )
+            return result
         }, [currentPage, totalPages, siblingCount, boundaryCount])
 
         const handlePageChange = (page: number) => {

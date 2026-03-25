@@ -7,8 +7,17 @@ export { default as BankTransferReceiptModal } from './BankTransferReceiptModal'
 export { type BankTransferFormData } from './BankTransferReceiptModal'
 export { default as BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
 export { default as CancelOrderModal } from './cancel-order/CancelOrderModal'
+export {
+    ChangePaymentMethodModal,
+    PaymentTypeEnum,
+    type ChangePaymentMethodModalProps,
+} from './change-payment-method'
 export { default as CardOrderReturned } from './CardOrderReturned'
 export { default as CreateStripePaymentLink } from './CreateStripePaymentLink'
+export {
+    default as StripePaymentModal,
+    type StripePaymentModalProps,
+} from './StripePaymentModal'
 export { default as DeliveryProofModal } from './DeliveryProofModal'
 export { type DeliveryProofData } from './DeliveryProofModal'
 export { default as DeliveryStatus } from './DeliveryStatus'

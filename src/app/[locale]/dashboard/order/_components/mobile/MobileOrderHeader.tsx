@@ -1,17 +1,11 @@
 'use client'
+import DashboardMobileHeader from '@/components/headers/DashboardMobileHeader'
 import { cn } from '@/lib/utils'
 
 import useOrderList, { OrderTabEnum } from '@/queries/order/useOrderCount'
-import {
-    ArrowRight,
-    ArrowRight2,
-    SearchNormal1,
-    CloseCircle,
-} from 'iconsax-react'
 import Link from 'next/link'
-import { useParams, useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
-import { useState, useMemo } from 'react'
+import { useParams } from 'next/navigation'
+import { useMemo } from 'react'
 
 interface MobileOrderHeaderProps {
     searchValue: string
@@ -29,8 +23,7 @@ const TAB_ORDER: OrderTabEnum[] = [
 ]
 
 /**
- * MobileOrderHeader component - Mobile-specific header for order list
- * Features: ArrowRight icon, header text, and search icon
+ * Order mobile header composed from the shared dashboard mobile header
  */
 export default function MobileOrderHeader({
     searchValue,
@@ -38,10 +31,6 @@ export default function MobileOrderHeader({
     clearSearch,
 }: MobileOrderHeaderProps) {
     const { locale, type } = useParams()
-    const router = useRouter()
-    const t = useTranslations()
-    const [showSearch, setShowSearch] = useState(false)
-
     const { orderCounts } = useOrderList()
 
     // Sort tabs by predefined order, use title from API
@@ -62,77 +51,13 @@ export default function MobileOrderHeader({
         })
     }, [orderCounts?.data?.result])
 
-    const handleBack = () => {
-        router.back()
-    }
-
-    const toggleSearch = () => {
-        setShowSearch(!showSearch)
-        if (showSearch) {
-            clearSearch()
-        }
-    }
-
     return (
         <div className="flex flex-col">
-            {/* Mobile header with ArrowRight, text, and search icon */}
-            <div className="flex items-center">
-                <div className="flex w-full items-center justify-between gap-2">
-                    <button
-                        onClick={handleBack}
-                        aria-label="Go back"
-                        type="button"
-                    >
-                        <ArrowRight className="text-grayscale-950" size={20} />
-                    </button>
-                    {showSearch ? (
-                        <div className="flex flex-1 items-center gap-2 rounded-[0.5rem] bg-grayscale-50 px-3 py-1.5">
-                            <SearchNormal1
-                                className="text-grayscale-500"
-                                size={16}
-                            />
-                            <input
-                                className="h-8 w-full truncate bg-transparent text-sm placeholder:text-xs focus:outline-none"
-                                placeholder={t('order-search-placeholder')}
-                                value={searchValue}
-                                onChange={(e) => onSearchChange(e.target.value)}
-                                autoFocus
-                            />
-                            {searchValue && (
-                                <button
-                                    onClick={clearSearch}
-                                    className="text-grayscale-500 hover:text-grayscale-700"
-                                >
-                                    <CloseCircle size={14} />
-                                </button>
-                            )}
-                        </div>
-                    ) : (
-                        <h3 className="text-lg font-bold text-grayscale-950">
-                            {t('order-history')}
-                        </h3>
-                    )}
-                    <button
-                        onClick={toggleSearch}
-                        aria-label="Toggle search"
-                        type="button"
-                    >
-                        {showSearch ? (
-                            <CloseCircle
-                                className="text-grayscale-950"
-                                size={20}
-                            />
-                        ) : (
-                            <SearchNormal1
-                                className="text-grayscale-950"
-                                size={20}
-                            />
-                        )}
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile navigation tabs */}
+            <DashboardMobileHeader
+                searchValue={searchValue}
+                onSearchChange={onSearchChange}
+                clearSearch={clearSearch}
+            />
             <nav className="scrollbar-hide mt-4 flex w-full gap-6 overflow-x-auto overflow-y-hidden whitespace-nowrap border-b border-[#E7E7E7]">
                 {sortedTabs.map((tab) => (
                     <Link
