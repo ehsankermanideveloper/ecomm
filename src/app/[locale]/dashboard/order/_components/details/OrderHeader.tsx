@@ -1,7 +1,7 @@
 'use client'
 import { Badge } from '@/components/ui/badge'
 import useDir from '@/hooks/useDir'
-import { ArrowLeft, ArrowLeft2, ArrowRight, ArrowRight2 } from 'iconsax-react'
+import { ArrowLeft, ArrowRight } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
@@ -30,8 +30,10 @@ const OrderHeader = ({
     const router = useRouter()
     const t = useTranslations()
     const dir = useDir()
+    const [shouldFetchDeliveryProof, setShouldFetchDeliveryProof] =
+        useState(false)
     const deliveryDetail = useOrderDetailsDelivery(orderId, {
-        enabled: isDelivered,
+        enabled: isDelivered && shouldFetchDeliveryProof,
     })
     const [isDeliveryProofModalOpen, setIsDeliveryProofModalOpen] =
         useState(false)
@@ -41,6 +43,7 @@ const OrderHeader = ({
     }
 
     const handleViewDeliveryProof = () => {
+        setShouldFetchDeliveryProof(true)
         setIsDeliveryProofModalOpen(true)
     }
 
