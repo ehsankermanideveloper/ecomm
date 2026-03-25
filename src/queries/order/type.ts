@@ -357,6 +357,7 @@ export type ResultOrder = {
     }
     stepper?: Stepper
     refunds?: Refunds
+    canChangePaymentMethod?: boolean
 }
 
 export type Orders = {

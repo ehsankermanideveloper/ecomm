@@ -1,48 +1,117 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import getUserReviewsFetch from './getUserReviewsFetch'
 
+type ReviewProductPriceCurrency = {
+    symbol?: string
+    name?: string
+}
+
+type ReviewProductPriceItem = {
+    value?: number
+    currency?: ReviewProductPriceCurrency
+}
+
+type ReviewProductPrice = {
+    min?: ReviewProductPriceItem | null
+    max?: ReviewProductPriceItem | null
+    fixed?: ReviewProductPriceItem | null
+}
+
+type ReviewGalleryFile = {
+    mimeType?: string
+    link?: string
+    type?: 'IMAGE' | 'VIDEO'
+}
+
+type ReviewGallery = {
+    id?: string
+    file?: ReviewGalleryFile
+}
+
+type ReviewProduct = {
+    id?: string
+    name?: string
+    modelName?: string
+    galleries?: ReviewGallery[]
+    price?: ReviewProductPrice
+}
+
+type ReviewProductInstance = {
+    id?: string
+    name?: string
+    title?: string
+    slug?: string
+    uniqueSlug?: string
+    fieldsValue?: Array<{
+        id?: string
+        type?: 'select' | 'color' | 'multi_select' | 'text'
+        field?: {
+            id?: string
+            name?: string
+            type?: string
+            fieldName?: string
+            affectPrice?: boolean
+        }
+        value?: string
+        option?: {
+            id?: string
+            name?: string
+            value?: string
+            priority?: number
+        }
+        fieldId?: string
+        optionId?: string
+    }>
+}
+
+type ReviewStore = {
+    name?: string
+    slug?: string
+}
+
+type ReviewOrderItem = {
+    qty?: number
+    totalPrice?: ReviewProductPrice | null
+}
+
+/**
+ * Single review item from GET /v1/reviews (my reviews list).
+ * Matches actual API response schema.
+ */
 export type UserReviewsResultType = {
     id?: string
     createdAt?: string
     updatedAt?: string
-    title?: string
+    title?: string | null
     content?: string
     rating?: string
     positivePoints?: string[]
     negativePoints?: string[]
     tags?: string[]
-    status?: 1 | 0
+    status?: 0 | 1
     isVerifiedPurchase?: boolean
     isAnonymous?: boolean
-    product?: {
-        id: string
-        modelName: string
-        galleries: {
-            id: string
-            file: {
-                mimeType: 'image/jpeg'
-                link: string
-                type: 'IMAGE'
-            }
-        }[]
-    }
-    productInstance?: {
-        id: string
-        title: string
-    }
-    galleries?: {
-        id: string
-        file: {
-            mimeType: 'image/png'
-            link: string
-            type: 'IMAGE'
-        }
-    }[]
+    orderItemId?: string | null
+    galleries?: ReviewGallery[]
+    store?: ReviewStore | null
+    productInstance?: ReviewProductInstance | null
+    product?: ReviewProduct | null
+    orderItem?: ReviewOrderItem | null
 }
 
-export default function useUserReviews() {
+type UseUserReviewsParams = {
+    page?: number
+    size?: number
+}
+
+export default function useUserReviews(params?: UseUserReviewsParams) {
+    const page = params?.page ?? 1
+    const size = params?.size ?? 10
+    const offset = (page - 1) * size
+
     return useQuery({
-        queryKey: ['user-reviews'],
-        queryFn: getUserReviewsFetch,
+        queryKey: ['user-reviews', offset, size],
+        queryFn: () => getUserReviewsFetch({ offset, size }),
+        placeholderData: keepPreviousData,
     })
 }

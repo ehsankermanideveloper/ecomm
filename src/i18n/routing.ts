@@ -34,6 +34,7 @@ export const routing = defineRouting({
         '/dashboard/order/[type]/details/[code]':'/dashboard/order/[type]/details/[code]',
         '/dashboard/profile': '/dashboard/profile',
         '/dashboard/reviews': '/dashboard/reviews',
+        '/dashboard/reviews-ratings': '/dashboard/reviews-ratings',
         '/dashboard/tickets': '/dashboard/tickets',
         '/dashboard/profile/delete': '/dashboard/profile/delete',
         '/contact-us': '/contact-us',

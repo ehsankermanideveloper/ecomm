@@ -55,6 +55,7 @@ type AddNewAddressModalProps = {
     address?: AddressType
     className?: string
     addToCart?: boolean
+    hideInternalHeader?: boolean
 }
 
 const AddNewAddressModal = ({
@@ -62,6 +63,7 @@ const AddNewAddressModal = ({
     address,
     className,
     addToCart,
+    hideInternalHeader = false,
 }: AddNewAddressModalProps) => {
     const t = useTranslations()
     const { userData } = useUserData()
@@ -282,7 +284,8 @@ const AddNewAddressModal = ({
                 onSubmit={form.handleSubmit(onSubmit)}
                 className={cn('-mt-4 text-xs lg:space-y-2', className)}
             >
-                {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
+                {!hideInternalHeader &&
+                    (address?.id ? <UpdateModalHeader /> : <HeaderComponent />)}
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}

@@ -96,6 +96,8 @@ const ItemActionButtons: FC<{ item: OrderItems; showActions: boolean }> = ({
                 {({ handleClose }) => (
                     <ModalWriteReview
                         slug={productSlug}
+                        reviewTarget="orderItem"
+                        orderItemId={item.id}
                         onClose={handleClose}
                     />
                 )}

@@ -4,6 +4,17 @@ import { FormattedPrice } from '@/queries/types'
 import { useTranslations } from 'next-intl'
 import { Badge } from '../ui/badge'
 import { Skeleton } from '../ui/skeleton'
+
+/** فقط برای نمایش: عدد را سه‌رقم سه‌رقم جدا می‌کند (مثلاً ۱۲۳۴۵۶۷ → ۱٬۲۳۴٬۵۶۷) */
+function formatPriceDisplay(value: number | string | undefined | null): string {
+    if (value === undefined || value === null) return ''
+    const num = typeof value === 'string' ? parseFloat(value) : value
+    if (Number.isNaN(num)) return String(value)
+    const parts = num.toString().split('.')
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '٬')
+    return parts.length > 1 ? parts.join('.') : parts[0]
+}
+
 type ShowPriceType = {
     price?: FormattedPrice
     className?: string
@@ -66,8 +77,8 @@ export default function ShowPrice(props: ShowPriceType) {
         return (
             <div className={cn('font- text-sm text-grayscale-950', className)}>
                 {` ${price?.min?.currency?.symbol}
-                ${price?.min?.value} - ${price?.max?.currency?.symbol}
-                ${price?.max?.value}`}
+                ${formatPriceDisplay(price?.min?.value)} - ${price?.max?.currency?.symbol}
+                ${formatPriceDisplay(price?.max?.value)}`}
             </div>
         )
 

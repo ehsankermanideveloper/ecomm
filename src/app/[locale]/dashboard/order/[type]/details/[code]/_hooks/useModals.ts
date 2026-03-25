@@ -30,6 +30,10 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
         useState(false)
     const [isWriteReviewModalOpen, setIsWriteReviewModalOpen] = useState(false)
     const [isCancelOrderModalOpen, setIsCancelOrderModalOpen] = useState(false)
+    const [isPaymentDetailsModalOpen, setIsPaymentDetailsModalOpen] =
+        useState(false)
+    const [isChangePaymentModalOpen, setIsChangePaymentModalOpen] =
+        useState(false)
 
     const handleSupportClick = useCallback(() => {
         // TODO: Implement support contact
@@ -70,6 +74,10 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
         setIsWriteReviewModalOpen,
         isCancelOrderModalOpen,
         setIsCancelOrderModalOpen,
+        isPaymentDetailsModalOpen,
+        setIsPaymentDetailsModalOpen,
+        isChangePaymentModalOpen,
+        setIsChangePaymentModalOpen,
         handleSupportClick,
         handleMenuAction,
         handleViewInvoice,
