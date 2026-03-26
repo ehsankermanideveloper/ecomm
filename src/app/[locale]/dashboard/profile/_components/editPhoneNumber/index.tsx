@@ -144,7 +144,7 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
             {
                 emailOrPhoneNumber,
                 code,
-                token: verifyCurrentPhoneOTP.data?.result?.token as string,
+                token: verificationToken,
             },
             {
                 onSuccess: (data) => {
@@ -182,7 +182,7 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
         sendCodeToNew.mutateAsync(
             {
                 emailOrPhoneNumber,
-                token: verifyCurrentPhoneOTP.data?.result?.token as string,
+                token: verificationToken,
             },
             {
                 onSuccess: (data) => {
