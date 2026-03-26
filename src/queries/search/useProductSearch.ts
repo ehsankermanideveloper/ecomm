@@ -25,6 +25,7 @@ export default function useProductSearch({
     query,
     sort,
     keyword,
+    enabled = true,
 }: {
     slug?:string,
     q: string | null
@@ -32,8 +33,10 @@ export default function useProductSearch({
     query: string
     sort?: string
     keyword?: string
+    enabled?: boolean
 }) {
     return useInfiniteQuery({
+
         queryKey: ['productSearch', { q, query, url, sort, keyword }],
         queryFn: async ({ pageParam }) => {
             const offset = pageParam
@@ -56,5 +59,6 @@ export default function useProductSearch({
                 ? lastPage.pagination.currentPage + 1
                 : null,
         placeholderData: keepPreviousData,
+        enabled,
     })
 }

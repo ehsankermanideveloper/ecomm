@@ -15,7 +15,6 @@ import useFilterQuery from '@/hooks/useFilterQuery'
 import { useTranslations } from 'next-intl'
 import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
-import ProductGrid from '../productList/products/ProductGrid'
 
 interface SearchPageProps {
     initialData?: Response<ResultPLP> | null
@@ -33,18 +32,18 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
     const q = searchParams.get('q') as string
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
-    const { data } = useProductSearch({
+    const { data: searchData } = useProductSearch({
         q,
         query,
         url: null,
         keyword: undefined,
         sort,
     })
-    const hasProducts = (data?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
+    const hasProducts = (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
     const brandTitle =
-        isBrands ? data?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null : null
+        isBrands ? searchData?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null : null
 
     return (
       
@@ -59,15 +58,19 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                                         Arrow={true}
                                         icon={<FilterSearch className="ms-2" />}
                                     >
-                                        <FilterSidebar />
+                                        <FilterSidebar searchData={searchData} />
                                     </MobileFilterLayout>
-                                    <RowFilterSection className="my-5 lg:flex" />
+                                    <RowFilterSection className="my-5 lg:flex" searchData={searchData} />
                                 </div>
                                 <ChangeProductDirectionItem />
                             </div>
                         </div>
 
-                        <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialData?.result?.filters} />
+                        <FilterSidebar
+                            className="col-span-3 hidden lg:flex"
+                            initialFilters={initialData?.result?.filters}
+                            searchData={searchData}
+                        />
                     </>
                 )}
 
@@ -81,7 +84,7 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                                     <ShowTitle brandTitle={brandTitle} />
                                 </Suspense>
                                 <div className="flex flex-row justify-start gap-4">
-                                    <RowFilterSection className="w-min lg:flex" />
+                                    <RowFilterSection className="w-min lg:flex" searchData={searchData} />
                                     <ChangeProductDirectionItem />
                                 </div>
                             </>
@@ -96,6 +99,7 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                         description={t('no-results-found-description')}
                         initialData={initialData}
                         hasInitialProducts={hasInitialProducts}
+                        searchData={searchData}
                     />
                 </div>
             </div>
