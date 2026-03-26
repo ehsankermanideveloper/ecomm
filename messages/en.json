@@ -239,6 +239,7 @@
     "select-year": "select year",
     "phone-used": "this number already used!",
     "phone-valid": "Please enter a valid phone number.",
+    "phone-valid-afghanistan": "Please enter a valid phone number that starts with +93.",
     "confirmed": "Confirmed",
     "rejected": "Rejected",
     "order-current": "Current Order",
