@@ -302,10 +302,9 @@ const AddNewAddressModal = ({
                                             getStates(value)
                                             setDetailAddress((prev) => ({
                                                 ...prev,
-                                                country:
-                                                    countries?.find(
-                                                        (f) => f.id === value
-                                                    )?.name,
+                                                country: countries?.find(
+                                                    (f) => f.id === value
+                                                )?.name,
                                             }))
                                         }}
                                         dir={dir}
@@ -318,16 +317,14 @@ const AddNewAddressModal = ({
                                             />
                                         </SelectTrigger>
                                         <SelectContent className="z-[101]">
-                                            {countries?.map(
-                                                (country) => (
-                                                    <SelectItem
-                                                        key={country.id}
-                                                        value={country.id}
-                                                    >
-                                                        {country.name}
-                                                    </SelectItem>
-                                                )
-                                            )}
+                                            {countries?.map((country) => (
+                                                <SelectItem
+                                                    key={country.id}
+                                                    value={country.id}
+                                                >
+                                                    {country.name}
+                                                </SelectItem>
+                                            ))}
                                         </SelectContent>
                                     </Select>
                                 </FormControl>
@@ -682,8 +679,15 @@ const AddNewAddressModal = ({
                     </Button>
                     <Button
                         type="submit"
+                        loading={
+                            updateAddress?.isPending ||
+                            partialAddInfoPending ||
+                            newAddress?.isPending
+                        }
                         disabled={
-                            updateAddress?.isPending || partialAddInfoPending
+                            updateAddress?.isPending ||
+                            partialAddInfoPending ||
+                            newAddress?.isPending
                         }
                     >
                         {updateAddress?.isPending || partialAddInfoPending
