@@ -1,17 +1,15 @@
-import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import ShowCaptcha from '@/components/ShowCaptcha/ShowCaptcha'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import useResponsive from '@/lib/useResponsive'
-import { sendOTP } from '@/queries/auth'
-import { useMutation } from '@tanstack/react-query'
 import { Refresh } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { v4 as uuidv4 } from 'uuid'
+import { useUserProfile } from '../../_queries'
 import type { ContactType } from './types'
-import { Label } from '@/components/ui/label'
-import { Input } from '@/components/ui/input'
 
 interface CaptchaFormProps {
     /** When provided (e.g. edit-phone flow), used instead of URL params and onSuccess is called on success */
@@ -37,6 +35,8 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
     const { isDesktop } = useResponsive()
     const [uid, setUid] = useState<string>()
 
+    const { sendCodeToCurrent } = useUserProfile()
+
     const {
         register,
         handleSubmit,
@@ -44,35 +44,6 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
         clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
-
-    const sendOTPCode = useMutation({
-        mutationFn: (data: { captchaCode: string; captchaKey: string }) =>
-            sendOTP({
-                emailOrPhoneNumber,
-                captchaCode: data.captchaCode,
-                captchaKey: data.captchaKey,
-            }),
-        onSuccess: (data) => {
-            if (data?.success) {
-                if (onSuccess) {
-                    onSuccess(data?.result?.ttl)
-                }
-            } else {
-                setError('captchaCode', {
-                    type: 'manual',
-                    message: data?.snackbar?.message ?? t('captcha-code'),
-                })
-                setUid(uuidv4())
-            }
-        },
-        onError: (err: Error) => {
-            setError('captchaCode', {
-                type: 'manual',
-                message: err.message,
-            })
-            setUid(uuidv4())
-        },
-    })
 
     const refreshCaptcha = useCallback(() => {
         setUid(uuidv4())
@@ -92,10 +63,35 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
             })
             return
         }
-        sendOTPCode.mutate({
-            captchaCode: data.captchaCode,
-            captchaKey: uid || '',
-        })
+        sendCodeToCurrent?.mutateAsync(
+            {
+                emailOrPhoneNumber,
+                captchaCode: data.captchaCode,
+                captchaKey: uid || '',
+            },
+            {
+                onSuccess: ({ success, result, snackbar }) => {
+                    if (success) {
+                        if (onSuccess) {
+                            onSuccess(result?.ttl)
+                        }
+                    } else {
+                        setError('captchaCode', {
+                            type: 'manual',
+                            message: snackbar?.message ?? t('captcha-code'),
+                        })
+                        setUid(uuidv4())
+                    }
+                },
+                onError: (err: Error) => {
+                    setError('captchaCode', {
+                        type: 'manual',
+                        message: err.message,
+                    })
+                    setUid(uuidv4())
+                },
+            }
+        )
     }
 
     const titleKey =
@@ -155,7 +151,7 @@ const CaptchaForm: FC<CaptchaFormProps> = ({
                 )}
             </div>
             <Button
-                disabled={sendOTPCode.isPending}
+                disabled={sendCodeToCurrent?.isPending}
                 type="submit"
                 variant="default"
                 className="w-full rounded-xl max-md:mt-auto"

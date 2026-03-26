@@ -2,6 +2,8 @@ import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useMutation } from '@tanstack/react-query'
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
+
 export type SendCodeResponse = {
     type: 'PHONE' | 'EMAIL'
     ts: number
@@ -11,13 +13,20 @@ export type SendCodeResponse = {
     message: string
 }
 
-export const sendCodeToCurrentPhone = async (
+export type SendCodeToCurrentPhoneParams = {
     emailOrPhoneNumber: string
-): Promise<Response<SendCodeResponse>> => {
+    captchaCode?: {}
+    captchaKey?: {}
+}
+export const sendCodeToCurrentPhone = async ({
+    emailOrPhoneNumber,
+    captchaCode,
+    captchaKey,
+}: SendCodeToCurrentPhoneParams): Promise<Response<SendCodeResponse>> => {
     return await fetchWithAuth(`/v1/user/contact-change/current/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ emailOrPhoneNumber }),
+        body: JSON.stringify({ emailOrPhoneNumber, captchaCode, captchaKey }),
     }).then((r) => r.json())
 }
 
@@ -43,29 +52,46 @@ export const verifyCurrentPhone = async (
     }).then((r) => r.json())
 }
 
-export const sendCodeToNewPhone = async (
-    emailOrPhoneNumber: string
-): Promise<Response<SendCodeResponse>> => {
-    return await fetchWithAuth(`/v1/user/contact-change/new`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ emailOrPhoneNumber }),
+export const sendCodeToNewPhone = async ({
+    emailOrPhoneNumber,
+    captchaCode,
+    captchaKey,
+    token,
+}: SendCodeToCurrentPhoneParams & { token: string }): Promise<
+    Response<SendCodeResponse>
+> => {
+    return await fetch(`${apiUrl}/v1/user/contact-change/new`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ emailOrPhoneNumber, captchaCode, captchaKey }),
     }).then((r) => r.json())
 }
 
 export type VerifyNewPhoneParams = {
     code: string
     emailOrPhoneNumber: string
+    token: string
 }
 
-export const verifyNewPhone = async (
-    data: VerifyNewPhoneParams
-): Promise<Response<null>> => {
-    const response = await fetchWithAuth(`/v1/user/contact-change/new/verify`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-    })
+export const verifyNewPhone = async ({
+    code,
+    emailOrPhoneNumber,
+    token,
+}: VerifyNewPhoneParams): Promise<Response<null>> => {
+    const response = await fetch(
+        `${apiUrl}/v1/user/contact-change/new/verify`,
+        {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ code, emailOrPhoneNumber }),
+        }
+    )
     return await response.json()
 }
 
