@@ -592,7 +592,6 @@
     "Congratulations": "Congratulations",
     "Your-account-has-been-successfully-created!-Start-enjoying-the-ultimate-shopping-experience-with-4Sough-where-exclusive-deals-and-a-shopping-await": "Your account has been successfully created! Start enjoying the ultimate shopping experience with 4Sough, where exclusive deals and a seamless shopping journey await you.",
     "Go-to-Home-Page": "Go to Home Page",
-
     "Set-a-Password": "Set a Password",
     "forgot-password": "Forgot Password?",
     "Use-your-registered-phone-number-to-get-back-into-your-account": "Use your registered phone number to get back into your account.",
@@ -602,7 +601,6 @@
     "Please-enter-your-password-to-access-your-account": "Please enter your password to access your account.",
     "enter-your-otp": "Enter your OTP",
     "Enter-the-6-digital-code-from-your-email-to-verify-and-continue": "Enter the 6-digital code from your email to verify and continue",
-
     "Order-Pending-Payment": "Order Pending Payment",
     "is-Received-and-Awaiting-Payment-Confirmation-Our-bank-info-is-as-follows": "is Received and Awaiting Payment Confirmation. Our bank info is as follows",
     "as-the-payment-reference-to-ensure-we-can-match-your-payment-to-your-order": "as the payment reference to ensure we can match your payment to your order",
@@ -703,7 +701,6 @@
     "at": "at",
     "delete-account": "Delete Account",
     "delete-account-message": "Your account associated with <email></email> will be permanently deleted, along with all your personal information, order history, and preferences.Closing your account permanently deletes your profile, preferences, order history, and all personal information associated with your account. This action cannot be undone.",
-
     "before-delete-account": "Before You Delete Your Account",
     "account-delete-warning": "You will no longer be able access your account, including any services, subscriptions, or content linked to it.",
     "account-delete-history": "Your order history will be lost and you won't be able to download past invoices or purchases.",
@@ -723,7 +720,6 @@
     "enter": "Enter",
     "verification-code-title": "Enter Verification Code",
     "verification-code-message": "We have sent you a One Time Password (OTP) to <phone>insert user phone</phone>. Enter the 6-digital code from your mobile number to verify and continue.",
-
     "cancel-delete-request": "Cancel Delete Request",
     "communication-preferences": "Change your communication settings.",
     "unauthorized-access": "If you did not make this request, please <link>contact support team</link> immediately to ensure the security of your account. Unauthorized actions may indicate that your account has been compromised, and our team will assist you in securing your information and preventing any further unauthorized activity.",
@@ -1040,10 +1036,26 @@
     "verify-its-you": "Verify security code",
     "enter-captcha-to-continue": "Due to incorrect code entry, please complete the CAPTCHA to continue.",
     "get-code-confirm": "Get verification code",
-
     "verify-current-phone-description": "Enter the 6-digit code sent to your current mobile number <phone></phone>.",
     "verify-new-phone-description": "Enter the 6-digit code sent to your new mobile number <phone></phone>.",
     "confirm-current-email": "Confirm current email",
     "verify-current-email-description": "For switching to a new email, you need to re-confirm your current email (<phone></phone>). Enter the 6-digit code sent to your current email.",
-    "verify-new-email-description": "Enter the 6-digit code sent to your new email <phone></phone>."
+    "verify-new-email-description": "Enter the 6-digit code sent to your new email <phone></phone>.",
+    "new-email": "New Email",
+    "new-phone": "New Phone Number",
+    "not-provided": "Not Provided",
+    "old-password": "Old Password",
+    "otp-code": "One-Time Password (OTP)",
+    "password-change-success": "Password Changed Successfully",
+    "password-updated": "Password Updated",
+    "profile-updated": "Profile Updated Successfully",
+    "resend-code": "Resend Code",
+    "security-settings": "Security Settings",
+    "select-theme": "Select Theme",
+    "seller-panel": "Seller Panel",
+    "two-factor-authentication": "Two-Factor Authentication",
+    "update-password": "Update Password",
+    "upload-avatar": "Upload Avatar",
+    "verify-email": "Verify Email",
+    "verify-phone": "Verify Phone Number"
 }
