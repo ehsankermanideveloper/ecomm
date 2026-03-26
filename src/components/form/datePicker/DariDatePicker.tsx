@@ -2,7 +2,7 @@
 
 import gregorian from 'react-date-object/calendars/gregorian'
 import gregorian_en from 'react-date-object/locales/gregorian_en'
-import DatePicker, { DateObject } from 'react-multi-date-picker'
+import DatePicker, { Calendar, DateObject } from 'react-multi-date-picker'
 
 import { cn } from '@/lib/utils'
 import { CalendarLocaleKey, getCalendarAndLocale } from './CalendarLocale'
@@ -16,6 +16,7 @@ type FaEnDatePickerProps = {
     label?: string
     className?: string
     error?: string
+    isCalendar?: boolean
 }
 
 export default function FaEnDatePicker({
@@ -27,6 +28,7 @@ export default function FaEnDatePicker({
     error,
     label,
     className,
+    isCalendar,
 }: FaEnDatePickerProps) {
     const { calendar, locale } = getCalendarAndLocale(lang)
 
@@ -65,6 +67,21 @@ export default function FaEnDatePicker({
         const g = date.convert(gregorian, gregorian_en)
         const formatted = g.format('YYYY-MM-DD')
         onChange(formatted)
+    }
+
+    if (isCalendar) {
+        return (
+            <Calendar
+                className="w-full"
+                locale={locale}
+                calendar={calendar}
+                value={pickerValue}
+                onChange={handleChange}
+                minDate={pickerMin}
+                maxDate={pickerMax}
+                currentDate={currentDate}
+            />
+        )
     }
 
     return (

@@ -55,6 +55,7 @@ type AddNewAddressModalProps = {
     address?: AddressType
     className?: string
     addToCart?: boolean
+    hideInternalHeader?: boolean
 }
 
 const AddNewAddressModal = ({
@@ -62,6 +63,7 @@ const AddNewAddressModal = ({
     address,
     className,
     addToCart,
+    hideInternalHeader = false,
 }: AddNewAddressModalProps) => {
     const t = useTranslations()
     const { userData } = useUserData()
@@ -226,7 +228,7 @@ const AddNewAddressModal = ({
     }
 
     const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
+        <div className="relative flex flex-col px-4 py-3 ">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
@@ -282,7 +284,8 @@ const AddNewAddressModal = ({
                 onSubmit={form.handleSubmit(onSubmit)}
                 className={cn('-mt-4 text-xs lg:space-y-2', className)}
             >
-                {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
+                {!hideInternalHeader &&
+                    (address?.id ? <UpdateModalHeader /> : <HeaderComponent />)}
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}

@@ -59,6 +59,7 @@ export async function generateMetadata({
         manifest: '/manifest.json',
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
+        other: {},
         verification: {
             google: 'fUVEwS54JeEVS2PxIjENT1xi6cRXvPsPO5SwDtVKsjg',
         },
@@ -130,7 +131,10 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = { success: false, result: [] }
+    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = {
+        success: false,
+        result: [],
+    }
     try {
         categoryTree = await getCategoryTree()
     } catch {

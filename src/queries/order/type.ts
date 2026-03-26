@@ -1,10 +1,36 @@
 import { FieldsValueProduct, Galleries } from '@/components/product/type'
-import { FormattedPrice } from '../types'
 import { OrderTabEnum } from './useOrderCount'
 
 export type Pagination = {
     total?: number
     currentPage?: number
+}
+
+export type PaymentStatusObject = {
+    value: string
+    name: string
+    variant: string
+}
+
+export type OrderStatusObject = {
+    value: number
+    name: string
+    variant: string
+}
+
+export type Currency = {
+    id: string
+    name: string
+    symbol: string
+}
+
+export type FixedPrice = {
+    value: string | number
+    currency: Currency
+}
+
+export type FormattedPrice = {
+    fixed: FixedPrice
 }
 
 export type OrderItems = {
@@ -65,76 +91,83 @@ export type AddressOrder = {
     id: string
     city: {
         id: string
-        tz: string
+        tz?: string
         name: string
-        stateId: string
+        stateId?: string
+        zipCode?: number
         isActive: boolean
         createdAt: string
-        deletedAt: string
+        deletedAt?: string
     }
     name: string
     type: string
+    label?: string
     phone: string
     state: {
         id: string
         name: string
         isActive: boolean
-        location: {}
+        location?: {}
         countryId: string
         createdAt: string
-        deletedAt: string
+        deletedAt?: string
     }
-    cityId: string
-    userId: string
+    cityId?: string
+    userId?: string
     country: {
         id: string
         name: string
         isActive: boolean
         createdAt: string
-        deletedAt: string
-        phoneCode: string
+        deletedAt?: string
+        phoneCode?: string
     }
-    stateId: string
+    stateId?: string
     isActive: boolean
     location: {
         latitude: number
         longitude: number
     }
-    countryId: string
+    countryId?: string
     createdAt: string
-    deletedAt: string
+    deletedAt?: string
     postalCode: string
     postalAddress: string
+    isRecipientMyself?: boolean
+    deliveryDescription?: string
+    isDefault?: boolean
 }
 
 type Invoice = {
     id: string
-    createdAt: string
-    updatedAt: string
-    deletedAt: null
+    createdAt?: string
+    updatedAt?: string
+    deletedAt?: null
     total: FormattedPrice
     subTotal: FormattedPrice
     discount: FormattedPrice
     vatPercent: FormattedPrice
     vat: FormattedPrice
     shipmentAndHandling: FormattedPrice
-    cartId: string
+    cartId?: string
+    currency: Currency
 }
 
 type Cart = {
     id: string
+    countryId?: string | null
     scheduleDate: string
     invoice: Invoice
     address?: AddressOrder
     shipmentMethod?: {
-        id: string
+        id?: string
         title: string
-        description: string
-        duration: {
+        description?: string
+        duration?: {
             days: number
             hours: number
         }
-        cost: number
+        cost?: number
     }
 }
 
@@ -155,7 +188,6 @@ export enum OrderStatusTypeEnum {
 type OrderStatus = {
     type: OrderStatusTypeEnum
     title: string
-    createAt: string
 }
 
 type PaymentMethod = {
@@ -163,6 +195,53 @@ type PaymentMethod = {
     name: string
     description: string
     handlerName: string
+    targetBankInformation?: {
+        name: string
+        bankName: string
+        accountNumber: string
+    }
+}
+
+export type RefundDeductionItem = {
+    type?: string
+    value?: number
+    amount?: number
+}
+
+export type CustomDeduction = {
+    name: string
+    amount: number
+}
+
+export type RefundDeductions = {
+    restockingFee?: RefundDeductionItem
+    shippingAndHandling?: RefundDeductionItem
+    customDeductions?: CustomDeduction[]
+}
+
+export type Refunds = {
+    id: string
+    createdAt: string
+    updatedAt?: string
+    deletedAt?: string | null
+    orderId: string
+    type: 'full' | 'partial'
+    method: string
+    amount: number
+    deductions?: RefundDeductions
+    transactionCode?: string | null
+    transactionDate?: string | null
+    bankName?: string | null
+    status: string
+    processedBy?: string | null
+    notes?: string | null
+    orderPaidAmount: number
+    issuedRefund: number
+    refundedOrderItemIds?: string[] | null
+    currency?: {
+        name: string
+        symbol: string
+    }
 }
 
 type User = {
@@ -170,6 +249,30 @@ type User = {
     lastName: string
     phone: string
     email: string | null
+}
+
+type PaymentDue = {
+    remaining?: {
+        confirmed?: FormattedPrice
+        pending?: FormattedPrice
+        paymentDue?: FormattedPrice
+    }
+}
+
+type StepperStep = {
+    label: string
+    isComplete: boolean
+}
+
+type Stepper = {
+    steps: StepperStep[]
+    currentStep: number
+}
+
+type Store = {
+    id?: string
+    name?: string
+    code?: string
 }
 
 type OnlinePaymentDetails = {
@@ -227,9 +330,6 @@ export enum PaymentStatusEnum {
 }
 
 export type ResultOrder = {
-    sentAt?: null
-    orderTab: OrderTabEnum
-    trackingCode?: null
     id: string
     createdAt: string
     shippedAt: string | null
@@ -241,11 +341,25 @@ export type ResultOrder = {
         online?: OnlinePaymentDetails
     }
     instanceStatusType: number
+    paymentType: string
+  
     status: OrderStatus
     cart?: Cart
     paymentMethod: PaymentMethod
     user: User
     items: OrderItems[]
+    orderTab: OrderTabEnum
+    source?: AddressOrder
+    destination?: AddressOrder
+    paymentDue?: PaymentDue
+    store?: Store | null
+    statuses?: {
+        paymentStatusObject?: PaymentStatusObject
+        orderStatusObject?: OrderStatusObject
+    }
+    stepper?: Stepper
+    refunds?: Refunds
+    canChangePaymentMethod?: boolean
 }
 
 export type Orders = {
