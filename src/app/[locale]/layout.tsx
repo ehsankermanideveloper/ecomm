@@ -49,9 +49,8 @@ export async function generateMetadata({
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
-    const title = 'فروشگاه چهارسوق | خرید آنلاین در افغانستان + پرداخت درب منزل'
-    const description =
-        'خرید آنلاین در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا کالای مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.'
+    const title = t("title-site")
+    const description =t("description-site")
 
     return {
         title,

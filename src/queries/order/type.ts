@@ -70,6 +70,7 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
+        name?: string
         galleries?: {
             id?: string
             file?: {
@@ -81,7 +82,8 @@ export type OrderItems = {
     store?: {
         name?: string
         code?: string
-    }
+    },
+    link?:string
 }
 
 export type AddressOrder = {

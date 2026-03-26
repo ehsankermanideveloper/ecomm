@@ -11,6 +11,7 @@ import ShowPrice from '@/components/showPrice'
 import { OrderItems, ResultOrder } from '@/queries/order/type'
 import { Edit2, Message } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
+import {Link} from '@/navigation'
 import { useParams } from 'next/navigation'
 import { useContext, useState } from 'react'
 
@@ -26,6 +27,7 @@ export default function OrderItemOnList({
     qty,
     status,
     store,
+    link
 }: OrderItems) {
     const t = useTranslations()
     const { slug, code } = useParams()
@@ -36,6 +38,16 @@ export default function OrderItemOnList({
     const review = productInstance?.reviews
 
     const [checked, setChecked] = useState(false)
+    const imageSrc = productInstance?.gallery?.[0]?.file?.link ?? ''
+    const orderImage = (
+        <Image
+            src={imageSrc}
+            alt={productInstance?.title ?? ''}
+            width={200}
+            height={200}
+            className="h-28 w-28 rounded-2xl bg-[#f2f2f2] lg:h-52 lg:w-52"
+        />
+    )
 
     const handleCheckbox = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.currentTarget.checked) {
@@ -59,16 +71,15 @@ export default function OrderItemOnList({
                     />
                 )}
                 <div className="flex w-full flex-col items-start justify-start gap-2 lg:flex-row lg:gap-4">
-                    <Image
-                        src={productInstance?.gallery?.[0]?.file?.link ?? ''}
-                        alt=""
-                        width={200}
-                        height={200}
-                        className="h-28 w-28 rounded-2xl bg-grayscale-300 lg:h-52 lg:w-52"
-                    />
-                    <div className="w-ful flex flex-col justify-center gap-3">
+                    {link ? (
+                        // @ts-ignore
+                        <Link href={link}>{orderImage}</Link>
+                    ) : (
+                        orderImage
+                    )}
+                    <div className="w-full flex flex-col justify-center gap-3">
                         <p className="w-full text-xs font-semibold lg:text-base">
-                            {`${productInstance?.title} `}
+                            {productInstance?.title}
                         </p>
 
                         <ShowKeyValue
@@ -87,12 +98,7 @@ export default function OrderItemOnList({
                         <div className="flex text-lg font-bold text-black">
                             <ShowKeyValue
                                 title={t('quantity') + ':'}
-                                value={<>{qty} </>}
-                            />
-                        </div>
-                        <div className="flex text-lg font-bold text-black">
-                            <ShowPrice
-                                price={productInstance?.formattedPrice}
+                                value={qty}
                             />
                         </div>
                     </div>

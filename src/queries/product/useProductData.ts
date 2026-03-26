@@ -64,12 +64,12 @@ function getAvailableAttributeValuesByLevel(
 
         const valuesSet = new Set<string>()
 
-        filteredInstances.forEach((instance) => {
-            instance.fieldsValue.forEach((fv) => {
+        filteredInstances?.forEach((instance) => {
+            instance?.fieldsValue?.forEach((fv) => {
                 if (!fieldId) {
-                    valuesSet.add(fv.options[0].value)
-                } else if (fv.fieldId === fieldId && fv.options?.[0]?.value) {
-                    valuesSet.add(fv.options[0].value)
+                    valuesSet.add(fv?.options?.[0]?.value)
+                } else if (fv?.fieldId === fieldId && fv?.options?.[0]?.value) {
+                    valuesSet.add(fv?.options?.[0]?.value)
                 }
             })
         })
@@ -79,11 +79,11 @@ function getAvailableAttributeValuesByLevel(
         const selectedValue = optionValue[level]
 
         if (selectedValue) {
-            filteredInstances = filteredInstances.filter((instance) =>
-                instance.fieldsValue.some(
+            filteredInstances = filteredInstances?.filter((instance) =>
+                instance?.fieldsValue?.some(
                     (fv) =>
-                        fv.fieldId === fieldId &&
-                        fv.options?.[0]?.value === selectedValue
+                        fv?.fieldId === fieldId &&
+                        fv?.options?.[0]?.value === selectedValue
                 )
             )
         } else {
@@ -103,13 +103,13 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     }, [productSSR, slug])
 
     const optionField = useSelector(
-        (state: RootState) => state.productOption?.optionField
+        (state: RootState) => state?.productOption?.optionField
     )
     const optionErrors = useSelector(
-        (state: RootState) => state.productOption?.error
+        (state: RootState) => state?.productOption?.error
     )
     const optionValue = useSelector(
-        (state: RootState) => state.productOption?.optionValue
+        (state: RootState) => state?.productOption?.optionValue
     )
     const suggestedProductInstances = useSelector(
         (state: RootState) =>
@@ -118,6 +118,7 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     const productData = useSelector(
         (state: RootState) => state?.productOption?.productData
     )
+
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ['', slug],

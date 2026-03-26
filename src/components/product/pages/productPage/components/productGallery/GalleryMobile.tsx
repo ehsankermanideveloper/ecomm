@@ -38,7 +38,7 @@ export default function GalleryMobile({
                 {galleriesNew?.map((item, index) => (
                     <SwiperSlide
                         key={`slider-product-mobile-${index}`}
-                        className="overflow-hidden rounded-2xl"
+                        className="overflow-hidden rounded-2xl bg-[#f2f2f2] p-2"
                     >
                         <Image
                             src={item?.file?.link}

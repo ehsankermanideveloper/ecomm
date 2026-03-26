@@ -3,7 +3,6 @@ import Image from '@/components/image'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { format } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 import ShowItemProperties from './components/ShowItemProperties'
@@ -83,7 +82,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     />
                                     <div className="relative flex w-full flex-col items-start gap-2">
                                         <p className="relative max-w-44 overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
-                                            {item?.productInstance?.title}
+                                            {item?.product?.name}
                                         </p>
                                         <ShowItemProperties
                                             fieldsValue={
