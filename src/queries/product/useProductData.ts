@@ -119,6 +119,7 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
+
     const { data, isLoading, isError } = useQuery({
         queryKey: ['', slug],
         refetchOnMount: false,
