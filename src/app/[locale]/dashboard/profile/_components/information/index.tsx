@@ -10,7 +10,6 @@ import useUserData from '@/queries/user/useUserData'
 import { Calendar1, Danger, Edit, IconProps, Sms, User } from 'iconsax-react'
 import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useSearchParams } from 'next/navigation'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
 
@@ -107,7 +106,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
                         editForm={({ handleClose }) => (
-                            <EditPhoneNumber handleClose={handleClose} mode='phone' />
+                            <EditPhoneNumber
+                                handleClose={handleClose}
+                                mode="phone"
+                            />
                         )}
                         sellerPortal={sellerPortal}
                         modalName={
@@ -123,7 +125,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         value={userData?.email ?? ''}
                         status={userData?.verifiedEmail}
                         editForm={({ handleClose }) => (
-                            <EditPhoneNumber handleClose={handleClose} mode="email" />
+                            <EditPhoneNumber
+                                handleClose={handleClose}
+                                mode="email"
+                            />
                         )}
                         sellerPortal={sellerPortal}
                         modalName={

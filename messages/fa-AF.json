@@ -1053,5 +1053,7 @@
     "verify-new-phone": "تایید شماره موبایل جدید",
     "confirm-current-email": "تأیید ایمیل فعلی",
     "verify-current-email-description": "برای تغییر به ایمیل جدید، باید ایمیل فعلی (<phone></phone>) را دوباره تأیید کنید. کد ۶ رقمی ارسال شده به ایمیل فعلی را وارد کنید.",
-    "verify-new-email-description": "کد ۶ رقمی ارسال شده به ایمیل جدید <phone></phone> را وارد کنید."
+    "verify-new-email-description": "کد ۶ رقمی ارسال شده به ایمیل جدید <phone></phone> را وارد کنید.",
+    "suspend": "تعلیق",
+    "sorry-go": "متأسفیم که شما را از دست می‌دهیم."
 }

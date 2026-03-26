@@ -44,27 +44,28 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     return (
         <SectionDivider
             title={t('account')}
-            className={cn('grid md:gap-10 gap-4 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
+            className={cn(
+                'grid gap-4 max-md:rounded-2xl max-md:bg-white max-md:p-4 md:gap-10',
+                className
+            )}
         >
-            {userData?.deletionRequestStatus &&
-                userData?.deletionRequestStatus !==
-                    UserDeletionRequestStatusEnum.CANCELED && (
-                    <AccountDeletionPanel
-                        createdAt="2022-09-05T16:01:00Z"
-                        endsAt={new Date(
-                            Date.now() +
-                                (userData?.deletionRequestRemaining ||
-                                userData?.deletionRequestRemaining == 0
-                                    ? Number(
-                                          userData?.deletionRequestRemaining
-                                      ) * 1000
-                                    : 15 * 60 * 1000)
-                        ).toISOString()}
-                        onCancel={() => /* call your API */ {}}
-                    />
-                )}
+            {userData?.deletionRequestStatus !==
+                UserDeletionRequestStatusEnum.CANCELED && (
+                <AccountDeletionPanel
+                    createdAt="2022-09-05T16:01:00Z"
+                    endsAt={new Date(
+                        Date.now() +
+                            (userData?.deletionRequestRemaining ||
+                            userData?.deletionRequestRemaining == 0
+                                ? Number(userData?.deletionRequestRemaining) *
+                                  1000
+                                : 15 * 60 * 1000)
+                    ).toISOString()}
+                    onCancel={() => /* call your API */ {}}
+                />
+            )}
 
-            <div className="flex max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4 items-end justify-between">
+            <div className="flex items-end justify-between max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4">
                 <div className="space-y-3">
                     <p className="flex items-center gap-3 text-sm font-medium text-grayscale-950">
                         {t('account-status')}{' '}
