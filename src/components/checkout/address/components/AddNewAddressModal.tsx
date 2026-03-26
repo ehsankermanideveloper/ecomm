@@ -58,6 +58,8 @@ type AddNewAddressModalProps = {
     hideInternalHeader?: boolean
 }
 
+const AFGHAN_PHONE_REGEX = /^\+93(?:\s|-)?7\d{2}(?:\s|-)?\d{3}(?:\s|-)?\d{3}$/
+
 const AddNewAddressModal = ({
     onClose,
     address,
@@ -567,7 +569,12 @@ const AddNewAddressModal = ({
                         <FormField
                             control={form.control}
                             name="phone"
-                            rules={{ required: t('phone-require') as any }}
+                            rules={{
+                                required: t('phone-require') as any,
+                                validate: (value) =>
+                                    AFGHAN_PHONE_REGEX.test(value?.trim() ?? '') ||
+                                    (t('phone-valid-afghanistan') as any),
+                            }}
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>{t('phone-number')}</FormLabel>
