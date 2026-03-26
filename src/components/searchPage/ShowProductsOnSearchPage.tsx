@@ -76,14 +76,13 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
           : activeData
 
     const productCount = currentData?.pages[0]?.pagination?.total ?? 0
-    const items = currentData?.pages ?? []
+    const items: Array<Response<ResultPLP>> = currentData?.pages ?? []
 
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    const currentItems =
-        items?.flatMap((page) => page?.result?.products ?? []) ?? []
+    const currentItems = items.flatMap((page: Response<ResultPLP>) => page?.result?.products ?? [])
 
     if (isLoading && !initialData)
         return (
