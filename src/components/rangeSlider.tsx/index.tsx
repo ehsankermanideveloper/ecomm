@@ -36,24 +36,35 @@ const RangeSlider: FC<RangeSliderProps> = ({
         from ?? min,
         to ?? max,
     ])
+    const valueRef = useRef(value)
+    valueRef.current = value
     const price1 = useRef<HTMLSpanElement>(null)
     const price2 = useRef<HTMLSpanElement>(null)
     const sliderRef = useRef<HTMLDivElement>(null)
+    const onchangeRef = useRef(onchange)
+    onchangeRef.current = onchange
 
     useEffect(() => {
         setValue([from ?? min, to ?? max])
     }, [from, to, min, max])
 
-    useEffect(() => {
-        onchange({ from: value[0], to: value[1] })
-    }, [value, onchange])
+    const commitValue = () => {
+        const [v0, v1] = valueRef.current
+        onchangeRef.current?.({ from: v0, to: v1 })
+    }
+
+    const handleInput = (next: [number, number]) => {
+        setValue(next)
+        valueRef.current = next
+    }
 
     useEffect(() => {
         const updatePosition = () => {
             if (sliderRef.current && price1.current && price2.current) {
                 const sliderWidth = sliderRef.current.clientWidth
-                const left1 = ((value[0] - min) / (max - min)) * sliderWidth
-                const left2 = ((value[1] - min) / (max - min)) * sliderWidth
+                const span = max - min || 1
+                const left1 = ((value[0] - min) / span) * sliderWidth
+                const left2 = ((value[1] - min) / span) * sliderWidth
 
                 price1.current.style.left = `${left1}px`
                 price2.current.style.left = `${left2}px`
@@ -89,7 +100,9 @@ const RangeSlider: FC<RangeSliderProps> = ({
                     min={min}
                     max={max}
                     value={value}
-                    onInput={setValue}
+                    onInput={handleInput}
+                    onThumbDragEnd={commitValue}
+                    onRangeDragEnd={commitValue}
                 />
             </div>
 
