@@ -9,3 +9,15 @@ An example that showcases basic usage of `next-intl` with the App Router, includ
 By deploying to [Vercel](https://vercel.com), you can check out the example in action. Note that you'll be prompted to create a new GitHub repository as part of this, allowing you to make subsequent changes.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/amannn/next-intl/tree/main/examples/example-app-router)
+
+
+
+
+deploy structure:
+
+## docker build -t nexttest:1.0.0 .
+## docker run -p 3000:3000 nexttest:1.0.0
+## docker login repo.baroholdinghub.com
+## docker tag nexttest:1.0.0 repo.baroholdinghub.com/repository/docker-hosted/nexttest:1.0.0
+## docker push repo.baroholdinghub.com/repository/docker-hosted/nexttest:1.0.0
+** change tag name  and  change on colify after that deploy button **
