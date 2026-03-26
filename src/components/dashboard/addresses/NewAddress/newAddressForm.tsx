@@ -333,6 +333,8 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
 
             <div className="col-span-12 w-full">
                 <Button
+                    loading={newAddress?.isPending}
+                    disabled={newAddress?.isPending}
                     type="submit"
                     className="h-12 w-full rounded-[0.75rem] bg-primary-600 px-4 py-3 text-base font-semibold text-[#fff] lg:w-auto"
                 >

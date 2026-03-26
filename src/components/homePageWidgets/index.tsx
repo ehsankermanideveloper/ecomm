@@ -113,6 +113,8 @@ export default function HomePageWidgets({
 
                 <SpecialProducts />
 
+               
+
                 {latestInChaharSough?.data &&
                     latestInChaharSough?.data?.length > 0 && (
                         <SpacialDiscounts
