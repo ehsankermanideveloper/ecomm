@@ -25,6 +25,7 @@ export interface ProductsProps {
     className?: string
     initialData?: Response<ResultPLP> | null
     hasInitialProducts?: boolean
+    searchData?: any
 }
 
 const ShowProductsOnSearchPage: FC<ProductsProps> = ({
@@ -33,6 +34,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     title,
     initialData,
     hasInitialProducts,
+    searchData,
 }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -47,34 +49,40 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
 
     const { query, sort } = useFilterQuery()
 
-    const { data, fetchNextPage, isLoading, hasNextPage } = useProductSearch({
+    const {
+        data,
+        fetchNextPage,
+        isLoading,
+    } = useProductSearch({
         q,
         query,
         url,
         keyword,
         sort,
+        enabled: !searchData,
     })
+
+    const activeData = searchData ?? data
 
     useEffect(() => {
         if (inView) fetchNextPage?.()
     }, [inView])
 
     // Use initialData if available and no client data yet
-    const currentData = data?.pages?.length
-        ? data
+    const currentData = activeData?.pages?.length
+        ? activeData
         : initialData
           ? { pages: [initialData] }
-          : data
+          : activeData
 
     const productCount = currentData?.pages[0]?.pagination?.total ?? 0
-    const items = currentData?.pages ?? []
+    const items: Array<Response<ResultPLP>> = currentData?.pages ?? []
 
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    const currentItems =
-        items?.flatMap((page) => page?.result?.products ?? []) ?? []
+    const currentItems = items.flatMap((page: Response<ResultPLP>) => page?.result?.products ?? [])
 
     if (isLoading && !initialData)
         return (
