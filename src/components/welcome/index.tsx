@@ -28,7 +28,7 @@ export default function Welcome() {
                         </Button>
                     </Link>
                     <Link href={`/${locale}/dashboard/profile`}>
-                        <span className="mx-auto cursor-pointer text-[#3570DB]">
+                        <span className="mx-auto cursor-pointer text-primary-600">
                             Completion of specifications
                         </span>
                     </Link>

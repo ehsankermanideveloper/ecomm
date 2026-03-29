@@ -7,12 +7,19 @@ import CheckoutForm from './CacheoutForm'
 interface StripeProps {
     clientSecret?: string
     showButton?: boolean
-    orderCode?:string
+    orderCode?: string
+    /** بعد از پرداخت موفق (مثلاً از صفحه تغییر روش پرداخت) صدا زده می‌شود */
+    onPaymentSuccess?: () => void
 }
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_stripe_pk || '')
 
-const Stripe: FC<StripeProps> = ({ clientSecret,orderCode, showButton = true }) => {
+const Stripe: FC<StripeProps> = ({
+    clientSecret,
+    orderCode,
+    showButton = true,
+    onPaymentSuccess,
+}) => {
     const { setLoading } = useLoading()
     useEffect(() => {
         setLoading(false)
@@ -24,7 +31,11 @@ const Stripe: FC<StripeProps> = ({ clientSecret,orderCode, showButton = true }) 
     if (clientSecret)
         return (
             <Elements stripe={stripePromise} options={options}>
-                <CheckoutForm showButton={showButton} orderCode={orderCode}/>
+                <CheckoutForm
+                    showButton={showButton}
+                    orderCode={orderCode}
+                    onPaymentSuccess={onPaymentSuccess}
+                />
             </Elements>
         )
     return null

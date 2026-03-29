@@ -11,17 +11,16 @@ import { Swiper, SwiperSlide } from 'swiper/react'
 
 type SliderProductMobileProps = {
     galleries: Galleries[]
+    productName: string
 }
 
-export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
+export default function GalleryMobile({
+    galleries,
+    productName,
+}: SliderProductMobileProps) {
     const locale = useLocale()
     const dir = locale === 'fa-AF' || locale === 'ps' ? 'rtl' : 'ltr'
-    const { product, suggestedInstance } = useProductData()
-    const galleriesNew =
-        suggestedInstance?.gallery ??
-        suggestedInstance?.template?.gallery ??
-        product?.galleries ??
-        galleries
+    const galleriesNew = galleries
 
     return (
         <div className="relative md:hidden">
@@ -39,7 +38,7 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                 {galleriesNew?.map((item, index) => (
                     <SwiperSlide
                         key={`slider-product-mobile-${index}`}
-                        className="overflow-hidden rounded-2xl"
+                        className="overflow-hidden rounded-2xl bg-[#f2f2f2] p-2"
                     >
                         <Image
                             src={item?.file?.link}
@@ -49,7 +48,7 @@ export default function GalleryMobile({ galleries }: SliderProductMobileProps) {
                             h_={500}
                             w_={500}
                             className="mx-auto h-full w-auto"
-                            alt={item.file?.altText || product?.name || ''}
+                            alt={item.file?.altText || productName || ''}
                         />
                     </SwiperSlide>
                 ))}

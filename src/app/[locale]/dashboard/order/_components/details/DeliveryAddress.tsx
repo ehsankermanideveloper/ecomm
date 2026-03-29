@@ -1,6 +1,6 @@
 import MapPreviewMarkerResponsive from '@/components/map/MapPreviewMarkerResponsive'
 import type { AddressOrder } from '@/queries/order/type'
-import { Map, User,Location } from 'iconsax-react'
+import { Map, User, Location, Sms } from 'iconsax-react'
 import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
@@ -68,10 +68,12 @@ const DeliveryAddress = ({
                     {phone}
                 </span>
             </div>
-            {/* <div className="flex items-center gap-2">
-                <Sms className="text-grayscale-700" size={16} />
-                <span className="text-sm text-grayscale-700">{email}</span>
-            </div> */}
+            {email && (
+                <div className="flex items-center gap-2">
+                    <Sms className="text-grayscale-700" size={16} />
+                    <span className="text-sm text-grayscale-700">{email}</span>
+                </div>
+            )}
         </div>
     )
 }

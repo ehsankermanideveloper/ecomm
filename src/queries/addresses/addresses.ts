@@ -7,8 +7,8 @@ import { Response } from '../types'
 import useUserData from '../user/useUserData'
 
 export type Location = {
-    latitude?: number|null 
-    longitude?: number|null
+    latitude?: number | null
+    longitude?: number | null
 }
 
 export type AddressType = {
@@ -189,8 +189,12 @@ const getAddressWithLocationApi = async (
 
 export const useAddresses = () => {
     const { user } = useUserData()
-    const { data: addresses, refetch } = useQuery({
-        queryKey: ['AddressList',user],
+    const {
+        data: addresses,
+        refetch,
+        isPending: isAddressesPending,
+    } = useQuery({
+        queryKey: ['AddressList', user],
         enabled: !!user,
         refetchOnMount: false,
         refetchOnWindowFocus: false,
@@ -278,12 +282,17 @@ export const useAddresses = () => {
 
     return {
         newAddress,
-        countries,
+        countries:
+            countries?.result?.filter(
+                (country) => country?.countryCode === 'AFN'||country?.countryCode === 'AF'
+            ) ?? [],
+
         states,
         getStates,
         getCities,
         cities,
         addresses,
+        isAddressesPending,
         getAddressWithLocation,
         deleteAddress,
         updateAddress,

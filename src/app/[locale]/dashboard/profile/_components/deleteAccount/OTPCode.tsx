@@ -123,7 +123,7 @@ export default function OTPCode({
                                         ? '!border-error-500 !text-error-500'
                                         : 'border-[#ACC6CD] text-grayscale-950 placeholder:text-[#3E5D66]',
                                     {
-                                        'border-[#3570DB] text-[#3570DB]':
+                                        'border-primary-600 text-primary-600':
                                             field?.value?.length > 0,
                                     }
                                 )}

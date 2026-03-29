@@ -13,6 +13,7 @@ interface MenuItem {
     label: string
     onClick?: () => void
     icon?: React.ReactNode
+    className?: string
 }
 
 interface ResponsiveMenuProps {
@@ -20,6 +21,7 @@ interface ResponsiveMenuProps {
     menuItems: MenuItem[]
     className?: string
     menuClassName?: string
+    showIconsOnDesktop?: boolean
 }
 
 export function ResponsiveMenu({
@@ -27,6 +29,7 @@ export function ResponsiveMenu({
     menuItems,
     className,
     menuClassName,
+    showIconsOnDesktop = true,
 }: ResponsiveMenuProps) {
     const [isOpen, setIsOpen] = useState(false)
     const { isDesktop } = useResponsive()
@@ -63,13 +66,16 @@ export function ResponsiveMenu({
                         {menuItems.map((item, index) => (
                             <li
                                 key={index}
-                                className="flex cursor-pointer items-center gap-2 p-3 text-sm text-grayscale-950 hover:bg-primary-50"
+                                className={cn(
+                                    'flex cursor-pointer items-center gap-2 p-3 text-sm text-grayscale-950 hover:bg-primary-50',
+                                    item.className
+                                )}
                                 onClick={() => {
                                     item.onClick?.()
                                     setIsOpen(false)
                                 }}
                             >
-                                {/* Hide icons on desktop - only show labels */}
+                                {showIconsOnDesktop ? item.icon : null}
                                 <span>{item.label}</span>
                             </li>
                         ))}
@@ -118,7 +124,10 @@ export function ResponsiveMenu({
                         {menuItems.map((item, index) => (
                             <li
                                 key={index}
-                                className="flex cursor-pointer items-center gap-3 border-b border-grayscale-100 p-4 text-base font-semibold text-grayscale-950 last:border-none hover:bg-primary-50"
+                                className={cn(
+                                    'flex cursor-pointer items-center gap-3 border-b border-grayscale-100 p-4 text-base font-semibold text-grayscale-950 last:border-none hover:bg-primary-50',
+                                    item.className
+                                )}
                                 onClick={() => {
                                     item.onClick?.()
                                     setIsOpen(false)

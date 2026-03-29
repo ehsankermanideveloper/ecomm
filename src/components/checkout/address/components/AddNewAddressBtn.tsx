@@ -1,5 +1,5 @@
 'use client'
-import Modal2 from '@/components/modals/modal2'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Add, LocationAdd } from 'iconsax-react'
@@ -10,7 +10,6 @@ import { useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useState, type FC, type ReactNode } from 'react'
 import AddNewAddressModal from './AddNewAddressModal'
-import CustomModal from '@/components/modals/CustomModal'
 
 interface AddNewAddressBtnProps {
     addToCart?: boolean
@@ -36,13 +35,13 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
     const ButtonDesktop = () => (
         <Button
             className={cn(
-                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-[#2B59C3]',
+                'flex flex-row items-center justify-center gap-2 rounded-lg bg-primary-50 px-4 py-2.5 text-[#2024E2]',
                 className
             )}
             onClick={() => setIsOpen(true)}
         >
             <LocationAdd size="1.25rem" />
-            {t('New-Address')}
+            {t('address-add-new')}
         </Button>
     )
     const Trigger = () =>
@@ -63,13 +62,19 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
         )
 
     return (
-        <CustomModal
+        <ResponsiveModal
             open={isOpen}
             trigger={triggerComponent ?? <Trigger />}
-            modalName={''}
+            onOpenChange={setIsOpen}
+            modalName={isDesktop ? undefined : t('address-add-new')}
             onClose={() => setIsOpen(false)}
-            component={(props) => (
-                <div className="w-full pb-56 lg:pb-0">
+            desktopWidth="max-w-[40rem]"
+            desktopHeight="max-h-[92vh]"
+            className="z-[99]"
+            contentClassName="flex flex-col h-full"
+        >
+            {(props) => (
+                <div className="w-full pb-5 lg:pb-0">
                     <AddNewAddressModal
                         onClose={() => {
                             props.handleClose()
@@ -82,8 +87,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                     />
                 </div>
             )}
-            className="z-[99] h-full lg:h-fit max-h-[100vh] max-w-[40rem] overflow-y-auto px-0 lg:max-h-[92vh]"
-        />
+        </ResponsiveModal>
     )
 }
 export default AddNewAddressBtn

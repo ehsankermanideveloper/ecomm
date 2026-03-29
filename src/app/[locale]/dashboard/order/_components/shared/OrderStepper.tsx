@@ -38,7 +38,7 @@ const OrderStepper: React.FC<StepperProps> = ({
     if (steps.length === 0) return null
 
     return (
-        <div className="scrollbar-hide overflow-x-auto">
+        <div className="scrollbar-hide overflow-x-auto overflow-y-hidden">
             <div
                 className={cn(
                     'relative flex min-w-[800px] flex-row items-center justify-between px-[5%] py-2 pb-10 text-sm sm:min-w-[600px] md:min-w-[700px] lg:min-w-[800px]',
@@ -67,14 +67,14 @@ const OrderStepper: React.FC<StepperProps> = ({
                                 )}
                             >
                                 <div
-                                    className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                                    className={`flex h-6 w-6 items-center justify-center rounded-full ${
                                         isCompleted || isActive
                                             ? 'bg-blue-600 text-white'
                                             : 'bg-grayscale-100 text-gray-400'
                                     }`}
                                 >
                                     {isCompleted ? (
-                                        '✔'
+                                        <span className="leading-none text-xs">✔</span>
                                     ) : (
                                         <span className="h-2 w-2 rounded-full bg-white" />
                                     )}

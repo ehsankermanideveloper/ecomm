@@ -1,13 +1,14 @@
-import dynamic from 'next/dynamic'
-import { LocaleCode } from '@/hooks/useLocale'
-import { routing } from '@/i18n/routing'
-import { getTranslations } from 'next-intl/server'
+import { Locale, routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
+import { getProductData } from '@/queries/product/getProductData'
+import { getTranslations } from 'next-intl/server'
+import dynamic from 'next/dynamic'
+import { notFound } from 'next/navigation'
 
 export async function generateMetadata({
     params: { locale, slug },
 }: {
-    params: { locale: string; slug: string }
+    params: { locale: Locale; slug: string }
 }) {
     const t = await getTranslations({ locale })
     const isDefaultLocale = locale === routing.defaultLocale
@@ -18,7 +19,7 @@ export async function generateMetadata({
     return {
         alternates: {
             canonical,
-            languages:altLang(`/reviews/${slug}`)
+            languages: altLang(`/reviews/${slug}`),
         },
     }
 }
@@ -26,10 +27,14 @@ export async function generateMetadata({
 export default async function ReviewsPage({
     params,
 }: {
-    params: { locale: LocaleCode; slug: string }
+    params: { locale: Locale; slug: string }
 }) {
-    const { slug } = params
+    const { slug, locale } = params
+    const res = await getProductData({ slug, locale })
+    if (!res?.result) {
+        notFound()
+    }
 
     const ReviewPageComponent = dynamic(() => import('./ReviewPageComponent'))
-    return <ReviewPageComponent slug={slug} />
+    return <ReviewPageComponent productSSR={res?.result} slug={slug} />
 }

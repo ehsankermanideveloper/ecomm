@@ -246,6 +246,7 @@ function BankTransferFormContent({
                             ) => setValue('amount', e.target.value)}
                             placeholder={t('amountPlaceholder')}
                             type="text"
+                            disabled
                         />
                         {errors.amount && (
                             <p className="mt-1 text-xs text-error-500">

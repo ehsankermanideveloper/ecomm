@@ -141,8 +141,8 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                                 placeholder="-"
                                 onInput={(e) => {
                                     e.currentTarget.style.borderColor =
-                                        '#3570DB'
-                                    e.currentTarget.style.color = '#3570DB'
+                                        '#3C44FF'
+                                    e.currentTarget.style.color = '#3C44FF'
                                 }}
                                 onChange={(e) => {
                                     const value = convertToEnglishDigits(

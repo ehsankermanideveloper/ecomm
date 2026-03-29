@@ -1,7 +1,7 @@
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import RangeSlider, { Range } from '@/components/rangeSlider.tsx'
 import { FilterPrice } from '@/queries/productList/getProductList'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import type { FC } from 'react'
 
@@ -14,6 +14,15 @@ interface PriceRangSliderProps {
     onChange?: (price: Range) => void
 }
 
+const clampRange = (r: Range, minVal: number, maxVal: number): Range => {
+    let from = Math.max(minVal, Math.min(r.from, maxVal))
+    let to = Math.min(maxVal, Math.max(r.to, minVal))
+    if (from > to) {
+        ;[from, to] = [to, from]
+    }
+    return { from, to }
+}
+
 const PriceRangSlider: FC<PriceRangSliderProps> = ({
     min,
     max,
@@ -22,61 +31,81 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
     className,
     onChange = () => {},
 }) => {
-    const [price, setPrice] = useState<Range>({
-        from: min?.value,
-        to: max?.value,
-    })
+    const minVal = Number(min?.value)
+    const maxVal = Number(max?.value)
 
+    const [price, setPrice] = useState<Range>(() =>
+        clampRange({ from: minVal, to: maxVal }, minVal, maxVal)
+    )
 
+    const applyToParent = useCallback(
+        (r: Range) => {
+            onChange(clampRange(r, minVal, maxVal))
+        },
+        [minVal, maxVal, onChange]
+    )
+
+    const inputDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+    const scheduleApplyFromInput = useCallback(
+        (r: Range) => {
+            if (inputDebounceRef.current) clearTimeout(inputDebounceRef.current)
+            inputDebounceRef.current = setTimeout(() => {
+                inputDebounceRef.current = null
+                applyToParent(r)
+            }, 300)
+        },
+        [applyToParent]
+    )
 
     useEffect(() => {
-        if (from !== price?.from || to !== price?.to) {
-            if (from && from < min?.value)
-                setPrice((lastData) => ({ ...lastData, from: min?.value }))
-            else
-                setPrice((lastData) => ({
-                    ...lastData,
-                    from: from ?? lastData.from,
-                }))
-            if (to && to > max?.value)
-                setPrice((lastData) => ({ ...lastData, to: max?.value }))
-            else
-                setPrice((lastData) => ({ ...lastData, to: to ?? lastData.to }))
+        return () => {
+            if (inputDebounceRef.current) clearTimeout(inputDebounceRef.current)
         }
-    }, [from, to])
+    }, [])
 
     useEffect(() => {
-        const delayDebounceFn = setTimeout(() => {
-            if (price?.from < min?.value)
-                onChange({ from: min?.value, to: to ?? max?.value })
-            if (price?.to > max?.value)
-                onChange({ from: from ?? min?.value, to: max?.value })
-            if (
-                (price.from != min?.value || price.to != max?.value) &&
-                price?.from >= min?.value &&
-                price?.to <= max?.value
-            ) {
-                onChange(price)
-            }
-        }, 500)
+        const nf =
+            from != null && Number.isFinite(from) ? from : minVal
+        const nt = to != null && Number.isFinite(to) ? to : maxVal
+        const next = clampRange({ from: nf, to: nt }, minVal, maxVal)
+        setPrice((p) =>
+            p.from === next.from && p.to === next.to ? p : next
+        )
+    }, [from, to, minVal, maxVal])
 
-        return () => clearTimeout(delayDebounceFn)
-    }, [price])
+    const handleSliderCommit = useCallback(
+        (r: Range) => {
+            const next = clampRange(r, minVal, maxVal)
+            setPrice(next)
+            applyToParent(next)
+        },
+        [minVal, maxVal, applyToParent]
+    )
 
     const handleSetMaxPrice = (maxPrice: number) => {
         setPrice((lastPrice) => {
-            if (maxPrice > max?.value) return { ...lastPrice, to: max?.value }
-            else if (maxPrice < lastPrice?.from)
-                return { ...lastPrice, to: lastPrice?.from + 1 }
-            else return { ...lastPrice, to: maxPrice }
+            let nextTo = lastPrice.to
+            if (maxPrice > maxVal) nextTo = maxVal
+            else if (maxPrice < lastPrice.from)
+                nextTo = lastPrice.from + 1
+            else nextTo = maxPrice
+            const next = { ...lastPrice, to: nextTo }
+            queueMicrotask(() => scheduleApplyFromInput(next))
+            return next
         })
     }
+
     const handleSetMinPrice = (minPrice: number) => {
         setPrice((lastPrice) => {
-            if (minPrice < min?.value) return { ...lastPrice, from: min?.value }
-            else if (minPrice > lastPrice?.to)
-                return { ...lastPrice, from: lastPrice?.to - 1 }
-            else return { ...lastPrice, from: minPrice }
+            let nextFrom = lastPrice.from
+            if (minPrice < minVal) nextFrom = minVal
+            else if (minPrice > lastPrice.to)
+                nextFrom = lastPrice.to - 1
+            else nextFrom = minPrice
+            const next = { ...lastPrice, from: nextFrom }
+            queueMicrotask(() => scheduleApplyFromInput(next))
+            return next
         })
     }
 
@@ -99,11 +128,11 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
             <RangeSlider
                 from={from}
                 to={to}
-                onchange={setPrice}
+                onchange={handleSliderCommit}
                 className={className}
                 prefix={min?.currency?.symbol}
-                min={Number(min?.value)}
-                max={Number(max?.value)}
+                min={minVal}
+                max={maxVal}
             />
         </div>
     )

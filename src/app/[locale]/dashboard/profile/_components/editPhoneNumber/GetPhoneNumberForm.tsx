@@ -118,9 +118,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
                         )}
                     />
                     <Button
-                        disabled={
-                            isLoading || !emailForm.watch('email')
-                        }
+                        disabled={isLoading || !emailForm.watch('email')}
                         type="submit"
                         variant="default"
                         className="w-full rounded-xl max-md:mt-auto"
@@ -169,9 +167,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
 
             <div className="flex flex-col gap-3">
                 <Button
-                    disabled={
-                        isLoading || !phoneForm.watch('PhoneNumber')
-                    }
+                    disabled={isLoading || !phoneForm.watch('PhoneNumber')}
                     type="submit"
                     variant="default"
                     className="w-full rounded-xl max-md:mt-auto"

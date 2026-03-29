@@ -155,7 +155,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
 
             <div className="flex w-full flex-row justify-end">
                 <span
-                    className="float-end cursor-pointer text-[#3570DB] underline"
+                    className="float-end cursor-pointer text-primary-600 underline"
                     onClick={() =>
                         setParamsFn({
                             formType: FormType.getUserNameForgetPassword,
@@ -174,7 +174,7 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 {t('sign-in')}
             </Button>
             <span
-                className="mx-auto mt-10 cursor-pointer text-[#3570DB]"
+                className="mx-auto mt-10 cursor-pointer text-primary-600"
                 onClick={() =>
                     needCaptcha
                         ? setParamsFn({

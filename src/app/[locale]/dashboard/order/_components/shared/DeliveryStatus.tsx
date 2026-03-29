@@ -1,8 +1,8 @@
 import { Badge } from '@/components/ui/badge'
-import { OrderStatusObject } from '@/queries/order/type'
+import { formatDateStandard } from '@/lib/utils'
+import { PaymentStatusObject } from '@/queries/order/type'
 import { OrderTabEnum } from '@/queries/order/useOrderCount'
-import { useTranslations } from 'next-intl'
-import { formatDateToPersian } from '@/lib/formatDate'
+import { useLocale, useTranslations } from 'next-intl'
 import { getVariantStyles } from '../../_utils/variantUtils'
 
 interface DeliveryStatusProps {
@@ -15,27 +15,28 @@ interface DeliveryStatusProps {
         title: string
     }
     statuses?: {
-        orderStatusObject?: OrderStatusObject
+        paymentStatusObject?: PaymentStatusObject
     }
     orderTab?: OrderTabEnum
 }
 
 const DeliveryStatus = ({ cart, statuses, orderTab }: DeliveryStatusProps) => {
     const t = useTranslations()
+    const locale = useLocale()
 
     // Get styles based on variant from API
     const deliveryStatus = getVariantStyles(
-        statuses?.orderStatusObject?.variant
+        statuses?.paymentStatusObject?.variant
     )
 
     // Get status label from API
-    const statusLabel = statuses?.orderStatusObject?.name
+    const statusLabel = statuses?.paymentStatusObject?.name
 
-    // Format estimated delivery date
+    // Format estimated delivery date by locale: fa/ps → 1404/05/21, en → 2026/06/21
     const getEstimatedDeliveryDate = () => {
         const dateToUse = cart?.scheduleDate
         if (dateToUse) {
-            return formatDateToPersian(dateToUse)
+            return formatDateStandard(dateToUse, locale)
         }
         return t('date-unknown')
     }

@@ -1,5 +1,6 @@
 import ProductListPage from '@/components/productList/ProductListPage'
 import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getPathname } from '@/navigation'
@@ -40,27 +41,38 @@ async function fetchCategory({
             'Accept-Language': locale,
         },
         next: { revalidate: 600 },
-    }).then((res) => res.json())
+    } as RequestInit).then((res) => res.json())
 }
 
 async function fetchInitialProducts({
     locale,
     slug,
+    sortCityId,
 }: {
     slug: string
     locale: string
+    sortCityId?: string
 }): Promise<Response<ResultPLP> | undefined> {
     if (!slug) return
+    const effectiveSortCityId =
+        sortCityId ?? getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
+
     return fetch(
-        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
+        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}`,
         {
             headers: {
                 'Accept-Language': locale,
             },
-            next: { revalidate: 600 },
-        }
+            ...(effectiveSortCityId
+                ? { cache: 'no-store' }
+                : { next: { revalidate: 600 } }),
+        } as RequestInit
     ).then((res) => res.json())
 }
+
 
 export async function generateMetadata({
     params,
@@ -94,7 +106,7 @@ export async function generateMetadata({
           : `/${locale}/search/${slug}`
     const follow = isProduction ? category?.seoFollow : false
     const index = isProduction ? category?.seoIndex : false
-    const imageUrl = category?.image?.link || '/logo.png'
+    const imageUrl = category?.image?.link || '/logo.svg'
     const keywords = category?.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())
         : ['چهارسوق']
@@ -169,10 +181,10 @@ export default async function Page({
                 title: category?.name,
                 url: getPathname({
                     locale,
-                    href:{
-                        pathname:`/search/[slug]`,
-                        params:{slug:category?.slug}
-                    }
+                    href: {
+                        pathname: `/search/[slug]`,
+                        params: { slug: category?.slug },
+                    },
                 }),
             })
         ) || []
@@ -191,15 +203,20 @@ export default async function Page({
                 description={category.result.metaDescription || ''}
                 url={canonical}
                 breadcrumb={breadcrumb}
-                itemList={initialProducts?.result?.products?.map((product, index) => ({
-                    position: index + 1,
-                    url:baseUrl+ getPathname({
-                        locale,href:{
-                            pathname: `/product/[slug]`,
-                            params:{slug:product.slug}
-                        }
-                    }),
-                }))}
+                itemList={initialProducts?.result?.products?.map(
+                    (product, index) => ({
+                        position: index + 1,
+                        url:
+                            baseUrl +
+                            getPathname({
+                                locale,
+                                href: {
+                                    pathname: `/product/[slug]`,
+                                    params: { slug: product.slug },
+                                },
+                            }),
+                    })
+                )}
                 numberOfItems={initialProducts?.result?.products?.length || 0}
             />
             <ProductListPage

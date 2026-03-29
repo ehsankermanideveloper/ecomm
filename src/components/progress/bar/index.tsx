@@ -1,5 +1,4 @@
 import React from 'react'
-import s from './index.module.css'
 import { cn } from '@/lib/utils'
 
 type Props = {
@@ -19,42 +18,39 @@ export default function ProgressBar({
     className,
     classNameBar,
 }: Props) {
+    const raw = percent != null ? Number(percent) : 0
+    const value = Math.min(100, Math.max(0, Number.isNaN(raw) ? 0 : raw))
+
     return (
         <div
             className={cn(
-                'flex w-full items-center justify-between gap-2 md:w-fit',
+                'flex w-full items-center gap-2',
                 className
             )}
         >
-            {title && (
-                <span className="w-16 whitespace-nowrap text-end text-sm text-grayscale-700 lg:w-24">
+            {title ? (
+                <span className="w-16 shrink-0 whitespace-nowrap text-end text-sm text-grayscale-700 lg:w-24">
                     {title}
                 </span>
-            )}
+            ) : null}
 
             <div
                 className={cn(
-                    'relative h-3 w-full rounded-full md:w-96',
+                    'relative h-3 min-w-[80px] flex-1 rounded-full overflow-hidden',
                     classNameBar
                 )}
                 style={{ backgroundColor: backgroundColor ?? '#d1d5db' }}
             >
                 <div
-                    className="absolute start-0 top-0 h-full"
+                    className="absolute inset-y-0 start-0 h-full rounded-full transition-[width] duration-300 ease-out"
                     style={{
-                        width: `${percent ?? 50}%`,
+                        width: `${value}%`,
+                        backgroundColor: color ?? '#3C44FF',
                     }}
-                >
-                    <div
-                        className={`h-full w-full rounded-full ${s.animation}`}
-                        style={{
-                            backgroundColor: `${color ?? '#3570DB'}`,
-                        }}
-                    />
-                </div>
+                />
             </div>
-            <span className="min-w-[32px] text-sm text-grayscale-700">
-                {percent}%
+            <span className="min-w-[2.5rem] shrink-0 text-end text-sm text-grayscale-700">
+                {value}%
             </span>
         </div>
     )

@@ -1,7 +1,9 @@
+import moment from 'moment-jalaali'
+
 /**
  * Format date to: dd / mm / yyyy (e.g., "09 / 05 / 2024")
  */
-export const formatDate = (isoDate: string): string => {
+export const formatDate = (isoDate: string, locale: string): string => {
     const date = new Date(isoDate)
     const day = String(date.getDate()).padStart(2, '0')
     const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -16,6 +18,21 @@ export const formatDate = (isoDate: string): string => {
 export const toPersianDigits = (num: number | string): string => {
     const persianDigits = '۰۱۲۳۴۵۶۷۸۹'
     return String(num).replace(/\d/g, (d) => persianDigits[parseInt(d)])
+}
+
+/**
+ * Format date by locale:
+ * - fa-AF / ps: Jalali 1404/05/21 (YYYY/MM/DD)
+ * - en: Gregorian 2026/06/21 (YYYY/MM/DD)
+ */
+export const formatDateByLocale = (
+    dateString?: string | null,
+    locale?: string
+): string => {
+    if (!dateString) return ''
+    const m = moment(dateString)
+    const isJalali = locale === 'fa-AF' || locale === 'ps'
+    return isJalali ? m.format('jYYYY/jMM/jDD') : m.format('YYYY/MM/DD')
 }
 
 /**

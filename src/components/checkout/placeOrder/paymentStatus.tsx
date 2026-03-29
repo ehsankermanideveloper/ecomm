@@ -10,6 +10,12 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
+
+
+
+import { PaymentStatusEnum } from '@/queries/order/type'
+import PaymentIssueSkeleton from './PaymentIssueSkeleton'
 
 export default function PaymentStatus({
     orderCode,
@@ -22,7 +28,7 @@ export default function PaymentStatus({
 
     const { loading, result, refetch } = useOrderDetails(orderCode as string)
 
-    if (loading) return <SkeletonCard className="mx-auto" />
+    if (loading) return <PaymentPendingSkeleton className="max-lg:mt-10" />
 
     const Buttons = () => (
         <>
@@ -61,6 +67,12 @@ export default function PaymentStatus({
     )
 
     const ResultContent = ({ handlerName }: { handlerName?: string }) => {
+        // return <PaymentIssueSkeleton />
+        if (
+            handlerName === 'STRIPE' &&
+            result?.paymentStatus === PaymentStatusEnum.PENDING
+        )
+            return <PaymentIssueSkeleton />
         if (handlerName === 'STRIPE' && result?.paymentStatus !== 'PAID')
             return (
                 <div className="mx-auto flex max-w-[600px] flex-col gap-4 font-medium text-grayscale-700">
@@ -85,7 +97,6 @@ export default function PaymentStatus({
                         {t(
                             'there-was-an-issue-processing-your-payment-with-the-credit-card-ending-in-cart',
                             {
-                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }
@@ -151,7 +162,6 @@ export default function PaymentStatus({
                         {t(
                             'your-payment-has-been-successfully-processed-using-credit-card',
                             {
-                                // @ts-expect-error
                                 cart: result?.paymentDetails?.online?.card
                                     ?.last4,
                             }

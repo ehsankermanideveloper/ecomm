@@ -3,11 +3,15 @@ import Image from 'next/image'
 import React from 'react'
 import { Button } from '../ui/button'
 import Link from 'next/link'
+// import * as Sentry from "@sentry/nextjs";
+// import Error from "next/error";
+// import { useEffect } from "react";
 
 export default async function Page404() {
     const t = await getTranslations()
+
     return (
-        <div className="flex w-full mx-auto max-w-[380px] lg:max-w-[1340px] flex-col items-center justify-center gap-10 lg:flex-row">
+        <div className="mx-auto flex w-full max-w-[380px] flex-col items-center justify-center gap-10 lg:max-w-[1340px] lg:flex-row">
             <Image
                 width={480}
                 height={480}
@@ -15,7 +19,7 @@ export default async function Page404() {
                 src={'/errorPage/page404.png'}
             />
 
-            <div className="flex h-[400px] w-[400px] mx-auto p-4 flex-col items-start justify-center gap-1">
+            <div className="mx-auto flex h-[400px] w-[400px] flex-col items-start justify-center gap-1 p-4">
                 <h1 className="text-3xl font-bold text-grayscale-950">
                     {t('not-found-page-title')}
                 </h1>

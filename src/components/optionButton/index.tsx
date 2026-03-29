@@ -1,4 +1,5 @@
 'use client'
+
 import { Button } from '@/components/ui/button'
 import {
     Popover,
@@ -29,9 +30,11 @@ export default function OptionButton({
     className,
     position = 'end',
 }: Props) {
+    const [open, setOpen] = useState(false)
+
     return (
         options?.length > 0 && (
-            <Popover>
+            <Popover open={open} onOpenChange={setOpen}>
                 <PopoverTrigger asChild>
                     {button ?? (
                         <Button type="button" variant="ghost" className="p-0">
@@ -39,6 +42,7 @@ export default function OptionButton({
                         </Button>
                     )}
                 </PopoverTrigger>
+
                 <PopoverContent
                     align={position}
                     className={cn('relative w-[10.5rem] p-1', className)}
@@ -51,6 +55,7 @@ export default function OptionButton({
                                     variant="ghost"
                                     onClick={() => {
                                         option?.action()
+                                        setOpen(false) // 👈 بستن پاپ‌اور
                                     }}
                                 >
                                     {option?.title}

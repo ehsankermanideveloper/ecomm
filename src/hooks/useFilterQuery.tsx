@@ -1,5 +1,6 @@
-import { usePathname, useSearchParams } from 'next/navigation'
-import { useMemo, useCallback, useEffect } from 'react'
+import { usePathname, useSearchParams, useRouter } from 'next/navigation'
+import { useMemo, useCallback } from 'react'
+import { useDebounceValue } from 'usehooks-ts'
 
 interface AttributeProps {
     f: string
@@ -15,6 +16,7 @@ type Filters = {
     attributes: AttributeProps[]
     price: PriceProps | null
     brands: string[]
+    cityIds: string[]
     sort?: string
 }
 
@@ -31,6 +33,9 @@ const attributesToQuery = (attributes: AttributeProps[]) =>
 
 const brandToQuery = (brands: string[]) =>
     buildQuery(brands.map((brand, index) => `brands[${index}]=${brand}`))
+
+const cityToQuery = (cities: string[]) =>
+    buildQuery(cities.map((city, index) => `cityIds[${index}]=${city}`))
 
 const priceToQuery = (price: PriceProps | null) =>
     price && (price.min || price.max)
@@ -60,6 +65,11 @@ const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] =>
         .filter((key) => key.startsWith('brands'))
         .map((key) => searchParams.get(key) || '')
         .filter(Boolean)
+const parseCitiesFromQuery = (searchParams: URLSearchParams): string[] =>
+    Array.from(searchParams.keys())
+        .filter((key) => key.startsWith('cityIds'))
+        .map((key) => searchParams.get(key) || '')
+        .filter(Boolean)
 
 const usePriceFromUrl = (): PriceProps | null => {
     const searchParams = useSearchParams()
@@ -73,6 +83,7 @@ const usePriceFromUrl = (): PriceProps | null => {
 export default function useFilterQuery() {
     const pathname = usePathname()
     const searchParams = useSearchParams()
+    const router = useRouter()
 
     const attributes = useMemo(
         () => parseAttributesFromQuery(searchParams),
@@ -82,6 +93,10 @@ export default function useFilterQuery() {
         () => parseBrandsFromQuery(searchParams),
         [searchParams]
     )
+    const cityIds = useMemo(
+        () => parseCitiesFromQuery(searchParams),
+        [searchParams]
+    )
     const price = usePriceFromUrl()
     const searchKey = searchParams.get('q')
     const keyword = searchParams.get('keyword') as string
@@ -89,8 +104,8 @@ export default function useFilterQuery() {
     const sort = searchParams.get('sort') || ''
 
     const filters: Filters = useMemo(
-        () => ({ attributes, price, brands, sort }),
-        [attributes, price, brands, sort]
+        () => ({ attributes, price, brands, sort, cityIds }),
+        [attributes, price, brands, sort, cityIds]
     )
 
     const constructQueryString = useCallback(
@@ -99,16 +114,19 @@ export default function useFilterQuery() {
             newPrice,
             newBrands,
             sort,
+            newCities,
         }: {
             newAttributes: AttributeProps[]
             newPrice: PriceProps | null
             newBrands: string[]
+            newCities: string[]
             sort?: string
         }) =>
             buildQuery([
                 priceToQuery(newPrice),
                 attributesToQuery(newAttributes),
                 brandToQuery(newBrands),
+                cityToQuery(newCities),
                 sort ? `sort=${sort}` : '',
             ]),
         []
@@ -120,20 +138,20 @@ export default function useFilterQuery() {
             price = filters.price,
             brands = filters.brands,
             sort = filters.sort,
+            cityIds = filters.cityIds,
         }: Filters) => {
             const queryString = constructQueryString({
                 newAttributes: attributes,
                 newPrice: price,
                 newBrands: brands,
+                newCities: cityIds,
                 sort,
             })
             const url = `${pathname}?${searchKey ? `q=${searchKey}&` : ''}${keyword ? `keyword=${keyword}&` : ''}${queryString}`
 
-            if (window.location.href !== url) {
-                window.history.pushState(null, '', url)
-            }
+            router.push(url, { scroll: false })
         },
-        [constructQueryString, filters, pathname, searchKey]
+        [constructQueryString, filters, pathname, searchKey, router]
     )
 
     const clearFilter = useCallback(
@@ -168,11 +186,23 @@ export default function useFilterQuery() {
                 price: newPrice,
                 attributes: filters.attributes,
                 brands: filters.brands,
+                cityIds: filters?.cityIds,
             })
         },
         [filters.attributes, filters.brands, setFiltersOnUrl]
     )
 
+    const immediateQuery = useMemo(
+        () =>
+            constructQueryString({
+                newAttributes: attributes,
+                newBrands: brands,
+                newPrice: price,
+                newCities: cityIds,
+            }),
+        [attributes, cityIds, brands, price, constructQueryString]
+    )
+    const [debouncedQuery] = useDebounceValue(immediateQuery, 800)
 
     return {
         sort,
@@ -190,27 +220,31 @@ export default function useFilterQuery() {
                 ),
             }),
         setBrandFilter: (brand: string) => addFilter('brands', brand),
+        setCityFilter: (city: string) => addFilter('cityIds', city),
         clearBrandFilter: (brand: string) =>
             setFiltersOnUrl({
                 ...filters,
                 brands: filters.brands.filter((b) => b !== brand),
             }),
+        clearCityFilter: (city: string) =>
+            setFiltersOnUrl({
+                ...filters,
+                cityIds: filters.cityIds.filter((b) => b !== city),
+            }),
         clearAllAttributeFilter: () => clearFilter('attributes'),
         clearAllBrandFilter: () => clearFilter('brands'),
         clearAllFilters: () =>
-            setFiltersOnUrl({ attributes: [], price: null, brands: [] }),
+            setFiltersOnUrl({
+                attributes: [],
+                price: null,
+                brands: [],
+                cityIds: [],
+            }),
         filters,
         isSelectedAttribute: (props: AttributeProps) =>
             attributes.some((item) => item.f === props.f && item.v === props.v),
         isSelectedBrand: (value: string) => brands.includes(value),
-        query: useMemo(
-            () =>
-                constructQueryString({
-                    newAttributes: attributes,
-                    newBrands: brands,
-                    newPrice: price,
-                }),
-            [attributes, brands, price, constructQueryString]
-        ),
+        isSelectedCity: (value: string) => cityIds.includes(value),
+        query: debouncedQuery,
     }
 }

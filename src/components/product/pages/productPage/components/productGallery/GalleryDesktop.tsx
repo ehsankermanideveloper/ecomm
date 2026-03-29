@@ -4,10 +4,14 @@ import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
 import ShowAllDialog from './ShowAllDialog'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 
 interface IProps {
     galleries: Galleries[]
+    productName: string
+    productSSR: GetProductBySlugResult
 }
 
 interface VisualRect {
@@ -17,9 +21,7 @@ interface VisualRect {
     top: number
 }
 
-const GalleryDesktop: FC<IProps> = ({ galleries }) => {
-    const { product } = useProductData()
-
+const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
     const mainImageRef = useRef<HTMLDivElement>(null)
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -194,7 +196,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     >
                         <Image
                             src={gallery.file.link}
-                            alt={gallery.file?.altText || product?.name || ''}
+                            alt={gallery.file?.altText || productName || ''}
                             fill
                             className="object-cover"
                         />
@@ -234,9 +236,10 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseMove={handleMouseMove}
                 >
                     <Image
+                       
                         src={selectedGallery?.file?.link}
                         alt={
-                            selectedGallery?.file?.altText || product?.name || ''
+                            selectedGallery?.file?.altText || productName || ''
                         }
                         fill
                         className="object-contain transition-all duration-300"
@@ -295,6 +298,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
             </div>
 
             <ShowAllDialog
+                productSSR={productSSR}
                 open={isDialogOpen}
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}

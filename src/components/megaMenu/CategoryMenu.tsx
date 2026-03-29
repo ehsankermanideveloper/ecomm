@@ -12,6 +12,20 @@ import Image from '../image'
 import { Button } from '../ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
 
+/** Decode HTML entities (works in SSR where DOMParser is not available) */
+function decodeHtmlEntities(html: string): string {
+    if (!html) return html
+    if (typeof globalThis.DOMParser !== 'undefined') {
+        return new DOMParser().parseFromString(html, 'text/html').documentElement.textContent ?? html
+    }
+    return html
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+}
+
 interface CategoryMenuProps {
     categoryTree: MenuTreeCategoriesItemType[]
 }
@@ -127,10 +141,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                 >
                                     {categories?.map((item) => {
                                         const name =
-                                            new DOMParser().parseFromString(
-                                                item?.name ?? '',
-                                                'text/html'
-                                            ).documentElement.textContent
+                                            decodeHtmlEntities(
+                                                item?.name ?? ''
+                                            )
                                         return (
                                             <li
                                                 key={item?.id}
@@ -185,10 +198,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                     <ul className="h-full w-[300px] overflow-y-auto border-e px-6 pb-6 lg:w-[300px] xl:w-[380px]">
                                         {subCategories?.map((item) => {
                                             const name =
-                                                new DOMParser().parseFromString(
-                                                    item?.name ?? '',
-                                                    'text/html'
-                                                ).documentElement.textContent
+                                                decodeHtmlEntities(
+                                                    item?.name ?? ''
+                                                )
 
                                             return (
                                                 <li
@@ -242,22 +254,17 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                 {subSubCategories?.length ? (
                                     <div className="h-full w-[300px] overflow-y-auto px-6 lg:w-[350px] xl:w-[500px]">
                                         <p className="mb-6 text-sm font-semibold">
-                                            {
-                                                new DOMParser().parseFromString(
-                                                    activeCategory?.subcategory
-                                                        ?.name ?? '',
-                                                    'text/html'
-                                                ).documentElement.textContent
-                                            }
+                                            {decodeHtmlEntities(
+                                                activeCategory?.subcategory
+                                                    ?.name ?? ''
+                                            )}
                                         </p>
                                         <ul className="grid grid-cols-4 items-start gap-4">
                                             {subSubCategories?.map((item) => {
                                                 const name =
-                                                    new DOMParser().parseFromString(
-                                                        item?.name ?? '',
-                                                        'text/html'
-                                                    ).documentElement
-                                                        .textContent
+                                                    decodeHtmlEntities(
+                                                        item?.name ?? ''
+                                                    )
                                                 return (
                                                     <li key={item?.id}>
                                                         <button

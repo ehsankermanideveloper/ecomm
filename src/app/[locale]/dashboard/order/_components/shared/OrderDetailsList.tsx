@@ -35,6 +35,7 @@ import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
 import useOrderList from '@/queries/order/useOrderCount'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { useTranslations } from 'next-intl'
+
 import BankTransferTable from './BankTransferTable'
 import CreateStripePaymentLink from './CreateStripePaymentLink'
 import ShippingInfo from './ShippingInfo'
@@ -369,6 +370,21 @@ export default function OrderDetailsList() {
                             fieldTitle={`${t('phone-number')}:`}
                             fieldValue={address?.phone}
                         />
+                        {/* <ShowFieldValue
+                            fieldTitle={`${t('country')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.country.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('state')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.state.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('city')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.city.name}
+                        /> */}
                         <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"
@@ -460,7 +476,7 @@ export default function OrderDetailsList() {
                                 !repurchase && (
                                     <button
                                         type="button"
-                                        className={`w-full rounded-md border border-[#2B59C3] bg-[#2B59C3] py-2.5 font-semibold text-white`}
+                                        className={`w-full rounded-md border border-[#2024E2] bg-[#2024E2] py-2.5 font-semibold text-white`}
                                         style={{
                                             boxShadow: `0px 1px 2px 0px #1018280D`,
                                         }}
@@ -475,7 +491,7 @@ export default function OrderDetailsList() {
                                     activeModal="returnOrderModal"
                                     query="?orderCode=st-code-12345"
                                     className={cn(
-                                        `rounded-md border border-[#2B59C3] bg-[#2B59C3] px-[10.5rem] py-2.5 font-semibold text-white`,
+                                        `rounded-md border border-[#2024E2] bg-[#2024E2] px-[10.5rem] py-2.5 font-semibold text-white`,
                                         returnList.length
                                             ? ''
                                             : 'pointer-events-none opacity-30'

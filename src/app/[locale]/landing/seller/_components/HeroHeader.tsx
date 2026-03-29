@@ -56,7 +56,7 @@ export default function HeroHeader() {
                         <DrawerMenu className="me-5 md:hidden" />
                         <Logo
                             type="white"
-                            className="h-9 w-[114px] md:h-12 md:w-[152px]"
+                            className="h-9 w-auto lg:h-12"
                         />
                     </div>
                     <ul className="mx-auto hidden items-center justify-center gap-10 rounded-full bg-white/10 px-6 text-base font-medium text-white backdrop-blur-lg md:flex">

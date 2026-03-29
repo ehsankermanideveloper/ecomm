@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
 import { openReviewsCount } from '@/const/product'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { cn } from '@/lib/utils'
 import useCustomersImages from '@/queries/reviews/useCustomersImages'
 import useReviewsWithDetails, {
@@ -29,12 +30,14 @@ interface ProductReviewsProps {
     productInstanceSlug: string
     size?: number
     className?: string
+    productSSR: GetProductBySlugResult
 }
 
 const ProductReviews: FC<ProductReviewsProps> = ({
     productInstanceSlug,
     size,
     className,
+    productSSR,
 }) => {
     const [sortValue, setSortValue] = useState<TReviewsWithDetail['sort']>(10)
     const [showAllReviews, setShowAllReviews] = useState(false)
@@ -91,8 +94,14 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
                     {imagesList.length > 0 && (
                         <>
-                            <CustomerImagesMobile imagesList={imagesList} />
-                            <CustomerImages imagesList={imagesList} />
+                            <CustomerImagesMobile
+                                productSSR={productSSR}
+                                imagesList={imagesList}
+                            />
+                            <CustomerImages
+                                productSSR={productSSR}
+                                imagesList={imagesList}
+                            />
                             <Separator />
                         </>
                     )}

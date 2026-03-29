@@ -4,12 +4,14 @@ import { useTranslations } from 'next-intl'
 
 import ShowAllDialog from '../productPage/components/productGallery/ShowAllDialog'
 import { Galleries } from '../../type'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 interface IProps {
     imagesList: Galleries['file'][]
+    productSSR: GetProductBySlugResult
 }
 
-const CustomerImages: FC<IProps> = ({ imagesList }) => {
+const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
     const t = useTranslations()
 
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -20,6 +22,7 @@ const CustomerImages: FC<IProps> = ({ imagesList }) => {
     return (
         <section className="hidden flex-col gap-4 md:flex md:gap-6">
             <ShowAllDialog
+                productSSR={productSSR}
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}
