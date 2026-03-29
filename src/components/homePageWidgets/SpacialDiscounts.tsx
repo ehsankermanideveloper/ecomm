@@ -5,6 +5,8 @@ import ContainerPrimary from '../containers/primary'
 import { Link } from '@/navigation'
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
+import { useTranslations } from 'next-intl'
+import { ArrowLeft2 } from 'iconsax-react'
 
 export type SpacialDiscountsProps = {
     className?: string
@@ -20,7 +22,6 @@ export default function SpacialDiscounts({
 }: SpacialDiscountsProps) {
     const t = useTranslations()
     const query = href?.split('?')?.[1] ?? ''
-
 
     return (
         <ContainerPrimary>
