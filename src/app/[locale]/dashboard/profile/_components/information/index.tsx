@@ -41,19 +41,21 @@ export const Information: FC<IInformation> = ({ className }) => {
         isSellerPortal: boolean,
         fallbackIcon?: React.ReactNode
     ): React.ReactNode => {
-        if (fallbackIcon) {
-            return fallbackIcon
-        }
+        if (isSellerPortal)
+            return (
+                <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-warning-50 bg-warning-100 text-warning-600">
+                    <Danger size={20} />
+                </div>
+            )
 
-        return isSellerPortal ? (
-            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-warning-50 bg-warning-100 text-warning-600">
-                <Danger size={20} />
-            </div>
-        ) : (
-            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
-                <Edit size={20} />
-            </div>
-        )
+        if (fallbackIcon)
+            return (
+                <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                    {fallbackIcon}
+                </div>
+            )
+
+        return null
     }
 
     const iconProps: IconProps = {
@@ -87,7 +89,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
-                                ? getModalIcon(!!sellerPortal)
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
                                 : t('edit-personal-information')
                         }
                         className='[&_span[datatype="title"]]:w-48'
@@ -114,7 +119,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
-                                ? getModalIcon(!!sellerPortal)
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
                                 : t('edit-phone-number')
                         }
                         className='[&_span[datatype="title"]]:w-48'
@@ -133,7 +141,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
-                                ? getModalIcon(!!sellerPortal)
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
                                 : t('edit-email')
                         }
                         className='[&_span[datatype="title"]]:w-48'
@@ -178,7 +189,10 @@ export const Information: FC<IInformation> = ({ className }) => {
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
-                                ? getModalIcon(!!sellerPortal)
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
                                 : t('edit-date-of-birth')
                         }
                         className='[&_span[datatype="title"]]:w-48'
